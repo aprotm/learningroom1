@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -35,6 +36,11 @@ export default function RootLayout({
     >
       <head>
         <meta name="google" content="notranslate" />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"
+          crossOrigin="anonymous"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -62,28 +68,24 @@ export default function RootLayout({
                         m.target.removeAttribute('bis-skin-checked');
                       }
                     } else if (m.type === 'childList') {
-                      for (var j = 0; j < m.addedNodes.length; j++) {
-                        var node = m.addedNodes[j];
-                        if (node.nodeType === 1) {
-                          clean(node);
-                        }
-                      }
+                      m.addedNodes.forEach(function(node) {
+                        if (node.nodeType === 1) clean(node);
+                      });
                     }
                   }
                 });
                 observer.observe(document.documentElement, {
-                  childList: true,
-                  subtree: true,
                   attributes: true,
-                  attributeFilter: ['bis_skin_checked', 'bis-skin-checked']
+                  attributeFilter: ['bis_skin_checked', 'bis-skin-checked'],
+                  childList: true,
+                  subtree: true
                 });
-                window.addEventListener('DOMContentLoaded', function() { clean(document); });
               })();
             `,
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans text-slate-900 bg-slate-50 antialiased selection:bg-blue-600 selection:text-white" suppressHydrationWarning>
+      <body className="font-sans min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased" suppressHydrationWarning>
         {children}
       </body>
     </html>

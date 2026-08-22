@@ -9,6 +9,7 @@ import { ResultSummary } from "./ResultSummary";
 import { useAutoSave } from "@/hooks/useAutoSave";
 import { WatermarkOverlay } from "./WatermarkOverlay";
 import { AntiCheatWrapper } from "./AntiCheatWrapper";
+import { preprocessLatex } from "@/lib/latexHelper";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
@@ -575,9 +576,9 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                       <div className="bg-neutral-50 p-5 sm:p-7 rounded-2xl border border-neutral-200/90 text-slate-900 leading-relaxed font-sans prose max-w-none text-base sm:text-[17px] lg:text-lg font-normal">
                         <ReactMarkdown
                           remarkPlugins={[remarkGfm, remarkMath]}
-                          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}
+                          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                         >
-                          {block.context.text}
+                          {preprocessLatex(block.context.text)}
                         </ReactMarkdown>
 
                         {block.context.imageUrl && (

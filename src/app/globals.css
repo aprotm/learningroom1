@@ -86,18 +86,61 @@
   }
 }
 
-/* Tối ưu hiển thị công thức Toán KaTeX sắc nét, không bị vỡ/nhòe */
+/* ==========================================================================
+   TỐI ƯU HIỂN THỊ CÔNG THỨC TOÁN KATEX CHUẨN ĐỒ HỌA
+   Khắc phục: Dấu căn đè tử số, phân số dính chữ, ngoặc nhọn hệ phương trình bị lệch
+   ========================================================================== */
 .katex {
-  font-size: 1.06em !important;
+  font-size: 1.08em !important;
   text-rendering: auto !important;
-  line-height: 1.2 !important;
+  line-height: normal !important;
+  white-space: normal !important;
+  text-indent: 0 !important;
 }
 
 .katex-display {
-  margin: 0.75em 0 !important;
+  margin: 0.85em 0 !important;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.25em 0;
+  padding: 0.35em 0;
+  text-align: center;
+}
+
+.katex .base {
+  margin-top: 2px;
+  margin-bottom: 2px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Fix dấu căn đè lên biểu thức (Square root radical line fix) */
+.katex .sqrt {
+  display: inline-flex !important;
+  align-items: baseline;
+}
+
+.katex .sqrt > .vlist-t {
+  border-collapse: separate;
+}
+
+/* Fix thanh phân số không bị đè chữ (Fraction line alignment) */
+.katex .vlist-t {
+  display: inline-table !important;
+  table-layout: fixed;
+}
+
+.katex .frac-line {
+  border-bottom-width: 1.2px !important;
+}
+
+/* Fix ngoặc nhọn hệ phương trình Cases (Curly brace cases alignment) */
+.katex .delimsizing {
+  line-height: 1 !important;
+}
+
+/* Bảo vệ font KaTeX không bị Tailwind typography ghi đè */
+.prose :where(.katex):not(:where([class~="not-prose"] *)) {
+  font-family: KaTeX_Main, "Times New Roman", Times, serif;
 }
 
 /* Custom Scrollbar cho OMR Navigator */

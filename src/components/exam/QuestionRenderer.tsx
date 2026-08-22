@@ -8,6 +8,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import "katex/dist/katex.min.css";
 import { Question } from "@/types/exam";
+import { preprocessLatex } from "@/lib/latexHelper";
 import { Flag, Check, X, HelpCircle } from "lucide-react";
 
 interface QuestionRendererProps {
@@ -44,10 +45,13 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
     onAnswerSelect(question.id, val);
   };
 
-  // Memoize Question Text Markdown parsing (Zero Delay & High Readability)
+  // Memoize Question Text Markdown parsing (Zero Delay, Preprocessed KaTeX)
   const renderedQuestionText = useMemo(() => (
-    <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-      {question.text}
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm, remarkMath]}
+      rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+    >
+      {preprocessLatex(question.text)}
     </ReactMarkdown>
   ), [question.text]);
 
@@ -55,8 +59,11 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   const renderedExplanation = useMemo(() => {
     if (!question.explanation) return null;
     return (
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-        {question.explanation}
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+      >
+        {preprocessLatex(question.explanation)}
       </ReactMarkdown>
     );
   }, [question.explanation]);
@@ -107,7 +114,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         )}
       </div>
 
-      {/* Nội dung câu hỏi (Font to rõ text-base / text-lg, line-height thoáng) */}
+      {/* Nội dung câu hỏi (Font to rõ text-base / text-lg, KaTeX sắc nét) */}
       <div className="prose prose-slate max-w-none text-slate-900 leading-relaxed text-base sm:text-[17px] lg:text-lg mb-6 font-medium">
         {renderedQuestionText}
       </div>
@@ -124,7 +131,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         </div>
       )}
 
-      {/* Lựa chọn trắc nghiệm A, B, C, D (Touch target >= 48px, padding rộng py-3.5 px-4) */}
+      {/* Lựa chọn trắc nghiệm A, B, C, D (Touch target >= 48px, KaTeX chuẩn xác) */}
       {question.options && question.options.length > 0 && (
         <div className="space-y-3">
           {question.options.map((option, idx) => {
@@ -180,10 +187,13 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                   )}
                 </div>
 
-                {/* Option Content (Font to rõ, dễ đọc) */}
+                {/* Option Content (Render KaTeX công thức Toán chuẩn xác) */}
                 <div className="prose prose-slate max-w-none text-slate-900 font-medium flex-1 text-base sm:text-[17px] leading-relaxed">
-                  <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                    {option.text}
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm, remarkMath]}
+                    rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                  >
+                    {preprocessLatex(option.text)}
                   </ReactMarkdown>
                 </div>
               </div>
