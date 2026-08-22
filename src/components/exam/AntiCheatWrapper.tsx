@@ -1,23 +1,51 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { ShieldAlert, AlertTriangle, EyeOff } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 
 interface AntiCheatWrapperProps {
   children: React.ReactNode;
   enabled?: boolean;
+  isAdmin?: boolean;
 }
 
-export function AntiCheatWrapper({ children, enabled = true }: AntiCheatWrapperProps) {
+export function AntiCheatWrapper({ children, enabled = true, isAdmin = false }: AntiCheatWrapperProps) {
   const [warningCount, setWarningCount] = useState(0);
   const [showWarningModal, setShowWarningModal] = useState(false);
   const [warningMessage, setWarningMessage] = useState("");
+  const [isClientAdmin, setIsClientAdmin] = useState(isAdmin);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Client-side verification for Admin Session (to grant full permissions to admin)
   useEffect(() => {
-    if (!enabled) return;
+    if (isAdmin) {
+      setIsClientAdmin(true);
+      return;
+    }
 
-    // 1. HARD NATIVE EVENT KILL (Capture Phase)
+    // Check cookie or call /api/auth/me
+    if (typeof document !== "undefined" && document.cookie.includes("admin_session")) {
+      setIsClientAdmin(true);
+      return;
+    }
+
+    fetch("/api/auth/me")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.isAdmin) {
+          setIsClientAdmin(true);
+        }
+      })
+      .catch(() => {});
+  }, [isAdmin]);
+
+  const isProtectionActive = enabled && !isClientAdmin;
+
+  useEffect(() => {
+    // If user is Admin or anti-cheat is disabled, DO NOT intercept anything!
+    if (!isProtectionActive) return;
+
+    // 1. HARD NATIVE EVENT KILL (Capture Phase for Candidates)
     const blockEvent = (e: Event) => {
       e.preventDefault();
       e.stopPropagation();
@@ -63,9 +91,7 @@ export function AntiCheatWrapper({ children, enabled = true }: AntiCheatWrapperP
       }
 
       // Block Copy / Cut / Paste / Select All / View Source / Save / Print:
-      // Ctrl/Cmd + C, V, X, A, U, S, P
       if (isCtrlOrCmd && (key === "C" || key === "V" || key === "X" || key === "A" || key === "U" || key === "S" || key === "P")) {
-        // Allow text typing only in input fields when not doing illegal shortcuts
         if ((key === "A" || key === "V") && (document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "TEXTAREA")) {
           // Allow inside text input
         } else {
@@ -84,7 +110,7 @@ export function AntiCheatWrapper({ children, enabled = true }: AntiCheatWrapperP
         (navigator.clipboard as any).write = noop;
       }
     } catch {
-      // Ignore if read-only
+      // Ignore
     }
 
     // 4. MUTATION OBSERVER ANTI-TAMPERING (Remove injected extension nodes)
@@ -98,7 +124,6 @@ export function AntiCheatWrapper({ children, enabled = true }: AntiCheatWrapperP
               const className = (node.className || "").toString().toLowerCase();
               const id = (node.id || "").toLowerCase();
 
-              // Check for common extension injections (Google translate banner, Grammarly, Flash Glass, tooltips)
               if (
                 tag === "iframe" ||
                 tag === "g-ext-card" ||
@@ -125,7 +150,7 @@ export function AntiCheatWrapper({ children, enabled = true }: AntiCheatWrapperP
       });
     }
 
-    // 5. TAB SWITCH & SCREEN BLUR WARNING
+    // 5. TAB SWITCH & SCREEN BLUR WARNING (Disabled for Admin)
     const triggerBlurWarning = (msg: string) => {
       setWarningCount((prev) => {
         const next = prev + 1;
@@ -158,7 +183,16 @@ export function AntiCheatWrapper({ children, enabled = true }: AntiCheatWrapperP
       window.removeEventListener("blur", handleWindowBlur);
       if (observer) observer.disconnect();
     };
-  }, [enabled]);
+  }, [isProtectionActive]);
+
+  // If Admin: Render clean wrapper without any blocking or selection locks
+  if (isClientAdmin) {
+    return (
+      <div id="exam-root" ref={containerRef} className="h-full w-full relative">
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div
@@ -174,7 +208,7 @@ export function AntiCheatWrapper({ children, enabled = true }: AntiCheatWrapperP
         WebkitTouchCallout: "none",
       }}
     >
-      {/* Global CSS injection for disabling image dragging & math selection */}
+      {/* Global CSS injection for disabling image dragging & math selection for candidates */}
       <style jsx global>{`
         #exam-root img, #exam-root svg, #exam-root .katex {
           pointer-events: none !important;

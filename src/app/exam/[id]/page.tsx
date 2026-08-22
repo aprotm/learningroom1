@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getExamById } from "@/lib/examService";
 import { ExamEngine } from "@/components/exam/ExamEngine";
+import { getCurrentSession } from "@/lib/auth";
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -14,5 +15,8 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
     notFound();
   }
 
-  return <ExamEngine exam={exam} />;
+  const session = await getCurrentSession();
+  const isAdmin = session?.role === "admin";
+
+  return <ExamEngine exam={exam} isAdmin={isAdmin} />;
 }

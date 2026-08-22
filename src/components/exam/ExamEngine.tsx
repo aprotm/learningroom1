@@ -33,9 +33,10 @@ import Link from "next/link";
 
 interface ExamEngineProps {
   exam: Exam;
+  isAdmin?: boolean;
 }
 
-export function ExamEngine({ exam }: ExamEngineProps) {
+export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
   const [examState, setExamState] = useState<"intro" | "taking" | "submitted" | "review">("intro");
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -438,7 +439,7 @@ export function ExamEngine({ exam }: ExamEngineProps) {
 
   // 3. MAIN EXAM TAKING & REVIEW SCREEN (EXPANDED FULL-WIDTH & VERTICAL SINGLE-BOX PASSAGE)
   return (
-    <AntiCheatWrapper enabled={examState === "taking"}>
+    <AntiCheatWrapper enabled={examState === "taking" && !isAdmin} isAdmin={isAdmin}>
       <div className="min-h-screen bg-slate-100/70 flex flex-col font-sans selection:bg-blue-500 selection:text-white">
         <WatermarkOverlay studentInfo="HSA-CANDIDATE • PHÒNG THI MÔ PHỎNG" />
 
