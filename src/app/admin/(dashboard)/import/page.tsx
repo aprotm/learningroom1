@@ -15,7 +15,11 @@ import {
   HelpCircle,
   Layers,
   FileText,
-  BookOpen
+  BookOpen,
+  Trash2,
+  Edit3,
+  Sparkles,
+  Check
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
@@ -25,6 +29,7 @@ import rehypeRaw from "rehype-raw";
 import "katex/dist/katex.min.css";
 import { Exam, ExamCategory, Question } from "@/types/exam";
 import { parseExamMarkdown } from "@/lib/markdownParser";
+import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
 import Link from "next/link";
 
 interface ExtendedImportQuestion extends Question {
@@ -73,6 +78,9 @@ export default function AdminImportPage() {
   const [sourceDir, setSourceDir] = useState("");
   const [imageCopyStatus, setImageCopyStatus] = useState<"idle" | "copying" | "done" | "error">("idle");
   const [imagesCopied, setImagesCopied] = useState(0);
+
+  // Edit Question Modal state
+  const [editingQuestion, setEditingQuestion] = useState<ExtendedImportQuestion | null>(null);
 
   // Normalizer: Converts raw AI OCR questions into standard web Question objects
   const normalizeOcrQuestion = (raw: any, index: number, currentExamId: string): ExtendedImportQuestion => {
@@ -128,31 +136,45 @@ export default function AdminImportPage() {
     };
   };
 
-  // Hàm kiểm tra phương án có phải đáp án đúng không
+  // Hàm kiểm tra phương án có phải đáp án đúng không (Khắc phục lỗi tick nhiều đáp án khi text trùng substring)
   const isOptionCorrect = (opt: { id: string; text: string }, q: ExtendedImportQuestion): boolean => {
     if (!q.correctAnswerId) return false;
     const cId = q.correctAnswerId.trim();
     if (opt.id === cId) return true;
     if (opt.id.toLowerCase() === cId.toLowerCase()) return true;
 
-    const optKey = opt.id.replace(/^opt-/, "").toUpperCase();
-    const cKey = cId.replace(/^opt-/, "").toUpperCase();
+    const optKey = opt.id.replace(/^opt-/, "").trim().toUpperCase();
+    const cKey = cId.replace(/^opt-/, "").trim().toUpperCase();
     if (optKey.length === 1 && cKey.length === 1 && optKey === cKey) return true;
 
+    // So sánh chuỗi chính xác (Strict Exact Match, KHÔNG dùng includes để tránh trùng lặp đáp án con)
     const cleanStr = (s: string) =>
       (s || "")
         .toLowerCase()
         .replace(/\(\d+\)/g, "")
         .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'’“”]/g, "")
+        .replace(/\s+/g, " ")
         .trim();
 
     const normOpt = cleanStr(opt.text);
     const normAns = cleanStr(cId);
-    if (normOpt && normAns && (normOpt === normAns || normOpt.includes(normAns) || normAns.includes(normOpt))) {
+    if (normOpt && normAns && normOpt === normAns) {
       return true;
     }
 
     return false;
+  };
+
+  // Helper kiểm tra câu hỏi rỗng hoặc lỗi nội dung
+  const checkQuestionHealth = (q: ExtendedImportQuestion): { isEmpty: boolean; reason?: string } => {
+    const text = (q.text || "").trim();
+    if (text.length < 5) {
+      return { isEmpty: true, reason: "Đề bài bị rỗng hoặc quá ngắn (< 5 ký tự)" };
+    }
+    if (q.type === "multiple-choice" && (!q.options || q.options.length < 2)) {
+      return { isEmpty: true, reason: "Thiếu các lựa chọn A, B, C, D" };
+    }
+    return { isEmpty: false };
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -218,37 +240,24 @@ export default function AdminImportPage() {
                 type: single.options.length > 0 ? "multiple-choice" : "fill-in-the-blank",
                 correctAnswerId: single.correct_option ? (single.correct_option.startsWith("opt-") ? single.correct_option : `opt-${single.correct_option}`) : "",
                 explanation: single.explanation,
-                isGroup: false,
               });
             }
           }
 
-          if (flatQuestions.length > 0) {
-            setData({
-              id: generatedId,
-              title: generatedTitle,
-              category: examCategory,
-              durationMinutes: duration,
-              questions: flatQuestions,
-            });
-          } else {
-            alert("Không tìm thấy câu hỏi hợp lệ trong file Markdown!");
-          }
+          setData({
+            id: generatedId,
+            title: generatedTitle,
+            category: examCategory,
+            durationMinutes: duration,
+            questions: flatQuestions,
+          });
         } else {
           // Parse JSON
-          const json = JSON.parse(fileContent);
-          let rawList: any[] = [];
-
-          if (Array.isArray(json)) {
-            rawList = json;
-          } else if (json.questions && Array.isArray(json.questions)) {
-            rawList = json.questions;
-          } else if (json.sections && Array.isArray(json.sections)) {
-            rawList = json.sections.flatMap((s: any) => s.questions || []);
-          }
+          const raw = JSON.parse(fileContent);
+          const rawList = Array.isArray(raw) ? raw : raw.questions || [];
 
           if (rawList.length > 0) {
-            const normalized = rawList.map((q, idx) => normalizeOcrQuestion(q, idx, baseName));
+            const normalized = rawList.map((q: any, idx: number) => normalizeOcrQuestion(q, idx, baseName));
             setData({
               id: generatedId,
               title: generatedTitle,
@@ -293,6 +302,59 @@ export default function AdminImportPage() {
     }
   };
 
+  // Chọn đáp án đúng thủ công bằng cách bấm trực tiếp vào phương án A, B, C, D
+  const handleSetCorrectAnswer = (questionId: string, optionId: string) => {
+    setData((prev) => {
+      if (!prev) return prev;
+      const newQuestions = prev.questions.map((q) => {
+        if (q.id === questionId) {
+          return {
+            ...q,
+            correctAnswerId: optionId,
+          };
+        }
+        return q;
+      });
+      return { ...prev, questions: newQuestions };
+    });
+  };
+
+  // Xóa thủ công 1 câu hỏi khỏi danh sách import
+  const handleDeleteQuestion = (questionId: string) => {
+    setData((prev) => {
+      if (!prev) return prev;
+      const newQuestions = prev.questions
+        .filter((q) => q.id !== questionId)
+        .map((q, idx) => ({ ...q, questionNumber: idx + 1 }));
+      return { ...prev, questions: newQuestions };
+    });
+  };
+
+  // Tự động loại bỏ toàn bộ câu hỏi rỗng/không hợp lệ
+  const handleAutoPurgeInvalidQuestions = () => {
+    if (!data || !data.questions) return;
+    const beforeCount = data.questions.length;
+    const validQuestions = data.questions.filter((q) => !checkQuestionHealth(q).isEmpty);
+    const removedCount = beforeCount - validQuestions.length;
+
+    if (removedCount === 0) {
+      alert("Tất cả câu hỏi đều hợp lệ, không có câu hỏi rỗng nào cần loại bỏ.");
+      return;
+    }
+
+    const renumbered = validQuestions.map((q, idx) => ({
+      ...q,
+      questionNumber: idx + 1,
+    }));
+
+    setData({
+      ...data,
+      questions: renumbered,
+    });
+
+    alert(`Đã tự động loại bỏ ${removedCount} câu hỏi rỗng/lỗi khỏi đề thi!`);
+  };
+
   const handlePaste = useCallback((e: React.ClipboardEvent<HTMLDivElement>, qId: string) => {
     const items = e.clipboardData.items;
     for (let i = 0; i < items.length; i++) {
@@ -323,10 +385,19 @@ export default function AdminImportPage() {
     }
   }, []);
 
+  // Lưu thành Đề Thi Riêng (tự động lọc bỏ các câu rỗng)
   const handleSaveToBank = async () => {
     if (!data || !data.questions) return;
     if (!examId.trim() || !examTitle.trim()) {
       alert("Vui lòng điền đầy đủ Mã Đề (ID) và Tên Đề Thi.");
+      return;
+    }
+
+    // Tự động loại bỏ câu hỏi rỗng khi lưu
+    const validQuestions = data.questions.filter((q) => !checkQuestionHealth(q).isEmpty);
+
+    if (validQuestions.length === 0) {
+      alert("Lỗi: Toàn bộ danh sách câu hỏi đều rỗng, không thể lưu!");
       return;
     }
 
@@ -336,13 +407,13 @@ export default function AdminImportPage() {
       category: examCategory,
       durationMinutes: duration,
       isPublished: true,
-      totalQuestions: data.questions.length,
+      totalQuestions: validQuestions.length,
       sections: [
         {
           id: "sec-1",
           title: `Phần thi: ${examTitle}`,
           durationMinutes: duration,
-          questions: data.questions.map((q, idx) => ({
+          questions: validQuestions.map((q, idx) => ({
             id: q.id || `q-${idx + 1}`,
             questionNumber: idx + 1,
             text: q.text,
@@ -351,6 +422,7 @@ export default function AdminImportPage() {
             correctAnswerId: q.correctAnswerId,
             explanation: q.explanation,
             imageUrl: q.imageUrl,
+            contextId: q.groupId ? `ctx-${q.groupId}` : undefined,
           })),
         },
       ],
@@ -364,29 +436,41 @@ export default function AdminImportPage() {
         body: JSON.stringify(fullExam),
       });
 
-      if (res.ok) {
-        alert("Đã lưu và xuất bản đề thi vào Kho Đề thành công!");
+      const result = await res.json();
+      if (res.ok && result.success) {
+        alert(`Đã lưu thành công đề thi [${examTitle}] với ${validQuestions.length} câu hỏi hợp lệ!`);
         router.push("/admin/exams");
       } else {
-        const err = await res.json();
-        alert(`Lỗi: ${err.error || "Không thể lưu đề thi."}`);
+        alert(result.error || "Không thể lưu đề thi.");
       }
-    } catch (err) {
+    } catch {
       alert("Lỗi kết nối khi lưu đề thi.");
     } finally {
       setSaving(false);
     }
   };
 
+  // Nạp vào Ngân Hàng Câu Hỏi Tổng (tự động lọc bỏ các câu rỗng)
   const handleSaveToQuestionBank = async () => {
-    if (!data || !data.questions || data.questions.length === 0) return;
+    if (!data || !data.questions) return;
 
-    try {
-      setSaving(true);
-      const payload = data.questions.map((q) => ({
-        section: examCategory === "full" ? "quantitative" : examCategory,
+    // Tự động lọc bỏ câu hỏi rỗng
+    const validQuestions = data.questions.filter((q) => !checkQuestionHealth(q).isEmpty);
+
+    if (validQuestions.length === 0) {
+      alert("Lỗi: Không có câu hỏi hợp lệ nào để nạp vào ngân hàng tổng!");
+      return;
+    }
+
+    const bankQuestions = validQuestions.map((q) => {
+      let section: any = examCategory;
+      if (examCategory === "full") section = "quantitative";
+
+      return {
+        id: `bq-${examId || "imp"}-${q.id}`,
+        section,
         subject: examCategory === "quantitative" ? "Toán học" : examCategory === "qualitative" ? "Ngữ văn" : examCategory === "english" ? "Tiếng Anh" : "Khoa học",
-        type: q.type || "multiple-choice",
+        type: q.type,
         text: q.text,
         options: q.options,
         correctAnswerId: q.correctAnswerId || "",
@@ -399,48 +483,51 @@ export default function AdminImportPage() {
         groupTotal: q.groupTotal,
         isGroup: q.isGroup,
         sharedPassage: q.sharedPassage,
-        source: examTitle,
-      }));
+        source: examTitle || "Đề import thủ công",
+      };
+    });
 
+    try {
+      setSaving(true);
       const res = await fetch("/api/questions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ questions: bankQuestions }),
       });
 
-      const resData = await res.json();
-
-      if (res.ok && resData.success) {
-        alert(`Đã nạp thành công ${resData.addedCount} câu hỏi (kèm chùm câu hỏi) vào Ngân Hàng Câu Hỏi Tổng!`);
+      const result = await res.json();
+      if (res.ok && result.success) {
+        alert(`Đã nạp thành công ${result.addedCount} câu hỏi hợp lệ vào Ngân Hàng Câu Hỏi Tập Trung!`);
         router.push("/admin/questions");
       } else {
-        alert(`Lỗi: ${resData.error || "Không thể nạp vào ngân hàng câu hỏi."}`);
+        alert(result.error || "Không thể nạp vào ngân hàng câu hỏi.");
       }
-    } catch (err) {
-      alert("Lỗi kết nối khi nạp câu hỏi vào ngân hàng.");
+    } catch {
+      alert("Lỗi kết nối khi nạp ngân hàng câu hỏi.");
     } finally {
       setSaving(false);
     }
   };
 
-  const handleExportJson = () => {
+  const handleDownloadJson = () => {
     if (!data) return;
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `FINAL_${fileName || "exam.json"}`;
+    a.download = `${examId || "exam"}_cleaned.json`;
     a.click();
+    URL.revokeObjectURL(url);
   };
 
-  // Gom các câu hỏi thuộc cùng chùm thành 1 Box duy nhất trong trang preview
-  const displayBlocks = useMemo(() => {
+  // Group display blocks for UI preview
+  const displayBlocks = useMemo<ImportDisplayBlock[]>(() => {
     if (!data || !data.questions) return [];
     const blocks: ImportDisplayBlock[] = [];
     const groupMap = new Map<string, ImportGroupBlock>();
 
     for (const q of data.questions) {
-      if (q.groupId && (q.isGroup || q.sharedPassage)) {
+      if (q.groupId) {
         let existing = groupMap.get(q.groupId);
         if (!existing) {
           existing = {
@@ -462,40 +549,46 @@ export default function AdminImportPage() {
       }
     }
 
-    groupMap.forEach((grp) => {
-      grp.questions.sort((a, b) => (a.groupOrder || 0) - (b.groupOrder || 0));
-    });
-
     return blocks;
   }, [data]);
 
+  // Đếm số lượng câu hỏi rỗng/lỗi
+  const invalidCount = useMemo(() => {
+    if (!data || !data.questions) return 0;
+    return data.questions.filter((q) => checkQuestionHealth(q).isEmpty).length;
+  }, [data]);
+
   return (
-    <div className="max-w-5xl mx-auto space-y-6 font-sans">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/admin/exams"
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
-          >
-            <ArrowLeft className="w-5 h-5" />
-          </Link>
-          <div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-              Kiểm Duyệt & Nhập Liệu OCR / Markdown
-            </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Hỗ trợ tải file JSON và file Markdown (<code>_Bank.md</code>), tự động tách chùm câu hỏi và nạp vào Ngân Hàng Tổng.
-            </p>
-          </div>
+    <div className="space-y-8 font-sans max-w-7xl mx-auto pb-12">
+      {/* Top Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+        <div>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+            <Upload className="w-7 h-7 text-blue-600" />
+            Nhập & Chuẩn Hóa Đề Thi AI OCR
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            Tự động bóc tách cấu trúc đề thi, tự động loại bỏ câu hỏi rỗng và cho phép sửa đáp án thủ công.
+          </p>
         </div>
 
         {data && (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {invalidCount > 0 && (
+              <button
+                type="button"
+                onClick={handleAutoPurgeInvalidQuestions}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shadow-xs transition-all cursor-pointer animate-pulse"
+                title="Tự động xóa các câu hỏi bị rỗng"
+              >
+                <Trash2 className="w-4 h-4" /> Loại bỏ {invalidCount} câu rỗng
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+              onClick={handleDownloadJson}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
             >
               <FileDown className="w-4 h-4" /> Tải JSON
             </button>
@@ -514,7 +607,7 @@ export default function AdminImportPage() {
               type="button"
               onClick={handleSaveToBank}
               disabled={saving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs hover:shadow transition-all disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-xs hover:shadow transition-all disabled:opacity-50 cursor-pointer"
             >
               <FolderPlus className="w-4 h-4" />
               {saving ? "Đang lưu..." : "Lưu thành Đề Riêng"}
@@ -559,27 +652,28 @@ export default function AdminImportPage() {
         </div>
       )}
 
-      {/* Image copy status banner */}
-      {data && imageCopyStatus !== "idle" && (
-        <div className={`px-4 py-3 rounded-xl text-xs font-semibold flex items-center gap-2 ${
-          imageCopyStatus === "copying" ? "bg-blue-50 text-blue-700 border border-blue-200" :
-          imageCopyStatus === "done" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" :
-          "bg-rose-50 text-rose-700 border border-rose-200"
-        }`}>
-          {imageCopyStatus === "copying" && <span className="animate-spin">⏳</span>}
-          {imageCopyStatus === "done" && <CheckCircle2 className="w-4 h-4" />}
-          {imageCopyStatus === "error" && <AlertTriangle className="w-4 h-4" />}
-          {imageCopyStatus === "copying" && "Đang copy ảnh đồ thị vào thư mục web..."}
-          {imageCopyStatus === "done" && `Đã copy ${imagesCopied} ảnh đồ thị vào web thành công — ảnh sẽ hiển thị ngay trong đề thi!`}
-          {imageCopyStatus === "error" && "Không tìm thấy thư mục ảnh hoặc lỗi copy — bạn có thể dán ảnh thủ công (Ctrl+V)"}
-        </div>
-      )}
-
       {/* Editing & Reviewing Panel */}
       {data && (
         <div className="space-y-6">
+          {/* Status Warning Banner if invalid questions exist */}
+          {invalidCount > 0 && (
+            <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-amber-900">
+                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                <span>Phát hiện <strong>{invalidCount}</strong> câu hỏi bị rỗng hoặc thiếu nội dung trong file tải lên.</span>
+              </div>
+              <button
+                type="button"
+                onClick={handleAutoPurgeInvalidQuestions}
+                className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black shadow-xs transition-colors cursor-pointer shrink-0"
+              >
+                Tự động xóa {invalidCount} câu rỗng
+              </button>
+            </div>
+          )}
+
           {/* Metadata Setting Card */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                 Mã Đề (ID):
@@ -588,7 +682,7 @@ export default function AdminImportPage() {
                 type="text"
                 value={examId}
                 onChange={(e) => setExamId(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold"
               />
             </div>
 
@@ -600,7 +694,7 @@ export default function AdminImportPage() {
                 type="text"
                 value={examTitle}
                 onChange={(e) => setExamTitle(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
@@ -611,7 +705,7 @@ export default function AdminImportPage() {
               <select
                 value={examCategory}
                 onChange={(e) => setExamCategory(e.target.value as ExamCategory)}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="quantitative">Định lượng (Toán)</option>
                 <option value="qualitative">Định tính (Văn)</option>
@@ -625,19 +719,22 @@ export default function AdminImportPage() {
           {/* Questions Review List */}
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-blue-600" />
-                Danh Sách Câu Hỏi Đã Bóc Tách ({data.questions.length} câu)
+                Danh Sách Câu Hỏi ({data.questions.length} câu)
               </h2>
+              <span className="text-xs text-slate-500 italic">
+                💡 Mẹo: Bạn có thể bấm trực tiếp vào đáp án A, B, C, D để đổi đáp án đúng thủ công.
+              </span>
             </div>
 
             {displayBlocks.map((block, bIdx) => {
-              // 1. TRƯỜNG HỢP: CHÙM CÂU HỎI (HIỂN THỊ TRONG 1 BOX DUY NHẤT VỚI BÀI ĐỌC Ở ĐẦU)
+              // 1. TRƯỜNG HỢP: CHÙM CÂU HỎI
               if (block.type === "group") {
                 return (
                   <div
                     key={`import-group-${block.groupId || bIdx}`}
-                    className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-purple-300 shadow-sm space-y-6 bg-gradient-to-b from-purple-50/20 to-white font-sans"
+                    className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-purple-300 shadow-xs space-y-6 bg-gradient-to-b from-purple-50/20 to-white font-sans"
                   >
                     {/* Header Chùm */}
                     <div className="flex items-center justify-between pb-3 border-b border-purple-100">
@@ -669,206 +766,235 @@ export default function AdminImportPage() {
 
                     {/* Danh Sách Các Câu Hỏi Con Trong Chùm */}
                     <div className="space-y-4 pt-1">
-                      <h4 className="text-xs font-black text-purple-900 uppercase tracking-wider">
-                        ✍️ Các câu hỏi con thuộc chùm ({block.questions.length} câu):
-                      </h4>
+                      {block.questions.map((q, qIdx) => {
+                        const health = checkQuestionHealth(q);
 
-                      {block.questions.map((q, qIdx) => (
-                        <div
-                          key={`import-sub-q-${q.id || qIdx}`}
-                          className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-3 hover:border-purple-300 transition-all font-sans"
-                        >
-                          <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                            <span className="font-black text-xs text-purple-700 bg-purple-100 px-2.5 py-1 rounded-lg">
-                              Câu {q.questionNumber || qIdx + 1} (Câu con {q.groupOrder || qIdx + 1}/{block.questions.length})
-                            </span>
+                        return (
+                          <div
+                            key={`import-sub-q-${q.id || qIdx}`}
+                            className={`p-5 rounded-2xl bg-white border shadow-2xs space-y-3 transition-all font-sans ${
+                              health.isEmpty ? "border-rose-400 bg-rose-50/20" : "border-slate-200/90 hover:border-purple-300"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                              <div className="flex items-center gap-2">
+                                <span className="font-black text-xs text-purple-700 bg-purple-100 px-2.5 py-1 rounded-lg">
+                                  Câu {q.questionNumber || qIdx + 1}
+                                </span>
 
-                            {q.needs_manual_image ? (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
-                                <AlertTriangle className="w-3.5 h-3.5" /> Cần dán ảnh
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                                <CheckCircle2 className="w-3.5 h-3.5" /> Đầy đủ
-                              </span>
-                            )}
-                          </div>
+                                {health.isEmpty ? (
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">
+                                    <AlertTriangle className="w-3.5 h-3.5" /> {health.reason || "Lỗi rỗng nội dung"}
+                                  </span>
+                                ) : q.needs_manual_image ? (
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                                    <AlertTriangle className="w-3.5 h-3.5" /> Cần dán ảnh
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                                    <CheckCircle2 className="w-3.5 h-3.5" /> Đầy đủ
+                                  </span>
+                                )}
+                              </div>
 
-                          {/* Nội dung câu hỏi con */}
-                          <div className="prose prose-slate prose-sm max-w-none text-slate-900 font-medium leading-relaxed font-sans">
-                            <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                              {q.text}
-                            </ReactMarkdown>
-                          </div>
-
-                          {/* Dán ảnh đồ thị nếu có */}
-                          {q.needs_manual_image && (
-                            <div
-                              tabIndex={0}
-                              onPaste={(e) => handlePaste(e, q.id)}
-                              className="p-6 border-2 border-dashed border-amber-300 bg-amber-50/50 rounded-2xl text-center cursor-pointer hover:bg-amber-100/50 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors my-2"
-                            >
-                              <ImageIcon className="w-6 h-6 text-amber-500 mx-auto mb-1.5" />
-                              <p className="text-xs font-bold text-amber-900 mb-1">
-                                Click vào đây và ấn <kbd className="bg-white px-2 py-0.5 rounded border border-amber-200 font-mono text-[11px] shadow-xs">Ctrl + V</kbd> để dán ảnh
-                              </p>
-                            </div>
-                          )}
-
-                          {q.imageUrl && (
-                            <div className="my-2 p-2 bg-slate-50 border border-slate-200 rounded-xl inline-block max-w-md">
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={q.imageUrl} alt="Đồ thị" className="w-full h-auto rounded-lg" />
-                            </div>
-                          )}
-
-                          {/* Các phương án A, B, C, D */}
-                          {q.options && q.options.length > 0 && (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                              {q.options.map((opt, oIdx) => {
-                                const isCorrect = isOptionCorrect(opt, q);
-                                return (
-                                  <div
-                                    key={`q-${q.id}-opt-${opt.id || oIdx}`}
-                                    className={`p-3 border rounded-xl flex items-center gap-2 text-xs transition-all ${
-                                      isCorrect
-                                        ? "border-emerald-400 bg-emerald-50 ring-1 ring-emerald-200 font-semibold"
-                                        : "border-slate-200 bg-slate-50/60 font-normal"
-                                    }`}
-                                  >
-                                    <span className={`w-5 h-5 rounded-full font-bold flex items-center justify-center text-[10px] shrink-0 ${
-                                      isCorrect ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-600"
-                                    }`}>
-                                      {String.fromCharCode(65 + oIdx)}
-                                    </span>
-                                    <div className={`prose prose-xs max-w-none font-sans ${
-                                      isCorrect ? "text-emerald-900" : "text-slate-700"
-                                    }`}>
-                                      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                        {opt.text}
-                                      </ReactMarkdown>
-                                    </div>
-                                    {isCorrect && (
-                                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 ml-auto" />
-                                    )}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          )}
-
-                          {/* Điền số */}
-                          {(!q.options || q.options.length === 0) && q.correctAnswerId && (
-                            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-300 rounded-xl text-xs">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                              <span className="font-bold text-emerald-800">Đáp án đúng:</span>
-                              <span className="font-mono font-black text-emerald-700">{q.correctAnswerId}</span>
-                            </div>
-                          )}
-
-                          {/* Lời giải chi tiết */}
-                          {q.explanation && (
-                            <div className="p-3 bg-blue-50/60 border border-blue-100 rounded-xl text-xs font-sans">
-                              <span className="font-extrabold text-blue-700 block mb-1">💡 Lời giải chi tiết:</span>
-                              <div className="prose prose-slate prose-xs max-w-none text-slate-700 leading-relaxed font-sans">
-                                <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                  {q.explanation}
-                                </ReactMarkdown>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteQuestion(q.id)}
+                                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                  title="Xóa câu này"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
                               </div>
                             </div>
-                          )}
-                        </div>
-                      ))}
+
+                            {/* Nội dung câu hỏi con */}
+                            <div className="prose prose-slate prose-sm max-w-none text-slate-900 font-medium leading-relaxed font-sans">
+                              <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
+                                {q.text || "*(Nội dung câu hỏi rỗng)*"}
+                              </ReactMarkdown>
+                            </div>
+
+                            {/* Dán ảnh đồ thị nếu có */}
+                            {q.needs_manual_image && (
+                              <div
+                                tabIndex={0}
+                                onPaste={(e) => handlePaste(e, q.id)}
+                                className="p-6 border-2 border-dashed border-amber-300 bg-amber-50/50 rounded-2xl text-center cursor-pointer hover:bg-amber-100/50 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors my-2"
+                              >
+                                <ImageIcon className="w-6 h-6 text-amber-500 mx-auto mb-1.5" />
+                                <p className="text-xs font-bold text-amber-900 mb-1">
+                                  Click vào đây và ấn <kbd className="bg-white px-2 py-0.5 rounded border border-amber-200 font-mono text-[11px] shadow-xs">Ctrl + V</kbd> để dán ảnh
+                                </p>
+                              </div>
+                            )}
+
+                            {q.imageUrl && (
+                              <div className="my-2 p-2 bg-slate-50 border border-slate-200 rounded-xl inline-block max-w-md">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={q.imageUrl} alt="Đồ thị" className="w-full h-auto rounded-lg" />
+                              </div>
+                            )}
+
+                            {/* Các phương án A, B, C, D (Cho phép click chọn đáp án đúng) */}
+                            {q.options && q.options.length > 0 && (
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                                {q.options.map((opt, oIdx) => {
+                                  const isCorrect = isOptionCorrect(opt, q);
+                                  return (
+                                    <div
+                                      key={`q-${q.id}-opt-${opt.id || oIdx}`}
+                                      onClick={() => handleSetCorrectAnswer(q.id, opt.id)}
+                                      className={`p-3 border rounded-xl flex items-center gap-2 text-xs transition-all cursor-pointer select-none ${
+                                        isCorrect
+                                          ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200 font-bold"
+                                          : "border-slate-200 bg-slate-50/60 hover:bg-slate-100 hover:border-slate-300"
+                                      }`}
+                                      title="Bấm để đặt làm đáp án đúng"
+                                    >
+                                      <span className={`w-6 h-6 rounded-full font-bold flex items-center justify-center text-xs shrink-0 ${
+                                        isCorrect ? "bg-emerald-600 text-white shadow-xs" : "bg-slate-200 text-slate-700"
+                                      }`}>
+                                        {String.fromCharCode(65 + oIdx)}
+                                      </span>
+                                      <div className={`prose prose-xs max-w-none font-sans flex-1 ${
+                                        isCorrect ? "text-emerald-950 font-bold" : "text-slate-700"
+                                      }`}>
+                                        <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
+                                          {opt.text}
+                                        </ReactMarkdown>
+                                      </div>
+                                      {isCorrect && (
+                                        <Check className="w-4 h-4 text-emerald-600 shrink-0 ml-auto" />
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+
+                            {/* Lời giải chi tiết */}
+                            {q.explanation && (
+                              <div className="p-3 bg-blue-50/60 border border-blue-100 rounded-xl text-xs font-sans">
+                                <span className="font-extrabold text-blue-700 block mb-1">💡 Lời giải chi tiết:</span>
+                                <div className="prose prose-slate prose-xs max-w-none text-slate-700 leading-relaxed font-sans">
+                                  <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
+                                    {q.explanation}
+                                  </ReactMarkdown>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 );
               }
 
               // 2. TRƯỜNG HỢP: CÂU HỎI ĐƠN LẺ
-              const q = block.question;
+              const singleQ = block.question;
+              const health = checkQuestionHealth(singleQ);
+
               return (
                 <div
-                  key={`imported-q-${q.id || bIdx}`}
-                  className={`bg-white rounded-2xl border p-6 transition-all shadow-xs space-y-3 font-sans ${
-                    q.needs_manual_image
-                      ? "border-amber-300 ring-2 ring-amber-100 bg-amber-50/10"
-                      : "border-slate-200"
+                  key={`import-single-q-${singleQ.id || bIdx}`}
+                  className={`bg-white rounded-3xl p-6 border shadow-xs space-y-4 font-sans transition-all ${
+                    health.isEmpty ? "border-rose-400 bg-rose-50/20" : "border-slate-200/90 hover:border-slate-300"
                   }`}
                 >
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <span className="font-extrabold text-xs text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">
-                      Câu {q.questionNumber || bIdx + 1}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-black text-xs text-blue-700 bg-blue-50 border border-blue-100 px-3 py-1 rounded-xl">
+                        Câu {singleQ.questionNumber || bIdx + 1}
+                      </span>
 
-                    {q.needs_manual_image ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
-                        <AlertTriangle className="w-3.5 h-3.5" /> Có đồ thị / Cần dán ảnh
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Đầy đủ nội dung
-                      </span>
-                    )}
+                      {health.isEmpty ? (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">
+                          <AlertTriangle className="w-3.5 h-3.5" /> {health.reason || "Lỗi rỗng nội dung"}
+                        </span>
+                      ) : singleQ.needs_manual_image ? (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                          <AlertTriangle className="w-3.5 h-3.5" /> Cần dán ảnh
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Đầy đủ nội dung
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteQuestion(singleQ.id)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                        title="Xóa câu hỏi này"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
 
-                  {/* Question Text */}
-                  <div className="prose prose-slate prose-sm max-w-none text-slate-800 text-sm font-sans leading-relaxed">
+                  {/* Nội dung câu hỏi đơn */}
+                  <div className="prose prose-slate max-w-none text-slate-900 text-sm sm:text-base font-medium leading-relaxed">
                     <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                      {q.text}
+                      {singleQ.text || "*(Nội dung câu hỏi rỗng)*"}
                     </ReactMarkdown>
                   </div>
 
-                  {/* Paste Area for Images */}
-                  {q.needs_manual_image && (
+                  {/* Dán ảnh nếu có */}
+                  {singleQ.needs_manual_image && (
                     <div
                       tabIndex={0}
-                      onPaste={(e) => handlePaste(e, q.id)}
-                      className="p-8 border-2 border-dashed border-amber-300 bg-amber-50/50 rounded-2xl text-center cursor-pointer hover:bg-amber-100/50 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors my-3"
+                      onPaste={(e) => handlePaste(e, singleQ.id)}
+                      className="p-6 border-2 border-dashed border-amber-300 bg-amber-50/50 rounded-2xl text-center cursor-pointer hover:bg-amber-100/50 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors my-2"
                     >
-                      <ImageIcon className="w-8 h-8 text-amber-500 mx-auto mb-2" />
+                      <ImageIcon className="w-6 h-6 text-amber-500 mx-auto mb-1.5" />
                       <p className="text-xs font-bold text-amber-900 mb-1">
-                        Click vào đây và ấn <kbd className="bg-white px-2 py-0.5 rounded border border-amber-200 font-mono text-[11px] shadow-xs">Ctrl + V</kbd> để dán ảnh đồ thị
+                        Click vào đây và ấn <kbd className="bg-white px-2 py-0.5 rounded border border-amber-200 font-mono text-[11px] shadow-xs">Ctrl + V</kbd> để dán ảnh
                       </p>
-                      <p className="text-[11px] text-amber-700">Dùng Snipping Tool (Win+Shift+S) để cắt riêng hình vẽ rồi dán vào đây.</p>
                     </div>
                   )}
 
-                  {/* Pasted Image Preview */}
-                  {q.imageUrl && (
-                    <div className="my-3 p-3 bg-slate-50 border border-slate-200 rounded-xl inline-block max-w-md">
+                  {singleQ.imageUrl && (
+                    <div className="my-2 p-2 bg-slate-50 border border-slate-200 rounded-xl inline-block max-w-md">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={q.imageUrl} alt="Đồ thị" className="w-full h-auto rounded-lg" />
+                      <img src={singleQ.imageUrl} alt="Đồ thị" className="w-full h-auto rounded-lg" />
                     </div>
                   )}
 
-                  {/* Options List */}
-                  {q.options && q.options.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
-                      {q.options.map((opt, oIdx) => {
-                        const isCorrect = isOptionCorrect(opt, q);
+                  {/* Các phương án A, B, C, D (Cho phép click chọn đáp án đúng thủ công) */}
+                  {singleQ.options && singleQ.options.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                      {singleQ.options.map((opt, oIdx) => {
+                        const isCorrect = isOptionCorrect(opt, singleQ);
                         return (
                           <div
-                            key={`q-${q.id}-opt-${opt.id || oIdx}`}
-                            className={`p-3 border rounded-xl flex items-center gap-2 text-xs transition-all ${
+                            key={`single-q-${singleQ.id}-opt-${opt.id || oIdx}`}
+                            onClick={() => handleSetCorrectAnswer(singleQ.id, opt.id)}
+                            className={`p-3.5 border rounded-2xl flex items-center gap-3 text-xs sm:text-sm transition-all cursor-pointer select-none ${
                               isCorrect
-                                ? "border-emerald-400 bg-emerald-50 ring-1 ring-emerald-200 font-semibold"
-                                : "border-slate-200 bg-slate-50/60 font-normal"
+                                ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200 font-bold"
+                                : "border-slate-200 bg-slate-50/60 hover:bg-slate-100 hover:border-slate-300"
                             }`}
+                            title="Bấm vào đây để chọn làm đáp án đúng"
                           >
-                            <span className={`w-5 h-5 rounded-full font-bold flex items-center justify-center text-[10px] shrink-0 ${
-                              isCorrect ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-600"
+                            <span className={`w-7 h-7 rounded-full font-black flex items-center justify-center text-xs shrink-0 ${
+                              isCorrect ? "bg-emerald-600 text-white shadow-xs" : "bg-slate-200 text-slate-700"
                             }`}>
                               {String.fromCharCode(65 + oIdx)}
                             </span>
-                            <div className={`prose prose-xs max-w-none font-sans ${
-                              isCorrect ? "text-emerald-900 font-semibold" : "text-slate-700"
+                            <div className={`prose prose-xs sm:prose-sm max-w-none font-sans flex-1 ${
+                              isCorrect ? "text-emerald-950 font-bold" : "text-slate-700"
                             }`}>
                               <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
                                 {opt.text}
                               </ReactMarkdown>
                             </div>
                             {isCorrect && (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 ml-auto" />
+                              <Check className="w-5 h-5 text-emerald-600 shrink-0 ml-auto" />
                             )}
                           </div>
                         );
@@ -876,25 +1002,13 @@ export default function AdminImportPage() {
                     </div>
                   )}
 
-                  {/* Fill-in-blank answer key */}
-                  {(!q.options || q.options.length === 0) && q.correctAnswerId && (
-                    <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-300 rounded-xl text-xs">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="font-bold text-emerald-800">Đáp án đúng:</span>
-                      <span className="font-mono font-black text-emerald-700">{q.correctAnswerId}</span>
-                    </div>
-                  )}
-
                   {/* Lời giải chi tiết */}
-                  {q.explanation && (
-                    <div className="mt-3 p-4 bg-blue-50/60 border border-blue-100 rounded-xl font-sans">
-                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-blue-700 mb-1.5">
-                        <span>💡</span>
-                        <span>Lời giải chi tiết:</span>
-                      </div>
-                      <div className="prose prose-slate prose-xs max-w-none text-slate-700 leading-relaxed font-sans">
+                  {singleQ.explanation && (
+                    <div className="p-4 bg-blue-50/60 border border-blue-100 rounded-2xl text-xs sm:text-sm font-sans">
+                      <span className="font-extrabold text-blue-700 block mb-1">💡 Lời giải chi tiết:</span>
+                      <div className="prose prose-slate prose-xs sm:prose-sm max-w-none text-slate-700 leading-relaxed font-sans">
                         <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                          {q.explanation}
+                          {singleQ.explanation}
                         </ReactMarkdown>
                       </div>
                     </div>

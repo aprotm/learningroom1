@@ -67,18 +67,19 @@ export function getQuestionFingerprint(q: BankQuestion): string {
  */
 export function lintQuestion(q: BankQuestion): HealthIssue[] {
   const issues: HealthIssue[] = [];
+  const text = (q.text || "").trim();
 
-  // 1. Kiểm tra rỗng đề bài
-  if (!q.text || q.text.trim().length < 5) {
+  // 1. Kiểm tra rỗng đề bài / thiếu nội dung
+  if (!text || text.length < 5) {
     issues.push({
       type: "EMPTY_CONTENT",
-      message: "Nội dung câu hỏi quá ngắn hoặc bị rỗng",
+      message: "Nội dung câu hỏi bị rỗng hoặc quá ngắn (< 5 ký tự)",
       severity: "error",
     });
   }
 
   // 2. Kiểm tra ký tự lạ / Unicode rác thực sự (\uFFFD hoặc surrogate pairs bị hỏng)
-  if (q.text && (q.text.includes("\uFFFD") || /[\uD800-\uDFFF]/.test(q.text))) {
+  if (text && (text.includes("\uFFFD") || /[\uD800-\uDFFF]/.test(text))) {
     issues.push({
       type: "CORRUPTED_UNICODE",
       message: "Phát hiện ký tự rác Unicode không xác định (\\uFFFD)",
@@ -87,8 +88,8 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
   }
 
   // 3. Kiểm tra công thức LaTeX chưa đóng dấu $ (lẻ dấu $ không escape)
-  if (q.text) {
-    const rawMatches = q.text.match(/(?<!\\)\$/g);
+  if (text) {
+    const rawMatches = text.match(/(?<!\\)\$/g);
     if (rawMatches && rawMatches.length % 2 !== 0) {
       issues.push({
         type: "UNBALANCED_LATEX",
@@ -117,7 +118,7 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
       }
 
       // Kiểm tra đáp án đúng có được thiết lập không
-      if (!q.correctAnswerId) {
+      if (!q.correctAnswerId || q.correctAnswerId.trim() === "") {
         issues.push({
           type: "MISSING_CORRECT_ANSWER",
           message: "Chưa thiết lập đáp án đúng cho câu hỏi này",
@@ -185,7 +186,7 @@ export const questionHealthService = {
       }
     });
 
-    // 2. Kiểm tra lỗi OCR thực sự trên từng câu
+    // 2. Kiểm tra lỗi OCR và rỗng nội dung trên từng câu
     let errorCount = 0;
 
     for (const q of questions) {
@@ -226,11 +227,34 @@ export const questionHealthService = {
   },
 
   /**
+   * Tự động loại bỏ các câu hỏi rỗng hoặc không hợp lệ khỏi Ngân hàng đề
+   */
+  async purgeEmptyQuestions(): Promise<{ purgedCount: number; remainingTotal: number }> {
+    const { questions } = await questionBank.getAllQuestions({ limit: 10000 });
+    let purgedCount = 0;
+
+    for (const q of questions) {
+      const text = (q.text || "").trim();
+      const isTooShort = text.length < 5;
+      const isBrokenMcq = q.type === "multiple-choice" && (!q.options || q.options.length < 2);
+
+      if (isTooShort || isBrokenMcq) {
+        await questionBank.deleteQuestion(q.id);
+        purgedCount++;
+      }
+    }
+
+    const { total } = await questionBank.getAllQuestions({ limit: 1 });
+    return { purgedCount, remainingTotal: total };
+  },
+
+  /**
    * Tự động dọn dẹp và chuẩn hóa toàn bộ Ngân hàng câu hỏi (1-Click Clean)
    */
   async autoCleanAndFixBank(): Promise<{
     fixedAccentsCount: number;
     removedDuplicatesCount: number;
+    purgedEmptyCount: number;
     remainingTotal: number;
   }> {
     const { questions } = await questionBank.getAllQuestions({ limit: 10000 });
@@ -268,7 +292,10 @@ export const questionHealthService = {
       }
     }
 
-    // 2. Phát hiện và loại bỏ các câu trùng lặp (giữ lại bản ghi đầy đủ nhất)
+    // 2. Loại bỏ các câu hỏi rỗng/bị lỗi
+    const { purgedCount } = await this.purgeEmptyQuestions();
+
+    // 3. Phát hiện và loại bỏ các câu trùng lặp (giữ lại bản ghi đầy đủ nhất)
     const { questions: updatedQuestions } = await questionBank.getAllQuestions({ limit: 10000 });
     const fingerprintMap = new Map<string, BankQuestion[]>();
 
@@ -282,15 +309,12 @@ export const questionHealthService = {
 
     for (const [, group] of fingerprintMap.entries()) {
       if (group.length > 1) {
-        // Sắp xếp để chọn ra câu hỏi tốt nhất để giữ lại:
-        // Điểm ưu tiên: Có hình ảnh (+5), Có chùm đọc hiểu (+4), Có lời giải (+3), ID ngắn hơn (+1)
         group.sort((a, b) => {
           let scoreA = (a.imageUrl ? 5 : 0) + (a.isGroup ? 4 : 0) + (a.explanation ? 3 : 0);
           let scoreB = (b.imageUrl ? 5 : 0) + (b.isGroup ? 4 : 0) + (b.explanation ? 3 : 0);
           return scoreB - scoreA;
         });
 
-        // Giữ lại câu đầu tiên (tốt nhất), xóa các câu trùng còn lại
         const toDelete = group.slice(1);
         for (const redundant of toDelete) {
           await questionBank.deleteQuestion(redundant.id);
@@ -304,6 +328,7 @@ export const questionHealthService = {
     return {
       fixedAccentsCount,
       removedDuplicatesCount,
+      purgedEmptyCount: purgedCount,
       remainingTotal: total,
     };
   },

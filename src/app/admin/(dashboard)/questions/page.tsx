@@ -167,15 +167,15 @@ export default function AdminQuestionsPage() {
     }
   };
 
-  // Check correct option matching
+  // Check correct option matching (Strict Exact Match, no substring confusion)
   const isOptionCorrect = (opt: { id: string; text: string }, q: BankQuestion): boolean => {
     if (!q.correctAnswerId) return false;
     const cId = q.correctAnswerId.trim();
     if (opt.id === cId) return true;
     if (opt.id.toLowerCase() === cId.toLowerCase()) return true;
 
-    const optKey = opt.id.replace(/^opt-/, "").toUpperCase();
-    const cKey = cId.replace(/^opt-/, "").toUpperCase();
+    const optKey = opt.id.replace(/^opt-/, "").trim().toUpperCase();
+    const cKey = cId.replace(/^opt-/, "").trim().toUpperCase();
     if (optKey.length === 1 && cKey.length === 1 && optKey === cKey) return true;
 
     const cleanStr = (s: string) =>
@@ -183,15 +183,37 @@ export default function AdminQuestionsPage() {
         .toLowerCase()
         .replace(/\(\d+\)/g, "")
         .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'’“”]/g, "")
+        .replace(/\s+/g, " ")
         .trim();
 
     const normOpt = cleanStr(opt.text);
     const normAns = cleanStr(cId);
-    if (normOpt && normAns && (normOpt === normAns || normOpt.includes(normAns) || normAns.includes(normOpt))) {
+    if (normOpt && normAns && normOpt === normAns) {
       return true;
     }
 
     return false;
+  };
+
+  // Xóa nhanh toàn bộ câu hỏi rỗng
+  const handlePurgeEmpty = async () => {
+    if (!confirm("Bạn có chắc chắn muốn xóa tất cả các câu hỏi bị rỗng hoặc lỗi nội dung?")) return;
+    try {
+      setFixing(true);
+      const res = await fetch("/api/questions/purge-empty", { method: "POST" });
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message || `Đã dọn dẹp ${data.purgedCount} câu rỗng.`);
+        fetchHealthReport();
+        fetchQuestions();
+      } else {
+        alert(data.error || "Không thể dọn dẹp.");
+      }
+    } catch {
+      alert("Lỗi kết nối khi xóa câu hỏi rỗng.");
+    } finally {
+      setFixing(false);
+    }
   };
 
   // Filter questions based on health status
@@ -385,6 +407,17 @@ export default function AdminQuestionsPage() {
             }`}
           >
             ❓ Chưa có đáp án
+          </button>
+
+          <button
+            type="button"
+            disabled={fixing}
+            onClick={handlePurgeEmpty}
+            className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-50"
+            title="Quét và xóa tất cả các câu hỏi rỗng"
+          >
+            <Trash2 className="w-3.5 h-3.5 text-rose-600" />
+            Xóa câu rỗng ({healthReport?.issueBreakdown?.EMPTY_CONTENT ?? 0})
           </button>
 
           <button
