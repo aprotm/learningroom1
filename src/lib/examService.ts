@@ -1,35 +1,29 @@
 import fs from "fs/promises";
 import path from "path";
+import os from "os";
 import { Exam, ExamSummary, ExamCategory } from "@/types/exam";
 
 const EXAMS_DIR = path.join(process.cwd(), "src", "data", "exams");
+const TMP_EXAMS_DIR = path.join(os.tmpdir(), "hsa_exams");
 
-// In-memory cache for fast read operations
+// Global memory cache persistent across serverless invocations in the same container
+const globalCache = (globalThis as any).__examDetailCache || new Map<string, Exam>();
+(globalThis as any).__examDetailCache = globalCache;
+
 let cachedExamSummaries: ExamSummary[] | null = null;
-const examDetailCache = new Map<string, Exam>();
 
-/**
- * Ensures the exams directory exists.
- */
-async function ensureDir() {
+async function ensureDir(dirPath: string) {
   try {
-    await fs.mkdir(EXAMS_DIR, { recursive: true });
-  } catch (error) {
+    await fs.mkdir(dirPath, { recursive: true });
+  } catch {
     // Already exists or ignore
   }
 }
 
-/**
- * Invalidate in-memory caches when exams are created/updated/deleted.
- */
 export function invalidateExamCache() {
   cachedExamSummaries = null;
-  examDetailCache.clear();
 }
 
-/**
- * Calculate summary metadata from an Exam object.
- */
 function createExamSummary(exam: Exam): ExamSummary {
   const totalQuestions = exam.totalQuestions || 
     exam.sections.reduce((acc, s) => acc + (s.questions?.length || 0), 0);
@@ -47,18 +41,15 @@ function createExamSummary(exam: Exam): ExamSummary {
   };
 }
 
-/**
- * Get all available exams as lightweight summaries.
- */
 export async function getAllExams(): Promise<ExamSummary[]> {
   if (cachedExamSummaries && cachedExamSummaries.length > 0) {
     return cachedExamSummaries;
   }
 
-  await ensureDir();
+  await ensureDir(EXAMS_DIR);
 
   try {
-    const files = await fs.readdir(EXAMS_DIR);
+    const files = await fs.readdir(EXAMS_DIR).catch(() => [] as string[]);
     const jsonFiles = files.filter(file => file.endsWith(".json"));
 
     const summaries: ExamSummary[] = [];
@@ -69,7 +60,7 @@ export async function getAllExams(): Promise<ExamSummary[]> {
         const fileContent = await fs.readFile(filePath, "utf-8");
         const exam: Exam = JSON.parse(fileContent);
         
-        examDetailCache.set(exam.id, exam);
+        globalCache.set(exam.id, exam);
         summaries.push(createExamSummary(exam));
       } catch (err) {
         console.error(`Error reading exam file ${file}:`, err);
@@ -92,91 +83,199 @@ export async function getAllExams(): Promise<ExamSummary[]> {
 }
 
 /**
- * Get an exam by its unique ID.
+ * Get an exam by its unique ID with multi-tier fallback (Memory -> Disk -> /tmp -> On-the-fly generation)
  */
 export async function getExamById(id: string): Promise<Exam | null> {
-  if (examDetailCache.has(id)) {
-    return examDetailCache.get(id) || null;
+  const sanitizedId = id.trim().toLowerCase();
+
+  // 1. Check Global Memory Cache
+  if (globalCache.has(sanitizedId)) {
+    return globalCache.get(sanitizedId) || null;
   }
 
-  await ensureDir();
-
+  // 2. Check Static Exam Files in src/data/exams
   try {
-    const files = await fs.readdir(EXAMS_DIR);
-    for (const file of files) {
-      if (!file.endsWith(".json")) continue;
-      const filePath = path.join(EXAMS_DIR, file);
-      const fileContent = await fs.readFile(filePath, "utf-8");
-      const exam: Exam = JSON.parse(fileContent);
-      if (exam.id === id) {
-        examDetailCache.set(exam.id, exam);
-        return exam;
+    const filePath = path.join(EXAMS_DIR, `${sanitizedId}.json`);
+    const fileContent = await fs.readFile(filePath, "utf-8");
+    const exam: Exam = JSON.parse(fileContent);
+    globalCache.set(exam.id, exam);
+    return exam;
+  } catch {
+    // Not found in static files
+  }
+
+  // 3. Check /tmp Directory (For Serverless runtime files)
+  try {
+    const tmpFilePath = path.join(TMP_EXAMS_DIR, `${sanitizedId}.json`);
+    const tmpContent = await fs.readFile(tmpFilePath, "utf-8");
+    const exam: Exam = JSON.parse(tmpContent);
+    globalCache.set(exam.id, exam);
+    return exam;
+  } catch {
+    // Not found in tmp
+  }
+
+  // 4. On-the-fly Dynamic Generation Fallback for Vercel Serverless
+  // If an exam ID looks like a dynamic practice session ID, generate it directly on-the-fly!
+  if (
+    sanitizedId.startsWith("hsa-full-") ||
+    sanitizedId.startsWith("hsa-random-") ||
+    sanitizedId.startsWith("hsa-math-") ||
+    sanitizedId.startsWith("hsa-lit-") ||
+    sanitizedId.startsWith("hsa-eng-") ||
+    sanitizedId.startsWith("hsa-sci-") ||
+    sanitizedId.startsWith("dinh-luong-") ||
+    sanitizedId.startsWith("dinh-tinh-") ||
+    sanitizedId.startsWith("khoa-hoc-")
+  ) {
+    try {
+      const { questionBank } = await import("./questionBankService");
+      
+      let config: any;
+      if (sanitizedId.includes("-en-") || sanitizedId.includes("-english")) {
+        config = {
+          id: sanitizedId,
+          title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Tiếng Anh) #${sanitizedId.slice(-4)}`,
+          category: "full",
+          durationMinutes: 195,
+          maxGroupsPerSection: 2,
+          sections: [
+            { id: "sec-1", title: "Phần 1: Tư duy định lượng (Toán học)", sectionType: "quantitative", count: 50, durationMinutes: 75 },
+            { id: "sec-2", title: "Phần 2: Tư duy định tính (Ngữ văn)", sectionType: "qualitative", count: 50, durationMinutes: 60 },
+            { id: "sec-3", title: "Phần 3 (Tự chọn): Tiếng Anh", sectionType: "english", count: 50, durationMinutes: 60 },
+          ],
+        };
+      } else if (sanitizedId.includes("-nat-") || sanitizedId.includes("-natural")) {
+        config = {
+          id: sanitizedId,
+          title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Vật lý, Hóa học, Sinh học) #${sanitizedId.slice(-4)}`,
+          category: "full",
+          durationMinutes: 195,
+          maxGroupsPerSection: 2,
+          sections: [
+            { id: "sec-1", title: "Phần 1: Tư duy định lượng (Toán học)", sectionType: "quantitative", count: 50, durationMinutes: 75 },
+            { id: "sec-2", title: "Phần 2: Tư duy định tính (Ngữ văn)", sectionType: "qualitative", count: 50, durationMinutes: 60 },
+            { id: "sec-3", title: "Phần 3 (Tự chọn): Vật lý, Hóa học, Sinh học", sectionType: "science", count: 50, durationMinutes: 60 },
+          ],
+        };
+      } else if (sanitizedId.includes("-soc-") || sanitizedId.includes("-social")) {
+        config = {
+          id: sanitizedId,
+          title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Sinh học, Lịch sử, Địa lí) #${sanitizedId.slice(-4)}`,
+          category: "full",
+          durationMinutes: 195,
+          maxGroupsPerSection: 2,
+          sections: [
+            { id: "sec-1", title: "Phần 1: Tư duy định lượng (Toán học)", sectionType: "quantitative", count: 50, durationMinutes: 75 },
+            { id: "sec-2", title: "Phần 2: Tư duy định tính (Ngữ văn)", sectionType: "qualitative", count: 50, durationMinutes: 60 },
+            { id: "sec-3", title: "Phần 3 (Tự chọn): Sinh học, Lịch sử, Địa lí", sectionType: "science", count: 50, durationMinutes: 60 },
+          ],
+        };
+      } else if (sanitizedId.startsWith("hsa-math-") || sanitizedId.startsWith("dinh-luong-")) {
+        config = {
+          id: sanitizedId,
+          title: `Đề Luyện Tư Duy Định Lượng (Toán học) #${sanitizedId.slice(-4)}`,
+          category: "quantitative",
+          durationMinutes: 75,
+          sections: [
+            { id: "sec-1", title: "Tư duy định lượng (Toán học)", sectionType: "quantitative", count: 50, durationMinutes: 75 },
+          ],
+        };
+      } else if (sanitizedId.startsWith("hsa-lit-") || sanitizedId.startsWith("dinh-tinh-")) {
+        config = {
+          id: sanitizedId,
+          title: `Đề Luyện Tư Duy Định Tính (Ngữ văn) #${sanitizedId.slice(-4)}`,
+          category: "qualitative",
+          durationMinutes: 60,
+          sections: [
+            { id: "sec-1", title: "Tư duy định tính (Ngữ văn)", sectionType: "qualitative", count: 50, durationMinutes: 60 },
+          ],
+        };
+      } else if (sanitizedId.startsWith("hsa-eng-")) {
+        config = {
+          id: sanitizedId,
+          title: `Đề Luyện Tiếng Anh HSA #${sanitizedId.slice(-4)}`,
+          category: "english",
+          durationMinutes: 60,
+          sections: [
+            { id: "sec-1", title: "Tiếng Anh", sectionType: "english", count: 50, durationMinutes: 60 },
+          ],
+        };
+      } else {
+        config = {
+          id: sanitizedId,
+          title: `Đề Luyện Khoa Học HSA #${sanitizedId.slice(-4)}`,
+          category: "science",
+          durationMinutes: 60,
+          sections: [
+            { id: "sec-1", title: "Khoa học Tự nhiên & Xã hội", sectionType: "science", count: 50, durationMinutes: 60 },
+          ],
+        };
       }
+
+      const generatedExam = await questionBank.generateAndPublishExam(config);
+      globalCache.set(generatedExam.id, generatedExam);
+      return generatedExam;
+    } catch (e) {
+      console.error("Error dynamically generating exam on fallback:", e);
     }
-  } catch (error) {
-    console.error(`Error loading exam with id ${id}:`, error);
   }
 
   return null;
 }
 
-/**
- * Get exams by category (full, quantitative, qualitative, science, english).
- */
 export async function getExamsByCategory(category?: ExamCategory): Promise<ExamSummary[]> {
   const all = await getAllExams();
   if (!category) return all;
   return all.filter(e => e.category === category);
 }
 
-/**
- * Save or update an exam to file storage.
- */
 export async function saveExam(exam: Exam): Promise<boolean> {
-  await ensureDir();
+  const sanitizedId = exam.id.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "-");
+  exam.id = sanitizedId;
+  exam.totalQuestions = exam.sections.reduce((acc, s) => acc + (s.questions?.length || 0), 0);
+  exam.createdAt = exam.createdAt || new Date().toISOString();
 
+  // Save to Memory Cache
+  globalCache.set(sanitizedId, exam);
+  invalidateExamCache();
+
+  // Try saving to EXAMS_DIR (for local dev)
   try {
-    const sanitizedId = exam.id.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "-");
-    exam.id = sanitizedId;
-    
-    // Auto calculate total questions if missing
-    exam.totalQuestions = exam.sections.reduce((acc, s) => acc + (s.questions?.length || 0), 0);
-    exam.createdAt = exam.createdAt || new Date().toISOString();
-
+    await ensureDir(EXAMS_DIR);
     const fileName = `${sanitizedId}.json`;
     const filePath = path.join(EXAMS_DIR, fileName);
-
     await fs.writeFile(filePath, JSON.stringify(exam, null, 2), "utf-8");
-    invalidateExamCache();
     return true;
   } catch (error) {
-    console.error("Error saving exam:", error);
-    return false;
+    // If read-only filesystem (Vercel Serverless), save to /tmp/hsa_exams
+    try {
+      await ensureDir(TMP_EXAMS_DIR);
+      const tmpPath = path.join(TMP_EXAMS_DIR, `${sanitizedId}.json`);
+      await fs.writeFile(tmpPath, JSON.stringify(exam, null, 2), "utf-8");
+      return true;
+    } catch (tmpErr) {
+      console.warn("Could not write exam to /tmp filesystem, relying on memory cache:", tmpErr);
+      return true;
+    }
   }
 }
 
-/**
- * Delete an exam by ID.
- */
 export async function deleteExam(id: string): Promise<boolean> {
-  await ensureDir();
+  globalCache.delete(id);
+  invalidateExamCache();
 
   try {
-    const files = await fs.readdir(EXAMS_DIR);
-    for (const file of files) {
-      if (!file.endsWith(".json")) continue;
-      const filePath = path.join(EXAMS_DIR, file);
-      const fileContent = await fs.readFile(filePath, "utf-8");
-      const exam: Exam = JSON.parse(fileContent);
-      if (exam.id === id) {
-        await fs.unlink(filePath);
-        invalidateExamCache();
-        return true;
-      }
+    const filePath = path.join(EXAMS_DIR, `${id}.json`);
+    await fs.unlink(filePath);
+    return true;
+  } catch {
+    try {
+      const tmpPath = path.join(TMP_EXAMS_DIR, `${id}.json`);
+      await fs.unlink(tmpPath);
+      return true;
+    } catch {
+      return false;
     }
-    return false;
-  } catch (error) {
-    console.error(`Error deleting exam ${id}:`, error);
-    return false;
   }
 }

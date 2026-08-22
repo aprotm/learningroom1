@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
@@ -31,23 +31,53 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 }: QuestionRendererProps) {
   const isCorrect = selectedAnswerId === question.correctAnswerId;
 
+  // Local state for fill-in-the-blank input to eliminate typing lag
+  const [localInput, setLocalInput] = useState(selectedAnswerId || "");
+
+  useEffect(() => {
+    setLocalInput(selectedAnswerId || "");
+  }, [selectedAnswerId]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value;
+    setLocalInput(val);
+    onAnswerSelect(question.id, val);
+  };
+
+  // Memoize Question Text Markdown parsing (Zero Delay)
+  const renderedQuestionText = useMemo(() => (
+    <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
+      {question.text}
+    </ReactMarkdown>
+  ), [question.text]);
+
+  // Memoize Explanation Markdown parsing
+  const renderedExplanation = useMemo(() => {
+    if (!question.explanation) return null;
+    return (
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
+        {question.explanation}
+      </ReactMarkdown>
+    );
+  }, [question.explanation]);
+
   return (
     <div 
       id={`question-item-${question.id}`}
-      className={`relative z-10 p-6 sm:p-7 rounded-2xl border transition-all duration-200 bg-white ${
+      className={`relative z-10 p-5 sm:p-6 rounded-2xl border transition-all duration-150 bg-white ${
         isFlagged 
-          ? 'border-amber-400 ring-2 ring-amber-100 bg-amber-50/20 shadow-sm' 
+          ? 'border-amber-400 ring-2 ring-amber-100 bg-amber-50/20 shadow-xs' 
           : isActive
-          ? 'border-blue-500 ring-2 ring-blue-100 shadow-md'
-          : 'border-slate-200/90 shadow-sm hover:border-slate-300'
+          ? 'border-blue-500 ring-2 ring-blue-100 shadow-sm'
+          : 'border-slate-200 shadow-2xs hover:border-slate-300'
       }`}
     >
       {/* Header Bar của từng câu: Câu số + Flag button */}
-      <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-        <div className="flex items-center gap-2.5">
-          <span className={`inline-flex items-center justify-center font-black px-3.5 py-1.5 rounded-xl text-xs ${
+      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+        <div className="flex items-center gap-2">
+          <span className={`inline-flex items-center justify-center font-black px-3 py-1 rounded-lg text-xs ${
             isActive 
-              ? 'bg-blue-600 text-white shadow-xs' 
+              ? 'bg-blue-600 text-white' 
               : 'bg-slate-100 text-slate-800'
           }`}>
             Câu {question.questionNumber}
@@ -66,7 +96,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             onClick={() => onToggleFlag(question.id)}
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
               isFlagged 
-                ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' 
+                ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' 
                 : 'bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700'
             }`}
             title="Đánh dấu câu hỏi để xem lại sau (Phím tắt: F)"
@@ -78,15 +108,13 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       </div>
 
       {/* Nội dung câu hỏi (Markdown + LaTeX) */}
-      <div className="prose prose-slate max-w-none text-slate-900 leading-relaxed text-[15px] sm:text-base mb-6 font-medium">
-        <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-          {question.text}
-        </ReactMarkdown>
+      <div className="prose prose-slate max-w-none text-slate-900 leading-relaxed text-[15px] sm:text-base mb-5 font-medium">
+        {renderedQuestionText}
       </div>
 
       {/* Hình ảnh minh họa / đồ thị đính kèm nếu có */}
       {question.imageUrl && (
-        <div className="mb-6 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 p-2 max-w-md">
+        <div className="mb-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 p-2 max-w-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img 
             src={question.imageUrl} 
@@ -98,15 +126,15 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
       {/* Lựa chọn trắc nghiệm A, B, C, D */}
       {question.options && question.options.length > 0 && (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {question.options.map((option, idx) => {
             const isSelected = selectedAnswerId === option.id;
             const isCorrectOption = option.id === question.correctAnswerId;
             const optionLabel = String.fromCharCode(65 + idx); // A, B, C, D
 
-            let borderClass = "border-slate-200 hover:border-blue-300 hover:bg-slate-50/80";
+            let borderClass = "border-slate-200 hover:border-blue-400 hover:bg-slate-50/80";
             let bgClass = "bg-white";
-            let circleClass = "border-slate-300 text-slate-600 bg-slate-50";
+            let circleClass = "border-slate-300 text-slate-700 bg-slate-50";
 
             if (isSelected) {
               borderClass = "border-blue-600 ring-2 ring-blue-100";
@@ -139,7 +167,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                     onAnswerSelect(question.id, option.id);
                   }
                 }}
-                className={`flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border transition-all cursor-pointer select-none text-sm leading-snug ${borderClass} ${bgClass}`}
+                className={`flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border transition-all duration-100 active:scale-[0.995] cursor-pointer select-none text-sm leading-snug ${borderClass} ${bgClass}`}
               >
                 {/* Option Circle (A, B, C, D) */}
                 <div className={`w-7 h-7 rounded-full border flex items-center justify-center font-bold text-xs shrink-0 transition-colors ${circleClass}`}>
@@ -173,8 +201,8 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
           <input
             type="text"
             disabled={showResult}
-            value={selectedAnswerId || ""}
-            onChange={(e) => onAnswerSelect(question.id, e.target.value)}
+            value={localInput}
+            onChange={handleInputChange}
             placeholder="Ví dụ: 12.5 hoặc -2"
             className={`w-full px-4 py-2.5 rounded-lg border text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${
               showResult
@@ -198,15 +226,13 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
       {/* Phần Lời giải chi tiết (Khi xem lại bài thi - Review Mode) */}
       {showResult && question.explanation && (
-        <div className="mt-6 p-5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs sm:text-sm">
-          <div className="flex items-center gap-1.5 font-bold text-blue-900 mb-2">
+        <div className="mt-5 p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-xs sm:text-sm">
+          <div className="flex items-center gap-1.5 font-bold text-blue-900 mb-1.5">
             <HelpCircle className="w-4 h-4 text-blue-600" />
             <span>Lời giải chi tiết:</span>
           </div>
           <div className="prose prose-blue prose-sm max-w-none text-slate-700 leading-relaxed">
-            <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-              {question.explanation}
-            </ReactMarkdown>
+            {renderedExplanation}
           </div>
         </div>
       )}

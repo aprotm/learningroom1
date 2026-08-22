@@ -5,13 +5,13 @@ import { ExamGenerationConfig } from "@/types/questionBank";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const mode = body.mode || "full-english"; // 'full-english' | 'full-science' | 'quantitative' | 'qualitative' | 'english' | 'science'
+    const mode = body.mode || "full-group-1"; // 'full-group-1' | 'full-group-2' | 'full-group-3' | 'quantitative' | 'qualitative' | 'english' | 'science'
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
 
     let config: ExamGenerationConfig;
 
-    if (mode === "full-english") {
-      // Đề chuẩn HSA 2025/2026: Toán (50 câu) + Văn (50 câu) + Tiếng Anh (50 câu) = 150 câu / 195 phút
+    if (mode === "full-group-1" || mode === "full-english") {
+      // Nhóm 1: Tiếng Anh (50 câu)
       config = {
         id: `hsa-full-en-${randomSuffix}`,
         title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Tiếng Anh) #${randomSuffix}`,
@@ -45,11 +45,11 @@ export async function POST(req: NextRequest) {
           },
         ],
       };
-    } else if (mode === "full-science") {
-      // Đề chuẩn HSA: Toán (50 câu) + Văn (50 câu) + Khoa học (50 câu) = 150 câu / 195 phút
+    } else if (mode === "full-group-2" || mode === "full-science" || mode === "full-natural") {
+      // Nhóm 2: Vật lý, Hóa học, Sinh học (50 câu)
       config = {
-        id: `hsa-full-sci-${randomSuffix}`,
-        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Khoa học) #${randomSuffix}`,
+        id: `hsa-full-nat-${randomSuffix}`,
+        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Vật lý, Hóa học, Sinh học) #${randomSuffix}`,
         category: "full",
         durationMinutes: 195,
         maxGroupsPerSection: 2,
@@ -72,7 +72,42 @@ export async function POST(req: NextRequest) {
           },
           {
             id: "sec-3",
-            title: "Phần 3 (Tự chọn): Khoa học Tự nhiên & Xã hội",
+            title: "Phần 3 (Tự chọn): Vật lý, Hóa học, Sinh học",
+            sectionType: "science",
+            count: 50,
+            durationMinutes: 60,
+            maxGroups: 2,
+          },
+        ],
+      };
+    } else if (mode === "full-group-3" || mode === "full-social") {
+      // Nhóm 3: Sinh học, Lịch sử, Địa lí (50 câu)
+      config = {
+        id: `hsa-full-soc-${randomSuffix}`,
+        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Sinh học, Lịch sử, Địa lí) #${randomSuffix}`,
+        category: "full",
+        durationMinutes: 195,
+        maxGroupsPerSection: 2,
+        sections: [
+          {
+            id: "sec-1",
+            title: "Phần 1: Tư duy định lượng (Toán học)",
+            sectionType: "quantitative",
+            count: 50,
+            durationMinutes: 75,
+            maxGroups: 1,
+          },
+          {
+            id: "sec-2",
+            title: "Phần 2: Tư duy định tính (Ngữ văn - Ngôn ngữ)",
+            sectionType: "qualitative",
+            count: 50,
+            durationMinutes: 60,
+            maxGroups: 2,
+          },
+          {
+            id: "sec-3",
+            title: "Phần 3 (Tự chọn): Sinh học, Lịch sử, Địa lí",
             sectionType: "science",
             count: 50,
             durationMinutes: 60,

@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import { getExamById } from "@/lib/examService";
 import { ExamEngine } from "@/components/exam/ExamEngine";
 
-export const revalidate = 0; // Dynamic route for each exam
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0; // Dynamic server rendering for all exam IDs on Vercel
 
 export default async function ExamPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

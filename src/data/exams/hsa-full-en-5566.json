@@ -1,0 +1,2876 @@
+{
+  "id": "hsa-full-en-5566",
+  "title": "Đề Thi ĐGNL Chuẩn HSA (Phần 3: Tiếng Anh) #5566",
+  "description": "Đề thi được sinh tự động từ Ngân Hàng Câu Hỏi Tập Trung HSA (116 câu hỏi, tối đa 2-3 chùm câu hỏi/phần).",
+  "category": "full",
+  "durationMinutes": 195,
+  "totalQuestions": 116,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học)",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "bq-math-De_0002-253337",
+          "questionNumber": 1,
+          "text": "Bất phương trình $3x^2(yx+1)>0$ tương đương với bất phương trình nào sau đây?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$4x^2y^2>0$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$x^2y^2>0$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$5x^2y^2>0$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$5x^2y^1>0$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "$3x^2(yx+1)>0 \\Leftrightarrow 3x-2y+2x-2>0 \\Leftrightarrow 5x-2y-2>0$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-239809",
+          "questionNumber": 2,
+          "text": "Trong không gian $Oxyz$ cho hai đường thẳng $d_1 : \\dfrac{x + 1}{1} = \\dfrac{y + 2}{2} = \\dfrac{z}{1}$; $d_2 : \\dfrac{x - 2}{2} = \\dfrac{y - 1}{1} = \\dfrac{z - 1}{1}$ và mặt phẳng $(P) : x + y - 2z + 5 = 0$. Phương trình đường thẳng $d$ song song với mặt phẳng $(P)$ và cắt $d_1, \\d_2$ lần lượt tại $A$ và $B$ sao cho $AB = 3\\sqrt{3}$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{x - 1}{1} = \\dfrac{y - 2}{1} = \\dfrac{z - 2}{1}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\dfrac{x - 1}{1} = \\dfrac{y - 2}{1} = \\dfrac{z + 2}{1}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\dfrac{x - 1}{1} = \\dfrac{y + 2}{1} = \\dfrac{z - 2}{1}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\dfrac{x + 1}{1} = \\dfrac{y - 2}{1} = \\dfrac{z - 2}{1}$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Ta có vecto pháp tuyến của mp $(P)$ là $\\vec{n} = (1; 1; -2)$; $A \\in d_1 \\Rightarrow A(-1 + t; -2 + 2t; t)$; $B \\in d_2 \\Rightarrow B(2 + 2s; 1 + s; 1 + s)$.\nDo $\\vec{AB} = (3 + 2s - t; 3 + s - 2t; 1 + s - t)$.\nVì $AB // (P) \\Rightarrow \\vec{AB}.\\vec{n} = 0 \\Leftrightarrow (3 + 2s - t) + (3 + s - 2t) - 2(1 + s - t) = 0 \\Leftrightarrow s = t - 4$.\nSuy ra $\\vec{AB} = (t - 5; -t - 1; -3)$.\nMặt khác $AB = 3\\sqrt{3} \\Leftrightarrow (t - 5)^2 + (-t - 1)^2 + 9 = 27 \\Leftrightarrow 2t^2 - 8t + 8 = 0 \\Leftrightarrow t = 2 \\Rightarrow s = -2$.\nKhi đó $\\vec{AB} = (-3; -3; -3) = -3(1; 1; 1)$.\nVậy đường thẳng $d$ đi qua điểm $A(1; 2; 2)$ và nhận $\\vec{u} = (1; 1; 1)$ làm vec tơ chỉ phương có phương trình $\\dfrac{x - 1}{1} = \\dfrac{y - 2}{1} = \\dfrac{z - 2}{1}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-1004107",
+          "questionNumber": 3,
+          "text": "Dựa vào thông tin dưới đây để trả lời các câu 48-50. Biểu đồ dưới đây cho biết chi phí và doanh thu của 5 công ty con của một tập đoàn đa quốc gia vào năm 2023. Đơn vị: Triệu USD Công ty con nào có tỉ lệ phần trăm lợi nhuận cao nhất?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "N."
+            },
+            {
+              "id": "opt-B",
+              "text": "P."
+            },
+            {
+              "id": "opt-C",
+              "text": "Q."
+            },
+            {
+              "id": "opt-D",
+              "text": "R."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Chi phí và doanh thu của các công ty con được thống kê trên bảng. Ta tính tỉ lệ phần trăm lợi nhuận của từng công ty: $M: \\frac{35 - 45}{45} . 100\\% \\approx -22,22\\%$; $N: \\frac{50 - 40}{40} . 100\\% \\approx 25\\%$; $P: \\frac{40 - 45}{45} . 100\\% \\approx -11,11\\%$; $Q: \\frac{40 - 30}{30} . 100\\% \\approx 33,33\\%$; $R: \\frac{50 - 45}{45} . 100\\% \\approx 11,11\\%$. Vậy công ty Q có tỉ lệ phần trăm lợi nhuận cao nhất.\n\n![Hình minh họa lời giải](/exams/De_0001/Images/fig_539d26ee.png)\n\n\n![Hình minh họa lời giải](/exams/De_0001/Images/fig_a1d54f44.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-303377",
+          "questionNumber": 4,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y = \\frac{1}{3}x^3 - (2m + 1)x^2 - mx - 4$ luôn đồng biến với mọi $x$ thuộc $\\mathbb{R}$?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-239305",
+          "questionNumber": 5,
+          "text": "Cho phương trình $\\dfrac{2\\sin x + \\cos x + 1}{\\sin x - 2\\cos x + 3} = m (*)$. Tổng các giá trị nguyên của $m$ để phương trình $(*)$ có nghiệm là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$3$"
+            },
+            {
+              "id": "opt-B",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-C",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-D",
+              "text": "$5$"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Ta có $\\sin x - 2\\cos x + 3 = 0$ vô nghiệm nên<br>$PT \\Leftrightarrow 2\\sin x + \\cos x + 1 = m(\\sin x - 2\\cos x + 3)$<br>$\\Leftrightarrow (2 - m)\\sin x + (1 + 2m)\\cos x = 3m - 1$<br>Vậy để phương trình có nghiệm thì $(2 - m)^2 + (1 + 2m)^2 \\ge (3m - 1)^2 \\Leftrightarrow -\\dfrac{1}{2} \\le m \\le 2$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-295651",
+          "questionNumber": 6,
+          "text": "Hệ số của $x^{10}$ trong khai triển $(1 + x + x^2 + x^3)^5$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "101",
+          "explanation": "Theo khai triển nhị thức Newton, ta có $(1 + x + x^2 + x^3)^5 = (1+x)^5(1+x^2)^5 = \\sum_{k=0}^{5} C_5^k x^k \\cdot \\sum_{l=0}^{5} C_5^l (x^2)^l = \\sum_{k=0}^{5} C_5^k \\cdot \\sum_{l=0}^{5} C_5^l x^{k+2l}$. Số hạng chứa $x^{10}$ trong khai triển tương ứng với $k + 2l = 10 \\Leftrightarrow k = 10 - 2l$. Kết hợp với điều kiện ta có hệ $\\begin{cases} k + 2l = 10 \\\\ 0 \\le k \\le 5, 0 \\le l \\le 5 \\\\ k, l \\in \\mathbb{N} \\end{cases} \\Leftrightarrow (k; l) = \\{(0; 5), (2; 4), (4; 3)\\}$. Vậy hệ số cần tìm là $C_5^0 \\cdot C_5^5 + C_5^2 \\cdot C_5^4 + C_5^4 \\cdot C_5^3 = 101$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-41",
+          "questionNumber": 7,
+          "text": "Cho hình vẽ minh họa một góc tường gạch. Các mặt phẳng $(P_1), (P_2), (P_3)$ lần lượt là các mặt của bức tường, giả sử $(P_1)$ có vectơ pháp tuyến $\\vec{n}_1 = (1; -1; -1)$, $(P_2)$ có vectơ pháp tuyến $\\vec{n}_2 = (2; 1; 1)$, $(P_3)$ có vectơ pháp tuyến $\\vec{n}_3 = (a; b; 1)$. Biết rằng mặt phẳng $(P_3)$ vuông góc với cả hai mặt phẳng $(P_1)$ và $(P_2)$. Tính tổng $S = a + b$.\n\n![Hình minh họa đề bài](/exams/De_0001/Images/fig_2313633e.png)",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "-1",
+          "explanation": "Ta có: $\\vec{n}_1 \\cdot \\vec{n}_2 = 1 \\cdot 2 - 1 \\cdot 1 - 1 \\cdot 1 = 0 \\Rightarrow \\vec{n}_1 \\perp \\vec{n}_2 \\Leftrightarrow (P_1) \\perp (P_2)$ do đó mặt trên và mặt bên của bức tường đã đảm bảo vuông góc với nhau.\\nBài toán quy về tìm điều kiện để $(P_3) \\perp (P_1)$ đồng thời $(P_3) \\perp (P_2)$\\n$\\Leftrightarrow \\begin{cases} \\vec{n}_3 \\cdot \\vec{n}_1 = 0 \\\\ \\vec{n}_3 \\cdot \\vec{n}_2 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} a - b - 1 = 0 \\\\ 2a + b + 1 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} a = 0 \\\\ b = -1 \\end{cases} \\Rightarrow S = a + b = -1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-240112",
+          "questionNumber": 8,
+          "text": "Cho hàm số $y = f(x) = \\begin{cases} \\frac{|2x^2-7x+6|}{x-2} & \\text{khi } x < 2 \\\\ a + \\frac{1-x}{2+x} & \\text{khi } x \\ge 2 \\end{cases}$. Biết $a$ là giá trị để hàm số $f(x)$ liên tục tại $x_0 = 2$. Tìm số nghiệm nguyên của bất phương trình $-x^2 + ax + \\frac{7}{4} > 0$.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "1",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-241526",
+          "questionNumber": 9,
+          "text": "Tập nghiệm của bất phương trình $9^x - 2(x + 5) \\cdot 3^x + 9(2x + 1) \\geq 0$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$[0; 1] \\cup [2; +\\infty)$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$(-\\infty; 1] \\cup [2; +\\infty)$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$[1; 2]$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$(-\\infty; 0] \\cup [2; +\\infty)$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Cách 1. Đặt $3^x = t, t > 0$.\\\\ Xét phương trình: $t^2 - 2(x + 5)t + 9(2x + 1) = 0$ (1).\\\\ Ta có $\\Delta' = (x + 5)^2 - 9(2x + 1) = x^2 - 8x + 16 = (x - 4)^2$ nên phương trình (1) luôn có nghiệm.\\\\ Nếu $x = 4 \\Rightarrow \\Delta' = 0$ thì phương trình (1) có nghiệm kép $t = x + 5$.\\\\ Do đó bất phương trình đã cho trở thành $3^x \\geq x + 5$ (luôn đúng khi $x = 4$).\\\\ Nếu $x \\neq 4 \\Rightarrow \\Delta' > 0$ thì phương trình (1) có hai nghiệm phân biệt $\\begin{cases} t = 2x + 1 \\\\ t = 9 \\end{cases}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-241093",
+          "questionNumber": 10,
+          "text": "Xét các số thực $x, y$ thỏa mãn $5^{(x+y)^2} + 25^{xy} \\left(x^2 + y^2 - 1 - xy\\right) - 5^{3xy+1} = 0$. Gọi $m, M$ lần lượt là giá trị nhỏ nhất, giá trị lớn nhất của biểu thức $P = x^4 + y^4 - x^2y^2$. Khi đó $3m + 2M$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$3m + 2M = 1$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$3m + 2M = \\frac{7}{3}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$3m + 2M = \\frac{10}{3}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$3m + 2M = -1$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Ta có: $5^{(x+y)^2} + 25^{xy}\\left(x^2+y^2-1-xy\\right) - 5^{3xy+1} = 0 \\Leftrightarrow 5^{(x+y)^2-2xy} - 5^{3xy+1} = -\\left(x^2+y^2\\right) + (xy+1)$<br/>$\\Leftrightarrow 5^{x^2+y^2} + x^2+y^2 = 5^{xy+1} + (xy+1)$ (1).<br/>Xét hàm số $y = 5^t + t$ trên $[0; +\\infty)$ có $y' = 5^t.\\ln 5 + 1 > 0, \\forall t \\in [0; +\\infty)$.<br/>Phương trình (1) $\\Leftrightarrow x^2+y^2 = xy+1 \\Leftrightarrow 2xy \\le xy+1 = (x+y)^2 - 2xy \\Leftrightarrow -\\frac{1}{3} \\le xy \\le 1$.<br/>Ta có: $P = \\left(x^2+y^2\\right)^2 - 3x^2y^2 = (xy+1)^2 - 3x^2y^2 = -2(xy)^2 + 2xy + 1$.<br/>Xét hàm số $y = -2t^2 + 2t + 1$ trên $\\left[-\\frac{1}{3}; 1\\right]$ có $y' = -4t + 2 = 0 \\Leftrightarrow t = \\frac{1}{2} \\in \\left(-\\frac{1}{3}; 1\\right)$.<br/>Ta có: $y\\left(-\\frac{1}{3}\\right) = \\frac{1}{9}, y\\left(\\frac{1}{2}\\right) = \\frac{3}{2}, y(1) = 1$ suy ra $m = \\frac{1}{9}$ và $M = \\frac{3}{2}$.<br/>Vậy $3m + 2M = 3.\\frac{1}{9} + 2.\\frac{3}{2} = \\frac{10}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-289945",
+          "questionNumber": 11,
+          "text": "Cho hình lập phương $ABCD.A'B'C'D'$. Gọi $M$ là trung điểm của $B'C'$. Số đo góc giữa hai đường thẳng $AM$ và $BC'$ bằng bao nhiêu độ?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "45",
+          "explanation": "Giả sử độ dài cạnh hình lập phương là $a$.\nTa có: $BC' \\parallel AD' \\Rightarrow (BC', AM) = (AD', AM) = \\widehat{D'AM}$.\nXét tam giác $AD'M$ ta có: $AD' = a\\sqrt{2}$, $MD' = \\frac{a\\sqrt{5}}{2}$, $AM = \\frac{3a}{2}$.\n$\\Rightarrow \\cos \\widehat{D'AM} = \\frac{\\left(\\frac{3a}{2}\\right)^2 + (a\\sqrt{2})^2 - \\left(\\frac{a\\sqrt{5}}{2}\\right)^2}{2 \\cdot a\\sqrt{2} \\cdot \\frac{3a}{2}} = \\frac{\\sqrt{2}}{2}$.\n$\\Rightarrow \\widehat{D'AM} = 45^\\circ$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-272578",
+          "questionNumber": 12,
+          "text": "Cho lăng trụ đứng tam giác có diện tích đáy bằng diện tích các mặt bên và bằng $16\\sqrt{3}$. Thể tích của lăng trụ đó bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$16\\sqrt{3}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$96$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$32\\sqrt{3}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$48\\sqrt{2}$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Ta có diện tích các mặt bên là $ax=bx=cx=16\\sqrt{3}$.\nVậy đáy là tam giác đều cạnh $\\frac{16\\sqrt{3}}{x}$.\nTa có $S_{ABC}=16\\sqrt{3}=\\frac{\\sqrt{3}}{4}\\left(\\frac{16\\sqrt{3}}{x}\\right)^2 \\Leftrightarrow x^2=12 \\Leftrightarrow x=2\\sqrt{3}$.\nVậy $V=2\\sqrt{3}.16\\sqrt{3}=96$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-300351",
+          "questionNumber": 13,
+          "text": "Một phần mềm 3D mô phỏng quá trình xây dựng một ngôi nhà đang thực hiện bước xây gạch thành bức tường như hình vẽ. Mặt trên của bức tường có phương trình $(P_1): x - y - z - 3 = 0$, mặt bên của bức tường có phương trình $(P_2): 2x + y + z = 0$, mặt trước của bức tường có phương trình $(P_3): ax + by + z + 2 = 0$. Giá trị của biểu thức $S = a + b$ bằng bao nhiêu để bức tường đảm bảo tính vuông vắn thẩm mỹ?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "![Hình minh họa lời giải](/exams/De_0001/Images/fig_dbaf3d01.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-268652",
+          "questionNumber": 14,
+          "text": "Tìm tất cả các giá trị của tham số $m$ để hàm số $y = \\dfrac{1}{m \\log_3^2 x - 4\\log_3 x + m + 3}$ xác định trên khoảng $(0; +\\infty)$.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-296293",
+          "questionNumber": 15,
+          "text": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 5]$ và có đồ thị như hình vẽ gồm một phần parabol và một phần đường thẳng. Biết $F$ là nguyên hàm của $f$ thỏa mãn $F(-2) = 2$. Giá trị của $F(3) + F(5)$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-290678",
+          "questionNumber": 16,
+          "text": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R}$ và có đạo hàm $f'(x) = x(x^2 - 1) + 2$. Hàm số $g(x) = f(x) - 2x$ có bao nhiêu điểm cực tiểu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "2",
+          "explanation": "Ta có: $g'(x) = f'(x) - 2 = x(x^2 - 1) + 2 - 2 = x(x^2 - 1)$ $\\Leftrightarrow \\begin{cases} x = 0 \\\\ x = 1 \\\\ x = -1 \\end{cases}$ Bảng biến thiên của hàm số $g(x)$: Từ bảng biến thiên ta thấy hàm số $g(x) = f(x) - 2x$ có 2 điểm cực tiểu.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-1004109",
+          "questionNumber": 17,
+          "text": "Dựa vào thông tin dưới đây để trả lời các câu 48-50. Biểu đồ dưới đây cho biết chi phí và doanh thu của 5 công ty con của một tập đoàn đa quốc gia vào năm 2023. Đơn vị: Triệu USD Biết rằng chi phí của công ty R năm 2023 đã tăng $20\\%$ so với năm 2022 và công ty đã thu được $10\\%$ lợi nhuận vào năm 2022. Doanh thu của công ty R trong năm 2022 là bao nhiêu triệu USD?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "35, 75 triệu USD."
+            },
+            {
+              "id": "opt-B",
+              "text": "37, 25 triệu USD."
+            },
+            {
+              "id": "opt-C",
+              "text": "38, 5 triệu USD."
+            },
+            {
+              "id": "opt-D",
+              "text": "41, 25 triệu USD."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Chi phí của công ty R năm 2023 là $45$ triệu USD. Chi phí năm 2022 của công ty R là: $45 : (1 + 0,2) = 37,5$ triệu USD. Doanh thu của công ty R năm 2022 là: $37,5 + 37,5 . 10\\% = 41,25$ triệu USD.\n\n![Hình minh họa lời giải](/exams/De_0001/Images/fig_212f29da.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-240960",
+          "questionNumber": 18,
+          "text": "Một con châu chấu nhảy từ gốc tọa độ $O(0;0)$ đến điểm $A(9;0)$ dọc theo trục $Ox$ của hệ trục tọa độ $Oxy$. Con châu chấu có bao nhiêu cách nhảy để đến điểm $A$ biết mỗi lần nó có thể nhảy 1 bước hoặc 2 bước (1 bước có độ dài 1 đơn vị).",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$47$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$51$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$55$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$54$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Gọi $x, y$ lần lượt là số lần nhảy 1 bước và 2 bước của con châu chấu. Ta có $x + 2y = 9$. Do $x, y \\in \\mathbb{N}$ nên ta có các bộ số $(x;y)$ như sau: $\\{(9;0); (7;1); (5;2); (3;3); (1;4)\\}$. Với mỗi cặp $(x;y)$ thỏa mãn số cách con châu chấu về đến đích là $C_{x+y}^x$. Vậy ta có $C_9^9 + C_8^7 + C_7^5 + C_6^3 + C_5^1 = 55$ cách.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-257880",
+          "questionNumber": 19,
+          "text": "Trường THPT Kim Bôi, khi muốn tổ chức kiểm tra học kì II cho học sinh. Người ta muốn chọn $6$ môn trong $9$ môn: Toán học, Ngữ Văn, Tiếng Anh, Vật lí, Hoá học, Sinh học, Lịch sử, Địa lí, Giáo dục công dân, để tổ chức thi trong $3$ ngày liên tiếp. Mỗi ngày thi hai môn trong hai buổi sáng, chiều. Có bao nhiêu cách xếp lịch thi nếu trong $6$ môn, bắt buộc phải có môn Toán?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$6721$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$6720$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$40321$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$40320$."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Vì bắt buộc phải có môn Toán nên có $C_8^5$ cách chọn thêm $5$ môn thi nữa.\nSau đó xếp $6$ môn vào $6$ buổi có $6!$ cách xếp.\nTheo quy tắc nhân ta có: $C_8^5 \\cdot 6! = 40320$ (cách xếp).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-255320",
+          "questionNumber": 20,
+          "text": "Làm tròn số $23547, 5261$ đến hàng phần chục.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$23550$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$23547, 53$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$23547, 52$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$23547, 5$."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Làm tròn số $23547, 5261$ đến hàng phần chục ta được $23547, 5$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-240165",
+          "questionNumber": 21,
+          "text": "Có bao nhiêu giá trị nguyên của $m$ để hàm số $y = \\frac{mx + 4}{x + m}$ nghịch biến trên khoảng $(-1; 1)$ ?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$2$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$5$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$4$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$0$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tập xác định: $D = \\mathbb{R} \\setminus \\{-m\\}$.\nTa có: $y' = \\frac{m^2 - 4}{(x + m)^2}$.\nHàm số nghịch biến biến trên khoảng $(-1; 1) \\Leftrightarrow \\begin{cases} m^2 - 4 < 0 \\\\ -m \\ge 1 \\\\ -m \\le -1 \\end{cases} \\Leftrightarrow \\begin{cases} -2 < m < 2 \\\\ m \\le -1 \\\\ m \\ge 1 \\end{cases} \\Leftrightarrow \\begin{bmatrix} -2 < m \\le -1 \\\\ 1 \\le m < 2 \\end{bmatrix}$.\nVì $m$ nguyên nên $m \\in \\{-1; 1\\}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-324252",
+          "questionNumber": 22,
+          "text": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$. Hàm số $y = f'(x)$ có bảng biến thiên như hình vẽ dưới. Số điểm cực trị của hàm số $g(x) = f(2x) - x$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "3",
+          "explanation": "Ta có $g'(x) = 2f'(2x) - 1 = 0 \\Rightarrow f'(2x) = \\dfrac{1}{2}$. Đặt $2x = t \\Rightarrow f'(t) = \\dfrac{1}{2}$, quan sát bảng biến thiên ta thấy $f'(t) = \\dfrac{1}{2} \\Leftrightarrow \\left[\\begin{matrix} t = a \\, (a < -1) \\\\ t = b \\, (-1 < b < 1) \\\\ t = c \\, (c > 1) \\end{matrix}\\right.$. Suy ra phương trình $g'(x) = 0$ có ba nghiệm phân biệt $\\Rightarrow$ Số điểm cực trị của hàm số $g(x) = f(2x) - x$ là 3.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-240580",
+          "questionNumber": 23,
+          "text": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và thỏa mãn điều kiện $x^6[f'(x)]^3 + 27[f(x) - 1]^4 = 0, \\forall x \\in \\mathbb{R}$ và $f(1) = 0$. Giá trị của $f(2)$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "-1."
+            },
+            {
+              "id": "opt-B",
+              "text": "1."
+            },
+            {
+              "id": "opt-C",
+              "text": "7."
+            },
+            {
+              "id": "opt-D",
+              "text": "-7."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Ta có $x^6[f'(x)]^3 + 27[f(x) - 1]^4 = 0 \\Leftrightarrow \\frac{f'(x)}{-3(\\sqrt[3]{f(x) - 1})^4} = \\frac{1}{x^2} \\Leftrightarrow \\left[\\frac{1}{\\sqrt[3]{f(x) - 1}}\\right]' = \\frac{1}{x^2}$. \\\nDo đó $\\int \\left[\\frac{1}{\\sqrt[3]{f(x) - 1}}\\right]' dx = \\int \\frac{1}{x^2} dx = -\\frac{1}{x} + C$. Suy ra $\\frac{1}{\\sqrt[3]{f(x) - 1}} = -\\frac{1}{x} + C$. \\\nCó $f(1) = 0 \\Rightarrow C = 0$. Do đó $f(x) = 1 - x^3$. \\\nKhi đó $f(2) = -7$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-260773",
+          "questionNumber": 24,
+          "text": "Tìm hệ bất phương trình $\\begin{cases} ax + by > 4 \\\\ 2ax - 3by < 6 \\end{cases}$ biết hai đường thẳng $ax + by = 4$ và $2ax - 3by = 6$ giao nhau tại điểm $(-1;3)$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\begin{cases} -27x + y > 30 \\\\ -18x - y < 15 \\end{cases}$"
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\begin{cases} 27x - y < 30 \\\\ 18x + y > 15 \\end{cases}$"
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\begin{cases} -27x + y > 30 \\\\ 18x + y < 15 \\end{cases}$"
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\begin{cases} 27x - y > 30 \\\\ 18x + y < 15 \\end{cases}$"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Thay tọa độ điểm $(-1; 3)$ vào hệ phương trình $\\begin{cases} ax + by = 4 \\\\ 2ax - 3by = 6 \\end{cases}$ ta được:\\n$\\begin{cases} a.(-1) + b.3 = 4 \\\\ 2a.(-1) - 3b.3 = 6 \\end{cases} \\Leftrightarrow \\begin{cases} -a + 3b = 4 \\\\ -2a - 9b = 6 \\end{cases} \\Leftrightarrow \\begin{cases} a = -\\frac{18}{5} \\\\ b = \\frac{2}{15} \\end{cases}$\\nVậy hệ bất phương trình cần tìm là $\\begin{cases} -\\frac{18}{5}x + \\frac{2}{15}y > 4 \\\\ 2.\\left(-\\frac{18}{5}\\right)x - 3.\\frac{2}{15}y < 6 \\end{cases} \\Leftrightarrow \\begin{cases} -27x + y > 30 \\\\ -18x - y < 15 \\end{cases}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-213190",
+          "questionNumber": 25,
+          "text": "Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Xác suất để tích số chấm trên mặt xuất hiện của hai con xúc xắc đó không vượt quá $9$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{4}{9}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\dfrac{1}{4}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\dfrac{17}{36}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\dfrac{5}{12}$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-379577",
+          "questionNumber": 26,
+          "text": "Tổng các nghiệm thuộc đoạn $[0; 2\\pi]$ của phương trình $\\sin 2x - \\cos x = 0$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{5\\pi}{2}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$2\\pi$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$3\\pi$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$5\\pi$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Phương trình $\\sin 2x - \\cos x = 0$\n$\\Leftrightarrow 2\\sin x \\cos x - \\cos x = 0$\n$\\Leftrightarrow \\cos x (2\\sin x - 1) = 0$\n$\\Leftrightarrow \\cos x = 0$ hoặc $2\\sin x - 1 = 0$\n+ $\\cos x = 0 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}$\n+ $2\\sin x - 1 = 0 \\Leftrightarrow \\sin x = \\dfrac{1}{2} \\Leftrightarrow \\sin x = \\sin \\dfrac{\\pi}{6} \\Leftrightarrow \\begin{cases} x = \\dfrac{\\pi}{6} + k2\\pi \\\\ x = \\dfrac{5\\pi}{6} + k2\\pi \\end{cases}, k \\in \\mathbb{Z}$\n$x = \\dfrac{\\pi}{2} + k\\pi$ có $2$ nghiệm $\\dfrac{\\pi}{2}, \\dfrac{3\\pi}{2} \\in [0; 2\\pi]$\n$x = \\dfrac{\\pi}{6} + k2\\pi$ có $1$ nghiệm $\\dfrac{\\pi}{6} \\in [0; 2\\pi]$\n$x = \\dfrac{5\\pi}{6} + k2\\pi$ có $1$ nghiệm $\\dfrac{5\\pi}{6} \\in [0; 2\\pi]$\n$S = \\dfrac{\\pi}{2} + \\dfrac{3\\pi}{2} + \\dfrac{\\pi}{6} + \\dfrac{5\\pi}{6} = 3\\pi$\nVậy tổng các nghiệm thuộc đoạn $[0; 2\\pi]$ của phương trình $\\sin 2x - \\cos x = 0$ là: $3\\pi$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-254839",
+          "questionNumber": 27,
+          "text": "Tam giác $ABC$ có $AB = c$, $BC = a$, $CA = b$. Các cạnh $a, b, c$ liên hệ với nhau bởi đẳng thức $b(b^2 - a^2) = c(a^2 - c^2)$. Khi đó góc $\\widehat{BAC}$ bằng bao nhiêu độ?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$45^\\circ$"
+            },
+            {
+              "id": "opt-B",
+              "text": "$60^\\circ$"
+            },
+            {
+              "id": "opt-C",
+              "text": "$90^\\circ$"
+            },
+            {
+              "id": "opt-D",
+              "text": "$30^\\circ$"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Ta có: $b(b^2 - a^2) = c(a^2 - c^2)$. $\\Leftrightarrow b^3 - ba^2 - ca^2 + c^3 = 0$. $\\Leftrightarrow (b + c)(b^2 - bc + c^2) - a^2(b + c) = 0$. $\\Leftrightarrow (b + c)(b^2 - bc + c^2 - a^2) = 0$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-241425",
+          "questionNumber": 28,
+          "text": "Tổng tất cả các nghiệm của phương trình $\\begin{cases} x^{2}+y^{2}+xy+1=4y \\\\ y(x+y)^{2}=2x^{2}+7y+2 \\end{cases}$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$6$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$-3$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$5$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-295642",
+          "questionNumber": 29,
+          "text": "Trong mặt phẳng có bao nhiêu hình chữ nhật được tạo thành từ bốn đường thẳng phân biệt song song với nhau và năm đường thẳng phân biệt vuông góc với bốn đường thẳng song song đó?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "60",
+          "explanation": "Cứ 2 đường thẳng song song với 2 đường thẳng vuông góc với chúng cắt nhau tại bốn điểm là 4 đỉnh của hình chữ nhật. Vậy lấy 2 đường thẳng trong 4 đường thẳng song song và lấy 2 đường thẳng trong 5 đường thẳng vuông góc với 4 đường thẳng đó ta được số hình chữ nhật là $C_4^2 \\cdot C_5^2 = 60$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-266607",
+          "questionNumber": 30,
+          "text": "Cho 40 tấm thẻ được đánh số từ 1 đến 40, chọn ngẫu nhiên 3 tấm thẻ. Tính xác suất để chọn được 3 tấm thẻ có tổng các số ghi trên các thẻ là một số chẵn.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\frac{1}{5}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\frac{1}{3}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\frac{1}{4}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\frac{1}{2}$."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Số phần tử của không gian mẫu là: $n(\\Omega) = C_{40}^3 = 9880$\\nGọi $A$ là biến cố để chọn được 3 tấm thẻ có tổng các số ghi trên các thẻ là một số chẵn.\\nTH1: 2 thẻ ghi số lẻ; 1 thẻ ghi số chẵn: $C_{20}^2.C_{20}^1 = 3800$\\nTH2: 3 thẻ ghi số chẵn: $C_{20}^3 = 1140$\\nVậy xác suất để chọn được 3 tấm thẻ có tổng các số ghi trên các thẻ là một số chẵn là: $\\frac{3800 + 1140}{9880} = \\frac{1}{2}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-240604",
+          "questionNumber": 31,
+          "text": "Cho $\\int f(4x) \\mathrm{d}x = x^2 + 3x + c$. Mệnh đề nào dưới đây đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\int f(x+2) \\mathrm{d}x = \\frac{x^2}{4} + 2x + C$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\int f(x+2) \\mathrm{d}x = x^2 + 7x + C$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\int f(x+2) \\mathrm{d}x = \\frac{x^2}{4} + 4x + C$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\int f(x+2) \\mathrm{d}x = \\frac{x^2}{2} + 4x + C$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Từ giả thiết bài toán $\\int f(4x) \\mathrm{d}x = x^2 + 3x + c$.\nĐặt $t = 4x \\Rightarrow \\mathrm{t} = 4\\mathrm{dx}$ từ đó ta có $\\frac{1}{4} \\int f(t) \\mathrm{d}t = \\left(\\frac{t}{4}\\right)^2 + 3\\left(\\frac{t}{4}\\right) + c \\Rightarrow \\int f(t) \\mathrm{d}t = \\frac{t^2}{4} + 3t + c$.\nXét $\\int f(x+2)\\mathrm{dx} = \\int f(x+2)\\mathrm{d}(x+2) = \\frac{(x+2)^2}{4} + 3(x+2) + c = \\frac{x^2}{4} + 4x + C$.\nVậy mệnh đề đúng là $\\int f(x+2)\\mathrm{dx} = \\frac{x^2}{4} + 4x + C$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-307304",
+          "questionNumber": 32,
+          "text": "Năm 2024 bạn Huyền có số tiền $200$ triệu đồng. Do chưa cần sử dụng đến số tiền này nên bạn Huyền gửi tiết kiệm vào một ngân hàng và được nhân viên ngân hàng tư vấn nhiều hình thức gửi khác nhau để bạn Huyền chọn một hình thức gửi. Vào ngày 01/01/2024 bạn Huyền gửi vào ngân hàng với lãi suất không đổi $5\\%$ một năm. Vào ngày 01 hàng tháng bạn Huyền rút ra số tiền không đổi là $5$ triệu đồng. Sau bao nhiêu tháng thì bạn Huyền rút hết số tiền đã gửi trong ngân hàng?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-290724",
+          "questionNumber": 33,
+          "text": "Gọi $F(x)$ là nguyên hàm của hàm số $f(x) = (2x - 3)^2$ thỏa mãn $F(0) = \\frac{1}{2}$. Giá trị của biểu thức $\\log_2[3F(2) - 2F(1)]$ bằng bao nhiêu (làm tròn đến hàng đơn vị)?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "3",
+          "explanation": "Ta có $F(x) = \\int (2x - 3)^2 dx = \\frac{1}{2} \\int (2x - 3)^2 d(2x - 3) = \\frac{1}{2} \\frac{(2x - 3)^3}{3} + C = \\frac{(2x - 3)^3}{6} + C$.\nKhi đó $F(0) = \\frac{1}{2} \\Leftrightarrow \\frac{-27}{6} + C = \\frac{1}{2} \\Leftrightarrow C = 5 \\Rightarrow F(x) = \\frac{(2x - 3)^3}{6} + 5$.\nDo đó $\\log_2[3F(2) - 2F(1)] = \\log_2 \\left[3\\left(\\frac{1}{6} + 5\\right) - 2\\left(\\frac{-1}{6} + 5\\right)\\right] = \\log_2 \\left(\\frac{5}{6} + 5\\right) \\approx 3$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-296440",
+          "questionNumber": 34,
+          "text": "Cho hàm số $f(x)$ thỏa mãn $f(1) = 4$ và $f(x) = xf'(x) - 2x^3 - 3x^2$ với mọi $x > 0$. Giá trị của $f(2)$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "20",
+          "explanation": "f(x) - xf'(x) = -2x^3 - 3x^2 \\Leftrightarrow \\frac{1.f(x) - x.f'(x)}{x^2} = \\frac{-2x^3 - 3x^2}{x^2} \\Leftrightarrow \\left[\\frac{f(x)}{x}\\right]' = 2x + 3\nSuy ra, \\frac{f(x)}{x} là một nguyên hàm của hàm số g(x) = 2x + 3.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-379749",
+          "questionNumber": 35,
+          "text": "Biết hàm số $y = \\frac{x+a}{x+1}$ ($a$ là số thực cho trước, $a \\neq 1$) có đồ thị như trong hình bên. Mệnh đề nào dưới đây đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$y' < 0, \\forall x \\in \\mathbb{R}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$y' > 0, \\forall x \\neq -1$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$y' < 0, \\forall x \\neq -1$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$y' > 0, \\forall x \\in \\mathbb{R}$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "ĐK: $x \\neq -1$. \\n Đặt $y = f(x) = \\frac{x+a}{x+1}$. Từ đồ thị hàm số đã cho có: \\n Với $\\forall x_1, x_2 \\in (-1; +\\infty), x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$. Do đó $f(x)$ nghịch biến trên $(-1; +\\infty)$. \\n Với $\\forall x_1, x_2 \\in (-\\infty; -1), x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$. Do đó $f(x)$ nghịch biến trên $(-\\infty; -1)$. \\n Suy ra hàm số đã cho nghịch biến trên $(-\\infty; -1)$ và $(-1; +\\infty)$. Vậy $y' < 0, \\forall x \\neq -1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-244696",
+          "questionNumber": 36,
+          "text": "Khẳng định nào sau đây là đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Hai đường thẳng lần lượt nằm trên hai mặt phẳng phân biệt thì chéo nhau."
+            },
+            {
+              "id": "opt-B",
+              "text": "Hai đường thẳng không có điểm chung thì chéo nhau."
+            },
+            {
+              "id": "opt-C",
+              "text": "Hai đường thẳng chéo nhau thì không có điểm chung."
+            },
+            {
+              "id": "opt-D",
+              "text": "Hai đường thẳng phân biệt không song song thì chéo nhau."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Khẳng định đúng là: Hai đường thẳng chéo nhau thì không có điểm chung.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-386789",
+          "questionNumber": 37,
+          "text": "Tập nghiệm của bất phương trình $\\log_3(x-3) < 2$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$(1; 9)$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$(-\\infty; 12)$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$(12; +\\infty)$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$(3; 12)$."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Điều kiện: $x - 3 > 0 \\Leftrightarrow x > 3$.\nTa có: $\\log_3(x - 3) < 2 \\Leftrightarrow x - 3 < 9 \\Leftrightarrow x < 12$.\nKết hợp điều kiện ta có tập nghiệm của bất phương trình đã cho là $(3; 12)$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-251955",
+          "questionNumber": 38,
+          "text": "Tập xác định của hàm số $y = \\left(\\sqrt{2}\\right)^{\\frac{1}{x\\sqrt{x+1}}}$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$(0; +\\infty)$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$(-1; +\\infty)$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-324295",
+          "questionNumber": 39,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc $(-2025; 2025)$ để hàm số $y = \\dfrac{m \\log_2 x - 2}{\\log_2 x - m - 1}$ nghịch biến trên $(4; +\\infty)$?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "2022",
+          "explanation": "Đặt $t = \\log_2 x$. Ta có $x \\in (4; +\\infty) \\Leftrightarrow t \\in (2; +\\infty)$. Hàm số được viết lại $y = \\dfrac{mt - 2}{t - m - 1}$ (1). Vì $t = \\log_2 x$ đồng biến trên $(0; +\\infty)$ nên yêu cầu bài toán $\\Leftrightarrow$ (1) nghịch biến trên $(2; +\\infty)$ $\\Leftrightarrow \\begin{cases} -m(m + 1) + 2 < 0 \\\\ m + 1 \\le 2 \\end{cases} \\Leftrightarrow \\begin{cases} \\left[\\begin{matrix} m < -2 \\\\ m > 1 \\end{matrix}\\right. \\Leftrightarrow m < -2 \\\\ m \\le 1 \\end{cases}$. Kết hợp điều kiện $m$ thuộc $(-2025; 2025)$ nên có $2022$ giá trị $m$ thỏa mãn.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-239565",
+          "questionNumber": 40,
+          "text": "Gọi $S$ là tập hợp các giá trị nguyên dương của tham số $m$ để hàm số $y = \\dfrac{x + m}{\\sqrt{x^2 + 6}}$ đồng biến trên $(1; 2)$. Tổng các phần tử của $S$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$6$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$9$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$21$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$15$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-251436",
+          "questionNumber": 41,
+          "text": "Số sản phẩm một công nhân làm được trong một ngày được cho như sau: Hãy chuyển mẫu số liệu sang dạng ghép nhóm với sáu nhóm có độ dài bằng nhau. Khi đó trong nhóm số 6, có bao nhiêu ngày?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$12$"
+            },
+            {
+              "id": "opt-B",
+              "text": "$4$"
+            },
+            {
+              "id": "opt-C",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-D",
+              "text": "$3$"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Giá trị nhỏ nhất là $7$ và giá trị lớn nhất là $53$. Khoảng biến thiên là $53 - 7 = 46$. Để cho đối xứng, ta chọn đầu mút trái của nhóm đầu tiên là $1$ và đầu mút phải của nhóm cuối cùng là $55$ ta được các nhóm $[1; 10)$, $[10; 19)$, $[19; 28)$, $[28; 37)$, $[37; 46)$ và $[46; 55)$. Đếm số giá trị thuộc mỗi nhóm, ta có mẫu số liệu ghép nhóm như sau:",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-239511",
+          "questionNumber": 42,
+          "text": "Tập xác định của hàm số $y = \\log_2 (3x - 6)$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$(-\\infty; 2)$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$(2; +\\infty)$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$(-\\infty; +\\infty)$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$(0; +\\infty)$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Hàm số xác định $\\Leftrightarrow 3x - 6 > 0 \\Leftrightarrow x > 2$.\\nVậy $D = (2; +\\infty)$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-213588",
+          "questionNumber": 43,
+          "text": "Có $6$ học sinh gồm $2$ học sinh lớp A, $2$ học sinh lớp B và $2$ học sinh lớp C xếp ngẫu nhiên thành một hàng ngang. Tính xác suất để khi nhóm bất kì $3$ học sinh liền kề nhau trong hàng thì luôn có mặt học sinh của cả $3$ lớp $A$, $B$, $C$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{1}{120}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\dfrac{1}{3}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\dfrac{1}{30}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\dfrac{1}{15}$."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Xếp ngẫu nhiên $6$ học sinh của $3$ lớp thành một hàng ngang, ta có $n(\\Omega) = 6!$\\nGọi $X$ là biến cố: \"Nhóm bất kì $3$ học sinh liền kề nhau trong hàng luôn có mặt học sinh của cả $3$ lớp $A$, $B$, $C$\".\\nTa thấy rằng để $3$ học sinh liền kề nhau trong hàng luôn có mặt học sinh của cả $3$ lớp $A$, $B$, $C$ thì các học sinh của cùng $1$ lớp phải được xếp vào các vị trí $(1; 4)$, $(2; 5)$, $(3; 6)$.\\nXếp $2$ học sinh lớp A vào vị trí $(1; 4)$ có $2!$ cách, xếp $2$ học sinh lớp B vào vị trí $(2; 5)$ có $2!$ cách, xếp $2$ học sinh lớp C vào vị trí $(3; 6)$ có $2!$ cách và có $3!$ cách để hoán vị trí của các nhóm học sinh theo lớp.\\nSuy ra số phần tử của biến cố $X$ là $n(X) = 3!. 2!. 2!. 2! = 48$.\\nVậy xác suất cần tìm là: $P(X) = \\dfrac{n(X)}{n(\\Omega)} = \\dfrac{48}{720} = \\dfrac{1}{15}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-387841",
+          "questionNumber": 44,
+          "text": "Dựa vào thông tin dưới đây để trả lời câu từ 48-50\nSố giảng viên là tiến sĩ năm học 2016 - 2017 tăng lên bao nhiêu phần trăm so với năm học 2015 - 2016?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$6,53\\%$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$24\\%$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "![Hình minh họa lời giải](/exams/De_0002/Images/fig_b8afb417.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-260202",
+          "questionNumber": 45,
+          "text": "Miền không tô màu (không kể đường thẳng $m, n$) trong hình là miền nghiệm của hệ bất phương trình nào sau đây?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "![Hình minh họa lời giải](/exams/De_0001/Images/fig_902673c2.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-211893",
+          "questionNumber": 46,
+          "text": "Một tòa nhà cao tầng dùng một cây tre giả để tạo hình trang trí bên ngoài tòa nhà. Do giông bão thổi mạnh, cây tre này gãy gập xuống làm ngọn cây chạm đất và tạo với mặt đất một góc bằng $30^\\circ$. Người ta đo được khoảng cách từ chỗ ngọn cây chạm đất đến gốc tre là $8,5\\text{ m}$. Giả sử cây tre mọc tạo với mặt đất nằm ngang một góc bằng $75^\\circ$. Hãy tính chiều cao của cây tre đó (làm tròn đến chữ số thập phân thứ hai).",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$13,43\\text{ m}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$17,62\\text{ m}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$15,34\\text{ m}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$7,41\\text{ m}$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-90351",
+          "questionNumber": 47,
+          "text": "Dựa vào thông tin dưới đây để trả lời các câu từ 48-50\\nTrước một tòa nhà, người ta làm một cái hồ bơi có dạng hình elip với độ dài hai bán trục lần lượt là $3m$ và $5m$. Xét hệ trục tọa độ $Oxy$ (đơn vị trên các trục là mét) có hai trục tọa độ chứa hai trục của elip, gốc tọa độ $O$ là tâm của elip như hình vẽ.\\nMột người đứng ở vị trí $P$ cách $O$ một khoảng bằng $6\\text{ }m$ thì người đó",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứng ở trên mép hồ."
+            },
+            {
+              "id": "opt-B",
+              "text": "đứng ở trong hồ."
+            },
+            {
+              "id": "opt-C",
+              "text": "đứng ở ngoài hồ."
+            },
+            {
+              "id": "opt-D",
+              "text": "không xác định được vị trí so với hồ."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Gọi giao điểm của đường thẳng $OP$ và elip là $Q$.\\nVì độ dài bán trục lớn là $5\\text{ }m$ nên $OQ \\le 5$. Suy ra $OQ < OP = 6\\text{ }m$.\\nVậy vị trí $P$ ở ngoài hồ.\n\n![Hình minh họa lời giải](/exams/De_0003/Images/fig_6dbb17b9.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-213487",
+          "questionNumber": 48,
+          "text": "Gọi $S$ là tập hợp tất cả các số tự nhiên gồm $6$ chữ số và các chữ số thuộc tập hợp $\\{1; 2; 3; 4\\}$. Chọn ngẫu nhiên một số thuộc $S$, xác suất để số đó có mặt số $1$ ít nhất một lần bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\frac{729}{2048}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\frac{5}{6}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\frac{91}{1024}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\frac{3367}{4096}$."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Ta có số các số tự nhiên có $6$ chữ số và các chữ số thuộc tập hợp $\\{1; 2; 3; 4\\}$ là $4 \\times 4 \\times 4 \\times 4 \\times 4 \\times 4 = 4^6$,\nsuy ra $n(\\Omega) = 4^6$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-212280",
+          "questionNumber": 49,
+          "text": "Một cửa hàng điện máy dự định bán hai loại TV là $41$ inch và $60$ inch với số vốn ban đầu không vượt quá $840$ triệu đồng. TV $41$ inch có giá mua vào là $13,2$ triệu đồng còn TV $60$ inch là $24$ triệu đồng. Cửa hàng ước tính nhập không quá $44$ chiếc TV. Gọi $x, y$ lần lượt là số lượng TV loại $41$ inch và $60$ inch cửa hàng nhập. Hệ bất phương trình biểu diễn mối liên hệ giữa $x, y$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 132x + 24y \\le 700 \\\\ x + y \\le 44 \\end{cases}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\begin{cases} 132x + 24y \\ge 700 \\\\ x + y \\ge 44 \\end{cases}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\begin{cases} 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Vì $x, y$ là số lượng TV mỗi loại mà cửa hàng nhập nên $x \\ge 0, y \\ge 0$.\nSố vốn không quá $840$ triệu đồng nên $13,2x + 24y \\le 840$ hay $11x + 20y \\le 700$.\nCửa hàng nhập không quá $44$ chiếc TV, tức là $x + y \\le 44$.\nHệ bất phương trình biểu diễn mối liên hệ giữa $x, y$ là $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-241283",
+          "questionNumber": 50,
+          "text": "Một cơ sở khoan giếng đưa ra định mức giá như sau: Giá từ mét khoan đầu tiên là 100000 đồng và kể từ mét khoan thứ hai, giá của mỗi mét sau tăng thêm 30000 đồng so với giá của mét khoan ngay trước đó. Một người muốn kí hợp đồng với cơ sở khoan giếng này để khoan một giếng sâu 20 mét lấy nước dùng cho sinh hoạt của gia đình. Hỏi sau khi hoàn thành việc khoan giếng, gia đình đó phải thanh toán cho cơ sở khoan giếng số tiền bằng bao nhiêu?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "7700000 đồng."
+            },
+            {
+              "id": "opt-B",
+              "text": "15400000 đồng."
+            },
+            {
+              "id": "opt-C",
+              "text": "8000000 đồng."
+            },
+            {
+              "id": "opt-D",
+              "text": "7400000 đồng."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Gọi $u_n$ là giá của mét khoan thứ $n$, trong đó $1 \\le n \\le 20$. Theo giả thiết, ta có $u_1 = 100.000$ và $u_{n+1} - u_n = 30.000$ với $1 \\le n \\le 19$. Ta có $(u_n)$ là cấp số cộng có số hạng đầu $u_1 = 100000$ và công sai $d = 30000$. Tổng số tiền gia đình thanh toán cho cơ sở khoan giếng chính là tổng các số hạng của cấp số cộng $d$. Suy ra số tiền mà gia đình phải thanh toán cho cơ sở khoan giếng là $S_{20} = u_1 + u_2 + \\dots + u_{20} = \\frac{20[2u_1 + (20-1)d]}{2} = 7700000 \\text{ (đồng)}$.",
+          "subject": "Toán học"
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "Phần 2: Tư duy định tính (Ngữ văn - Ngôn ngữ)",
+      "durationMinutes": 60,
+      "questions": [
+        {
+          "id": "bq-md-De_0001-307090",
+          "questionNumber": 51,
+          "text": "Chọn cặp từ/cụm từ thích hợp nhất điền vào chỗ trống.\nKhi phát biểu trước công chúng, một yêu cầu vô cùng quan trọng chính là trình bày thông tin rõ ràng, mạch lạc để người nghe dễ dàng ____________ thông điệp của diễn giả.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "tiếp thu."
+            },
+            {
+              "id": "opt-B",
+              "text": "đón nhận."
+            },
+            {
+              "id": "opt-C",
+              "text": "nắm bắt."
+            },
+            {
+              "id": "opt-D",
+              "text": "cảm nhận."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Câu văn bàn tới hoạt động diễn thuyết (phát biểu trước công chúng) nên từ phù hợp nhất là nắm bắt (hiểu được vấn đề nào đó). Từ tiếp thu có cùng ý nghĩa nhưng không phù hợp với mục tiêu của việc trình bày ý kiến trước đám đông.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401303",
+          "questionNumber": 52,
+          "text": "Xác định một từ/cụm từ SAI về ngữ pháp, logic.\nCâu mắc lỗi logic là câu có sự **mâu thuẫn** giữa các ý được trình bày, **lẫn lộn** các bình diện khi nói về đối tượng **cùng cấp độ** trong **quan hệ đồng đẳng**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "mâu thuẫn"
+            },
+            {
+              "id": "opt-B",
+              "text": "lẫn lộn"
+            },
+            {
+              "id": "opt-C",
+              "text": "cùng cấp độ"
+            },
+            {
+              "id": "opt-D",
+              "text": "quan hệ đồng đẳng"
+            }
+          ],
+          "correctAnswerId": "opt-tự phát",
+          "explanation": "Phân tích câu: Ngữ cảnh nói về hoạt động học tập có ý thức, có phương pháp ---> yêu cầu: phân tích, tổng hợp một cách chủ động - có định hướng\nSo sánh từ:\n máy móc --> đúng (học không hiểu)\n bản chất --> đúng\n linh hoạt --> đúng\n tự phát --> mang nghĩa không có định hướng, ngẫu nhiên ---> không phù hợp với hoạt động học tập",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393455",
+          "questionNumber": 53,
+          "text": "Chọn từ/cụm từ thích hợp nhất để điền vào chỗ trống trong câu sau:\nĐọc nhanh một văn bản có thể tạo ra cảm giác đã hiểu, nhưng những tầng nghĩa sâu hơn của nó nhiều khi vẫn nằm ngoài khả năng ___________ của người đọc.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "tiếp nhận"
+            },
+            {
+              "id": "opt-B",
+              "text": "lĩnh hội"
+            },
+            {
+              "id": "opt-C",
+              "text": "nhận thức"
+            },
+            {
+              "id": "opt-D",
+              "text": "thấu hiểu"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Câu văn phân biệt khá rõ giữa cảm giác hiểu ở bề mặt và khả năng đi sâu vào tầng nghĩa bên trong, vì vậy từ cần điền phải mang nét nghĩa hiểu sâu, chạm tới bản chất. “Thấu hiểu” đáp ứng yêu cầu đó. “Tiếp nhận” và “lĩnh hội” mới dừng nhiều ở quá trình thu nhận nội dung, trong khi “nhận thức” là một từ rất rộng, có thể bao trùm nhiều cấp độ hiểu khác nhau nhưng chưa diễn tả rõ chiều sâu mà câu văn hướng tới. Ở đây, nét nghĩa quyết định là độ sâu của sự hiểu, không chỉ là việc tiếp thu thông tin.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228334",
+          "questionNumber": 54,
+          "text": "Đọc văn bản sau:\n\n\n**Đáp án đúng:** ``",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "",
+          "explanation": "",
+          "contextId": "ctx_grp_De_0001_q41",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393069",
+          "questionNumber": 55,
+          "text": "Chọn từ/ cụm từ thích hợp để điền vào chỗ trống trong câu văn dưới đây:\nPhần đùi tỏi gà Mỹ được ướp gia vị, gói trong lá chuối và nướng chín, giữ trọn độ ẩm, không bị khô, hương thơm .................... của mắc khén .................... cùng các gia vị trong quá trình nướng giúp thịt gà dậy mùi, đậm đà và tròn vị.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "nồng nặc / pha trộn"
+            },
+            {
+              "id": "opt-B",
+              "text": "thoang thoảng / tách biệt"
+            },
+            {
+              "id": "opt-C",
+              "text": "mạnh mẽ / lấn át"
+            },
+            {
+              "id": "opt-D",
+              "text": "đặc trưng / hòa quyện"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Phương án A. nồng nặc / pha trộn\n+ Ở chỗ trống thứ nhất, từ “nồng nặc” thường mang sắc thái mùi quá mạnh, gây khó chịu, không phù hợp với việc miêu tả hương thơm hấp dẫn của món ăn.\n+ Ở chỗ trống thứ hai, “pha trộn” chỉ việc trộn lẫn đơn thuần, chưa thể hiện được sự kết hợp hài hòa của các gia vị trong quá trình nướng.\n-> Vì vậy phương án ănày không phù hợp.\nPhương án B. thoang thoảng / tách biệt\nỞ chỗ trống thứ nhất, “thoang thoảng” có thể sử dụng được. Nhưng ở chỗ trống thứ hai, “tách biệt” lại mang",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401275",
+          "questionNumber": 56,
+          "text": "Xác định một từ/cụm từ SAI về phong cách/ sắc thái biểu cảm.\nSức **cạnh tranh** của một nền kinh tế phải được tạo nêm trước hết từ những **lực lượng trực tiếp** tham gia vào các **hoạt động sản xuất**, kinh doanh của nền kinh tế, trong các lực lượng đó, tất nhiên là có, nhưng không phải chỉ có những **người làm việc bằng trí óc**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "cạnh tranh"
+            },
+            {
+              "id": "opt-B",
+              "text": "lực lượng trực tiếp"
+            },
+            {
+              "id": "opt-C",
+              "text": "hoạt động sản xuất"
+            },
+            {
+              "id": "opt-D",
+              "text": "người làm việc bằng trí óc."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Cụm từ \"người làm việc bằng trí óc\" tuy không sai về nội dung nhưng chưa phù hợp với phong cách ngôn ngữ của văn bản. Đây là cách diễn đạt mang tính giải thích, khẩu ngữ và thiếu tính khái quát. Trong khi đó, câu văn đang bàn về sức cạnh tranh của nền kinh tế bằng giọng điệu chính luận, khoa học, đòi hỏi cách dùng từ trang trọng và chính xác hơn. Trong trường hợp này, các khái niệm như \"người lao động trí óc\", \"đội ngũ trí thức\" hoặc \"người trí thức\" sẽ phù hợp hơn vì vừa ngắn gọn vừa mang tính học thuật.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-392035",
+          "questionNumber": 57,
+          "text": "Xác định một từ/ cụm từ **SAI** về ngữ pháp/ hoặc ngữ nghĩa/ logic/ phong cách.\nTrong quá trình học tập, việc chỉ ghi nhớ kiến thức một cách **máy móc** mà không hiểu **bản chất** vấn đề sẽ khiến người học khó có thể vận dụng **linh hoạt** vào thực tiễn, đồng thời làm giảm khả năng tư duy độc lập và sáng tạo trong những tình huống đòi hỏi sự phân tích và tổng hợp thông tin một cách **tự phát**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "máy móc"
+            },
+            {
+              "id": "opt-B",
+              "text": "bản chất"
+            },
+            {
+              "id": "opt-C",
+              "text": "linh hoạt"
+            },
+            {
+              "id": "opt-D",
+              "text": "tự phát"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Phân tích câu: Ngữ cảnh nói về hoạt động học tập có ý thức, có phương pháp --> yêu cầu: phân tích, tổng hợp một cách chủ động – có định hướng\nSo sánh từ:\nmáy móc --> đúng (học không hiểu)\nbản chất --> đúng\nlinh hoạt --> đúng\ntự phát --> mang nghĩa không có định hướng, ngẫu nhiên --> không phù hợp với hoạt động học tập",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228736",
+          "questionNumber": 58,
+          "text": "Tác giả sử dụng biện pháp tu từ gì trong câu (4)?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Nhân hóa, hoán dụ."
+            },
+            {
+              "id": "opt-B",
+              "text": "So sánh, ẩn dụ."
+            },
+            {
+              "id": "opt-C",
+              "text": "So sánh, nhân hóa."
+            },
+            {
+              "id": "opt-D",
+              "text": "Nhân hóa, ẩn dụ."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "- Xác định câu (4) trong đoạn trích: \"Thế rồi nó rống lên như tiếng một ngàn con trâu mộng đang lồng lộn giữa rừng vầu rừng tre nứa nổ lửa, đang phá tuông rừng lửa, rừng lửa cùng gầm thét với đàn trâu da cháy bùng bùng.\"\n- Xác định các chi tiết trong câu:\n+ Tiếng nước thác \"rống lên\" là sử dụng âm thanh của con người/loài vật để mô tả tiếng thác nên đây chính là phép nhân hóa.\n+ Từ so sánh \"như\" tạo phép so sánh tiếng thác với tiếng của đàn trâu mộng lồng lộn giữa rừng lửa.\nCâu văn thể hiện âm thanh dại của thác nước sông Đà nhấn mạnh vẻ đẹp hung bạo của con sông nên đáp án đúng là: C.",
+          "contextId": "ctx_grp_De_0001_q43",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228405",
+          "questionNumber": 59,
+          "text": "Xác định một từ/cụm từ SAI về mặt ngữ nghĩa hoặc ngữ pháp/logic/phong cách trong câu sau:\nTô Hoài cùng những “<u>đứa con tinh thần</u>” của ông luôn là người bạn <u>đồng hành</u> với tuổi thơ trên quá trình <u>trưởng thành</u> và là những <u>hồi kí</u> đẹp của người lớn khi nghĩ về thuở nhỏ.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứa con tinh thần."
+            },
+            {
+              "id": "opt-B",
+              "text": "đồng hành."
+            },
+            {
+              "id": "opt-C",
+              "text": "trưởng thành."
+            },
+            {
+              "id": "opt-D",
+              "text": "hồi kí."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393480",
+          "questionNumber": 60,
+          "text": "Chọn một từ mà nghĩa của nó không cùng nhóm với các từ còn lại.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Trung thực."
+            },
+            {
+              "id": "opt-B",
+              "text": "Trung thành."
+            },
+            {
+              "id": "opt-C",
+              "text": "Trung trinh."
+            },
+            {
+              "id": "opt-D",
+              "text": "Trung trực."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "- Trung thực:\n+ ngay thẳng, thật thà. Con người trung thực\n+ (phản ánh lại) đúng với sự thật, không làm sai lạc đi. Báo cáo thiếu trung thực.\n- Trung thành:\n+ trước sau một lòng một dạ, giữ trọn niềm tin, giữ trọn những tình cảm gắn bó, những điều đã cam kết đối với ai hay cái gì. Trung thành với tổ quốc. Bề tôi trung thành",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-303551",
+          "questionNumber": 61,
+          "text": "Chọn một từ/cụm từ mà nghĩa của nó KHÔNG cùng nhóm với các từ/cụm từ còn lại:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Tài trợ."
+            },
+            {
+              "id": "opt-B",
+              "text": "Giúp đỡ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Doanh thu."
+            },
+            {
+              "id": "opt-D",
+              "text": "Chi phí."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Căn cứ vào nghĩa của các từ để tiến hành phân nhóm. Các từ tài trợ, doanh thu, chi phí đều liên quan tới việc tổ chức một sự kiện, hoạt động nào đó nhằm mang lại lợi ích cho doanh nghiệp (về danh tiếng hoặc tiền bạc), còn giúp đỡ được dùng để chỉ hành động hỗ trợ một ai đó nhằm giảm bớt khó khăn cho họ.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228711",
+          "questionNumber": 62,
+          "text": "Xác định kiểu điệp ngữ được dùng trong đoạn thơ sau:\nAnh đi anh nhớ quê nhà\nNhớ canh rau muống nhớ cà dầm tương\nNhớ ai dãi nắng dầm sương\nNhớ ai tát nước bên đường hôm nao.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Điệp ngữ nối tiếp."
+            },
+            {
+              "id": "opt-B",
+              "text": "Điệp ngữ chuyển tiếp."
+            },
+            {
+              "id": "opt-C",
+              "text": "Điệp ngữ vòng."
+            },
+            {
+              "id": "opt-D",
+              "text": "Điệp ngữ cách quãng."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "- Điệp ngữ nối tiếp: từ ngữ lặp lại đứng liền kè nhau, đứng ngay sát cạnh nhau.\n- Điệp ngữ chuyển tiếp (còn gọi là điệp ngữ vòng): từ ngữ kết thúc câu thơ trước là mở đầu câu thơ sau.\n- Điệp ngữ cách quãng: các từ ngữ điệp lại không nằm cạnh nhau mà nằm ở đầu (hoặc cuối) các câu thơ liền",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401269",
+          "questionNumber": 63,
+          "text": "Xác định một từ/cụm từ **SAI** về ngữ pháp/lặp từ.\nTrong bối cảnh thế giới có nhiều biến động, khi đất nước đang trên đà **phát triển tiến lên** và hội nhập sâu rộng, việc trang bị kiến thức lịch sử không đơn thuần là **yêu cầu học tập**, mà còn là **nhu cầu tự thân** của mỗi cá nhân trong việc **định vị bản thân** giữa dòng chảy thời đại.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "phát triển tiến lên"
+            },
+            {
+              "id": "opt-B",
+              "text": "yêu cầu học tập"
+            },
+            {
+              "id": "opt-C",
+              "text": "nhu cầu tự thân"
+            },
+            {
+              "id": "opt-D",
+              "text": "định vị bản thân"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Cụm từ \"phát triển tiến lên\" bị lỗi lặp từ vì \"phát triển\" bản thân đã hàm ý là sự tiến lên, vận động hướng về phía trước.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-394415",
+          "questionNumber": 64,
+          "text": "Từ nào sau đây không cùng nhóm về nghĩa với các từ còn lại?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Đường đồng."
+            },
+            {
+              "id": "opt-B",
+              "text": "Đường bộ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Đường sông."
+            },
+            {
+              "id": "opt-D",
+              "text": "Đường sắt."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-308342",
+          "questionNumber": 65,
+          "text": "Chọn từ/cụm từ thích hợp nhất để điền vào chỗ trống dưới đây:\nLưu Trọng Lư là một trong những _______________ của Phong Trào Thơ Mới, không chỉ là một công trình nghệ thuật, những sáng tác của ông còn là “tiếng lòng thổn thức hòa cùng những chuyển biến âm thầm của đời sống xã hội”.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứng đầu."
+            },
+            {
+              "id": "opt-B",
+              "text": "tiên phong."
+            },
+            {
+              "id": "opt-C",
+              "text": "xuất sắc."
+            },
+            {
+              "id": "opt-D",
+              "text": "nổi bật."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Đọc ngữ liệu để xác định nội dung câu văn: đặc điểm của thơ Lưu Trọng Lư và vị trí của ông trong phong trào Thơ Mới nên từ cần điền là “tiên phong” (người đi đầu, ở câu này có nghĩa là một trong những người tham gia đầu tiên). Lưu ý, không sử dụng các từ đứng đầu, xuất sắc, nổi bật vì mang ý khẳng định tài năng của Lưu Trọng Lư cao hơn các tác giả Thơ Mới khác nên không phù hợp.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-307618",
+          "questionNumber": 66,
+          "text": "Điền từ/cụm từ phù hợp nhất vào chỗ trống trong câu văn.\nTrong quá trình hội nhập quốc tế, chúng ta cần chú trọng bảo vệ bản sắc văn hóa dân tộc để không bị ____________________ trong dòng chảy toàn cầu hóa.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "hòa tan."
+            },
+            {
+              "id": "opt-B",
+              "text": "phai nhạt."
+            },
+            {
+              "id": "opt-C",
+              "text": "mất mát."
+            },
+            {
+              "id": "opt-D",
+              "text": "hòa nhập"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Nhiệm vụ được nhắc tới trong câu là “bảo vệ bản sắc văn hóa” nên từ phù hợp nhất để điền là hòa tan (được dùng với nghĩa ẩn dụ, chỉ những thứ tách rời nhau, hòa vào một thực thể đồng nhất).",
+          "subject": "Ngữ văn"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0001_q41",
+          "text": "**Đọc văn bản sau:**\n\n(1) Các nhà khoa học xã hội phân phát những bảng câu hỏi có tính chủ quan về hạnh phúc, và so sánh kết quả với các yếu tố kinh tế - xã hội như sự giàu có và tự do chính trị. Các nhà sinh học cũng sử dụng những bảng hỏi tương tự, nhưng so sánh câu trả lời với các yếu tố sinh hóa và di truyền. Các phát hiện của họ gây sốc.\n(2) Các nhà sinh học cho rằng thế giới tinh thần và tình cảm của chúng ta được điều hành bởi các cơ chế sinh hóa định hình qua hàng triệu năm tiến hóa. Giống như tất cả các trạng thái tinh thần khác, hạnh phúc chủ quan của chúng ta không được quy định bởi các thông số bên ngoài như tiền lương, các quan hệ xã hội hoặc quyền chính trị. Thay vào đó, nó được xác định bởi một hệ thống phức tạp các dây thần kinh, các neuron, các synapse, và nhiều hợp chất sinh hóa khác như serotonin, dopamine và oxytocin.\n(3) Không ai có thể hạnh phúc bằng cách đánh xổ số, mua nhà, nhận được một chương trình khuyến mãi, hoặc kể một tìm thấy một tình yêu đích thực. Mọi người cảm thấy hạnh phúc bởi một thứ và chỉ một thứ cảm giác dễ chịu bên trong cơ thể họ. Một người vừa trúng xổ số hoặc tìm thấy tình yêu mới và nhảy lên vui"
+        },
+        {
+          "id": "ctx_grp_De_0001_q43",
+          "text": "**Đọc đoạn trích sau và trả lời câu hỏi:**\n\n(1) Còn xa lắm mới đến cái thác dưới. (2) Nhưng đã thấy tiếng nước réo gần mãi lại réo to mãi lên. (3) Tiếng nước thác nghe như là oán trách gì, rồi lại như là van xin, rồi lại như là khiêu khích, giọng gằn mà chế nhạo. (4) Thế rồi nó rống lên như tiếng một ngàn con trâu mộng đang lồng lộn giữa rừng vầu rừng tre nứa nổ lửa, đang phá tuông rừng lửa, rừng lửa cùng gầm thét với đàn trâu da cháy bùng bùng. (5) Tới cái thác rồi. (6) Ngoặt khúc sông lượn, thấy sóng bọt đã trắng xoá cả một chân trời đá.\n(Nguyễn Tuân, Người lái đò sông Đà, Ngữ văn 12, tập một, NXB Giáo dục Việt Nam, 2021)"
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "Phần 3 (Tự chọn): Tiếng Anh",
+      "durationMinutes": 60,
+      "questions": [
+        {
+          "id": "bq-md-De_0005-237944",
+          "questionNumber": 67,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nHung and Quan are talking about the football match between Vietnam and Thailand.\nHung: \"Vietnam beat Thailand by four goals to nil in the match. \"\nQuan: \"________. Their victory is worthy. \"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Thailand should be careful (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Vietnamese footballers played so splendidly (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "They were just lucky (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "It's weird that you care for football (4)"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Dịch đế: Hùng và Quân đang nói về trận bóng đá giữa Việt Nam và Thái Lan.\nHùng: “ Việt Nam đánh bại Thái Lan với tỉ số 4-0 trong trận đấu. ”\nQuân: “ ________. Chiến thắng của họ là xứng đáng. ”\n(1) Thái Lan nên cẩn thận\n(2) Các cầu thủ bóng đá Việt Nam đã chơi quá xuất sắc\n(3) Họ thật may mắn",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0010-233966",
+          "questionNumber": 68,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nThe burning of fossil fuels produces greenhouse gases that _________the ozone layer and result in global warming and climate change.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "destroy"
+            },
+            {
+              "id": "opt-B",
+              "text": "damage"
+            },
+            {
+              "id": "opt-C",
+              "text": "ruin"
+            },
+            {
+              "id": "opt-D",
+              "text": "deplete"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "destroy (v): phá hủy (làm một cái gì đó hư hại đến mức không dùng được nữa hoặc không tồn tại nữa)\ndamage (v): làm thiệt hại, làm hỏng (cái gì, danh tiếng)\nruin (v): phá hỏng, làm cho vật gì vô giá trị, làm giảm chất lượng của một vật, như làm hư hỏng thực phẩm (làm cho thịt bị thiu, sữa bị ôi...)\ndeplete (v): làm suy yếu (giảm về kích cỡ và lượng, đặc biệt là nguồn năng lượng và tiền)\nTa có: deplete the ozone layer - làm thủng tầng ô zôn\nTạm dịch: Việc đốt nhiên liệu hóa thạch tạo ra khí nhà kính làm suy giảm tầng ôzôn và dẫn đến sự nóng lên toàn cầu và biến đổi khí hậu.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0005-238049",
+          "questionNumber": 69,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) CLOSEST in meaning to the underlined bold word(s) in each of the following questions.\nWhen Mrs. Bell was the director of the firm, her first accomplishment was to bring about better working conditions.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "accumulation"
+            },
+            {
+              "id": "opt-B",
+              "text": "achievement"
+            },
+            {
+              "id": "opt-C",
+              "text": "defeat"
+            },
+            {
+              "id": "opt-D",
+              "text": "sermon"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "accomplishment (n): sự hoàn thiện, thành tựu = achievement (n): thành tựu\naccumulation (n): sự tích luỹ\ndefeat (n): sự thất bại, sự tiêu tan\nsermon (n): bài thuyết giáo; bài thuyết pháp\nTạm dịch: Khi bà Bell là giám đốc công ty, thành tựu đầu tiên của bà là mang lại điều kiện làm việc tốt hơn.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0006-393981",
+          "questionNumber": 70,
+          "text": "Logical thinking and problem solving: Choose A, B, C or D to answer each question.\nAn elephant and a tiger were carrying full sacks on their backs. The elephant started complaining that his load was too heavy. The tiger said to him: \"Why are you complaining? If you gave me one of your sacks, I'd have double what you have; and if I give you one of my sacks, we'd have an even amount.\" How many sacks were each of them carrying?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Elephant: 3, Tiger: 5"
+            },
+            {
+              "id": "opt-B",
+              "text": "Elephant: 5, Tiger: 7"
+            },
+            {
+              "id": "opt-C",
+              "text": "Elephant: 7, Tiger: 9"
+            },
+            {
+              "id": "opt-D",
+              "text": "Elephant: 2, Tiger: 4"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Giải thích\nGọi số bao hàng của Voi là E và số bao hàng của Hổ là T. Chúng ta có hai giả thiết dựa trên lời nói của Hổ:\n1. Giả thiết thứ nhất: \"If you gave me one of your sacks, I'd have double what you have.\"\n* Nếu Voi đưa 1 bao cho Hổ, Voi còn (E - 1) bao và Hổ có (T + 1) bao.\n* Lúc này số bao của Hổ gấp đôi Voi:\nT + 1 = 2(E - 1)\nT + 1 = 2E - 2\nT = 2E - 3 (Phương trình 1)\n2. Giả thiết thứ hai: \"If I give you one of my sacks, we'd have an even amount.\"\n* Nếu Hổ đưa 1 bao cho Voi, Hổ còn (T - 1) bao và Voi có (E + 1) bao.\n* Lúc này hai bên bằng nhau:\nT - 1 = E + 1\nT = E + 2 (Phương trình 2)\n3. Kết hợp hai phương trình:\nThay giá trị T từ phương trình 2 vào phương trình 1:\nE + 2 = 2E - 3\n2 = E - 3\nBây giờ tìm T: T = E + 2 = 5 + 2 = 7\nKết quả: Voi mang 5 bao và Hổ mang 7 bao.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-238884",
+          "questionNumber": 71,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nSunbathing is still a popular activity. People do it even though they know it can cause cancer,",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Despite the fact that sunbathing can cause cancer, it is still a popular activity. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Because sunbathing is still a popular activity, it can cause cancer. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Sunbathing is still a popular activity as long as it can cause cancer. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Unless it can cause cancer, sunbathing is still a popular activity. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tạm dịch: Tắm nắng vẫn là một hoạt động phổ biến. Mọi người làm điều đó mặc dù họ biết nó có thể gây ung thư.\nXét các phương án.\n(1) Mặc dù tắm nắng có thể gây ung thư, nó vẫn là một hoạt động phổ biến. (đúng)\n(2) Vì tắm nắng vẫn là một hoạt động phổ biến, nó có thể gây ung thư. (Sai nghĩa)\n(3) Tắm nắng vẫn là một hoạt động phổ biến miễn là nó có thể gây ung thư. (Sai nghĩa)\n(4) Trừ khi nó có thể gây ung thư, tắm nắng vẫn là một hoạt động phổ biến. (Sai nghĩa)",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-301745",
+          "questionNumber": 72,
+          "text": "Logical thinking and problem solving: Choose A, B C or D to answer each question.\nWhich of the following is a generalisation about an animal?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "That lion ate a horse yesterday."
+            },
+            {
+              "id": "opt-B",
+              "text": "Lions are carnivores."
+            },
+            {
+              "id": "opt-C",
+              "text": "Their lions must be carnivores."
+            },
+            {
+              "id": "opt-D",
+              "text": "Some lions are carnivores."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Cần chọn một đáp án phù hợp\nDịch đề bài: Đáp án nào dưới đây là một nhận xét chung chung?\nThat lion ate a horse yesterday: Con sư tử đó ăn 1 con ngựa ngày hôm qua.\nLions are carnivores: Sư tử là loài ăn thịt.\nTheir lions must be carnivores: Sư tử của họ chắc hẳn là loài ăn thịt.\nSome lions are carnivores: Một vài con sư tử là loài ăn thịt.\n“Nhận xét chung chung (generalisation)” là những sự thật luôn đúng về mọi cá thể của một loài/kiểu... Khi cần đưa ra một nhận xét chung chung, sử dụng danh từ với mạo từ “a/an” hoặc không cần mạo từ.\nVậy nên đáp án “Lions are carnivores” là đáp án phù hợp nhất.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-309824",
+          "questionNumber": 73,
+          "text": "Logical thinking and problem solving: Choose A, B C or D to answer each question.\nA Tiebreaker is an additional contest carried out to establish a winner among tied contestants. Choose one situation from the options below that best represents a Tiebreaker.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "At halftime, the score is tied at 2-2 in a football match."
+            },
+            {
+              "id": "opt-B",
+              "text": "Serena and Maria have each secured 1 set in the game."
+            },
+            {
+              "id": "opt-C",
+              "text": "The umpire tosses a coin to decide which team will have a bat first."
+            },
+            {
+              "id": "opt-D",
+              "text": "RCB and KKR each finished at 140 all out."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Đáp án đúng là D\nTiebreaker là một cuộc thi bổ sung được tiến hành để xác định người chiến thắng trong số những thí sinh hòa điểm. Chọn một tình huống từ các tùy chọn bên dưới thể hiện tốt nhất tình huống Tiebreaker.\nA. Vào giờ nghỉ giải lao, tỷ số hòa 2-2 trong một trận bóng đá.\nB. Serena và Maria mỗi người đã giành được 1 set trong trò chơi.\nC. Trọng tài tung đồng xu để quyết định đội nào sẽ có gậy đánh bóng trước.\nD. RCB và KKR đều kết thúc với 140 điểm.\nVới ngữ cảnh câu hỏi, ta hiểu “tiebreaker” là một hiệp phụ để quyết định người chiến thắng chung cuộc khi 2 đội/ người có cùng số điểm. Như vậy, đáp án D thể hiện đúng nhất tình huống “tiebreaker”",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0008-235335",
+          "questionNumber": 74,
+          "text": "_________ there is not enough information on the effects of smoke in the atmosphere, doctors have proved that air pollution causes lung diseases.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "In spite of"
+            },
+            {
+              "id": "opt-B",
+              "text": "Although"
+            },
+            {
+              "id": "opt-C",
+              "text": "Therefore"
+            },
+            {
+              "id": "opt-D",
+              "text": "However"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "In spite of + N/Ving: mặc dù\nAlthough: mặc dù\nTherefore: vì thế, cho nên\nHowever: tuy nhiên\nCăn cứ vào ngữ cảnh chọn Although.\nTạm dịch: Mặc dù không có đủ thông tin về ảnh hưởng của khói thuốc trong khí quyển, các bác sĩ đã chứng minh rằng ô nhiễm không khí gây ra các bệnh về phổi.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0008-235405",
+          "questionNumber": 75,
+          "text": "The children loved ________ the old castle.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "explore"
+            },
+            {
+              "id": "opt-B",
+              "text": "exploring"
+            },
+            {
+              "id": "opt-C",
+              "text": "explored"
+            },
+            {
+              "id": "opt-D",
+              "text": "to explore"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "- Giải thích: love + V-ing: yêu thích làm gì.\nTạm dịch: Bọn trẻ thích khám phá những lâu đài cổ.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0010-234595",
+          "questionNumber": 76,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\nI would never have guessed that the book would be so terribly dull.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Many other books that I have ever read have been as uninteresting as this one. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "This book is probably the most boring one that I have ever read. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "It's very likely that every other book I have ever read in my life is more interesting than this one. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "A number of books are supposedly as boring as this one, but I have not read any of them. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-236838",
+          "questionNumber": 77,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nShe'd better leave a message, _______?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "didn't she"
+            },
+            {
+              "id": "opt-B",
+              "text": "hadn't she"
+            },
+            {
+              "id": "opt-C",
+              "text": "had she"
+            },
+            {
+              "id": "opt-D",
+              "text": "did she"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Tạm dịch: “Cô ấy nên để lại lời nhắn, phải không?”\nMệnh đề trước dấu phẩy có cấu trúc: had better + V, thì câu hỏi đuôi là: hadn’t + S.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0005-234159",
+          "questionNumber": 78,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nThe Angkor complex ______ the entire range of Khmer art from the 9th to the 14th century.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "represented"
+            },
+            {
+              "id": "opt-B",
+              "text": "represents"
+            },
+            {
+              "id": "opt-C",
+              "text": "represent"
+            },
+            {
+              "id": "opt-D",
+              "text": "was represented"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Tạm dịch: Quần thể Angkor đại diện cho toàn bộ nghệ thuật của người Khơ-me từ thế kỉ thứ 9 đến thế kỉ 14.\nCâu mang nghĩa chủ động nên ta loại was represented.\nChủ ngữ \"The Angkor complex\" ở dạng số ít nên ta loại represent.\nTrong câu có dấu hiệu trạng từ thời gian chung \"từ thế kỉ thứ 9 đến thế kỉ 14\" là bổ nghĩa cho \" nghệ thuật của người Khơ-me\" nên không thể chia ở quá khứ đơn, vì đây không phải là trạng từ chỉ thời gian trong quá khứ của cả câu. Đáp án represents.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0004-309656",
+          "questionNumber": 79,
+          "text": "Which of the following best exemplifies \"reimbursement,\" referring to the repayment of expenses?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "An employee receives extra payment for working overtime."
+            },
+            {
+              "id": "opt-B",
+              "text": "An employee is paid back for the cost of supplies purchased for a work project."
+            },
+            {
+              "id": "opt-C",
+              "text": "An employee is given a raise for excellent performance."
+            },
+            {
+              "id": "opt-D",
+              "text": "An employee is rewarded with a gift card for meeting a sales target."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Xem giải thích chi tiết trong đề",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0010-237925",
+          "questionNumber": 80,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nNam: “What do you personally do to keep fit?”\nLan: “ _________ ”",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "I think keeping fit is necessary for everyone. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "As far as I know, more and more people exercise to keep fit. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Fitness centres are mushrooming. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "I just do morning exercise and maintain a balanced diet. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Dịch đế: Nam: “Bạn làm gì để giữ dáng?”\nLan: “ _________ ”\n(1) Tôi nghĩ giữ dáng là cần thiết cho mọi người.\n(2) Theo tôi biết, ngày càng có nhiều người tập thể dục để giữ dáng.\n(3) Trung tâm thể hình đang mọc lên như nấm.\n(4) Tôi chỉ tập thể dục buổi sáng và duy trì chế độ ăn uống cân bằng.\nCăn cứ vào ngữ cảnh chọn (4).",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0004-237821",
+          "questionNumber": 81,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\n- \"Can I take away your dish?\" - \"Wait a minute. ______\"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "I can't finish. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "I don't finish. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "I have to finish. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "I haven't finished. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Hướng dẫn\nTạm dịch:\n\"Tôi có thể mang món ăn của bạn đi không?\" - \"Chờ một chút. _____\n(1) Tôi không thể ăn xong\n(2) Tôi không ăn xong\n(3) Tôi phải ăn xong\n(4) Tôi chưa ăn xong\nCăn cứ vào ngữ cảnh chọn (4).",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0010-234862",
+          "questionNumber": 82,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nEcotourism is a form of sustainable travel that supports the local environment instead of putting more pressure _______ it and exploiting its resources.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "to"
+            },
+            {
+              "id": "opt-B",
+              "text": "for"
+            },
+            {
+              "id": "opt-C",
+              "text": "on"
+            },
+            {
+              "id": "opt-D",
+              "text": "at"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Ta có: put pressure on sth: gây áp lực cho cái gì\nTạm dịch: Du lịch sinh thái là một hình thức du lịch bền vững giúp ích cho môi trường địa phương thay vì gây áp lực nhiều hơn cho nó và khai thác tài nguyên của nó.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-302240",
+          "questionNumber": 83,
+          "text": "Logical thinking and problem solving: Choose A, B C or D to answer each question.\nYou are on a street and a stranger approaches you to ask: \"Excuse me, where's Tran Hung Dao Street, please?\"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "I think you are right."
+            },
+            {
+              "id": "opt-B",
+              "text": "Yes, that's correct."
+            },
+            {
+              "id": "opt-C",
+              "text": "Over there, I believe."
+            },
+            {
+              "id": "opt-D",
+              "text": "Okay, so long."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Cần chọn một đáp án phù hợp\nDịch đề bài: Bạn đang ở trên đường và có một người lạ tiến đến để hỏi: “Xin lỗi, đường Trần Hưng Đạo ở đâu ạ?”\nI think you are right: Tôi nghĩ là bạn đúng đấy\nYes, that's correct: Ừ, đúng rồi đấy\nOver there, I believe: Ở đằng kia, tôi nghĩ vậy\nOkay, so long: Được, chào cậu.\nNgười lạ đang hỏi đường, cho nên đáp án lý nhất là “Over there, I believe”.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-236027",
+          "questionNumber": 84,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nStudents will not be allowed into the exam room if they ______ their student cards.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "don't produce"
+            },
+            {
+              "id": "opt-B",
+              "text": "didn't produce"
+            },
+            {
+              "id": "opt-C",
+              "text": "produced"
+            },
+            {
+              "id": "opt-D",
+              "text": "hadn't produced"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tạm dịch: Học sinh sẽ không được phép vào phòng thi nếu họ không xuất trình thẻ sinh viên.\nXét các đáp án.\ndon't produce -> Cấu trúc câu điều kiện loại 1: If + S + V(s/es), S + will/can/shall + V(nguyên mẫu)\ndidn't produce -> Đây là tình huống có thể xảy ra ở hiện tại hoặc tương lai, nên ta dùng câu điều kiện loại 1\nproduced -> Học sinh sẽ không được phép vào phòng thi nếu họ xuất trình thẻ sinh viên, vô nghĩa\nhadn't produced -> Sai cấu trúc câu điều kiện loại 1",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-234645",
+          "questionNumber": 85,
+          "text": "The more you have tried to edit the article, ________.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "it becomes better"
+            },
+            {
+              "id": "opt-B",
+              "text": "the better it becomes"
+            },
+            {
+              "id": "opt-C",
+              "text": "the more it has become"
+            },
+            {
+              "id": "opt-D",
+              "text": "it has becomes better and better"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Cấu trúc so sánh đồng tiến: The + so sánh hơn + S + V, the + so sánh hơn + S + V: Càng...càng\nTạm dịch: Bạn càng cố gắng chỉnh sửa bài viết, nó càng trở nên tốt hơn.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0010-303659",
+          "questionNumber": 86,
+          "text": "Which of the following situations best illustrates \"collaboration\" where people work together toward a common goal?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Mark completes a project on his own and submits it without input from others."
+            },
+            {
+              "id": "opt-B",
+              "text": "Mark and his teammates hold a brainstorming session to gather ideas for their group project."
+            },
+            {
+              "id": "opt-C",
+              "text": "Mark finishes his part of the project and doesn't communicate with his teammates."
+            },
+            {
+              "id": "opt-D",
+              "text": "Mark decides to do his work in isolation to avoid distractions."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0005-238812",
+          "questionNumber": 87,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nGreenpeace has realized the seriousness of environmental pollution. It urges the government worldwide to take action soon.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Having realized the seriousness of environmental pollution, Greenpeace urges the government worldwide to take action soon. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Greenpeace has realized the seriousness of environmental pollution so that it urges the government worldwide to take action soon. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Greenpeace has realized the seriousness of environmental pollution whereas it urges the government worldwide to take action soon. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Realized the seriousness of environmental pollution, or else Greenpeace urges the government worldwide to take action soon. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tạm dịch: Hòa bình xanh đã nhận ra sự nghiêm trọng của ô nhiễm môi trường. Nó kêu gọi chính phủ trên toàn thế giới sớm hành động.\nXét các phương án.\n(1) Nhận thấy sự nghiêm trọng của ô nhiễm môi trường, Hòa bình xanh kêu gọi chính phủ trên toàn thế giới sớm hành động. (đúng)\n(2) Hòa bình xanh đã nhận ra sự nghiêm trọng của ô nhiễm môi trường để thúc giục chính phủ trên toàn thế giới sớm hành động. (Sai vì khác câu gốc về nghĩa)\n(3) Hòa bình xanh đã nhận ra sự nghiêm trọng của ô nhiễm môi trường trong khi nó thúc giục chính phủ trên toàn thế giới sớm hành động. (Sai vì khác câu gốc về nghĩa)\n(4) Đã nhận ra mức độ nghiêm trọng của ô nhiễm môi trường, nếu không Hòa bình xanh sẽ kêu gọi chính phủ trên toàn thế giới sớm hành động. (Sai vì khác câu gốc về nghĩa)\n- Urge sb to do sth: thúc giục ai làm gì.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-238576",
+          "questionNumber": 88,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.\nIt was <u>inevitable</u> that the smaller event management company will merge with the larger.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "important"
+            },
+            {
+              "id": "opt-B",
+              "text": "urgent"
+            },
+            {
+              "id": "opt-C",
+              "text": "necessary"
+            },
+            {
+              "id": "opt-D",
+              "text": "avoidable"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Hướng dẫn\ninevitable /ɪˈnevɪtəbl/ (a): không thể tránh khỏi >< avoidable /əˈvɔɪdəbl/ (a): có thể tránh\nimportant /ɪmˈpɔːrtnt/ (a): quan trọng\nurgent /ˈɜːrdʒənt/ (a): khẩn cấp\nnecessary /ˈnesəsəri/ (a): cần thiết\nTạm dịch: Không thể tránh khỏi là công ty quản lý sự kiện nhỏ hơn sẽ hợp nhất với một công ty lớn hơn.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-238575",
+          "questionNumber": 89,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.\nS. Mayo Hospital in New Orleans was so named in recognition of Dr. Mayo's <u>outstanding</u> humanitarianism.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "remarkable"
+            },
+            {
+              "id": "opt-B",
+              "text": "undinguished"
+            },
+            {
+              "id": "opt-C",
+              "text": "charitable"
+            },
+            {
+              "id": "opt-D",
+              "text": "popular"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "outstanding /aʊtˈstændɪŋ/ (a): nổi bật >< undistinguished /ˌʌndɪˈstɪŋwɪʃt/ (a): không thể phân biệt được, bình thường\nremarkable /rɪˈmɑːkəbl/ (a): đáng chú ý\ncharitable /ˈtʃærətəbl/ (a): nhân đức, từ thiện\npopular /ˈpɒpjʊlə(r)/ (a): phổ biến\nTạm dịch: Bệnh viện S. Mayo ở New Orleans được đặt tên vậy để công nhận chủ nghĩa nhân đạo nổi bật của bác sĩ Mayo.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0010-404214",
+          "questionNumber": 90,
+          "text": "Logical thinking and problem solving: Choose A, B C or D to answer each question.\nYou live in an apartment building with thin walls. Your upstairs neighbor plays loud music from 11 PM to 2 AM every night, keeping you from sleeping. You work 8 AM-5 PM at a safety-critical job (e.g., operating machinery). You have politely asked them to stop twice; they apologized but didn't change. Building management has a \"24-hour response policy\" for noise complaints but is slow. Police non-emergency line takes 2-3 hours to respond. What is your best next step?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Call the police non-emergency line once at 11:30 PM to file a formal disturbance report, then follow up with management the next day using the police case number as evidence."
+            },
+            {
+              "id": "opt-B",
+              "text": "Buy earplugs and a white noise machine, then file a written complaint to management each morning with decibel readings from a phone app."
+            },
+            {
+              "id": "opt-C",
+              "text": "Leave a polite note under their door explaining that you work a safety-critical job, and request a one-hour compromise (e.g., loud music only until midnight instead of 2 AM)."
+            },
+            {
+              "id": "opt-D",
+              "text": "Ask your neighbor to switch to headphones every night at 11 PM, offering to buy them a $30 Bluetooth headphone set as a goodwill gesture."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-234889",
+          "questionNumber": 91,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nFactories which produce a lot of toxic fumes are contributing _______ the destruction ______ the environment.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "for - around"
+            },
+            {
+              "id": "opt-B",
+              "text": "by - against"
+            },
+            {
+              "id": "opt-C",
+              "text": "into - upon"
+            },
+            {
+              "id": "opt-D",
+              "text": "to - of"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Ta có: contribute (st) to st: đóng góp vào; of: của (ai/cái gì)\nTạm dịch: Những nhà máy thải ra nhiều khói độc đang góp phần hủy hoại môi trường.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0006-237032",
+          "questionNumber": 92,
+          "text": "The preservation of ancient sites and historical buildings is a job ______ requires a person ready to fight a long battle.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "whose"
+            },
+            {
+              "id": "opt-B",
+              "text": "which"
+            },
+            {
+              "id": "opt-C",
+              "text": "where"
+            },
+            {
+              "id": "opt-D",
+              "text": "what"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-237118",
+          "questionNumber": 93,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nThat book is written by a famous author. It's about life in Paris ________ for two years.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "who she has lived"
+            },
+            {
+              "id": "opt-B",
+              "text": "that she has lived"
+            },
+            {
+              "id": "opt-C",
+              "text": "where she has lived"
+            },
+            {
+              "id": "opt-D",
+              "text": "whom she has lived"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Tạm dịch: Cuốn sách đó được viết bởi một tác giả nổi tiếng. Đó là về cuộc sống ở Paris, nơi cô đã sống trong khoảng hai năm.\nXét các phương án.\nwho she has lived → Paris là nơi chốn (where), không phải chỉ người nên không dùng who.\nthat she has lived → Đây là mệnh đề trạng ngữ nên không được dùng “that”–vì that không thể thay thế cho danh từ chỉ địa điểm, nơi chốn; nó chỉ dùng thay thế cho danh từ chỉ người/vật trong mệnh đề quan hệ xác định. Ngoài ra, cũng không thể dùng phương án này với cách hiểu là câu chẻ (sẽ nhầm tưởng cấu trúc “It be.... + that +...”), vì nó không có hàm ý nhấn mạnh “cuộc sống Paris”, mà mệnh đề sau đó chỉ là thành phần giải thích để làm rõ nghĩa cũng như thông tin cho câu.\nwhere she has lived → Đúng nghĩa với đề bài. (where = in which)\nwhom she has lived → Paris là nơi chốn (where), không phải chỉ người nên không dùng whom.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-236677",
+          "questionNumber": 94,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\n_______ roads are normal on holiday weekends.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "congested"
+            },
+            {
+              "id": "opt-B",
+              "text": "choked"
+            },
+            {
+              "id": "opt-C",
+              "text": "massed"
+            },
+            {
+              "id": "opt-D",
+              "text": "stuffed"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Giải thích\ncongested /kənˈdʒestɪd/ (a). tắc nghẽn\nchoked /tʃəʊkt/ (a). nghẹn ngào\nmassed /mæst/ (a). được chất thành đống\nstuffed /stʌft/ (a). nhồi\nTạm dịch: Các con đường bị tắc nghẽn giao thông là điều bình thường vào các dịp nghỉ lễ cuối tuần.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-238768",
+          "questionNumber": 95,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nMary left home to start an independent life. She realised how much her family meant to her.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Only when Mary realised how much her family meant to her did she leave home to start an independent life. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "To realise how much her family meant to her, Mary decided to leave home to start an independent life. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Not until Mary had left home to start an independent life did she realise how much her family meant to her. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Mary left home to start an independent life with a view to realising how much her family meant to her. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Tạm dịch: Mary rời khỏi nhà để bắt đầu một cuộc sống độc lập. Cô nhận ra gia đình có ý nghĩa với cô như thế nào.\nXét các phương án.\n(1) Chỉ khi Mary nhận ra gia đình có ấy có ý nghĩa thế nào thì cô ấy mới rời khỏi nhà để bắt đầu một cuộc sống tự lập. (sai nghĩa)\n(2) Để nhận ra gia đình có ý nghĩa thế nào với cô ấy, Mary quyết định rời khỏi nhà để bắt đầu một cuộc sống độc lập. (sai nghĩa)\n(3) Mãi đến khi Mary rời khỏi nhà để bắt đầu một cuộc sống tự lập, cô mới nhận ra gia đình mình có ý nghĩa như thế nào. (đúng)\n(4) Mary rời khỏi nhà để bắt đầu một cuộc sống độc lập với mục đích nhận ra gia đình có ý nghĩa như thế nào đối với cô. (sai nghĩa)\n- Only when + S + V + O + Aux + S + V + O. chỉ khi khi... thì...\n- Not until + S + V + O + Aux + S + V + O. không mãi cho đến khi..., thì...",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-237078",
+          "questionNumber": 96,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\n________ my parents gave me the fish tank.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "It was on my birthday when"
+            },
+            {
+              "id": "opt-B",
+              "text": "It was my birthday on that"
+            },
+            {
+              "id": "opt-C",
+              "text": "It was my birthday that"
+            },
+            {
+              "id": "opt-D",
+              "text": "It was on my birthday that"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Cấu trúc câu chẻ. It is/was....... that....... chính là\nLoại \"It was on my birthday when\" vì trong cấu trúc này, ta dùng \"that\"; loại \"It was my birthday on that\" vì “on” đứng sai vị trí; loại \"It was my birthday that\" vì thiếu giới từ “on”.\nTạm dịch: Chính là vào sinh nhật của tôi bố mẹ đã tặng tôi một bể cá.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-494333",
+          "questionNumber": 97,
+          "text": "Sustainable living is essential for ensuring a healthier planet for children today and for future (31) _______.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "ancestries"
+            },
+            {
+              "id": "opt-B",
+              "text": "lineages"
+            },
+            {
+              "id": "opt-C",
+              "text": "offsprings"
+            },
+            {
+              "id": "opt-D",
+              "text": "generations"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Đáp án đúng là D\nA. ancestries: tổ tiên, nguồn gốc dòng họ\nB. lineages: dòng dõi, huyết thống\nC. offsprings: con cháu, thế hệ sau\nD. generations: các thế hệ\nTa có cụm future generations: các thế hệ trong tương lai\nTrích bài: Sustainable living is essential for ensuring a healthier planet for children today and for future generations.\nTạm dịch: Sống bền vững là điều cần thiết để đảm bảo một hành tinh khỏe mạnh hơn cho trẻ em ngày nay và cho các thế hệ tương lai.",
+          "contextId": "ctx_grp_De_0001_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-494335",
+          "questionNumber": 98,
+          "text": "(32) _______ emerged in the 1990s as a response to economic practices that overlooked the needs of future communities.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "The developed concept"
+            },
+            {
+              "id": "opt-B",
+              "text": "The concept of sustainable development"
+            },
+            {
+              "id": "opt-C",
+              "text": "Such the development of the concept"
+            },
+            {
+              "id": "opt-D",
+              "text": "The development of the sustainable concept"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Đáp án đúng là B\nA. Khái niệm đã được phát triển\nB. Khái niệm phát triển bền vững\nC. Sự phát triển như vậy của khái niệm\nD. Sự phát triển của khái niệm bền vững\nPhương án B phù hợp nhất với thông tin phía sau về sự xuất hiện hay chính là sửa đổi của khái niệm phát triển bền vững, và không hợp lí với các phương án còn lại về sự phát triển của khái niệm.\nTrích bài: The concept of sustainable development emerged in the 1990s as a response to economic practices that overlooked the needs of future communities.\nTạm dịch: Khái niệm phát triển bền vững xuất hiện vào những năm 1990 như một phản ứng trước các hoạt động kinh tế đã bỏ qua nhu cầu của các cộng đồng trong tương lai.",
+          "contextId": "ctx_grp_De_0001_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-494334",
+          "questionNumber": 99,
+          "text": "It's essential (33) _______ to protect the environment.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "for knowing several sustainable practices in our daily lives"
+            },
+            {
+              "id": "opt-B",
+              "text": "how we need to apply several sustainable practices into our daily lives"
+            },
+            {
+              "id": "opt-C",
+              "text": "that we need to adopt several sustainable practices in our daily lives"
+            },
+            {
+              "id": "opt-D",
+              "text": "when we leverage several sustainable practices in our daily lives"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Đáp án đúng là C. Ta có cấu trúc: It's essential that + S + V (bare infinitive) hoặc It's essential (for Sb) to do sth để diễn đạt điều gì đó là cần thiết. C. that we need to adopt several sustainable practices in our daily lives -> đúng cả ngữ pháp và ý nghĩa. A sai vì \"essential for knowing\" không phù hợp với cấu trúc của câu. B, D sai vì cụm thông tin phía sau không phù hợp để đứng sau \"It's essential\". Trích bài: It's essential that we need to adopt several sustainable practices in our daily lives to protect the environment. Tạm dịch: Điều cần thiết là chúng ta cần áp dụng nhiều hành động bền vững trong cuộc sống hằng ngày để bảo vệ môi trường.",
+          "contextId": "ctx_grp_De_0001_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-494336",
+          "questionNumber": 100,
+          "text": "Another vital aspect is limiting waste; by reducing single-use plastics and opting (34) _______ reusable alternatives, individuals can significantly decrease their environmental footprint.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "to"
+            },
+            {
+              "id": "opt-B",
+              "text": "for"
+            },
+            {
+              "id": "opt-C",
+              "text": "in"
+            },
+            {
+              "id": "opt-D",
+              "text": "by"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Đáp án đúng là B. Ta có opt for: lựa chọn cho. Trích bài: Another vital aspect is limiting waste; by reducing single-use plastics and opting for reusable alternatives, individuals can significantly decrease their environmental footprint. Tạm dịch: Một khía cạnh quan trọng khác là hạn chế rác thải; bằng cách giảm việc sử dụng nhựa dùng một lần và lựa chọn các giải pháp có thể tái sử dụng, mỗi cá nhân có thể giảm đáng kể dấu chân môi trường của mình.",
+          "contextId": "ctx_grp_De_0001_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-494337",
+          "questionNumber": 101,
+          "text": "By (35) _______ these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "embracing"
+            },
+            {
+              "id": "opt-B",
+              "text": "prefering"
+            },
+            {
+              "id": "opt-C",
+              "text": "objecting"
+            },
+            {
+              "id": "opt-D",
+              "text": "converting"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Đáp án đúng là A. A. đón nhận. B. thích hơn. C. phản đối. D. chuyển đổi. Trích bài: By embracing these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs. Tạm dịch: Bằng cách đón nhận những thay đổi có liên kết này, chúng ta có thể cùng nhau tạo ra một thế giới bền vững, nơi mọi trẻ em đều có thể phát triển, đảm bảo rằng thế hệ trẻ trong tương lai sẽ được thừa hưởng một hành tinh có khả năng đáp ứng nhu cầu của họ.",
+          "contextId": "ctx_grp_De_0001_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0004-235926",
+          "questionNumber": 102,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\nWho is going to paint the house?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Who is the house going to be painted by?"
+            },
+            {
+              "id": "opt-B",
+              "text": "Who is going to be painted the house?"
+            },
+            {
+              "id": "opt-C",
+              "text": "By whom is the house going to be painted?"
+            },
+            {
+              "id": "opt-D",
+              "text": "By whom is going to the house be painted?"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Kiến thức câu bị động thì tương lai gần.\nS + am/is/are + going to + be + P2/V_ed + by + O\nTạm dịch:\nWho is going to paint the house?: Ai sẽ sơn ngòi nhà này?\nBy whom is the house going to be pained?: Ngôi nhà này sẽ được sơn bởi ai?\nĐáp án: By whom is the house going to be pained?",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0010-237918",
+          "questionNumber": 103,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nThao: “Are you dissatisfied with my feedback? You look a bit upset. ”\nMs Lan: “ _________ . I enjoyed it. ”",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "At all costs (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Just in case (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Not in the least (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "You are welcome (4)"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Dịch để: Thao: “Cô không hài lòng về phản hồi của em ạ? Cô có vẻ đang giận. ”\nCô Lan: “ _________ . Cô thích nó. ”\n(1) Bằng bất cứ giá nào\n(2) Trong trường hợp\n(3) Không hề\n(4) Em cứ tự nhiên\nCăn cứ vào ngữ cảnh chọn (3).",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0009-238474",
+          "questionNumber": 104,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\n___________ is on 14 February when you give a valentine card to someone you have, or would like to have, a romantic relationship with.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Mother's Day"
+            },
+            {
+              "id": "opt-B",
+              "text": "Thanksgiving"
+            },
+            {
+              "id": "opt-C",
+              "text": "Independence Day"
+            },
+            {
+              "id": "opt-D",
+              "text": "Valentine's Day"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Mother's Day: ngày của Mẹ\nThanksgiving: Lễ Tạ ơn\nIndependence Day: Quốc khánh\nValentine's Day: Lễ Tình nhân\nTạm dịch: Lễ Tình nhân diễn ra vào ngày 14 tháng 2 khi bạn tặng thiệp Valentine cho người mà bạn có hoặc muốn có một mối quan hệ lãng mạn.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-302848",
+          "questionNumber": 105,
+          "text": "What is “sparking” in paragraph 1 closest in meaning to?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "twinkling"
+            },
+            {
+              "id": "opt-B",
+              "text": "tackling"
+            },
+            {
+              "id": "opt-C",
+              "text": "expanding"
+            },
+            {
+              "id": "opt-D",
+              "text": "triggering"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "",
+          "contextId": "ctx_grp_De_0007_q36_q40",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-81278",
+          "questionNumber": 106,
+          "text": "What is \"sparking\" in paragraph 1 closest in meaning to?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "twinkling"
+            },
+            {
+              "id": "opt-B",
+              "text": "tackling"
+            },
+            {
+              "id": "opt-C",
+              "text": "expanding"
+            },
+            {
+              "id": "opt-D",
+              "text": "triggering"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "“Sparking” trong đoạn 1 gần nghĩa với từ nào nhất?\nA. lấp lánh\nB. giải quyết\nC. mở rộng\nD. gây ra (Đáp án đúng)\nGiải thích: Từ “sparking” trong câu này có nghĩa là “gây ra”, vì nó ám chỉ sự gia tăng lo ngại về vấn đề béo phì, đặc biệt là trong nhóm trẻ em và thanh thiếu niên.",
+          "contextId": "ctx_grp_De_0007_q36_q40",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-81277",
+          "questionNumber": 107,
+          "text": "What does \"it\" in paragraph 2 refer to?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "obesity"
+            },
+            {
+              "id": "opt-B",
+              "text": "heart disease"
+            },
+            {
+              "id": "opt-C",
+              "text": "diabete"
+            },
+            {
+              "id": "opt-D",
+              "text": "cancer"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "“It” trong đoạn 2 ám chỉ cái gì?\nA. béo phì\nB. bệnh tim\nC. bệnh tiểu đường\nD. ung thư\nIn 2013, the American Medical Association recognized obesity as a disease, and many health organizations now consider it a global pandemic.\nTạm dịch: Vào năm 2013, Hiệp hội Y khoa Hoa Kỳ đã công nhận béo phì là một căn bệnh, và hiện nay nhiều tổ chức y tế coi đó là một đại dịch toàn cầu.\nGiải thích: Từ “it” trong câu ám chỉ “obesity” (béo phì), vì trước đó, tác giả đã đề cập đến béo phì và các tác động của nó đối với sức khỏe.",
+          "contextId": "ctx_grp_De_0007_q36_q40",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-81280",
+          "questionNumber": 108,
+          "text": "Which of the following best paraphrases this sentence: \"Governments and policymakers need to do all they can to avoid passing health, social, and economic costs onto the younger generation.\"?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Passing health, social and economic costs onto the younger generation must be done by governments and policymakers."
+            },
+            {
+              "id": "opt-B",
+              "text": "Every possible step must be taken by governments and policymakers to prevent health, social, and economic costs from being passed onto the younger generation."
+            },
+            {
+              "id": "opt-C",
+              "text": "Governments and policymakers are responsible for passing health, social and economic expenses onto the next generations."
+            },
+            {
+              "id": "opt-D",
+              "text": "Every possible policy needs to be made by governments to avoid health, social and economic costs on the younger generation."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Câu nào dưới đây diễn đạt đúng nghĩa câu: “Governments and policymakers need to do all they can to avoid passing health, social, and economic costs onto the younger generation.”? (Các chính phủ và các nhà hoạch định chính sách cần làm mọi cách để tránh chuyển gánh nặng về chi phí y tế, xã hội và kinh tế sang thế hệ trẻ.)\nA. Chính phủ và các nhà hoạch định chính sách phải làm mọi cách để chuyển các chi phí về sức khỏe, xã hội và kinh tế cho thế hệ trẻ.\nB. Chính phủ và các nhà hoạch định chính sách phải thực hiện mọi bước có thể để ngăn chặn việc chuyển các chi phí về sức khỏe, xã hội và kinh tế cho thế hệ trẻ.\nC. Chính phủ và các nhà hoạch định chính sách có trách nhiệm chuyển chi phí sức khỏe, xã hội và kinh tế cho thế hệ kế tiếp.\nD. Chính phủ và các nhà hoạch định chính sách có thể để tránh chi phí sức khỏe, xã hội và kinh tế cho thế hệ trẻ.\nGiải thích: Câu B diễn đạt đúng ý của đoạn văn, nhấn mạnh việc các nhà hoạch định chính sách cần làm mọi thứ có thể để ngăn chặn việc chuyển các chi phí cho thế hệ trẻ.",
+          "contextId": "ctx_grp_De_0007_q36_q40",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-81279",
+          "questionNumber": 109,
+          "text": "What is paragraph 4 mainly about?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Some reasons for obesity"
+            },
+            {
+              "id": "opt-B",
+              "text": "How lifestyle affects the possibility of obesity"
+            },
+            {
+              "id": "opt-C",
+              "text": "The importance of the healthcare system"
+            },
+            {
+              "id": "opt-D",
+              "text": "Habits of consuming fat, sugar and salt"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Đoạn 4 chủ yếu nói về gì?\nSome reasons for obesity",
+          "contextId": "ctx_grp_De_0007_q36_q40",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-234763",
+          "questionNumber": 110,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nThe next meeting will be held ________ March, probably ________ the second Tuesday of the month.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "in - at"
+            },
+            {
+              "id": "opt-B",
+              "text": "in - on"
+            },
+            {
+              "id": "opt-C",
+              "text": "on - in"
+            },
+            {
+              "id": "opt-D",
+              "text": "on - at"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Ta có: in + tháng; on + the second Tuesday (on + thứ trong tuần)\nTạm dịch: Cuộc họp tiếp theo sẽ được tổ chức vào tháng Ba, có thể là vào ngày thứ Ba thứ hai của tháng.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0010-236844",
+          "questionNumber": 111,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nThat the teacher gave him a present encourages him a lot, _______?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "doesn't it"
+            },
+            {
+              "id": "opt-B",
+              "text": "didn't it"
+            },
+            {
+              "id": "opt-C",
+              "text": "did he"
+            },
+            {
+              "id": "opt-D",
+              "text": "didn't he"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tạm dịch: “Việc giáo viên tặng quà cho anh ấy đã khích lệ anh ấy rất nhiều, phải không?”\n*Cấu trúc mệnh đề danh từ:\nThat + S + V(chia theo S) + V(chính, chia số ít): việc....\n=> Động từ chính là động từ thứ hai “encourages”, do đó câu hỏi đuôi phải dùng động từ này là đang chia ở hiện tại đơn.\nChủ từ là mệnh đề danh từ, thì dùng it ở câu hỏi đuôi. Mệnh đề giới thiệu khẳng định, phần hỏi đuôi phủ định.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-235816",
+          "questionNumber": 112,
+          "text": "How did the accident **happen**?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "come about"
+            },
+            {
+              "id": "opt-B",
+              "text": "come aboard"
+            },
+            {
+              "id": "opt-C",
+              "text": "come against"
+            },
+            {
+              "id": "opt-D",
+              "text": "come apart"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Hướng dẫn\ncome about = happen: xảy ra\ncome aboard: lên tàu\ncome against: đụng phải, va phải\ncome apart: tách khỏi, rời ra\nTạm dịch: Vụ tai nạn đã xảy ra như thế nào?",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-237454",
+          "questionNumber": 113,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nThat poor man used to live in a ________ house with two dogs and a cat.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "big brick old"
+            },
+            {
+              "id": "opt-B",
+              "text": "big old brick"
+            },
+            {
+              "id": "opt-C",
+              "text": "brick old big"
+            },
+            {
+              "id": "opt-D",
+              "text": "brick big old"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "*Theo quy tắc trật tự tính từ trong câu.\nOSASCOMP\nbig - Size: old - A: brick - M\nTạm dịch: Người đàn ông nghèo kia đã từng sống trong ngôi nhà to cũ bằng gạch với hai con chó và một con mèo.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0006-310263",
+          "questionNumber": 114,
+          "text": "Which of the following statements about a book can be a fact?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "The book is a thrilling page-turner."
+            },
+            {
+              "id": "opt-B",
+              "text": "The book was published in 2018."
+            },
+            {
+              "id": "opt-C",
+              "text": "The book has the most beautiful cover."
+            },
+            {
+              "id": "opt-D",
+              "text": "The book is the author's most inspiring work."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Đáp án: The book was published in 2018.\nCâu nào dưới đây về một cuốn sách có thể là một sự thật?\nA. Cuốn sách này là một câu chuyện hấp dẫn không thể bỏ qua.\nB. Cuốn sách này được xuất bản vào năm 2018.\nC. Cuốn sách này có bìa đẹp nhất.\nD. Cuốn sách này là tác phẩm đầy cảm hứng nhất của tác giả.\nGiải thích: Câu B là sự thật có thể kiểm chứng vì nó liên quan đến ngày phát hành của sách, trong khi các câu khác là ý kiến chủ quan.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0008-236856",
+          "questionNumber": 115,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nYou mustn't smoke at public places as hospital, ______?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "must you"
+            },
+            {
+              "id": "opt-B",
+              "text": "need you"
+            },
+            {
+              "id": "opt-C",
+              "text": "needn't you"
+            },
+            {
+              "id": "opt-D",
+              "text": "mustn't you"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tạm dịch: “Bạn không được hút thuốc lá ở những nơi công cộng như bệnh viện đâu đấy?”\nMệnh đề giới thiệu có must để chỉ sự cấm đoán, phản hồi đuôi dùng must.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-302842",
+          "questionNumber": 116,
+          "text": "Logical thinking and problem solving: Choose A, B, C or D to answer each question.\nMary is responsible for completing the budget report for the next team meeting on December 25, but she seems to be slightly behind of schedule. She asks her manager to give her three more days to finish the report. What would be the best response for her manager in this situation?\nMary: Can you give me three more days to complete the report?\nThe manager: _____-",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "That's a good idea! Let's do it."
+            },
+            {
+              "id": "opt-B",
+              "text": "The report is not informative enough for the meeting."
+            },
+            {
+              "id": "opt-C",
+              "text": "Well, I think you used to be a good employee in this company."
+            },
+            {
+              "id": "opt-D",
+              "text": "I understand, Mary. Let's set a new deadline of December 22."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Mary có trách nhiệm hoàn thành báo cáo ngân sách cho cuộc họp nhóm tiếp theo vào ngày 25 tháng 12, nhưng cô ấy có vẻ hơi chậm tiến độ. Cô ấy yêu cầu quản lý cho cô ba ngày nữa để hoàn thành báo cáo. Câu trả lời sẽ là phản ứng tốt nhất cho người quản lý trong tình huống này?\nMary: Bạn có thể cho tôi ba ngày nữa để hoàn thành báo cáo không?",
+          "subject": "Tiếng Anh"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0001_q31_q35",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 31-35**\n\nSustainable living is essential for ensuring a healthier planet for children today and for future (31) _______. By adopting eco-friendly practices, individuals can significantly contribute to reducing poverty, combating climate change, and promoting fair wages. Each decision we make whether it involves transportation, shopping, or consumption presents an opportunity to make positive environmental choices.\n(32) _______ emerged in the 1990s as a response to economic practices that overlooked the needs of future communities. Initially, the Millennium Development Goals (MDGs) aimed to improve child survival and education but often left vulnerable groups behind. In 2015, these goals were replaced by the Sustainable Development Goals (SDGs), which tackle critical issues such as extreme poverty and climate change.\nIt's essential (33) _______ to protect the environment. One of the first steps is educating oneself about environmental issues, which fosters a deeper understanding of how individual actions impact the planet. This awareness encourages advocacy for sustainable practices within communities and beyond. Another vital aspect is limiting waste; by reducing single-use plastics and opting (34) _______ reusable alternatives, individuals can significantly decrease their environmental footprint. Furthermore, conserving resources is crucial; simple changes like using water and energy more efficiently not only help the environment but also lead to cost savings. Additionally, choosing eco-friendly products helps avoid toxic chemicals that can harm both personal health and the ecosystem.\nBy (35) _______ these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs."
+        },
+        {
+          "id": "ctx_grp_De_0007_q36_q40",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 36-40**\n\nBy 2035, half of the global population could be overweight or obese, according to a warning from the World Obesity Federation (WOF). This means over four billion people may be at risk of health issues due to excessive weight. The problem is growing fastest among children and teens, sparkling concerns for the future. Currently, there are already more than a billion obese people worldwide.\nThe World Health Organization (WHO) defines obesity as \"abnormal or excessive fat accumulation that presents a risk to health.\" A body mass index (BMI) above 25 is considered overweight, and above 30 is classified as obese. Health experts warn that obesity is linked to diseases like"
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-08-22T07:26:25.096Z"
+}
