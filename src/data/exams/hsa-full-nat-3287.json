@@ -1,0 +1,1560 @@
+{
+  "id": "hsa-full-nat-3287",
+  "title": "Đề Thi ĐGNL Chuẩn HSA (Phần 3: Vật lý, Hóa học, Sinh học) #3287",
+  "description": "Đề thi được sinh tự động từ Ngân Hàng Câu Hỏi Tập Trung HSA (66 câu hỏi, tối đa 2-3 chùm câu hỏi/phần).",
+  "category": "full",
+  "durationMinutes": 195,
+  "totalQuestions": 66,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học)",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "bq-math-De_0001-239305",
+          "questionNumber": 1,
+          "text": "Cho phương trình $\\dfrac{2\\sin x + \\cos x + 1}{\\sin x - 2\\cos x + 3} = m (*)$. Tổng các giá trị nguyên của $m$ để phương trình $(*)$ có nghiệm là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$3$"
+            },
+            {
+              "id": "opt-B",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-C",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-D",
+              "text": "$5$"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Ta có $\\sin x - 2\\cos x + 3 = 0$ vô nghiệm nên<br>$PT \\Leftrightarrow 2\\sin x + \\cos x + 1 = m(\\sin x - 2\\cos x + 3)$<br>$\\Leftrightarrow (2 - m)\\sin x + (1 + 2m)\\cos x = 3m - 1$<br>Vậy để phương trình có nghiệm thì $(2 - m)^2 + (1 + 2m)^2 \\ge (3m - 1)^2 \\Leftrightarrow -\\dfrac{1}{2} \\le m \\le 2$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-255825",
+          "questionNumber": 2,
+          "text": "Một huấn luyện viên ghi lại kết quả chạy 100m của một vận động viên như sau (đơn vị: giây): $\\begin{matrix} 11 & 15 & 2 & 15 & 13 & 5 & 14 & 12 & 23 & 10 \\end{matrix}$. Do chiếc đồng hồ đếm giây của huấn luyện viên gặp trục trặc nên đã hiện sai kết quả hai lần. Hai kết quả bị sai đó là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "11 và 10."
+            },
+            {
+              "id": "opt-B",
+              "text": "2 và 23."
+            },
+            {
+              "id": "opt-C",
+              "text": "2 và 5."
+            },
+            {
+              "id": "opt-D",
+              "text": "5 và 23."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-244800",
+          "questionNumber": 3,
+          "text": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm của $AB, SC$ và $I, K$ lần lượt là giao điểm của $AN$ và $MN$ với mặt phẳng $(SBD)$. Khi đó $\\frac{KM}{KN} + \\frac{IB}{IK}$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$6$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$5$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$4$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-257880",
+          "questionNumber": 4,
+          "text": "Trường THPT Kim Bôi, khi muốn tổ chức kiểm tra học kì II cho học sinh. Người ta muốn chọn $6$ môn trong $9$ môn: Toán học, Ngữ Văn, Tiếng Anh, Vật lí, Hoá học, Sinh học, Lịch sử, Địa lí, Giáo dục công dân, để tổ chức thi trong $3$ ngày liên tiếp. Mỗi ngày thi hai môn trong hai buổi sáng, chiều. Có bao nhiêu cách xếp lịch thi nếu trong $6$ môn, bắt buộc phải có môn Toán?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$6721$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$6720$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$40321$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$40320$."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Vì bắt buộc phải có môn Toán nên có $C_8^5$ cách chọn thêm $5$ môn thi nữa.\nSau đó xếp $6$ môn vào $6$ buổi có $6!$ cách xếp.\nTheo quy tắc nhân ta có: $C_8^5 \\cdot 6! = 40320$ (cách xếp).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-239932",
+          "questionNumber": 5,
+          "text": "Cho hình chóp $S.ABCD$ có $SA = a, AB = 2AD = 2a$, $ABCD$ là hình chữ nhật, $SA \\perp (ABCD)$. Gọi $I, J$ lần lượt là trung điểm của $AB, CD$. Gọi $(P)$ là mặt phẳng qua $I$ và vuông góc với mặt $(SBC)$. Thiết diện của hình chóp với mặt phẳng $(P)$ tỉ lệ hai cạnh đáy song bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{1}{2}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\dfrac{3}{5}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\dfrac{4}{7}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\dfrac{1}{3}$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-307304",
+          "questionNumber": 6,
+          "text": "Năm 2024 bạn Huyền có số tiền $200$ triệu đồng. Do chưa cần sử dụng đến số tiền này nên bạn Huyền gửi tiết kiệm vào một ngân hàng và được nhân viên ngân hàng tư vấn nhiều hình thức gửi khác nhau để bạn Huyền chọn một hình thức gửi. Vào ngày 01/01/2024 bạn Huyền gửi vào ngân hàng với lãi suất không đổi $5\\%$ một năm. Vào ngày 01 hàng tháng bạn Huyền rút ra số tiền không đổi là $5$ triệu đồng. Sau bao nhiêu tháng thì bạn Huyền rút hết số tiền đã gửi trong ngân hàng?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-221049",
+          "questionNumber": 7,
+          "text": "$\\lim _{x \\rightarrow 0} \\frac{\\sqrt[3]{1+x}-\\sqrt{1-x}}{x}$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$+\\infty$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$0$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\frac{5}{3}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\frac{5}{6}$. (K,BT,VDC)"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Giải thích\n$\\lim _{x \\rightarrow 0} \\frac{\\sqrt[3]{1+x}-\\sqrt{1-x}}{x}=\\lim _{x \\rightarrow 0} \\frac{\\sqrt[3]{1+x}-1-\\sqrt{1-x}+1}{x}=\\lim _{x \\rightarrow 0} \\frac{\\sqrt[3]{1+x}-1}{x}-\\lim _{x \\rightarrow 0} \\frac{\\sqrt{1-x}-1}{x}=A-B$\n$A=\\lim _{x \\rightarrow 0} \\frac{\\sqrt[3]{1+x}-1}{x}=\\lim _{x \\rightarrow 0} \\frac{(\\sqrt[3]{1+x}-1)\\left[(\\sqrt[3]{1+x})^{2}+\\sqrt[3]{1+x}+1\\right]}{x \\left[(\\sqrt[3]{1+x})^{2}+\\sqrt[3]{1+x}+1\\right]}=\\lim _{x \\rightarrow 0} \\frac{1+x-1}{x \\left[(\\sqrt[3]{1+x})^{2}+\\sqrt[3]{1+x}+1\\right]}$\n$=\\lim _{x \\rightarrow 0} \\frac{1}{(\\sqrt[3]{1+x})^{2}+\\sqrt[3]{1+x}+1}=\\frac{1}{3}$\n$B=\\lim _{x \\rightarrow 0} \\frac{\\sqrt{1-x}-1}{x}=\\lim _{x \\rightarrow 0} \\frac{(\\sqrt{1-x}-1)(\\sqrt{1-x}+1)}{x(\\sqrt{1-x}+1)}=\\lim _{x \\rightarrow 0} \\frac{1-x-1}{x(\\sqrt{1-x}+1)}=\\lim _{x \\rightarrow 0} \\frac{-x}{x(\\sqrt{1-x}+1)}$\n$=\\lim _{x \\rightarrow 0} \\frac{-1}{\\sqrt{1-x}+1}=-\\frac{1}{2}$\n$\\Rightarrow \\lim _{x \\rightarrow 0} \\frac{\\sqrt[3]{1+x}-\\sqrt{1-x}}{x}=\\frac{1}{3}+\\frac{1}{2}=\\frac{5}{6}$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-290724",
+          "questionNumber": 8,
+          "text": "Gọi $F(x)$ là nguyên hàm của hàm số $f(x) = (2x - 3)^2$ thỏa mãn $F(0) = \\frac{1}{2}$. Giá trị của biểu thức $\\log_2[3F(2) - 2F(1)]$ bằng bao nhiêu (làm tròn đến hàng đơn vị)?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "3",
+          "explanation": "Ta có $F(x) = \\int (2x - 3)^2 dx = \\frac{1}{2} \\int (2x - 3)^2 d(2x - 3) = \\frac{1}{2} \\frac{(2x - 3)^3}{3} + C = \\frac{(2x - 3)^3}{6} + C$.\nKhi đó $F(0) = \\frac{1}{2} \\Leftrightarrow \\frac{-27}{6} + C = \\frac{1}{2} \\Leftrightarrow C = 5 \\Rightarrow F(x) = \\frac{(2x - 3)^3}{6} + 5$.\nDo đó $\\log_2[3F(2) - 2F(1)] = \\log_2 \\left[3\\left(\\frac{1}{6} + 5\\right) - 2\\left(\\frac{-1}{6} + 5\\right)\\right] = \\log_2 \\left(\\frac{5}{6} + 5\\right) \\approx 3$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-257014",
+          "questionNumber": 9,
+          "text": "Bình có 4 cây bút chì khác nhau và 5 cây bút mực khác nhau. Bình cần chọn một cây bút để tặng bạn, hỏi Bình có bao nhiêu cách chọn?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "9."
+            },
+            {
+              "id": "opt-B",
+              "text": "5."
+            },
+            {
+              "id": "opt-C",
+              "text": "4."
+            },
+            {
+              "id": "opt-D",
+              "text": "20."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Bạn Bình chọn bút chì có 4 cách, chọn bút mực có 5 cách. Theo quy tắc cộng bạn Bình có 9 cách chọn bút để tặng bạn.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-90350",
+          "questionNumber": 10,
+          "text": "Xét các điểm $M, N$ cùng thuộc trục lớn của elip và đều cách $O$ một khoảng bằng $4\\text{ m}$ về hai phía của $O$. Tổng khoảng cách từ mọi điểm trên đường elip đến $M$ và $N$ luôn bằng bao nhiêu mét?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "10",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-213190",
+          "questionNumber": 11,
+          "text": "Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Xác suất để tích số chấm trên mặt xuất hiện của hai con xúc xắc đó không vượt quá $9$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{4}{9}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\dfrac{1}{4}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\dfrac{17}{36}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\dfrac{5}{12}$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-258593",
+          "questionNumber": 12,
+          "text": "Tìm hệ số của $x^9$ trong khai triển $P(x) = x(1 - 2x^4)^5 + x^3(1 + x^2)^5$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$5$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$10$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$50$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$45$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Ta có:\n$P(x) = x \\sum_{k=0}^{5} C_{5}^{k} (-1)^k 2^k x^{4k} + x^3 \\sum_{j=0}^{5} C_{5}^{j} x^{2j}\n= \\sum_{k=0}^{5} C_{5}^{k} (-1)^k 2^k x^{4k+1} + \\sum_{j=0}^{5} C_{5}^{j} x^{2j+3}$.\nĐể tìm hệ số của $x^9$:\n- Xét số hạng thứ nhất: $4k + 1 = 9 \\Rightarrow 4k = 8 \\Rightarrow k = 2$ (thỏa mãn $0 \\le k \\le 5$).\n  Hệ số ứng với $k=2$ là: $C_5^2 (-1)^2 2^2 = 10 \\cdot 1 \\cdot 4 = 40$.\n- Xét số hạng thứ hai: $2j + 3 = 9 \\Rightarrow 2j = 6 \\Rightarrow j = 3$ (thỏa mãn $0 \\le j \\le 5$).\n  Hệ số ứng với $j=3$ là: $C_5^3 = 10$.\nVậy hệ số của $x^9$ trong khai triển là: $40 + 10 = 50$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-290851",
+          "questionNumber": 13,
+          "text": "Trong không gian $Oxyz$, cho mặt cầu $(S)$ có tâm nằm trên mặt phẳng $(Oxz)$ và đi qua ba điểm $M(1; 2; -4), N(1; -3; 1), P(2; 2; 3)$. Bán kính của $(S)$ bằng $\\sqrt{k}$ với $k$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "26",
+          "explanation": "Vì $I \\in (Oxy)$ nên $I(a; b; 0)$.\\\\ Vì $(S)$ đi qua $M, N, P$ nên bán kính $R = IM = IN = IP \\Rightarrow IM^2 = IN^2 = IP^2 \\Leftrightarrow \\begin{cases} IM^2 = IN^2 \\\\ IM^2 = IP^2 \\end{cases}$\\\\ $\\Leftrightarrow \\begin{cases} (a - 1)^2 + (b - 2)^2 + 4^2 = (a - 1)^2 + (b + 3)^2 + 1^2 \\\\ (a - 1)^2 + (b - 2)^2 + 4^2 = (a - 2)^2 + (b - 2)^2 + 3^2 \\end{cases}$\\\\ $\\Leftrightarrow \\begin{cases} -10b = -10 \\\\ 2a = -4 \\end{cases} \\Leftrightarrow \\begin{cases} a = -2 \\\\ b = 1 \\end{cases} \\Rightarrow I(-2; 1; 0)$\\\\ $\\Rightarrow R = IM = \\sqrt{(-2 - 1)^2 + (1 - 2)^2 + 4^2} = \\sqrt{26} \\Rightarrow k = 26$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-300349",
+          "questionNumber": 14,
+          "text": "Trong hệ trục $Oxyz$ cho trước (đơn vị trên trục là mét), một trạm thu phát sóng $5G$ có bán kính vùng phủ sóng của trạm ở ngưỡng $600\\text{ }m$ được đặt ở vị trí $I(200 ; 450 ; 50)$. Tìm giá trị nguyên lớn nhất của $m$ để một người dùng điện thoại ở vị trí $A(m + 100 ; m + 360 ; 0)$ có thể sử dụng dịch vụ của trạm nói trên.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "517",
+          "explanation": "Để một người dùng điện thoại ở vị trí $A(m + 100 ; m + 360 ; 0)$ có thể sử dụng dịch vụ của trạm thu phát sóng $5G$ có bán kính vùng phủ sóng của trạm ở ngưỡng $600\\text{ }m$ được đặt ở vị trí $I(200 ; 450 ; 50)$ thì $IA \\le 600 \\Leftrightarrow (m - 100)^2 + (m - 90)^2 + (-50)^2 \\le 600^2 \\Leftrightarrow 2m^2 - 380m - 339400 \\le 0 \\Leftrightarrow -327,8 \\le m \\le 517,8$. Vậy giá trị nguyên lớn nhất của $m$ là $517$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-239511",
+          "questionNumber": 15,
+          "text": "Tập xác định của hàm số $y = \\log_2 (3x - 6)$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$(-\\infty; 2)$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$(2; +\\infty)$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$(-\\infty; +\\infty)$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$(0; +\\infty)$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Hàm số xác định $\\Leftrightarrow 3x - 6 > 0 \\Leftrightarrow x > 2$.\\nVậy $D = (2; +\\infty)$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-213487",
+          "questionNumber": 16,
+          "text": "Gọi $S$ là tập hợp tất cả các số tự nhiên gồm $6$ chữ số và các chữ số thuộc tập hợp $\\{1; 2; 3; 4\\}$. Chọn ngẫu nhiên một số thuộc $S$, xác suất để số đó có mặt số $1$ ít nhất một lần bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\frac{729}{2048}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\frac{5}{6}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\frac{91}{1024}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\frac{3367}{4096}$."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Ta có số các số tự nhiên có $6$ chữ số và các chữ số thuộc tập hợp $\\{1; 2; 3; 4\\}$ là $4 \\times 4 \\times 4 \\times 4 \\times 4 \\times 4 = 4^6$,\nsuy ra $n(\\Omega) = 4^6$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-300351",
+          "questionNumber": 17,
+          "text": "Một phần mềm 3D mô phỏng quá trình xây dựng một ngôi nhà đang thực hiện bước xây gạch thành bức tường như hình vẽ. Mặt trên của bức tường có phương trình $(P_1): x - y - z - 3 = 0$, mặt bên của bức tường có phương trình $(P_2): 2x + y + z = 0$, mặt trước của bức tường có phương trình $(P_3): ax + by + z + 2 = 0$. Giá trị của biểu thức $S = a + b$ bằng bao nhiêu để bức tường đảm bảo tính vuông vắn thẩm mỹ?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "![Hình minh họa lời giải](/exams/De_0001/Images/fig_dbaf3d01.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-213588",
+          "questionNumber": 18,
+          "text": "Có $6$ học sinh gồm $2$ học sinh lớp A, $2$ học sinh lớp B và $2$ học sinh lớp C xếp ngẫu nhiên thành một hàng ngang. Tính xác suất để khi nhóm bất kì $3$ học sinh liền kề nhau trong hàng thì luôn có mặt học sinh của cả $3$ lớp $A$, $B$, $C$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{1}{120}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\dfrac{1}{3}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\dfrac{1}{30}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\dfrac{1}{15}$."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Xếp ngẫu nhiên $6$ học sinh của $3$ lớp thành một hàng ngang, ta có $n(\\Omega) = 6!$\\nGọi $X$ là biến cố: \"Nhóm bất kì $3$ học sinh liền kề nhau trong hàng luôn có mặt học sinh của cả $3$ lớp $A$, $B$, $C$\".\\nTa thấy rằng để $3$ học sinh liền kề nhau trong hàng luôn có mặt học sinh của cả $3$ lớp $A$, $B$, $C$ thì các học sinh của cùng $1$ lớp phải được xếp vào các vị trí $(1; 4)$, $(2; 5)$, $(3; 6)$.\\nXếp $2$ học sinh lớp A vào vị trí $(1; 4)$ có $2!$ cách, xếp $2$ học sinh lớp B vào vị trí $(2; 5)$ có $2!$ cách, xếp $2$ học sinh lớp C vào vị trí $(3; 6)$ có $2!$ cách và có $3!$ cách để hoán vị trí của các nhóm học sinh theo lớp.\\nSuy ra số phần tử của biến cố $X$ là $n(X) = 3!. 2!. 2!. 2! = 48$.\\nVậy xác suất cần tìm là: $P(X) = \\dfrac{n(X)}{n(\\Omega)} = \\dfrac{48}{720} = \\dfrac{1}{15}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-323666",
+          "questionNumber": 19,
+          "text": "Cho hình chóp tứ giác đều $S.ABCD$, có đáy $ABCD$ là hình vuông tâm $O$. Các cạnh bên và các cạnh đáy đều bằng $a$. Gọi $M$ là trung điểm của $SC$. Tính góc giữa hai mặt phẳng $(MBD)$ và $(ABCD)$.\n\n![Hình minh họa đề bài](/exams/De_0003/Images/fig_73f9a388.png)",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "45",
+          "explanation": "Ta có: $(SAD) \\cap (SBC) = Sx \\parallel AD \\parallel BC$.\nGọi $I$ là trung điểm của $SB \\Rightarrow \\begin{cases} MI \\parallel NP \\parallel AB \\\\ MI = \\frac{NP}{2} \\end{cases}$.\nDễ dàng chứng minh được $IP, MN, Sx$ đồng quy tại $J$. Như vậy $I$ là trung điểm của $JP$, $M$ là trung điểm của $JN$.\nGọi $\\varphi$ là góc giữa hai mặt phẳng $(SBC)$ và $(MNP) \\Rightarrow \\sin \\varphi = \\frac{d(M, (SBC))}{d(M, IP)}$.\n$d(M, (SBC)) = \\frac{1}{2}d(A, (SBC))$\nHạ $AK \\perp BC, AE \\perp SK \\Rightarrow AE \\perp (SBC) \\Rightarrow d(A, (SBC)) = AE$.\n$AK = AB \\cdot \\sin \\widehat{ABK} = 3 \\cdot \\sin 60^\\circ = \\frac{3\\sqrt{3}}{2}$.\n$\\Delta SAK : \\frac{1}{AE^2} = \\frac{1}{AS^2} + \\frac{1}{AK^2} = \\frac{1}{12} + \\frac{4}{27} = \\frac{75}{324} \\Rightarrow AE = \\frac{6\\sqrt{3}}{5} \\Rightarrow d(M, (SBC)) = \\frac{3\\sqrt{3}}{5}$.\nTa có $d(M, PI) = \\frac{1}{2}d(N, PI)$.\n$\\Delta ABC : AC^2 = AB^2 + CB^2 - 2AB \\cdot CB \\cdot \\cos 60^\\circ = 13 \\Rightarrow AC = \\sqrt{13}$.\n$JP = 2IP = SC = \\sqrt{SA^2 + AC^2} = \\sqrt{13 + 12} = 5, JN = 2MN = SD = 2\\sqrt{7}, PN = AB = 3$.\n$\\Rightarrow S_{JPN} = 3\\sqrt{6}$.\nMặt khác $S_{JPN} = \\frac{1}{2}d(N, JP).JP \\Rightarrow d(N, JP) = \\frac{6\\sqrt{6}}{5} \\Rightarrow d(M, IP) = \\frac{3\\sqrt{6}}{5}$.\nVậy $\\sin \\varphi = \\frac{\\sqrt{2}}{2} \\Rightarrow \\varphi = 45^\\circ$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-495597",
+          "questionNumber": 20,
+          "text": "Dựa vào thông tin dưới đây để trả lời câu từ $48-50$<br>Bảng trên cho biết số lượng giảng viên phân theo trình độ chức danh trong hai năm học $2015-2016$ và $2016-2017$.<br>Số giảng viên có trình độ từ phó giáo sư trở lên chiếm bao nhiêu phần trăm tổng số giảng viên đại học năm $2016-2017$?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$5{,}31\\%.$"
+            },
+            {
+              "id": "opt-B",
+              "text": "$6{,}44\\%.$"
+            },
+            {
+              "id": "opt-C",
+              "text": "$5{,}35\\%.$"
+            },
+            {
+              "id": "opt-D",
+              "text": "$6{,}41\\%.$"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Trong năm học $2016 - 2017$:<br>Số giảng viên có trình độ từ phó giáo sư trở lên là: $574 + 4113 = 4687$ (người)<br>Tổng số giảng viên đại học năm $2016 - 2017$ là: $4687 + 11827 + 43065 + 557 + 12507 + 149 = 72792$ (người)<br>Số giảng viên có trình độ từ phó giáo sư trở lên chiếm $4687 : 72792 \\approx 0,0644 = 6,44\\%$ tổng số giảng viên năm\n\n![Hình minh họa lời giải](/exams/De_0002/Images/fig_47667ca9.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-255389",
+          "questionNumber": 21,
+          "text": "Một công ty sản xuất tôn công bố chiều dài và chiều rộng của một tấm tôn lợp mái nhà hình chữ nhật lần là $240\\pm 0,3\\text{ cm}$ và $107\\pm 0,1\\text{ cm}$. Khi đó diện tích của tấm tôn là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$25680\\pm 56,13\\text{ (cm}^2\\text{).}$"
+            },
+            {
+              "id": "opt-B",
+              "text": "$34560\\pm 63,43\\text{ (cm}^2\\text{).}$"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-241425",
+          "questionNumber": 22,
+          "text": "Tổng tất cả các nghiệm của phương trình $\\begin{cases} x^{2}+y^{2}+xy+1=4y \\\\ y(x+y)^{2}=2x^{2}+7y+2 \\end{cases}$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$6$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$-3$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$5$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-212280",
+          "questionNumber": 23,
+          "text": "Một cửa hàng điện máy dự định bán hai loại TV là $41$ inch và $60$ inch với số vốn ban đầu không vượt quá $840$ triệu đồng. TV $41$ inch có giá mua vào là $13,2$ triệu đồng còn TV $60$ inch là $24$ triệu đồng. Cửa hàng ước tính nhập không quá $44$ chiếc TV. Gọi $x, y$ lần lượt là số lượng TV loại $41$ inch và $60$ inch cửa hàng nhập. Hệ bất phương trình biểu diễn mối liên hệ giữa $x, y$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 132x + 24y \\le 700 \\\\ x + y \\le 44 \\end{cases}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\begin{cases} 132x + 24y \\ge 700 \\\\ x + y \\ge 44 \\end{cases}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\begin{cases} 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Vì $x, y$ là số lượng TV mỗi loại mà cửa hàng nhập nên $x \\ge 0, y \\ge 0$.\nSố vốn không quá $840$ triệu đồng nên $13,2x + 24y \\le 840$ hay $11x + 20y \\le 700$.\nCửa hàng nhập không quá $44$ chiếc TV, tức là $x + y \\le 44$.\nHệ bất phương trình biểu diễn mối liên hệ giữa $x, y$ là $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-90352",
+          "questionNumber": 24,
+          "text": "Dựa vào thông tin dưới đây để trả lời các câu hỏi 48-50\\nTrước một tòa nhà, người ta làm một cái hồ bơi có dạng hình elip với độ dài hai bán trục lần lượt là $3\\text{ m}$ và $5\\text{ m}$. Xét hệ trục tọa độ $Oxy$ (đơn vị trên các trục là mét) có hai trục tọa độ chứa hai trục của elip, gốc tọa độ $O$ là tâm của elip như hình vẽ.\\n\\nXét vị trí $C$ trên mép hồ cách trục lớn một khoảng bằng $2\\text{ m}$. Khi đó vị trí $C$ cách trục nhỏ một khoảng bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{5\\sqrt{3}}{3}\\text{ m}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\dfrac{5}{3}\\text{ m}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\dfrac{5\\sqrt{5}}{3}\\text{ m}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\dfrac{5\\sqrt{2}}{3}\\text{ m}$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Giả sử $C(x_0; y_0)$. Ta có:\\n$\\begin{cases} \\dfrac{x_0^2}{25} + \\dfrac{y_0^2}{9} = 1 \\\\ |y_0| = 2 \\end{cases} \\Rightarrow \\begin{cases} \\dfrac{x_0^2}{25} + \\dfrac{4}{9} = 1 \\\\ |y_0| = 2 \\end{cases} \\Rightarrow \\begin{cases} |x_0| = \\dfrac{5\\sqrt{5}}{3} \\\\ |y_0| = 2 \\end{cases}$\\nVậy $C$ cách trục nhỏ một khoảng bằng $\\dfrac{5\\sqrt{5}}{3}\\text{ m}$.\n\n![Hình minh họa lời giải](/exams/De_0003/Images/fig_78943518.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-241158",
+          "questionNumber": 25,
+          "text": "Có bao nhiêu giá trị nguyên dương của $m$ không vượt quá $100$ để phương trình $4^{x+3} - m.2^{x+2} + 1 = 0$ có nghiệm?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "97."
+            },
+            {
+              "id": "opt-B",
+              "text": "96."
+            },
+            {
+              "id": "opt-C",
+              "text": "104."
+            },
+            {
+              "id": "opt-D",
+              "text": "103."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-212375",
+          "questionNumber": 26,
+          "text": "Cho $\\Delta ABC$ . Gọi $G$ là trọng tâm của $\\Delta ABC$ và $E$ là trung điểm của $BC$ .\\nBiết điểm $M$ thỏa mãn $\\left|\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}\\right| = \\frac{3}{2}\\left|\\overrightarrow{MC} + \\overrightarrow{MB}\\right|$ . Khẳng định nào sau đây đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$M \\equiv G$ ."
+            },
+            {
+              "id": "opt-B",
+              "text": "$M$ là trung điểm của $AB$ ."
+            },
+            {
+              "id": "opt-C",
+              "text": "$M$ thuộc đường trung trực của $EA$ ."
+            },
+            {
+              "id": "opt-D",
+              "text": "$M$ thuộc đường trung trực của $GE$ ."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Vì $G$ là trọng tâm của $\\Delta ABC$\\n$\\Rightarrow \\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$\\nVì $E$ là trung điểm của $BC$\\n$\\Rightarrow 2\\overrightarrow{ME} = \\overrightarrow{MB} + \\overrightarrow{MC}$\\nTa có: $\\left|\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}\\right| = \\frac{3}{2}\\left|\\overrightarrow{MB} + \\overrightarrow{MC}\\right|$\\n$\\Leftrightarrow \\left|3\\overrightarrow{MG}\\right| = \\frac{3}{2}\\left|2\\overrightarrow{ME}\\right|$\\n$\\Rightarrow \\left|3\\overrightarrow{MG}\\right| = \\left|3\\overrightarrow{ME}\\right|$\\n$\\Leftrightarrow 3\\overrightarrow{MG} = 3\\overrightarrow{ME}$\\n$\\Leftrightarrow MG = ME$ .\\nVậy $M$ thuộc đường trung trực của $GE$ .",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-239353",
+          "questionNumber": 27,
+          "text": "Cho phương trình $\\sin 2x + m \\tan x = m + 1$. Tổng các giá trị $m$ để phương trình có $4$ điểm biểu diễn trên đường tròn lượng giác",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$-\\dfrac{3}{2}$"
+            },
+            {
+              "id": "opt-B",
+              "text": "$-1$"
+            },
+            {
+              "id": "opt-C",
+              "text": "$0$"
+            },
+            {
+              "id": "opt-D",
+              "text": "$2$"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "ĐK: $\\cos x \\neq 0 \\Leftrightarrow x \\neq \\dfrac{\\pi}{2} + k\\pi$\\n$PT \\Leftrightarrow 2\\sin x \\cos x + m \\dfrac{\\sin x}{\\cos x} = m + 1$\\n$\\Leftrightarrow 2\\sin x \\cos^2 x + m \\sin x = (m + 1)\\cos x$\\n$\\Leftrightarrow m(\\sin x - \\cos x) = \\cos x(1 - 2\\sin x \\cos x) = \\cos x(\\sin x - \\cos x)^2$\\n$\\Leftrightarrow (\\sin x - \\cos x)(m - \\cos x(\\sin x - \\cos x)) = 0$\\n$\\Leftrightarrow \\begin{cases} \\sin x - \\cos x = 0 \\\\ m - \\cos x \\sin x + \\cos^2 x = 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\tan x = 1 \\\\ \\dfrac{m}{\\cos^2 x} - \\tan x + 1 = 0 \\end{cases}$\\n$\\Leftrightarrow \\begin{cases} x = \\dfrac{\\pi}{4} + k\\pi \\\\ m(1 + \\tan^2 x) - \\tan x + 1 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\dfrac{\\pi}{4} + k\\pi \\quad (1) \\\\ m\\tan^2 x - \\tan x + m + 1 = 0 \\quad (*) \\end{cases}$\\nĐặt $t = \\tan x \\Rightarrow (*) \\Leftrightarrow mt^2 - t + m + 1 = 0 \\quad (**)$\\nNhư vậy để thỏa mãn YCBT thì $(**) $ chỉ $1$ duy nhất nghiệm khác $1$ hoặc $(*)$ có $2$ nghiệm phân biệt trong đó có $1$ nghiệm $t = 1$\\nNhận thấy $m = 0 \\Rightarrow t = 1$ không thỏa mãn\\nKhi đó ta có $YCBT \\Leftrightarrow \\begin{cases} \\Delta = 0 \\\\ -\\dfrac{b}{2a} \\neq 1 \\end{cases} \\Leftrightarrow \\begin{cases} 1 - 4m(m + 1) = 0 \\\\ \\dfrac{1}{m} \\neq 1 \\end{cases} \\Leftrightarrow m = \\dfrac{-1 \\pm \\sqrt{2}}{2}$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-296440",
+          "questionNumber": 28,
+          "text": "Cho hàm số $f(x)$ thỏa mãn $f(1) = 4$ và $f(x) = xf'(x) - 2x^3 - 3x^2$ với mọi $x > 0$. Giá trị của $f(2)$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "20",
+          "explanation": "f(x) - xf'(x) = -2x^3 - 3x^2 \\Leftrightarrow \\frac{1.f(x) - x.f'(x)}{x^2} = \\frac{-2x^3 - 3x^2}{x^2} \\Leftrightarrow \\left[\\frac{f(x)}{x}\\right]' = 2x + 3\nSuy ra, \\frac{f(x)}{x} là một nguyên hàm của hàm số g(x) = 2x + 3.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-290753",
+          "questionNumber": 29,
+          "text": "Hình phẳng $(H)$ được giới hạn bởi đồ thị $(C)$ của hàm đa thức bậc ba và parabol $(P)$ có trục đối xứng vuông góc với trục hoành. Phần \\textbf{tô đậm} của hình vẽ có diện tích bằng $\\frac{m}{n}$; $m, n$ nguyên dương và nguyên tố cùng nhau. Giá trị của $m^2 + n^2$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "![Hình minh họa lời giải](/exams/De_0002/Images/fig_0519e7df.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-251436",
+          "questionNumber": 30,
+          "text": "Số sản phẩm một công nhân làm được trong một ngày được cho như sau: Hãy chuyển mẫu số liệu sang dạng ghép nhóm với sáu nhóm có độ dài bằng nhau. Khi đó trong nhóm số 6, có bao nhiêu ngày?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$12$"
+            },
+            {
+              "id": "opt-B",
+              "text": "$4$"
+            },
+            {
+              "id": "opt-C",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-D",
+              "text": "$3$"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Giá trị nhỏ nhất là $7$ và giá trị lớn nhất là $53$. Khoảng biến thiên là $53 - 7 = 46$. Để cho đối xứng, ta chọn đầu mút trái của nhóm đầu tiên là $1$ và đầu mút phải của nhóm cuối cùng là $55$ ta được các nhóm $[1; 10)$, $[10; 19)$, $[19; 28)$, $[28; 37)$, $[37; 46)$ và $[46; 55)$. Đếm số giá trị thuộc mỗi nhóm, ta có mẫu số liệu ghép nhóm như sau:",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-260961",
+          "questionNumber": 31,
+          "text": "Anh A muốn nhập một số mẫu giày mới về cửa hàng bán thử. Anh dự định chọn một trong 10 mẫu giày. Tại kho hàng, mỗi mẫu giày đó có 20 sản phẩm khác nhau (về màu, cỡ,...) được bày bán. Biết rằng nếu mua mẫu thứ nhất, anh sẽ chỉ mua 1 sản phẩm khác nhau; nếu mua mẫu thứ hai, anh sẽ mua 3 sản phẩm khác nhau; nếu mua mẫu thứ ba, anh sẽ mua 5 sản phẩm khác nhau; ...; nếu mua mẫu thứ 9, anh sẽ mua 17 sản phẩm khác nhau; còn nếu mua mẫu thứ 10, anh sẽ mua 19 sản phẩm khác nhau. Hỏi anh A có bao nhiêu cách chọn mua mẫu giày về bán thử?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$2^{20}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$2^{19}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$2^{19} - 1$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$2^{20} - 1$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Số cách chọn nếu anh A mua:\\n- Mẫu giày thứ nhất là: $C_{20}^1$.\\n- Mẫu giày thứ hai là: $C_{20}^3$.\\n- Mẫu giày thứ ba là: $C_{20}^5$.\\n....\\n- Mẫu giày thứ chín là: $C_{20}^{17}$.\\n- Mẫu giày thứ mười là: $C_{20}^{19}$.\\nVậy tổng số cách chọn là: $S = C_{20}^1 + C_{20}^3 + C_{20}^5 + \\dots + C_{20}^{17} + C_{20}^{19}$.\\nXét khai triển: $(x + 1)^{20} = C_{20}^0 x^{20} + C_{20}^1 x^{19} + C_{20}^2 x^{18} + \\dots + C_{20}^{19} x + C_{20}^{20}$ (1)\\nThay $x = 1$ vào (1) ta được:\\n$(1 + 1)^{20} = C_{20}^0 + C_{20}^1 + C_{20}^2 + C_{20}^3 + \\dots + C_{20}^{19} + C_{20}^{20} \\implies 2^{20} = S_1 + S$ (với $S_1 = C_{20}^0 + C_{20}^2 + \\dots + C_{20}^{20}$) (2)\\nThay $x = -1$ vào (1) ta được:\\n$(-1 + 1)^{20} = C_{20}^0 - C_{20}^1 + C_{20}^2 - C_{20}^3 + \\dots - C_{20}^{19} + C_{20}^{20}$\\n$\\implies 0 = S_1 - S \\implies S_1 = S$ (3)\\nTừ (2) và (3) suy ra $2^{20} = 2S \\implies S = 2^{19}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-213175",
+          "questionNumber": 32,
+          "text": "Trong các thí nghiệm sau thí nghiệm nào không phải là phép thử ngẫu nhiên?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Chọn bất kì 1 học sinh trong lớp và xem là nam hay nữ."
+            },
+            {
+              "id": "opt-B",
+              "text": "Gieo đồng tiền xem nó mặt ngửa hay mặt sấp."
+            },
+            {
+              "id": "opt-C",
+              "text": "Gieo hai đồng tiền và xem có mấy đồng tiền lật ngửa."
+            },
+            {
+              "id": "opt-D",
+              "text": "Bỏ một viên bi xanh và hai viên bi đỏ trong một chiếc hộp rỗng, sau đó lấy từng viên một để đếm xem có tất cả bao nhiêu viên bi."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Phép thử ngẫu nhiên là phép thử mà ta chưa biết được kết quả. Phép thử “Bỏ một viên bi xanh và hai viên bi đỏ trong một chiếc hộp rỗng, sau đó lấy từng viên một để đếm xem có tất cả bao nhiêu viên bi” đã biết trước kết quả là có tất cả 3 viên bi, do đó không phải là phép thử ngẫu nhiên.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-212058",
+          "questionNumber": 33,
+          "text": "Cho hai tập hợp $M = \\{x \\in \\mathbb{R} \\mid x \\le 4\\}$ và $N = [m+1; 10)$ với $m$ là tham số. Giá trị của $m$ để $M \\cap N$ là một đoạn có độ dài bằng 10 là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$m > 3$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$m \\le 3$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-296293",
+          "questionNumber": 34,
+          "text": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 5]$ và có đồ thị như hình vẽ gồm một phần parabol và một phần đường thẳng. Biết $F$ là nguyên hàm của $f$ thỏa mãn $F(-2) = 2$. Giá trị của $F(3) + F(5)$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-90351",
+          "questionNumber": 35,
+          "text": "Dựa vào thông tin dưới đây để trả lời các câu từ 48-50\\nTrước một tòa nhà, người ta làm một cái hồ bơi có dạng hình elip với độ dài hai bán trục lần lượt là $3m$ và $5m$. Xét hệ trục tọa độ $Oxy$ (đơn vị trên các trục là mét) có hai trục tọa độ chứa hai trục của elip, gốc tọa độ $O$ là tâm của elip như hình vẽ.\\nMột người đứng ở vị trí $P$ cách $O$ một khoảng bằng $6\\text{ }m$ thì người đó",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứng ở trên mép hồ."
+            },
+            {
+              "id": "opt-B",
+              "text": "đứng ở trong hồ."
+            },
+            {
+              "id": "opt-C",
+              "text": "đứng ở ngoài hồ."
+            },
+            {
+              "id": "opt-D",
+              "text": "không xác định được vị trí so với hồ."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Gọi giao điểm của đường thẳng $OP$ và elip là $Q$.\\nVì độ dài bán trục lớn là $5\\text{ }m$ nên $OQ \\le 5$. Suy ra $OQ < OP = 6\\text{ }m$.\\nVậy vị trí $P$ ở ngoài hồ.\n\n![Hình minh họa lời giải](/exams/De_0003/Images/fig_6dbb17b9.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-380998",
+          "questionNumber": 36,
+          "text": "Trong không gian $Oxyz$ cho 2 vecto $\\vec{a} = (1; 1; -2)$, $\\vec{b} = (-2; 1; 4)$. Tọa độ của vecto $\\vec{u} = \\vec{a} - 2\\vec{b}$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$(5; -1; -10)$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$(5; -1; 10)$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$(5; 1; 10)$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$(5; 1; -10)$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "$\\vec{u} = \\vec{a} - 2\\vec{b} = (5; -1; -10)$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-290592",
+          "questionNumber": 37,
+          "text": "Diện tích hình phẳng tạo bởi trục hoành, đồ thị hàm số $y = 2$ và các đường tiệm cận của đồ thị hàm số $f(x) = \\frac{5x^2 - 8}{\\sqrt{x^2 - 3x}}$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-324243",
+          "questionNumber": 38,
+          "text": "Cho hàm số $y = \\dfrac{3x-3}{\\sqrt{x^2-1}}$. Gọi $a$ là số đường tiệm cận đứng và $b$ là số đường tiệm cận ngang của đồ thị hàm số đã cho. Giá trị $20a + 10b^2$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "60",
+          "explanation": "Điều kiện xác định: $\\begin{cases} x \\ge 1 \\\\ x \\le -1 \\end{cases}$ $$\\lim_{x \\to -1^-} \\dfrac{3x-3}{\\sqrt{x^2-1}} = -\\infty \\text{ nên đồ thị hàm số có } 1 \\text{ tiệm cận đứng là } x = -1.$$\\lim_{x \\to 1^+} \\dfrac{3x-3}{\\sqrt{x^2-1}} = \\lim_{x \\to 1^+} \\dfrac{3(x-1)}{\\sqrt{(x-1)(x+1)}} = \\lim_{x \\to 1^+} \\dfrac{3\\sqrt{x-1}}{\\sqrt{x+1}} = 0 \\text{ nên } x = 1 \\text{ không là tiệm cận đứng của đồ thị hàm số.}$$\\lim_{x \\to +\\infty} \\dfrac{3x-3}{\\sqrt{x^2-1}} = \\lim_{x \\to +\\infty} \\dfrac{3 - \\dfrac{3}{x}}{\\sqrt{1 - \\dfrac{1}{x^2}}} = 3 \\text{ và } \\lim_{x \\to -\\infty} \\dfrac{3x-3}{\\sqrt{x^2-1}} = \\lim_{x \\to -\\infty} \\dfrac{3 - \\dfrac{3}{x}}{-\\sqrt{1 - \\dfrac{1}{x^2}}} = -3 \\text{ nên đồ thị hàm số có } 2 \\text{ tiệm cận ngang là } y = 3 \\text{ và } y = -3.$$\\text{Vậy } a = 1 \\text{ và } b = 2 \\text{, suy ra } 20a + 10b^2 = 60.$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-239495",
+          "questionNumber": 39,
+          "text": "Cho hàm số $y = ax^3 + bx^2 + cx + d (a, b, c, d \\in \\mathbb{R})$ có đồ thị là đường cong trong hình bên. Có bao nhiêu số dương trong các số $a, b, c, d$?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$2$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$4$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$<br>Đồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$<br>Ta có $y' = 3ax^2 + 2bx + c$<br>Đồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$<br>Vậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-239803",
+          "questionNumber": 40,
+          "text": "Trong không gian $Oxyz$, cho đường thẳng $\\Delta$ đi qua $A(-1; -1; 1)$ và nhận $\\vec{u}(1; 2; 3)$ làm vectơ chỉ phương có phương trình chính tắc là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{x - 1}{1} = \\dfrac{y - 1}{2} = \\dfrac{z + 1}{3}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\dfrac{x + 1}{-1} = \\dfrac{y + 2}{-1} = \\dfrac{z + 3}{1}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\dfrac{x + 1}{1} = \\dfrac{y + 1}{2} = \\dfrac{z - 1}{3}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\dfrac{x - 1}{-1} = \\dfrac{y - 2}{-1} = \\dfrac{z - 3}{1}$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Đường thẳng $\\Delta$ qua $A(-1; -1; 1)$ và nhận $\\vec{u}(1; 2; 3)$ làm vectơ chỉ phương có phương trình chính tắc là $\\dfrac{x + 1}{1} = \\dfrac{y + 1}{2} = \\dfrac{z - 1}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-213182",
+          "questionNumber": 41,
+          "text": "Một lớp có $12$ bạn nam và $10$ bạn nữ đạt học lực giỏi trong tổng số $30$ bạn nam và $20$ bạn nữ. Chọn ngẫu nhiên $2$ học sinh trong lớp. Khi đó số phần tử của biến cố “Chọn được hai bạn học sinh giỏi trong đó có một bạn nam và một bạn nữ” là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$50$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$18$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$120$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$600$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Số cách chọn một bạn nam là học sinh giỏi là $12$.\nSố cách chọn một bạn nữ là học sinh giỏi là $10$.\nVậy số cách chọn $2$ bạn trong đó có $1$ bạn nam và $1$ bạn nữ là $10.12 = 120$ (cách chọn).\nVậy số phần tử của biến cố là $120$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-295648",
+          "questionNumber": 42,
+          "text": "Một đa giác đều có số đường chéo gấp đôi số cạnh. Đa giác đó có bao nhiêu cạnh?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "7",
+          "explanation": "Đa giác có $n$ cạnh $(n \\in \\mathbb{N}, n \\ge 3)$\nSố đường chéo trong đa giác là: $C_n^2 - n$\nTa có: $C_n^2 - n = 2n \\Leftrightarrow \\frac{n!}{(n-2)!.2!} = 3n \\Leftrightarrow n(n-1) = 6n \\Leftrightarrow n = 7$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-260203",
+          "questionNumber": 43,
+          "text": "Miền nghiệm của bất phương trình $\\begin{cases} 3x + 2y > 6 \\\\ x - y > 0 \\\\ 1 < x < 4 \\\\ -1 < y < 4 \\end{cases}$ là phần không tô màu của hình nào sau đây?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": ""
+            },
+            {
+              "id": "opt-B",
+              "text": ""
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "![Hình minh họa lời giải](/exams/De_0003/Images/fig_5ad7fdd5.png)\n\n\n![Hình minh họa lời giải](/exams/De_0003/Images/fig_0fb1f0aa.png)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-253337",
+          "questionNumber": 44,
+          "text": "Bất phương trình $3x^2(yx+1)>0$ tương đương với bất phương trình nào sau đây?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$4x^2y^2>0$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$x^2y^2>0$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$5x^2y^2>0$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$5x^2y^1>0$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "$3x^2(yx+1)>0 \\Leftrightarrow 3x-2y+2x-2>0 \\Leftrightarrow 5x-2y-2>0$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-239582",
+          "questionNumber": 45,
+          "text": "Tập hợp tất cả các giá trị của tham số $m$ để hàm số $y = mx^3 - 3x^2 + (5 - m)x$ đồng biến trên khoảng $(2; +\\infty)$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$(-\\infty; 2)$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$(-\\infty; 0)$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\left[ \\frac{7}{11}; +\\infty \\right)$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$(-\\infty; 0]$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Với $m = 0$ ta có: $y = -3x^2 + 5x \\Rightarrow y' = -6x + 5 < 0, \\forall x \\in (2; +\\infty)$.\nVới $m \\neq 0$ ta có $y' = 3mx^2 - 6x + 5 - m$.\nHàm số đã cho đồng biến trên $(2; +\\infty)$ khi và chỉ khi $y' \\ge 0, \\forall x \\in (2; +\\infty)$\n$\\Leftrightarrow 3mx^2 - 6x + 5 - m \\ge 0, \\forall x > 2 \\Leftrightarrow m \\ge \\frac{6x - 5}{3x^2 - 5x + 1}, \\forall x > 2$\n$\\Leftrightarrow m \\ge \\max_{(2; +\\infty)} \\frac{6x - 5}{3x^2 - 5x + 1}$.\nXét hàm số $f(x) = \\frac{6x - 5}{3x^2 - 5x + 1}$ trên khoảng $(2; +\\infty)$.\nTa có: $f'(x) = -\\frac{6(3x^2 - 5x + 1)}{(3x^2 - 5x + 1)^2} < 0; \\forall x \\in (2; +\\infty)$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-379577",
+          "questionNumber": 46,
+          "text": "Tổng các nghiệm thuộc đoạn $[0; 2\\pi]$ của phương trình $\\sin 2x - \\cos x = 0$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\dfrac{5\\pi}{2}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$2\\pi$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$3\\pi$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$5\\pi$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Phương trình $\\sin 2x - \\cos x = 0$\n$\\Leftrightarrow 2\\sin x \\cos x - \\cos x = 0$\n$\\Leftrightarrow \\cos x (2\\sin x - 1) = 0$\n$\\Leftrightarrow \\cos x = 0$ hoặc $2\\sin x - 1 = 0$\n+ $\\cos x = 0 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}$\n+ $2\\sin x - 1 = 0 \\Leftrightarrow \\sin x = \\dfrac{1}{2} \\Leftrightarrow \\sin x = \\sin \\dfrac{\\pi}{6} \\Leftrightarrow \\begin{cases} x = \\dfrac{\\pi}{6} + k2\\pi \\\\ x = \\dfrac{5\\pi}{6} + k2\\pi \\end{cases}, k \\in \\mathbb{Z}$\n$x = \\dfrac{\\pi}{2} + k\\pi$ có $2$ nghiệm $\\dfrac{\\pi}{2}, \\dfrac{3\\pi}{2} \\in [0; 2\\pi]$\n$x = \\dfrac{\\pi}{6} + k2\\pi$ có $1$ nghiệm $\\dfrac{\\pi}{6} \\in [0; 2\\pi]$\n$x = \\dfrac{5\\pi}{6} + k2\\pi$ có $1$ nghiệm $\\dfrac{5\\pi}{6} \\in [0; 2\\pi]$\n$S = \\dfrac{\\pi}{2} + \\dfrac{3\\pi}{2} + \\dfrac{\\pi}{6} + \\dfrac{5\\pi}{6} = 3\\pi$\nVậy tổng các nghiệm thuộc đoạn $[0; 2\\pi]$ của phương trình $\\sin 2x - \\cos x = 0$ là: $3\\pi$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-256897",
+          "questionNumber": 47,
+          "text": "Một hộp chứa $5$ viên bi màu trắng, $10$ viên bi màu xanh và $15$ viên bi màu đỏ. Lấy ngẫu nhiên từ hộp ra $7$ viên bi. Xác suất để trong số $7$ viên bi được lấy ra có ít nhất $2$ viên bi màu đỏ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\frac{17}{180}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\frac{20}{261}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\frac{5011}{5220}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\frac{250}{261}$."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0003-272565",
+          "questionNumber": 48,
+          "text": "Cho khối lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác cân $ABC$ với $AB = AC = a$, góc $\\widehat{BAC} = 120^\\circ$, mặt phẳng $(AB'C')$ tạo với đáy một góc $30^\\circ$. Tính thể tích $V$ của khối lăng trụ đã cho.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$V = \\frac{a^3}{6}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$V = \\frac{a^3}{8}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$V = \\frac{3a^3}{8}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$V = \\frac{9a^3}{8}$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Gọi $M$ là trung điểm của $B'C'$. Khi đó $A'M \\perp B'C'$ và $AM \\perp B'C' \\Rightarrow$ góc giữa hai mặt phẳng $(AB'C')$ và đáy là $\\widehat{AMA'} = 30^\\circ$.\\\\Trong tam giác vuông $A'MB'$ ta có $A'M = A'B' \\cdot \\cos\\widehat{B'A'M} = \\frac{a}{2}$.\\\\Trong tam giác vuông $AA'M$ có: $AA' = A'M \\tan 30^\\circ = \\frac{a\\sqrt{3}}{6} = h$.\\\\Diện tích tam giác $A'B'C'$ là $S = \\frac{a^2\\sqrt{3}}{4}$.\\\\Thể tích khối lăng trụ: $V = S.h = \\frac{a^3}{8}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0002-241526",
+          "questionNumber": 49,
+          "text": "Tập nghiệm của bất phương trình $9^x - 2(x + 5) \\cdot 3^x + 9(2x + 1) \\geq 0$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$[0; 1] \\cup [2; +\\infty)$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$(-\\infty; 1] \\cup [2; +\\infty)$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$[1; 2]$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$(-\\infty; 0] \\cup [2; +\\infty)$."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Cách 1. Đặt $3^x = t, t > 0$.\\\\ Xét phương trình: $t^2 - 2(x + 5)t + 9(2x + 1) = 0$ (1).\\\\ Ta có $\\Delta' = (x + 5)^2 - 9(2x + 1) = x^2 - 8x + 16 = (x - 4)^2$ nên phương trình (1) luôn có nghiệm.\\\\ Nếu $x = 4 \\Rightarrow \\Delta' = 0$ thì phương trình (1) có nghiệm kép $t = x + 5$.\\\\ Do đó bất phương trình đã cho trở thành $3^x \\geq x + 5$ (luôn đúng khi $x = 4$).\\\\ Nếu $x \\neq 4 \\Rightarrow \\Delta' > 0$ thì phương trình (1) có hai nghiệm phân biệt $\\begin{cases} t = 2x + 1 \\\\ t = 9 \\end{cases}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-math-De_0001-244598",
+          "questionNumber": 50,
+          "text": "Cho hình chóp tam giác đều $S.ABC$, có độ dài cạnh đáy bằng $a$, cạnh bên bằng $\\frac{a\\sqrt{3}}{2}$. Gọi $M$ và $N$ lần lượt là các trung điểm của các cạnh $SB$ và $SC$. Biết mặt phẳng $(AMN)$ vuông góc với mặt phẳng $(SBC)$. Diện tích tam giác $AMN$ bằng bao nhiêu?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "$\\frac{a^2\\sqrt{10}}{24}$."
+            },
+            {
+              "id": "opt-B",
+              "text": "$\\frac{a^2\\sqrt{10}}{16}$."
+            },
+            {
+              "id": "opt-C",
+              "text": "$\\frac{a^2\\sqrt{5}}{8}$."
+            },
+            {
+              "id": "opt-D",
+              "text": "$\\frac{a^2\\sqrt{5}}{4}$."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Lời giải chi tiết cho câu hỏi.\n\n![Hình minh họa lời giải](/exams/De_0001/Images/fig_be168f3a.png)",
+          "subject": "Toán học"
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "Phần 2: Tư duy định tính (Ngữ văn - Ngôn ngữ)",
+      "durationMinutes": 60,
+      "questions": [
+        {
+          "id": "bq-md-De_0001-394415",
+          "questionNumber": 51,
+          "text": "Từ nào sau đây không cùng nhóm về nghĩa với các từ còn lại?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Đường đồng."
+            },
+            {
+              "id": "opt-B",
+              "text": "Đường bộ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Đường sông."
+            },
+            {
+              "id": "opt-D",
+              "text": "Đường sắt."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-303551",
+          "questionNumber": 52,
+          "text": "Chọn một từ/cụm từ mà nghĩa của nó KHÔNG cùng nhóm với các từ/cụm từ còn lại:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Tài trợ."
+            },
+            {
+              "id": "opt-B",
+              "text": "Giúp đỡ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Doanh thu."
+            },
+            {
+              "id": "opt-D",
+              "text": "Chi phí."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Căn cứ vào nghĩa của các từ để tiến hành phân nhóm. Các từ tài trợ, doanh thu, chi phí đều liên quan tới việc tổ chức một sự kiện, hoạt động nào đó nhằm mang lại lợi ích cho doanh nghiệp (về danh tiếng hoặc tiền bạc), còn giúp đỡ được dùng để chỉ hành động hỗ trợ một ai đó nhằm giảm bớt khó khăn cho họ.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228711",
+          "questionNumber": 53,
+          "text": "Xác định kiểu điệp ngữ được dùng trong đoạn thơ sau:\nAnh đi anh nhớ quê nhà\nNhớ canh rau muống nhớ cà dầm tương\nNhớ ai dãi nắng dầm sương\nNhớ ai tát nước bên đường hôm nao.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Điệp ngữ nối tiếp."
+            },
+            {
+              "id": "opt-B",
+              "text": "Điệp ngữ chuyển tiếp."
+            },
+            {
+              "id": "opt-C",
+              "text": "Điệp ngữ vòng."
+            },
+            {
+              "id": "opt-D",
+              "text": "Điệp ngữ cách quãng."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "- Điệp ngữ nối tiếp: từ ngữ lặp lại đứng liền kè nhau, đứng ngay sát cạnh nhau.\n- Điệp ngữ chuyển tiếp (còn gọi là điệp ngữ vòng): từ ngữ kết thúc câu thơ trước là mở đầu câu thơ sau.\n- Điệp ngữ cách quãng: các từ ngữ điệp lại không nằm cạnh nhau mà nằm ở đầu (hoặc cuối) các câu thơ liền",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-307090",
+          "questionNumber": 54,
+          "text": "Chọn cặp từ/cụm từ thích hợp nhất điền vào chỗ trống.\nKhi phát biểu trước công chúng, một yêu cầu vô cùng quan trọng chính là trình bày thông tin rõ ràng, mạch lạc để người nghe dễ dàng ____________ thông điệp của diễn giả.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "tiếp thu."
+            },
+            {
+              "id": "opt-B",
+              "text": "đón nhận."
+            },
+            {
+              "id": "opt-C",
+              "text": "nắm bắt."
+            },
+            {
+              "id": "opt-D",
+              "text": "cảm nhận."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Câu văn bàn tới hoạt động diễn thuyết (phát biểu trước công chúng) nên từ phù hợp nhất là nắm bắt (hiểu được vấn đề nào đó). Từ tiếp thu có cùng ý nghĩa nhưng không phù hợp với mục tiêu của việc trình bày ý kiến trước đám đông.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228405",
+          "questionNumber": 55,
+          "text": "Xác định một từ/cụm từ SAI về mặt ngữ nghĩa hoặc ngữ pháp/logic/phong cách trong câu sau:\nTô Hoài cùng những “<u>đứa con tinh thần</u>” của ông luôn là người bạn <u>đồng hành</u> với tuổi thơ trên quá trình <u>trưởng thành</u> và là những <u>hồi kí</u> đẹp của người lớn khi nghĩ về thuở nhỏ.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứa con tinh thần."
+            },
+            {
+              "id": "opt-B",
+              "text": "đồng hành."
+            },
+            {
+              "id": "opt-C",
+              "text": "trưởng thành."
+            },
+            {
+              "id": "opt-D",
+              "text": "hồi kí."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-392035",
+          "questionNumber": 56,
+          "text": "Xác định một từ/ cụm từ **SAI** về ngữ pháp/ hoặc ngữ nghĩa/ logic/ phong cách.\nTrong quá trình học tập, việc chỉ ghi nhớ kiến thức một cách **máy móc** mà không hiểu **bản chất** vấn đề sẽ khiến người học khó có thể vận dụng **linh hoạt** vào thực tiễn, đồng thời làm giảm khả năng tư duy độc lập và sáng tạo trong những tình huống đòi hỏi sự phân tích và tổng hợp thông tin một cách **tự phát**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "máy móc"
+            },
+            {
+              "id": "opt-B",
+              "text": "bản chất"
+            },
+            {
+              "id": "opt-C",
+              "text": "linh hoạt"
+            },
+            {
+              "id": "opt-D",
+              "text": "tự phát"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Phân tích câu: Ngữ cảnh nói về hoạt động học tập có ý thức, có phương pháp --> yêu cầu: phân tích, tổng hợp một cách chủ động – có định hướng\nSo sánh từ:\nmáy móc --> đúng (học không hiểu)\nbản chất --> đúng\nlinh hoạt --> đúng\ntự phát --> mang nghĩa không có định hướng, ngẫu nhiên --> không phù hợp với hoạt động học tập",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401275",
+          "questionNumber": 57,
+          "text": "Xác định một từ/cụm từ SAI về phong cách/ sắc thái biểu cảm.\nSức **cạnh tranh** của một nền kinh tế phải được tạo nêm trước hết từ những **lực lượng trực tiếp** tham gia vào các **hoạt động sản xuất**, kinh doanh của nền kinh tế, trong các lực lượng đó, tất nhiên là có, nhưng không phải chỉ có những **người làm việc bằng trí óc**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "cạnh tranh"
+            },
+            {
+              "id": "opt-B",
+              "text": "lực lượng trực tiếp"
+            },
+            {
+              "id": "opt-C",
+              "text": "hoạt động sản xuất"
+            },
+            {
+              "id": "opt-D",
+              "text": "người làm việc bằng trí óc."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Cụm từ \"người làm việc bằng trí óc\" tuy không sai về nội dung nhưng chưa phù hợp với phong cách ngôn ngữ của văn bản. Đây là cách diễn đạt mang tính giải thích, khẩu ngữ và thiếu tính khái quát. Trong khi đó, câu văn đang bàn về sức cạnh tranh của nền kinh tế bằng giọng điệu chính luận, khoa học, đòi hỏi cách dùng từ trang trọng và chính xác hơn. Trong trường hợp này, các khái niệm như \"người lao động trí óc\", \"đội ngũ trí thức\" hoặc \"người trí thức\" sẽ phù hợp hơn vì vừa ngắn gọn vừa mang tính học thuật.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393455",
+          "questionNumber": 58,
+          "text": "Chọn từ/cụm từ thích hợp nhất để điền vào chỗ trống trong câu sau:\nĐọc nhanh một văn bản có thể tạo ra cảm giác đã hiểu, nhưng những tầng nghĩa sâu hơn của nó nhiều khi vẫn nằm ngoài khả năng ___________ của người đọc.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "tiếp nhận"
+            },
+            {
+              "id": "opt-B",
+              "text": "lĩnh hội"
+            },
+            {
+              "id": "opt-C",
+              "text": "nhận thức"
+            },
+            {
+              "id": "opt-D",
+              "text": "thấu hiểu"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Câu văn phân biệt khá rõ giữa cảm giác hiểu ở bề mặt và khả năng đi sâu vào tầng nghĩa bên trong, vì vậy từ cần điền phải mang nét nghĩa hiểu sâu, chạm tới bản chất. “Thấu hiểu” đáp ứng yêu cầu đó. “Tiếp nhận” và “lĩnh hội” mới dừng nhiều ở quá trình thu nhận nội dung, trong khi “nhận thức” là một từ rất rộng, có thể bao trùm nhiều cấp độ hiểu khác nhau nhưng chưa diễn tả rõ chiều sâu mà câu văn hướng tới. Ở đây, nét nghĩa quyết định là độ sâu của sự hiểu, không chỉ là việc tiếp thu thông tin.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-307618",
+          "questionNumber": 59,
+          "text": "Điền từ/cụm từ phù hợp nhất vào chỗ trống trong câu văn.\nTrong quá trình hội nhập quốc tế, chúng ta cần chú trọng bảo vệ bản sắc văn hóa dân tộc để không bị ____________________ trong dòng chảy toàn cầu hóa.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "hòa tan."
+            },
+            {
+              "id": "opt-B",
+              "text": "phai nhạt."
+            },
+            {
+              "id": "opt-C",
+              "text": "mất mát."
+            },
+            {
+              "id": "opt-D",
+              "text": "hòa nhập"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Nhiệm vụ được nhắc tới trong câu là “bảo vệ bản sắc văn hóa” nên từ phù hợp nhất để điền là hòa tan (được dùng với nghĩa ẩn dụ, chỉ những thứ tách rời nhau, hòa vào một thực thể đồng nhất).",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393069",
+          "questionNumber": 60,
+          "text": "Chọn từ/ cụm từ thích hợp để điền vào chỗ trống trong câu văn dưới đây:\nPhần đùi tỏi gà Mỹ được ướp gia vị, gói trong lá chuối và nướng chín, giữ trọn độ ẩm, không bị khô, hương thơm .................... của mắc khén .................... cùng các gia vị trong quá trình nướng giúp thịt gà dậy mùi, đậm đà và tròn vị.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "nồng nặc / pha trộn"
+            },
+            {
+              "id": "opt-B",
+              "text": "thoang thoảng / tách biệt"
+            },
+            {
+              "id": "opt-C",
+              "text": "mạnh mẽ / lấn át"
+            },
+            {
+              "id": "opt-D",
+              "text": "đặc trưng / hòa quyện"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Phương án A. nồng nặc / pha trộn\n+ Ở chỗ trống thứ nhất, từ “nồng nặc” thường mang sắc thái mùi quá mạnh, gây khó chịu, không phù hợp với việc miêu tả hương thơm hấp dẫn của món ăn.\n+ Ở chỗ trống thứ hai, “pha trộn” chỉ việc trộn lẫn đơn thuần, chưa thể hiện được sự kết hợp hài hòa của các gia vị trong quá trình nướng.\n-> Vì vậy phương án ănày không phù hợp.\nPhương án B. thoang thoảng / tách biệt\nỞ chỗ trống thứ nhất, “thoang thoảng” có thể sử dụng được. Nhưng ở chỗ trống thứ hai, “tách biệt” lại mang",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393480",
+          "questionNumber": 61,
+          "text": "Chọn một từ mà nghĩa của nó không cùng nhóm với các từ còn lại.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Trung thực."
+            },
+            {
+              "id": "opt-B",
+              "text": "Trung thành."
+            },
+            {
+              "id": "opt-C",
+              "text": "Trung trinh."
+            },
+            {
+              "id": "opt-D",
+              "text": "Trung trực."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "- Trung thực:\n+ ngay thẳng, thật thà. Con người trung thực\n+ (phản ánh lại) đúng với sự thật, không làm sai lạc đi. Báo cáo thiếu trung thực.\n- Trung thành:\n+ trước sau một lòng một dạ, giữ trọn niềm tin, giữ trọn những tình cảm gắn bó, những điều đã cam kết đối với ai hay cái gì. Trung thành với tổ quốc. Bề tôi trung thành",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401269",
+          "questionNumber": 62,
+          "text": "Xác định một từ/cụm từ **SAI** về ngữ pháp/lặp từ.\nTrong bối cảnh thế giới có nhiều biến động, khi đất nước đang trên đà **phát triển tiến lên** và hội nhập sâu rộng, việc trang bị kiến thức lịch sử không đơn thuần là **yêu cầu học tập**, mà còn là **nhu cầu tự thân** của mỗi cá nhân trong việc **định vị bản thân** giữa dòng chảy thời đại.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "phát triển tiến lên"
+            },
+            {
+              "id": "opt-B",
+              "text": "yêu cầu học tập"
+            },
+            {
+              "id": "opt-C",
+              "text": "nhu cầu tự thân"
+            },
+            {
+              "id": "opt-D",
+              "text": "định vị bản thân"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Cụm từ \"phát triển tiến lên\" bị lỗi lặp từ vì \"phát triển\" bản thân đã hàm ý là sự tiến lên, vận động hướng về phía trước.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-229098",
+          "questionNumber": 63,
+          "text": "Đoạn trên tố cáo tội ác của giặc Pháp ở lĩnh vực nào?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Chính trị"
+            },
+            {
+              "id": "opt-B",
+              "text": "Kinh tế"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "contextId": "ctx_grp_De_0001_q46",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-303568",
+          "questionNumber": 64,
+          "text": "Tín ngưỡng văn hóa nào được nhắc tới trong đoạn trích trên?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Vạn vật hữu linh."
+            },
+            {
+              "id": "opt-B",
+              "text": "Tín ngưỡng thờ Mẫu."
+            },
+            {
+              "id": "opt-C",
+              "text": "Sùng bái tự nhiên."
+            },
+            {
+              "id": "opt-D",
+              "text": "Tín ngưỡng phồn thực."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tín ngưỡng văn hóa xuất hiện trong văn bản qua câu: Mẹ luôn thắp hương cắm cạnh cây xoan mình sắp hạ, lẩm rẩm khấn vái trước khi vung tay chém xuống nhát dao nhát búa đầu tiên. Điều này cho thấy mẹ của tác giả có niềm tin rằng cây cối cũng có linh hồn.",
+          "contextId": "ctx_grp_De_0001_q47",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401303",
+          "questionNumber": 65,
+          "text": "Xác định một từ/cụm từ SAI về ngữ pháp, logic.\nCâu mắc lỗi logic là câu có sự **mâu thuẫn** giữa các ý được trình bày, **lẫn lộn** các bình diện khi nói về đối tượng **cùng cấp độ** trong **quan hệ đồng đẳng**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "mâu thuẫn"
+            },
+            {
+              "id": "opt-B",
+              "text": "lẫn lộn"
+            },
+            {
+              "id": "opt-C",
+              "text": "cùng cấp độ"
+            },
+            {
+              "id": "opt-D",
+              "text": "quan hệ đồng đẳng"
+            }
+          ],
+          "correctAnswerId": "opt-tự phát",
+          "explanation": "Phân tích câu: Ngữ cảnh nói về hoạt động học tập có ý thức, có phương pháp ---> yêu cầu: phân tích, tổng hợp một cách chủ động - có định hướng\nSo sánh từ:\n máy móc --> đúng (học không hiểu)\n bản chất --> đúng\n linh hoạt --> đúng\n tự phát --> mang nghĩa không có định hướng, ngẫu nhiên ---> không phù hợp với hoạt động học tập",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-308342",
+          "questionNumber": 66,
+          "text": "Chọn từ/cụm từ thích hợp nhất để điền vào chỗ trống dưới đây:\nLưu Trọng Lư là một trong những _______________ của Phong Trào Thơ Mới, không chỉ là một công trình nghệ thuật, những sáng tác của ông còn là “tiếng lòng thổn thức hòa cùng những chuyển biến âm thầm của đời sống xã hội”.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứng đầu."
+            },
+            {
+              "id": "opt-B",
+              "text": "tiên phong."
+            },
+            {
+              "id": "opt-C",
+              "text": "xuất sắc."
+            },
+            {
+              "id": "opt-D",
+              "text": "nổi bật."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Đọc ngữ liệu để xác định nội dung câu văn: đặc điểm của thơ Lưu Trọng Lư và vị trí của ông trong phong trào Thơ Mới nên từ cần điền là “tiên phong” (người đi đầu, ở câu này có nghĩa là một trong những người tham gia đầu tiên). Lưu ý, không sử dụng các từ đứng đầu, xuất sắc, nổi bật vì mang ý khẳng định tài năng của Lưu Trọng Lư cao hơn các tác giả Thơ Mới khác nên không phù hợp.",
+          "subject": "Ngữ văn"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0001_q46",
+          "text": "**Đọc đoạn văn sau và trả lời câu hỏi:**\n\n“Chúng bóc lột dân ta đến tận xương tủy, khiến cho dân ta nghèo nàn, thiếu thốn, nước ta xơ xác, tiêu điều.\nChúng cướp không ruộng đất, hầm mỏ, nguyên liệu.\nChúng đặt ra hàng trăm thứ thuế vô lý, làm cho dân ta, nhất là dân cày và dân buôn, trở nên bần cùng.\nChúng không cho các nhà tư sản ta ngóc đầu lên. Chúng bóc lột công nhân ta một cách vô cùng tàn nhẫn.”"
+        },
+        {
+          "id": "ctx_grp_De_0001_q47",
+          "text": "**Đọc đoạn trích sau đây và trả lời câu hỏi:**\n\nMẹ luôn thắp hương cắm cạnh cây xoan mình sắp hạ, lẩm rẩm khấn vái trước khi vung tay chém xuống nhát dao nhát búa đầu tiên. Tôi lớn lên, rồi tận sau này, tôi già đi, mẹ vẫn nói đi nói lại cây cũng có linh hồn như con người. Nhiều lần tôi định hỏi mẹ vì sao còn giết cây còn làm linh hồn cây đau, nhưng câu hỏi luôn được đè xuống dưới lưới, nhường chỗ cho lời yêu thương im lặng. Để minh chứng cho linh hồn xoan, khi tôi hơi lớn, biết mạng vai áo rách sau khi mạng thương tổn tâm hồn, mẹ kể tôi nghe chuyện năm xưa.\n(Đỗ Hoàng Diệu – trích Ngôi nhà gỗ xoan)"
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "Phần 3 (Tự chọn): Vật lý, Hóa học, Sinh học",
+      "durationMinutes": 60,
+      "questions": []
+    }
+  ],
+  "createdAt": "2026-08-22T08:13:52.961Z"
+}

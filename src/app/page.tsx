@@ -23,43 +23,43 @@ export default async function HomePage() {
       {/* Header Navigation */}
       <Header />
 
-      {/* Main Content Area */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex-1 w-full space-y-12">
+      {/* Main Content Area (Spacious max-w-7xl container) */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full space-y-12 sm:space-y-16">
         {/* FAST PRACTICE & HSA EXAM LAUNCHER (KHỐI TRỌNG TÂM DÀNH CHO HỌC SINH) */}
         <StudentPracticeHub />
 
         {/* CÁC ĐỀ THI ĐÃ BIÊN SOẠN SẴN TRONG KHO (NẾU MUỐN LÀM ĐỀ CỐ ĐỊNH) */}
         {publishedExams.length > 0 && (
-          <section className="space-y-4 pt-4 border-t border-slate-200/80">
-            <div className="flex items-center justify-between">
+          <section className="space-y-6 pt-6 border-t border-slate-200/90">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-slate-600" />
+                <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+                  <BookOpen className="w-6 h-6 text-blue-600" />
                   Kho Đề Mẫu Đã Biên Soạn Sẵn ({publishedExams.length} đề)
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
                   Các đề thi hoàn chỉnh được biên soạn và xuất bản cố định để học sinh ôn luyện.
                 </p>
               </div>
 
               <Link
                 href="/exams"
-                className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                className="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1 self-start sm:self-auto"
               >
-                Xem tất cả &rarr;
+                Xem tất cả đề thi &rarr;
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {publishedExams.slice(0, 6).map((exam) => (
                 <Link
                   key={exam.id}
                   href={`/exam/${exam.id}`}
-                  className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:border-blue-400 hover:shadow-sm transition-all group flex flex-col justify-between"
+                  className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-2xs hover:border-blue-400 hover:shadow-md transition-all group flex flex-col justify-between space-y-4"
                 >
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+                      <span className={`px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${
                         exam.category === "full"
                           ? "bg-blue-50 text-blue-700 border border-blue-200"
                           : exam.category === "quantitative"
@@ -70,20 +70,20 @@ export default async function HomePage() {
                       }`}>
                         {exam.category === "full" ? "Full 3 Phần" : exam.category}
                       </span>
-                      <span className="text-xs text-slate-400 font-medium flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" /> {exam.durationMinutes}p
+                      <span className="text-xs sm:text-sm text-slate-400 font-semibold flex items-center gap-1">
+                        <Clock className="w-4 h-4" /> {exam.durationMinutes} phút
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                    <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
                       {exam.title}
                     </h4>
                   </div>
 
-                  <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500 font-medium">
                     <span>{exam.totalQuestions} câu hỏi</span>
-                    <span className="text-blue-600 font-bold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
-                      Vào thi <ChevronRight className="w-3.5 h-3.5" />
+                    <span className="text-blue-600 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
+                      Vào thi <ChevronRight className="w-4 h-4" />
                     </span>
                   </div>
                 </Link>
@@ -94,7 +94,7 @@ export default async function HomePage() {
       </main>
 
       {/* Minimal Footer */}
-      <footer className="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 font-medium">
+      <footer className="bg-white border-t border-slate-200 py-8 text-center text-xs sm:text-sm text-slate-500 font-medium">
         <p>Hệ Thống Luyện Thi Đánh Giá Năng Lực ĐHQG Hà Nội (HSA) — Thiết kế tối giản, thân thiện với học sinh.</p>
       </footer>
     </div>
