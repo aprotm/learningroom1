@@ -1,0 +1,210 @@
+{
+  "id": "dinh-luong-01",
+  "title": "Đề Luyện Kỹ Năng: Tư Duy Định Lượng (Toán Học Số 01)",
+  "description": "50 câu hỏi Toán học ứng dụng, Hình học không gian, Tích phân, Đại số và Thống kê theo chuẩn cấu trúc ĐGNL ĐHQGHN.",
+  "category": "quantitative",
+  "durationMinutes": 75,
+  "totalQuestions": 15,
+  "isPublished": true,
+  "createdAt": "2026-08-15T08:00:00Z",
+  "sections": [
+    {
+      "id": "sec-dl-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học)",
+      "description": "75 phút | 50 câu hỏi trắc nghiệm và điền đáp án ngắn.",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "dl-q1",
+          "questionNumber": 1,
+          "subject": "Toán học",
+          "text": "Cho hàm số $y = f(x)$ có bảng xét dấu đạo hàm như sau:\n\n$$\\begin{array}{c|ccccccc} x & -\\infty & & -1 & & 2 & & +\\infty \\\\ \\hline f'(x) & & + & 0 & - & 0 & + & \\end{array}$$\n\nHàm số đã cho đạt cực đại tại điểm nào?",
+          "options": [
+            { "id": "opt-1-a", "text": "$x = -1$" },
+            { "id": "opt-1-b", "text": "$x = 2$" },
+            { "id": "opt-1-c", "text": "$x = 0$" },
+            { "id": "opt-1-d", "text": "$y = -1$" }
+          ],
+          "correctAnswerId": "opt-1-a",
+          "explanation": "Đạo hàm đổi dấu từ dương sang âm khi qua điểm $x = -1$, do đó hàm số đạt cực đại tại $x = -1$."
+        },
+        {
+          "id": "dl-q2",
+          "questionNumber": 2,
+          "subject": "Toán học",
+          "text": "Tính tích phân $I = \\int_0^1 (2x + 1) e^x dx$.",
+          "options": [
+            { "id": "opt-2-a", "text": "$e + 1$" },
+            { "id": "opt-2-b", "text": "$e - 1$" },
+            { "id": "opt-2-c", "text": "$2e - 1$" },
+            { "id": "opt-2-d", "text": "$2e + 1$" }
+          ],
+          "correctAnswerId": "opt-2-a",
+          "explanation": "Đặt $u = 2x+1 \\Rightarrow du = 2dx$; $dv = e^x dx \\Rightarrow v = e^x$.\nTa có: $I = (2x+1)e^x|_0^1 - \\int_0^1 2e^x dx = 3e - 1 - 2(e - 1) = e + 1$."
+        },
+        {
+          "id": "dl-q3",
+          "questionNumber": 3,
+          "subject": "Toán học",
+          "text": "Trong không gian $Oxyz$, cho mặt phẳng $(P): 2x - y + 2z - 4 = 0$ và điểm $A(1; 2; 3)$. Khoảng cách từ $A$ đến $(P)$ bằng:",
+          "options": [
+            { "id": "opt-3-a", "text": "$2$" },
+            { "id": "opt-3-b", "text": "$\\frac{2}{3}$" },
+            { "id": "opt-3-c", "text": "$\\frac{4}{3}$" },
+            { "id": "opt-3-d", "text": "$4$" }
+          ],
+          "correctAnswerId": "opt-3-b",
+          "explanation": "$d(A, (P)) = \\frac{|2(1) - 2 + 2(3) - 4|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{|2 - 2 + 6 - 4|}{3} = \\frac{2}{3}$."
+        },
+        {
+          "id": "dl-q4",
+          "questionNumber": 4,
+          "subject": "Toán học",
+          "type": "fill-in-the-blank",
+          "text": "Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 3$ và công bội $q = 2$. Giá trị của số hạng thứ $6$ ($u_6$) bằng bao nhiêu?",
+          "correctAnswerId": "96",
+          "explanation": "Áp dụng công thức $u_n = u_1 \\cdot q^{n-1} \\Rightarrow u_6 = 3 \\cdot 2^5 = 3 \\cdot 32 = 96$."
+        },
+        {
+          "id": "dl-q5",
+          "questionNumber": 5,
+          "subject": "Toán học",
+          "text": "Số nghiệm nguyên của bất phương trình $\\log_{\\frac{1}{2}}(x - 1) \\ge -2$ là:",
+          "options": [
+            { "id": "opt-5-a", "text": "$4$" },
+            { "id": "opt-5-b", "text": "$3$" },
+            { "id": "opt-5-c", "text": "$5$" },
+            { "id": "opt-5-d", "text": "Vô số" }
+          ],
+          "correctAnswerId": "opt-5-a",
+          "explanation": "Điều kiện: $x - 1 > 0 \\Leftrightarrow x > 1$.\nBất phương trình $\\Leftrightarrow x - 1 \\le \\left(\\frac{1}{2}\\right)^{-2} = 4 \\Leftrightarrow x \\le 5$.\nKết hợp điều kiện: $1 < x \\le 5$. Các nghiệm nguyên là $x \\in \\{2; 3; 4; 5\\}$ (gồm 4 nghiệm)."
+        },
+        {
+          "id": "dl-q6",
+          "questionNumber": 6,
+          "subject": "Toán học",
+          "text": "Một tổ có $7$ nam và $5$ nữ. Chọn ngẫu nhiên $3$ học sinh đi làm nhiệm vụ. Xác suất để chọn được ít nhất $1$ nữ bằng:",
+          "options": [
+            { "id": "opt-6-a", "text": "$\\frac{37}{44}$" },
+            { "id": "opt-6-b", "text": "$\\frac{7}{44}$" },
+            { "id": "opt-6-c", "text": "$\\frac{5}{12}$" },
+            { "id": "opt-6-d", "text": "$\\frac{21}{44}$" }
+          ],
+          "correctAnswerId": "opt-6-a",
+          "explanation": "Số phần tử không gian mẫu: $n(\\Omega) = C_{12}^3 = 220$.\nSố cách chọn không có học sinh nữ nào (toàn nam): $C_7^3 = 35$.\nSố cách chọn có ít nhất 1 nữ: $220 - 35 = 185$.\nXác suất: $P = \\frac{185}{220} = \\frac{37}{44}$."
+        },
+        {
+          "id": "dl-q7",
+          "questionNumber": 7,
+          "subject": "Toán học",
+          "text": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$, $AB = a$, $BC = a\\sqrt{3}$. Cạnh bên $SA$ vuông góc với đáy và $SA = 2a$. Thể tích khối chóp $S.ABC$ bằng:",
+          "options": [
+            { "id": "opt-7-a", "text": "$\\frac{a^3\\sqrt{3}}{3}$" },
+            { "id": "opt-7-b", "text": "$a^3\\sqrt{3}$" },
+            { "id": "opt-7-c", "text": "$\\frac{2a^3\\sqrt{3}}{3}$" },
+            { "id": "opt-7-d", "text": "$\\frac{a^3\\sqrt{3}}{6}$" }
+          ],
+          "correctAnswerId": "opt-7-a",
+          "explanation": "Diện tích đáy $S_{ABC} = \\frac{1}{2} AB \\cdot BC = \\frac{1}{2} a \\cdot a\\sqrt{3} = \\frac{a^2\\sqrt{3}}{2}$.\nThể tích $V = \\frac{1}{3} S_{ABC} \\cdot SA = \\frac{1}{3} \\cdot \\frac{a^2\\sqrt{3}}{2} \\cdot 2a = \\frac{a^3\\sqrt{3}}{3}$."
+        },
+        {
+          "id": "dl-q8",
+          "questionNumber": 8,
+          "subject": "Toán học",
+          "type": "fill-in-the-blank",
+          "text": "Cho hàm số $f(x) = x^3 - 3x^2 + 2$. Giá trị lớn nhất của hàm số trên đoạn $[0; 3]$ bằng bao nhiêu?",
+          "correctAnswerId": "2",
+          "explanation": "$f'(x) = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$.\n$f(0) = 2$, $f(2) = -2$, $f(3) = 2$.\nDo đó giá trị lớn nhất của hàm số trên đoạn $[0; 3]$ là $2$."
+        },
+        {
+          "id": "dl-q9",
+          "questionNumber": 9,
+          "subject": "Toán học",
+          "text": "Biết rằng $\\int_1^2 \\frac{x+1}{x^2+x} dx = a \\ln 2 + b \\ln 3$. Tổng $a + b$ bằng:",
+          "options": [
+            { "id": "opt-9-a", "text": "$1$" },
+            { "id": "opt-9-b", "text": "$0$" },
+            { "id": "opt-9-c", "text": "$2$" },
+            { "id": "opt-9-d", "text": "$-1$" }
+          ],
+          "correctAnswerId": "opt-9-a",
+          "explanation": "Ta có $\\frac{x+1}{x(x+1)} = \\frac{1}{x}$. Do đó $\\int_1^2 \\frac{1}{x} dx = \\ln|x||_1^2 = \\ln 2$.\nSuy ra $a = 1, b = 0 \\Rightarrow a + b = 1$."
+        },
+        {
+          "id": "dl-q10",
+          "questionNumber": 10,
+          "subject": "Toán học",
+          "text": "Tập nghiệm của bất phương trình $3^{2x-1} < 27$ là:",
+          "options": [
+            { "id": "opt-10-a", "text": "$(-\\infty; 2)$" },
+            { "id": "opt-10-b", "text": "$(2; +\\infty)$" },
+            { "id": "opt-10-c", "text": "$(-\\infty; 1)$" },
+            { "id": "opt-10-d", "text": "$(0; 2)$" }
+          ],
+          "correctAnswerId": "opt-10-a",
+          "explanation": "$3^{2x-1} < 3^3 \\Leftrightarrow 2x - 1 < 3 \\Leftrightarrow 2x < 4 \\Leftrightarrow x < 2$."
+        },
+        {
+          "id": "dl-q11",
+          "questionNumber": 11,
+          "subject": "Toán học",
+          "text": "Trong mặt phẳng phức, số phức $z = (2 - i)(1 + 2i)$ có phần ảo bằng:",
+          "options": [
+            { "id": "opt-11-a", "text": "$3$" },
+            { "id": "opt-11-b", "text": "$4$" },
+            { "id": "opt-11-c", "text": "$-3$" },
+            { "id": "opt-11-d", "text": "$5$" }
+          ],
+          "correctAnswerId": "opt-11-a",
+          "explanation": "$z = 2 + 4i - i - 2i^2 = 2 + 3i + 2 = 4 + 3i$. Phần ảo bằng $3$."
+        },
+        {
+          "id": "dl-q12",
+          "questionNumber": 12,
+          "subject": "Toán học",
+          "type": "fill-in-the-blank",
+          "text": "Tìm số tiệm cận đứng của đồ thị hàm số $y = \\frac{\\sqrt{x+4} - 2}{x^2 - x}$.",
+          "correctAnswerId": "1",
+          "explanation": "Điều kiện xác định: $x \\ge -4, x \\ne 0, x \\ne 1$.\nTại $x = 0$: $\\lim_{x \\to 0} \\frac{\\sqrt{x+4}-2}{x(x-1)} = \\lim_{x \\to 0} \\frac{x}{x(x-1)(\\sqrt{x+4}+2)} = \\lim_{x \\to 0} \\frac{1}{(x-1)(\\sqrt{x+4}+2)} = -\\frac{1}{4} \\ne \\infty$ (không phải TCĐ).\nTại $x = 1$: $\\lim_{x \\to 1^+} y = +\\infty \\Rightarrow x = 1$ là tiệm cận đứng duy nhất. Vậy có 1 tiệm cận đứng."
+        },
+        {
+          "id": "dl-q13",
+          "questionNumber": 13,
+          "subject": "Toán học",
+          "text": "Cho hình nón có bán kính đáy $r = 3$ và chiều cao $h = 4$. Diện tích xung quanh của hình nón bằng:",
+          "options": [
+            { "id": "opt-13-a", "text": "$15\\pi$" },
+            { "id": "opt-13-b", "text": "$12\\pi$" },
+            { "id": "opt-13-c", "text": "$24\\pi$" },
+            { "id": "opt-13-d", "text": "$20\\pi$" }
+          ],
+          "correctAnswerId": "opt-13-a",
+          "explanation": "Độ dài đường sinh $l = \\sqrt{r^2 + h^2} = \\sqrt{3^2 + 4^2} = 5$.\nDiện tích xung quanh $S_{xq} = \\pi r l = \\pi \\cdot 3 \\cdot 5 = 15\\pi$."
+        },
+        {
+          "id": "dl-q14",
+          "questionNumber": 14,
+          "subject": "Toán học",
+          "text": "Đạo hàm của hàm số $y = \\log_3(x^2 + 1)$ là:",
+          "options": [
+            { "id": "opt-14-a", "text": "$y' = \\frac{2x}{(x^2 + 1) \\ln 3}$" },
+            { "id": "opt-14-b", "text": "$y' = \\frac{2x}{x^2 + 1}$" },
+            { "id": "opt-14-c", "text": "$y' = \\frac{1}{(x^2 + 1) \\ln 3}$" },
+            { "id": "opt-14-d", "text": "$y' = \\frac{2x \\ln 3}{x^2 + 1}$" }
+          ],
+          "correctAnswerId": "opt-14-a",
+          "explanation": "Áp dụng công thức $(\\log_a u)' = \\frac{u'}{u \\ln a} \\Rightarrow y' = \\frac{(x^2+1)'}{(x^2+1) \\ln 3} = \\frac{2x}{(x^2+1) \\ln 3}$."
+        },
+        {
+          "id": "dl-q15",
+          "questionNumber": 15,
+          "subject": "Toán học",
+          "type": "fill-in-the-blank",
+          "text": "Một người gửi tiết kiệm ngân hàng 100 triệu đồng với lãi suất $6\\%/năm$ theo hình thức lãi kép hàng năm. Sau đúng 3 năm người đó rút toàn bộ số tiền. Hỏi số tiền lãi người đó nhận được (làm tròn đến hàng nghìn đồng) là bao nhiêu triệu đồng? (Ví dụ 19.102 triệu thì nhập 19.102)",
+          "correctAnswerId": "19.102",
+          "explanation": "Tổng tiền nhận được sau 3 năm: $A = 100 \\times (1 + 0.06)^3 = 100 \\times 1.191016 = 119.1016$ triệu đồng.\nSố tiền lãi nhận được: $119.1016 - 100 = 19.1016 \\approx 19.102$ triệu đồng."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+"use client";
+
+import React, { useState, useMemo } from "react";
+import { Exam, Question } from "@/types/exam";
+import { 
+  Award, 
+  Clock, 
+  CheckCircle2, 
+  XCircle, 
+  HelpCircle, 
+  RotateCcw, 
+  Eye, 
+  ArrowLeft, 
+  ChevronRight,
+  BarChart3,
+  Check,
+  X,
+  Minus
+} from "lucide-react";
+import Link from "next/link";
+
+interface ResultSummaryProps {
+  exam: Exam;
+  answers: Record<string, string>;
+  allQuestions: Question[];
+  timeUsedSeconds: number;
+  onReview: () => void;
+  onRetake: () => void;
+}
+
+export function ResultSummary({
+  exam,
+  answers,
+  allQuestions,
+  timeUsedSeconds,
+  onReview,
+  onRetake,
+}: ResultSummaryProps) {
+  const [filter, setFilter] = useState<"all" | "correct" | "wrong" | "unanswered">("all");
+
+  // Format time
+  const formatTime = (totalSec: number) => {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${mins} phút ${secs < 10 ? '0' : ''}${secs} giây`;
+  };
+
+  // Compute breakdown per section
+  const sectionStats = useMemo(() => {
+    return exam.sections.map((sec) => {
+      let correct = 0;
+      let answered = 0;
+
+      sec.questions.forEach((q) => {
+        const userAns = answers[q.id];
+        if (userAns && userAns.trim() !== "") {
+          answered++;
+          if (userAns === q.correctAnswerId) {
+            correct++;
+          }
+        }
+      });
+
+      const total = sec.questions.length;
+      const score = Math.round((correct / total) * 50); // Quy đổi 50 điểm / phần
+      const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      return {
+        id: sec.id,
+        title: sec.title,
+        total,
+        answered,
+        correct,
+        wrong: answered - correct,
+        unanswered: total - answered,
+        score,
+        accuracy,
+      };
+    });
+  }, [exam, answers]);
+
+  // Overall totals
+  const overall = useMemo(() => {
+    const total = allQuestions.length;
+    let correct = 0;
+    let answered = 0;
+
+    allQuestions.forEach((q) => {
+      const userAns = answers[q.id];
+      if (userAns && userAns.trim() !== "") {
+        answered++;
+        if (userAns === q.correctAnswerId) {
+          correct++;
+        }
+      }
+    });
+
+    const wrong = answered - correct;
+    const unanswered = total - answered;
+    const scaledScore = total > 0 ? Math.round((correct / total) * 150) : 0;
+    const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    return {
+      total,
+      correct,
+      wrong,
+      unanswered,
+      scaledScore,
+      accuracy,
+    };
+  }, [allQuestions, answers]);
+
+  // Auto-save attempt to student account
+  const [savedAttemptId, setSavedAttemptId] = useState<string | null>(null);
+
+  React.useEffect(() => {
+    let isMounted = true;
+    async function saveResult() {
+      try {
+        const { saveExamAttemptAction } = await import("@/actions/auth");
+        const res = await saveExamAttemptAction({
+          examId: exam.id,
+          examTitle: exam.title,
+          score: overall.scaledScore,
+          maxScore: 150,
+          percentage: overall.accuracy,
+          sectionScores: sectionStats.map((s) => ({
+            sectionId: s.id,
+            sectionTitle: s.title,
+            correctCount: s.correct,
+            totalQuestions: s.total,
+            score: s.score,
+          })),
+          answers,
+          durationSeconds: timeUsedSeconds,
+        });
+        if (isMounted && res?.success && res.attemptId) {
+          setSavedAttemptId(res.attemptId);
+        }
+      } catch {
+        // Guest user or network error - ignore silently
+      }
+    }
+    saveResult();
+    return () => {
+      isMounted = false;
+    };
+  }, [exam.id, exam.title, overall.scaledScore, overall.accuracy, sectionStats, answers, timeUsedSeconds]);
+
+  // Filtered list of questions for the quick grid review
+  const filteredQuestions = useMemo(() => {
+    return allQuestions.filter((q) => {
+      const userAns = answers[q.id];
+      const hasAns = Boolean(userAns && userAns.trim() !== "");
+      const isCorrect = userAns === q.correctAnswerId;
+
+      if (filter === "correct") return isCorrect;
+      if (filter === "wrong") return hasAns && !isCorrect;
+      if (filter === "unanswered") return !hasAns;
+      return true;
+    });
+  }, [allQuestions, answers, filter]);
+
+  return (
+    <div className="max-w-4xl mx-auto space-y-8">
+      {/* Top Banner Card */}
+      <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-md relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-100">
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60 mb-2">
+              <CheckCircle2 className="w-3.5 h-3.5" /> Đã hoàn thành bài thi
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
+              Báo Cáo Kết Quả Đánh Giá Năng Lực
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              Đề thi: <strong>{exam.title}</strong>
+            </p>
+          </div>
+
+          {/* Big Score Box */}
+          <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-6 rounded-2xl text-center shadow-lg shadow-blue-500/20 shrink-0 min-w-[160px]">
+            <div className="text-xs uppercase font-bold tracking-widest text-blue-200 mb-1">
+              Điểm Quy Đổi
+            </div>
+            <div className="text-4xl sm:text-5xl font-black tracking-tight">
+              {overall.scaledScore}
+              <span className="text-xl font-normal text-blue-200">/150</span>
+            </div>
+            <div className="text-[11px] text-blue-200 font-semibold mt-1">
+              Đúng {overall.correct}/{overall.total} câu ({overall.accuracy}%)
+            </div>
+          </div>
+        </div>
+
+        {/* 4 Stat Boxes */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+            <Clock className="w-5 h-5 text-slate-500 mx-auto mb-1" />
+            <div className="text-sm sm:text-base font-bold text-slate-900">
+              {formatTime(timeUsedSeconds)}
+            </div>
+            <div className="text-[11px] text-slate-400 font-medium">Thời gian hoàn thành</div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-center">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 mx-auto mb-1" />
+            <div className="text-sm sm:text-base font-bold text-emerald-700">
+              {overall.correct} câu
+            </div>
+            <div className="text-[11px] text-emerald-600 font-medium">Số câu trả lời đúng</div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 text-center">
+            <XCircle className="w-5 h-5 text-rose-600 mx-auto mb-1" />
+            <div className="text-sm sm:text-base font-bold text-rose-700">
+              {overall.wrong} câu
+            </div>
+            <div className="text-[11px] text-rose-600 font-medium">Số câu trả lời sai</div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-100/70 border border-slate-200 text-center">
+            <Minus className="w-5 h-5 text-slate-500 mx-auto mb-1" />
+            <div className="text-sm sm:text-base font-bold text-slate-700">
+              {overall.unanswered} câu
+            </div>
+            <div className="text-[11px] text-slate-500 font-medium">Số câu chưa làm</div>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row items-center justify-end gap-3 mt-8 pt-6 border-t border-slate-100">
+          <Link
+            href="/exams"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5"
+          >
+            <ArrowLeft className="w-4 h-4" /> Về kho đề thi
+          </Link>
+
+          <button
+            type="button"
+            onClick={onRetake}
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" /> Làm lại bài thi
+          </button>
+
+          <button
+            type="button"
+            onClick={onReview}
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm hover:shadow transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <Eye className="w-4 h-4" /> Xem lại lời giải chi tiết
+          </button>
+        </div>
+
+        {/* Student Save Status */}
+        {savedAttemptId ? (
+          <div className="mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 text-emerald-800 font-bold">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Kết quả bài thi đã được lưu tự động vào Hồ sơ học tập của bạn!</span>
+            </div>
+            <Link
+              href="/dashboard"
+              className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors shrink-0 inline-flex items-center gap-1"
+            >
+              Vào Dashboard xem lịch sử &rarr;
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-6 p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs text-slate-500">
+            💡 Bạn đang thi dưới tư cách khách. <Link href="/auth/login" className="text-blue-600 font-bold hover:underline">Đăng nhập</Link> hoặc <Link href="/auth/register" className="text-blue-600 font-bold hover:underline">Đăng ký</Link> để lưu lại lịch sử bài thi và theo dõi tiến độ!
+          </div>
+        )}
+      </div>
+
+      {/* Section Breakdown Card */}
+      <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs">
+        <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+          <BarChart3 className="w-5 h-5 text-blue-600" />
+          Phân tích kết quả theo từng phần thi
+        </h3>
+
+        <div className="space-y-4">
+          {sectionStats.map((sec) => (
+            <div
+              key={sec.id}
+              className="p-5 rounded-2xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition-colors"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <h4 className="font-bold text-slate-800 text-sm">{sec.title}</h4>
+                <div className="flex items-center gap-3 text-xs font-bold">
+                  <span className="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">
+                    Đúng: {sec.correct}/{sec.total} câu
+                  </span>
+                  <span className="text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">
+                    Điểm: {sec.score}/50
+                  </span>
+                </div>
+              </div>
+
+              {/* Progress bar */}
+              <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
+                <div
+                  className="h-full bg-blue-600 rounded-full transition-all duration-500"
+                  style={{ width: `${sec.accuracy}%` }}
+                />
+              </div>
+
+              <div className="flex justify-between text-[11px] text-slate-500">
+                <span>Độ chính xác: <strong>{sec.accuracy}%</strong></span>
+                <span>Số câu sai: <strong>{sec.wrong}</strong> • Bỏ qua: <strong>{sec.unanswered}</strong></span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Quick Question List Filter & Grid */}
+      <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <h3 className="text-lg font-bold text-slate-900">
+            Danh sách câu hỏi & Đáp án
+          </h3>
+
+          {/* Filter Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto text-xs font-bold">
+            <button
+              onClick={() => setFilter("all")}
+              className={`px-3 py-1.5 rounded-lg transition-colors ${
+                filter === "all" ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              Tất cả ({allQuestions.length})
+            </button>
+            <button
+              onClick={() => setFilter("correct")}
+              className={`px-3 py-1.5 rounded-lg transition-colors ${
+                filter === "correct" ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+              }`}
+            >
+              Đúng ({overall.correct})
+            </button>
+            <button
+              onClick={() => setFilter("wrong")}
+              className={`px-3 py-1.5 rounded-lg transition-colors ${
+                filter === "wrong" ? "bg-rose-600 text-white" : "bg-rose-50 text-rose-700 hover:bg-rose-100"
+              }`}
+            >
+              Sai ({overall.wrong})
+            </button>
+            <button
+              onClick={() => setFilter("unanswered")}
+              className={`px-3 py-1.5 rounded-lg transition-colors ${
+                filter === "unanswered" ? "bg-slate-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              Chưa làm ({overall.unanswered})
+            </button>
+          </div>
+        </div>
+
+        {/* Grid of Results */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-6 gap-3">
+          {filteredQuestions.map((q) => {
+            const userAns = answers[q.id];
+            const hasAns = Boolean(userAns && userAns.trim() !== "");
+            const isCorrect = userAns === q.correctAnswerId;
+
+            let badgeClass = "bg-slate-50 border-slate-200 text-slate-400";
+            let statusText = "Chưa làm";
+
+            if (isCorrect) {
+              badgeClass = "bg-emerald-50 border-emerald-200 text-emerald-700";
+              statusText = "Chính xác";
+            } else if (hasAns && !isCorrect) {
+              badgeClass = "bg-rose-50 border-rose-200 text-rose-700";
+              statusText = "Sai";
+            }
+
+            return (
+              <div
+                key={q.id}
+                className={`p-3 rounded-xl border text-center transition-all ${badgeClass}`}
+              >
+                <div className="text-xs font-bold">Câu {q.questionNumber}</div>
+                <div className="text-[11px] font-semibold mt-0.5 flex items-center justify-center gap-1">
+                  {isCorrect ? (
+                    <Check className="w-3 h-3 text-emerald-600" />
+                  ) : hasAns ? (
+                    <X className="w-3 h-3 text-rose-600" />
+                  ) : (
+                    <Minus className="w-3 h-3 text-slate-400" />
+                  )}
+                  {statusText}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

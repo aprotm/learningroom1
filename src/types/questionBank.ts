@@ -1,0 +1,61 @@
+import { Context, Option, ExamCategory } from "./exam";
+
+export type BankSection = "quantitative" | "qualitative" | "science" | "english";
+export type QuestionType = "multiple-choice" | "fill-in-the-blank";
+
+export interface BankQuestion {
+  id: string;
+  section: BankSection;
+  subject?: string;
+  topic?: string;
+  type: QuestionType;
+  text: string;
+  options?: Option[];
+  correctAnswerId: string;
+  explanation?: string;
+  imageUrl?: string;
+  context?: Context;
+  contextId?: string;
+
+  // Question Group Properties (Chùm câu hỏi)
+  groupId?: string;
+  groupInstruction?: string;
+  groupRange?: string;
+  groupOrder?: number;
+  groupTotal?: number;
+  isGroup?: boolean;
+  sharedPassage?: string;
+
+  source?: string;
+  createdAt: string;
+}
+
+export interface ExamSectionConfig {
+  id: string;
+  title: string;
+  sectionType: BankSection;
+  count: number;
+  durationMinutes: number;
+  maxGroups?: number; // Tối đa số chùm câu hỏi cho phần này (mặc định 2-3)
+}
+
+export interface ExamGenerationConfig {
+  id?: string;
+  title: string;
+  category: ExamCategory;
+  durationMinutes: number;
+  sections: ExamSectionConfig[];
+  maxGroupsPerSection?: number;
+}
+
+export interface BankStats {
+  total: number;
+  quantitative: number;
+  qualitative: number;
+  science: number;
+  english: number;
+  groupCount: number;
+  singleCount: number;
+  bySubject: Record<string, number>;
+  bySource: Record<string, number>;
+}

@@ -1,0 +1,391 @@
+{
+  "id": "hsa-full-01",
+  "title": "Đề Thi Thử Toàn Diện: Đánh Giá Năng Lực ĐHQGHN (Đề Số 01)",
+  "description": "Đề thi chuẩn cấu trúc 3 phần (150 câu - 195 phút). Phần 1: Tư duy định lượng (75p), Phần 2: Tư duy định tính (60p), Phần 3: Khoa học tự nhiên & xã hội (60p).",
+  "category": "full",
+  "durationMinutes": 195,
+  "totalQuestions": 25,
+  "isPublished": true,
+  "createdAt": "2026-08-15T07:00:00Z",
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học)",
+      "description": "75 phút | 50 câu hỏi Toán học ứng dụng, Hình học không gian, Tích phân và Đại số.",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "full-q1",
+          "questionNumber": 1,
+          "subject": "Toán học",
+          "text": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ. Điểm cực tiểu của hàm số đã cho là:",
+          "options": [
+            { "id": "opt-f1-a", "text": "$x = 2$" },
+            { "id": "opt-f1-b", "text": "$x = -1$" },
+            { "id": "opt-f1-c", "text": "$y = -3$" },
+            { "id": "opt-f1-d", "text": "$x = 0$" }
+          ],
+          "correctAnswerId": "opt-f1-a",
+          "explanation": "Quan sát đồ thị hoặc bảng biến thiên, hàm số chuyển từ nghịch biến sang đồng biến tại $x = 2$, do đó điểm cực tiểu là $x = 2$."
+        },
+        {
+          "id": "full-q2",
+          "questionNumber": 2,
+          "subject": "Toán học",
+          "text": "Tính tích phân $I = \\int_1^e \\frac{\\ln x}{x} dx$.",
+          "options": [
+            { "id": "opt-f2-a", "text": "$\\frac{1}{2}$" },
+            { "id": "opt-f2-b", "text": "$1$" },
+            { "id": "opt-f2-c", "text": "$\\frac{1}{e}$" },
+            { "id": "opt-f2-d", "text": "$e - 1$" }
+          ],
+          "correctAnswerId": "opt-f2-a",
+          "explanation": "Đặt $t = \\ln x \\Rightarrow dt = \\frac{1}{x} dx$. Đổi cận: $x = 1 \\Rightarrow t = 0$; $x = e \\Rightarrow t = 1$.\n$I = \\int_0^1 t dt = \\frac{t^2}{2}\\Big|_0^1 = \\frac{1}{2}$."
+        },
+        {
+          "id": "full-q3",
+          "questionNumber": 3,
+          "subject": "Toán học",
+          "type": "fill-in-the-blank",
+          "text": "Số nghiệm thực của phương trình $2^{x^2 - x} = 4$ là bao nhiêu?",
+          "correctAnswerId": "2",
+          "explanation": "$2^{x^2 - x} = 2^2 \\Leftrightarrow x^2 - x = 2 \\Leftrightarrow x^2 - x - 2 = 0 \\Leftrightarrow x = -1$ hoặc $x = 2$. Vậy phương trình có 2 nghiệm thực."
+        },
+        {
+          "id": "full-q4",
+          "questionNumber": 4,
+          "subject": "Toán học",
+          "text": "Trong không gian $Oxyz$, cho mặt cầu $(S): (x-1)^2 + (y+2)^2 + (z-3)^2 = 16$. Tọa độ tâm $I$ và bán kính $R$ của $(S)$ là:",
+          "options": [
+            { "id": "opt-f4-a", "text": "$I(1; -2; 3), R = 4$" },
+            { "id": "opt-f4-b", "text": "$I(-1; 2; -3), R = 4$" },
+            { "id": "opt-f4-c", "text": "$I(1; -2; 3), R = 16$" },
+            { "id": "opt-f4-d", "text": "$I(-1; 2; -3), R = 16$" }
+          ],
+          "correctAnswerId": "opt-f4-a",
+          "explanation": "Từ phương trình $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$, ta có tâm $I(1; -2; 3)$ và bán kính $R = \\sqrt{16} = 4$."
+        },
+        {
+          "id": "full-q5",
+          "questionNumber": 5,
+          "subject": "Toán học",
+          "text": "Tập xác định của hàm số $y = (x - 2)^{\\frac{1}{3}}$ là:",
+          "options": [
+            { "id": "opt-f5-a", "text": "$(2; +\\infty)$" },
+            { "id": "opt-f5-b", "text": "$[2; +\\infty)$" },
+            { "id": "opt-f5-c", "text": "$\\mathbb{R} \\setminus \\{2\\}$" },
+            { "id": "opt-f5-d", "text": "$\\mathbb{R}$" }
+          ],
+          "correctAnswerId": "opt-f5-a",
+          "explanation": "Hàm số lũy thừa với số mũ không nguyên có điều kiện cơ số phải dương: $x - 2 > 0 \\Leftrightarrow x > 2$."
+        },
+        {
+          "id": "full-q6",
+          "questionNumber": 6,
+          "subject": "Toán học",
+          "text": "Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a$, chiều cao $h = a\\sqrt{2}$. Thể tích của khối chóp $S.ABCD$ bằng:",
+          "options": [
+            { "id": "opt-f6-a", "text": "$\\frac{a^3\\sqrt{2}}{3}$" },
+            { "id": "opt-f6-b", "text": "$a^3\\sqrt{2}$" },
+            { "id": "opt-f6-c", "text": "$\\frac{a^3\\sqrt{2}}{6}$" },
+            { "id": "opt-f6-d", "text": "$\\frac{2a^3\\sqrt{2}}{3}$" }
+          ],
+          "correctAnswerId": "opt-f6-a",
+          "explanation": "Diện tích đáy hình vuông $S = a^2$. Thể tích $V = \\frac{1}{3} S \\cdot h = \\frac{1}{3} a^2 \\cdot a\\sqrt{2} = \\frac{a^3\\sqrt{2}}{3}$."
+        },
+        {
+          "id": "full-q7",
+          "questionNumber": 7,
+          "subject": "Toán học",
+          "type": "fill-in-the-blank",
+          "text": "Có bao nhiêu cách chọn 4 học sinh từ một nhóm gồm 10 học sinh để đi tham gia cuộc thi?",
+          "correctAnswerId": "210",
+          "explanation": "Số cách chọn là tổ hợp chập 4 của 10: $C_{10}^4 = \\frac{10!}{4! \\cdot 6!} = \\frac{10 \\times 9 \\times 8 \\times 7}{24} = 210$."
+        },
+        {
+          "id": "full-q8",
+          "questionNumber": 8,
+          "subject": "Toán học",
+          "text": "Modun của số phức $z = 3 - 4i$ bằng:",
+          "options": [
+            { "id": "opt-f8-a", "text": "$5$" },
+            { "id": "opt-f8-b", "text": "$25$" },
+            { "id": "opt-f8-c", "text": "$\\sqrt{7}$" },
+            { "id": "opt-f8-d", "text": "$7$" }
+          ],
+          "correctAnswerId": "opt-f8-a",
+          "explanation": "$|z| = \\sqrt{3^2 + (-4)^2} = \\sqrt{9 + 16} = 5$."
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "Phần 2: Tư duy định tính (Văn học - Ngôn ngữ)",
+      "description": "60 phút | 50 câu hỏi Đọc hiểu, Phân tích ngữ cảnh và Thực hành Tiếng Việt.",
+      "durationMinutes": 60,
+      "contexts": [
+        {
+          "id": "ctx-tay-tien",
+          "text": "**Đọc đoạn thơ sau và trả lời các câu hỏi từ 9 đến 11:**\n\n\"Tây Tiến đoàn binh không mọc tóc\nQuân xanh màu lá dữ oai hùm\nMắt trừng gửi mộng qua biên giới\nĐêm mơ Hà Nội dáng kiều thơm\nRải rác biên cương mồ viễn xứ\nChiến trường đi chẳng tiếc đời xanh\nÁo bào thay chiếu anh về đất\nSông Mã gầm lên khúc độc hành\"\n\n*(Trích Tây Tiến - Quang Dũng)*"
+        },
+        {
+          "id": "ctx-nguoi-lai-do",
+          "text": "**Đọc đoạn trích sau và trả lời các câu hỏi từ 12 đến 14:**\n\n\"Còn xa lắm mới đến cái thác dưới. Nhưng đã thấy tiếng nước réo gần mãi lại, réo to mãi lên. Tiếng nước thác nghe như là oán trách gì, rồi lại như là van xin, rồi lại như là khiêu khích, giọng gằn mà chế nhạo. Thế rồi nó rống lên như tiếng một ngàn con trâu mộng đang lồng lộn giữa rừng vầu rừng nứa nổ lửa...\"\n\n*(Trích Người lái đò Sông Đà - Nguyễn Tuân)*"
+        }
+      ],
+      "questions": [
+        {
+          "id": "full-q9",
+          "questionNumber": 9,
+          "subject": "Văn học",
+          "contextId": "ctx-tay-tien",
+          "text": "Hình ảnh \"đoàn binh không mọc tóc\" và \"quân xanh màu lá\" phản ánh hiện thực khắc nghiệt nào của cuộc kháng chiến?",
+          "options": [
+            { "id": "opt-f9-a", "text": "Căn bệnh sốt rét rừng hiểm nghèo và điều kiện thiếu thốn nơi chiến trường miền Tây." },
+            { "id": "opt-f9-b", "text": "Nghi thức cạo đầu và ngụy trang bằng lá cây của đoàn quân Tây Tiến." },
+            { "id": "opt-f9-c", "text": "Sự già nua và mệt mỏi của những người lính sau nhiều năm chiến đấu." },
+            { "id": "opt-f9-d", "text": "Chiến thuật hóa trang để hù dọa quân địch nơi rừng sâu." }
+          ],
+          "correctAnswerId": "opt-f9-a",
+          "explanation": "Căn bệnh sốt rét ác tính nơi rừng sâu nước độc đã làm rụng tóc và khiến làn da người lính xanh xao, nhưng nhà thơ vẫn miêu tả với giọng điệu kiêu hùng, lãng mạn."
+        },
+        {
+          "id": "full-q10",
+          "questionNumber": 10,
+          "subject": "Văn học",
+          "contextId": "ctx-tay-tien",
+          "text": "Cụm từ \"về đất\" trong câu thơ \"Áo bào thay chiếu anh về đất\" sử dụng biện pháp tu từ nào?",
+          "options": [
+            { "id": "opt-f10-a", "text": "Nói giảm nói tránh" },
+            { "id": "opt-f10-b", "text": "Hoán dụ" },
+            { "id": "opt-f10-c", "text": "Nhân hóa" },
+            { "id": "opt-f10-d", "text": "Nói quá" }
+          ],
+          "correctAnswerId": "opt-f10-a",
+          "explanation": "'Về đất' là cách nói giảm nói tránh cho cái chết, gợi sự thanh thản, thiêng liêng khi người lính trở về với đất mẹ chở che."
+        },
+        {
+          "id": "full-q11",
+          "questionNumber": 11,
+          "subject": "Văn học",
+          "contextId": "ctx-tay-tien",
+          "text": "Vẻ đẹp tâm hồn nổi bật của người lính Tây Tiến được thể hiện qua câu thơ \"Đêm mơ Hà Nội dáng kiều thơm\" là gì?",
+          "options": [
+            { "id": "opt-f11-a", "text": "Tâm hồn hào hoa, lãng mạn và tình yêu quê hương da diết của những thanh niên trí thức thủ đô." },
+            { "id": "opt-f11-b", "text": "Sự mềm yếu, thoái chí và nỗi nhớ người yêu làm giảm sút ý chí chiến đấu." },
+            { "id": "opt-f11-c", "text": "Khát khao trở về cuộc sống nhung lụa thành thị." },
+            { "id": "opt-f11-d", "text": "Nỗi nhớ về gia đình và làng xóm nông thôn." }
+          ],
+          "correctAnswerId": "opt-f11-a",
+          "explanation": "Người lính Tây Tiến phần đông là học sinh, sinh viên Hà Nội, bên cạnh ý chí quật cường họ còn mang theo nét hào hoa, lãng mạn và tình yêu trong sáng hướng về Thủ đô."
+        },
+        {
+          "id": "full-q12",
+          "questionNumber": 12,
+          "subject": "Văn học",
+          "contextId": "ctx-nguoi-lai-do",
+          "text": "Biện pháp nghệ thuật độc đáo nhất được Nguyễn Tuân sử dụng để miêu tả âm thanh tiếng nước thác Sông Đà trong đoạn trích là gì?",
+          "options": [
+            { "id": "opt-f12-a", "text": "Nhân hóa kết hợp so sánh trùng điệp, biến âm thanh thác nước thành tiếng gầm rú của loài thủy quái dữ dội." },
+            { "id": "opt-f12-b", "text": "Liệt kê các danh lam thắng cảnh dọc đôi bờ Sông Đà." },
+            { "id": "opt-f12-c", "text": "Sử dụng thơ lục bát kết hợp nhạc điệu êm đềm." },
+            { "id": "opt-f12-d", "text": "Đối lập giữa sự tĩnh lặng của rừng núi và tiếng chim hót." }
+          ],
+          "correctAnswerId": "opt-f12-a",
+          "explanation": "Nguyễn Tuân đã nhân hóa thác nước như một sinh thể có tâm trạng (oán trách, van xin, khiêu khích, giọng gằn chế nhạo) và so sánh như ngàn con trâu mộng lồng lộn giữa rừng cháy để khắc họa sự hung bạo tột cùng của Sông Đà."
+        },
+        {
+          "id": "full-q13",
+          "questionNumber": 13,
+          "subject": "Tiếng Việt",
+          "contextId": "ctx-nguoi-lai-do",
+          "text": "Từ \"rống\" trong câu \"Thế rồi nó rống lên...\" mang sắc thái biểu cảm gì?",
+          "options": [
+            { "id": "opt-f13-a", "text": "Sức mạnh man dại, dữ tợn và cuồng nộ." },
+            { "id": "opt-f13-b", "text": "Sự đau đớn, bi thương và tuyệt vọng." },
+            { "id": "opt-f13-c", "text": "Âm điệu du dương, trữ tình và sâu lắng." },
+            { "id": "opt-f13-d", "text": "Sự trang nghiêm, kính cẩn và linh thiêng." }
+          ],
+          "correctAnswerId": "opt-f13-a",
+          "explanation": "Động từ 'rống' gợi tả sức mạnh hoang dã, dữ dội, thị uy sức mạnh ghê gớm của thiên nhiên trước con người."
+        },
+        {
+          "id": "full-q14",
+          "questionNumber": 14,
+          "subject": "Tiếng Việt",
+          "text": "Chọn từ thích hợp điền vào chỗ trống: \"Lời nói chẳng mất tiền mua / Lựa lời mà nói cho ______ lòng nhau.\"",
+          "options": [
+            { "id": "opt-f14-a", "text": "vừa" },
+            { "id": "opt-f14-b", "text": "thuận" },
+            { "id": "opt-f14-c", "text": "hợp" },
+            { "id": "opt-f14-d", "text": "đẹp" }
+          ],
+          "correctAnswerId": "opt-f14-a",
+          "explanation": "Câu ca dao hoàn chỉnh: 'Lời nói chẳng mất tiền mua / Lựa lời mà nói cho vừa lòng nhau'."
+        },
+        {
+          "id": "full-q15",
+          "questionNumber": 15,
+          "subject": "Tiếng Việt",
+          "text": "Xác định câu mang nghĩa tường minh (không chứa hàm ý):",
+          "options": [
+            { "id": "opt-f15-a", "text": "Bây giờ là đúng 8 giờ sáng." },
+            { "id": "opt-f15-b", "text": "Trời hôm nay có vẻ sắp mưa to đấy nhỉ?" },
+            { "id": "opt-f15-c", "text": "Căn phòng này hình như hơi tối thì phải." },
+            { "id": "opt-f15-d", "text": "Cậu có chiếc đồng hồ đẹp thật đấy!" }
+          ],
+          "correctAnswerId": "opt-f15-a",
+          "explanation": "Câu 'Bây giờ là đúng 8 giờ sáng' chỉ đơn thuần thông báo thời gian chính xác một cách khách quan, không chứa hàm ý nhắc nhở hay khen ngợi ngầm."
+        },
+        {
+          "id": "full-q16",
+          "questionNumber": 16,
+          "subject": "Tiếng Việt",
+          "text": "Từ nào sau đây là từ Hán - Việt?",
+          "options": [
+            { "id": "opt-f16-a", "text": "Quốc gia" },
+            { "id": "opt-f16-b", "text": "Đất nước" },
+            { "id": "opt-f16-c", "text": "Nhà cửa" },
+            { "id": "opt-f16-d", "text": "Sông núi" }
+          ],
+          "correctAnswerId": "opt-f16-a",
+          "explanation": "'Quốc gia' là từ mượn gốc Hán (Quốc: nước, Gia: nhà), các từ còn lại là từ thuần Việt."
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "Phần 3: Khoa học (Tự nhiên & Xã hội)",
+      "description": "60 phút | 50 câu hỏi trắc nghiệm Vật lý, Hóa học, Sinh học, Lịch sử, Địa lý.",
+      "durationMinutes": 60,
+      "questions": [
+        {
+          "id": "full-q17",
+          "questionNumber": 17,
+          "subject": "Vật lý",
+          "text": "Một sóng cơ hình sin truyền theo trục $Ox$ với phương trình $u = 5\\cos(20\\pi t - 4\\pi x)\\text{ (mm)}$, trong đó $x$ tính bằng mét, $t$ tính bằng giây. Tốc độ truyền sóng bằng:",
+          "options": [
+            { "id": "opt-f17-a", "text": "$5\\text{ m/s}$" },
+            { "id": "opt-f17-b", "text": "$20\\text{ m/s}$" },
+            { "id": "opt-f17-c", "text": "$4\\text{ m/s}$" },
+            { "id": "opt-f17-d", "text": "$10\\text{ m/s}$" }
+          ],
+          "correctAnswerId": "opt-f17-a",
+          "explanation": "Tần số góc $\\omega = 20\\pi\\text{ rad/s}$. Hệ số trước $x$ là $\\frac{2\\pi}{\\lambda} = 4\\pi \\Rightarrow \\lambda = 0.5\\text{ m}$.\nTần số $f = \\frac{\\omega}{2\\pi} = 10\\text{ Hz}$.\nTốc độ truyền sóng $v = \\lambda f = 0.5 \\times 10 = 5\\text{ m/s}$."
+        },
+        {
+          "id": "full-q18",
+          "questionNumber": 18,
+          "subject": "Vật lý",
+          "text": "Hiện tượng quang điện ngoài xảy ra khi chiếu ánh sáng thích hợp vào bề mặt nào sau đây?",
+          "options": [
+            { "id": "opt-f18-a", "text": "Kim loại" },
+            { "id": "opt-f18-b", "text": "Chất bán dẫn" },
+            { "id": "opt-f18-c", "text": "Chất điện môi" },
+            { "id": "opt-f18-d", "text": "Chất khí" }
+          ],
+          "correctAnswerId": "opt-f18-a",
+          "explanation": "Hiện tượng quang điện ngoài là hiện tượng ánh sáng làm bật electron ra khỏi bề mặt kim loại."
+        },
+        {
+          "id": "full-q19",
+          "questionNumber": 19,
+          "subject": "Hóa học",
+          "text": "Chất nào sau đây thuộc loại este no, đơn chức, mạch hở?",
+          "options": [
+            { "id": "opt-f19-a", "text": "$\\text{CH}_3\\text{COOC}_2\\text{H}_5$" },
+            { "id": "opt-f19-b", "text": "$\\text{CH}_2=\\text{CH}-\\text{COOCH}_3$" },
+            { "id": "opt-f19-c", "text": "$\\text{HCOOCH}=\\text{CH}_2$" },
+            { "id": "opt-f19-d", "text": "$\\text{CH}_3\\text{COOH}$" }
+          ],
+          "correctAnswerId": "opt-f19-a",
+          "explanation": "Etyl axetat ($\\text{CH}_3\\text{COOC}_2\\text{H}_5$) có công thức phân tử $\\text{C}_4\\text{H}_8\\text{O}_2$, thuộc dãy đồng đẳng este no, đơn chức, mạch hở ($\\text{C}_n\\text{H}_{2n}\\text{O}_2$)."
+        },
+        {
+          "id": "full-q20",
+          "questionNumber": 20,
+          "subject": "Hóa học",
+          "text": "Kim loại nào sau đây có tính dẫn điện tốt nhất?",
+          "options": [
+            { "id": "opt-f20-a", "text": "Bạc (Ag)" },
+            { "id": "opt-f20-b", "text": "Đồng (Cu)" },
+            { "id": "opt-f20-c", "text": "Vàng (Au)" },
+            { "id": "opt-f20-d", "text": "Nhôm (Al)" }
+          ],
+          "correctAnswerId": "opt-f20-a",
+          "explanation": "Thứ tự dẫn điện giảm dần: $\\text{Ag} > \\text{Cu} > \\text{Au} > \\text{Al} > \\text{Fe}$."
+        },
+        {
+          "id": "full-q21",
+          "questionNumber": 21,
+          "subject": "Sinh học",
+          "text": "Bộ ba nào sau đây trên mARN làm nhiệm vụ mở đầu dịch mã và mã hóa axit amin Mêtiônin ở sinh vật nhân thực?",
+          "options": [
+            { "id": "opt-f21-a", "text": "5'AUG3'" },
+            { "id": "opt-f21-b", "text": "5'UAA3'" },
+            { "id": "opt-f21-c", "text": "5'UAG3'" },
+            { "id": "opt-f21-d", "text": "5'UGA3'" }
+          ],
+          "correctAnswerId": "opt-f21-a",
+          "explanation": "Condon 5'AUG3' là bộ ba mở đầu dịch mã, mã hóa axit amin Metionin (ở sinh vật nhân thực) hoặc foocmin metionin (ở sinh vật nhân sơ)."
+        },
+        {
+          "id": "full-q22",
+          "questionNumber": 22,
+          "subject": "Sinh học",
+          "text": "Cá thể có kiểu gen $AaBbDd$ khi giảm phân bình thường tạo ra tối đa bao nhiêu loại giao tử?",
+          "options": [
+            { "id": "opt-f22-a", "text": "$8$" },
+            { "id": "opt-f22-b", "text": "$6$" },
+            { "id": "opt-f22-c", "text": "$4$" },
+            { "id": "opt-f22-d", "text": "$16$" }
+          ],
+          "correctAnswerId": "opt-f22-a",
+          "explanation": "Số loại giao tử $= 2^n$ với $n$ là số cặp gen dị hợp ($n = 3$) $\\Rightarrow 2^3 = 8$ loại giao tử."
+        },
+        {
+          "id": "full-q23",
+          "questionNumber": 23,
+          "subject": "Lịch sử",
+          "text": "Sự kiện nào đánh dấu sự sụp đổ hoàn toàn của chế độ phong kiến Việt Nam?",
+          "options": [
+            { "id": "opt-f23-a", "text": "Vua Bảo Đại tuyên bố thoái vị ngày 30/8/1945." },
+            { "id": "opt-f23-b", "text": "Cách mạng tháng Tám thành công ở Hà Nội ngày 19/8/1945." },
+            { "id": "opt-f23-c", "text": "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ngày 2/9/1945." },
+            { "id": "opt-f23-d", "text": "Tổng tuyển cử bầu Quốc hội khóa I ngày 6/1/1946." }
+          ],
+          "correctAnswerId": "opt-f23-a",
+          "explanation": "Ngày 30/8/1945, tại Ngọ Môn (Huế), vua Bảo Đại trao ấn kiếm cho đại diện chính phủ lâm thời và tuyên bố thoái vị, chấm dứt hoàn toàn chế độ quân chủ phong kiến nghìn năm tại Việt Nam."
+        },
+        {
+          "id": "full-q24",
+          "questionNumber": 24,
+          "subject": "Lịch sử",
+          "text": "Chiến dịch mở màn cho cuộc Tổng tiến công và nổi dậy Xuân 1975 là chiến dịch nào?",
+          "options": [
+            { "id": "opt-f24-a", "text": "Chiến dịch Tây Nguyên" },
+            { "id": "opt-f24-b", "text": "Chiến dịch Huế - Đà Nẵng" },
+            { "id": "opt-f24-c", "text": "Chiến dịch Hồ Chí Minh" },
+            { "id": "opt-f24-d", "text": "Chiến dịch Đường 14 - Phước Long" }
+          ],
+          "correctAnswerId": "opt-f24-a",
+          "explanation": "Chiến dịch Tây Nguyên (bắt đầu từ đòn điểm huyệt Buôn Ma Thuột ngày 10/3/1975) là chiến dịch mở đầu then chốt cho cuộc Tổng tiến công và nổi dậy mùa Xuân 1975."
+        },
+        {
+          "id": "full-q25",
+          "questionNumber": 25,
+          "subject": "Địa lý",
+          "text": "Địa hình nước ta có đặc điểm cơ bản nào sau đây?",
+          "options": [
+            { "id": "opt-f25-a", "text": "Đồi núi chiếm phần lớn diện tích (khoảng 3/4), nhưng chủ yếu là đồi núi thấp." },
+            { "id": "opt-f25-b", "text": "Đồng bằng chiếm phần lớn diện tích (khoảng 3/4) phân bố dọc duyên hải." },
+            { "id": "opt-f25-c", "text": "Địa hình có hướng nghiêng chính là hướng Đông Bắc - Tây Nam." },
+            { "id": "opt-f25-d", "text": "Đồi núi cao trên 2000m chiếm tới 50% diện tích tự nhiên." }
+          ],
+          "correctAnswerId": "opt-f25-a",
+          "explanation": "Đồi núi chiếm 3/4 diện tích lãnh thổ, trong đó đồi núi thấp dưới 1000m chiếm tới 85%, núi cao trên 2000m chỉ chiếm 1%."
+        }
+      ]
+    }
+  ]
+}
