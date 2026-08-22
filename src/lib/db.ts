@@ -1,9 +1,10 @@
 import fs from "fs";
 import path from "path";
 import bcrypt from "bcryptjs";
-import { User, ExamAttempt, AuditLog, UserRole } from "@/types/user";
+import { User, ExamAttempt, AuditLog, UserRole, SectionScoreSummary } from "@/types/user";
+import { firestore, isFirebaseConfigured } from "./firebase";
 
-// File storage path for persistent database
+// File storage path for local fallback database
 const DB_DIR = path.join(process.cwd(), "src", "data", "db");
 const USERS_FILE = path.join(DB_DIR, "users.json");
 const ATTEMPTS_FILE = path.join(DB_DIR, "attempts.json");
@@ -30,36 +31,68 @@ let isInitialized = false;
 
 function ensureDbDirectory() {
   if (!fs.existsSync(DB_DIR)) {
-    fs.mkdirSync(DB_DIR, { recursive: true });
+    try {
+      fs.mkdirSync(DB_DIR, { recursive: true });
+    } catch {}
   }
 }
 
-function saveUsersToDisk() {
+async function saveUser(user: StoredUser) {
+  usersCache.set(user.id, user);
+
+  // If Firebase Firestore is active
+  if (firestore) {
+    try {
+      await firestore.collection("users").doc(user.id).set(user, { merge: true });
+    } catch (err) {
+      console.error("Firestore user save error:", err);
+    }
+  }
+
+  // Local fallback
   try {
     ensureDbDirectory();
     const data = Array.from(usersCache.values());
     fs.writeFileSync(USERS_FILE, JSON.stringify(data, null, 2), "utf-8");
-  } catch (err) {
-    console.error("Error saving users to disk:", err);
-  }
+  } catch (err) {}
 }
 
-function saveAttemptsToDisk() {
+async function saveAttempt(attempt: ExamAttempt) {
+  attemptsCache.unshift(attempt);
+
+  // If Firebase Firestore is active
+  if (firestore) {
+    try {
+      await firestore.collection("attempts").doc(attempt.id).set(attempt);
+    } catch (err) {
+      console.error("Firestore attempt save error:", err);
+    }
+  }
+
+  // Local fallback
   try {
     ensureDbDirectory();
     fs.writeFileSync(ATTEMPTS_FILE, JSON.stringify(attemptsCache, null, 2), "utf-8");
-  } catch (err) {
-    console.error("Error saving attempts to disk:", err);
-  }
+  } catch (err) {}
 }
 
-function saveAuditLogsToDisk() {
+async function saveAuditLog(log: AuditLog) {
+  auditLogsCache.unshift(log);
+
+  // If Firebase Firestore is active
+  if (firestore) {
+    try {
+      await firestore.collection("audit_logs").doc(log.id).set(log);
+    } catch (err) {
+      console.error("Firestore audit log error:", err);
+    }
+  }
+
+  // Local fallback
   try {
     ensureDbDirectory();
     fs.writeFileSync(AUDIT_LOGS_FILE, JSON.stringify(auditLogsCache.slice(0, 1000), null, 2), "utf-8");
-  } catch (err) {
-    console.error("Error saving audit logs to disk:", err);
-  }
+  } catch (err) {}
 }
 
 /**
@@ -69,35 +102,47 @@ export async function initDatabase() {
   if (isInitialized) return;
   ensureDbDirectory();
 
-  // Load Users
-  if (fs.existsSync(USERS_FILE)) {
+  // 1. Try Loading from Firebase Firestore
+  if (firestore) {
+    try {
+      const usersSnap = await firestore.collection("users").get();
+      if (!usersSnap.empty) {
+        usersSnap.forEach((doc) => {
+          const u = doc.data() as StoredUser;
+          usersCache.set(u.id, u);
+        });
+      }
+
+      const attemptsSnap = await firestore.collection("attempts").orderBy("createdAt", "desc").limit(200).get().catch(() => null);
+      if (attemptsSnap && !attemptsSnap.empty) {
+        attemptsCache = attemptsSnap.docs.map((doc) => doc.data() as ExamAttempt);
+      }
+    } catch (e) {
+      console.error("Failed to load initial data from Firestore:", e);
+    }
+  }
+
+  // 2. Load from Local Files if cache still empty
+  if (usersCache.size === 0 && fs.existsSync(USERS_FILE)) {
     try {
       const raw = fs.readFileSync(USERS_FILE, "utf-8");
       const list: StoredUser[] = JSON.parse(raw);
       usersCache = new Map(list.map((u) => [u.id, u]));
-    } catch (e) {
-      console.error("Failed to load users DB:", e);
-    }
+    } catch (e) {}
   }
 
-  // Load Attempts
-  if (fs.existsSync(ATTEMPTS_FILE)) {
+  if (attemptsCache.length === 0 && fs.existsSync(ATTEMPTS_FILE)) {
     try {
       const raw = fs.readFileSync(ATTEMPTS_FILE, "utf-8");
       attemptsCache = JSON.parse(raw);
-    } catch (e) {
-      console.error("Failed to load attempts DB:", e);
-    }
+    } catch (e) {}
   }
 
-  // Load Audit Logs
-  if (fs.existsSync(AUDIT_LOGS_FILE)) {
+  if (auditLogsCache.length === 0 && fs.existsSync(AUDIT_LOGS_FILE)) {
     try {
       const raw = fs.readFileSync(AUDIT_LOGS_FILE, "utf-8");
       auditLogsCache = JSON.parse(raw);
-    } catch (e) {
-      console.error("Failed to load audit logs DB:", e);
-    }
+    } catch (e) {}
   }
 
   // Check if Admin exists, if not, create default secure Admin with Bcrypt salt 12
@@ -115,8 +160,7 @@ export async function initDatabase() {
       createdAt: new Date().toISOString(),
       failedLoginAttempts: 0,
     };
-    usersCache.set(defaultAdmin.id, defaultAdmin);
-    saveUsersToDisk();
+    await saveUser(defaultAdmin);
     console.log("[SECURITY] Default Master Admin seeded successfully.");
   }
 
@@ -175,15 +219,14 @@ export const db = {
         failedLoginAttempts: 0,
       };
 
-      usersCache.set(newUser.id, newUser);
-      saveUsersToDisk();
+      await saveUser(newUser);
 
       // Return public user without password hash
       const { passwordHash: _, ...publicUser } = newUser;
       return publicUser;
     },
 
-    async updatePassword(userId: string, newPassword: string):Promise<boolean> {
+    async updatePassword(userId: string, newPassword: string): Promise<boolean> {
       await initDatabase();
       const user = usersCache.get(userId);
       if (!user) return false;
@@ -192,8 +235,7 @@ export const db = {
       user.passwordHash = await bcrypt.hash(newPassword, salt);
       user.failedLoginAttempts = 0;
       user.lockedUntil = undefined;
-      usersCache.set(userId, user);
-      saveUsersToDisk();
+      await saveUser(user);
       return true;
     },
 
@@ -201,173 +243,189 @@ export const db = {
       await initDatabase();
       const user = usersCache.get(userId);
       if (user) {
-        user.lastLoginAt = new Date().toISOString();
         user.failedLoginAttempts = 0;
         user.lockedUntil = undefined;
-        usersCache.set(userId, user);
-        saveUsersToDisk();
+        user.lastLoginAt = new Date().toISOString();
+        await saveUser(user);
       }
     },
 
     async recordLoginFailure(userId: string): Promise<number> {
       await initDatabase();
       const user = usersCache.get(userId);
-      if (!user) return 0;
+      if (!user) return 1;
 
       user.failedLoginAttempts = (user.failedLoginAttempts || 0) + 1;
+
+      // Lock account if failed 5 times in a row for 30 minutes
       if (user.failedLoginAttempts >= 5) {
-        // Lock account for 15 minutes
-        user.lockedUntil = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+        user.lockedUntil = new Date(Date.now() + 30 * 60 * 1000).toISOString();
       }
-      usersCache.set(userId, user);
-      saveUsersToDisk();
+
+      await saveUser(user);
       return user.failedLoginAttempts;
     },
 
-    async getAllStudents(): Promise<User[]> {
+    async getAll(): Promise<User[]> {
       await initDatabase();
-      return Array.from(usersCache.values())
-        .filter((u) => u.role === "student")
-        .map(({ passwordHash: _, ...user }) => user);
+      return Array.from(usersCache.values()).map(({ passwordHash, ...u }) => u);
     },
   },
 
-  // EXAM ATTEMPTS & PROGRESS TRACKING
+  // EXAM ATTEMPT & SCORE OPERATIONS
   attempts: {
-    async create(attempt: Omit<ExamAttempt, "id" | "createdAt">): Promise<ExamAttempt> {
+    async create(data: Omit<ExamAttempt, "id" | "createdAt"> & { id?: string; createdAt?: string }): Promise<ExamAttempt> {
       await initDatabase();
       const newAttempt: ExamAttempt = {
-        ...attempt,
-        id: `att-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-        createdAt: new Date().toISOString(),
+        id: data.id || `att-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+        userId: data.userId,
+        examId: data.examId,
+        examTitle: data.examTitle,
+        score: data.score,
+        maxScore: data.maxScore,
+        percentage: data.percentage,
+        sectionScores: data.sectionScores,
+        answers: data.answers,
+        durationSeconds: data.durationSeconds,
+        createdAt: data.createdAt || new Date().toISOString(),
       };
-      attemptsCache.unshift(newAttempt);
-      saveAttemptsToDisk();
+      await saveAttempt(newAttempt);
       return newAttempt;
     },
 
-    async getByUserId(userId: string): Promise<ExamAttempt[]> {
+    async findById(attemptId: string): Promise<ExamAttempt | null> {
+      await initDatabase();
+      return attemptsCache.find((a) => a.id === attemptId) || null;
+    },
+
+    async findByUserId(userId: string): Promise<ExamAttempt[]> {
       await initDatabase();
       return attemptsCache.filter((a) => a.userId === userId);
     },
 
-    async getById(id: string): Promise<ExamAttempt | null> {
-      await initDatabase();
-      return attemptsCache.find((a) => a.id === id) || null;
+    async getByUserId(userId: string): Promise<ExamAttempt[]> {
+      return this.findByUserId(userId);
     },
 
     async getUserStats(userId: string) {
       await initDatabase();
       const userAttempts = attemptsCache.filter((a) => a.userId === userId);
-      if (userAttempts.length === 0) {
-        return {
-          totalExamsTaken: 0,
-          averageScore: 0,
-          highestScore: 0,
-          totalDurationSeconds: 0,
-        };
-      }
-
-      const totalScore = userAttempts.reduce((acc, curr) => acc + curr.score, 0);
-      const highestScore = Math.max(...userAttempts.map((a) => a.score));
-      const totalDuration = userAttempts.reduce((acc, curr) => acc + (curr.durationSeconds || 0), 0);
+      const totalExamsTaken = userAttempts.length;
+      const averageScore = totalExamsTaken > 0
+        ? Math.round(userAttempts.reduce((acc, a) => acc + (a.score || 0), 0) / totalExamsTaken)
+        : 0;
+      const highestScore = totalExamsTaken > 0
+        ? Math.max(...userAttempts.map((a) => a.score || 0))
+        : 0;
+      const totalTimeSpentSeconds = userAttempts.reduce((acc, a) => acc + (a.durationSeconds || 0), 0);
 
       return {
-        totalExamsTaken: userAttempts.length,
-        averageScore: Math.round((totalScore / userAttempts.length) * 10) / 10,
+        totalExamsTaken,
+        averageScore,
         highestScore,
-        totalDurationSeconds: totalDuration,
+        totalTimeSpentSeconds,
+        totalDurationSeconds: totalTimeSpentSeconds,
       };
     },
 
-    async getLeaderboard(limit = 10) {
+    async getLeaderboard(limit = 10): Promise<Array<{ user: { id: string; username: string; fullName: string }; bestScore: number; totalAttempts: number }>> {
       await initDatabase();
-      // Group by user, get their highest score
-      const userBestMap = new Map<string, { user: User; bestScore: number; examTitle: string; createdAt: string }>();
+      const userMap = new Map<string, { user: { id: string; username: string; fullName: string }; bestScore: number; totalAttempts: number }>();
 
-      for (const attempt of attemptsCache) {
-        const user = usersCache.get(attempt.userId);
-        if (!user || user.role === "admin") continue;
+      for (const att of attemptsCache) {
+        const user = usersCache.get(att.userId);
+        const existing = userMap.get(att.userId) || {
+          user: {
+            id: att.userId,
+            username: user?.username || "student",
+            fullName: user?.fullName || "Thí sinh HSA",
+          },
+          bestScore: 0,
+          totalAttempts: 0,
+        };
 
-        const existing = userBestMap.get(attempt.userId);
-        if (!existing || attempt.score > existing.bestScore) {
-          const { passwordHash: _, ...publicUser } = user;
-          userBestMap.set(attempt.userId, {
-            user: publicUser,
-            bestScore: attempt.score,
-            examTitle: attempt.examTitle,
-            createdAt: attempt.createdAt,
-          });
+        existing.totalAttempts++;
+        if (att.score > existing.bestScore) {
+          existing.bestScore = att.score;
         }
+        userMap.set(att.userId, existing);
       }
 
-      return Array.from(userBestMap.values())
+      return Array.from(userMap.values())
         .sort((a, b) => b.bestScore - a.bestScore)
         .slice(0, limit);
     },
+
+    async getAll(): Promise<ExamAttempt[]> {
+      await initDatabase();
+      return attemptsCache;
+    },
   },
 
-  // SECURITY RATE LIMITING (Anti Brute-force)
+  // RATE LIMITING
   rateLimit: {
-    check(key: string, maxAttempts = 5, windowMs = 15 * 60 * 1000): { allowed: boolean; retryAfterSeconds: number } {
+    check(key: string, limit = 5, windowMs = 15 * 60 * 1000): { allowed: boolean; retryAfterSeconds: number } {
       const now = Date.now();
-      const record = rateLimitsCache.get(key);
+      let record = rateLimitsCache.get(key);
 
-      if (!record) {
-        return { allowed: true, retryAfterSeconds: 0 };
+      if (!record || now - record.firstAttemptAt > windowMs) {
+        record = { key, attempts: 0, firstAttemptAt: now };
+        rateLimitsCache.set(key, record);
       }
 
-      // Check if locked
-      if (record.lockedUntil && record.lockedUntil > now) {
-        const remaining = Math.ceil((record.lockedUntil - now) / 1000);
-        return { allowed: false, retryAfterSeconds: remaining };
+      if (record.lockedUntil && now < record.lockedUntil) {
+        return {
+          allowed: false,
+          retryAfterSeconds: Math.ceil((record.lockedUntil - now) / 1000),
+        };
       }
 
-      // Reset window if expired
-      if (now - record.firstAttemptAt > windowMs) {
-        rateLimitsCache.delete(key);
-        return { allowed: true, retryAfterSeconds: 0 };
-      }
-
-      if (record.attempts >= maxAttempts) {
+      if (record.attempts >= limit) {
         record.lockedUntil = now + windowMs;
         rateLimitsCache.set(key, record);
-        return { allowed: false, retryAfterSeconds: Math.ceil(windowMs / 1000) };
+        return {
+          allowed: false,
+          retryAfterSeconds: Math.ceil(windowMs / 1000),
+        };
       }
 
       return { allowed: true, retryAfterSeconds: 0 };
     },
 
-    recordFailure(key: string, maxAttempts = 5, windowMs = 15 * 60 * 1000): void {
-      const now = Date.now();
-      const record = rateLimitsCache.get(key) || { key, attempts: 0, firstAttemptAt: now };
-
+    recordFailure(key: string) {
+      const record = rateLimitsCache.get(key) || {
+        key,
+        attempts: 0,
+        firstAttemptAt: Date.now(),
+      };
       record.attempts += 1;
-      if (record.attempts >= maxAttempts) {
-        record.lockedUntil = now + windowMs;
-      }
       rateLimitsCache.set(key, record);
     },
 
-    reset(key: string): void {
+    reset(key: string) {
       rateLimitsCache.delete(key);
     },
   },
 
-  // AUDIT LOGGING
+  // SECURITY AUDIT LOGGING
   audit: {
-    async log(data: Omit<AuditLog, "id" | "createdAt">): Promise<void> {
-      await initDatabase();
-      const newLog: AuditLog = {
-        ...data,
+    async log(data: {
+      userId?: string;
+      username?: string;
+      action: string;
+      details?: string;
+      ipAddress?: string;
+      status: "SUCCESS" | "FAILED" | "SECURITY_BLOCKED";
+    }): Promise<void> {
+      const log: AuditLog = {
         id: `aud-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
         createdAt: new Date().toISOString(),
+        ...data,
       };
-      auditLogsCache.unshift(newLog);
-      saveAuditLogsToDisk();
+      await saveAuditLog(log);
     },
 
-    async getRecentLogs(limit = 50): Promise<AuditLog[]> {
+    async getRecent(limit = 100): Promise<AuditLog[]> {
       await initDatabase();
       return auditLogsCache.slice(0, limit);
     },

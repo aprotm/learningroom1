@@ -3,6 +3,7 @@ import { getCurrentSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getAllExams } from "@/lib/examService";
 import { logout } from "@/actions/auth";
+import { ExamAttempt, SectionScoreSummary } from "@/types/user";
 import Link from "next/link";
 import { 
   GraduationCap, 
@@ -207,7 +208,7 @@ export default async function StudentDashboardPage() {
                 </div>
               ) : (
                 <div className="divide-y divide-slate-100">
-                  {attempts.map((attempt) => (
+                  {attempts.map((attempt: ExamAttempt) => (
                     <div key={attempt.id} className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-1">
                         <h4 className="text-sm font-extrabold text-slate-900 hover:text-blue-600 transition-colors">
@@ -224,7 +225,7 @@ export default async function StudentDashboardPage() {
                         {/* Section Scores Pill Breakdown */}
                         {attempt.sectionScores && attempt.sectionScores.length > 0 && (
                           <div className="flex flex-wrap items-center gap-2 pt-1">
-                            {attempt.sectionScores.map((sec, idx) => (
+                            {attempt.sectionScores.map((sec: SectionScoreSummary, idx: number) => (
                               <span key={idx} className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
                                 {sec.sectionTitle.split(":")[0]}: <strong className="text-blue-700">{sec.correctCount}/{sec.totalQuestions} câu</strong>
                               </span>
@@ -271,7 +272,7 @@ export default async function StudentDashboardPage() {
                 <p className="text-xs text-slate-500 py-4 text-center">Chưa có dữ liệu xếp hạng.</p>
               ) : (
                 <div className="space-y-3">
-                  {leaderboard.map((item, idx) => {
+                  {leaderboard.map((item: { user: { id: string; username: string; fullName: string }; bestScore: number; totalAttempts: number }, idx: number) => {
                     const isTop1 = idx === 0;
                     const isTop2 = idx === 1;
                     const isTop3 = idx === 2;
@@ -309,7 +310,7 @@ export default async function StudentDashboardPage() {
               </div>
 
               <div className="space-y-3">
-                {availableExams.slice(0, 3).map((ex) => (
+                {availableExams.slice(0, 3).map((ex: any) => (
                   <Link
                     key={ex.id}
                     href={`/exam/${ex.id}`}

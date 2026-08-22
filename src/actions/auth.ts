@@ -272,6 +272,7 @@ export async function logout() {
       userId: session.userId,
       username: session.username,
       action: "LOGOUT",
+      details: "Người dùng đăng xuất khỏi hệ thống",
       ipAddress: ip,
       status: "SUCCESS",
     });

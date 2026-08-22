@@ -2,6 +2,7 @@ import fs from "fs/promises";
 import path from "path";
 import os from "os";
 import { Exam, ExamSummary, ExamCategory } from "@/types/exam";
+import { firestore, isFirebaseConfigured } from "./firebase";
 
 const EXAMS_DIR = path.join(process.cwd(), "src", "data", "exams");
 const TMP_EXAMS_DIR = path.join(os.tmpdir(), "hsa_exams");
@@ -46,6 +47,33 @@ export async function getAllExams(): Promise<ExamSummary[]> {
     return cachedExamSummaries;
   }
 
+  // 1. If Firebase Firestore is active, fetch exams from Firestore
+  if (firestore) {
+    try {
+      const snap = await firestore.collection("exams").get();
+      if (!snap.empty) {
+        const summaries: ExamSummary[] = [];
+        snap.forEach((doc) => {
+          const exam = doc.data() as Exam;
+          globalCache.set(exam.id, exam);
+          summaries.push(createExamSummary(exam));
+        });
+
+        summaries.sort((a, b) => {
+          if (a.category === "full" && b.category !== "full") return -1;
+          if (a.category !== "full" && b.category === "full") return 1;
+          return a.title.localeCompare(b.title);
+        });
+
+        cachedExamSummaries = summaries;
+        return summaries;
+      }
+    } catch (e) {
+      console.error("Failed to load exams from Firestore:", e);
+    }
+  }
+
+  // 2. Fallback to Local Filesystem
   await ensureDir(EXAMS_DIR);
 
   try {
@@ -83,7 +111,7 @@ export async function getAllExams(): Promise<ExamSummary[]> {
 }
 
 /**
- * Get an exam by its unique ID with multi-tier fallback (Memory -> Disk -> /tmp -> On-the-fly generation)
+ * Get an exam by its unique ID with multi-tier fallback (Memory -> Firestore -> Disk -> /tmp -> On-the-fly generation)
  */
 export async function getExamById(id: string): Promise<Exam | null> {
   const sanitizedId = id.trim().toLowerCase();
@@ -93,7 +121,21 @@ export async function getExamById(id: string): Promise<Exam | null> {
     return globalCache.get(sanitizedId) || null;
   }
 
-  // 2. Check Static Exam Files in src/data/exams
+  // 2. Check Firestore
+  if (firestore) {
+    try {
+      const docSnap = await firestore.collection("exams").doc(sanitizedId).get();
+      if (docSnap.exists) {
+        const exam = docSnap.data() as Exam;
+        globalCache.set(exam.id, exam);
+        return exam;
+      }
+    } catch (e) {
+      console.error(`Firestore getExamById error for ${sanitizedId}:`, e);
+    }
+  }
+
+  // 3. Check Static Exam Files in src/data/exams
   try {
     const filePath = path.join(EXAMS_DIR, `${sanitizedId}.json`);
     const fileContent = await fs.readFile(filePath, "utf-8");
@@ -104,7 +146,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
     // Not found in static files
   }
 
-  // 3. Check /tmp Directory (For Serverless runtime files)
+  // 4. Check /tmp Directory (For Serverless runtime files)
   try {
     const tmpFilePath = path.join(TMP_EXAMS_DIR, `${sanitizedId}.json`);
     const tmpContent = await fs.readFile(tmpFilePath, "utf-8");
@@ -115,8 +157,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
     // Not found in tmp
   }
 
-  // 4. On-the-fly Dynamic Generation Fallback for Vercel Serverless
-  // If an exam ID looks like a dynamic practice session ID, generate it directly on-the-fly!
+  // 5. On-the-fly Dynamic Generation Fallback for Vercel Serverless
   if (
     sanitizedId.startsWith("hsa-full-") ||
     sanitizedId.startsWith("hsa-random-") ||
@@ -240,6 +281,15 @@ export async function saveExam(exam: Exam): Promise<boolean> {
   globalCache.set(sanitizedId, exam);
   invalidateExamCache();
 
+  // If Firebase Firestore is active, save to Firestore
+  if (firestore) {
+    try {
+      await firestore.collection("exams").doc(sanitizedId).set(exam, { merge: true });
+    } catch (err) {
+      console.error("Firestore saveExam error:", err);
+    }
+  }
+
   // Try saving to EXAMS_DIR (for local dev)
   try {
     await ensureDir(EXAMS_DIR);
@@ -255,7 +305,6 @@ export async function saveExam(exam: Exam): Promise<boolean> {
       await fs.writeFile(tmpPath, JSON.stringify(exam, null, 2), "utf-8");
       return true;
     } catch (tmpErr) {
-      console.warn("Could not write exam to /tmp filesystem, relying on memory cache:", tmpErr);
       return true;
     }
   }
@@ -264,6 +313,14 @@ export async function saveExam(exam: Exam): Promise<boolean> {
 export async function deleteExam(id: string): Promise<boolean> {
   globalCache.delete(id);
   invalidateExamCache();
+
+  if (firestore) {
+    try {
+      await firestore.collection("exams").doc(id).delete();
+    } catch (err) {
+      console.error("Firestore deleteExam error:", err);
+    }
+  }
 
   try {
     const filePath = path.join(EXAMS_DIR, `${id}.json`);

@@ -3,6 +3,7 @@ import path from "path";
 import { BankQuestion, BankSection, BankStats, ExamGenerationConfig } from "@/types/questionBank";
 import { Exam, Question, Context, Section } from "@/types/exam";
 import { saveExam } from "./examService";
+import { firestore, isFirebaseConfigured } from "./firebase";
 
 const DB_DIR = path.join(process.cwd(), "src", "data", "db");
 const QUESTION_BANK_FILE = path.join(DB_DIR, "question_bank.json");
@@ -13,7 +14,9 @@ let isInitialized = false;
 
 function ensureDbDirectory() {
   if (!fs.existsSync(DB_DIR)) {
-    fs.mkdirSync(DB_DIR, { recursive: true });
+    try {
+      fs.mkdirSync(DB_DIR, { recursive: true });
+    } catch {}
   }
 }
 
@@ -130,7 +133,24 @@ export async function initQuestionBank() {
   if (isInitialized) return;
   ensureDbDirectory();
 
-  if (fs.existsSync(QUESTION_BANK_FILE)) {
+  // 1. Try loading from Firestore if available
+  if (firestore) {
+    try {
+      const snap = await firestore.collection("questions").get();
+      if (!snap.empty) {
+        snap.forEach((doc) => {
+          const q = doc.data() as BankQuestion;
+          questionsCache.set(q.id, q);
+        });
+        console.log(`[QUESTION BANK] Loaded ${questionsCache.size} questions from Cloud Firestore.`);
+      }
+    } catch (e) {
+      console.error("Failed to load questions from Firestore:", e);
+    }
+  }
+
+  // 2. Load from local JSON if Firestore is empty or unavailable
+  if (questionsCache.size === 0 && fs.existsSync(QUESTION_BANK_FILE)) {
     try {
       const raw = fs.readFileSync(QUESTION_BANK_FILE, "utf-8");
       const list: BankQuestion[] = JSON.parse(raw);
@@ -221,6 +241,9 @@ export const questionBank = {
     await initQuestionBank();
     const addedIds: string[] = [];
 
+    // Batch write to Firestore if available
+    const batch = firestore ? firestore.batch() : null;
+
     for (const raw of rawQuestions) {
       const id = raw.id || `bq-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
       const newQ: BankQuestion = {
@@ -230,6 +253,19 @@ export const questionBank = {
       };
       questionsCache.set(id, newQ);
       addedIds.push(id);
+
+      if (batch && firestore) {
+        const docRef = firestore.collection("questions").doc(id);
+        batch.set(docRef, newQ, { merge: true });
+      }
+    }
+
+    if (batch) {
+      try {
+        await batch.commit();
+      } catch (err) {
+        console.error("Firestore batch commit error:", err);
+      }
     }
 
     saveToDisk();
@@ -251,6 +287,15 @@ export const questionBank = {
     };
 
     questionsCache.set(id, updated);
+
+    if (firestore) {
+      try {
+        await firestore.collection("questions").doc(id).set(updated, { merge: true });
+      } catch (err) {
+        console.error("Firestore updateQuestion error:", err);
+      }
+    }
+
     saveToDisk();
     return updated;
   },
@@ -261,6 +306,15 @@ export const questionBank = {
   async deleteQuestion(id: string): Promise<boolean> {
     await initQuestionBank();
     const deleted = questionsCache.delete(id);
+
+    if (firestore) {
+      try {
+        await firestore.collection("questions").doc(id).delete();
+      } catch (err) {
+        console.error("Firestore deleteQuestion error:", err);
+      }
+    }
+
     if (deleted) {
       saveToDisk();
     }
@@ -298,83 +352,80 @@ export const questionBank = {
         stats.singleCount++;
       }
 
-      if (q.subject) {
-        stats.bySubject[q.subject] = (stats.bySubject[q.subject] || 0) + 1;
-      }
-      if (q.source) {
-        stats.bySource[q.source] = (stats.bySource[q.source] || 0) + 1;
-      }
+      const subj = q.subject || "Khác";
+      stats.bySubject[subj] = (stats.bySubject[subj] || 0) + 1;
+
+      const src = q.source || "Mặc định";
+      stats.bySource[src] = (stats.bySource[src] || 0) + 1;
     }
 
     return stats;
   },
 
   /**
-   * Generate a complete Exam with Constrained Block Sampling (Tối đa 2-3 chùm câu hỏi / phần)
+   * Generate an Exam dynamically with guaranteed HSA structure
    */
   async generateRandomExam(config: ExamGenerationConfig): Promise<Exam> {
     await initQuestionBank();
-    const examId = config.id || `exam-gen-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+    const allQuestions = Array.from(questionsCache.values());
+
+    const examId = config.id || `hsa-random-${Date.now()}`;
     let currentGlobalQuestionNumber = 1;
 
     const sections: Section[] = await Promise.all(
       config.sections.map(async (secConfig) => {
-        const sectionQuestions = Array.from(questionsCache.values()).filter(
-          (q) => q.section === secConfig.sectionType
-        );
+        // Lấy tất cả câu hỏi thuộc phần này
+        const pool = allQuestions.filter((q) => q.section === secConfig.sectionType);
 
-        // 1. Phân chia thành nhóm Chùm (groups) và nhóm Câu đơn (singles)
-        const groupsMap = new Map<string, BankQuestion[]>();
-        const singles: BankQuestion[] = [];
+        // Phân loại: Chùm câu hỏi vs Câu hỏi đơn
+        const groupBuckets = new Map<string, BankQuestion[]>();
+        const singleQuestions: BankQuestion[] = [];
 
-        for (const q of sectionQuestions) {
-          if (q.groupId && (q.isGroup || q.sharedPassage)) {
-            if (!groupsMap.has(q.groupId)) {
-              groupsMap.set(q.groupId, []);
-            }
-            groupsMap.get(q.groupId)!.push(q);
+        for (const q of pool) {
+          if (q.groupId) {
+            const list = groupBuckets.get(q.groupId) || [];
+            list.push(q);
+            groupBuckets.set(q.groupId, list);
           } else {
-            singles.push(q);
+            singleQuestions.push(q);
           }
         }
 
-        // 2. Thuật toán bốc tối đa 2 đến 3 chùm câu hỏi (maxGroups)
-        const maxGroups = secConfig.maxGroups ?? config.maxGroupsPerSection ?? 2;
-        const allGroupLists = shuffleArray(Array.from(groupsMap.values()));
-        const pickedGroups: BankQuestion[][] = [];
-        let totalGroupQuestionsCount = 0;
+        const availableGroups = Array.from(groupBuckets.values());
+        const shuffledGroups = shuffleArray(availableGroups);
+        const shuffledSingles = shuffleArray(singleQuestions);
 
-        for (const grp of allGroupLists) {
-          if (pickedGroups.length >= maxGroups) break;
-          // Kiểm tra nếu thêm chùm này vẫn không vượt quá tổng số câu của phần
-          if (totalGroupQuestionsCount + grp.length <= secConfig.count) {
-            // Sắp xếp các câu con theo thứ tự
-            grp.sort((a, b) => (a.groupOrder || 0) - (b.groupOrder || 0));
-            pickedGroups.push(grp);
-            totalGroupQuestionsCount += grp.length;
+        const maxGroupsAllowed = secConfig.maxGroups ?? 2;
+        let selectedGroupQuestionsCount = 0;
+        const selectedGroups: BankQuestion[][] = [];
+
+        for (const grp of shuffledGroups) {
+          if (selectedGroups.length >= maxGroupsAllowed) break;
+          if (selectedGroupQuestionsCount + grp.length <= secConfig.count) {
+            selectedGroups.push(grp);
+            selectedGroupQuestionsCount += grp.length;
           }
         }
 
-        // 3. Tính số lượng câu đơn cần bốc bù cho đủ target count
-        const neededSingles = Math.max(0, secConfig.count - totalGroupQuestionsCount);
-        const shuffledSingles = shuffleArray(singles);
-        const pickedSingles = shuffledSingles.slice(0, neededSingles);
+        const remainingSinglesNeeded = secConfig.count - selectedGroupQuestionsCount;
+        const selectedSingles = shuffledSingles.slice(0, remainingSinglesNeeded);
 
-        // 4. Nếu vẫn thiếu câu do kho ít câu đơn, lấy thêm từ các nhóm khác
-        let finalPickedItems: Array<{ type: "group"; items: BankQuestion[] } | { type: "single"; item: BankQuestion }> = [];
+        // Ghép các block lại với nhau
+        const blocks: Array<
+          | { type: "group"; items: BankQuestion[] }
+          | { type: "single"; item: BankQuestion }
+        > = [];
 
-        pickedGroups.forEach((grp) => {
-          finalPickedItems.push({ type: "group", items: grp });
-        });
+        for (const grp of selectedGroups) {
+          blocks.push({ type: "group", items: grp });
+        }
+        for (const s of selectedSingles) {
+          blocks.push({ type: "single", item: s });
+        }
 
-        pickedSingles.forEach((s) => {
-          finalPickedItems.push({ type: "single", item: s });
-        });
+        // Xáo trộn vị trí các block
+        const finalPickedItems = shuffleArray(blocks);
 
-        // Xáo trộn vị trí của các Block (Câu đơn và Chùm câu hỏi) để vị trí chùm xuất hiện ngẫu nhiên trong đề
-        finalPickedItems = shuffleArray(finalPickedItems);
-
-        // 5. Đóng gói câu hỏi và gán context bài đọc hiểu chung
         const sectionQuestionsList: Question[] = [];
         const sectionContexts: Context[] = [];
         const contextCreatedMap = new Map<string, string>(); // groupId -> contextId
