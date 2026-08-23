@@ -555,7 +555,7 @@ export default function AdminQuestionsPage() {
                         >
                           {/* Sub Question Header */}
                           <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 flex-wrap">
                               <span className="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[11px] font-black">
                                 Câu {q.groupOrder || qIdx + 1}/{block.questions.length}
                               </span>
@@ -572,11 +572,11 @@ export default function AdminQuestionsPage() {
                             </div>
 
                             {/* Quick Action: EDIT & DELETE */}
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-center gap-1 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => setEditingQuestion(q)}
-                                className="px-2 py-1 rounded-lg text-slate-600 hover:bg-purple-100 hover:text-purple-700 text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                                className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
                                 title="Chỉnh sửa câu hỏi này"
                               >
                                 <Pencil className="w-3.5 h-3.5" /> Sửa
@@ -585,7 +585,7 @@ export default function AdminQuestionsPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDelete(q.id)}
-                                className="p-1 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
                                 title="Xóa câu hỏi con này"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -599,6 +599,14 @@ export default function AdminQuestionsPage() {
                               {q.text}
                             </ReactMarkdown>
                           </div>
+
+                          {/* Image if present */}
+                          {q.imageUrl && (
+                            <div className="p-2 bg-white border border-slate-200 rounded-xl inline-block max-w-xs">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={q.imageUrl} alt="Minh họa" className="max-h-48 rounded-lg object-contain" />
+                            </div>
+                          )}
 
                           {/* Options */}
                           {q.options && q.options.length > 0 && (
@@ -678,6 +686,12 @@ export default function AdminQuestionsPage() {
                       ID: {q.id}
                     </span>
 
+                    {q.imageUrl && (
+                      <span className="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+                        🖼️ Có ảnh
+                      </span>
+                    )}
+
                     {health && health.issues.map((iss, iIdx) => (
                       <span
                         key={`iss-single-${iIdx}`}
@@ -689,23 +703,23 @@ export default function AdminQuestionsPage() {
                   </div>
 
                   {/* Actions: EDIT & DELETE */}
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => setEditingQuestion(q)}
-                      className="px-2.5 py-1 rounded-lg text-slate-600 hover:bg-purple-50 hover:text-purple-700 text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
-                      title="Chỉnh sửa câu hỏi"
+                      className="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+                      title="Chỉnh sửa câu hỏi: đề bài, đáp án, lời giải, hình ảnh"
                     >
-                      <Pencil className="w-3.5 h-3.5" /> Sửa
+                      <Pencil className="w-3.5 h-3.5" /> Chỉnh Sửa
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleDelete(q.id)}
-                      className="p-1 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
                       title="Xóa câu hỏi"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
@@ -716,6 +730,14 @@ export default function AdminQuestionsPage() {
                     {q.text}
                   </ReactMarkdown>
                 </div>
+
+                {/* Image if present */}
+                {q.imageUrl && (
+                  <div className="p-2 bg-slate-50 border border-slate-200 rounded-xl inline-block max-w-xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={q.imageUrl} alt="Minh họa câu hỏi" className="max-h-56 rounded-lg object-contain" />
+                  </div>
+                )}
 
                 {/* Options */}
                 {q.options && q.options.length > 0 && (
@@ -775,6 +797,8 @@ export default function AdminQuestionsPage() {
           })}
         </div>
       )}
+
+
 
       {/* 5. Clean Pagination Controls */}
       {totalPages > 1 && (
