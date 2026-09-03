@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { BankQuestion, BankSection, BankStats } from "@/types/questionBank";
-import { BankHealthReport, detectSubjectMismatch } from "@/lib/questionHealthService";
+import { BankQuestion, BankSection, BankStats, BankHealthReport } from "@/types/questionBank";
+import { detectSubjectMismatch } from "@/lib/subjectDetector";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
+
+
 import { preprocessLatex } from "@/lib/latexHelper";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";

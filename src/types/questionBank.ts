@@ -50,6 +50,31 @@ export interface ExamGenerationConfig {
   maxGroupsPerSection?: number;
 }
 
+export interface HealthIssue {
+  type: string;
+  message: string;
+  severity: "error" | "warning";
+  suggestedSubject?: string;
+  suggestedSection?: BankSection;
+}
+
+export interface QuestionHealthStatus {
+  questionId: string;
+  isHealthy: boolean;
+  issues: HealthIssue[];
+  duplicateOf?: string[];
+}
+
+export interface BankHealthReport {
+  totalQuestions: number;
+  healthyCount: number;
+  errorCount: number;
+  duplicateCount: number;
+  healthScore: number;
+  issueBreakdown: Record<string, number>;
+  flaggedQuestions: Record<string, QuestionHealthStatus>;
+}
+
 export interface BankStats {
   total: number;
   quantitative: number;
