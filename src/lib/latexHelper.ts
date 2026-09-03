@@ -67,9 +67,12 @@ export function preprocessLatex(content: string): string {
   text = text.replace(/\\sqrt\s+\[/g, "\\sqrt[");
   // - `\frac {` -> `\frac{`
   text = text.replace(/\\frac\s+\{/g, "\\frac{");
+  // - Nâng cấp phân số \frac thành \dfrac (display fraction) để tử số và mẫu số cách đều thanh phân số, không bị đè chữ
+  text = text.replace(/\\frac\b(?!\s*\[)/g, "\\dfrac");
   // - Dấu căn Unicode √ biến thành \sqrt
   text = text.replace(/√\s*(\d+|\{[^}]+\})/g, "\\sqrt{$1}");
   text = text.replace(/√/g, "\\sqrt");
 
   return text;
 }
+

@@ -117,6 +117,16 @@
   font-weight: normal;
 }
 
+/* Tối ưu khoảng cách và độ rõ nét cho phân số KaTeX */
+.katex .mfrac {
+  padding-left: 0.15em;
+  padding-right: 0.15em;
+}
+
+.katex .frac-line {
+  border-bottom-width: 0.05em !important;
+}
+
 
 /* Custom Scrollbar cho OMR Navigator */
 .custom-scrollbar::-webkit-scrollbar {

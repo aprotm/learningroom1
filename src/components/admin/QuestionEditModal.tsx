@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
-import { BankQuestion } from "@/types/questionBank";
+import { BankQuestion, BankSection } from "@/types/questionBank";
 import { preprocessLatex } from "@/lib/latexHelper";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
@@ -43,9 +43,12 @@ export function QuestionEditModal({
 }: QuestionEditModalProps) {
   const [text, setText] = useState(question.text || "");
   const [type, setType] = useState(question.type || "multiple-choice");
+  const [section, setSection] = useState(question.section || "quantitative");
+  const [subject, setSubject] = useState(question.subject || "Toán học");
   const [correctAnswerId, setCorrectAnswerId] = useState(
     question.correctAnswerId || "opt-A"
   );
+
   const [explanation, setExplanation] = useState(question.explanation || "");
   const [sharedPassage, setSharedPassage] = useState(
     question.sharedPassage || ""
@@ -79,9 +82,12 @@ export function QuestionEditModal({
   useEffect(() => {
     setText(question.text || "");
     setType(question.type || "multiple-choice");
+    setSection(question.section || "quantitative");
+    setSubject(question.subject || "Toán học");
     setCorrectAnswerId(question.correctAnswerId || "opt-A");
     setExplanation(question.explanation || "");
     setSharedPassage(question.sharedPassage || "");
+
     setOptions(
       question.options && question.options.length > 0
         ? question.options
@@ -205,8 +211,11 @@ export function QuestionEditModal({
       const payload: Partial<BankQuestion> = {
         text: text.trim(),
         type,
+        section,
+        subject,
         correctAnswerId: correctAnswerId.trim(),
         explanation: explanation.trim(),
+
         options: type === "multiple-choice" ? options : undefined,
         imageUrl: imageUrl.trim() || undefined,
         keyImageUrl: keyImageUrl.trim() || undefined,
@@ -315,6 +324,60 @@ export function QuestionEditModal({
                 <span>{error}</span>
               </div>
             )}
+
+            {/* Phân loại Môn học & Phần thi */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-purple-50/70 border border-purple-200 flex items-center justify-between gap-4 flex-wrap">
+              <div className="flex items-center gap-2">
+                <span className="text-xs sm:text-sm font-black text-purple-950 uppercase tracking-wider">
+                  📚 Phân Loại Môn Học:
+                </span>
+              </div>
+              <div className="flex items-center gap-3 flex-wrap">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-500">Phần thi:</span>
+                  <select
+                    value={section}
+                    onChange={(e) => {
+                      const newSec = e.target.value as BankSection;
+                      setSection(newSec);
+                      if (newSec === "quantitative") setSubject("Toán học");
+                      else if (newSec === "qualitative") setSubject("Ngữ văn");
+                      else if (newSec === "english") setSubject("Tiếng Anh");
+                      else if (newSec === "science") setSubject("Vật lí");
+                    }}
+                    className="p-2 bg-white border border-purple-200 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-purple-500"
+                  >
+                    <option value="quantitative">Định lượng (Toán học)</option>
+                    <option value="qualitative">Định tính (Ngữ văn)</option>
+                    <option value="science">Khoa học (Lý, Hóa, Sinh, Sử, Địa)</option>
+                    <option value="english">Ngoại ngữ (Tiếng Anh)</option>
+                  </select>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-500">Môn học:</span>
+                  <select
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    className="p-2 bg-white border border-purple-200 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-purple-500"
+                  >
+                    {section === "quantitative" && <option value="Toán học">Toán học</option>}
+                    {section === "qualitative" && <option value="Ngữ văn">Ngữ văn</option>}
+                    {section === "english" && <option value="Tiếng Anh">Tiếng Anh</option>}
+                    {section === "science" && (
+                      <>
+                        <option value="Vật lí">Vật lí</option>
+                        <option value="Hóa học">Hóa học</option>
+                        <option value="Sinh học">Sinh học</option>
+                        <option value="Lịch sử">Lịch sử</option>
+                        <option value="Địa lí">Địa lí</option>
+                      </>
+                    )}
+                  </select>
+                </div>
+              </div>
+            </div>
+
 
             {/* Bài đọc chung (Nếu câu hỏi thuộc chùm đọc hiểu) */}
             {(question.isGroup || question.groupId) && (

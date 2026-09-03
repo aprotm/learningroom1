@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { BankQuestion, BankSection, BankStats } from "@/types/questionBank";
-import { BankHealthReport } from "@/lib/questionHealthService";
+import { BankHealthReport, detectSubjectMismatch } from "@/lib/questionHealthService";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
 import { preprocessLatex } from "@/lib/latexHelper";
 import Link from "next/link";
@@ -44,8 +44,10 @@ import {
   Landmark,
   MapPin,
   Eye,
-  EyeOff
+  EyeOff,
+  Zap
 } from "lucide-react";
+
 
 interface QuestionGroupBlock {
   type: "group";
@@ -89,6 +91,11 @@ export default function AdminQuestionsPage() {
 
   // Edit Modal state
   const [editingQuestion, setEditingQuestion] = useState<BankQuestion | null>(null);
+
+  // Subject Mismatch filter & reassign state
+  const [filterSubjectMismatch, setFilterSubjectMismatch] = useState(false);
+  const [reassigningId, setReassigningId] = useState<string | null>(null);
+
 
   // Fetch Questions from API
   const fetchQuestions = async () => {
@@ -283,9 +290,47 @@ export default function AdminQuestionsPage() {
     }
   };
 
+  // Chuyển nhanh câu hỏi sang môn học được hệ thống gợi ý
+  const handleQuickReassignSubject = async (
+    q: BankQuestion,
+    newSection: BankSection,
+    newSubject: string
+  ) => {
+    try {
+      setReassigningId(q.id);
+      const res = await fetch(`/api/questions/${q.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ section: newSection, subject: newSubject }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setQuestions((prev) =>
+          prev.map((item) =>
+            item.id === q.id
+              ? { ...item, section: newSection, subject: newSubject }
+              : item
+          )
+        );
+        fetchHealthReport();
+      } else {
+        alert(data.error || "Không thể chuyển môn.");
+      }
+    } catch {
+      alert("Lỗi kết nối khi chuyển môn học.");
+    } finally {
+      setReassigningId(null);
+    }
+  };
+
   // Filter questions based on health status & subject
   const filteredQuestions = useMemo(() => {
     let list = questions;
+
+    // Sàng lọc câu hỏi nghi vấn sai môn
+    if (filterSubjectMismatch) {
+      return list.filter((q) => detectSubjectMismatch(q) !== null);
+    }
 
     if (activeSubject) {
       list = list.filter((q) => q.subject === activeSubject);
@@ -312,7 +357,8 @@ export default function AdminQuestionsPage() {
       });
     }
     return list;
-  }, [questions, activeType, activeSubject, healthReport]);
+  }, [questions, activeType, activeSubject, healthReport, filterSubjectMismatch]);
+
 
   // Group questions by groupId into single Block
   const displayBlocks = useMemo(() => {
@@ -357,6 +403,10 @@ export default function AdminQuestionsPage() {
 
   const totalPages = Math.ceil(total / limit) || 1;
 
+  const subjectMismatchCount = useMemo(() => {
+    return questions.filter((q) => detectSubjectMismatch(q) !== null).length;
+  }, [questions]);
+
   const sectionTabs = [
     { key: "", label: "Tất cả", count: stats?.total || 0, icon: Layers },
     { key: "quantitative", label: "Định lượng (Toán)", count: stats?.quantitative || 0, icon: Calculator },
@@ -364,6 +414,7 @@ export default function AdminQuestionsPage() {
     { key: "english", label: "Tiếng Anh", count: stats?.english || 0, icon: Globe2 },
     { key: "science", label: "Khoa học", count: stats?.science || 0, icon: Compass },
   ];
+
 
   // Các phân môn Khoa học (Phần 3 thi HSA)
   const scienceSubjects = [
@@ -540,7 +591,35 @@ export default function AdminQuestionsPage() {
               </button>
             );
           })}
+
+          {/* Nút lọc Sàng Lọc Sai Môn */}
+          <button
+            type="button"
+            onClick={() => {
+              setFilterSubjectMismatch((prev) => !prev);
+              setPage(1);
+            }}
+            className={`px-4 py-2.5 rounded-2xl text-xs font-black flex items-center gap-2 transition-all shrink-0 cursor-pointer ${
+              filterSubjectMismatch
+                ? "bg-amber-600 text-white shadow-xs ring-2 ring-amber-300"
+                : "bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100"
+            }`}
+            title="Sàng lọc các câu hỏi nghi vấn bị gán sai môn học"
+          >
+            <AlertTriangle className="w-4 h-4 text-amber-600" />
+            <span>⚠️ Sàng Lọc Sai Môn</span>
+            {subjectMismatchCount > 0 && (
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                  filterSubjectMismatch ? "bg-white text-amber-800" : "bg-amber-200 text-amber-950"
+                }`}
+              >
+                {subjectMismatchCount}
+              </span>
+            )}
+          </button>
         </div>
+
 
         {/* Sub-filters cho phân môn Khoa học */}
         {activeSection === "science" && (
@@ -732,8 +811,38 @@ export default function AdminQuestionsPage() {
                             </div>
                           </div>
 
+                          {/* Subject Mismatch Alert & 1-Click Reassign */}
+                          {(() => {
+                            const mismatch = detectSubjectMismatch(q);
+                            if (!mismatch) return null;
+                            return (
+                              <div className="p-3 bg-amber-50/90 border border-amber-300 rounded-xl flex items-center justify-between gap-3 flex-wrap animate-in fade-in">
+                                <div className="flex items-center gap-2 text-xs font-bold text-amber-950">
+                                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                                  <span>
+                                    <strong>Nghi vấn sai môn:</strong> {mismatch.reason}. Gợi ý:{" "}
+                                    <span className="font-extrabold underline decoration-amber-500 text-amber-900">
+                                      {mismatch.suggestedSubject}
+                                    </span>
+                                  </span>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  disabled={reassigningId === q.id}
+                                  onClick={() => handleQuickReassignSubject(q, mismatch.suggestedSection, mismatch.suggestedSubject)}
+                                  className="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-black transition-all flex items-center gap-1 shadow-2xs cursor-pointer active:scale-95 disabled:opacity-50"
+                                >
+                                  <Zap className="w-3 h-3" />
+                                  <span>{reassigningId === q.id ? "Đang chuyển..." : `⚡ Chuyển sang ${mismatch.suggestedSubject}`}</span>
+                                </button>
+                              </div>
+                            );
+                          })()}
+
                           {/* Sub Question Text */}
                           <div className="prose prose-slate max-w-none text-slate-900 text-base font-medium leading-relaxed font-sans">
+
                             <ReactMarkdown
                               remarkPlugins={[remarkGfm, remarkMath]}
                               rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
@@ -901,8 +1010,39 @@ export default function AdminQuestionsPage() {
                   </div>
                 </div>
 
+                {/* Subject Mismatch Alert & 1-Click Reassign */}
+                {(() => {
+                  const mismatch = detectSubjectMismatch(q);
+                  if (!mismatch) return null;
+                  return (
+                    <div className="p-4 bg-amber-50/90 border border-amber-300 rounded-2xl flex items-center justify-between gap-3 flex-wrap animate-in fade-in">
+                      <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-amber-950">
+                        <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                        <span>
+                          <strong>Nghi vấn sai môn:</strong> {mismatch.reason}. Gợi ý chuyển sang:{" "}
+                          <span className="font-extrabold underline decoration-amber-500 text-amber-900">
+                            {mismatch.suggestedSubject} ({sectionNames[mismatch.suggestedSection] || mismatch.suggestedSection})
+                          </span>
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={reassigningId === q.id}
+                        onClick={() => handleQuickReassignSubject(q, mismatch.suggestedSection, mismatch.suggestedSubject)}
+                        className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer active:scale-95 disabled:opacity-50"
+                        title="Bấm để chuyển ngay câu hỏi sang môn gợi ý"
+                      >
+                        <Zap className="w-3.5 h-3.5" />
+                        <span>{reassigningId === q.id ? "Đang chuyển..." : `⚡ Chuyển sang môn ${mismatch.suggestedSubject}`}</span>
+                      </button>
+                    </div>
+                  );
+                })()}
+
                 {/* Question Text */}
                 <div className="prose prose-slate max-w-none text-slate-900 text-base sm:text-[17px] font-medium leading-relaxed font-sans">
+
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm, remarkMath]}
                     rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
