@@ -62,12 +62,7 @@ export function preprocessLatex(content: string): string {
     }
   );
 
-  // 5. Tự động sửa lỗi khoảng cách giữa công thức toán $...$ và chữ tiếng Việt
-  // Tránh tình trạng: "khoảng$(-1; 1)$" hoặc "$(-1; 1)$khi"
-  text = text.replace(/([a-zA-Zà-ỹÀ-Ỹ0-9])\$([^\$]+)\$/g, "$1 $$2$");
-  text = text.replace(/\$([^\$]+)\$([a-zA-Zà-ỹÀ-Ỹ])/g, "$$1$ $2");
-
-  // 6. Sửa các lỗi OCR LaTeX phổ biến:
+  // 5. Sửa các lỗi OCR LaTeX phổ biến:
   // - `\sqrt [3]{` -> `\sqrt[3]{`
   text = text.replace(/\\sqrt\s+\[/g, "\\sqrt[");
   // - `\frac {` -> `\frac{`

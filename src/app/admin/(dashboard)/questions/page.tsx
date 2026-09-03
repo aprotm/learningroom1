@@ -733,7 +733,7 @@ export default function AdminQuestionsPage() {
                           </div>
 
                           {/* Sub Question Text */}
-                          <div className="prose prose-slate max-w-none text-slate-900 text-xs sm:text-sm font-medium leading-relaxed font-sans">
+                          <div className="prose prose-slate max-w-none text-slate-900 text-base font-medium leading-relaxed font-sans">
                             <ReactMarkdown
                               remarkPlugins={[remarkGfm, remarkMath]}
                               rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
@@ -752,28 +752,28 @@ export default function AdminQuestionsPage() {
 
                           {/* Options */}
                           {q.options && q.options.length > 0 && (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                               {q.options.map((opt, oIdx) => {
                                 const isCorrect = isOptionCorrect(opt, q);
                                 return (
                                   <div
                                     key={opt.id}
                                     onClick={() => handleQuickSetCorrect(q.id, opt.id)}
-                                    className={`p-2.5 rounded-xl border flex items-center gap-2 text-xs transition-all cursor-pointer ${
+                                    className={`p-3 rounded-2xl border flex items-center gap-3 text-sm sm:text-base transition-all cursor-pointer ${
                                       isCorrect
                                         ? "border-emerald-500 bg-emerald-50/90 ring-1 ring-emerald-200 font-bold"
-                                        : "border-slate-200 bg-white hover:border-slate-300 text-slate-700"
+                                        : "border-slate-200 bg-white hover:border-slate-300 text-slate-800"
                                     }`}
                                     title="Bấm để chọn làm đáp án đúng"
                                   >
                                     <span
-                                      className={`w-6 h-6 rounded-md font-bold flex items-center justify-center text-[10px] shrink-0 ${
-                                        isCorrect ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"
+                                      className={`w-7 h-7 rounded-xl font-black flex items-center justify-center text-xs shrink-0 ${
+                                        isCorrect ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700"
                                       }`}
                                     >
                                       {String.fromCharCode(65 + oIdx)}
                                     </span>
-                                    <div className="prose prose-xs max-w-none flex-1">
+                                    <div className="prose prose-sm max-w-none flex-1">
                                       <ReactMarkdown
                                         remarkPlugins={[remarkGfm, remarkMath]}
                                         rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
@@ -782,13 +782,14 @@ export default function AdminQuestionsPage() {
                                       </ReactMarkdown>
                                     </div>
                                     {isCorrect && (
-                                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 ml-auto" />
+                                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 ml-auto" />
                                     )}
                                   </div>
                                 );
                               })}
                             </div>
                           )}
+
 
                           {/* Explanation Toggle */}
                           {q.explanation && (
@@ -901,7 +902,7 @@ export default function AdminQuestionsPage() {
                 </div>
 
                 {/* Question Text */}
-                <div className="prose prose-slate max-w-none text-slate-900 text-xs sm:text-sm font-medium leading-relaxed font-sans">
+                <div className="prose prose-slate max-w-none text-slate-900 text-base sm:text-[17px] font-medium leading-relaxed font-sans">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm, remarkMath]}
                     rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
@@ -921,28 +922,28 @@ export default function AdminQuestionsPage() {
                 {/* Options Section */}
                 {q.options && q.options.length > 0 && (
                   <div className="space-y-1.5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       {q.options.map((opt, oIdx) => {
                         const isCorrect = isOptionCorrect(opt, q);
                         return (
                           <div
                             key={opt.id}
                             onClick={() => handleQuickSetCorrect(q.id, opt.id)}
-                            className={`p-3 rounded-2xl border flex items-center gap-2.5 text-xs transition-all cursor-pointer ${
+                            className={`p-3.5 rounded-2xl border flex items-center gap-3 text-sm sm:text-base transition-all cursor-pointer ${
                               isCorrect
                                 ? "border-emerald-500 bg-emerald-50/90 ring-1 ring-emerald-200 font-bold"
-                                : "border-slate-200 bg-slate-50/50 hover:border-slate-300 text-slate-700"
+                                : "border-slate-200 bg-slate-50/50 hover:border-slate-300 text-slate-800"
                             }`}
                             title="Bấm để đặt làm đáp án đúng"
                           >
                             <span
-                              className={`w-6 h-6 rounded-lg font-bold flex items-center justify-center text-[11px] shrink-0 ${
-                                isCorrect ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-600"
+                              className={`w-7 h-7 rounded-xl font-black flex items-center justify-center text-xs shrink-0 ${
+                                isCorrect ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-700"
                               }`}
                             >
                               {String.fromCharCode(65 + oIdx)}
                             </span>
-                            <div className="prose prose-xs max-w-none flex-1 font-sans">
+                            <div className="prose prose-sm max-w-none flex-1 font-sans">
                               <ReactMarkdown
                                 remarkPlugins={[remarkGfm, remarkMath]}
                                 rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
@@ -951,17 +952,18 @@ export default function AdminQuestionsPage() {
                               </ReactMarkdown>
                             </div>
                             {isCorrect && (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 ml-auto" />
+                              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 ml-auto" />
                             )}
                           </div>
                         );
                       })}
                     </div>
-                    <span className="text-[10px] text-slate-400 block pt-0.5">
+                    <span className="text-xs text-slate-400 block pt-1">
                       💡 Mẹo: Bấm trực tiếp vào phương án A/B/C/D để đổi đáp án đúng 1 chạm.
                     </span>
                   </div>
                 )}
+
 
                 {/* Fill-in numerical answer */}
                 {(!q.options || q.options.length === 0) && q.correctAnswerId && (
