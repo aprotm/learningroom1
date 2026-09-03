@@ -562,8 +562,9 @@ export default function AdminQuestionsPage() {
 
       {/* 2. Filter Tabs & Detailed Sub-filters */}
       <div className="space-y-2.5">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar" suppressHydrationWarning>
           {sectionTabs.map((tab) => {
+
             const Icon = tab.icon;
             const isActive = activeSection === tab.key;
             return (

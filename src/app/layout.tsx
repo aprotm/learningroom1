@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+
 
 const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-sans",
@@ -42,7 +44,9 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
 
-        <script
+        <Script
+          id="bis-skin-cleaner"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -86,6 +90,7 @@ export default function RootLayout({
           }}
         />
       </head>
+
       <body className="font-sans min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased" suppressHydrationWarning>
         {children}
       </body>
