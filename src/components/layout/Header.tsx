@@ -48,6 +48,13 @@ export async function Header() {
           >
             Ngân Hàng Đề Thi
           </Link>
+          <Link
+            href="/disclaimer"
+            className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-100/80 transition-colors"
+          >
+            Điều Khoản & Bản Quyền
+          </Link>
+
           {session && session.role === "student" && (
             <Link
               href="/dashboard"

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { getAllExams } from "@/lib/examService";
 import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { StudentPracticeHub } from "@/components/home/StudentPracticeHub";
+
 import { 
   BookOpen, 
   Clock, 
@@ -93,10 +95,9 @@ export default async function HomePage() {
         )}
       </main>
 
-      {/* Minimal Footer */}
-      <footer className="bg-white border-t border-slate-200 py-8 text-center text-xs sm:text-sm text-slate-500 font-medium">
-        <p>Hệ Thống Luyện Thi Đánh Giá Năng Lực ĐHQG Hà Nội (HSA) — Thiết kế tối giản, thân thiện với học sinh.</p>
-      </footer>
+      {/* Comprehensive Legal & Compliance Footer */}
+      <Footer />
     </div>
   );
 }
+

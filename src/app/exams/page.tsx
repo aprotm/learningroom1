@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { getAllExams } from "@/lib/examService";
 import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { ExamCategory } from "@/types/exam";
+
 import { 
   Search, 
   Clock, 
@@ -175,6 +177,9 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
         )}
 
       </main>
+
+      <Footer />
     </div>
   );
 }
+
