@@ -14,7 +14,9 @@ export interface BankQuestion {
   correctAnswerId: string;
   explanation?: string;
   imageUrl?: string;
+  keyImageUrl?: string;
   context?: Context;
+
   contextId?: string;
 
   // Question Group Properties (Chùm câu hỏi)

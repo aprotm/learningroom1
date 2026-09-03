@@ -38,9 +38,10 @@ export default function RootLayout({
         <meta name="google" content="notranslate" />
         <link
           rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"
+          href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css"
           crossOrigin="anonymous"
         />
+
         <script
           dangerouslySetInnerHTML={{
             __html: `

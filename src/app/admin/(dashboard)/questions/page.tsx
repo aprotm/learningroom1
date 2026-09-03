@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { BankQuestion, BankSection, BankStats } from "@/types/questionBank";
 import { BankHealthReport } from "@/lib/questionHealthService";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
+import { preprocessLatex } from "@/lib/latexHelper";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
@@ -26,13 +27,24 @@ import {
   ChevronLeft,
   ChevronRight,
   BookOpen,
-  Sparkles,
   AlertTriangle,
   Copy,
+  Check,
   Wand2,
   ShieldCheck,
-  Edit3,
-  Pencil
+  Pencil,
+  ChevronDown,
+  ChevronUp,
+  SlidersHorizontal,
+  Image as ImageIcon,
+  Flame,
+  Atom,
+  TestTube2,
+  Dna,
+  Landmark,
+  MapPin,
+  Eye,
+  EyeOff
 } from "lucide-react";
 
 interface QuestionGroupBlock {
@@ -63,10 +75,17 @@ export default function AdminQuestionsPage() {
 
   // Filter & Search states
   const [activeSection, setActiveSection] = useState<string>("");
+  const [activeSubject, setActiveSubject] = useState<string>("");
   const [activeType, setActiveType] = useState<string>(""); // '', 'ocr_error', 'duplicate', 'missing_answer'
   const [search, setSearch] = useState<string>("");
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(25);
+
+  // Visual Tools states
+  const [expandAllExplanations, setExpandAllExplanations] = useState(false);
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [showToolsDropdown, setShowToolsDropdown] = useState(false);
 
   // Edit Modal state
   const [editingQuestion, setEditingQuestion] = useState<BankQuestion | null>(null);
@@ -123,6 +142,52 @@ export default function AdminQuestionsPage() {
     fetchQuestions();
   };
 
+  // Quick 1-Click Answer Switch trực tiếp trên thẻ câu hỏi
+  const handleQuickSetCorrect = async (questionId: string, optionId: string) => {
+    try {
+      // Optimistic update
+      setQuestions((prev) =>
+        prev.map((q) =>
+          q.id === questionId ? { ...q, correctAnswerId: optionId } : q
+        )
+      );
+
+      await fetch(`/api/questions/${questionId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ correctAnswerId: optionId }),
+      });
+    } catch (err) {
+      console.error("Lỗi cập nhật đáp án:", err);
+    }
+  };
+
+  // Sao chép nội dung câu hỏi + phương án vào Clipboard
+  const handleCopyQuestion = (q: BankQuestion) => {
+    let copyText = `${q.text}\n\n`;
+    if (q.options && q.options.length > 0) {
+      q.options.forEach((opt, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        copyText += `${letter}. ${opt.text}\n`;
+      });
+    }
+    if (q.explanation) {
+      copyText += `\nLời giải: ${q.explanation}\n`;
+    }
+
+    navigator.clipboard.writeText(copyText);
+    setCopiedId(q.id);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  // Toggle thu gọn/mở rộng lời giải trên từng thẻ
+  const toggleExplanation = (id: string) => {
+    setExpandedCards((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
+
   // Auto clean OCR formatting and deduplicate
   const handleAutoCleanAndFix = async () => {
     if (!confirm("Hệ thống sẽ tự động chuẩn hóa dấu tiếng Việt và loại bỏ các câu hỏi bị trùng lặp. Bạn có muốn tiếp tục?")) return;
@@ -146,6 +211,7 @@ export default function AdminQuestionsPage() {
       alert("Lỗi kết nối khi dọn dẹp.");
     } finally {
       setFixing(false);
+      setShowToolsDropdown(false);
     }
   };
 
@@ -167,7 +233,7 @@ export default function AdminQuestionsPage() {
     }
   };
 
-  // Check correct option matching (Strict Exact Match, no substring confusion)
+  // Check correct option matching (Strict Exact Match)
   const isOptionCorrect = (opt: { id: string; text: string }, q: BankQuestion): boolean => {
     if (!q.correctAnswerId) return false;
     const cId = q.correctAnswerId.trim();
@@ -213,14 +279,20 @@ export default function AdminQuestionsPage() {
       alert("Lỗi kết nối khi xóa câu hỏi rỗng.");
     } finally {
       setFixing(false);
+      setShowToolsDropdown(false);
     }
   };
 
-  // Filter questions based on health status
+  // Filter questions based on health status & subject
   const filteredQuestions = useMemo(() => {
-    if (!activeType) return questions;
+    let list = questions;
+
+    if (activeSubject) {
+      list = list.filter((q) => q.subject === activeSubject);
+    }
+
     if (activeType === "missing_answer") {
-      return questions.filter((q) => {
+      return list.filter((q) => {
         if (q.type === "multiple-choice" && q.options && q.options.length > 0) {
           return !q.options.some((opt) => isOptionCorrect(opt, q));
         }
@@ -228,19 +300,19 @@ export default function AdminQuestionsPage() {
       });
     }
     if (activeType === "ocr_error" && healthReport) {
-      return questions.filter((q) => {
+      return list.filter((q) => {
         const status = healthReport.flaggedQuestions[q.id];
         return status && status.issues.some((i) => i.type !== "DUPLICATE");
       });
     }
     if (activeType === "duplicate" && healthReport) {
-      return questions.filter((q) => {
+      return list.filter((q) => {
         const status = healthReport.flaggedQuestions[q.id];
         return status && status.duplicateOf && status.duplicateOf.length > 0;
       });
     }
-    return questions;
-  }, [questions, activeType, healthReport]);
+    return list;
+  }, [questions, activeType, activeSubject, healthReport]);
 
   // Group questions by groupId into single Block
   const displayBlocks = useMemo(() => {
@@ -293,14 +365,23 @@ export default function AdminQuestionsPage() {
     { key: "science", label: "Khoa học", count: stats?.science || 0, icon: Compass },
   ];
 
-  const sectionColors = {
+  // Các phân môn Khoa học (Phần 3 thi HSA)
+  const scienceSubjects = [
+    { name: "Vật lí", icon: Atom, color: "text-sky-600 bg-sky-50 border-sky-200" },
+    { name: "Hóa học", icon: TestTube2, color: "text-amber-600 bg-amber-50 border-amber-200" },
+    { name: "Sinh học", icon: Dna, color: "text-emerald-600 bg-emerald-50 border-emerald-200" },
+    { name: "Lịch sử", icon: Landmark, color: "text-rose-600 bg-rose-50 border-rose-200" },
+    { name: "Địa lí", icon: MapPin, color: "text-teal-600 bg-teal-50 border-teal-200" },
+  ];
+
+  const sectionColors: Record<string, string> = {
     quantitative: "bg-blue-50 text-blue-700 border-blue-200",
     qualitative: "bg-emerald-50 text-emerald-700 border-emerald-200",
     science: "bg-amber-50 text-amber-700 border-amber-200",
     english: "bg-purple-50 text-purple-700 border-purple-200",
   };
 
-  const sectionNames = {
+  const sectionNames: Record<string, string> = {
     quantitative: "Định lượng",
     qualitative: "Định tính",
     science: "Khoa học",
@@ -308,22 +389,108 @@ export default function AdminQuestionsPage() {
   };
 
   return (
-    <div className="space-y-6 font-sans">
-      {/* 1. Header & Primary Action Buttons */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-5 font-sans max-w-7xl mx-auto pb-16">
+      {/* 1. Header & Quick Primary Actions */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <HelpCircle className="w-6 h-6 text-purple-600" /> Ngân Hàng Câu Hỏi
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+            <HelpCircle className="w-6 h-6 text-purple-600" /> Ngân Hàng Câu Hỏi HSA
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
               {total} câu
             </span>
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Quản lý, chỉnh sửa trực quan và xuất bản đề thi ngẫu nhiên chuẩn HSA.
+          <p className="text-xs text-slate-500 mt-1">
+            Quản lý, tìm kiếm trực quan và biên tập câu hỏi thi chuẩn ĐGNL HSA.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          {/* Nút Tiện ích & Dọn dẹp gọn gàng dạng Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setShowToolsDropdown(!showToolsDropdown)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500" />
+              <span>Tiện ích kho đề</span>
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+            </button>
+
+            {showToolsDropdown && (
+              <div className="absolute right-0 mt-2 w-64 bg-white rounded-2xl border border-slate-200 shadow-xl p-2 z-30 space-y-1 animate-in fade-in zoom-in-95 duration-100">
+                <div className="px-3 py-1.5 text-[10px] font-black text-slate-400 uppercase tracking-wider">
+                  Chất lượng & Dọn dẹp
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveType(activeType === "ocr_error" ? "" : "ocr_error");
+                    setShowToolsDropdown(false);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-amber-50 text-slate-700 hover:text-amber-800 flex items-center justify-between transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-500" /> Lỗi ký tự OCR
+                  </span>
+                  <span className="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold">
+                    {healthReport?.errorCount ?? 0}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveType(activeType === "duplicate" ? "" : "duplicate");
+                    setShowToolsDropdown(false);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-blue-50 text-slate-700 hover:text-blue-800 flex items-center justify-between transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <Copy className="w-3.5 h-3.5 text-blue-500" /> Câu trùng lặp
+                  </span>
+                  <span className="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-bold">
+                    {healthReport?.duplicateCount ?? 0}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveType(activeType === "missing_answer" ? "" : "missing_answer");
+                    setShowToolsDropdown(false);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-rose-50 text-slate-700 hover:text-rose-800 flex items-center gap-2 transition-colors"
+                >
+                  <HelpCircle className="w-3.5 h-3.5 text-rose-500" />
+                  <span>Câu chưa có đáp án</span>
+                </button>
+
+                <div className="border-t border-slate-100 my-1"></div>
+
+                <button
+                  type="button"
+                  disabled={fixing}
+                  onClick={handlePurgeEmpty}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2 transition-colors"
+                >
+                  <Trash2 className="w-3.5 h-3.5 text-rose-600" />
+                  <span>Xóa câu rỗng ({healthReport?.issueBreakdown?.EMPTY_CONTENT ?? 0})</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={fixing}
+                  onClick={handleAutoCleanAndFix}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-black text-emerald-700 bg-emerald-50/70 hover:bg-emerald-100 flex items-center gap-2 transition-colors"
+                >
+                  <Wand2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>{fixing ? "Đang xử lý..." : "Dọn Dẹp & Lọc Trùng 1-Click"}</span>
+                </button>
+              </div>
+            )}
+          </div>
+
           <Link
             href="/admin/import"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all shadow-2xs"
@@ -333,108 +500,16 @@ export default function AdminQuestionsPage() {
 
           <Link
             href="/admin/exams/generate"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shadow-xs hover:shadow transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-black shadow-xs hover:shadow transition-all"
           >
             <Shuffle className="w-4 h-4" /> Sinh Đề Ngẫu Nhiên
           </Link>
         </div>
       </div>
 
-      {/* 2. Compact Quality & Audit Status Bar */}
-      <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-5 h-5 text-emerald-600" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black text-slate-900">
-                Độ Chuẩn Xác Dữ Liệu: <strong className="text-emerald-600">{healthReport?.healthScore ?? 100}%</strong>
-              </span>
-              <span className="text-[10px] text-slate-400 font-semibold">
-                ({healthReport?.healthyCount ?? total} câu hợp lệ)
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500 mt-0.5">
-              Tự động kiểm soát câu trùng lặp, lỗi ký tự OCR và đáp án đúng.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveType(activeType === "ocr_error" ? "" : "ocr_error");
-              setPage(1);
-            }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer ${
-              activeType === "ocr_error"
-                ? "bg-amber-500 text-white shadow-xs"
-                : "bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
-            }`}
-          >
-            <AlertTriangle className="w-3.5 h-3.5" />
-            Lỗi OCR: {healthReport?.errorCount ?? 0}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveType(activeType === "duplicate" ? "" : "duplicate");
-              setPage(1);
-            }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer ${
-              activeType === "duplicate"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100"
-            }`}
-          >
-            <Copy className="w-3.5 h-3.5" />
-            Trùng lặp: {healthReport?.duplicateCount ?? 0}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveType(activeType === "missing_answer" ? "" : "missing_answer");
-              setPage(1);
-            }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer ${
-              activeType === "missing_answer"
-                ? "bg-rose-600 text-white shadow-xs"
-                : "bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100"
-            }`}
-          >
-            ❓ Chưa có đáp án
-          </button>
-
-          <button
-            type="button"
-            disabled={fixing}
-            onClick={handlePurgeEmpty}
-            className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-50"
-            title="Quét và xóa tất cả các câu hỏi rỗng"
-          >
-            <Trash2 className="w-3.5 h-3.5 text-rose-600" />
-            Xóa câu rỗng ({healthReport?.issueBreakdown?.EMPTY_CONTENT ?? 0})
-          </button>
-
-          <button
-            type="button"
-            disabled={fixing}
-            onClick={handleAutoCleanAndFix}
-            className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-xs transition-all flex items-center gap-1 cursor-pointer disabled:opacity-50"
-          >
-            <Wand2 className="w-3.5 h-3.5" />
-            {fixing ? "Đang xử lý..." : "🧹 Dọn Dẹp 1-Click"}
-          </button>
-        </div>
-      </div>
-
-      {/* 3. Filter Section Tabs & Search */}
-      <div className="space-y-3">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      {/* 2. Filter Tabs & Detailed Sub-filters */}
+      <div className="space-y-2.5">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
           {sectionTabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeSection === tab.key;
@@ -444,19 +519,22 @@ export default function AdminQuestionsPage() {
                 type="button"
                 onClick={() => {
                   setActiveSection(tab.key);
+                  setActiveSubject("");
                   setPage(1);
                 }}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shrink-0 cursor-pointer ${
+                className={`px-4 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 transition-all shrink-0 cursor-pointer ${
                   isActive
                     ? "bg-purple-600 text-white shadow-xs"
                     : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-4 h-4" />
                 <span>{tab.label}</span>
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
-                  isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
-                }`}>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                    isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
+                  }`}
+                >
                   {tab.count}
                 </span>
               </button>
@@ -464,120 +542,181 @@ export default function AdminQuestionsPage() {
           })}
         </div>
 
-        {/* Search & Limit row */}
-        <div className="flex items-center justify-between gap-3">
-          <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+        {/* Sub-filters cho phân môn Khoa học */}
+        {activeSection === "science" && (
+          <div className="flex items-center gap-2 overflow-x-auto p-2 bg-white rounded-2xl border border-slate-200/90 text-xs animate-in fade-in duration-100">
+            <span className="text-[11px] font-bold text-slate-400 px-2 uppercase tracking-wider">Môn:</span>
+            <button
+              type="button"
+              onClick={() => setActiveSubject("")}
+              className={`px-3 py-1.5 rounded-xl font-bold transition-colors cursor-pointer ${
+                !activeSubject ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              Tất cả môn
+            </button>
+            {scienceSubjects.map((sub) => {
+              const SubIcon = sub.icon;
+              const isSubActive = activeSubject === sub.name;
+              return (
+                <button
+                  key={sub.name}
+                  type="button"
+                  onClick={() => setActiveSubject(sub.name)}
+                  className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
+                    isSubActive
+                      ? "bg-slate-900 text-white border-slate-900 shadow-xs"
+                      : `${sub.color} hover:opacity-80`
+                  }`}
+                >
+                  <SubIcon className="w-3.5 h-3.5" />
+                  <span>{sub.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Search & Visual Tools Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+          <form onSubmit={handleSearchSubmit} className="relative w-full sm:max-w-md">
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm kiếm nội dung đề bài, lời giải, mã câu hỏi ID..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              placeholder="Tìm kiếm nội dung đề bài, công thức, mã câu hỏi ID..."
+              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-xs font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500"
             />
           </form>
 
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <span>Hiển thị:</span>
-            <select
-              value={limit}
-              onChange={(e) => {
-                setLimit(Number(e.target.value));
-                setPage(1);
-              }}
-              className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-700"
+          <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end text-xs">
+            {/* Toggle ẩn/hiện toàn bộ lời giải */}
+            <button
+              type="button"
+              onClick={() => setExpandAllExplanations(!expandAllExplanations)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold transition-colors cursor-pointer ${
+                expandAllExplanations
+                  ? "bg-blue-50 border-blue-200 text-blue-700"
+                  : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
+              }`}
             >
-              <option value="15">15 câu</option>
-              <option value="25">25 câu</option>
-              <option value="50">50 câu</option>
-              <option value="100">100 câu</option>
-            </select>
+              {expandAllExplanations ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              <span>{expandAllExplanations ? "Thu gọn lời giải" : "Mở rộng lời giải"}</span>
+            </button>
+
+            {/* Phân trang số câu */}
+            <div className="flex items-center gap-1.5 text-slate-500 font-medium">
+              <span>Hiển thị:</span>
+              <select
+                value={limit}
+                onChange={(e) => {
+                  setLimit(Number(e.target.value));
+                  setPage(1);
+                }}
+                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-700 focus:outline-none"
+              >
+                <option value="15">15 câu</option>
+                <option value="25">25 câu</option>
+                <option value="50">50 câu</option>
+                <option value="100">100 câu</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* 4. Question Cards List */}
+      {/* 3. Question Cards List */}
       {loading ? (
-        <div className="py-20 text-center text-slate-400 space-y-3 bg-white rounded-3xl border border-slate-200">
+        <div className="py-24 text-center text-slate-400 space-y-3 bg-white rounded-3xl border border-slate-200">
           <div className="inline-block animate-spin text-3xl">⏳</div>
-          <p className="text-xs font-semibold">Đang tải dữ liệu ngân hàng câu hỏi...</p>
+          <p className="text-xs font-bold text-slate-600">Đang tải dữ liệu câu hỏi...</p>
         </div>
       ) : displayBlocks.length === 0 ? (
-        <div className="py-16 text-center text-slate-400 space-y-2 bg-white rounded-3xl border border-slate-200">
-          <HelpCircle className="w-8 h-8 text-slate-300 mx-auto" />
+        <div className="py-20 text-center text-slate-400 space-y-2 bg-white rounded-3xl border border-slate-200">
+          <HelpCircle className="w-10 h-10 text-slate-300 mx-auto" />
           <p className="text-sm font-bold text-slate-700">Không tìm thấy câu hỏi nào phù hợp</p>
-          <p className="text-xs text-slate-400">Thử xóa bộ lọc hoặc tìm kiếm từ khóa khác.</p>
+          <p className="text-xs text-slate-400">Thử tìm kiếm với từ khóa khác hoặc xóa bộ lọc.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {displayBlocks.map((block, bIdx) => {
-            // CASE 1: GROUP BLOCK (Chùm đọc hiểu)
+            // ==================== CASE 1: GROUP BLOCK (Chùm đọc hiểu) ====================
             if (block.type === "group") {
               return (
                 <div
-                  key={`grp-block-${block.groupId || bIdx}`}
-                  className="bg-white rounded-2xl border-2 border-purple-200 p-5 shadow-2xs space-y-4"
+                  key={`grp-${block.groupId || bIdx}`}
+                  className="bg-white rounded-3xl border-2 border-purple-200 p-6 shadow-2xs space-y-5"
                 >
-                  {/* Group Header */}
-                  <div className="flex items-center justify-between pb-3 border-b border-purple-100">
+                  <div className="flex items-center justify-between pb-3 border-b border-purple-100 flex-wrap gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-lg bg-purple-600 text-white text-[11px] font-black flex items-center gap-1.5">
+                      <span className="px-3 py-1 rounded-xl bg-purple-600 text-white text-xs font-black flex items-center gap-1.5 shadow-2xs">
                         <Layers className="w-3.5 h-3.5" /> Chùm Đọc Hiểu ({block.questions.length} câu)
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono">ID: {block.groupId}</span>
+                      <span className="text-xs text-slate-400 font-mono">ID: {block.groupId}</span>
                     </div>
 
-                    <span className="text-xs text-purple-700 font-bold">
+                    <span className="text-xs text-purple-800 font-extrabold bg-purple-50 px-3 py-1 rounded-lg">
                       {sectionNames[block.section]} • {block.subject || "Văn bản chung"}
                     </span>
                   </div>
 
-                  {/* Shared Passage */}
                   {block.sharedPassage && (
-                    <div className="p-4 bg-purple-50/50 rounded-xl border border-purple-100 text-xs leading-relaxed text-slate-800 font-sans">
-                      <div className="text-[10px] font-black text-purple-900 uppercase tracking-wider mb-1 flex items-center gap-1">
-                        <BookOpen className="w-3.5 h-3.5" /> Văn Bản Bài Đọc Dùng Chung:
+                    <div className="p-4 sm:p-5 bg-purple-50/40 rounded-2xl border border-purple-100 text-xs sm:text-sm leading-relaxed text-slate-800 font-sans">
+                      <div className="text-[11px] font-black text-purple-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <BookOpen className="w-4 h-4 text-purple-600" /> Văn Bản Bài Đọc Dùng Chung:
                       </div>
-                      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                        {block.sharedPassage}
-                      </ReactMarkdown>
+                      <div className="prose prose-slate max-w-none text-xs sm:text-sm leading-relaxed">
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm, remarkMath]}
+                          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                        >
+                          {preprocessLatex(block.sharedPassage)}
+                        </ReactMarkdown>
+                      </div>
                     </div>
                   )}
 
-                  {/* Sub Questions List */}
-                  <div className="space-y-3 pl-2 border-l-2 border-purple-100">
+                  <div className="space-y-3.5 pl-2 sm:pl-3 border-l-2 border-purple-200">
                     {block.questions.map((q, qIdx) => {
-                      const health = healthReport?.flaggedQuestions[q.id];
+                      const isExpanded = expandAllExplanations || expandedCards[q.id];
+
                       return (
                         <div
                           key={q.id}
-                          className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3 hover:border-purple-300 transition-all"
+                          className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200/90 space-y-3.5 hover:border-purple-300 hover:bg-white transition-all shadow-2xs"
                         >
                           {/* Sub Question Header */}
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[11px] font-black">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <div className="flex items-center gap-2">
+                              <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-black">
                                 Câu {q.groupOrder || qIdx + 1}/{block.questions.length}
                               </span>
-                              <span className="text-[10px] text-slate-400 font-mono">ID: {q.id}</span>
-
-                              {health && health.issues.map((iss, iIdx) => (
-                                <span
-                                  key={`iss-${iIdx}`}
-                                  className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200"
-                                >
-                                  {iss.message}
+                              <span className="text-[11px] text-slate-400 font-mono">ID: {q.id}</span>
+                              {q.imageUrl && (
+                                <span className="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                  <ImageIcon className="w-3 h-3" /> Đề có ảnh
                                 </span>
-                              ))}
+                              )}
                             </div>
 
-                            {/* Quick Action: EDIT & DELETE */}
-                            <div className="flex items-center gap-1 shrink-0">
+                            {/* Card Actions */}
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => handleCopyQuestion(q)}
+                                className="px-2.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                                title="Sao chép nội dung câu hỏi"
+                              >
+                                {copiedId === q.id ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                                <span>{copiedId === q.id ? "Đã chép" : "Copy"}</span>
+                              </button>
+
                               <button
                                 type="button"
                                 onClick={() => setEditingQuestion(q)}
-                                className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
-                                title="Chỉnh sửa câu hỏi này"
+                                className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer shadow-xs"
+                                title="Chỉnh sửa câu hỏi"
                               >
                                 <Pencil className="w-3.5 h-3.5" /> Sửa
                               </button>
@@ -585,18 +724,21 @@ export default function AdminQuestionsPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDelete(q.id)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
-                                title="Xóa câu hỏi con này"
+                                className="p-1.5 rounded-xl text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
+                                title="Xóa câu hỏi con"
                               >
-                                <Trash2 className="w-3.5 h-3.5" />
+                                <Trash2 className="w-4 h-4" />
                               </button>
                             </div>
                           </div>
 
                           {/* Sub Question Text */}
                           <div className="prose prose-slate max-w-none text-slate-900 text-xs sm:text-sm font-medium leading-relaxed font-sans">
-                            <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                              {q.text}
+                            <ReactMarkdown
+                              remarkPlugins={[remarkGfm, remarkMath]}
+                              rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                            >
+                              {preprocessLatex(q.text)}
                             </ReactMarkdown>
                           </div>
 
@@ -604,7 +746,7 @@ export default function AdminQuestionsPage() {
                           {q.imageUrl && (
                             <div className="p-2 bg-white border border-slate-200 rounded-xl inline-block max-w-xs">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={q.imageUrl} alt="Minh họa" className="max-h-48 rounded-lg object-contain" />
+                              <img src={q.imageUrl} alt="Ảnh đề bài" className="max-h-48 rounded-lg object-contain" />
                             </div>
                           )}
 
@@ -616,20 +758,27 @@ export default function AdminQuestionsPage() {
                                 return (
                                   <div
                                     key={opt.id}
-                                    className={`p-2.5 rounded-xl border flex items-center gap-2 text-xs transition-all ${
+                                    onClick={() => handleQuickSetCorrect(q.id, opt.id)}
+                                    className={`p-2.5 rounded-xl border flex items-center gap-2 text-xs transition-all cursor-pointer ${
                                       isCorrect
-                                        ? "border-emerald-400 bg-emerald-50/90 ring-1 ring-emerald-200 font-semibold"
-                                        : "border-slate-200 bg-white text-slate-700"
+                                        ? "border-emerald-500 bg-emerald-50/90 ring-1 ring-emerald-200 font-bold"
+                                        : "border-slate-200 bg-white hover:border-slate-300 text-slate-700"
                                     }`}
+                                    title="Bấm để chọn làm đáp án đúng"
                                   >
-                                    <span className={`w-5 h-5 rounded-md font-bold flex items-center justify-center text-[10px] shrink-0 ${
-                                      isCorrect ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"
-                                    }`}>
+                                    <span
+                                      className={`w-6 h-6 rounded-md font-bold flex items-center justify-center text-[10px] shrink-0 ${
+                                        isCorrect ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"
+                                      }`}
+                                    >
                                       {String.fromCharCode(65 + oIdx)}
                                     </span>
-                                    <div className={`prose prose-xs max-w-none font-sans ${isCorrect ? "text-emerald-950 font-bold" : "text-slate-700"}`}>
-                                      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                        {opt.text}
+                                    <div className="prose prose-xs max-w-none flex-1">
+                                      <ReactMarkdown
+                                        remarkPlugins={[remarkGfm, remarkMath]}
+                                        rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                                      >
+                                        {preprocessLatex(opt.text)}
                                       </ReactMarkdown>
                                     </div>
                                     {isCorrect && (
@@ -641,15 +790,36 @@ export default function AdminQuestionsPage() {
                             </div>
                           )}
 
-                          {/* Explanation */}
+                          {/* Explanation Toggle */}
                           {q.explanation && (
-                            <div className="p-3 bg-blue-50/50 border border-blue-100 rounded-xl text-xs">
-                              <span className="font-extrabold text-blue-700 block mb-0.5">💡 Lời giải:</span>
-                              <div className="prose prose-slate prose-xs max-w-none text-slate-700 leading-relaxed font-sans">
-                                <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                  {q.explanation}
-                                </ReactMarkdown>
-                              </div>
+                            <div className="pt-1">
+                              <button
+                                type="button"
+                                onClick={() => toggleExplanation(q.id)}
+                                className="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1 cursor-pointer py-1"
+                              >
+                                {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                                <span>{isExpanded ? "Thu gọn lời giải" : "💡 Xem lời giải chi tiết"}</span>
+                              </button>
+
+                              {isExpanded && (
+                                <div className="mt-2 p-3.5 bg-blue-50/50 border border-blue-100 rounded-xl text-xs animate-in fade-in duration-150">
+                                  <div className="prose prose-slate prose-xs max-w-none text-slate-800 leading-relaxed font-sans">
+                                    <ReactMarkdown
+                                      remarkPlugins={[remarkGfm, remarkMath]}
+                                      rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                                    >
+                                      {preprocessLatex(q.explanation)}
+                                    </ReactMarkdown>
+                                  </div>
+                                  {q.keyImageUrl && (
+                                    <div className="mt-2 p-1.5 bg-white rounded-lg border border-blue-100 inline-block max-w-xs">
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img src={q.keyImageUrl} alt="Ảnh key" className="max-h-36 rounded object-contain" />
+                                    </div>
+                                  )}
+                                </div>
+                              )}
                             </div>
                           )}
                         </div>
@@ -660,63 +830,69 @@ export default function AdminQuestionsPage() {
               );
             }
 
-            // CASE 2: SINGLE QUESTION BLOCK
+            // ==================== CASE 2: SINGLE QUESTION BLOCK ====================
             const q = block.question;
-            const health = healthReport?.flaggedQuestions[q.id];
+            const isExpanded = expandAllExplanations || expandedCards[q.id];
 
             return (
               <div
                 key={q.id}
-                className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:border-slate-300 transition-all space-y-3.5 font-sans"
+                className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:border-slate-300 transition-all space-y-4 font-sans"
               >
-                {/* Header */}
-                <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                {/* Header Thẻ Câu Hỏi */}
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border ${sectionColors[q.section]}`}>
+                    <span className={`px-2.5 py-1 rounded-xl text-[11px] font-black uppercase tracking-wide border ${sectionColors[q.section] || "bg-slate-50 text-slate-700"}`}>
                       {sectionNames[q.section]}
                     </span>
 
                     {q.subject && (
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold">
+                      <span className="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold">
                         {q.subject}
                       </span>
                     )}
 
-                    <span className="text-[10px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       ID: {q.id}
                     </span>
 
                     {q.imageUrl && (
                       <span className="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full flex items-center gap-1">
-                        🖼️ Có ảnh
+                        <ImageIcon className="w-3 h-3" /> Đề có ảnh
                       </span>
                     )}
-
-                    {health && health.issues.map((iss, iIdx) => (
-                      <span
-                        key={`iss-single-${iIdx}`}
-                        className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200"
-                      >
-                        {iss.message}
+                    {q.keyImageUrl && (
+                      <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+                        🔑 Key có ảnh
                       </span>
-                    ))}
+                    )}
                   </div>
 
-                  {/* Actions: EDIT & DELETE */}
+                  {/* Actions: COPY, EDIT, DELETE */}
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
-                      onClick={() => setEditingQuestion(q)}
-                      className="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
-                      title="Chỉnh sửa câu hỏi: đề bài, đáp án, lời giải, hình ảnh"
+                      onClick={() => handleCopyQuestion(q)}
+                      className="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                      title="Sao chép đề bài và đáp án"
                     >
-                      <Pencil className="w-3.5 h-3.5" /> Chỉnh Sửa
+                      {copiedId === q.id ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedId === q.id ? "Đã chép" : "Copy đề"}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setEditingQuestion(q)}
+                      className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+                      title="Chỉnh sửa câu hỏi, đáp án, lời giải, hình ảnh"
+                    >
+                      <Pencil className="w-3.5 h-3.5" /> Sửa
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleDelete(q.id)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-xl text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
                       title="Xóa câu hỏi"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -726,70 +902,106 @@ export default function AdminQuestionsPage() {
 
                 {/* Question Text */}
                 <div className="prose prose-slate max-w-none text-slate-900 text-xs sm:text-sm font-medium leading-relaxed font-sans">
-                  <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                    {q.text}
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm, remarkMath]}
+                    rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                  >
+                    {preprocessLatex(q.text)}
                   </ReactMarkdown>
                 </div>
 
                 {/* Image if present */}
                 {q.imageUrl && (
-                  <div className="p-2 bg-slate-50 border border-slate-200 rounded-xl inline-block max-w-xs">
+                  <div className="p-2 bg-slate-50 border border-slate-200 rounded-2xl inline-block max-w-sm">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={q.imageUrl} alt="Minh họa câu hỏi" className="max-h-56 rounded-lg object-contain" />
+                    <img src={q.imageUrl} alt="Minh họa đề bài" className="max-h-56 rounded-xl object-contain" />
                   </div>
                 )}
 
-                {/* Options */}
+                {/* Options Section */}
                 {q.options && q.options.length > 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                    {q.options.map((opt, oIdx) => {
-                      const isCorrect = isOptionCorrect(opt, q);
-                      return (
-                        <div
-                          key={opt.id}
-                          className={`p-2.5 rounded-xl border flex items-center gap-2 text-xs transition-all ${
-                            isCorrect
-                              ? "border-emerald-400 bg-emerald-50/90 ring-1 ring-emerald-200 font-semibold"
-                              : "border-slate-200 bg-slate-50/50 text-slate-700"
-                          }`}
-                        >
-                          <span className={`w-5 h-5 rounded-md font-bold flex items-center justify-center text-[10px] shrink-0 ${
-                            isCorrect ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-600"
-                          }`}>
-                            {String.fromCharCode(65 + oIdx)}
-                          </span>
-                          <div className={`prose prose-xs max-w-none font-sans ${isCorrect ? "text-emerald-950 font-bold" : "text-slate-700"}`}>
-                            <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                              {opt.text}
-                            </ReactMarkdown>
+                  <div className="space-y-1.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                      {q.options.map((opt, oIdx) => {
+                        const isCorrect = isOptionCorrect(opt, q);
+                        return (
+                          <div
+                            key={opt.id}
+                            onClick={() => handleQuickSetCorrect(q.id, opt.id)}
+                            className={`p-3 rounded-2xl border flex items-center gap-2.5 text-xs transition-all cursor-pointer ${
+                              isCorrect
+                                ? "border-emerald-500 bg-emerald-50/90 ring-1 ring-emerald-200 font-bold"
+                                : "border-slate-200 bg-slate-50/50 hover:border-slate-300 text-slate-700"
+                            }`}
+                            title="Bấm để đặt làm đáp án đúng"
+                          >
+                            <span
+                              className={`w-6 h-6 rounded-lg font-bold flex items-center justify-center text-[11px] shrink-0 ${
+                                isCorrect ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-600"
+                              }`}
+                            >
+                              {String.fromCharCode(65 + oIdx)}
+                            </span>
+                            <div className="prose prose-xs max-w-none flex-1 font-sans">
+                              <ReactMarkdown
+                                remarkPlugins={[remarkGfm, remarkMath]}
+                                rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                              >
+                                {preprocessLatex(opt.text)}
+                              </ReactMarkdown>
+                            </div>
+                            {isCorrect && (
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 ml-auto" />
+                            )}
                           </div>
-                          {isCorrect && (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 ml-auto" />
-                          )}
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
+                    <span className="text-[10px] text-slate-400 block pt-0.5">
+                      💡 Mẹo: Bấm trực tiếp vào phương án A/B/C/D để đổi đáp án đúng 1 chạm.
+                    </span>
                   </div>
                 )}
 
                 {/* Fill-in numerical answer */}
                 {(!q.options || q.options.length === 0) && q.correctAnswerId && (
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-300 rounded-xl text-xs">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-50 border border-emerald-300 rounded-xl text-xs">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     <span className="font-bold text-emerald-800">Đáp án điền số:</span>
                     <span className="font-mono font-black text-emerald-700">{q.correctAnswerId}</span>
                   </div>
                 )}
 
-                {/* Explanation */}
+                {/* Explanation Section */}
                 {q.explanation && (
-                  <div className="p-3 bg-blue-50/50 border border-blue-100 rounded-xl text-xs">
-                    <span className="font-extrabold text-blue-700 block mb-0.5">💡 Lời giải:</span>
-                    <div className="prose prose-slate prose-xs max-w-none text-slate-700 leading-relaxed font-sans">
-                      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                        {q.explanation}
-                      </ReactMarkdown>
-                    </div>
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => toggleExplanation(q.id)}
+                      className="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1 cursor-pointer py-1"
+                    >
+                      {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                      <span>{isExpanded ? "Thu gọn lời giải" : "💡 Xem lời giải chi tiết"}</span>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="mt-2 p-4 bg-blue-50/50 border border-blue-100 rounded-2xl text-xs space-y-2 animate-in fade-in duration-150">
+                        <div className="prose prose-slate prose-xs max-w-none text-slate-800 leading-relaxed font-sans">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm, remarkMath]}
+                            rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                          >
+                            {preprocessLatex(q.explanation)}
+                          </ReactMarkdown>
+                        </div>
+                        {q.keyImageUrl && (
+                          <div className="mt-2 p-2 bg-white rounded-xl border border-blue-100 inline-block max-w-sm">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={q.keyImageUrl} alt="Ảnh lời giải key" className="max-h-48 rounded-lg object-contain" />
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -798,11 +1010,9 @@ export default function AdminQuestionsPage() {
         </div>
       )}
 
-
-
-      {/* 5. Clean Pagination Controls */}
+      {/* 4. Clean Pagination Controls */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between pt-4 border-t border-slate-200 text-xs font-semibold text-slate-600">
+        <div className="flex items-center justify-between pt-4 border-t border-slate-200 text-xs font-semibold text-slate-600 bg-white p-4 rounded-2xl shadow-2xs">
           <div>
             Trang <strong>{page}</strong> / <strong>{totalPages}</strong> (Tổng {total} câu)
           </div>
@@ -812,7 +1022,7 @@ export default function AdminQuestionsPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 transition-colors flex items-center gap-1 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 transition-colors flex items-center gap-1 cursor-pointer font-bold"
             >
               <ChevronLeft className="w-4 h-4" /> Trước
             </button>
@@ -821,7 +1031,7 @@ export default function AdminQuestionsPage() {
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 transition-colors flex items-center gap-1 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 transition-colors flex items-center gap-1 cursor-pointer font-bold"
             >
               Sau <ChevronRight className="w-4 h-4" />
             </button>
@@ -829,14 +1039,16 @@ export default function AdminQuestionsPage() {
         </div>
       )}
 
-      {/* 6. Question Edit Modal */}
+      {/* 5. Question Edit Modal (All-in-One) */}
       {editingQuestion && (
         <QuestionEditModal
           question={editingQuestion}
           isOpen={Boolean(editingQuestion)}
           onClose={() => setEditingQuestion(null)}
           onSave={(updatedQ) => {
-            setQuestions((prev) => prev.map((q) => (q.id === updatedQ.id ? updatedQ : q)));
+            setQuestions((prev) =>
+              prev.map((q) => (q.id === updatedQ.id ? updatedQ : q))
+            );
             fetchHealthReport();
           }}
         />

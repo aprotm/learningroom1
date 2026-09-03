@@ -10,6 +10,8 @@ import "katex/dist/katex.min.css";
 import { Context } from "@/types/exam";
 import { BookOpen } from "lucide-react";
 
+import { preprocessLatex } from "@/lib/latexHelper";
+
 interface SharedContextProps {
   context: Context;
 }
@@ -25,11 +27,12 @@ export function SharedContext({ context }: SharedContextProps) {
       <div className="prose prose-slate max-w-none text-slate-900 leading-relaxed text-[15px] font-normal flex-1">
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkMath]}
-          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}
+          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
         >
-          {context.text}
+          {preprocessLatex(context.text)}
         </ReactMarkdown>
       </div>
+
 
       {context.imageUrl && (
         <div className="mt-4 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 p-2">

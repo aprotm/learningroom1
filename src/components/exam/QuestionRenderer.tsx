@@ -245,8 +245,14 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
           <div className="prose prose-blue prose-base max-w-none text-slate-800 leading-relaxed font-normal">
             {renderedExplanation}
           </div>
+          {question.keyImageUrl && (
+            <div className="mt-3 p-2 bg-white rounded-xl border border-blue-100 inline-block max-w-md">
+              <img src={question.keyImageUrl} alt="Ảnh lời giải" className="max-h-64 rounded-lg object-contain" />
+            </div>
+          )}
         </div>
       )}
+
     </div>
   );
 });
