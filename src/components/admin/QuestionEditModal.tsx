@@ -26,7 +26,10 @@ import {
   Sparkles,
   Link2,
   HelpCircle,
+  Scissors,
 } from "lucide-react";
+import { ImageCropModal } from "./ImageCropModal";
+
 
 interface QuestionEditModalProps {
   question: BankQuestion;
@@ -73,6 +76,8 @@ export function QuestionEditModal({
   const [showPreview, setShowPreview] = useState(true);
   const [uploadingQuestionImg, setUploadingQuestionImg] = useState(false);
   const [uploadingKeyImg, setUploadingKeyImg] = useState(false);
+  const [croppingTarget, setCroppingTarget] = useState<"question" | "key" | null>(null);
+
 
   const questionTextareaRef = useRef<HTMLTextAreaElement>(null);
   const questionImgInputRef = useRef<HTMLInputElement>(null);
@@ -473,16 +478,27 @@ export function QuestionEditModal({
                       alt="Ảnh đề bài"
                       className="max-h-48 max-w-[240px] rounded-xl object-contain border border-slate-100"
                     />
-                    <div className="space-y-2 flex-1">
+                    <div className="space-y-2.5 flex-1">
                       <p className="text-sm font-bold text-emerald-700">✓ Đã gắn ảnh minh họa đề bài</p>
-                      <button
-                        type="button"
-                        onClick={() => questionImgInputRef.current?.click()}
-                        className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-                      >
-                        Đổi ảnh khác...
-                      </button>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => setCroppingTarget("question")}
+                          className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 shadow-xs"
+                          title="Cắt cúp ảnh, loại bỏ chữ thừa dính ở mép trên/dưới"
+                        >
+                          <Scissors className="w-4 h-4" /> Cắt cúp ảnh (Crop)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => questionImgInputRef.current?.click()}
+                          className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                        >
+                          Đổi ảnh khác...
+                        </button>
+                      </div>
                     </div>
+
                   </div>
                 )}
 
@@ -661,16 +677,27 @@ export function QuestionEditModal({
                       alt="Ảnh lời giải key"
                       className="max-h-48 max-w-[240px] rounded-xl object-contain border border-slate-100"
                     />
-                    <div className="space-y-2 flex-1">
+                    <div className="space-y-2.5 flex-1">
                       <p className="text-sm font-bold text-amber-700">✓ Đã gắn ảnh minh họa lời giải / key</p>
-                      <button
-                        type="button"
-                        onClick={() => keyImgInputRef.current?.click()}
-                        className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-                      >
-                        Đổi ảnh key khác...
-                      </button>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => setCroppingTarget("key")}
+                          className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 shadow-xs"
+                          title="Cắt cúp ảnh key, loại bỏ chữ thừa dính ở mép trên/dưới"
+                        >
+                          <Scissors className="w-4 h-4" /> Cắt cúp ảnh key (Crop)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => keyImgInputRef.current?.click()}
+                          className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                        >
+                          Đổi ảnh key khác...
+                        </button>
+                      </div>
                     </div>
+
                   </div>
                 )}
 
@@ -845,6 +872,29 @@ export function QuestionEditModal({
           </div>
         </form>
       </div>
+
+      {/* ===== IMAGE CROPPER MODAL OVERLAY ===== */}
+      {croppingTarget && (
+        <ImageCropModal
+          isOpen={true}
+          imageSrc={croppingTarget === "question" ? imageUrl : keyImageUrl}
+          title={
+            croppingTarget === "question"
+              ? "✂️ Cắt Cúp Ảnh Minh Họa Đề Bài"
+              : "✂️ Cắt Cúp Ảnh Lời Giải / Key"
+          }
+          onClose={() => setCroppingTarget(null)}
+          onCropComplete={(croppedDataUrl) => {
+            if (croppingTarget === "question") {
+              setImageUrl(croppedDataUrl);
+            } else {
+              setKeyImageUrl(croppedDataUrl);
+            }
+            setCroppingTarget(null);
+          }}
+        />
+      )}
     </div>
   );
 }
+
