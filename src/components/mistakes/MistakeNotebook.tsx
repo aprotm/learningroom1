@@ -31,9 +31,11 @@ import {
   Check,
   X,
   Layers,
-  HelpCircle
+  HelpCircle,
+  ZoomIn
 } from "lucide-react";
 import Link from "next/link";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 export function MistakeNotebook() {
   const [mistakes, setMistakes] = useState<MistakeItem[]>([]);
@@ -45,6 +47,10 @@ export function MistakeNotebook() {
   const [practiceIndex, setPracticeIndex] = useState(0);
   const [practiceAnswers, setPracticeAnswers] = useState<Record<string, string>>({});
   const [practiceSubmitted, setPracticeSubmitted] = useState(false);
+
+  // Lightbox state
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [lightboxAlt, setLightboxAlt] = useState<string>("");
 
   const loadMistakes = () => {
     setMistakes(getLocalMistakes());
@@ -81,7 +87,6 @@ export function MistakeNotebook() {
   const masteredCount = mistakes.filter(m => m.isMastered).length;
   const unmasteredCount = totalCount - masteredCount;
 
-  // Toggle explanation dropdown
   const toggleExplanation = (id: string) => {
     setExpandedExplanations(prev => ({ ...prev, [id]: !prev[id] }));
   };
@@ -100,7 +105,6 @@ export function MistakeNotebook() {
     setPracticeMode(true);
   };
 
-  // Practice mode submit
   const handlePracticeSubmit = () => {
     setPracticeSubmitted(true);
   };
@@ -111,7 +115,7 @@ export function MistakeNotebook() {
     const answeredCount = Object.keys(practiceAnswers).length;
 
     return (
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-4xl mx-auto space-y-6 animate-in fade-in duration-200">
         {/* Practice Mode Header */}
         <div className="bg-gradient-to-r from-rose-900 via-purple-950 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -167,9 +171,18 @@ export function MistakeNotebook() {
 
           {/* Question Image if any */}
           {currentQ.imageUrl && (
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 inline-block max-w-md">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={currentQ.imageUrl} alt="Hình minh họa" className="max-h-56 rounded-xl object-contain" />
+            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 inline-block max-w-md group cursor-zoom-in">
+              <button
+                type="button"
+                onClick={() => {
+                  setLightboxSrc(currentQ.imageUrl || "");
+                  setLightboxAlt("Hình ảnh câu hỏi");
+                }}
+                className="w-full text-left"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={currentQ.imageUrl} alt="Hình minh họa" className="max-h-56 rounded-xl object-contain" />
+              </button>
             </div>
           )}
 
@@ -249,9 +262,18 @@ export function MistakeNotebook() {
                 </ReactMarkdown>
               </div>
               {currentQ.keyImageUrl && (
-                <div className="p-2 bg-white rounded-xl border border-purple-100 inline-block max-w-md">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={currentQ.keyImageUrl} alt="Ảnh lời giải key" className="max-h-56 rounded-lg object-contain" />
+                <div className="p-2 bg-white rounded-xl border border-purple-100 inline-block max-w-md group cursor-zoom-in">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLightboxSrc(currentQ.keyImageUrl || "");
+                      setLightboxAlt("Ảnh lời giải");
+                    }}
+                    className="w-full text-left"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={currentQ.keyImageUrl} alt="Ảnh lời giải key" className="max-h-56 rounded-lg object-contain" />
+                  </button>
                 </div>
               )}
             </div>
@@ -288,7 +310,6 @@ export function MistakeNotebook() {
       {/* ===== HERO BANNER: SỔ LỖI SAI ===== */}
       <div className="bg-gradient-to-r from-rose-950 via-slate-900 to-indigo-950 text-white p-6 sm:p-10 rounded-3xl shadow-xl border border-rose-900/30 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
         
-        {/* Glow backdrop */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="space-y-3 relative z-10 max-w-2xl">
@@ -495,13 +516,22 @@ export function MistakeNotebook() {
 
                 {/* Question Image */}
                 {item.imageUrl && (
-                  <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 inline-block max-w-md">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.imageUrl} alt="Hình ảnh đề bài" className="max-h-56 rounded-xl object-contain" />
+                  <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 inline-block max-w-md group cursor-zoom-in">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLightboxSrc(item.imageUrl || "");
+                        setLightboxAlt("Hình ảnh đề bài");
+                      }}
+                      className="w-full text-left"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={item.imageUrl} alt="Hình ảnh đề bài" className="max-h-56 rounded-xl object-contain" />
+                    </button>
                   </div>
                 )}
 
-                {/* Options Comparison (Shows User Choice vs Correct Choice) */}
+                {/* Options Comparison */}
                 {item.options && item.options.length > 0 && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                     {item.options.map((opt, oIdx) => {
@@ -568,9 +598,18 @@ export function MistakeNotebook() {
                       </ReactMarkdown>
                     </div>
                     {item.keyImageUrl && (
-                      <div className="p-2 bg-white rounded-xl border border-purple-100 inline-block max-w-md">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={item.keyImageUrl} alt="Ảnh lời giải key" className="max-h-56 rounded-lg object-contain" />
+                      <div className="p-2 bg-white rounded-xl border border-purple-100 inline-block max-w-md group cursor-zoom-in">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setLightboxSrc(item.keyImageUrl || "");
+                            setLightboxAlt("Ảnh lời giải key");
+                          }}
+                          className="w-full text-left"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={item.keyImageUrl} alt="Ảnh lời giải key" className="max-h-56 rounded-lg object-contain" />
+                        </button>
                       </div>
                     )}
                   </div>
@@ -612,6 +651,16 @@ export function MistakeNotebook() {
             );
           })}
         </div>
+      )}
+
+      {/* Lightbox Modal */}
+      {lightboxSrc && (
+        <ImageLightbox
+          src={lightboxSrc}
+          alt={lightboxAlt}
+          isOpen={Boolean(lightboxSrc)}
+          onClose={() => setLightboxSrc(null)}
+        />
       )}
 
     </div>

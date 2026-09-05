@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { Exam, Question } from "@/types/exam";
 import { recordExamMistakes } from "@/lib/mistakeStorage";
+import { RadarCompetencyChart } from "@/components/dashboard/RadarCompetencyChart";
 import { 
   Award, 
   Clock, 
@@ -17,7 +18,9 @@ import {
   Check,
   X,
   Minus,
-  BookMarked
+  BookMarked,
+  Zap,
+  Target
 } from "lucide-react";
 
 import Link from "next/link";
@@ -113,10 +116,35 @@ export function ResultSummary({
     };
   }, [allQuestions, answers]);
 
+  // Fake or mock single attempt data for the RadarCompetencyChart component
+  const currentAttemptData = useMemo(() => {
+    return [
+      {
+        id: "current-attempt",
+        userId: "current-user",
+        examId: exam.id,
+        examTitle: exam.title,
+        score: overall.scaledScore,
+        maxScore: 150,
+        percentage: overall.accuracy,
+        durationSeconds: timeUsedSeconds,
+        completedAt: new Date().toISOString(),
+        sectionScores: sectionStats.map(s => ({
+          sectionId: s.id,
+          sectionTitle: s.title,
+          correctCount: s.correct,
+          totalQuestions: s.total,
+          score: s.score,
+        })),
+        answers,
+      }
+    ];
+  }, [exam, overall, sectionStats, timeUsedSeconds, answers]);
+
   // Auto-save attempt to student account
   const [savedAttemptId, setSavedAttemptId] = useState<string | null>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     let isMounted = true;
     async function saveResult() {
       try {
@@ -141,7 +169,7 @@ export function ResultSummary({
           setSavedAttemptId(res.attemptId);
         }
       } catch {
-        // Guest user or network error - ignore silently
+        // Guest user or network error
       }
 
       // Automatically sync wrong questions to Smart Mistake Notebook
@@ -183,7 +211,6 @@ export function ResultSummary({
     };
   }, [exam, overall.scaledScore, overall.accuracy, sectionStats, answers, timeUsedSeconds]);
 
-
   // Filtered list of questions for the quick grid review
   const filteredQuestions = useMemo(() => {
     return allQuestions.filter((q) => {
@@ -199,9 +226,10 @@ export function ResultSummary({
   }, [allQuestions, answers, filter]);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      {/* Top Banner Card */}
-      <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-md relative overflow-hidden">
+    <div className="max-w-5xl mx-auto space-y-8 animate-in fade-in duration-200">
+      
+      {/* ===== TOP SCORE & METRICS HERO CARD ===== */}
+      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-md relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-100">
@@ -281,7 +309,7 @@ export function ResultSummary({
               href="/mistakes"
               className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-black transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <BookMarked className="w-4 h-4 text-rose-600" /> Sổ Lỗi Sai ({overall.wrong} câu)
+              <BookMarked className="w-4 h-4 text-rose-600" /> Sổ Lỗi Sai ({overall.wrong} câu vừa sai)
             </Link>
           )}
 
@@ -302,13 +330,12 @@ export function ResultSummary({
           </button>
         </div>
 
-
         {/* Student Save Status */}
         {savedAttemptId ? (
           <div className="mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 text-emerald-800 font-bold">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Kết quả bài thi đã được lưu tự động vào Hồ sơ học tập của bạn!</span>
+              <span>Kết quả bài thi đã được lưu tự động vào Hồ sơ học tập và Sổ Lỗi Sai!</span>
             </div>
             <Link
               href="/dashboard"
@@ -324,8 +351,11 @@ export function ResultSummary({
         )}
       </div>
 
-      {/* Section Breakdown Card */}
-      <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs">
+      {/* ===== EMBEDDED 5-AXIS RADAR COMPETENCY CHART ===== */}
+      <RadarCompetencyChart attempts={currentAttemptData as any} />
+
+      {/* ===== SECTION BREAKDOWN CARD ===== */}
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
         <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
           <BarChart3 className="w-5 h-5 text-blue-600" />
           Phân tích kết quả theo từng phần thi
@@ -366,8 +396,8 @@ export function ResultSummary({
         </div>
       </div>
 
-      {/* Quick Question List Filter & Grid */}
-      <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs">
+      {/* ===== QUICK QUESTION LIST FILTER & GRID ===== */}
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <h3 className="text-lg font-bold text-slate-900">
             Danh sách câu hỏi & Đáp án
