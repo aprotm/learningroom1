@@ -2,7 +2,9 @@ import Link from "next/link";
 import { getAllExams } from "@/lib/examService";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ExamCard } from "@/components/exam/ExamCard";
 import { StudentPracticeHub } from "@/components/home/StudentPracticeHub";
+
 
 import { 
   BookOpen, 
@@ -52,47 +54,14 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {publishedExams.slice(0, 6).map((exam) => (
-                <Link
-                  key={exam.id}
-                  href={`/exam/${exam.id}`}
-                  className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-2xs hover:border-blue-400 hover:shadow-md transition-all group flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className={`px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${
-                        exam.category === "full"
-                          ? "bg-blue-50 text-blue-700 border border-blue-200"
-                          : exam.category === "quantitative"
-                          ? "bg-sky-50 text-sky-700"
-                          : exam.category === "qualitative"
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-purple-50 text-purple-700"
-                      }`}>
-                        {exam.category === "full" ? "Full 3 Phần" : exam.category}
-                      </span>
-                      <span className="text-xs sm:text-sm text-slate-400 font-semibold flex items-center gap-1">
-                        <Clock className="w-4 h-4" /> {exam.durationMinutes} phút
-                      </span>
-                    </div>
-
-                    <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
-                      {exam.title}
-                    </h4>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500 font-medium">
-                    <span>{exam.totalQuestions} câu hỏi</span>
-                    <span className="text-blue-600 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
-                      Vào thi <ChevronRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                </Link>
+                <ExamCard key={exam.id} exam={exam} />
               ))}
             </div>
           </section>
         )}
+
       </main>
 
       {/* Comprehensive Legal & Compliance Footer */}

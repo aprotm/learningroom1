@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Exam, Question } from "@/types/exam";
+import { recordExamMistakes } from "@/lib/mistakeStorage";
 import { 
   Award, 
   Clock, 
@@ -15,8 +16,10 @@ import {
   BarChart3,
   Check,
   X,
-  Minus
+  Minus,
+  BookMarked
 } from "lucide-react";
+
 import Link from "next/link";
 
 interface ResultSummaryProps {
@@ -140,12 +143,46 @@ export function ResultSummary({
       } catch {
         // Guest user or network error - ignore silently
       }
+
+      // Automatically sync wrong questions to Smart Mistake Notebook
+      try {
+        const wrongList: any[] = [];
+        exam.sections.forEach((sec) => {
+          sec.questions.forEach((q) => {
+            const userAns = answers[q.id];
+            if (userAns && userAns !== q.correctAnswerId) {
+              wrongList.push({
+                questionId: q.id,
+                examId: exam.id,
+                examTitle: exam.title,
+                subject: q.subject || (sec.title.toLowerCase().includes("toán") ? "Toán học" : sec.title.toLowerCase().includes("văn") ? "Ngữ văn" : "Khoa học"),
+                section: sec.title,
+                text: q.text,
+                options: q.options,
+                type: q.type,
+                correctAnswerId: q.correctAnswerId || "",
+                userAnswerId: userAns,
+                explanation: q.explanation,
+                imageUrl: q.imageUrl,
+                keyImageUrl: q.keyImageUrl,
+              });
+            }
+          });
+        });
+
+        if (wrongList.length > 0) {
+          recordExamMistakes(wrongList);
+        }
+      } catch (err) {
+        console.error("Error auto-recording mistakes:", err);
+      }
     }
     saveResult();
     return () => {
       isMounted = false;
     };
-  }, [exam.id, exam.title, overall.scaledScore, overall.accuracy, sectionStats, answers, timeUsedSeconds]);
+  }, [exam, overall.scaledScore, overall.accuracy, sectionStats, answers, timeUsedSeconds]);
+
 
   // Filtered list of questions for the quick grid review
   const filteredQuestions = useMemo(() => {
@@ -231,13 +268,22 @@ export function ResultSummary({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-end gap-3 mt-8 pt-6 border-t border-slate-100">
+        <div className="flex flex-col sm:flex-row items-center justify-end gap-3 mt-8 pt-6 border-t border-slate-100 flex-wrap">
           <Link
             href="/exams"
             className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5"
           >
             <ArrowLeft className="w-4 h-4" /> Về kho đề thi
           </Link>
+
+          {overall.wrong > 0 && (
+            <Link
+              href="/mistakes"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-black transition-colors inline-flex items-center justify-center gap-1.5"
+            >
+              <BookMarked className="w-4 h-4 text-rose-600" /> Sổ Lỗi Sai ({overall.wrong} câu)
+            </Link>
+          )}
 
           <button
             type="button"
@@ -255,6 +301,7 @@ export function ResultSummary({
             <Eye className="w-4 h-4" /> Xem lại lời giải chi tiết
           </button>
         </div>
+
 
         {/* Student Save Status */}
         {savedAttemptId ? (

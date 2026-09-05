@@ -5,6 +5,7 @@ import { getAllExams } from "@/lib/examService";
 import { logout } from "@/actions/auth";
 import { ExamAttempt, SectionScoreSummary } from "@/types/user";
 import Link from "next/link";
+import { RadarCompetencyChart } from "@/components/dashboard/RadarCompetencyChart";
 import { 
   GraduationCap, 
   Trophy, 
@@ -17,8 +18,11 @@ import {
   BarChart3, 
   RotateCcw,
   Sparkles,
-  ShieldCheck
+  ShieldCheck,
+  BookMarked,
+  Flame
 } from "lucide-react";
+
 
 export const dynamic = "force-dynamic";
 
@@ -122,7 +126,14 @@ export default async function StudentDashboardPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-3 shrink-0 flex-wrap">
+              <Link
+                href="/mistakes"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs shadow-md transition-all hover:scale-105 cursor-pointer"
+              >
+                <BookMarked className="w-4 h-4" /> Sổ Lỗi Sai Của Bạn
+              </Link>
+
               <Link
                 href="/exams"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-blue-50 text-blue-800 font-extrabold text-xs shadow-md transition-all hover:scale-105 cursor-pointer"
@@ -176,8 +187,12 @@ export default async function StudentDashboardPage() {
           </div>
         </div>
 
+        {/* 5-Axis Competency Radar Chart (Điểm mạnh / Điểm yếu) */}
+        <RadarCompetencyChart attempts={attempts} />
+
         {/* 2-Column Section: Exam History & Leaderboard */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
           
           {/* CỘT TRÁI: LỊCH SỬ LÀM BÀI (8 cols) */}
           <div className="lg:col-span-8 space-y-6">

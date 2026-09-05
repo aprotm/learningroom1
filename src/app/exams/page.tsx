@@ -2,8 +2,8 @@ import Link from "next/link";
 import { getAllExams } from "@/lib/examService";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ExamCard } from "@/components/exam/ExamCard";
 import { ExamCategory } from "@/types/exam";
-
 import { 
   Search, 
   Clock, 
@@ -13,10 +13,11 @@ import {
   FileText, 
   Compass, 
   Globe2, 
-  ArrowRight,
-  ChevronRight,
-  Sparkles
+  Sparkles,
+  Flame,
+  CheckCircle2
 } from "lucide-react";
+
 
 export const revalidate = 30;
 
@@ -129,52 +130,13 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredExams.map((exam) => (
-              <Link
-                key={exam.id}
-                href={`/exam/${exam.id}`}
-                className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-2xs hover:border-blue-400 hover:shadow-md transition-all group flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className={`px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${
-                      exam.category === "full"
-                        ? "bg-blue-50 text-blue-700 border border-blue-200"
-                        : exam.category === "quantitative"
-                        ? "bg-sky-50 text-sky-700"
-                        : exam.category === "qualitative"
-                        ? "bg-emerald-50 text-emerald-700"
-                        : "bg-purple-50 text-purple-700"
-                    }`}>
-                      {exam.category === "full" ? "Full 3 Phần" : exam.category}
-                    </span>
-                    <span className="text-xs sm:text-sm text-slate-400 font-semibold flex items-center gap-1">
-                      <Clock className="w-4 h-4" /> {exam.durationMinutes} phút
-                    </span>
-                  </div>
-
-                  <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
-                    {exam.title}
-                  </h4>
-
-                  {exam.description && (
-                    <p className="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed font-normal">
-                      {exam.description}
-                    </p>
-                  )}
-                </div>
-
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500 font-medium">
-                  <span>{exam.totalQuestions} câu hỏi • {exam.sectionsCount} phần</span>
-                  <span className="text-blue-600 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
-                    Bắt đầu làm bài <ChevronRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
+              <ExamCard key={exam.id} exam={exam} />
             ))}
           </div>
         )}
+
 
       </main>
 
