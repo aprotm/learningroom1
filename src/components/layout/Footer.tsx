@@ -29,13 +29,13 @@ export function Footer() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              Nền tảng công cụ mô phỏng phòng thi ĐGNL HSA ĐHQGHN trực quan, tinh gọn và thân thiện nhất dành cho học sinh THPT trên toàn quốc.
+              Nền tảng hỗ trợ ôn luyện đề thi ĐGNL ĐHQGHN.
             </p>
             <div className="pt-2 flex items-center gap-2 text-xs font-semibold text-slate-500">
               <span className="flex items-center gap-1 text-rose-500 font-bold">
                 <Heart className="w-4 h-4 fill-rose-500" />
               </span>
-              <span>Dự án cộng đồng độc lập vì học sinh</span>
+              <span>Dự án ôn tập cộng đồng</span>
             </div>
           </div>
 

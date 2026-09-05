@@ -78,7 +78,7 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
                 Kho Đề Thi Thử HSA ĐHQGHN Chuẩn Hóa
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Hệ thống đề thi trắc nghiệm chuẩn cấu trúc 3 phần thi ĐGNL ĐHQGHN. Hỗ trợ 2 chế độ <strong>Thi Thử Tính Giờ</strong> và <strong>Luyện Tập Tự Do</strong> với lời giải KaTeX chi tiết.
+                Tổng hợp các đề thi thử ĐGNL ĐHQGHN hỗ trợ tính giờ và xem lời giải.
               </p>
             </div>
 

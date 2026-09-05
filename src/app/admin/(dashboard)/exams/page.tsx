@@ -258,7 +258,7 @@ export default function AdminExamsPage() {
               Kho Đề Thi Chuẩn Cấu Trúc ĐHQGHN
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Trung tâm quản lý, biên tập, rà soát cấu trúc đề thi HSA. Hỗ trợ nhập liệu AI OCR, sinh đề ngẫu nhiên theo ma trận và đồng bộ ngân hàng câu hỏi.
+              Quản lý danh sách đề thi, tạo đề mới và nhập liệu câu hỏi.
             </p>
           </div>
 

@@ -170,7 +170,7 @@ export function ExamCard({ exam }: ExamCardProps) {
             </Link>
 
             <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed font-normal">
-              {exam.description || "Đề thi mô phỏng định dạng khảo thí chuẩn Đại học Quốc gia Hà Nội với đầy đủ lời giải KaTeX sắc nét."}
+              {exam.description || "Đề thi ôn luyện HSA ĐHQGHN."}
             </p>
           </div>
 

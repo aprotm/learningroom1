@@ -70,7 +70,7 @@ export function StudentPracticeHub() {
             Luyện Thi ĐGNL ĐHQGHN Chuẩn Hóa
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl font-normal">
-            Hệ thống mô phỏng 100% phòng thi thực tế với 3 phần thi liên tục, đồng hồ đếm ngược từng phần, bảng OMR đa bộ lọc và biểu đồ phân tích năng lực 5 cánh.
+            Luyện tập các đề thi ĐGNL ĐHQGHN theo cấu trúc 3 phần thi tính giờ.
           </p>
         </div>
 

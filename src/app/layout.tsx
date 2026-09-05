@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "HSA Practice Platform - Luyện Thi Đánh Giá Năng Lực ĐHQGHN",
-  description: "Nền tảng thi thử ĐGNL ĐHQGHN thông minh, mô phỏng 100% phòng thi thực tế.",
+  description: "Nền tảng luyện thi ĐGNL ĐHQGHN trực tuyến.",
 };
 
 export default function RootLayout({
