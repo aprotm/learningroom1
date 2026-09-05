@@ -1,22 +1,32 @@
 "use client";
 
-import React, { useState } from "react";
-import { ExamSummary } from "@/types/exam";
+import React, { useState, useEffect } from "react";
+import { ExamSummary, Exam, Question, Section } from "@/types/exam";
 import { 
   X, 
   Clock, 
   Layers, 
-  HelpCircle, 
   CheckCircle2, 
   Sparkles, 
   ArrowRight,
   ShieldCheck,
   BookOpen,
   Zap,
-  Target,
-  FileCheck
+  HelpCircle,
+  Eye,
+  ChevronRight,
+  ChevronLeft,
+  RotateCw,
+  FileQuestion,
+  GraduationCap
 } from "lucide-react";
 import Link from "next/link";
+import ReactMarkdown from "react-markdown";
+import remarkMath from "remark-math";
+import remarkGfm from "remark-gfm";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
+import { preprocessLatex } from "@/lib/latexHelper";
 
 interface ExamPreviewModalProps {
   exam: ExamSummary;
@@ -25,158 +35,345 @@ interface ExamPreviewModalProps {
 }
 
 export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProps) {
-  const [selectedMode, setSelectedMode] = useState<"exam" | "practice">("exam");
+  const [examDetail, setExamDetail] = useState<Exam | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [activeSectionIdx, setActiveSectionIdx] = useState(0);
+  const [revealedAnswers, setRevealedAnswers] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (!isOpen) {
+      setExamDetail(null);
+      setActiveSectionIdx(0);
+      setRevealedAnswers({});
+      return;
+    }
+
+    let isMounted = true;
+    async function fetchExamDetail() {
+      try {
+        setLoading(true);
+        const res = await fetch(`/api/exams/${exam.id}`);
+        if (res.ok) {
+          const data: Exam = await res.json();
+          if (isMounted) {
+            setExamDetail(data);
+          }
+        }
+      } catch (err) {
+        console.error("Error loading exam preview:", err);
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    }
+
+    fetchExamDetail();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isOpen, exam.id]);
 
   if (!isOpen) return null;
 
+  const currentSection = examDetail?.sections?.[activeSectionIdx] || examDetail?.sections?.[0];
+  const sampleQuestions = currentSection?.questions?.slice(0, 3) || [];
+  const totalQuestionsInExam = examDetail?.totalQuestions || 
+    examDetail?.sections?.reduce((acc, s) => acc + (s.questions?.length || 0), 0) || 
+    exam.totalQuestions;
+
+  const toggleRevealAnswer = (qId: string) => {
+    setRevealedAnswers(prev => ({
+      ...prev,
+      [qId]: !prev[qId]
+    }));
+  };
+
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
-      <div className="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-150">
+      <div className="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150">
         
-        {/* Modal Header */}
-        <div className="p-6 bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white relative flex items-start justify-between">
+        {/* ===== MODAL HEADER: MINI SCREEN BAR ===== */}
+        <div className="p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white relative flex items-start justify-between border-b border-slate-800">
           <div className="space-y-2 pr-8">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-500/30 border border-blue-400/40 text-[11px] font-black uppercase tracking-wider text-blue-200">
-                Mùa thi 2025 - 2026
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-blue-500/30 border border-blue-400/40 text-[11px] font-black uppercase tracking-wider text-blue-200 flex items-center gap-1">
+                <Eye className="w-3.5 h-3.5" /> Xem trước đề thi
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-black text-emerald-300">
-                Miễn phí 100%
+                Chuẩn HSA 2025 - 2026
+              </span>
+              <span className="text-xs text-slate-400 font-mono">
+                ID: {exam.id}
               </span>
             </div>
-            <h3 className="text-lg sm:text-xl font-black leading-snug">
+            
+            <h3 className="text-lg sm:text-2xl font-black leading-snug tracking-tight">
               {exam.title}
             </h3>
+
+            {/* Quick Metrics Bar */}
+            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-300 pt-1">
+              <span className="flex items-center gap-1 text-blue-300">
+                <Clock className="w-3.5 h-3.5" /> {exam.durationMinutes} phút
+              </span>
+              <span>•</span>
+              <span className="flex items-center gap-1 text-indigo-300">
+                <Layers className="w-3.5 h-3.5" /> {totalQuestionsInExam} câu hỏi ({examDetail?.sections?.length || exam.sectionsCount || 3} phần)
+              </span>
+              <span>•</span>
+              <span className="flex items-center gap-1 text-emerald-300">
+                <Sparkles className="w-3.5 h-3.5" /> Có sẵn KaTeX & Lời giải
+              </span>
+            </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+            className="p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
+            title="Đóng cửa sổ xem trước"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="p-6 overflow-y-auto space-y-6 text-slate-700 custom-scrollbar">
+        {/* ===== SECTION NAVIGATION TABS ===== */}
+        {examDetail && examDetail.sections && examDetail.sections.length > 1 && (
+          <div className="bg-slate-100/90 border-b border-slate-200 px-5 py-2.5 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 shrink-0 mr-1">
+              Phần thi:
+            </span>
+            {examDetail.sections.map((sec, idx) => (
+              <button
+                key={sec.id || idx}
+                type="button"
+                onClick={() => setActiveSectionIdx(idx)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                  activeSectionIdx === idx
+                    ? "bg-blue-600 text-white shadow-xs"
+                    : "bg-white text-slate-600 hover:bg-slate-200/80 border border-slate-200"
+                }`}
+              >
+                <span>Phần {idx + 1}: {sec.title}</span>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-md ${
+                  activeSectionIdx === idx ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                }`}>
+                  {sec.questions?.length || 0} câu
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* ===== MODAL BODY: LIVE QUESTION SAMPLER (MINI SCREEN) ===== */}
+        <div className="p-5 sm:p-6 overflow-y-auto space-y-6 text-slate-700 custom-scrollbar flex-1 bg-slate-50/50">
           
-          {/* Key Metric Highlights */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-1">
-              <Clock className="w-4 h-4 text-blue-600 mx-auto" />
-              <div className="text-xs font-semibold text-slate-500">Thời gian</div>
-              <div className="text-sm sm:text-base font-black text-slate-900">{exam.durationMinutes} phút</div>
+          {loading ? (
+            <div className="py-16 text-center space-y-3">
+              <RotateCw className="w-8 h-8 animate-spin text-blue-600 mx-auto" />
+              <div className="text-sm font-bold text-slate-700">Đang tải dữ liệu câu hỏi từ kho đề...</div>
+              <p className="text-xs text-slate-400">Đang khởi tạo các công thức KaTeX và đồ thị mẫu.</p>
             </div>
-
-            <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-1">
-              <Layers className="w-4 h-4 text-indigo-600 mx-auto" />
-              <div className="text-xs font-semibold text-slate-500">Số câu hỏi</div>
-              <div className="text-sm sm:text-base font-black text-slate-900">{exam.totalQuestions} câu</div>
-            </div>
-
-            <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-1">
-              <Sparkles className="w-4 h-4 text-emerald-600 mx-auto" />
-              <div className="text-xs font-semibold text-slate-500">Cấu trúc</div>
-              <div className="text-sm sm:text-base font-black text-slate-900">{exam.sectionsCount || 3} phần thi</div>
-            </div>
-          </div>
-
-          {/* Chọn chế độ vào phòng thi */}
-          <div className="space-y-2.5">
-            <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
-              Chọn chế độ làm bài:
-            </h4>
-            <div className="grid grid-cols-2 gap-3">
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedMode("exam")}
-                className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer ${
-                  selectedMode === "exam"
-                    ? "border-blue-600 bg-blue-50/60 shadow-xs"
-                    : "border-slate-200 bg-white hover:bg-slate-50"
-                }`}
-              >
-                <div className="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                  ⏱️ Thi Thử Chuẩn Thật
-                </div>
-                <div className="text-[11px] text-slate-500 mt-1 leading-normal">
-                  Tính giờ 3 phần, chống chuyển tab, chấm điểm HSA.
-                </div>
+          ) : !examDetail || sampleQuestions.length === 0 ? (
+            <div className="py-16 text-center space-y-4 bg-white rounded-3xl border border-slate-200 p-8 shadow-xs">
+              <div className="w-16 h-16 rounded-3xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
+                <FileQuestion className="w-8 h-8" />
               </div>
-
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedMode("practice")}
-                className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer ${
-                  selectedMode === "practice"
-                    ? "border-emerald-600 bg-emerald-50/60 shadow-xs"
-                    : "border-slate-200 bg-white hover:bg-slate-50"
-                }`}
-              >
-                <div className="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                  🎯 Luyện Tập Tự Do
-                </div>
-                <div className="text-[11px] text-slate-500 mt-1 leading-normal">
-                  Xem ngay giải thích KaTeX, lưu câu sai vào sổ.
-                </div>
+              <div className="space-y-1 max-w-md mx-auto">
+                <h4 className="text-base font-bold text-slate-900">Đề thi đang được cập nhật câu hỏi</h4>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Đề thi này đang trong tiến trình số hóa dữ liệu. Bạn có thể chọn đề thi khác hoặc bắt đầu sinh đề ngẫu nhiên từ Ngân hàng 1500+ câu.
+                </p>
+              </div>
+              <div className="pt-2">
+                <Link
+                  href="/exams"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all"
+                >
+                  <BookOpen className="w-4 h-4" /> Khám phá các đề thi khác
+                </Link>
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="space-y-5">
+              
+              {/* Sampler Notice Banner */}
+              <div className="flex items-center justify-between gap-2 p-3.5 bg-blue-50/80 border border-blue-200/80 rounded-2xl text-xs text-blue-900 font-semibold">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
+                  <span>
+                    Trích hiển thị <strong>{sampleQuestions.length} câu hỏi mẫu</strong> trong <strong>{currentSection?.title || "Đề thi"}</strong> ({currentSection?.questions?.length || 0} câu):
+                  </span>
+                </div>
+                <span className="hidden sm:inline text-[11px] text-blue-700 bg-white px-2.5 py-0.5 rounded-lg border border-blue-200">
+                  {currentSection?.durationMinutes || 60} phút
+                </span>
+              </div>
 
-          {/* Description */}
-          {exam.description && (
-            <div className="space-y-1.5">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
-                Mô tả chi tiết:
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-                {exam.description}
-              </p>
+              {/* Sample Question Cards */}
+              <div className="space-y-4">
+                {sampleQuestions.map((q: Question, qIdx: number) => {
+                  const isRevealed = Boolean(revealedAnswers[q.id]);
+                  const processedText = preprocessLatex(q.text || "");
+                  const processedExplanation = preprocessLatex(q.explanation || "");
+
+                  return (
+                    <div
+                      key={q.id || qIdx}
+                      className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4 transition-all hover:border-slate-300"
+                    >
+                      {/* Question Top Badge */}
+                      <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div className="flex items-center gap-2">
+                          <span className="w-7 h-7 rounded-xl bg-slate-900 text-white font-black text-xs flex items-center justify-center shadow-xs">
+                            {q.questionNumber || qIdx + 1}
+                          </span>
+                          <span className="text-xs font-bold text-slate-500">
+                            Câu hỏi {q.questionNumber || qIdx + 1}
+                          </span>
+                          {q.subject && (
+                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">
+                              {q.subject}
+                            </span>
+                          )}
+                        </div>
+
+                        <span className="text-[11px] font-bold text-slate-400">
+                          {q.type === "fill-in-the-blank" ? "Điền đáp số" : "Trắc nghiệm 4 lựa chọn"}
+                        </span>
+                      </div>
+
+                      {/* Question Content (Markdown + KaTeX) */}
+                      <div className="prose prose-slate max-w-none text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+                        <ReactMarkdown
+                          remarkPlugins={[remarkMath, remarkGfm]}
+                          rehypePlugins={[rehypeKatex]}
+                        >
+                          {processedText}
+                        </ReactMarkdown>
+                      </div>
+
+                      {/* Question Image if exists */}
+                      {q.imageUrl && (
+                        <div className="p-2 bg-slate-50 rounded-xl border border-slate-200 inline-block max-w-md">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={q.imageUrl} alt="Hình minh họa câu hỏi" className="max-h-56 rounded-lg object-contain" />
+                        </div>
+                      )}
+
+                      {/* Options Grid */}
+                      {q.options && q.options.length > 0 && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                          {q.options.map((opt, optIdx) => {
+                            const optionLabel = ["A", "B", "C", "D"][optIdx] || String(optIdx + 1);
+                            const isCorrectOpt = isRevealed && opt.id === q.correctAnswerId;
+
+                            return (
+                              <div
+                                key={opt.id || optIdx}
+                                className={`p-3 rounded-xl border text-xs sm:text-sm font-medium flex items-start gap-2.5 transition-colors ${
+                                  isCorrectOpt
+                                    ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold"
+                                    : "bg-slate-50/70 border-slate-200/80 text-slate-700"
+                                }`}
+                              >
+                                <span className={`w-5 h-5 rounded-lg text-xs font-black flex items-center justify-center shrink-0 ${
+                                  isCorrectOpt
+                                    ? "bg-emerald-600 text-white"
+                                    : "bg-white text-slate-600 border border-slate-300"
+                                }`}>
+                                  {optionLabel}
+                                </span>
+                                <div className="flex-1 pt-0.5 leading-snug">
+                                  <ReactMarkdown
+                                    remarkPlugins={[remarkMath, remarkGfm]}
+                                    rehypePlugins={[rehypeKatex]}
+                                  >
+                                    {preprocessLatex(opt.text)}
+                                  </ReactMarkdown>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {/* Fill in blank indicator */}
+                      {q.type === "fill-in-the-blank" && (
+                        <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-500 font-mono">
+                          Ô nhập số: [ .................... ]
+                        </div>
+                      )}
+
+                      {/* Toggle Explanation Preview */}
+                      {q.explanation && (
+                        <div className="pt-2 border-t border-slate-100">
+                          <button
+                            type="button"
+                            onClick={() => toggleRevealAnswer(q.id)}
+                            className="inline-flex items-center gap-1.5 text-xs font-black text-blue-600 hover:text-blue-700 bg-blue-50/70 hover:bg-blue-100 px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+                          >
+                            <HelpCircle className="w-3.5 h-3.5" />
+                            {isRevealed ? "Ẩn lời giải mẫu" : "💡 Xem thử lời giải chi tiết của câu này"}
+                          </button>
+
+                          {isRevealed && (
+                            <div className="mt-3 p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-xs sm:text-sm text-slate-800 space-y-2 animate-in fade-in">
+                              <div className="font-bold text-blue-950 flex items-center gap-1.5">
+                                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                                <span>Đáp án đúng: <strong className="text-emerald-700">{q.correctAnswerId}</strong></span>
+                              </div>
+                              <div className="prose prose-blue max-w-none leading-relaxed">
+                                <ReactMarkdown
+                                  remarkPlugins={[remarkMath, remarkGfm]}
+                                  rehypePlugins={[rehypeKatex]}
+                                >
+                                  {processedExplanation}
+                                </ReactMarkdown>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                    </div>
+                  );
+                })}
+              </div>
+
             </div>
           )}
 
-          {/* Feature Highlights */}
-          <div className="space-y-2.5">
-            <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
-              Tiện ích phòng thi HSA Platform:
-            </h4>
-            <div className="space-y-2 text-xs text-slate-600 font-medium">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Hỗ trợ Chế độ 1 câu (Focus) và Phím tắt A, B, C, D, F</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Kính lúp phóng to hình ảnh đồ thị toán học sắc nét</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Biểu đồ Radar phân tích 5 phân môn và tự động đồng bộ Sổ Lỗi Sai</span>
-              </div>
-            </div>
-          </div>
-
         </div>
 
-        {/* Modal Footer */}
-        <div className="p-5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+        {/* ===== MODAL FOOTER: ACTION BAR ===== */}
+        <div className="p-4 sm:p-5 border-t border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
           >
-            Đóng
+            Đóng xem trước
           </button>
 
-          <Link
-            href={`/exam/${exam.id}`}
-            className="px-6 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm transition-all shadow-xs hover:shadow flex items-center gap-2"
-          >
-            Vào phòng làm bài ngay <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href={`/exam/${exam.id}?mode=practice`}
+              className="flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5"
+            >
+              <Sparkles className="w-4 h-4 text-emerald-600" />
+              Luyện tập tự do
+            </Link>
+
+            <Link
+              href={`/exam/${exam.id}?mode=exam`}
+              className="flex-1 sm:flex-initial px-5 sm:px-6 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+            >
+              <Zap className="w-4 h-4 fill-white" />
+              Vào thi chuẩn HSA
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
       </div>
