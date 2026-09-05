@@ -79,3 +79,7 @@ export function clearAllMasteredMistakes() {
   const updated = current.filter(item => !item.isMastered);
   saveLocalMistakes(updated);
 }
+
+export function addMistakeItem(item: Omit<MistakeItem, "failedCount" | "isMastered" | "createdAt">) {
+  recordExamMistakes([item]);
+}

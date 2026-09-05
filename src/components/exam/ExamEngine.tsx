@@ -287,8 +287,12 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
   };
 
   const displayBlocks = useMemo(() => {
-    const blocks = [];
-    const groupMap = new Map();
+    const blocks: Array<{
+      type: "single" | "group";
+      context?: Context;
+      questions: Question[];
+    }> = [];
+    const groupMap = new Map<string, { context?: Context; questions: Question[] }>();
 
     for (const q of currentSection.questions) {
       if (q.contextId) {
