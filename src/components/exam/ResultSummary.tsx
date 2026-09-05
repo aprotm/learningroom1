@@ -304,14 +304,7 @@ export function ResultSummary({
             <ArrowLeft className="w-4 h-4" /> Về kho đề thi
           </Link>
 
-          {overall.wrong > 0 && (
-            <Link
-              href="/mistakes"
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-black transition-colors inline-flex items-center justify-center gap-1.5"
-            >
-              <BookMarked className="w-4 h-4 text-rose-600" /> Sổ Lỗi Sai ({overall.wrong} câu vừa sai)
-            </Link>
-          )}
+          
 
           <button
             type="button"
@@ -335,7 +328,7 @@ export function ResultSummary({
           <div className="mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 text-emerald-800 font-bold">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Kết quả bài thi đã được lưu tự động vào Hồ sơ học tập và Sổ Lỗi Sai!</span>
+              <span>Kết quả bài thi đã được lưu tự động vào Hồ sơ học tập của bạn!</span>
             </div>
             <Link
               href="/dashboard"

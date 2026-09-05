@@ -3,14 +3,11 @@ import { getCurrentSession } from "@/lib/auth";
 import { logout } from "@/actions/auth";
 import { 
   GraduationCap, 
-  BookOpen, 
-  User, 
-  LogOut, 
   LogIn, 
   UserPlus, 
   ShieldCheck, 
   LayoutDashboard,
-  BookMarked
+  LogOut
 } from "lucide-react";
 
 export async function Header() {
@@ -49,19 +46,6 @@ export async function Header() {
           >
             Ngân Hàng Đề Thi
           </Link>
-          <Link
-            href="/mistakes"
-            className="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 bg-rose-50/70 hover:bg-rose-100 transition-colors flex items-center gap-1.5"
-          >
-            <BookMarked className="w-3.5 h-3.5 text-rose-600" /> Sổ Lỗi Sai
-          </Link>
-          <Link
-            href="/disclaimer"
-            className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-100/80 transition-colors"
-          >
-            Điều Khoản & Bản Quyền
-          </Link>
-
 
           {session && session.role === "student" && (
             <Link

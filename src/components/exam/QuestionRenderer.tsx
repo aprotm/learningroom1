@@ -9,9 +9,8 @@ import rehypeRaw from "rehype-raw";
 import "katex/dist/katex.min.css";
 import { Question } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
-import { Flag, Check, X, HelpCircle, ZoomIn, BookMarked, Sparkles } from "lucide-react";
+import { Flag, Check, X, HelpCircle, ZoomIn, Sparkles } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
-import { addMistakeItem } from "@/lib/mistakeStorage";
 
 interface QuestionRendererProps {
   question: Question;
@@ -46,8 +45,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
   // Instant practice explanation toggle
   const [showPracticeExplanation, setShowPracticeExplanation] = useState(false);
-  const [savedToMistakes, setSavedToMistakes] = useState(false);
-
+  
   // Lightbox state
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [lightboxAlt, setLightboxAlt] = useState<string>("");

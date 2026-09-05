@@ -127,12 +127,7 @@ export default async function StudentDashboardPage() {
             </div>
 
             <div className="flex items-center gap-3 shrink-0 flex-wrap">
-              <Link
-                href="/mistakes"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs shadow-md transition-all hover:scale-105 cursor-pointer"
-              >
-                <BookMarked className="w-4 h-4" /> Sổ Lỗi Sai Của Bạn
-              </Link>
+              
 
               <Link
                 href="/exams"
