@@ -87,46 +87,50 @@
 }
 
 /* ==========================================================================
-   TỐI ƯU HIỂN THỊ CÔNG THỨC TOÁN KATEX CHUẨN ĐỒ HỌA
-   Bảo vệ font metrics gốc của KaTeX, tránh va chạm chỉ số trên/dưới và phân số,
-   cho phép cuộn ngang biểu thức dài và chống vỡ dòng.
+   TỐI ƯU HIỂN THỊ CÔNG THỨC TOÁN KATEX CHUẨN ĐỒ HỌA VIỆT NAM
+   Bảo tồn 100% tỷ lệ font metrics KaTeX, cân đối kích thước hài hòa với text,
+   loại bỏ margin thừa của thẻ p trong Markdown và chống đè chữ/lệch dòng.
    ========================================================================== */
 .katex {
-  font-size: 1.05em;
+  font-size: 1.0em;
   text-rendering: auto;
   line-height: normal;
   white-space: normal;
   text-indent: 0;
 }
 
+.katex .katex-html {
+  font-size: inherit;
+}
+
 .katex-display {
-  margin: 0.75rem 0 !important;
+  margin: 0.6rem 0 !important;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.4rem 0.25rem;
+  padding: 0.25rem 0;
   text-align: center;
 }
 
 /* Đảm bảo KaTeX display không bị Tailwind Typography kéo giãn margin */
 .prose .katex-display {
-  margin-top: 0.75em;
-  margin-bottom: 0.75em;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
 }
 
 .prose .katex {
   font-weight: normal;
 }
 
-/* Tối ưu khoảng cách và độ rõ nét cho phân số KaTeX */
-.katex .mfrac {
-  padding-left: 0.15em;
-  padding-right: 0.15em;
+/* Loại bỏ margin thừa của thẻ p trong ReactMarkdown để ô đáp án không bị kéo giãn */
+.prose p {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
 }
 
-.katex .frac-line {
-  border-bottom-width: 0.05em !important;
+.prose :where(p):not(:where([class~="not-prose"] *)) {
+  margin-top: 0;
+  margin-bottom: 0;
 }
-
 
 /* Custom Scrollbar cho OMR Navigator */
 .custom-scrollbar::-webkit-scrollbar {
