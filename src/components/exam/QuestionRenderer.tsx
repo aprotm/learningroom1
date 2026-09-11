@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import ReactMarkdown from "react-markdown";
@@ -114,25 +114,6 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   // Determine if answers / results should be revealed
   const isRevealed = showResult || (examMode === "practice" && showPracticeExplanation);
 
-  const handleSaveToMistakes = () => {
-    addMistakeItem({
-      questionId: question.id,
-      examId: "practice",
-      examTitle: examTitle,
-      subject: question.subject || "Toán học",
-      section: question.subject || "Luyện tập",
-      text: question.text,
-      options: question.options,
-      type: question.type,
-      correctAnswerId: question.correctAnswerId || "",
-      userAnswerId: selectedAnswerId || "",
-      explanation: question.explanation,
-      imageUrl: question.imageUrl,
-      keyImageUrl: question.keyImageUrl,
-    });
-    setSavedToMistakes(true);
-    setTimeout(() => setSavedToMistakes(false), 2500);
-  };
 
   return (
     <div 
@@ -169,21 +150,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
         {/* Action buttons (Flag + Quick Bookmark) */}
         <div className="flex items-center gap-2">
-          {examMode === "practice" && (
-            <button
-              type="button"
-              onClick={handleSaveToMistakes}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                savedToMistakes
-                  ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                  : "bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-700"
-              }`}
-              title="Lưu câu hỏi này vào Sổ Lỗi Sai để ôn lại"
-            >
-              <BookMarked className="w-3.5 h-3.5" />
-              {savedToMistakes ? "✓ Đã lưu sổ" : "Lưu vào sổ"}
-            </button>
-          )}
+
 
           {!showResult && onToggleFlag && (
             <button
