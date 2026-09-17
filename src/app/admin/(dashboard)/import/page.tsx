@@ -26,7 +26,7 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import { Exam, ExamCategory, Question } from "@/types/exam";
+import { Exam, ExamCategory, Question, Context } from "@/types/exam";
 import { parseExamMarkdown } from "@/lib/markdownParser";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
 import Link from "next/link";
@@ -48,6 +48,7 @@ interface ExamImportData {
   category?: ExamCategory;
   durationMinutes?: number;
   questions: ExtendedImportQuestion[];
+  contexts?: Context[];
 }
 
 interface ImportGroupBlock {
@@ -82,7 +83,12 @@ export default function AdminImportPage() {
   const [editingQuestion, setEditingQuestion] = useState<ExtendedImportQuestion | null>(null);
 
   // Normalizer: Converts raw AI OCR questions into standard web Question objects
-  const normalizeOcrQuestion = (raw: any, index: number, currentExamId: string): ExtendedImportQuestion => {
+  const normalizeOcrQuestion = (
+    raw: any,
+    index: number,
+    currentExamId: string,
+    contextLookup?: Map<string, string>
+  ): ExtendedImportQuestion => {
     const isFillInTheBlank = !raw.options || !Array.isArray(raw.options) || raw.options.length === 0;
 
     const options = isFillInTheBlank
@@ -120,6 +126,29 @@ export default function AdminImportPage() {
     const hasImageMention = content.includes("Images/") || content.includes("Hình minh họa") || content.includes("hình vẽ");
     const needsImage = raw.needs_manual_image ?? (hasImageMention && !raw.imageUrl && !content.includes("/exams/"));
 
+    const rawGroupId = raw.groupId || raw.group_id || undefined;
+    const groupInstruction = raw.groupInstruction || raw.group_instruction || undefined;
+    const groupRange = raw.groupRange || raw.group_range || undefined;
+    const groupOrder = raw.groupOrder || raw.group_order || undefined;
+    const groupTotal = raw.groupTotal || raw.group_total || undefined;
+    const isGroup = Boolean(raw.isGroup ?? raw.is_group ?? (rawGroupId != null));
+
+    let sharedPassage =
+      raw.sharedPassage ||
+      raw.shared_passage ||
+      (raw.contextId && contextLookup ? contextLookup.get(raw.contextId) : undefined) ||
+      undefined;
+
+    if (sharedPassage && sharedPassage.includes("Images/")) {
+      sharedPassage = sharedPassage.replace(/\]\(Images\//g, `](/exams/${currentExamId}/Images/`);
+    }
+
+    // Tự động gán groupId nếu có contextId hoặc có sharedPassage
+    let groupId = rawGroupId;
+    if (!groupId && raw.contextId) {
+      groupId = String(raw.contextId).replace(/^ctx-/, "");
+    }
+
     return {
       id: raw.id ? `q-${raw.id}` : `q-${raw.number || index + 1}`,
       questionNumber: raw.number || raw.questionNumber || index + 1,
@@ -130,13 +159,15 @@ export default function AdminImportPage() {
       explanation,
       needs_manual_image: Boolean(needsImage),
       imageUrl: raw.imageUrl || undefined,
-      groupId: raw.groupId,
-      groupInstruction: raw.groupInstruction,
-      groupRange: raw.groupRange,
-      groupOrder: raw.groupOrder,
-      groupTotal: raw.groupTotal,
-      isGroup: raw.isGroup,
-      sharedPassage: raw.sharedPassage,
+      contextId: raw.contextId || (groupId ? `ctx-${groupId}` : undefined),
+      groupId,
+      groupInstruction,
+      groupRange,
+      groupOrder,
+      groupTotal,
+      isGroup,
+      sharedPassage,
+      subject: raw.subject || undefined,
     };
   };
 
@@ -258,16 +289,50 @@ export default function AdminImportPage() {
         } else {
           // Parse JSON
           const raw = JSON.parse(fileContent);
-          const rawList = Array.isArray(raw) ? raw : raw.questions || [];
+
+          const detectedId = raw.id || raw.exam_id || generatedId;
+          const detectedTitle = raw.title || generatedTitle;
+          const detectedCategory: ExamCategory = raw.category || examCategory;
+          const detectedDuration = raw.durationMinutes || duration;
+
+          setExamId(detectedId);
+          setExamTitle(detectedTitle);
+          if (raw.category) setExamCategory(detectedCategory);
+          if (raw.durationMinutes) setDuration(detectedDuration);
+
+          let rawList: any[] = [];
+          const contextLookup = new Map<string, string>();
+          const existingContexts: Context[] = [];
+
+          if (Array.isArray(raw)) {
+            rawList = raw;
+          } else if (raw.questions && Array.isArray(raw.questions)) {
+            rawList = raw.questions;
+          } else if (raw.sections && Array.isArray(raw.sections)) {
+            for (const s of raw.sections) {
+              if (s.contexts && Array.isArray(s.contexts)) {
+                existingContexts.push(...s.contexts);
+                s.contexts.forEach((c: Context) => {
+                  if (c.id && c.text) contextLookup.set(c.id, c.text);
+                });
+              }
+              if (s.questions && Array.isArray(s.questions)) {
+                rawList.push(...s.questions);
+              }
+            }
+          }
 
           if (rawList.length > 0) {
-            const normalized = rawList.map((q: any, idx: number) => normalizeOcrQuestion(q, idx, baseName));
+            const normalized = rawList.map((q: any, idx: number) =>
+              normalizeOcrQuestion(q, idx, detectedId, contextLookup)
+            );
             setData({
-              id: generatedId,
-              title: generatedTitle,
-              category: examCategory,
-              durationMinutes: duration,
+              id: detectedId,
+              title: detectedTitle,
+              category: detectedCategory,
+              durationMinutes: detectedDuration,
               questions: normalized,
+              contexts: existingContexts.length > 0 ? existingContexts : undefined,
             });
           } else {
             alert("Lỗi: Không tìm thấy danh sách câu hỏi trong file JSON!");
@@ -405,6 +470,32 @@ export default function AdminImportPage() {
       return;
     }
 
+    // 1. Thu thập tất cả các ngữ cảnh / bài đọc hiểu chung từ các câu hỏi chùm
+    const contextsMap = new Map<string, { id: string; text: string; imageUrl?: string }>();
+
+    // Giữ lại contexts có sẵn từ file import nếu có
+    if (data.contexts && Array.isArray(data.contexts)) {
+      data.contexts.forEach((c) => {
+        if (c.id && c.text) contextsMap.set(c.id, c);
+      });
+    }
+
+    // Thu thập từ các câu hỏi có groupId và sharedPassage
+    validQuestions.forEach((q) => {
+      const ctxId = q.groupId ? `ctx-${q.groupId}` : q.contextId;
+      if (ctxId && q.sharedPassage) {
+        if (!contextsMap.has(ctxId)) {
+          contextsMap.set(ctxId, {
+            id: ctxId,
+            text: q.groupInstruction
+              ? `**${q.groupInstruction}**\n\n${q.sharedPassage}`
+              : q.sharedPassage,
+          });
+        }
+      }
+    });
+    const contexts = Array.from(contextsMap.values());
+
     const fullExam: Exam = {
       id: examId.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "-"),
       title: examTitle.trim(),
@@ -417,6 +508,7 @@ export default function AdminImportPage() {
           id: "sec-1",
           title: `Phần thi: ${examTitle}`,
           durationMinutes: duration,
+          contexts: contexts.length > 0 ? contexts : undefined,
           questions: validQuestions.map((q, idx) => ({
             id: q.id || `q-${idx + 1}`,
             questionNumber: idx + 1,
@@ -426,7 +518,8 @@ export default function AdminImportPage() {
             correctAnswerId: q.correctAnswerId,
             explanation: q.explanation,
             imageUrl: q.imageUrl,
-            contextId: q.groupId ? `ctx-${q.groupId}` : undefined,
+            contextId: q.groupId ? `ctx-${q.groupId}` : (q.contextId || undefined),
+            subject: q.subject,
           })),
         },
       ],
@@ -531,18 +624,26 @@ export default function AdminImportPage() {
     const groupMap = new Map<string, ImportGroupBlock>();
 
     for (const q of data.questions) {
-      if (q.groupId) {
-        let existing = groupMap.get(q.groupId);
+      const gId = q.groupId || q.contextId;
+      if (gId) {
+        let existing = groupMap.get(gId);
         if (!existing) {
           existing = {
             type: "group",
-            groupId: q.groupId,
+            groupId: gId,
             groupInstruction: q.groupInstruction,
             sharedPassage: q.sharedPassage,
             questions: [],
           };
-          groupMap.set(q.groupId, existing);
+          groupMap.set(gId, existing);
           blocks.push(existing);
+        } else {
+          if (!existing.sharedPassage && q.sharedPassage) {
+            existing.sharedPassage = q.sharedPassage;
+          }
+          if (!existing.groupInstruction && q.groupInstruction) {
+            existing.groupInstruction = q.groupInstruction;
+          }
         }
         existing.questions.push(q);
       } else {
