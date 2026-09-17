@@ -59,15 +59,28 @@ export function AdminSidebar() {
           Nhập liệu OCR & Kiểm duyệt
         </Link>
 
-        <div className="pt-4 mt-4 border-t border-slate-100">
+        <div className="pt-4 mt-4 border-t border-slate-100 space-y-1">
+          <div className="px-3.5 pb-1 text-[10px] font-black uppercase text-slate-400 tracking-wider">
+            Giao diện học sinh
+          </div>
+
           <Link 
-            href="/exams" 
-            target="_blank" 
-            className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-50 transition-colors"
+            href="/dashboard" 
+            className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
           >
             <span className="flex items-center">
-              <Brain className="w-4 h-4 mr-3 text-blue-600" />
-              Xem cổng học sinh
+              <LayoutDashboard className="w-4 h-4 mr-3 text-blue-600" />
+              Dashboard Học Sinh
+            </span>
+          </Link>
+
+          <Link 
+            href="/exams" 
+            className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:bg-slate-50 transition-colors"
+          >
+            <span className="flex items-center">
+              <Brain className="w-4 h-4 mr-3 text-emerald-600" />
+              Kho Đề Luyện Thi
             </span>
             <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
           </Link>

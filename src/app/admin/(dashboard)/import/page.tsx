@@ -26,7 +26,6 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import "katex/dist/katex.min.css";
 import { Exam, ExamCategory, Question } from "@/types/exam";
 import { parseExamMarkdown } from "@/lib/markdownParser";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
@@ -90,9 +89,14 @@ export default function AdminImportPage() {
       ? undefined
       : raw.options.map((opt: any, oIdx: number) => {
           const key = opt.key || opt.id || String.fromCharCode(65 + oIdx);
+          let optImg = opt.imageUrl || opt.image || undefined;
+          if (optImg && optImg.includes("Images/") && !optImg.startsWith("/exams/")) {
+            optImg = optImg.replace(/^Images\//, `/exams/${currentExamId}/Images/`);
+          }
           return {
             id: `opt-${key.trim()}`,
             text: opt.text || opt.content || "",
+            imageUrl: optImg,
           };
         });
 
@@ -861,9 +865,17 @@ export default function AdminImportPage() {
                                       <div className={`prose prose-xs max-w-none font-sans flex-1 ${
                                         isCorrect ? "text-emerald-950 font-bold" : "text-slate-700"
                                       }`}>
-                                        <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                          {opt.text}
-                                        </ReactMarkdown>
+                                        {opt.text && (
+                                          <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
+                                            {opt.text}
+                                          </ReactMarkdown>
+                                        )}
+                                        {opt.imageUrl && (
+                                          <div className="mt-1 p-1 bg-white border border-slate-200 rounded-lg inline-block">
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img src={opt.imageUrl} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-24 rounded object-contain" />
+                                          </div>
+                                        )}
                                       </div>
                                       {isCorrect && (
                                         <Check className="w-4 h-4 text-emerald-600 shrink-0 ml-auto" />
@@ -989,9 +1001,17 @@ export default function AdminImportPage() {
                             <div className={`prose prose-xs sm:prose-sm max-w-none font-sans flex-1 ${
                               isCorrect ? "text-emerald-950 font-bold" : "text-slate-700"
                             }`}>
-                              <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                {opt.text}
-                              </ReactMarkdown>
+                              {opt.text && (
+                                <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
+                                  {opt.text}
+                                </ReactMarkdown>
+                              )}
+                              {opt.imageUrl && (
+                                <div className="mt-1 p-1 bg-white border border-slate-200 rounded-lg inline-block">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img src={opt.imageUrl} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-24 rounded object-contain" />
+                                </div>
+                              )}
                             </div>
                             {isCorrect && (
                               <Check className="w-5 h-5 text-emerald-600 shrink-0 ml-auto" />

@@ -38,11 +38,6 @@ export default function RootLayout({
     >
       <head>
         <meta name="google" content="notranslate" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css"
-          crossOrigin="anonymous"
-        />
 
         <Script
           id="bis-skin-cleaner"

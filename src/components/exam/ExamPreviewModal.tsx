@@ -25,7 +25,7 @@ import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
-import "katex/dist/katex.min.css";
+import rehypeRaw from "rehype-raw";
 import { preprocessLatex } from "@/lib/latexHelper";
 
 interface ExamPreviewModalProps {
@@ -247,7 +247,7 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
                       <div className="prose prose-slate max-w-none text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
                         <ReactMarkdown
                           remarkPlugins={[remarkMath, remarkGfm]}
-                          rehypePlugins={[rehypeKatex]}
+                          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                         >
                           {processedText}
                         </ReactMarkdown>
@@ -285,12 +285,20 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
                                   {optionLabel}
                                 </span>
                                 <div className="flex-1 pt-0.5 leading-snug">
-                                  <ReactMarkdown
-                                    remarkPlugins={[remarkMath, remarkGfm]}
-                                    rehypePlugins={[rehypeKatex]}
-                                  >
-                                    {preprocessLatex(opt.text)}
-                                  </ReactMarkdown>
+                                  {opt.text && (
+                                    <ReactMarkdown
+                                      remarkPlugins={[remarkMath, remarkGfm]}
+                                      rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                                    >
+                                      {preprocessLatex(opt.text)}
+                                    </ReactMarkdown>
+                                  )}
+                                  {opt.imageUrl && (
+                                    <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img src={opt.imageUrl} alt={`Ảnh ${optionLabel}`} className="max-h-28 rounded object-contain" />
+                                    </div>
+                                  )}
                                 </div>
                               </div>
                             );
@@ -326,7 +334,7 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
                               <div className="prose prose-blue max-w-none leading-relaxed">
                                 <ReactMarkdown
                                   remarkPlugins={[remarkMath, remarkGfm]}
-                                  rehypePlugins={[rehypeKatex]}
+                                  rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                                 >
                                   {processedExplanation}
                                 </ReactMarkdown>

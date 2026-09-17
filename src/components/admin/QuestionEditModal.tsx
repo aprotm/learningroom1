@@ -2,13 +2,13 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { BankQuestion, BankSection } from "@/types/questionBank";
+import { Option } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import "katex/dist/katex.min.css";
 import {
   X,
   Save,
@@ -56,7 +56,7 @@ export function QuestionEditModal({
   const [sharedPassage, setSharedPassage] = useState(
     question.sharedPassage || ""
   );
-  const [options, setOptions] = useState<Array<{ id: string; text: string }>>(
+  const [options, setOptions] = useState<Option[]>(
     question.options && question.options.length > 0
       ? question.options
       : [
@@ -585,15 +585,36 @@ export function QuestionEditModal({
                             {isCorrect ? <CheckCircle2 className="w-5 h-5" /> : letter}
                           </button>
 
-                          <input
-                            type="text"
-                            value={opt.text}
-                            onChange={(e) =>
-                              handleOptionTextChange(opt.id, e.target.value)
-                            }
-                            placeholder={`Nội dung phương án ${letter}...`}
-                            className="w-full p-2 bg-transparent text-sm sm:text-base text-slate-900 focus:outline-none font-medium"
-                          />
+                          <div className="flex-1 min-w-0">
+                            <input
+                              type="text"
+                              value={opt.text}
+                              onChange={(e) =>
+                                handleOptionTextChange(opt.id, e.target.value)
+                              }
+                              placeholder={`Nội dung phương án ${letter}...`}
+                              className="w-full p-2 bg-transparent text-sm sm:text-base text-slate-900 focus:outline-none font-medium"
+                            />
+                            {opt.imageUrl && (
+                              <div className="mt-1 flex items-center gap-2 p-1 bg-white border border-slate-200 rounded-lg">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={opt.imageUrl} alt="" className="h-10 w-auto rounded object-contain" />
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setOptions((prev) =>
+                                      prev.map((o) =>
+                                        o.id === opt.id ? { ...o, imageUrl: undefined } : o
+                                      )
+                                    )
+                                  }
+                                  className="text-xs text-rose-600 hover:underline"
+                                >
+                                  Xóa ảnh
+                                </button>
+                              </div>
+                            )}
+                          </div>
 
                           {isCorrect && (
                             <span className="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full shrink-0">

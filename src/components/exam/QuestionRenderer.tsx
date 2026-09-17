@@ -6,7 +6,6 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import "katex/dist/katex.min.css";
 import { Question } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
 import { Flag, Check, X, HelpCircle, ZoomIn, Sparkles } from "lucide-react";
@@ -258,12 +257,24 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
                 {/* Option Content */}
                 <div className={`prose prose-slate max-w-none text-slate-900 font-medium flex-1 ${fontClass.optionText}`}>
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm, remarkMath]}
-                    rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                  >
-                    {preprocessLatex(option.text)}
-                  </ReactMarkdown>
+                  {option.text && (
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm, remarkMath]}
+                      rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                    >
+                      {preprocessLatex(option.text)}
+                    </ReactMarkdown>
+                  )}
+                  {option.imageUrl && (
+                    <div className="mt-2 inline-block max-w-xs p-1.5 bg-white border border-slate-200 rounded-xl">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={option.imageUrl}
+                        alt={`Hình minh họa đáp án ${optionLabel}`}
+                        className="max-h-40 w-auto rounded-lg object-contain"
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             );

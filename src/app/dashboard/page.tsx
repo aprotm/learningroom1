@@ -16,10 +16,6 @@ export default async function StudentDashboardPage() {
     redirect("/auth/login?from=/dashboard");
   }
 
-  // If Admin visits dashboard, redirect to Admin panel
-  if (session.role === "admin") {
-    redirect("/admin/exams");
-  }
 
   const [stats, attempts, leaderboard, availableExams] = await Promise.all([
     db.attempts.getUserStats(session.userId),

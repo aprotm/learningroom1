@@ -87,38 +87,133 @@
 }
 
 /* ==========================================================================
-   TỐI ƯU HIỂN THỊ CÔNG THỨC TOÁN KATEX CHUẨN ĐỒ HỌA VIỆT NAM
-   Bảo tồn 100% tỷ lệ font metrics KaTeX, cân đối kích thước hài hòa với text,
-   loại bỏ margin thừa của thẻ p trong Markdown và chống đè chữ/lệch dòng.
+   TỐI ƯU HIỂN THỊ CÔNG THỨC TOÁN KATEX (Pinned v0.16.47)
+   Bảo tồn font metrics KaTeX, ẩn MathML triệt để chống vẽ đè,
+   giữ containment và bảo đảm tính tương thích với Tailwind v4.
    ========================================================================== */
 .katex {
-  font-size: 1.0em;
-  text-rendering: auto;
-  line-height: normal;
-  white-space: normal;
+  font-size: 1.25em;
+  color: #0f172a;
   text-indent: 0;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: subpixel-antialiased;
+  -moz-osx-font-smoothing: auto;
+  direction: ltr;
 }
 
-.katex .katex-html {
-  font-size: inherit;
+/* Đảm bảo glyph toán học có độ sắc nét, ink-density rõ ràng trên màn hình Windows / LCD */
+.katex .mord,
+.katex .mop,
+.katex .mrel,
+.katex .mbin,
+.katex .mopen,
+.katex .mclose,
+.katex .mpunct,
+.katex .accent {
+  -webkit-text-stroke: 0.15px currentColor;
 }
 
+/* Làm đậm rõ đường gạch phân số và căn thức, tránh bị mờ nhạt */
+.katex .mfrac .frac-line,
+.katex .katex-overline .overline-line,
+.katex .sqrt-line {
+  min-height: 1.25px !important;
+}
+
+.dark .katex {
+  color: #f8fafc;
+}
+
+/* Đảm bảo MathML luôn được ẩn hoàn toàn để tránh native MathML render đè lên KaTeX HTML */
+.katex .katex-mathml {
+  position: absolute !important; /* TODO: remove after reset refactor */
+  clip: rect(1px, 1px, 1px, 1px) !important; /* TODO: remove after reset refactor */
+  clip-path: inset(50%) !important; /* TODO: remove after reset refactor */
+  padding: 0 !important; /* TODO: remove after reset refactor */
+  border: 0 !important; /* TODO: remove after reset refactor */
+  height: 1px !important; /* TODO: remove after reset refactor */
+  width: 1px !important; /* TODO: remove after reset refactor */
+  overflow: hidden !important; /* TODO: remove after reset refactor */
+}
+
+/* KaTeX v0.16.x layout elements */
+.katex .strut {
+  display: inline-block;
+}
+
+.katex .vlist-t {
+  display: inline-table;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.katex .vlist-r {
+  display: table-row;
+}
+
+.katex .vlist {
+  display: table-cell;
+  vertical-align: bottom;
+  position: relative;
+}
+
+.katex .vlist > span {
+  display: block;
+  height: 0;
+  position: relative;
+}
+
+.katex .vlist > span > span {
+  display: inline-block;
+}
+
+.katex .vlist > span > .pstrut {
+  overflow: hidden;
+  width: 0;
+  display: inline-block;
+}
+
+.katex .mfrac .frac-line {
+  display: inline-block;
+  width: 100%;
+  border-bottom-style: solid;
+  min-height: 1px;
+}
+
+.katex .msupsub {
+  text-align: left;
+}
+
+/* Containment và scroll ngang cho công thức dài, chống tràn màn hình */
 .katex-display {
-  margin: 0.6rem 0 !important;
+  display: block;
+  margin: 0.75rem 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
   text-align: center;
 }
 
+.katex-display > .katex {
+  display: inline-block;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+
 /* Đảm bảo KaTeX display không bị Tailwind Typography kéo giãn margin */
 .prose .katex-display {
-  margin-top: 0.5em;
-  margin-bottom: 0.5em;
+  margin-top: 0.6em;
+  margin-bottom: 0.6em;
 }
 
 .prose .katex {
   font-weight: normal;
+}
+
+/* Đảm bảo khoảng cách dòng thoáng, tránh va chạm các chỉ số mũ / tích phân */
+.prose {
+  line-height: 1.7;
 }
 
 /* Loại bỏ margin thừa của thẻ p trong ReactMarkdown để ô đáp án không bị kéo giãn */

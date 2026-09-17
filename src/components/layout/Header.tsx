@@ -7,60 +7,74 @@ import {
   UserPlus, 
   ShieldCheck, 
   LayoutDashboard,
-  LogOut
+  LogOut,
+  Sparkles,
+  BookOpen,
+  Compass
 } from "lucide-react";
 
 export async function Header() {
   const session = await getCurrentSession();
 
   return (
-    <header className="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-all">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
-            <GraduationCap className="w-6 h-6" />
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-sm shadow-blue-500/20 group-hover:scale-105 group-hover:shadow-md group-hover:shadow-blue-500/30 transition-all">
+            <GraduationCap className="w-5 h-5 transition-transform group-hover:-rotate-6" />
           </div>
-          <div>
-            <span className="text-base font-black text-slate-900 tracking-tight block leading-tight">
-              HSA Master
-            </span>
-            <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider block">
-              Luyện Thi ĐGNL ĐHQGHN
+          <div className="flex flex-col">
+            <div className="flex items-center gap-1.5">
+              <span className="text-base font-black text-slate-900 tracking-tight leading-tight group-hover:text-blue-600 transition-colors">
+                HSA Master
+              </span>
+              <span className="px-1.5 py-0.5 text-[10px] font-extrabold rounded-md bg-blue-50 text-blue-700 border border-blue-200/60 leading-none">
+                2025-2026
+              </span>
+            </div>
+            <span className="text-[10px] font-semibold text-slate-500 tracking-wide block">
+              Khảo thí ĐGNL ĐHQGHN
             </span>
           </div>
         </Link>
 
         {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1.5">
+        <nav className="hidden md:flex items-center gap-1">
           <Link
             href="/"
-            className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/80 transition-colors"
+            className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/70 transition-colors flex items-center gap-1.5"
           >
+            <Sparkles className="w-3.5 h-3.5 text-blue-500" />
             Trang Chủ
           </Link>
+          
           <Link
             href="/exams"
-            className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/80 transition-colors"
+            className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/70 transition-colors flex items-center gap-1.5"
           >
-            Ngân Hàng Đề Thi
+            <BookOpen className="w-3.5 h-3.5 text-indigo-500" />
+            Ngân Hàng Đề
           </Link>
 
-          {session && session.role === "student" && (
+          {session && (
             <Link
               href="/dashboard"
-              className="px-3.5 py-2 rounded-xl text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/60 transition-colors flex items-center gap-1.5 ml-1"
             >
-              <LayoutDashboard className="w-3.5 h-3.5" /> Dashboard Thí Sinh
+              <LayoutDashboard className="w-3.5 h-3.5 text-blue-600" />
+              <span>Dashboard Học Sinh</span>
             </Link>
           )}
+
           {session && session.role === "admin" && (
             <Link
               href="/admin/exams"
-              className="px-3.5 py-2 rounded-xl text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold text-purple-700 bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200/60 transition-colors flex items-center gap-1.5 ml-1"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-purple-600" /> Quản Trị Hệ Thống
+              <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
+              <span>Quản Trị Hệ Thống</span>
             </Link>
           )}
         </nav>
@@ -68,35 +82,51 @@ export async function Header() {
         {/* User / Authentication Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
           {session ? (
-            <div className="flex items-center gap-2 sm:gap-3">
-              {/* User badge */}
+            <div className="flex items-center gap-2">
+              {/* Profile Pill & Role Switcher */}
               <Link
                 href={session.role === "admin" ? "/admin/exams" : "/dashboard"}
-                className="flex items-center gap-2 p-1.5 sm:pr-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 transition-colors"
+                className="flex items-center gap-2.5 p-1.5 pr-3 rounded-xl bg-slate-100/80 hover:bg-slate-200/70 border border-slate-200/60 transition-all group"
+                title={session.role === "admin" ? "Quản trị viên - Bấm để vào Cổng Quản trị" : "Học sinh - Bấm để vào Dashboard"}
               >
-                <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs text-white shadow-xs ${
-                  session.role === "admin" ? "bg-purple-600" : "bg-blue-600"
+                <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs text-white shadow-xs transition-transform group-hover:scale-105 ${
+                  session.role === "admin" 
+                    ? "bg-gradient-to-tr from-purple-600 to-indigo-600 shadow-purple-500/20" 
+                    : "bg-gradient-to-tr from-blue-600 to-sky-500 shadow-blue-500/20"
                 }`}>
                   {session.fullName.charAt(0).toUpperCase()}
                 </div>
-                <div className="hidden sm:block text-left">
-                  <span className="text-xs font-bold text-slate-900 block leading-tight truncate max-w-[120px]">
+                <div className="text-left hidden sm:block">
+                  <div className="text-xs font-bold text-slate-800 leading-tight truncate max-w-[120px]">
                     {session.fullName}
-                  </span>
-                  <span className={`text-[9px] font-extrabold uppercase tracking-wider block ${
+                  </div>
+                  <div className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 ${
                     session.role === "admin" ? "text-purple-600" : "text-blue-600"
                   }`}>
-                    {session.role === "admin" ? "Quản trị viên" : "Thí sinh"}
-                  </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-current inline-block" />
+                    {session.role === "admin" ? "Admin" : "Học Sinh"}
+                  </div>
                 </div>
               </Link>
+
+              {/* Quick Switch to Dashboard if Admin */}
+              {session.role === "admin" && (
+                <Link
+                  href="/dashboard"
+                  className="hidden xl:flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-colors"
+                  title="Chuyển sang giao diện Học Sinh"
+                >
+                  <Compass className="w-3.5 h-3.5 text-blue-600" />
+                  Giao diện HS
+                </Link>
+              )}
 
               {/* Logout Form */}
               <form action={logout}>
                 <button
                   type="submit"
-                  className="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-xs font-bold text-slate-600 transition-colors flex items-center gap-1.5 cursor-pointer"
-                  title="Đăng xuất"
+                  className="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100/80 hover:bg-rose-50 hover:text-rose-600 text-xs font-bold text-slate-600 border border-slate-200/60 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  title="Đăng xuất khỏi tài khoản"
                 >
                   <LogOut className="w-4 h-4" />
                   <span className="hidden md:inline">Thoát</span>
@@ -107,15 +137,17 @@ export async function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href="/auth/login"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100 transition-colors"
               >
-                <LogIn className="w-4 h-4" /> Đăng Nhập
+                <LogIn className="w-4 h-4" />
+                <span>Đăng Nhập</span>
               </Link>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-xs hover:shadow transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm shadow-blue-600/20 hover:shadow-md hover:shadow-blue-600/30 transition-all"
               >
-                <UserPlus className="w-4 h-4" /> Đăng Ký
+                <UserPlus className="w-4 h-4" />
+                <span>Đăng Ký</span>
               </Link>
             </div>
           )}

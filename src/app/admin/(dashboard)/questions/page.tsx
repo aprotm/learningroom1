@@ -13,7 +13,6 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import "katex/dist/katex.min.css";
 import { 
   HelpCircle, 
   Search, 
@@ -886,12 +885,20 @@ export default function AdminQuestionsPage() {
                                       {String.fromCharCode(65 + oIdx)}
                                     </span>
                                     <div className="prose prose-sm max-w-none flex-1">
-                                      <ReactMarkdown
-                                        remarkPlugins={[remarkGfm, remarkMath]}
-                                        rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                                      >
-                                        {preprocessLatex(opt.text)}
-                                      </ReactMarkdown>
+                                      {opt.text && (
+                                        <ReactMarkdown
+                                          remarkPlugins={[remarkGfm, remarkMath]}
+                                          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                                        >
+                                          {preprocessLatex(opt.text)}
+                                        </ReactMarkdown>
+                                      )}
+                                      {opt.imageUrl && (
+                                        <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
+                                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                                          <img src={opt.imageUrl} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
+                                        </div>
+                                      )}
                                     </div>
                                     {isCorrect && (
                                       <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 ml-auto" />
@@ -1087,12 +1094,20 @@ export default function AdminQuestionsPage() {
                               {String.fromCharCode(65 + oIdx)}
                             </span>
                             <div className="prose prose-sm max-w-none flex-1 font-sans">
-                              <ReactMarkdown
-                                remarkPlugins={[remarkGfm, remarkMath]}
-                                rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                              >
-                                {preprocessLatex(opt.text)}
-                              </ReactMarkdown>
+                              {opt.text && (
+                                <ReactMarkdown
+                                  remarkPlugins={[remarkGfm, remarkMath]}
+                                  rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                                >
+                                  {preprocessLatex(opt.text)}
+                                </ReactMarkdown>
+                              )}
+                              {opt.imageUrl && (
+                                <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img src={opt.imageUrl} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
+                                </div>
+                              )}
                             </div>
                             {isCorrect && (
                               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 ml-auto" />

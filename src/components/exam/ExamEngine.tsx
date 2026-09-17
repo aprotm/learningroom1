@@ -15,7 +15,6 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import "katex/dist/katex.min.css";
 import { 
   Send, 
   ChevronRight, 
@@ -41,7 +40,8 @@ import {
   LayoutList,
   Square,
   Zap,
-  BookMarked
+  BookMarked,
+  ShieldCheck
 } from "lucide-react";
 import Link from "next/link";
 
@@ -603,10 +603,21 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
               <Link
                 href="/exams"
                 className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 transition-colors shrink-0"
-                title="Rời khỏi phòng thi"
+                title="Rời khỏi phòng thi về trang danh sách đề"
               >
                 <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </Link>
+
+              {isAdmin && (
+                <Link
+                  href="/admin/exams"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-100 dark:bg-purple-950/80 hover:bg-purple-200 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-xs font-black transition-all shrink-0"
+                  title="Chuyển nhanh về Cổng Quản trị"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
+                  <span>Admin Portal</span>
+                </Link>
+              )}
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">

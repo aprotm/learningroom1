@@ -32,11 +32,19 @@ export function preprocessLatex(content: string): string {
   // 3. Chuẩn hóa ký hiệu Tổ hợp / Chỉnh hợp theo quy chuẩn Toán học Việt Nam
   text = text.replace(
     /\b([cC])_(\d+|\{[^}]+\})\^(\d+|\{[^}]+\})\b/g,
-    (_m, _c, n, k) => `\\mathrm{C}_{${n}}^{${k}}`
+    (_m, _c, n, k) => {
+      const cleanN = n.startsWith("{") && n.endsWith("}") ? n.slice(1, -1) : n;
+      const cleanK = k.startsWith("{") && k.endsWith("}") ? k.slice(1, -1) : k;
+      return `\\mathrm{C}_{${cleanN}}^{${cleanK}}`;
+    }
   );
   text = text.replace(
     /\b([aA])_(\d+|\{[^}]+\})\^(\d+|\{[^}]+\})\b/g,
-    (_m, _a, n, k) => `\\mathrm{A}_{${n}}^{${k}}`
+    (_m, _a, n, k) => {
+      const cleanN = n.startsWith("{") && n.endsWith("}") ? n.slice(1, -1) : n;
+      const cleanK = k.startsWith("{") && k.endsWith("}") ? k.slice(1, -1) : k;
+      return `\\mathrm{A}_{${cleanN}}^{${cleanK}}`;
+    }
   );
 
   // 4. Xử lý môi trường \begin{cases} / \begin{bmatrix}
@@ -69,6 +77,18 @@ export function preprocessLatex(content: string): string {
   // Tránh dính chữ gây lỗi hiển thị hoặc chèn ép ký hiệu
   text = text.replace(/([a-zA-Z0-9à-ỹÀ-Ỹ])(\$[^$\n]+\$)/g, "$1 $2");
   text = text.replace(/(\$[^$\n]+\$)([a-zA-Z0-9à-ỹÀ-Ỹ])/g, "$1 $2");
+
+  // 7. Tự động bọc $...$ cho đáp án hoặc biểu thức toán đơn lẻ chưa có delimiter
+  const trimmed = text.trim();
+  if (
+    !trimmed.includes("$") &&
+    !/[à-ỹÀ-Ỹ]/.test(trimmed) &&
+    /(\\frac|\\sqrt|\\int|\\sum|\\prod|\\log|\\ln|\\sin|\\cos|\\tan|\\cot|\\lim|\\alpha|\\beta|\\gamma|\\delta|\\theta|\\pi|\\lambda|\\mu|\\omega|\\Delta|\\Omega|\\infty|\\partial|\\le|\\ge|\\ne|\\approx|\\pm|\\mp|\\times|\\cdot|\\in|\\notin|\\subset|\\cup|\\cap|\\vec|\\rightarrow|\\leftarrow|\\Rightarrow|\\Leftarrow|\\Leftrightarrow|\^|\_\{)/.test(
+      trimmed
+    )
+  ) {
+    text = `$${trimmed}$`;
+  }
 
   return text;
 }

@@ -6,7 +6,6 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import "katex/dist/katex.min.css";
 import { Context } from "@/types/exam";
 import { BookOpen } from "lucide-react";
 

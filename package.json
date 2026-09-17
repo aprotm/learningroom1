@@ -18,7 +18,7 @@
     "firebase-admin": "^14.3.0",
     "framer-motion": "^13.0.0",
     "jose": "^6.2.9",
-    "katex": "^0.18.1",
+    "katex": "0.16.47",
     "lucide-react": "^1.30.0",
     "next": "16.3.0",
     "react": "19.2.8",
@@ -46,5 +46,8 @@
     "eslint-config-next": "16.3.0",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "katex": "0.16.47"
   }
 }
