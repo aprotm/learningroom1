@@ -89,7 +89,7 @@ export function ExamCard({ exam }: ExamCardProps) {
 
   return (
     <>
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-blue-300 transition-all duration-200 flex flex-col justify-between overflow-hidden group">
+      <div className="bento-card bg-white flex flex-col justify-between overflow-hidden group">
         
         {/* ===== TẦNG 1: BANNER COVER ===== */}
         <div className={`relative h-40 bg-gradient-to-br ${categoryConfig.gradient} p-5 flex flex-col justify-between text-white overflow-hidden`}>
@@ -143,7 +143,7 @@ export function ExamCard({ exam }: ExamCardProps) {
 
             <Link
               href={`/exam/${exam.id}`}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow-md flex items-center gap-1.5 transition-transform group-hover:scale-105"
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-black shadow-md flex items-center gap-1.5 transition-transform group-hover:scale-105"
             >
               <Zap className="w-4 h-4" />
               <span>Vào thi ngay</span>
@@ -212,7 +212,7 @@ export function ExamCard({ exam }: ExamCardProps) {
 
           <Link
             href={`/exam/${exam.id}`}
-            className="flex-1 py-3 px-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-black text-xs sm:text-sm text-center transition-all shadow-xs hover:shadow-md flex items-center justify-center gap-2 group/btn"
+            className="flex-1 py-3 px-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] text-white font-black text-xs sm:text-sm text-center transition-all shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 flex items-center justify-center gap-2 group/btn"
           >
             <span>Bắt đầu làm bài</span>
             <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />

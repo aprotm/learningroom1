@@ -44,7 +44,7 @@ export async function Header() {
         <nav className="hidden md:flex items-center gap-1">
           <Link
             href="/"
-            className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/70 transition-colors flex items-center gap-1.5"
+            className="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/70 transition-colors flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5 text-blue-500" />
             Trang Chủ
@@ -52,29 +52,38 @@ export async function Header() {
           
           <Link
             href="/exams"
-            className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/70 transition-colors flex items-center gap-1.5"
+            className="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/70 transition-colors flex items-center gap-1.5"
           >
             <BookOpen className="w-3.5 h-3.5 text-indigo-500" />
             Ngân Hàng Đề
           </Link>
 
+          <Link
+            href="/mistakes"
+            className="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-amber-600 hover:bg-amber-50/60 transition-colors flex items-center gap-1.5"
+          >
+            <span className="text-amber-500 font-black">🔥</span>
+            <span>Sổ Lỗi Sai</span>
+            <span className="px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 text-[9px] font-black tracking-tight">AI</span>
+          </Link>
+
           {session && (
             <Link
               href="/dashboard"
-              className="px-3.5 py-2 rounded-xl text-xs font-bold text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/60 transition-colors flex items-center gap-1.5 ml-1"
+              className="px-3 py-2 rounded-xl text-xs font-bold text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/60 transition-colors flex items-center gap-1.5 ml-1"
             >
               <LayoutDashboard className="w-3.5 h-3.5 text-blue-600" />
-              <span>Dashboard Học Sinh</span>
+              <span>Dashboard</span>
             </Link>
           )}
 
           {session && session.role === "admin" && (
             <Link
               href="/admin/exams"
-              className="px-3.5 py-2 rounded-xl text-xs font-bold text-purple-700 bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200/60 transition-colors flex items-center gap-1.5 ml-1"
+              className="px-3 py-2 rounded-xl text-xs font-bold text-purple-700 bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200/60 transition-colors flex items-center gap-1.5 ml-1"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
-              <span>Quản Trị Hệ Thống</span>
+              <span>Quản Trị</span>
             </Link>
           )}
         </nav>

@@ -61,6 +61,54 @@ export function StudentDashboardView({
   const targetScore = 110;
   const progressToTarget = Math.min(100, Math.round((stats.highestScore / targetScore) * 100));
 
+  // Gen-Z Rank Tier System based on highest score
+  const tierInfo = useMemo(() => {
+    const score = stats.highestScore;
+    if (score >= 125) {
+      return {
+        title: "Thủ Khoa Triển Vọng",
+        badge: "👑 Rank SSS",
+        chipClass: "bg-amber-400 text-slate-950 border-amber-300 font-black",
+        desc: "Nguyện vọng 1 an toàn mọi ngành HOT nhất ĐHQGHN, FTU, Bách Khoa!",
+        nextTier: null,
+      };
+    }
+    if (score >= 110) {
+      return {
+        title: "Siêu Đẳng 110+ HSA",
+        badge: "⚡ Rank S",
+        chipClass: "bg-purple-500 text-white border-purple-400/50 font-black",
+        desc: "Cửa vào rộng mở các trường đại học Top đầu cả nước.",
+        nextTier: "125+ (Thủ Khoa Triển Vọng)",
+      };
+    }
+    if (score >= 90) {
+      return {
+        title: "Cao Thủ Bứt Phá",
+        badge: "🔥 Rank A",
+        chipClass: "bg-blue-500 text-white border-blue-400/50 font-black",
+        desc: "Top 25% thí sinh điểm cao toàn quốc. Tăng tốc thêm 1 nhịp là chạm 110+!",
+        nextTier: "110+ (Siêu Đẳng HSA)",
+      };
+    }
+    if (score >= 70) {
+      return {
+        title: "Chiến Binh Vượt Rào",
+        badge: "⚔️ Rank B",
+        chipClass: "bg-emerald-500 text-white border-emerald-400/50 font-black",
+        desc: "Vững kiến thức nền. Hãy luyện đề chùm ngữ liệu để tăng điểm nhanh!",
+        nextTier: "90+ (Cao Thủ Bứt Phá)",
+      };
+    }
+    return {
+      title: "Tân Binh Khởi Động",
+      badge: "🌱 Rank C",
+      chipClass: "bg-slate-700 text-slate-200 border-slate-600 font-bold",
+      desc: "Làm quen với cấu trúc 150 câu 195 phút. Hãy luyện Sprint 15p mỗi ngày!",
+      nextTier: "70+ (Chiến Binh Vượt Rào)",
+    };
+  }, [stats.highestScore]);
+
   const formatDuration = (sec: number) => {
     const mins = Math.floor(sec / 60);
     const hours = Math.floor(mins / 60);
@@ -161,8 +209,10 @@ export function StudentDashboardView({
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
                   {session.fullName}
                 </h1>
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-[10px] font-black uppercase tracking-wider text-blue-200">
-                  Thí Sinh HSA 2026
+                <span className={`px-2.5 py-0.5 rounded-full border text-[11px] shadow-2xs flex items-center gap-1 ${tierInfo.chipClass}`}>
+                  <span>{tierInfo.badge}</span>
+                  <span>•</span>
+                  <span>{tierInfo.title}</span>
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-[10px] font-bold text-amber-300 flex items-center gap-1">
                   <Flame className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> Ôn luyện tích cực
@@ -174,8 +224,8 @@ export function StudentDashboardView({
               </p>
               
               <div className="text-xs text-blue-200 flex items-center gap-1.5 pt-0.5">
-                <Target className="w-3.5 h-3.5 text-blue-400" />
-                <span>Kỳ thi mục tiêu: <strong>ĐGNL ĐHQGHN (HSA)</strong></span>
+                <Target className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                <span className="truncate">{tierInfo.desc}</span>
               </div>
             </div>
           </div>

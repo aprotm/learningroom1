@@ -169,6 +169,42 @@ export async function POST(req: NextRequest) {
           },
         ],
       };
+    } else if (mode === "sprint-15" || mode === "quick-sprint") {
+      config = {
+        id: `hsa-sprint-${randomSuffix}`,
+        title: `Sprint 15 Phút: Luyện Phản Xạ Nhanh HSA #${randomSuffix}`,
+        category: "full",
+        durationMinutes: 15,
+        maxGroupsPerSection: 1,
+        sections: [
+          {
+            id: "sec-1",
+            title: "Sprint 15 Câu Tăng Tốc",
+            sectionType: "quantitative",
+            count: 15,
+            durationMinutes: 15,
+            maxGroups: 1,
+          },
+        ],
+      };
+    } else if (mode === "group-passage") {
+      config = {
+        id: `hsa-passage-${randomSuffix}`,
+        title: `Chuyên Đề Chùm Ngữ Liệu & Đọc Hiểu HSA #${randomSuffix}`,
+        category: "qualitative",
+        durationMinutes: 30,
+        maxGroupsPerSection: 3,
+        sections: [
+          {
+            id: "sec-1",
+            title: "Đọc Hiểu Văn Bản & Phân Tích Chùm",
+            sectionType: "qualitative",
+            count: 20,
+            durationMinutes: 30,
+            maxGroups: 3,
+          },
+        ],
+      };
     } else {
       config = {
         id: `hsa-sci-${randomSuffix}`,
