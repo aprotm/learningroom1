@@ -15,17 +15,17 @@ export async function POST(req: NextRequest) {
       id: drill.id,
       title: drill.title,
       description: `Phiên luyện tập trọng tâm chẩn đoán kỹ năng năng lực HSA. Số câu: ${drill.questions.length}`,
-      category: "standard",
+      category: "quantitative",
       durationMinutes: Math.max(15, drill.questions.length * 2), // 2 mins per question
       totalQuestions: drill.questions.length,
       sections: [
         {
           id: "sec-targeted-quant",
           title: "Tư duy định lượng (Trọng tâm)",
+          durationMinutes: Math.max(15, drill.questions.length * 2),
           questions: drill.questions.map((q, idx) => ({
             id: q.id,
-            sectionId: "sec-targeted-quant",
-            order: idx + 1,
+            questionNumber: idx + 1,
             text: q.text,
             options: q.options,
             correctAnswerId: q.correctAnswerId,
@@ -33,7 +33,6 @@ export async function POST(req: NextRequest) {
             imageUrl: q.imageUrl,
             keyImageUrl: q.keyImageUrl,
             subject: q.subject,
-            topic: q.topic,
             type: q.type,
           })),
         },

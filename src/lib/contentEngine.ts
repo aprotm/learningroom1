@@ -3,7 +3,8 @@
  * Parametric question generation, mathematical solvers, distractor engineering, and auto-validation.
  */
 import { QuestionBlueprint, GeneratedQuestionResult } from "@/types/blueprint";
-import { BankQuestion, Option } from "@/types/questionBank";
+import { BankQuestion } from "@/types/questionBank";
+import { Option } from "@/types/exam";
 import { calculateQualityScore } from "./questionHealthService";
 
 /**
