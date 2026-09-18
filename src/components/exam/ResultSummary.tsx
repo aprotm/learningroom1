@@ -25,6 +25,7 @@ import {
 
 import Link from "next/link";
 import { SubmitExamResult } from "@/actions/exam";
+import { diagnosticService, DiagnosticReport } from "@/lib/diagnosticService";
 
 interface ResultSummaryProps {
   exam: Exam;
@@ -183,6 +184,22 @@ export function ResultSummary({
       }
     ];
   }, [exam, overall, sectionStats, timeUsedSeconds, answers, serverResult]);
+
+  // Diagnostic analysis of mistakes (Phase 4)
+  const diagnosticReport: DiagnosticReport | null = useMemo(() => {
+    if (serverResult?.wrongQuestions && serverResult.wrongQuestions.length > 0) {
+      return diagnosticService.analyzeMistakes(
+        serverResult.wrongQuestions.map((wq) => ({
+          id: wq.questionId,
+          text: wq.text,
+          subject: wq.subject,
+          userAnswerId: wq.selectedAnswerId,
+          correctAnswerId: wq.correctAnswerId,
+        }))
+      );
+    }
+    return null;
+  }, [serverResult]);
 
   // Attempt ID from server or local fallback
   const [savedAttemptId, setSavedAttemptId] = useState<string | null>(serverResult?.attemptId || null);
@@ -413,6 +430,56 @@ export function ResultSummary({
           </div>
         )}
       </div>
+      {/* ===== DIAGNOSTIC & TARGETED PRACTICE RECOMMENDATION CARD ===== */}
+      {diagnosticReport && diagnosticReport.weakSkills.length > 0 && (
+        <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white rounded-3xl p-6 sm:p-8 border border-indigo-700/40 shadow-xl relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-indigo-800/60">
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-2">
+                <Target className="w-3.5 h-3.5" /> Chẩn đoán năng lực HSA
+              </span>
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                Phát Hiện Điểm Nghẽn & Kỹ Năng Yếu
+              </h3>
+              <p className="text-xs sm:text-slate-300 mt-1">
+                Hệ thống phát hiện {diagnosticReport.totalErrors} câu làm sai và đề xuất trọng tâm cần rèn luyện.
+              </p>
+            </div>
+
+            <Link
+              href="/mistakes"
+              className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-400/20 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <Zap className="w-4 h-4 fill-current" /> Luyện tập khắc phục ngay ({Math.min(10, diagnosticReport.totalErrors)} câu)
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+            {diagnosticReport.weakSkills.slice(0, 3).map((item, idx) => (
+              <div
+                key={item.skill.id}
+                className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-400/40 transition-colors"
+              >
+                <div className="flex items-center justify-between text-xs mb-2">
+                  <span className="text-amber-400 font-bold">Chuyên đề #{idx + 1}</span>
+                  <span className="text-rose-300 bg-rose-500/20 px-2 py-0.5 rounded text-[11px] font-semibold">
+                    Sai {item.wrongCount} câu
+                  </span>
+                </div>
+                <h4 className="font-bold text-white text-sm leading-snug">{item.skill.name}</h4>
+                <p className="text-xs text-indigo-200/90 mt-2">
+                  <strong>Chiến thuật:</strong> {item.suggestedAction}
+                </p>
+                {item.commonTraps && item.commonTraps.length > 0 && (
+                  <p className="text-[11px] text-amber-200/80 mt-1.5 italic">
+                    ⚠️ Bẫy: {item.commonTraps[0]}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ===== EMBEDDED 5-AXIS RADAR COMPETENCY CHART ===== */}
       <RadarCompetencyChart attempts={currentAttemptData as any} />
