@@ -6,10 +6,14 @@ export type HealthIssueType =
   | "CORRUPTED_UNICODE"
   | "UNBALANCED_LATEX"
   | "BROKEN_OPTIONS"
+  | "DUPLICATE_OPTIONS"
   | "MISSING_CORRECT_ANSWER"
   | "EMPTY_CONTENT"
   | "DUPLICATE"
-  | "SUBJECT_MISMATCH";
+  | "SUBJECT_MISMATCH"
+  | "MISSING_DIFFICULTY"
+  | "POOR_EXPLANATION"
+  | "MISSING_SKILL";
 
 export interface HealthIssue {
   type: HealthIssueType;
@@ -19,11 +23,10 @@ export interface HealthIssue {
   suggestedSection?: BankSection;
 }
 
-
-
 export interface QuestionHealthStatus {
   questionId: string;
   isHealthy: boolean;
+  qualityScore: number;
   issues: HealthIssue[];
   duplicateOf?: string[];
 }
@@ -34,6 +37,7 @@ export interface BankHealthReport {
   errorCount: number;
   duplicateCount: number;
   healthScore: number; // 0 - 100%
+  averageQualityScore: number;
   issueBreakdown: Record<HealthIssueType, number>;
   flaggedQuestions: Record<string, QuestionHealthStatus>;
 }
@@ -69,10 +73,53 @@ export function getQuestionFingerprint(q: BankQuestion): string {
 }
 
 /**
- * Kiểm tra các lỗi OCR và dữ liệu thực sự của 1 câu hỏi
+ * Tính điểm chất lượng tổng thể của câu hỏi (0 - 100)
+ */
+export function calculateQualityScore(q: BankQuestion): number {
+  let score = 100;
+  const text = (q.text || "").trim();
+
+  // 1. Độ đầy đủ và độ dài đề bài
+  if (!text || text.length < 10) score -= 30;
+  else if (text.length < 25) score -= 15;
+
+  // 2. Ký tự lạ hoặc LaTeX hỏng
+  if (text && (text.includes("\uFFFD") || /[\uD800-\uDFFF]/.test(text))) score -= 25;
+  if (text) {
+    const rawMatches = text.match(/(?<!\\)\$/g);
+    if (rawMatches && rawMatches.length % 2 !== 0) score -= 25;
+  }
+
+  // 3. Phương án trắc nghiệm
+  if (q.type === "multiple-choice") {
+    if (!q.options || q.options.length < 2) {
+      score -= 30;
+    } else {
+      if (q.options.length < 4) score -= 10; // Chuẩn HSA là 4 phương án A, B, C, D
+      const uniqueTexts = new Set(q.options.map((o) => (o.text || "").trim().toLowerCase()));
+      if (uniqueTexts.size < q.options.length) score -= 20; // Trùng phương án
+    }
+    if (!q.correctAnswerId || q.correctAnswerId.trim() === "") score -= 35;
+  } else {
+    if (!q.correctAnswerId || q.correctAnswerId.trim() === "") score -= 35;
+  }
+
+  // 4. Siêu dữ liệu chất lượng (Difficulty & Skill)
+  if (!q.difficulty) score -= 10;
+  if (q.section === "quantitative" && !q.skillId) score -= 10;
+
+  // 5. Lời giải chi tiết
+  if (!q.explanation || q.explanation.trim().length < 15) {
+    score -= q.difficulty && q.difficulty >= 3 ? 20 : 10;
+  }
+
+  return Math.max(0, Math.min(100, Math.round(score)));
+}
+
+/**
+ * Kiểm tra các lỗi OCR, cấu trúc và tiêu chuẩn chất lượng của 1 câu hỏi
  */
 export function lintQuestion(q: BankQuestion): HealthIssue[] {
-
   const issues: HealthIssue[] = [];
   const text = (q.text || "").trim();
 
@@ -85,7 +132,7 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
     });
   }
 
-  // 2. Kiểm tra ký tự lạ / Unicode rác thực sự (\uFFFD hoặc surrogate pairs bị hỏng)
+  // 2. Kiểm tra ký tự lạ / Unicode rác thực sự
   if (text && (text.includes("\uFFFD") || /[\uD800-\uDFFF]/.test(text))) {
     issues.push({
       type: "CORRUPTED_UNICODE",
@@ -94,7 +141,7 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
     });
   }
 
-  // 3. Kiểm tra công thức LaTeX chưa đóng dấu $ (lẻ dấu $ không escape)
+  // 3. Kiểm tra công thức LaTeX chưa đóng dấu $
   if (text) {
     const rawMatches = text.match(/(?<!\\)\$/g);
     if (rawMatches && rawMatches.length % 2 !== 0) {
@@ -124,6 +171,21 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
         });
       }
 
+      // Kiểm tra phương án trùng nhau
+      const seen = new Set<string>();
+      for (const opt of q.options) {
+        const norm = (opt.text || "").trim().toLowerCase();
+        if (norm && seen.has(norm)) {
+          issues.push({
+            type: "DUPLICATE_OPTIONS",
+            message: `Các phương án trắc nghiệm bị trùng lặp nội dung: "${opt.text}"`,
+            severity: "error",
+          });
+          break;
+        }
+        seen.add(norm);
+      }
+
       // Kiểm tra đáp án đúng có được thiết lập không
       if (!q.correctAnswerId || q.correctAnswerId.trim() === "") {
         issues.push({
@@ -147,9 +209,35 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
     });
   }
 
+  // 6. Kiểm tra độ khó chuẩn HSA
+  if (!q.difficulty) {
+    issues.push({
+      type: "MISSING_DIFFICULTY",
+      message: "Câu hỏi chưa được gán độ khó (1-5)",
+      severity: "warning",
+    });
+  }
+
+  // 7. Kiểm tra lời giải cho các câu hỏi vận dụng
+  if (q.difficulty && q.difficulty >= 3 && (!q.explanation || q.explanation.trim().length < 15)) {
+    issues.push({
+      type: "POOR_EXPLANATION",
+      message: "Câu hỏi vận dụng (cấp độ 3+) cần có lời giải chi tiết và phương pháp giải",
+      severity: "warning",
+    });
+  }
+
+  // 8. Kiểm tra phân loại kỹ năng cho phần Định lượng
+  if (q.section === "quantitative" && !q.skillId) {
+    issues.push({
+      type: "MISSING_SKILL",
+      message: "Câu hỏi Tư duy định lượng chưa được gán mã kỹ năng năng lực HSA",
+      severity: "warning",
+    });
+  }
+
   return issues;
 }
-
 
 export const questionHealthService = {
   /**
@@ -163,12 +251,15 @@ export const questionHealthService = {
       CORRUPTED_UNICODE: 0,
       UNBALANCED_LATEX: 0,
       BROKEN_OPTIONS: 0,
+      DUPLICATE_OPTIONS: 0,
       MISSING_CORRECT_ANSWER: 0,
       EMPTY_CONTENT: 0,
       DUPLICATE: 0,
       SUBJECT_MISMATCH: 0,
+      MISSING_DIFFICULTY: 0,
+      POOR_EXPLANATION: 0,
+      MISSING_SKILL: 0,
     };
-
 
     // 1. Kiểm tra câu trùng lặp
     const fingerprintMap = new Map<string, BankQuestion[]>();
@@ -188,10 +279,12 @@ export const questionHealthService = {
         const allIds = group.map((q) => q.id);
         group.forEach((q) => {
           const otherIds = allIds.filter((id) => id !== q.id);
+          const qScore = calculateQualityScore(q);
           if (!flaggedQuestions[q.id]) {
             flaggedQuestions[q.id] = {
               questionId: q.id,
               isHealthy: false,
+              qualityScore: qScore,
               issues: [],
               duplicateOf: otherIds,
             };
@@ -208,16 +301,21 @@ export const questionHealthService = {
       }
     });
 
-    // 2. Kiểm tra lỗi OCR và rỗng nội dung trên từng câu
+    // 2. Kiểm tra lỗi chất lượng trên từng câu
     let errorCount = 0;
+    let totalScore = 0;
 
     for (const q of questions) {
       const issues = lintQuestion(q);
+      const qScore = calculateQualityScore(q);
+      totalScore += qScore;
+
       if (issues.length > 0) {
         if (!flaggedQuestions[q.id]) {
           flaggedQuestions[q.id] = {
             questionId: q.id,
-            isHealthy: false,
+            isHealthy: issues.every((i) => i.severity === "warning"),
+            qualityScore: qScore,
             issues,
           };
         } else {
@@ -228,14 +326,19 @@ export const questionHealthService = {
           issueBreakdown[iss.type]++;
         });
 
-        errorCount++;
+        if (issues.some((i) => i.severity === "error")) {
+          errorCount++;
+        }
       }
     }
 
     const totalQuestions = questions.length;
-    const unhealthyTotal = Object.keys(flaggedQuestions).length;
+    const unhealthyTotal = Object.keys(flaggedQuestions).filter(
+      (id) => flaggedQuestions[id].issues.some((i) => i.severity === "error")
+    ).length;
     const healthyCount = Math.max(0, totalQuestions - unhealthyTotal);
     const healthScore = totalQuestions > 0 ? Math.round((healthyCount / totalQuestions) * 100) : 100;
+    const averageQualityScore = totalQuestions > 0 ? Math.round(totalScore / totalQuestions) : 100;
 
     return {
       totalQuestions,
@@ -243,6 +346,7 @@ export const questionHealthService = {
       errorCount,
       duplicateCount,
       healthScore,
+      averageQualityScore,
       issueBreakdown,
       flaggedQuestions,
     };

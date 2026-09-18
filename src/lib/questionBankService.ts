@@ -1,9 +1,17 @@
 import fs from "fs";
 import path from "path";
-import { BankQuestion, BankSection, BankStats, ExamGenerationConfig } from "@/types/questionBank";
+import {
+  BankQuestion,
+  BankSection,
+  BankStats,
+  ExamGenerationConfig,
+  QuestionDifficulty,
+  ValidationStatus,
+} from "@/types/questionBank";
 import { Exam, Question, Context, Section } from "@/types/exam";
 import { saveExam } from "./examService";
 import { firestore, isFirebaseConfigured } from "./firebase";
+import { calculateQualityScore } from "./questionHealthService";
 
 const DB_DIR = path.join(process.cwd(), "src", "data", "db");
 const QUESTION_BANK_FILE = path.join(DB_DIR, "question_bank.json");
@@ -179,6 +187,10 @@ export const questionBank = {
     subject?: string;
     search?: string;
     type?: string; // 'multiple-choice' | 'fill-in-the-blank' | 'group' | 'single'
+    difficulty?: QuestionDifficulty;
+    skillId?: string;
+    validationStatus?: ValidationStatus;
+    minQualityScore?: number;
     limit?: number;
     offset?: number;
   }): Promise<{ questions: BankQuestion[]; total: number }> {
@@ -192,6 +204,24 @@ export const questionBank = {
     if (filters?.subject) {
       const sub = filters.subject.toLowerCase();
       list = list.filter((q) => q.subject && q.subject.toLowerCase().includes(sub));
+    }
+
+    if (filters?.difficulty) {
+      list = list.filter((q) => q.difficulty === filters.difficulty);
+    }
+
+    if (filters?.skillId) {
+      list = list.filter(
+        (q) => q.skillId === filters.skillId || (q.secondarySkills && q.secondarySkills.includes(filters.skillId!))
+      );
+    }
+
+    if (filters?.validationStatus) {
+      list = list.filter((q) => (q.validationStatus || "validated") === filters.validationStatus);
+    }
+
+    if (filters?.minQualityScore !== undefined) {
+      list = list.filter((q) => (q.qualityScore ?? 100) >= filters.minQualityScore!);
     }
 
     if (filters?.type) {
@@ -212,7 +242,8 @@ export const questionBank = {
           (q.explanation && q.explanation.toLowerCase().includes(qStr)) ||
           (q.subject && q.subject.toLowerCase().includes(qStr)) ||
           (q.sharedPassage && q.sharedPassage.toLowerCase().includes(qStr)) ||
-          (q.groupId && q.groupId.toLowerCase().includes(qStr))
+          (q.groupId && q.groupId.toLowerCase().includes(qStr)) ||
+          (q.skillId && q.skillId.toLowerCase().includes(qStr))
       );
     }
 
@@ -249,8 +280,15 @@ export const questionBank = {
       const newQ: BankQuestion = {
         ...raw,
         id,
+        validationStatus: raw.validationStatus || "validated",
+        version: raw.version || 1,
         createdAt: new Date().toISOString(),
       };
+
+      if (newQ.qualityScore === undefined) {
+        newQ.qualityScore = calculateQualityScore(newQ);
+      }
+
       questionsCache.set(id, newQ);
       addedIds.push(id);
 
@@ -284,7 +322,11 @@ export const questionBank = {
       ...existing,
       ...updates,
       id,
+      version: (existing.version || 1) + 1,
+      updatedAt: new Date().toISOString(),
     };
+
+    updated.qualityScore = calculateQualityScore(updated);
 
     questionsCache.set(id, updated);
 

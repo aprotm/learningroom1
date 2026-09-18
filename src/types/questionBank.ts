@@ -2,6 +2,11 @@ import { Context, Option, ExamCategory } from "./exam";
 
 export type BankSection = "quantitative" | "qualitative" | "science" | "english";
 export type QuestionType = "multiple-choice" | "fill-in-the-blank";
+export type QuestionDifficulty = 1 | 2 | 3 | 4 | 5; // 1: Nhận biết, 2: Thông hiểu, 3: Vận dụng thấp, 4: Vận dụng cao, 5: Phân hóa cực đại
+export type HsaRelevance = "exact" | "high" | "moderate" | "low";
+export type DistractorQuality = "optimal" | "acceptable" | "needs_review";
+export type ValidationStatus = "draft" | "validated" | "flagged" | "rejected";
+export type ReviewStatus = "pending" | "approved" | "needs_revision";
 
 export interface BankQuestion {
   id: string;
@@ -27,6 +32,20 @@ export interface BankQuestion {
   groupTotal?: number;
   isGroup?: boolean;
   sharedPassage?: string;
+
+  // Question Quality & Taxonomy (Phase 2)
+  difficulty?: QuestionDifficulty;
+  skillId?: string;
+  secondarySkills?: string[];
+  hsaRelevance?: HsaRelevance;
+  distractorQuality?: DistractorQuality;
+  solvingTimeSec?: number;
+  validationStatus?: ValidationStatus;
+  reviewStatus?: ReviewStatus;
+  version?: number;
+  qualityScore?: number; // 0 - 100
+  errorPatterns?: string[];
+  updatedAt?: string;
 
   source?: string;
   createdAt: string;
