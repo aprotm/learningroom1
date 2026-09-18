@@ -283,15 +283,16 @@ export async function logout() {
 }
 
 /**
- * Server Action: Lưu kết quả làm bài thi của thí sinh
+ * Server Action: Lưu kết quả làm bài thi của thí sinh (Được bảo vệ bằng Server-Side Scoring Engine)
+ * Tự động tính toán lại điểm số từ server để ngăn chặn học sinh/hacker gửi điểm số giả mạo.
  */
 export async function saveExamAttemptAction(data: {
   examId: string;
-  examTitle: string;
-  score: number;
-  maxScore: number;
-  percentage: number;
-  sectionScores: SectionScoreSummary[];
+  examTitle?: string;
+  score?: number;
+  maxScore?: number;
+  percentage?: number;
+  sectionScores?: SectionScoreSummary[];
   answers: Record<string, string>;
   durationSeconds: number;
 }) {
@@ -301,19 +302,18 @@ export async function saveExamAttemptAction(data: {
   }
 
   try {
-    const attempt = await db.attempts.create({
-      userId: session.userId,
+    const { submitExamAction } = await import("./exam");
+    const result = await submitExamAction({
       examId: data.examId,
-      examTitle: data.examTitle,
-      score: data.score,
-      maxScore: data.maxScore,
-      percentage: data.percentage,
-      sectionScores: data.sectionScores,
       answers: data.answers,
       durationSeconds: data.durationSeconds,
     });
 
-    return { success: true, attemptId: attempt.id };
+    return { 
+      success: result.success, 
+      attemptId: result.attemptId,
+      error: result.error 
+    };
   } catch (err: any) {
     console.error("Save attempt error:", err);
     return { success: false, error: "Lỗi lưu kết quả thi" };

@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 
 import Link from "next/link";
+import { SubmitExamResult } from "@/actions/exam";
 
 interface ResultSummaryProps {
   exam: Exam;
@@ -32,6 +33,7 @@ interface ResultSummaryProps {
   timeUsedSeconds: number;
   onReview: () => void;
   onRetake: () => void;
+  serverResult?: SubmitExamResult;
 }
 
 export function ResultSummary({
@@ -41,6 +43,7 @@ export function ResultSummary({
   timeUsedSeconds,
   onReview,
   onRetake,
+  serverResult,
 }: ResultSummaryProps) {
   const [filter, setFilter] = useState<"all" | "correct" | "wrong" | "unanswered">("all");
 
@@ -51,17 +54,40 @@ export function ResultSummary({
     return `${mins} phút ${secs < 10 ? '0' : ''}${secs} giây`;
   };
 
-  // Compute breakdown per section
+  // Compute breakdown per section (prioritize server-verified sectionScores)
   const sectionStats = useMemo(() => {
+    if (serverResult?.sectionScores && serverResult.sectionScores.length > 0) {
+      return serverResult.sectionScores.map((s) => {
+        const secQuestions = exam.sections.find((sec) => sec.id === s.sectionId)?.questions || [];
+        let answered = 0;
+        secQuestions.forEach((q) => {
+          if (answers[q.id] && answers[q.id].trim() !== "") answered++;
+        });
+
+        return {
+          id: s.sectionId,
+          title: s.sectionTitle,
+          total: s.totalQuestions,
+          answered,
+          correct: s.correctCount,
+          wrong: Math.max(0, answered - s.correctCount),
+          unanswered: Math.max(0, s.totalQuestions - answered),
+          score: s.score,
+          accuracy: s.totalQuestions > 0 ? Math.round((s.correctCount / s.totalQuestions) * 100) : 0,
+        };
+      });
+    }
+
     return exam.sections.map((sec) => {
       let correct = 0;
       let answered = 0;
 
       sec.questions.forEach((q) => {
         const userAns = answers[q.id];
+        const correctAns = serverResult?.reviewKeys?.[q.id]?.correctAnswerId || q.correctAnswerId;
         if (userAns && userAns.trim() !== "") {
           answered++;
-          if (userAns === q.correctAnswerId) {
+          if (userAns === correctAns) {
             correct++;
           }
         }
@@ -83,11 +109,28 @@ export function ResultSummary({
         accuracy,
       };
     });
-  }, [exam, answers]);
+  }, [exam, answers, serverResult]);
 
-  // Overall totals
+  // Overall totals (prioritize server-verified total score)
   const overall = useMemo(() => {
     const total = allQuestions.length;
+    if (serverResult) {
+      let answered = 0;
+      allQuestions.forEach((q) => {
+        if (answers[q.id] && answers[q.id].trim() !== "") answered++;
+      });
+      const totalCorrect = sectionStats.reduce((sum, s) => sum + s.correct, 0);
+
+      return {
+        total,
+        correct: totalCorrect,
+        wrong: Math.max(0, answered - totalCorrect),
+        unanswered: Math.max(0, total - answered),
+        scaledScore: serverResult.score,
+        accuracy: serverResult.percentage,
+      };
+    }
+
     let correct = 0;
     let answered = 0;
 
@@ -114,13 +157,13 @@ export function ResultSummary({
       scaledScore,
       accuracy,
     };
-  }, [allQuestions, answers]);
+  }, [allQuestions, answers, serverResult, sectionStats]);
 
   // Fake or mock single attempt data for the RadarCompetencyChart component
   const currentAttemptData = useMemo(() => {
     return [
       {
-        id: "current-attempt",
+        id: serverResult?.attemptId || "current-attempt",
         userId: "current-user",
         examId: exam.id,
         examTitle: exam.title,
@@ -139,77 +182,104 @@ export function ResultSummary({
         answers,
       }
     ];
-  }, [exam, overall, sectionStats, timeUsedSeconds, answers]);
+  }, [exam, overall, sectionStats, timeUsedSeconds, answers, serverResult]);
 
-  // Auto-save attempt to student account
-  const [savedAttemptId, setSavedAttemptId] = useState<string | null>(null);
+  // Attempt ID from server or local fallback
+  const [savedAttemptId, setSavedAttemptId] = useState<string | null>(serverResult?.attemptId || null);
 
   useEffect(() => {
-    let isMounted = true;
-    async function saveResult() {
-      try {
-        const { saveExamAttemptAction } = await import("@/actions/auth");
-        const res = await saveExamAttemptAction({
+    if (serverResult?.attemptId) {
+      setSavedAttemptId(serverResult.attemptId);
+    }
+  }, [serverResult]);
+
+  useEffect(() => {
+    // 1. If serverResult is provided, mistakes are already accurately identified by server
+    if (serverResult?.wrongQuestions && serverResult.wrongQuestions.length > 0) {
+      recordExamMistakes(
+        serverResult.wrongQuestions.map((wq) => ({
+          questionId: wq.questionId,
           examId: exam.id,
           examTitle: exam.title,
-          score: overall.scaledScore,
-          maxScore: 150,
-          percentage: overall.accuracy,
-          sectionScores: sectionStats.map((s) => ({
-            sectionId: s.id,
-            sectionTitle: s.title,
-            correctCount: s.correct,
-            totalQuestions: s.total,
-            score: s.score,
-          })),
-          answers,
-          durationSeconds: timeUsedSeconds,
-        });
-        if (isMounted && res?.success && res.attemptId) {
-          setSavedAttemptId(res.attemptId);
-        }
-      } catch {
-        // Guest user or network error
-      }
-
-      // Automatically sync wrong questions to Smart Mistake Notebook
-      try {
-        const wrongList: any[] = [];
-        exam.sections.forEach((sec) => {
-          sec.questions.forEach((q) => {
-            const userAns = answers[q.id];
-            if (userAns && userAns !== q.correctAnswerId) {
-              wrongList.push({
-                questionId: q.id,
-                examId: exam.id,
-                examTitle: exam.title,
-                subject: q.subject || (sec.title.toLowerCase().includes("toán") ? "Toán học" : sec.title.toLowerCase().includes("văn") ? "Ngữ văn" : "Khoa học"),
-                section: sec.title,
-                text: q.text,
-                options: q.options,
-                type: q.type,
-                correctAnswerId: q.correctAnswerId || "",
-                userAnswerId: userAns,
-                explanation: q.explanation,
-                imageUrl: q.imageUrl,
-                keyImageUrl: q.keyImageUrl,
-              });
-            }
-          });
-        });
-
-        if (wrongList.length > 0) {
-          recordExamMistakes(wrongList);
-        }
-      } catch (err) {
-        console.error("Error auto-recording mistakes:", err);
-      }
+          subject: wq.subject || "Tổng hợp",
+          section: wq.section || "Tổng hợp",
+          text: wq.text,
+          options: wq.options,
+          correctAnswerId: wq.correctAnswerId,
+          userAnswerId: wq.selectedAnswerId || "",
+          explanation: wq.explanation,
+          imageUrl: wq.imageUrl,
+        }))
+      );
+      return;
     }
-    saveResult();
-    return () => {
-      isMounted = false;
-    };
-  }, [exam, overall.scaledScore, overall.accuracy, sectionStats, answers, timeUsedSeconds]);
+
+    // 2. Offline / local fallback only if serverResult is not provided
+    if (!serverResult) {
+      let isMounted = true;
+      async function saveResult() {
+        try {
+          const { saveExamAttemptAction } = await import("@/actions/auth");
+          const res = await saveExamAttemptAction({
+            examId: exam.id,
+            examTitle: exam.title,
+            score: overall.scaledScore,
+            maxScore: 150,
+            percentage: overall.accuracy,
+            sectionScores: sectionStats.map((s) => ({
+              sectionId: s.id,
+              sectionTitle: s.title,
+              correctCount: s.correct,
+              totalQuestions: s.total,
+              score: s.score,
+            })),
+            answers,
+            durationSeconds: timeUsedSeconds,
+          });
+          if (isMounted && res?.success && res.attemptId) {
+            setSavedAttemptId(res.attemptId);
+          }
+        } catch {}
+
+        try {
+          const wrongList: any[] = [];
+          exam.sections.forEach((sec) => {
+            sec.questions.forEach((q) => {
+              const userAns = answers[q.id];
+              if (userAns && userAns !== q.correctAnswerId) {
+                wrongList.push({
+                  questionId: q.id,
+                  examId: exam.id,
+                  examTitle: exam.title,
+                  subject: q.subject || (sec.title.toLowerCase().includes("toán") ? "Toán học" : sec.title.toLowerCase().includes("văn") ? "Ngữ văn" : "Khoa học"),
+                  section: sec.title,
+                  text: q.text,
+                  options: q.options,
+                  type: q.type,
+                  correctAnswerId: q.correctAnswerId || "",
+                  userAnswerId: userAns,
+                  explanation: q.explanation,
+                  imageUrl: q.imageUrl,
+                  keyImageUrl: q.keyImageUrl,
+                });
+              }
+            });
+          });
+
+          if (wrongList.length > 0) {
+            recordExamMistakes(wrongList);
+          }
+        } catch (err) {
+          console.error("Error auto-recording mistakes:", err);
+        }
+      }
+
+      saveResult();
+      return () => {
+        isMounted = false;
+      };
+    }
+  }, [exam, overall.scaledScore, overall.accuracy, sectionStats, answers, timeUsedSeconds, serverResult]);
 
   // Filtered list of questions for the quick grid review
   const filteredQuestions = useMemo(() => {

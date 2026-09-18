@@ -44,6 +44,7 @@ import {
   ShieldCheck
 } from "lucide-react";
 import Link from "next/link";
+import { SubmitExamResult } from "@/actions/exam";
 
 interface ExamEngineProps {
   exam: Exam;
@@ -66,6 +67,10 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
   const [timeUsedSeconds, setTimeUsedSeconds] = useState(0);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [modalAction, setModalAction] = useState<"next-section" | "submit-exam">("next-section");
+
+  // Server Scoring State
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState<SubmitExamResult | null>(null);
 
   // Mobile Bottom Sheet Drawer State for OMR Palette
   const [showMobileOmrDrawer, setShowMobileOmrDrawer] = useState(false);
@@ -95,20 +100,45 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
     }
   }, [isRestored, savedState, examState, clearSavedState]);
 
-  const currentSection = exam.sections[currentSectionIndex] || exam.sections[0];
-  const isLastSection = currentSectionIndex === exam.sections.length - 1;
+  // Active exam: in review mode, merges verified review keys and explanations from server
+  const activeExam = useMemo(() => {
+    if (examState !== "review" || !submitResult?.reviewKeys) {
+      return exam;
+    }
+    return {
+      ...exam,
+      sections: exam.sections.map((sec) => ({
+        ...sec,
+        questions: sec.questions.map((q) => {
+          const rev = submitResult.reviewKeys[q.id];
+          if (rev) {
+            return {
+              ...q,
+              correctAnswerId: rev.correctAnswerId,
+              explanation: rev.explanation,
+              keyImageUrl: rev.keyImageUrl,
+            };
+          }
+          return q;
+        }),
+      })),
+    };
+  }, [exam, examState, submitResult]);
+
+  const currentSection = activeExam.sections[currentSectionIndex] || activeExam.sections[0];
+  const isLastSection = currentSectionIndex === activeExam.sections.length - 1;
 
   // All questions in the whole exam
-  const allQuestions = useMemo(() => exam.sections.flatMap(s => s.questions), [exam]);
+  const allQuestions = useMemo(() => activeExam.sections.flatMap(s => s.questions), [activeExam]);
 
   // Context map for passage lookup
   const contextMap = useMemo(() => {
     const map = new Map<string, Context>();
-    exam.sections.forEach(s => {
+    activeExam.sections.forEach(s => {
       s.contexts?.forEach(c => map.set(c.id, c));
     });
     return map;
-  }, [exam]);
+  }, [activeExam]);
 
   const timeRemainingRef = useRef<number>(sectionTimeRemaining || currentSection.durationMinutes * 60);
 
@@ -279,11 +309,36 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
     }
   };
 
-  const handleSubmitExam = () => {
-    clearSavedState();
-    setExamState("submitted");
-    setShowConfirmModal(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const handleSubmitExam = async () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      const { submitExamAction } = await import("@/actions/exam");
+      const res = await submitExamAction({
+        examId: exam.id,
+        answers,
+        durationSeconds: timeUsedSeconds,
+      });
+
+      if (res.success) {
+        setSubmitResult(res);
+        clearSavedState();
+        setExamState("submitted");
+        setShowConfirmModal(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        alert(res.error || "Không thể chấm điểm bài thi lúc này. Vui lòng thử lại.");
+      }
+    } catch (err: any) {
+      console.error("Submit error:", err);
+      // Local fallback in case of unexpected network failure
+      clearSavedState();
+      setExamState("submitted");
+      setShowConfirmModal(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const displayBlocks = useMemo(() => {
@@ -565,10 +620,11 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
     return (
       <div className="min-h-screen bg-slate-50 py-8 sm:py-12 px-3 sm:px-6 lg:px-8 font-sans">
         <ResultSummary
-          exam={exam}
+          exam={activeExam}
           answers={answers}
           allQuestions={allQuestions}
           timeUsedSeconds={timeUsedSeconds}
+          serverResult={submitResult || undefined}
           onReview={() => {
             setExamState("review");
             setCurrentSectionIndex(0);
@@ -578,6 +634,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
           onRetake={() => {
             setAnswers({});
             setFlagged({});
+            setSubmitResult(null);
             setCurrentSectionIndex(0);
             setSingleViewIndex(0);
             setExamState("taking");
@@ -1043,10 +1100,13 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                 </button>
                 <button
                   type="button"
+                  disabled={isSubmitting}
                   onClick={handleNextSection}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-black shadow-xs transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-black shadow-xs transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  {modalAction === "submit-exam" ? "Nộp bài ngay" : "Xác nhận chuyển phần"}
+                  {isSubmitting 
+                    ? "Đang chấm điểm trên máy chủ..." 
+                    : modalAction === "submit-exam" ? "Nộp bài ngay" : "Xác nhận chuyển phần"}
                 </button>
               </div>
             </div>

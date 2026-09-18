@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getExamById } from "@/lib/examService";
+import { getExamById, sanitizeExamForClient } from "@/lib/examService";
 import { ExamEngine } from "@/components/exam/ExamEngine";
 import { getCurrentSession } from "@/lib/auth";
 
@@ -18,5 +18,8 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
   const session = await getCurrentSession();
   const isAdmin = session?.role === "admin";
 
-  return <ExamEngine exam={exam} isAdmin={isAdmin} />;
+  // Level 2 Security Defense: Strip all answers & explanations for test taking students
+  const clientExam = isAdmin ? exam : sanitizeExamForClient(exam);
+
+  return <ExamEngine exam={clientExam} isAdmin={isAdmin} />;
 }

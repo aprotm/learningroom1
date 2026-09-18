@@ -5,12 +5,18 @@ import { BankSection } from "@/types/questionBank";
 
 export async function GET(req: NextRequest) {
   try {
+    const session = await getCurrentSession();
+    const isAdmin = session?.role === "admin";
+
     const { searchParams } = new URL(req.url);
     const section = searchParams.get("section") as BankSection | null;
     const subject = searchParams.get("subject") || undefined;
     const search = searchParams.get("search") || undefined;
     const type = searchParams.get("type") || undefined;
-    const limit = parseInt(searchParams.get("limit") || "50", 10);
+    
+    // Non-admin can query at most 30 questions at a time
+    const rawLimit = parseInt(searchParams.get("limit") || "20", 10);
+    const limit = isAdmin ? rawLimit : Math.min(rawLimit, 30);
     const offset = parseInt(searchParams.get("offset") || "0", 10);
 
     const [result, stats] = await Promise.all([
@@ -25,9 +31,17 @@ export async function GET(req: NextRequest) {
       questionBank.getStats(),
     ]);
 
+    // Sanitize questions for non-admin: strip correctAnswerId and explanation
+    const safeQuestions = isAdmin 
+      ? result.questions 
+      : result.questions.map(q => {
+          const { correctAnswerId, explanation, ...safeQ } = q;
+          return safeQ;
+        });
+
     return NextResponse.json({
       success: true,
-      questions: result.questions,
+      questions: safeQuestions,
       total: result.total,
       stats,
     });

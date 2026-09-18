@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getExamById, saveExam, deleteExam } from "@/lib/examService";
+import { getExamById, saveExam, deleteExam, sanitizeExamForClient } from "@/lib/examService";
+import { getCurrentSession } from "@/lib/auth";
 import { Exam } from "@/types/exam";
 
 export async function GET(
@@ -12,7 +13,13 @@ export async function GET(
     if (!exam) {
       return NextResponse.json({ error: "Không tìm thấy đề thi." }, { status: 404 });
     }
-    return NextResponse.json(exam);
+
+    const session = await getCurrentSession();
+    const isAdmin = session?.role === "admin";
+
+    // Non-admin callers receive sanitized exam without answers
+    const clientExam = isAdmin ? exam : sanitizeExamForClient(exam);
+    return NextResponse.json(clientExam);
   } catch (error) {
     console.error("Error in GET /api/exams/[id]:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
@@ -24,6 +31,11 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin privileges required." }, { status: 403 });
+    }
+
     const { id } = await params;
     const body: Exam = await request.json();
     body.id = id;
@@ -44,6 +56,11 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin privileges required." }, { status: 403 });
+    }
+
     const { id } = await params;
     const success = await deleteExam(id);
     if (!success) {
@@ -55,3 +72,4 @@ export async function DELETE(
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
+
