@@ -33,6 +33,20 @@ export interface QuestionHealthStatus {
   duplicateOf?: string[];
 }
 
+export interface TierHealthEvaluation {
+  score: number; // 0 - 100
+  passed: boolean;
+  issues: HealthIssue[];
+}
+
+export interface QuestionTieredHealthReport {
+  questionId: string;
+  technicalHealth: TierHealthEvaluation;
+  contentCompleteness: TierHealthEvaluation;
+  pedagogicalReview: TierHealthEvaluation;
+  overallScore: number;
+}
+
 export interface BankHealthReport {
   totalQuestions: number;
   healthyCount: number;
@@ -42,6 +56,11 @@ export interface BankHealthReport {
   averageQualityScore: number;
   issueBreakdown: Record<HealthIssueType, number>;
   flaggedQuestions: Record<string, QuestionHealthStatus>;
+  tieredReportSummary?: {
+    technicalHealthAvg: number;
+    contentCompletenessAvg: number;
+    pedagogicalReviewAvg: number;
+  };
 }
 
 /**
@@ -280,6 +299,90 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
   }
 
   return issues;
+}
+
+/**
+ * Phân loại kết quả kiểm tra chất lượng theo 3 tầng chuẩn Control Plane:
+ * 1. Technical Health (Cú pháp LaTeX, Unicode, Định dạng JSON, Ảnh)
+ * 2. Content Completeness (Đầy đủ đáp án, phương án, kỹ năng, độ khó, lời giải)
+ * 3. Pedagogical Review (Phù hợp môn học, cân bằng phương án nhiễu, chuẩn mực sư phạm)
+ */
+export function lintQuestion3Tier(q: BankQuestion): QuestionTieredHealthReport {
+  const allIssues = lintQuestion(q);
+
+  const techIssueTypes: HealthIssueType[] = [
+    "EMPTY_CONTENT",
+    "CORRUPTED_UNICODE",
+    "UNBALANCED_LATEX",
+    "BARE_LATEX",
+    "BROKEN_OPTIONS",
+    "EMPTY_OPTIONS",
+    "MISSING_VISUAL_ASSET",
+  ];
+
+  const completenessIssueTypes: HealthIssueType[] = [
+    "MISSING_CORRECT_ANSWER",
+    "DUPLICATE_OPTIONS",
+    "MISSING_DIFFICULTY",
+    "MISSING_SKILL",
+    "POOR_EXPLANATION",
+    "DUPLICATE",
+  ];
+
+  const pedagogicalIssueTypes: HealthIssueType[] = [
+    "SUBJECT_MISMATCH",
+  ];
+
+  const techIssues = allIssues.filter((i) => techIssueTypes.includes(i.type));
+  const completenessIssues = allIssues.filter((i) => completenessIssueTypes.includes(i.type));
+  const pedagogicalIssues = allIssues.filter((i) => pedagogicalIssueTypes.includes(i.type));
+
+  // Kiểm tra tính cân đối phương án nhiễu (Pedagogical check)
+  if (q.type === "multiple-choice" && q.options && q.options.length >= 4) {
+    const lengths = q.options.map((o) => (o.text || "").length);
+    const maxLen = Math.max(...lengths);
+    const minLen = Math.min(...lengths);
+    if (minLen > 0 && maxLen > minLen * 5) {
+      pedagogicalIssues.push({
+        type: "SUBJECT_MISMATCH", // mapped to pedagogical warning
+        message: "Độ dài giữa các phương án quá chênh lệch (> 5 lần), dễ gây lộ đáp án dài nhất",
+        severity: "warning",
+      });
+    }
+  }
+
+  const calcScore = (issues: HealthIssue[]) => {
+    let s = 100;
+    for (const iss of issues) {
+      s -= iss.severity === "error" ? 25 : 10;
+    }
+    return Math.max(0, Math.min(100, s));
+  };
+
+  const techScore = calcScore(techIssues);
+  const compScore = calcScore(completenessIssues);
+  const pedScore = calcScore(pedagogicalIssues);
+  const overall = Math.round(techScore * 0.4 + compScore * 0.35 + pedScore * 0.25);
+
+  return {
+    questionId: q.id,
+    technicalHealth: {
+      score: techScore,
+      passed: techIssues.filter((i) => i.severity === "error").length === 0,
+      issues: techIssues,
+    },
+    contentCompleteness: {
+      score: compScore,
+      passed: completenessIssues.filter((i) => i.severity === "error").length === 0,
+      issues: completenessIssues,
+    },
+    pedagogicalReview: {
+      score: pedScore,
+      passed: pedagogicalIssues.filter((i) => i.severity === "error").length === 0,
+      issues: pedagogicalIssues,
+    },
+    overallScore: overall,
+  };
 }
 
 export const questionHealthService = {

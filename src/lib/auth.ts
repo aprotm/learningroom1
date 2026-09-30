@@ -72,6 +72,11 @@ export async function getCurrentSession(): Promise<UserSession | null> {
 }
 
 /**
+ * Compatibility alias for getCurrentSession
+ */
+export const getCurrentUser = getCurrentSession;
+
+/**
  * Clear Session Cookie (Logout)
  */
 export async function clearSessionCookie(): Promise<void> {

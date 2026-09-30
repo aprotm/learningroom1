@@ -4,6 +4,7 @@ import Script from "next/script";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { ViewAsStudentBanner } from "@/components/layout/ViewAsStudentBanner";
 
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -88,6 +89,7 @@ export default function RootLayout({
       </head>
 
       <body className="font-sans min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased pb-16 md:pb-0" suppressHydrationWarning>
+        <ViewAsStudentBanner />
         {children}
         <MobileBottomNav />
       </body>
