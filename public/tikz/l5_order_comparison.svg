@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 340" width="100%" height="100%">
+  <defs>
+    <style>
+      .main-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 1.2px; fill: #1e3a8a; }
+      .box-head { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 18px; font-weight: 800; }
+      .math-code { font-family: 'Cambria Math', 'KaTeX_Math', 'Times New Roman', serif; font-size: 22px; font-weight: bold; }
+      .desc-text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; font-weight: 500; fill: #475569; }
+      .badge-txt { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; }
+      .neq-symbol { font-family: 'Cambria Math', 'KaTeX_Math', serif; font-size: 38px; font-weight: 900; fill: #dc2626; }
+    </style>
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <!-- Title Pill -->
+  <rect x="250" y="14" width="440" height="42" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="470" y="40" text-anchor="middle" class="main-title">HAI THỨ TỰ KHOÁC ÁO GIÁ TRỊ TUYỆT ĐỐI</text>
+
+  <!-- Left Pipeline: |f(u)| -->
+  <g transform="translate(30, 80)">
+    <rect x="0" y="0" width="390" height="235" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+    
+    <text x="24" y="38" class="box-head" fill="#2563eb">1. Gấp kết quả (Bài 4)</text>
+    <text x="24" y="74" class="math-code" fill="#1e293b">g(x) = | f(u(x)) |</text>
+
+    <!-- Flow Diagram: u -> f -> |·| -->
+    <g transform="translate(24, 96)">
+      <rect x="0" y="0" width="70" height="38" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+      <text x="35" y="24" text-anchor="middle" font-family="'Cambria Math', serif" font-weight="bold" font-size="16" fill="#1d4ed8">u(x)</text>
+
+      <line x1="75" y1="19" x2="105" y2="19" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+      <rect x="115" y="0" width="70" height="38" rx="8" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.2"/>
+      <text x="150" y="24" text-anchor="middle" font-family="'Cambria Math', serif" font-weight="bold" font-size="16" fill="#4338ca">f(·)</text>
+
+      <line x1="190" y1="19" x2="220" y2="19" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+      <rect x="230" y="0" width="90" height="38" rx="8" fill="#fce7f3" stroke="#f472b6" stroke-width="1.2"/>
+      <text x="275" y="24" text-anchor="middle" font-family="'Cambria Math', serif" font-weight="bold" font-size="16" fill="#be185d">| · |</text>
+    </g>
+
+    <text x="24" y="165" class="desc-text">• Gấp đồ thị <tspan font-weight="bold" fill="#0f172a">SAU CÙNG</tspan> theo trục hoành Ox</text>
+    <text x="24" y="188" class="desc-text">• Lật toàn bộ phần âm bên dưới Ox lên trên</text>
+
+    <rect x="24" y="200" width="342" height="24" rx="6" fill="#dbeafe"/>
+    <text x="195" y="217" text-anchor="middle" class="badge-txt" fill="#1e40af">Sinh thêm mốc cực trị từ mốc không f(t) = 0</text>
+  </g>
+
+  <!-- Middle Center Inequality Symbol -->
+  <g transform="translate(470, 185)">
+    <circle cx="0" cy="0" r="28" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <text x="0" y="13" text-anchor="middle" class="neq-symbol">≠</text>
+    <text x="0" y="44" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#b91c1c">KHÁC NHAU!</text>
+  </g>
+
+  <!-- Right Pipeline: f(|u|) -->
+  <g transform="translate(520, 80)">
+    <rect x="0" y="0" width="390" height="235" rx="16" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.8"/>
+    
+    <text x="24" y="38" class="box-head" fill="#7c3aed">2. Gấp đầu vào (Bài này)</text>
+    <text x="24" y="74" class="math-code" fill="#1e293b">g(x) = f( | u(x) | )</text>
+
+    <!-- Flow Diagram: u -> |·| -> f -->
+    <g transform="translate(24, 96)">
+      <rect x="0" y="0" width="70" height="38" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+      <text x="35" y="24" text-anchor="middle" font-family="'Cambria Math', serif" font-weight="bold" font-size="16" fill="#1d4ed8">u(x)</text>
+
+      <line x1="75" y1="19" x2="105" y2="19" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+      <rect x="115" y="0" width="80" height="38" rx="8" fill="#fce7f3" stroke="#f472b6" stroke-width="1.2"/>
+      <text x="155" y="24" text-anchor="middle" font-family="'Cambria Math', serif" font-weight="bold" font-size="16" fill="#be185d">| · |</text>
+
+      <line x1="200" y1="19" x2="230" y2="19" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+      <rect x="240" y="0" width="80" height="38" rx="8" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.2"/>
+      <text x="280" y="24" text-anchor="middle" font-family="'Cambria Math', serif" font-weight="bold" font-size="16" fill="#4338ca">f(·)</text>
+    </g>
+
+    <text x="24" y="165" class="desc-text">• Gấp <tspan font-weight="bold" fill="#0f172a">ĐẦU VÀO</tspan> theo trục tung Oy trước khi đưa vào f</text>
+    <text x="24" y="188" class="desc-text">• Tạo hàm mới F(t) = f(|t|) có dáng đối xứng qua Oy</text>
+
+    <rect x="24" y="200" width="342" height="24" rx="6" fill="#ede9fe"/>
+    <text x="195" y="217" text-anchor="middle" class="badge-txt" fill="#6d28d9">Sinh thêm cực trị đối xứng &amp; điểm t = 0</text>
+  </g>
+</svg>

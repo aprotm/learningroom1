@@ -64,23 +64,23 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
     switch (fontSize) {
       case "small":
         return {
-          questionText: "text-base leading-relaxed",
-          optionText: "text-sm sm:text-base",
+          questionText: "text-base leading-[1.75]",
+          optionText: "text-sm sm:text-base leading-[1.6]",
           optionPadding: "p-3.5 sm:p-4",
           optionCircle: "w-7 h-7 sm:w-8 sm:h-8 text-xs",
         };
       case "large":
         return {
-          questionText: "text-lg sm:text-xl lg:text-2xl leading-relaxed",
-          optionText: "text-base sm:text-lg lg:text-xl",
+          questionText: "text-lg sm:text-xl lg:text-2xl leading-[1.9]",
+          optionText: "text-base sm:text-lg lg:text-xl leading-[1.7]",
           optionPadding: "p-4.5 sm:p-6",
           optionCircle: "w-9 h-9 sm:w-11 sm:h-11 text-sm sm:text-base",
         };
       case "normal":
       default:
         return {
-          questionText: "text-base sm:text-[17px] lg:text-lg leading-relaxed",
-          optionText: "text-base sm:text-[17px]",
+          questionText: "text-base sm:text-[17px] lg:text-lg leading-[1.8]",
+          optionText: "text-base sm:text-[17px] leading-[1.65]",
           optionPadding: "p-4 sm:p-4.5",
           optionCircle: "w-8 h-8 sm:w-9 sm:h-9 text-xs sm:text-sm",
         };

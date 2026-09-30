@@ -60,7 +60,7 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
       <Header />
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full space-y-8">
+      <main className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-12 flex-1 space-y-8">
         
         {/* ===== HERO BANNER KHO ĐỀ ===== */}
         <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-10 rounded-3xl shadow-lg border border-slate-800/80 relative overflow-hidden space-y-6">
@@ -173,7 +173,7 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
             {filteredExams.map((exam) => (
               <ExamCard key={exam.id} exam={exam} />
             ))}

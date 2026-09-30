@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAllExams, saveExam } from "@/lib/examService";
 import { Exam, ExamCategory } from "@/types/exam";
+import { getCurrentSession } from "@/lib/auth";
 
 export async function GET(request: NextRequest) {
   try {
@@ -21,6 +22,11 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     const body: Exam = await request.json();
     if (!body.id || !body.title || !body.sections || !Array.isArray(body.sections)) {
       return NextResponse.json({ error: "Dữ liệu đề thi không hợp lệ." }, { status: 400 });

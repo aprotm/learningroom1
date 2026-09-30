@@ -1,0 +1,30 @@
+{
+  "id": "chk_l2_composite_extrema_01",
+  "type": "multiple_choice",
+  "skill_ids": ["composite_extrema_counting_from_graph"],
+  "stem": "Cho hàm số $f(x)$ có đúng hai điểm cực trị tại hoành độ $x = 0$ và $x = 2$. Hàm số $g(x) = f(x^3 - 3x)$ có bao nhiêu điểm cực trị?",
+  "imageUrl": null,
+  "options": [
+    { "key": "A", "text": "4", "imageUrl": null },
+    { "key": "B", "text": "5", "imageUrl": null },
+    { "key": "C", "text": "6", "imageUrl": null },
+    { "key": "D", "text": "7", "imageUrl": null }
+  ],
+  "correctAnswers": ["C"],
+  "explanation": "### Bước 1 — Xác định các đường ngang\nHàm $f$ có cực trị tại $t_1 = 0$ và $t_2 = 2$. Ta kẻ hai đường ngang $y = 0$ và $y = 2$.\n\n### Bước 2 — Khảo sát hàm trong\nĐặt $u(x) = x^3 - 3x$. Ta có $u'(x) = 3x^2 - 3 = 0 \\iff x = \\pm 1$ (2 nghiệm bội lẻ).\nGiá trị cực trị: $u(-1) = 2$ và $u(1) = -2$.\n\n### Bước 3 — Đếm Nguồn 2 (Giao điểm cắt xuyên)\n- Với $y = 0: x^3 - 3x = 0 \\iff x \\in \\{0;\\,\\pm\\sqrt{3}\\}$ (3 nghiệm đơn cắt xuyên $\\rightarrow$ Nhận 3).\n- Với $y = 2: x^3 - 3x - 2 = (x+1)^2(x-2) = 0$.\n  + $x = -1$ là nghiệm bội 2 (tiếp xúc) $\\rightarrow$ LOẠI.\n  + $x = 2$ là nghiệm đơn (cắt xuyên) $\\rightarrow$ Nhận 1.\nTổng Nguồn 2: $3 + 1 = 4$.\n\n### Bước 4 — Đếm Nguồn 1 (Cực trị của u)\n$u'(x) = 0 \\iff x = \\pm 1 \\rightarrow$ Nhận 2.\n\n### Bước 5 — Kết luận\nĐiểm $x = -1$ bị loại ở Nguồn 2 nhưng nhận ở Nguồn 1 theo quy tắc bù trừ nghiệm bội. Không có sự trùng lặp nào.\n$\\Rightarrow$ Tổng số cực trị: $4 + 2 = \\mathbf{6}$. Chọn C.",
+  "difficulty": "van_dung",
+  "meta": {
+    "hsa_relevance": "CORE_HSA",
+    "estimated_solve_time_sec": 90,
+    "diagnosis_tags": {
+      "A": "composite_extrema_missing_source_1",
+      "B": "composite_extrema_partial_source_1",
+      "D": "composite_extrema_tangency_error"
+    },
+    "diagnosis_messages": {
+      "A": "Bạn chỉ đếm Nguồn 2 (giao điểm cắt xuyên) mà quên cộng Nguồn 1: các cực trị gốc từ phương trình u'(x) = 0.",
+      "B": "Bạn đã đếm đúng Nguồn 2 nhưng chỉ lấy 1 trong 2 điểm cực trị gốc của u(x).",
+      "D": "Bạn đã đếm cả điểm tiếp xúc x = -1 tại đường y = 2 (nghiệm bội 2 không đổi dấu) như một giao điểm sinh cực trị."
+    }
+  }
+}

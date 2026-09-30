@@ -22,16 +22,34 @@ export async function GET(req: NextRequest) {
           ? attempts.filter((a: any) => a.userId === userId || userId === "guest")
           : [];
 
-        // Convert user attempts into telemetries
+        const { getExamById } = await import("@/lib/examService");
+
+        // Convert user attempts into telemetries with true correctness verification
         for (const att of userAttempts) {
           if (att.answers && typeof att.answers === "object") {
             const timePerQ = Math.round((att.durationSeconds || 1800) / Math.max(1, Object.keys(att.answers).length));
+            
+            // Build answer key lookup from exam
+            const exam = att.examId ? await getExamById(att.examId) : null;
+            const answerKeyMap = new Map<string, string>();
+            if (exam) {
+              exam.sections.forEach((sec) => {
+                sec.questions.forEach((q) => {
+                  if (q.correctAnswerId) answerKeyMap.set(q.id, q.correctAnswerId.trim().toLowerCase());
+                });
+              });
+            }
+
             for (const [qId, ans] of Object.entries(att.answers)) {
+              const userAnsStr = String(ans).trim().toLowerCase();
+              const expectedAns = answerKeyMap.get(qId);
+              const isCorrect = expectedAns ? userAnsStr === expectedAns : Boolean(ans && ans !== "wrong");
+
               telemetries.push({
                 questionId: qId,
                 timeSpentSec: timePerQ,
                 expectedTimeSec: 75,
-                isCorrect: Boolean(ans),
+                isCorrect,
                 selectedOptionId: String(ans),
                 isGuessing: timePerQ < 15,
                 isBoggedDown: timePerQ > 150,

@@ -238,6 +238,7 @@ export const questionBank = {
       const qStr = filters.search.toLowerCase().trim();
       list = list.filter(
         (q) =>
+          q.id.toLowerCase().includes(qStr) ||
           q.text.toLowerCase().includes(qStr) ||
           (q.explanation && q.explanation.toLowerCase().includes(qStr)) ||
           (q.subject && q.subject.toLowerCase().includes(qStr)) ||
@@ -364,6 +365,34 @@ export const questionBank = {
   },
 
   /**
+   * Xóa toàn bộ các câu hỏi đã import vào (bộ câu hỏi thô OCR chưa hoàn thiện)
+   */
+  async purgeImportedQuestions(): Promise<{ purgedCount: number; remainingTotal: number }> {
+    await initQuestionBank();
+    let purgedCount = 0;
+    const all = Array.from(questionsCache.values());
+
+    for (const q of all) {
+      const isOcr = q.id && q.id.startsWith("bq-ocr-");
+      const isBankFile = q.source && q.source.endsWith("Bank.json");
+      if (isOcr || isBankFile) {
+        questionsCache.delete(q.id);
+        purgedCount++;
+        if (firestore) {
+          try {
+            await firestore.collection("questions").doc(q.id).delete();
+          } catch {}
+        }
+      }
+    }
+
+    if (purgedCount > 0) {
+      saveToDisk();
+    }
+    return { purgedCount, remainingTotal: questionsCache.size };
+  },
+
+  /**
    * Get overall stats of the question bank
    */
   async getStats(): Promise<BankStats> {
@@ -416,8 +445,17 @@ export const questionBank = {
 
     const sections: Section[] = await Promise.all(
       config.sections.map(async (secConfig) => {
-        // Lấy tất cả câu hỏi thuộc phần này
-        const pool = allQuestions.filter((q) => q.section === secConfig.sectionType);
+        // Lọc an toàn: Chỉ lấy câu hỏi đạt chuẩn (không rỗng đáp án, đủ phương án, có đáp án đúng)
+        const pool = allQuestions.filter((q) => {
+          if (q.section !== secConfig.sectionType) return false;
+          if (!q.text || q.text.trim().length < 5) return false;
+          if (q.type === "multiple-choice") {
+            if (!q.options || q.options.length < 2) return false;
+            if (q.options.some((o) => !o.text || o.text.trim().length === 0)) return false;
+            if (!q.correctAnswerId || q.correctAnswerId.trim() === "") return false;
+          }
+          return true;
+        });
 
         // Phân loại: Chùm câu hỏi vs Câu hỏi đơn
         const groupBuckets = new Map<string, BankQuestion[]>();
@@ -437,10 +475,13 @@ export const questionBank = {
         const shuffledGroups = shuffleArray(availableGroups);
         const shuffledSingles = shuffleArray(singleQuestions);
 
-        const maxGroupsAllowed = secConfig.maxGroups ?? 2;
+        // Cố định có tối thiểu ít nhất 2-3 câu hỏi chùm (nhóm ngữ liệu đọc hiểu / tình huống)
+        const minGroupsRequired = Math.max(secConfig.minGroups ?? 2, 2);
+        const maxGroupsAllowed = Math.max(minGroupsRequired, secConfig.maxGroups ?? 3);
         let selectedGroupQuestionsCount = 0;
         const selectedGroups: BankQuestion[][] = [];
 
+        // Ưu tiên chọn đủ số nhóm câu hỏi chùm tối thiểu (ít nhất 2-3 nhóm)
         for (const grp of shuffledGroups) {
           if (selectedGroups.length >= maxGroupsAllowed) break;
           if (selectedGroupQuestionsCount + grp.length <= secConfig.count) {
@@ -528,7 +569,7 @@ export const questionBank = {
         return {
           id: secConfig.id,
           title: secConfig.title,
-          durationMinutes: secConfig.durationMinutes,
+          durationMinutes: secConfig.durationMinutes ?? 60,
           questions: sectionQuestionsList,
           contexts: sectionContexts.length > 0 ? sectionContexts : undefined,
         };

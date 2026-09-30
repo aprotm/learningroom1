@@ -1,10 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { questionBank } from "@/lib/questionBankService";
 import { ExamGenerationConfig } from "@/types/questionBank";
+import { getCurrentSession } from "@/lib/auth";
+import { db } from "@/lib/db";
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const ip = req.headers.get("x-forwarded-for") || "local";
+    const session = await getCurrentSession();
+    const rateKey = session ? `exam_gen:${session.id}` : `exam_gen:ip_${ip}`;
+
+    // Rate limit: max 8 exams per 5 minutes per user/IP to prevent disk/resource DoS
+    const rate = db.rateLimit.consume(rateKey, 8, 5 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: `Bạn đang tạo đề quá nhanh! Vui lòng thử lại sau ${rate.retryAfterSeconds} giây.` },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
+    }
+
+    const body = await req.json().catch(() => ({}));
     const mode = body.mode || "full-group-1"; // 'full-group-1' | 'full-group-2' | 'full-group-3' | 'quantitative' | 'qualitative' | 'english' | 'science'
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
 
@@ -14,10 +29,10 @@ export async function POST(req: NextRequest) {
       // Nhóm 1: Tiếng Anh (50 câu)
       config = {
         id: `hsa-full-en-${randomSuffix}`,
-        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Tiếng Anh) #${randomSuffix}`,
+        title: "Đề Thi ĐGNL Chuẩn HSA (Phần 3: Tiếng Anh)",
         category: "full",
         durationMinutes: 195,
-        maxGroupsPerSection: 2,
+        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
@@ -25,7 +40,8 @@ export async function POST(req: NextRequest) {
             sectionType: "quantitative",
             count: 50,
             durationMinutes: 75,
-            maxGroups: 1,
+            minGroups: 2,
+            maxGroups: 3,
           },
           {
             id: "sec-2",
@@ -33,7 +49,8 @@ export async function POST(req: NextRequest) {
             sectionType: "qualitative",
             count: 50,
             durationMinutes: 60,
-            maxGroups: 2,
+            minGroups: 2,
+            maxGroups: 3,
           },
           {
             id: "sec-3",
@@ -41,7 +58,8 @@ export async function POST(req: NextRequest) {
             sectionType: "english",
             count: 50,
             durationMinutes: 60,
-            maxGroups: 2,
+            minGroups: 2,
+            maxGroups: 3,
           },
         ],
       };
@@ -49,10 +67,10 @@ export async function POST(req: NextRequest) {
       // Nhóm 2: Vật lý, Hóa học, Sinh học (50 câu)
       config = {
         id: `hsa-full-nat-${randomSuffix}`,
-        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Vật lý, Hóa học, Sinh học) #${randomSuffix}`,
+        title: "Đề Thi ĐGNL Chuẩn HSA (Phần 3: Vật lý, Hóa học, Sinh học)",
         category: "full",
         durationMinutes: 195,
-        maxGroupsPerSection: 2,
+        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
@@ -60,7 +78,8 @@ export async function POST(req: NextRequest) {
             sectionType: "quantitative",
             count: 50,
             durationMinutes: 75,
-            maxGroups: 1,
+            minGroups: 2,
+            maxGroups: 3,
           },
           {
             id: "sec-2",
@@ -68,7 +87,8 @@ export async function POST(req: NextRequest) {
             sectionType: "qualitative",
             count: 50,
             durationMinutes: 60,
-            maxGroups: 2,
+            minGroups: 2,
+            maxGroups: 3,
           },
           {
             id: "sec-3",
@@ -76,7 +96,8 @@ export async function POST(req: NextRequest) {
             sectionType: "science",
             count: 50,
             durationMinutes: 60,
-            maxGroups: 2,
+            minGroups: 2,
+            maxGroups: 3,
           },
         ],
       };
@@ -84,10 +105,10 @@ export async function POST(req: NextRequest) {
       // Nhóm 3: Sinh học, Lịch sử, Địa lí (50 câu)
       config = {
         id: `hsa-full-soc-${randomSuffix}`,
-        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Sinh học, Lịch sử, Địa lí) #${randomSuffix}`,
+        title: "Đề Thi ĐGNL Chuẩn HSA (Phần 3: Sinh học, Lịch sử, Địa lí)",
         category: "full",
         durationMinutes: 195,
-        maxGroupsPerSection: 2,
+        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
@@ -95,7 +116,8 @@ export async function POST(req: NextRequest) {
             sectionType: "quantitative",
             count: 50,
             durationMinutes: 75,
-            maxGroups: 1,
+            minGroups: 2,
+            maxGroups: 3,
           },
           {
             id: "sec-2",
@@ -103,7 +125,8 @@ export async function POST(req: NextRequest) {
             sectionType: "qualitative",
             count: 50,
             durationMinutes: 60,
-            maxGroups: 2,
+            minGroups: 2,
+            maxGroups: 3,
           },
           {
             id: "sec-3",
@@ -111,7 +134,8 @@ export async function POST(req: NextRequest) {
             sectionType: "science",
             count: 50,
             durationMinutes: 60,
-            maxGroups: 2,
+            minGroups: 2,
+            maxGroups: 3,
           },
         ],
       };
@@ -121,7 +145,7 @@ export async function POST(req: NextRequest) {
         title: `Đề Luyện Tư Duy Định Lượng (Toán học) #${randomSuffix}`,
         category: "quantitative",
         durationMinutes: 75,
-        maxGroupsPerSection: 1,
+        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
@@ -129,7 +153,8 @@ export async function POST(req: NextRequest) {
             sectionType: "quantitative",
             count: 50,
             durationMinutes: 75,
-            maxGroups: 1,
+            minGroups: 2,
+            maxGroups: 3,
           },
         ],
       };
@@ -139,7 +164,7 @@ export async function POST(req: NextRequest) {
         title: `Đề Luyện Tư Duy Định Tính (Ngữ văn) #${randomSuffix}`,
         category: "qualitative",
         durationMinutes: 60,
-        maxGroupsPerSection: 2,
+        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
@@ -147,7 +172,8 @@ export async function POST(req: NextRequest) {
             sectionType: "qualitative",
             count: 50,
             durationMinutes: 60,
-            maxGroups: 2,
+            minGroups: 2,
+            maxGroups: 3,
           },
         ],
       };
@@ -157,7 +183,7 @@ export async function POST(req: NextRequest) {
         title: `Đề Luyện Tiếng Anh HSA #${randomSuffix}`,
         category: "english",
         durationMinutes: 60,
-        maxGroupsPerSection: 2,
+        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
@@ -165,14 +191,15 @@ export async function POST(req: NextRequest) {
             sectionType: "english",
             count: 50,
             durationMinutes: 60,
-            maxGroups: 2,
+            minGroups: 2,
+            maxGroups: 3,
           },
         ],
       };
     } else if (mode === "sprint-15" || mode === "quick-sprint") {
       config = {
         id: `hsa-sprint-${randomSuffix}`,
-        title: `Sprint 15 Phút: Luyện Phản Xạ Nhanh HSA #${randomSuffix}`,
+        title: "Sprint 15 Phút: Luyện Phản Xạ Nhanh HSA",
         category: "full",
         durationMinutes: 15,
         maxGroupsPerSection: 1,
@@ -183,6 +210,7 @@ export async function POST(req: NextRequest) {
             sectionType: "quantitative",
             count: 15,
             durationMinutes: 15,
+            minGroups: 1,
             maxGroups: 1,
           },
         ],
@@ -190,7 +218,7 @@ export async function POST(req: NextRequest) {
     } else if (mode === "group-passage") {
       config = {
         id: `hsa-passage-${randomSuffix}`,
-        title: `Chuyên Đề Chùm Ngữ Liệu & Đọc Hiểu HSA #${randomSuffix}`,
+        title: "Chuyên Đề Chùm Ngữ Liệu & Đọc Hiểu HSA",
         category: "qualitative",
         durationMinutes: 30,
         maxGroupsPerSection: 3,
@@ -201,6 +229,7 @@ export async function POST(req: NextRequest) {
             sectionType: "qualitative",
             count: 20,
             durationMinutes: 30,
+            minGroups: 2,
             maxGroups: 3,
           },
         ],
@@ -208,10 +237,10 @@ export async function POST(req: NextRequest) {
     } else {
       config = {
         id: `hsa-sci-${randomSuffix}`,
-        title: `Đề Luyện Khoa Học HSA #${randomSuffix}`,
+        title: "Đề Luyện Chuyên Đề: Khoa Học HSA",
         category: "science",
         durationMinutes: 60,
-        maxGroupsPerSection: 2,
+        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
@@ -219,7 +248,8 @@ export async function POST(req: NextRequest) {
             sectionType: "science",
             count: 50,
             durationMinutes: 60,
-            maxGroups: 2,
+            minGroups: 2,
+            maxGroups: 3,
           },
         ],
       };

@@ -31,11 +31,11 @@ export async function GET(req: NextRequest) {
       questionBank.getStats(),
     ]);
 
-    // Sanitize questions for non-admin: strip correctAnswerId and explanation
+    // Sanitize questions for non-admin: strip correctAnswerId, explanation, and keyImageUrl
     const safeQuestions = isAdmin 
       ? result.questions 
       : result.questions.map(q => {
-          const { correctAnswerId, explanation, ...safeQ } = q;
+          const { correctAnswerId, explanation, keyImageUrl, ...safeQ } = q;
           return safeQ;
         });
 

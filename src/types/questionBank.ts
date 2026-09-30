@@ -56,7 +56,8 @@ export interface ExamSectionConfig {
   title: string;
   sectionType: BankSection;
   count: number;
-  durationMinutes: number;
+  durationMinutes?: number;
+  minGroups?: number; // Tối thiểu số chùm câu hỏi cho phần này (mặc định ít nhất 2-3)
   maxGroups?: number; // Tối đa số chùm câu hỏi cho phần này (mặc định 2-3)
 }
 

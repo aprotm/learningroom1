@@ -12,7 +12,7 @@ export default function MistakesPage() {
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       <Header />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full">
+      <main className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-12 flex-1">
         <MistakeNotebook />
       </main>
 

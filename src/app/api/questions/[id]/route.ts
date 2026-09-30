@@ -12,6 +12,16 @@ export async function GET(
     if (!q) {
       return NextResponse.json({ error: "Question not found" }, { status: 404 });
     }
+
+    const session = await getCurrentSession();
+    const isAdmin = session?.role === "admin";
+
+    if (!isAdmin) {
+      // Zero Client-Side Answer Leak: Sanitize answer keys for non-admin
+      const { correctAnswerId, explanation, keyImageUrl, ...safeQuestion } = q;
+      return NextResponse.json(safeQuestion);
+    }
+
     return NextResponse.json(q);
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });

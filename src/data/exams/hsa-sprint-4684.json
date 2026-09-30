@@ -1,0 +1,377 @@
+{
+  "id": "hsa-sprint-4684",
+  "title": "Sprint 15 Phút: Luyện Phản Xạ Nhanh HSA (Đề Số 03)",
+  "description": "15 câu hỏi phản xạ nhanh rèn luyện tư duy nhạy bén và tốc độ làm bài dưới áp lực thời gian.",
+  "category": "full",
+  "durationMinutes": 15,
+  "totalQuestions": 15,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Sprint 15 Câu Tăng Tốc",
+      "durationMinutes": 15,
+      "questions": [
+        {
+          "id": "bq-ocr-quan-1789742758802-h8jk0",
+          "questionNumber": 1,
+          "text": "Có bao nhiêu số nguyên $m \\in (-20; 20)$ để phương trình $7^x + m = 6\\log_7 (6x - m)$ có nghiệm thực?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$19$."
+            },
+            {
+              "id": "b",
+              "text": "$21$."
+            },
+            {
+              "id": "c",
+              "text": "$18$."
+            },
+            {
+              "id": "d",
+              "text": "$20$."
+            }
+          ],
+          "correctAnswerId": "d",
+          "explanation": "Đặt $t = \\log_7 (6x - m) \\Leftrightarrow 6x - m = 7^t \\Leftrightarrow 6x - 7^t = m$.\nKhi đó phương trình trở thành $7^x + (6x - 7^t) = 6t \\Leftrightarrow 7^x + 6x = 7^t + 6t \\Leftrightarrow x = t$.\nKhi đó ta có PT: $6x - 7^x = m$. Xét hàm số $f(x) = 6x - 7^x$; $x \\in \\mathbb{R}$\nCó $f'(x) = 6 - 7^x \\ln 7 \\Rightarrow f'(x) = 0 \\Leftrightarrow x = \\log_7 \\frac{6}{\\ln 7} = x_0$.\nTa có BBT\nTừ BBT ta thấy PT có nghiệm $\\Leftrightarrow m \\le y(x_0) = 6\\log_7 \\frac{6}{\\ln 7} - 7^{\\log_7 \\frac{6}{\\ln 7}} \\approx 0,389$.\nMà $m \\in (-20; 20); m \\in \\mathbb{Z} \\Rightarrow m \\in \\{-19; -18; \\dots; 0\\}$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742759167-rm24y",
+          "questionNumber": 2,
+          "text": "Công ty FTK chuyên về mua bán xe ô tô đã qua sử dụng, sau khi khảo sát thị trường 6 tháng đã đưa ra công thức chung về giá trị còn lại của ô tô 4 chỗ kể từ khi đưa vào sử dụng (các loại xe 4 chỗ không sử dụng mục đích kinh doanh) được tính $P(t) = A \\cdot \\left(\\frac{3}{4}\\right)^{\\frac{t}{4}}$. Trong đó $A$ là giá tiền ban đầu mua xe, $t$ là số năm kể từ khi đưa vào sử dụng. Giá trị còn lại của xe ô tô sau 30 tháng đưa vào sử dụng là bao nhiêu đồng? Biết giá trị mua xe ban đầu là 920 triệu đồng.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "768601304",
+          "explanation": "Ta có: $A = 920$ triệu đồng; $t = 2,5$ năm\\nVậy giá trị còn lại của xe ô tô sau 30 tháng đưa vào sử dụng là:\\n$P(2,5) = 920. \\left(\\frac{3}{4}\\right)^{\\frac{2,5}{4}} = 768\\;601\\;304$ (đồng).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-393236",
+          "questionNumber": 3,
+          "text": "Nếu Z ngồi cạnh P và M thì phát biểu nào sau đây luôn sai?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "M và P ngồi bên phải X."
+            },
+            {
+              "id": "b",
+              "text": "M và Y ngồi bên phải Z."
+            },
+            {
+              "id": "c",
+              "text": "M và Z ngồi bên trái Y."
+            },
+            {
+              "id": "d",
+              "text": "M và X ngồi bên trái Q."
+            }
+          ],
+          "correctAnswerId": "m và y ngồi bên phải z.",
+          "explanation": "Từ các điều kiện “Z ngồi cạnh P và M”; “Các học sinh nam không ngồi cạnh nhau”; “P ngồi ở ghế thứ năm”; “Y ngồi ở phía bên phải P” ⇒ Học sinh ngồi ở ghế thứ 3, 4, 5, 6 lần lượt là M, Z, P, Y. Kết hợp với điều kiện “M ngồi cạnh X” ⇒ M ngồi ở ghế thứ 2. ⇒ “M và Y ngồi bên phải Z” không thể xảy ra.",
+          "contextId": "ctx_grp_De_0011_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-239965",
+          "questionNumber": 4,
+          "text": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh bằng $1$. Gọi $M$ là trung điểm cạnh $BB'$. Mặt phẳng $(MA'D)$ cắt cạnh $BC$ tại $K$. Thể tích khối đa diện lồi $A'B'C'D'MKCD$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{7}{24}$."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{7}{17}$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{1}{24}$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{17}{24}$."
+            }
+          ],
+          "correctAnswerId": "d",
+          "explanation": "$V = V_{ABCD.A'B'C'D'} = 1$\nKéo dài $A'M$ và $AB$ cắt nhau tại $E$. Suy ra $K = DE \\cap BC$.\nDễ thấy $B$ là trung điểm $EA$ và $K$ là trung điểm $BC$\nCó $V_{A'B'C'D'MKCD} = V - V_{A'ADMBK} = V - (V_{A'.ADE} - V_{M.BEK}) = 1 - \\left(\\frac{1}{3} - \\frac{1}{24}\\right) = 1 - \\frac{7}{24} = \\frac{17}{24}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742759073-xqo1n",
+          "questionNumber": 5,
+          "text": "Cho phương trình $\\sqrt[3]{(\\sin x + m)^2} + \\sqrt[3]{\\sin^2 x - m^2} = 2\\sqrt[3]{(\\sin x - m)^2}$. Gọi $S = [a; b]$ là tập hợp tất cả các giá trị thực của tham số $m$ để phương trình trên có nghiệm thực. Tính giá trị của $P = a^2 + b^2$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$P = 4$."
+            },
+            {
+              "id": "b",
+              "text": "$P = 2$."
+            },
+            {
+              "id": "c",
+              "text": "$P = \\frac{162}{49}$."
+            },
+            {
+              "id": "d",
+              "text": "$P = \\frac{49}{162}$."
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "TH1: $\\sin x = m$ thì ta có $\\sqrt[3]{(2m)^2} = 0 \\Leftrightarrow m = 0$. Khi đó phương trình có nghiệm $x = k\\pi, k \\in \\mathbb{Z}$.\n\nTH2: $\\sin x \\neq m$ thì phương trình đã cho tương đương $\\sqrt[3]{\\left(\\frac{\\sin x + m}{\\sin x - m}\\right)^2} + \\sqrt[3]{\\frac{\\sin x + m}{\\sin x - m}} - 2 = 0$.\n\nGiải ra ta được:\n$$\\left[\\begin{array}{l} \\sqrt[3]{\\frac{\\sin x + m}{\\sin x - m}} = 1 \\\\ \\sqrt[3]{\\frac{\\sin x + m}{\\sin x - m}} = -2 \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} \\frac{\\sin x + m}{\\sin x - m} = 1 \\\\ \\frac{\\sin x + m}{\\sin x - m} = -8 \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} m = 0 \\\\ 9\\sin x = 7m \\end{array}\\right.$\n\nDo đó để phương trình có nghiệm thực thì $\\left\\{\\begin{array}{l} \\frac{7m}{9} \\neq m \\\\ -\\frac{9}{7} \\leq m \\leq \\frac{9}{7} \\end{array}\\right.$\n$$\\Leftrightarrow \\left\\{\\begin{array}{l} m \\neq 0 \\\\ -\\frac{9}{7} \\leq m \\leq \\frac{9}{7} \\end{array}\\right.$$\n\nKL: Hợp hai trường hợp suy ra tập hợp tất cả các giá trị thực của tham số $m$ cần tìm là:\n$S = \\left[\\frac{-7}{9}; \\frac{7}{9}\\right] \\Rightarrow P = a^2 + b^2 = \\left(-\\frac{9}{7}\\right)^2 + \\left(\\frac{9}{7}\\right)^2 = \\frac{162}{49}$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-214354",
+          "questionNumber": 6,
+          "text": "Cho dãy số $(x_n): \\begin{cases} x_1 = 1 \\\\ x_n = \\frac{2n}{(n-1)^2} \\sum_{i=1}^{n-1} x_i, n = 2, 3, \\dots \\end{cases}$. Xét dãy số $y_n = x_{n+1} - x_n$. Khẳng định nào sau đây đúng về dãy $(y_n)$?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "Giảm, chặn trên."
+            },
+            {
+              "id": "b",
+              "text": "Giảm, bị chặn."
+            },
+            {
+              "id": "c",
+              "text": "Tăng, chặn dưới."
+            },
+            {
+              "id": "d",
+              "text": "Tăng, bị chặn."
+            }
+          ],
+          "correctAnswerId": "d",
+          "explanation": "Đáp án\nTăng, bị chặn.\n\nGiải thích\nTa có\n$x_{n+1} = \\frac{2(n+1)}{n^2} \\sum_{i=1}^n x_i = \\frac{2(n+1)}{n^2} \\left(x_n + \\sum_{i=1}^{n-1} x_i\\right)$\n$= \\frac{2(n+1)}{n^2} \\left(x_n + \\frac{(n-1)^2}{2n} x_n\\right) = \\frac{(n+1)(n^2+1)}{n^3} x_n$.\nDo đó $y_n = x_{n+1} - x_n = \\frac{n^2+n+1}{n^3} x_n$\n• Ta chứng minh dãy $(y_n)$ tăng.\nTa có $y_{n+1} - y_n = \\frac{(n+1)^2+n+2}{(n+1)^3} \\cdot \\frac{(n+1)(n^2+1)}{n^3} x_n - \\frac{n^2+n+1}{n^3} x_n$\n$= \\frac{(n^2+3n+3)(n^2+1) - (n^2+n+1)(n^2+2n+1)}{n^3(n+1)^2} x_n = \\frac{2x_n}{n^3(n+1)^2} > 0, \\forall n = 1, 2, \\dots$\n• Ta chứng minh dãy $(y_n)$ bị chặn.\nTa có $y_n = x_{n+1} - x_n = \\frac{n^2+n+1}{n^3} x_n > 0 \\forall n$\nTa sẽ chứng minh: $x_n \\le 4(n-1)$ (1) với $\\forall n = 2, 3 \\dots$ bằng quy nạp.\n* Với $n=2$, ta có: $x_2 = 4x_1 = 4$ nên (1) đúng với $n=2$\n* Giả sử (1) đúng với $n$, tức là $x_n \\le 4(n-1)$, ta có\n$x_{n+1} = \\frac{(n+1)(n^2+1)}{n^3} x_n \\le \\frac{4(n^4-1)}{n^3} < 4n$\nNên (1) đúng với $n+1$. Theo nguyên lí quy nạp ta suy ra (1) đúng.\nTa có $0 < y_n = \\frac{n^2+n+1}{n^3} x_n \\le \\frac{4(n-1)(n^2+n+1)}{n^3} = \\frac{4(n^3-1)}{n^3} < 4$\nVậy dãy $(y_n)$ tăng và bị chặn.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742759073-prbc9",
+          "questionNumber": 7,
+          "text": "Có bao nhiêu số nguyên $m \\in [-10; 10]$ để hàm số $y = \\left|mx^3 - 3mx^2 + (3m - 2)x + 2 - m\\right|$ có 5 điểm cực trị?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "7."
+            },
+            {
+              "id": "b",
+              "text": "10."
+            },
+            {
+              "id": "c",
+              "text": "9."
+            },
+            {
+              "id": "d",
+              "text": "11."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Xét $f(x) = mx^3 - 3mx^2 + (3m - 2)x + 2 - m = (x - 1)\\left(mx^2 - 2mx + m - 2\\right)$\n$\\Rightarrow f'(x) = 3mx^2 - 6mx + (3m - 2)$\nVì hàm số $y = f(x)$ có tối đa hai điểm cực trị và phương trình $f(x) = 0$ có tối đa 3 nghiệm thực phân biệt\nnên hàm số $y = |f(x)|$ có 5 điểm cực trị.\n$\\Leftrightarrow$ Hàm số $y = f(x)$ có hai điểm cực trị và phương trình $f(x) = 0$ có 3 nghiệm thực phân biệt.\n$\\Leftrightarrow$ Phương trình $f'(x) = 0$ có hai nghiệm phân biệt và phương trình $mx^2 - 2mx + m - 2 = 0$ (*) có 3 nghiệm thực phân biệt khác 1.\n$\\Leftrightarrow \\begin{cases} m \\neq 0 \\\\ \\Delta'_{f'(x)} = 9m^2 - 3m(3m - 2) > 0 \\\\ \\Delta'_{(*)} = m^2 - m(m - 2) > 0 \\\\ m - 2m + m - 2 \\neq 0 \\end{cases} \\Leftrightarrow m > 0$.\nMà $m \\in [-10; 10], m \\in \\mathbb{Z}$ nên $m \\in \\{1; 2; \\dots; 10\\}$.\nVậy có 10 giá trị $m$ thỏa mãn ycbt.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-241314",
+          "questionNumber": 8,
+          "text": "Cho lăng trụ đứng tam giác $ABC.A'B'C'$ có đáy là tam giác $ABC$ cân với $AB = AC = a$ và góc $\\widehat{BAC} = 120^0$, cạnh bên $BB' = a$. Khoảng cách giữa hai đường thẳng $AB'$ và $BC'$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{\\sqrt{93}a}{31}$."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{\\sqrt{35}a}{27}$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{a\\sqrt{3}}{2}$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{a\\sqrt{5}}{3}$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Gọi $O, O', I$ lần lượt là trung điểm của $BC, BC$ và $AC$.\nTa có: $OO' \\perp OA', OO' \\perp B'C'$\nTam giác $A'B'O$ là một nửa tam giác đều có cạnh $A'B' = a$ nên $A'O = \\frac{a\\sqrt{3}}{2}$.\nQua $I$ lấy $D'$ đối xứng với $B'$. Dựng hình lăng trụ đứng đáy là hình thoi $AB'CD'$.\nXét $ABCD$ có $\\begin{cases} AB // C'D' \\\\ AB = C'D' \\end{cases} \\Rightarrow ABCD$ là hình bình hành $\\Rightarrow AD' // BC'$\n$\\Rightarrow BC' // (AB'D') \\Rightarrow d(AB', BC') = d(B, (AB'D'))$\nChọn hệ trục tọa độ $Oxyz$ như hình vẽ. Không mất tính tổng quát chọn $a = 1$.\nTa có $B'\\left(\\frac{\\sqrt{3}}{2}; 0; 0\\right), C'\\left(-\\frac{\\sqrt{3}}{2}; 0; 0\\right), A\\left(0; -\\frac{1}{2}; 1\\right), B\\left(\\frac{\\sqrt{3}}{2}; 0; 1\\right), C\\left(-\\frac{\\sqrt{3}}{2}; 0; 1\\right), A'\\left(0; -\\frac{1}{2}; 0\\right)$\n$\\Rightarrow I\\left(-\\frac{\\sqrt{3}}{4}; -\\frac{1}{4}; 0\\right) \\Rightarrow D'\\left(-\\sqrt{3}; -\\frac{1}{2}; 0\\right)$\n$\\Rightarrow \\overrightarrow{AB'} = \\left(\\frac{\\sqrt{3}}{2}; \\frac{1}{2}; -1\\right), \\overrightarrow{AD'} = \\left(-\\sqrt{3}; 0; -1\\right) \\Rightarrow [\\overrightarrow{AB'}, \\overrightarrow{AD'}] = \\left(-\\frac{1}{2}; \\frac{3\\sqrt{3}}{2}; \\frac{\\sqrt{3}}{2}\\right)$\n$\\Rightarrow (AB'D') : x - 3\\sqrt{3}y - \\sqrt{3}z - \\frac{\\sqrt{3}}{2} = 0 \\Rightarrow d(B, (A'BD)) = \\frac{\\sqrt{93}}{31}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-240965",
+          "questionNumber": 9,
+          "text": "Biết $\\int_{1}^{8} f(x)\\mathrm{d}x = -2$; $\\int_{1}^{4} f(x)\\mathrm{d}x = 3$; $\\int_{1}^{4} g(x)\\mathrm{d}x = 7$. Mệnh đề nào sau đây sai?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\int_{4}^{8} f(x)\\mathrm{d}x + \\int_{1}^{4} g(x)\\mathrm{d}x = 8$."
+            },
+            {
+              "id": "b",
+              "text": "$\\int_{1}^{4} [f(x) + g(x)]\\mathrm{d}x = 10$."
+            },
+            {
+              "id": "c",
+              "text": "$\\int_{4}^{8} f(x)\\mathrm{d}x = -5$."
+            },
+            {
+              "id": "d",
+              "text": "$\\int_{1}^{4} [4f(x) - 2g(x)]\\mathrm{d}x = -2$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Mệnh đề $\\int_{4}^{8} f(x)\\mathrm{d}x + \\int_{1}^{4} g(x)\\mathrm{d}x = 8$ sai vì\n$\\int_{4}^{8} f(x)\\mathrm{d}x + \\int_{1}^{4} g(x)\\mathrm{d}x = \\int_{1}^{8} f(x)\\mathrm{d}x - \\int_{1}^{4} f(x)\\mathrm{d}x + \\int_{1}^{4} g(x)\\mathrm{d}x = -2 - 3 + 7 = 2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742759033-5xte4",
+          "questionNumber": 10,
+          "text": "Trong không gian $Oxyz$, cho đường thẳng $d:\\begin{cases}x = 1 + 2t \\\\ y = 3t \\\\ z = t\\end{cases} (t \\in \\mathbb{R})$ và mặt cầu $(S): x^2 + y^2 + z^2 - 2mx + 2mz - 1 = 0$. Tổng các giá trị của tham số $m$ thỏa mãn đường thẳng $d$ tiếp xúc với mặt cầu $(S)$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "-24",
+          "explanation": "Cách 1: Thay phương trình của $d$ vào phương trình của $(S)$ ta được:\n$(1 + 2t)^2 + (3t)^2 + t^2 - 2m(1 + 2t) + 2mt - 1 = 0 \\Leftrightarrow 14t^2 + 2(2 - m)t - 2m = 0$ (1)\nĐể $d$ tiếp xúc với $(S)$ thì (1) có 1 nghiệm duy nhất $\\Leftrightarrow \\Delta' = (2 - m)^2 + 28m = 0 \\Leftrightarrow m = -12 \\pm 2\\sqrt{35}$.\nVậy tổng các giá trị của tham số $m$ thỏa mãn là $-24$.\nCách 2: $d$ đi qua $M(1; 0; 0)$, nhận $\\vec{u} = (2; 3; 1)$ là vectơ chỉ phương; $(S)$ có tâm $I(m; 0; -m)$, bán kính $R = \\sqrt{2m^2 + 1}$.\nĐể $d$ tiếp xúc với $(S)$ thì $d(I, d) = \\frac{\\|[\\vec{IM}, \\vec{u}]\\|}{\\|\\vec{u}\\|} = R$. Giải phương trình ta tìm được $m$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-258590",
+          "questionNumber": 11,
+          "text": "Hệ số của $x^5$ trong khai triển $M = -4x^2(1 + x)^4 + x^3(1 + x^2)^5$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$."
+            },
+            {
+              "id": "b",
+              "text": "$-3$."
+            },
+            {
+              "id": "c",
+              "text": "$11$."
+            },
+            {
+              "id": "d",
+              "text": "$-11$."
+            }
+          ],
+          "correctAnswerId": "d",
+          "explanation": "Để tìm hệ số của $x^5$ trong khai triển $M$, ta cần tìm hệ số của $x^3$ trong khai triển $(1 + x)^4$ và hệ số của $x^2$ trong khai triển $(1 + x^2)^5$.\nMà $(1 + x)^4 = 1 + 4x + 6x^2 + 4x^3 + x^4$; $(1 + x^2)^5 = 1 + 5x^2 + 10x^4 + 10x^6 + 5x^8 + x^{10}$.\n$M = -4x^2(1 + x)^4 + x^3(1 + x^2)^5$\n$= -4x^2(\\dots + 4x^3 + \\dots) + x^3(\\dots + 5x^2 + \\dots)$\n$= \\dots - 16x^5 + \\dots + 5x^5 + \\dots$\n$= \\dots - 11x^5 + \\dots$\nVậy hệ số của $x^5$ trong khai triển $M$ là $-11$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-295644",
+          "questionNumber": 12,
+          "text": "Số các nghiệm nguyên không âm của bất phương trình $x_1 + x_2 + x_3 + x_4 \\le 11$ là bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "1365",
+          "explanation": "Nhận xét: Đứng trước bài toán này nhiều học sinh sẽ đưa về việc xét 12 phương trình dạng $x_1 + x_2 + x_3 + x_4 = i \\; (i = \\overline{0, 11})$\nSố nghiệm cần tìm bằng $\\sum_{i=0}^{11} C_{3+i}^3 = 1365$ (nghiệm).\nTa vẫn giải được theo cách trên nếu thay số 11 bởi một số nguyên lớn hơn nhưng mất thời gian vào việc tính toán. Sau đây là cách giải có tính sáng tạo hơn.\nSố nghiệm cần tìm bằng số nghiệm nguyên không âm của phương trình $x_1 + x_2 + x_3 + x_4 + x_5 = 11$.\nVậy phương trình có $C_{15}^4 = 1365$ (nghiệm).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-268652",
+          "questionNumber": 13,
+          "text": "Tìm tất cả các giá trị của tham số $m$ để hàm số $y = \\frac{1}{m \\log_3^2 x - 4 \\log_3 x + m + 3}$ xác định trên khoảng $(0; +\\infty)$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m \\in (-4; 1)$"
+            },
+            {
+              "id": "b",
+              "text": "$m \\in [1; +\\infty)$"
+            },
+            {
+              "id": "c",
+              "text": "$m \\in (-\\infty; -4) \\cup (1; +\\infty)$"
+            },
+            {
+              "id": "d",
+              "text": "$m \\in (1; +\\infty)$"
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "Đặt $t = \\log_3 x$, khi đó $x \\in (0; +\\infty) \\Leftrightarrow t \\in \\mathbb{R}$.\n$y = \\frac{1}{m \\log_3^2 x - 4 \\log_3 x + m + 3}$ trở thành $y = \\frac{1}{mt^2 - 4t + m + 3}$.\nHàm số $y = \\frac{1}{m \\log_3^2 x - 4 \\log_3 x + m + 3}$ xác định trên khoảng $(0; +\\infty)$ khi và chỉ khi hàm số $y = \\frac{1}{mt^2 - 4t + m + 3}$ xác định trên $\\mathbb{R}$\n$\\Leftrightarrow mt^2 - 4t + m + 3 = 0$ vô nghiệm\n$\\Leftrightarrow \\Delta' = 4 - m^2 - 3m < 0 \\Leftrightarrow m < -4 \\vee m > 1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-248053",
+          "questionNumber": 14,
+          "text": "Cho hình hộp $ABCD.A'B'C'D'$. Người ta định nghĩa 'Mặt chéo của hình hộp là mặt tạo bởi hai đường chéo của hình hộp đó'. Hỏi hình hộp $ABCD.A'B'C'D'$ có mấy mặt chéo?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "4."
+            },
+            {
+              "id": "b",
+              "text": "6."
+            },
+            {
+              "id": "c",
+              "text": "8."
+            },
+            {
+              "id": "d",
+              "text": "10."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Các mặt chéo của hình hộp là $(ADC'B'); (A'D'CB); (ABC'D'); (DCB'A'); (ACC'A'); (BDD'B')",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-221049",
+          "questionNumber": 15,
+          "text": "$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x}$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$."
+            },
+            {
+              "id": "b",
+              "text": "$0$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{5}{3}$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{5}{6}$. (K,BT,VDC)"
+            }
+          ],
+          "correctAnswerId": "\\frac{5}{6}",
+          "explanation": "Đáp án\n$\\frac{5}{6}$.\n(K,BT,VDC)\n\nGiải thích\n$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1 - \\sqrt{1-x} + 1}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} - \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = A - B$\n$A = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt[3]{1+x} - 1)\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\lim_{x \\to 0} \\frac{1+x-1}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}$\n$= \\lim_{x \\to 0} \\frac{1}{\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\frac{1}{3}$\n$B = \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt{1-x} - 1)(\\sqrt{1-x} + 1)}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{1-x-1}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{-x}{x(\\sqrt{1-x} + 1)}$\n$= \\lim_{x \\to 0} \\frac{-1}{(\\sqrt{1-x} + 1)} = -\\frac{1}{2}$\n$\\Rightarrow \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\frac{1}{3} + \\frac{1}{2} = \\frac{5}{6}$",
+          "subject": "Toán học"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0011_q48_q50",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50**\n\nCó 7 học sinh được xếp ngồi vào 7 ghế trong một hàng từ trái sang phải. Trong đó có 4 học sinh nam là M, N, P, Q và 3 học sinh nữ là X, Y, Z. Chỗ ngồi của học sinh được xếp theo các nguyên tắc:\n• Mỗi ghế chỉ có 1 học sinh ngồi;\n• Các học sinh nam không ngồi cạnh nhau;\n• P ngồi ở ghế thứ năm (từ trái qua phải);\n• Y ngồi ở phía bên phải P;\n• M ngồi cạnh X."
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-09-19T23:56:18.875Z"
+}

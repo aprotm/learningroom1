@@ -11,8 +11,12 @@ import {
   Scale,
   Sparkles
 } from "lucide-react";
+import { HsaLogoIcon } from "@/components/ui/HsaLogo";
 
 export function Footer() {
+  // Tạm ẩn footer theo yêu cầu UI/UX tối ưu không gian hiển thị toàn trang
+  return null;
+
   return (
     <footer className="bg-white border-t border-slate-200/80 text-slate-600 font-sans mt-auto">
       {/* Upper Content Section */}
@@ -22,8 +26,8 @@ export function Footer() {
           {/* Column 1: Brand & Purpose */}
           <div className="space-y-4 lg:col-span-1">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-indigo-600 flex items-center justify-center text-white font-black text-lg shadow-sm shadow-blue-500/20">
-                <GraduationCap className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center p-1 shadow-xs">
+                <HsaLogoIcon size={30} />
               </div>
               <div>
                 <span className="text-base font-black text-slate-900 tracking-tight block leading-tight">

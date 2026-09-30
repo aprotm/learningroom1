@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgSci" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F0C29" />
+      <stop offset="50%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#312E81" />
+    </linearGradient>
+    <linearGradient id="cyanPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+    <radialGradient id="sciGlow" cx="75%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="640" height="240" fill="url(#bgSci)" />
+  <rect width="640" height="240" fill="url(#sciGlow)" />
+
+  <!-- Subtle Constellation / Lattice Grid -->
+  <g opacity="0.12" stroke="#A5B4FC" stroke-width="0.8">
+    <circle cx="150" cy="50" r="1.5" fill="#FFFFFF" />
+    <circle cx="280" cy="90" r="1.5" fill="#FFFFFF" />
+    <circle cx="380" cy="40" r="1.5" fill="#FFFFFF" />
+    <circle cx="100" cy="180" r="1.5" fill="#FFFFFF" />
+    <line x1="150" y1="50" x2="280" y2="90" />
+    <line x1="280" y1="90" x2="380" y2="40" />
+  </g>
+
+  <!-- Quantum Atom Orbitals &amp; Molecular Benzene Ring (Right side) -->
+  <g transform="translate(485, 120)">
+    <!-- Benzene Hexagon Lattice (Subtle in back) -->
+    <polygon points="0,-60 52,-30 52,30 0,60 -52,30 -52,-30" fill="none" stroke="#6366F1" stroke-width="1.2" opacity="0.4" stroke-dasharray="4 4" />
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#6366F1" stroke-width="1" opacity="0.3" />
+
+    <!-- 3 Quantum Orbitals (Physics &amp; Chemistry) -->
+    <ellipse cx="0" cy="0" rx="84" ry="28" stroke="#38BDF8" stroke-width="1.8" transform="rotate(30)" opacity="0.85" />
+    <ellipse cx="0" cy="0" rx="84" ry="28" stroke="#A855F7" stroke-width="1.8" transform="rotate(-30)" opacity="0.85" />
+    <ellipse cx="0" cy="0" rx="84" ry="28" stroke="#34D399" stroke-width="1.5" transform="rotate(90)" opacity="0.75" />
+
+    <!-- Core Nucleus &amp; Photons -->
+    <circle cx="0" cy="0" r="10" fill="#F59E0B" />
+    <circle cx="0" cy="0" r="6" fill="#FEF08A" />
+
+    <!-- Electrons in Orbit -->
+    <circle cx="68" cy="38" r="3.5" fill="#38BDF8" />
+    <circle cx="-68" cy="38" r="3.5" fill="#C084FC" />
+    <circle cx="0" cy="-84" r="3" fill="#34D399" />
+
+    <!-- DNA Helix Waves / Harmonic Oscillator Curves -->
+    <path d="M -75 -65 Q -40 -40 -15 -60 T 35 -65 T 75 -50" fill="none" stroke="#F472B6" stroke-width="1.5" opacity="0.7" />
+    <path d="M -75 -50 Q -40 -75 -15 -50 T 35 -50 T 75 -65" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.7" />
+    <line x1="-40" y1="-57" x2="-40" y2="-62" stroke="#FFFFFF" stroke-width="1" opacity="0.5" />
+    <line x1="10" y1="-55" x2="10" y2="-60" stroke="#FFFFFF" stroke-width="1" opacity="0.5" />
+    <line x1="55" y1="-58" x2="55" y2="-63" stroke="#FFFFFF" stroke-width="1" opacity="0.5" />
+  </g>
+
+  <!-- Left Content Typography &amp; Metadata -->
+  <g transform="translate(40, 48)">
+    <!-- Subject Badge -->
+    <rect x="0" y="0" width="180" height="24" rx="12" fill="#1E1B4B" stroke="#818CF8" stroke-width="1" />
+    <circle cx="12" cy="12" r="3" fill="#818CF8" />
+    <text x="22" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" fill="#E0E7FF" letter-spacing="0.8">PHẦN 3 • KHOA HỌC LIÊN MÔN</text>
+
+    <!-- Main Title -->
+    <text x="0" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="900" font-size="24" fill="#FFFFFF" letter-spacing="-0.5">Khoa Học Tự Nhiên &amp; XH</text>
+    <text x="0" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="14" fill="#C7D2FE" opacity="0.95">Vật lý, Hóa học, Sinh học, Lịch sử &amp; Địa lý</text>
+
+    <!-- Specs Row -->
+    <g transform="translate(0, 110)">
+      <rect x="0" y="0" width="76" height="22" rx="4" fill="#0F0C29" stroke="#312E81" stroke-width="1" />
+      <text x="38" y="15" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#CBD5E1">50 CÂU</text>
+
+      <rect x="84" y="0" width="76" height="22" rx="4" fill="#0F0C29" stroke="#312E81" stroke-width="1" />
+      <text x="122" y="15" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#818CF8">60 PHÚT</text>
+
+      <rect x="168" y="0" width="102" height="22" rx="4" fill="#0F0C29" stroke="#312E81" stroke-width="1" />
+      <text x="219" y="15" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#38BDF8">LIÊN MÔN THỰC TIỄN</text>
+    </g>
+  </g>
+</svg>

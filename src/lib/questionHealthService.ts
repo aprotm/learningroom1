@@ -1,8 +1,9 @@
 import { BankQuestion, BankSection } from "@/types/questionBank";
-import { questionBank } from "./questionBankService";
 import { detectSubjectMismatch } from "./subjectDetector";
 
 export type HealthIssueType =
+  | "EMPTY_OPTIONS"
+  | "BARE_LATEX"
   | "CORRUPTED_UNICODE"
   | "UNBALANCED_LATEX"
   | "BROKEN_OPTIONS"
@@ -13,7 +14,8 @@ export type HealthIssueType =
   | "SUBJECT_MISMATCH"
   | "MISSING_DIFFICULTY"
   | "POOR_EXPLANATION"
-  | "MISSING_SKILL";
+  | "MISSING_SKILL"
+  | "MISSING_VISUAL_ASSET";
 
 export interface HealthIssue {
   type: HealthIssueType;
@@ -116,6 +118,9 @@ export function calculateQualityScore(q: BankQuestion): number {
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 
+export { detectBareLatex } from "./latexHelper";
+import { detectBareLatex } from "./latexHelper";
+
 /**
  * Kiểm tra các lỗi OCR, cấu trúc và tiêu chuẩn chất lượng của 1 câu hỏi
  */
@@ -141,7 +146,7 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
     });
   }
 
-  // 3. Kiểm tra công thức LaTeX chưa đóng dấu $
+  // 3. Kiểm tra công thức LaTeX chưa đóng dấu $ hoặc có LaTeX trần
   if (text) {
     const rawMatches = text.match(/(?<!\\)\$/g);
     if (rawMatches && rawMatches.length % 2 !== 0) {
@@ -151,6 +156,20 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
         severity: "error",
       });
     }
+  }
+
+  // Kiểm tra LaTeX trần ở đề bài, lời giải hoặc phương án
+  const hasBareLatex =
+    detectBareLatex(text) ||
+    detectBareLatex(q.explanation || "") ||
+    Boolean(q.options && q.options.some((o) => detectBareLatex(o.text || "")));
+
+  if (hasBareLatex) {
+    issues.push({
+      type: "BARE_LATEX",
+      message: "Phát hiện ký hiệu LaTeX trần (\\frac, \\sqrt, \\ln,...) chưa được bao quanh bởi dấu $",
+      severity: "error",
+    });
   }
 
   // 4. Kiểm tra phương án trắc nghiệm
@@ -165,8 +184,8 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
       const hasEmptyOption = q.options.some((o) => !o.text || o.text.trim().length === 0);
       if (hasEmptyOption) {
         issues.push({
-          type: "BROKEN_OPTIONS",
-          message: "Có phương án lựa chọn bị rỗng nội dung",
+          type: "EMPTY_OPTIONS",
+          message: "Phương án lựa chọn bị rỗng nội dung chữ (khuyết đáp án)",
           severity: "error",
         });
       }
@@ -236,6 +255,30 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
     });
   }
 
+  // 9. Kiểm tra phát hiện thiếu hình ảnh minh họa (Missing Visual Assets)
+  const lowerText = text.toLowerCase();
+  const visualKeywords = [
+    "như hình vẽ",
+    "hình vẽ bên",
+    "cho hình vẽ",
+    "đồ thị bên",
+    "hình bên là đồ thị",
+    "bảng biến thiên như sau",
+    "bảng xét dấu như sau",
+    "sơ đồ bên",
+    "biểu đồ bên",
+  ];
+  const mentionsVisual = visualKeywords.some((kw) => lowerText.includes(kw));
+  const hasImage = Boolean(q.imageUrl) || text.includes("![") || (q.options && q.options.some((o) => o.imageUrl || (o.text && o.text.includes("!["))));
+
+  if (mentionsVisual && !hasImage) {
+    issues.push({
+      type: "MISSING_VISUAL_ASSET",
+      message: "Đề bài có nhắc đến hình vẽ, đồ thị hoặc bảng biến thiên nhưng chưa có hình ảnh minh họa đính kèm",
+      severity: "warning",
+    });
+  }
+
   return issues;
 }
 
@@ -244,10 +287,13 @@ export const questionHealthService = {
    * Quét toàn bộ Ngân Hàng Câu Hỏi và trả về báo cáo sức khỏe chi tiết
    */
   async getHealthReport(): Promise<BankHealthReport> {
+    const { questionBank } = await import("./questionBankService");
     const { questions } = await questionBank.getAllQuestions({ limit: 10000 });
     const flaggedQuestions: Record<string, QuestionHealthStatus> = {};
 
     const issueBreakdown: Record<HealthIssueType, number> = {
+      EMPTY_OPTIONS: 0,
+      BARE_LATEX: 0,
       CORRUPTED_UNICODE: 0,
       UNBALANCED_LATEX: 0,
       BROKEN_OPTIONS: 0,
@@ -259,6 +305,7 @@ export const questionHealthService = {
       MISSING_DIFFICULTY: 0,
       POOR_EXPLANATION: 0,
       MISSING_SKILL: 0,
+      MISSING_VISUAL_ASSET: 0,
     };
 
     // 1. Kiểm tra câu trùng lặp
@@ -356,13 +403,18 @@ export const questionHealthService = {
    * Tự động loại bỏ các câu hỏi rỗng hoặc không hợp lệ khỏi Ngân hàng đề
    */
   async purgeEmptyQuestions(): Promise<{ purgedCount: number; remainingTotal: number }> {
+    const { questionBank } = await import("./questionBankService");
     const { questions } = await questionBank.getAllQuestions({ limit: 10000 });
     let purgedCount = 0;
 
     for (const q of questions) {
       const text = (q.text || "").trim();
       const isTooShort = text.length < 5;
-      const isBrokenMcq = q.type === "multiple-choice" && (!q.options || q.options.length < 2);
+      const isBrokenMcq =
+        q.type === "multiple-choice" &&
+        (!q.options ||
+          q.options.length < 2 ||
+          q.options.some((o) => !o.text || o.text.trim().length === 0));
 
       if (isTooShort || isBrokenMcq) {
         await questionBank.deleteQuestion(q.id);
@@ -383,6 +435,7 @@ export const questionHealthService = {
     purgedEmptyCount: number;
     remainingTotal: number;
   }> {
+    const { questionBank } = await import("./questionBankService");
     const { questions } = await questionBank.getAllQuestions({ limit: 10000 });
     let fixedAccentsCount = 0;
     let removedDuplicatesCount = 0;

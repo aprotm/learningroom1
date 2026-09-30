@@ -1,0 +1,2446 @@
+{
+  "id": "hsa-full-en-4833",
+  "title": "Đề Thi ĐGNL Chuẩn HSA: Tổ Hợp Tiếng Anh (Đề Số 05)",
+  "description": "150 câu hỏi chuẩn hóa gồm Định lượng, Định tính và Ngoại ngữ Tiếng Anh với ma trận bám sát kỳ thi thật.",
+  "category": "full",
+  "durationMinutes": 195,
+  "totalQuestions": 93,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học)",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "bq-dinh-luong-01-dl-q14",
+          "questionNumber": 1,
+          "text": "Đạo hàm của hàm số $y = \\log_3(x^2 + 1)$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-14-a",
+              "text": "$y' = \\frac{2x}{(x^2 + 1) \\ln 3}$"
+            },
+            {
+              "id": "opt-14-b",
+              "text": "$y' = \\frac{2x}{x^2 + 1}$"
+            },
+            {
+              "id": "opt-14-c",
+              "text": "$y' = \\frac{1}{(x^2 + 1) \\ln 3}$"
+            },
+            {
+              "id": "opt-14-d",
+              "text": "$y' = \\frac{2x \\ln 3}{x^2 + 1}$"
+            }
+          ],
+          "correctAnswerId": "opt-14-a",
+          "explanation": "Áp dụng công thức $(\\log_a u)' = \\frac{u'}{u \\ln a} \\Rightarrow y' = \\frac{(x^2+1)'}{(x^2+1) \\ln 3} = \\frac{2x}{(x^2+1) \\ln 3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q11",
+          "questionNumber": 2,
+          "text": "Trong mặt phẳng phức, số phức $z = (2 - i)(1 + 2i)$ có phần ảo bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "$3$"
+            },
+            {
+              "id": "opt-11-b",
+              "text": "$4$"
+            },
+            {
+              "id": "opt-11-c",
+              "text": "$-3$"
+            },
+            {
+              "id": "opt-11-d",
+              "text": "$5$"
+            }
+          ],
+          "correctAnswerId": "opt-11-a",
+          "explanation": "$z = 2 + 4i - i - 2i^2 = 2 + 3i + 2 = 4 + 3i$. Phần ảo bằng $3$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q4",
+          "questionNumber": 3,
+          "text": "Trong không gian $Oxyz$, cho mặt cầu $(S): (x-1)^2 + (y+2)^2 + (z-3)^2 = 16$. Tọa độ tâm $I$ và bán kính $R$ của $(S)$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f4-a",
+              "text": "$I(1; -2; 3), R = 4$"
+            },
+            {
+              "id": "opt-f4-b",
+              "text": "$I(-1; 2; -3), R = 4$"
+            },
+            {
+              "id": "opt-f4-c",
+              "text": "$I(1; -2; 3), R = 16$"
+            },
+            {
+              "id": "opt-f4-d",
+              "text": "$I(-1; 2; -3), R = 16$"
+            }
+          ],
+          "correctAnswerId": "opt-f4-a",
+          "explanation": "Từ phương trình $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$, ta có tâm $I(1; -2; 3)$ và bán kính $R = \\sqrt{16} = 4$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q6",
+          "questionNumber": 4,
+          "text": "Một tổ có $7$ nam và $5$ nữ. Chọn ngẫu nhiên $3$ học sinh đi làm nhiệm vụ. Xác suất để chọn được ít nhất $1$ nữ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-6-a",
+              "text": "$\\frac{37}{44}$"
+            },
+            {
+              "id": "opt-6-b",
+              "text": "$\\frac{7}{44}$"
+            },
+            {
+              "id": "opt-6-c",
+              "text": "$\\frac{5}{12}$"
+            },
+            {
+              "id": "opt-6-d",
+              "text": "$\\frac{21}{44}$"
+            }
+          ],
+          "correctAnswerId": "opt-6-a",
+          "explanation": "Số phần tử không gian mẫu: $n(\\Omega) = C_{12}^3 = 220$.\nSố cách chọn không có học sinh nữ nào (toàn nam): $C_7^3 = 35$.\nSố cách chọn có ít nhất 1 nữ: $220 - 35 = 185$.\nXác suất: $P = \\frac{185}{220} = \\frac{37}{44}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q10",
+          "questionNumber": 5,
+          "text": "Tập nghiệm của bất phương trình $3^{2x-1} < 27$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-10-a",
+              "text": "$(-\\infty; 2)$"
+            },
+            {
+              "id": "opt-10-b",
+              "text": "$(2; +\\infty)$"
+            },
+            {
+              "id": "opt-10-c",
+              "text": "$(-\\infty; 1)$"
+            },
+            {
+              "id": "opt-10-d",
+              "text": "$(0; 2)$"
+            }
+          ],
+          "correctAnswerId": "opt-10-a",
+          "explanation": "$3^{2x-1} < 3^3 \\Leftrightarrow 2x - 1 < 3 \\Leftrightarrow 2x < 4 \\Leftrightarrow x < 2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q2",
+          "questionNumber": 6,
+          "text": "Tính tích phân $I = \\int_0^1 (2x + 1) e^x dx$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "$e + 1$"
+            },
+            {
+              "id": "opt-2-b",
+              "text": "$e - 1$"
+            },
+            {
+              "id": "opt-2-c",
+              "text": "$2e - 1$"
+            },
+            {
+              "id": "opt-2-d",
+              "text": "$2e + 1$"
+            }
+          ],
+          "correctAnswerId": "opt-2-a",
+          "explanation": "Đặt $u = 2x+1 \\Rightarrow du = 2dx$; $dv = e^x dx \\Rightarrow v = e^x$.\nTa có: $I = (2x+1)e^x|_0^1 - \\int_0^1 2e^x dx = 3e - 1 - 2(e - 1) = e + 1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q2",
+          "questionNumber": 7,
+          "text": "Tính tích phân $I = \\int_1^e \\frac{\\ln x}{x} dx$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f2-a",
+              "text": "$\\frac{1}{2}$"
+            },
+            {
+              "id": "opt-f2-b",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-f2-c",
+              "text": "$\\frac{1}{e}$"
+            },
+            {
+              "id": "opt-f2-d",
+              "text": "$e - 1$"
+            }
+          ],
+          "correctAnswerId": "opt-f2-a",
+          "explanation": "Đặt $t = \\ln x \\Rightarrow dt = \\frac{1}{x} dx$. Đổi cận: $x = 1 \\Rightarrow t = 0$; $x = e \\Rightarrow t = 1$.\n$I = \\int_0^1 t dt = \\frac{t^2}{2}\\Big|_0^1 = \\frac{1}{2}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q15",
+          "questionNumber": 8,
+          "text": "Một người gửi tiết kiệm ngân hàng 100 triệu đồng với lãi suất $6\\%/năm$ theo hình thức lãi kép hàng năm. Sau đúng 3 năm người đó rút toàn bộ số tiền. Hỏi số tiền lãi người đó nhận được (làm tròn đến hàng nghìn đồng) là bao nhiêu triệu đồng? (Ví dụ 19.102 triệu thì nhập 19.102)",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "19.102",
+          "explanation": "Tổng tiền nhận được sau 3 năm: $A = 100 \\times (1 + 0.06)^3 = 100 \\times 1.191016 = 119.1016$ triệu đồng.\nSố tiền lãi nhận được: $119.1016 - 100 = 19.1016 \\approx 19.102$ triệu đồng.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q7",
+          "questionNumber": 9,
+          "text": "Có bao nhiêu cách chọn 4 học sinh từ một nhóm gồm 10 học sinh để đi tham gia cuộc thi?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "210",
+          "explanation": "Số cách chọn là tổ hợp chập 4 của 10: $C_{10}^4 = \\frac{10!}{4! \\cdot 6!} = \\frac{10 \\times 9 \\times 8 \\times 7}{24} = 210$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q12",
+          "questionNumber": 10,
+          "text": "Tìm số tiệm cận đứng của đồ thị hàm số $y = \\frac{\\sqrt{x+4} - 2}{x^2 - x}$.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "1",
+          "explanation": "Điều kiện xác định: $x \\ge -4, x \\ne 0, x \\ne 1$.\nTại $x = 0$: $\\lim_{x \\to 0} \\frac{\\sqrt{x+4}-2}{x(x-1)} = \\lim_{x \\to 0} \\frac{x}{x(x-1)(\\sqrt{x+4}+2)} = \\lim_{x \\to 0} \\frac{1}{(x-1)(\\sqrt{x+4}+2)} = -\\frac{1}{4} \\ne \\infty$ (không phải TCĐ).\nTại $x = 1$: $\\lim_{x \\to 1^+} y = +\\infty \\Rightarrow x = 1$ là tiệm cận đứng duy nhất. Vậy có 1 tiệm cận đứng.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q3",
+          "questionNumber": 11,
+          "text": "Số nghiệm thực của phương trình $2^{x^2 - x} = 4$ là bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "2",
+          "explanation": "$2^{x^2 - x} = 2^2 \\Leftrightarrow x^2 - x = 2 \\Leftrightarrow x^2 - x - 2 = 0 \\Leftrightarrow x = -1$ hoặc $x = 2$. Vậy phương trình có 2 nghiệm thực.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q8",
+          "questionNumber": 12,
+          "text": "Modun của số phức $z = 3 - 4i$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f8-a",
+              "text": "$5$"
+            },
+            {
+              "id": "opt-f8-b",
+              "text": "$25$"
+            },
+            {
+              "id": "opt-f8-c",
+              "text": "$\\sqrt{7}$"
+            },
+            {
+              "id": "opt-f8-d",
+              "text": "$7$"
+            }
+          ],
+          "correctAnswerId": "opt-f8-a",
+          "explanation": "$|z| = \\sqrt{3^2 + (-4)^2} = \\sqrt{9 + 16} = 5$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q9",
+          "questionNumber": 13,
+          "text": "Biết rằng $\\int_1^2 \\frac{x+1}{x^2+x} dx = a \\ln 2 + b \\ln 3$. Tổng $a + b$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-9-b",
+              "text": "$0$"
+            },
+            {
+              "id": "opt-9-c",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-9-d",
+              "text": "$-1$"
+            }
+          ],
+          "correctAnswerId": "opt-9-a",
+          "explanation": "Ta có $\\frac{x+1}{x(x+1)} = \\frac{1}{x}$. Do đó $\\int_1^2 \\frac{1}{x} dx = \\ln|x||_1^2 = \\ln 2$.\nSuy ra $a = 1, b = 0 \\Rightarrow a + b = 1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q1",
+          "questionNumber": 14,
+          "text": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ. Điểm cực tiểu của hàm số đã cho là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f1-a",
+              "text": "$x = 2$"
+            },
+            {
+              "id": "opt-f1-b",
+              "text": "$x = -1$"
+            },
+            {
+              "id": "opt-f1-c",
+              "text": "$y = -3$"
+            },
+            {
+              "id": "opt-f1-d",
+              "text": "$x = 0$"
+            }
+          ],
+          "correctAnswerId": "opt-f1-a",
+          "explanation": "Quan sát đồ thị hoặc bảng biến thiên, hàm số chuyển từ nghịch biến sang đồng biến tại $x = 2$, do đó điểm cực tiểu là $x = 2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q13",
+          "questionNumber": 15,
+          "text": "Cho hình nón có bán kính đáy $r = 3$ và chiều cao $h = 4$. Diện tích xung quanh của hình nón bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-13-a",
+              "text": "$15\\pi$"
+            },
+            {
+              "id": "opt-13-b",
+              "text": "$12\\pi$"
+            },
+            {
+              "id": "opt-13-c",
+              "text": "$24\\pi$"
+            },
+            {
+              "id": "opt-13-d",
+              "text": "$20\\pi$"
+            }
+          ],
+          "correctAnswerId": "opt-13-a",
+          "explanation": "Độ dài đường sinh $l = \\sqrt{r^2 + h^2} = \\sqrt{3^2 + 4^2} = 5$.\nDiện tích xung quanh $S_{xq} = \\pi r l = \\pi \\cdot 3 \\cdot 5 = 15\\pi$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q6",
+          "questionNumber": 16,
+          "text": "Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a$, chiều cao $h = a\\sqrt{2}$. Thể tích của khối chóp $S.ABCD$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f6-a",
+              "text": "$\\frac{a^3\\sqrt{2}}{3}$"
+            },
+            {
+              "id": "opt-f6-b",
+              "text": "$a^3\\sqrt{2}$"
+            },
+            {
+              "id": "opt-f6-c",
+              "text": "$\\frac{a^3\\sqrt{2}}{6}$"
+            },
+            {
+              "id": "opt-f6-d",
+              "text": "$\\frac{2a^3\\sqrt{2}}{3}$"
+            }
+          ],
+          "correctAnswerId": "opt-f6-a",
+          "explanation": "Diện tích đáy hình vuông $S = a^2$. Thể tích $V = \\frac{1}{3} S \\cdot h = \\frac{1}{3} a^2 \\cdot a\\sqrt{2} = \\frac{a^3\\sqrt{2}}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q3",
+          "questionNumber": 17,
+          "text": "Trong không gian $Oxyz$, cho mặt phẳng $(P): 2x - y + 2z - 4 = 0$ và điểm $A(1; 2; 3)$. Khoảng cách từ $A$ đến $(P)$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-3-a",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-3-b",
+              "text": "$\\frac{2}{3}$"
+            },
+            {
+              "id": "opt-3-c",
+              "text": "$\\frac{4}{3}$"
+            },
+            {
+              "id": "opt-3-d",
+              "text": "$4$"
+            }
+          ],
+          "correctAnswerId": "opt-3-b",
+          "explanation": "$d(A, (P)) = \\frac{|2(1) - 2 + 2(3) - 4|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{|2 - 2 + 6 - 4|}{3} = \\frac{2}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q8",
+          "questionNumber": 18,
+          "text": "Cho hàm số $f(x) = x^3 - 3x^2 + 2$. Giá trị lớn nhất của hàm số trên đoạn $[0; 3]$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "2",
+          "explanation": "$f'(x) = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$.\n$f(0) = 2$, $f(2) = -2$, $f(3) = 2$.\nDo đó giá trị lớn nhất của hàm số trên đoạn $[0; 3]$ là $2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q5",
+          "questionNumber": 19,
+          "text": "Tập xác định của hàm số $y = (x - 2)^{\\frac{1}{3}}$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f5-a",
+              "text": "$(2; +\\infty)$"
+            },
+            {
+              "id": "opt-f5-b",
+              "text": "$[2; +\\infty)$"
+            },
+            {
+              "id": "opt-f5-c",
+              "text": "$\\mathbb{R} \\setminus \\{2\\}$"
+            },
+            {
+              "id": "opt-f5-d",
+              "text": "$\\mathbb{R}$"
+            }
+          ],
+          "correctAnswerId": "opt-f5-a",
+          "explanation": "Hàm số lũy thừa với số mũ không nguyên có điều kiện cơ số phải dương: $x - 2 > 0 \\Leftrightarrow x > 2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q1",
+          "questionNumber": 20,
+          "text": "Cho hàm số $y = f(x)$ có bảng xét dấu đạo hàm như sau:\n\n$$\\begin{array}{c|ccccccc} x & -\\infty & & -1 & & 2 & & +\\infty \\\\ \\hline f'(x) & & + & 0 & - & 0 & + & \\end{array}$$\n\nHàm số đã cho đạt cực đại tại điểm nào?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-1-a",
+              "text": "$x = -1$"
+            },
+            {
+              "id": "opt-1-b",
+              "text": "$x = 2$"
+            },
+            {
+              "id": "opt-1-c",
+              "text": "$x = 0$"
+            },
+            {
+              "id": "opt-1-d",
+              "text": "$y = -1$"
+            }
+          ],
+          "correctAnswerId": "opt-1-a",
+          "explanation": "Đạo hàm đổi dấu từ dương sang âm khi qua điểm $x = -1$, do đó hàm số đạt cực đại tại $x = -1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q5",
+          "questionNumber": 21,
+          "text": "Số nghiệm nguyên của bất phương trình $\\log_{\\frac{1}{2}}(x - 1) \\ge -2$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-5-a",
+              "text": "$4$"
+            },
+            {
+              "id": "opt-5-b",
+              "text": "$3$"
+            },
+            {
+              "id": "opt-5-c",
+              "text": "$5$"
+            },
+            {
+              "id": "opt-5-d",
+              "text": "Vô số"
+            }
+          ],
+          "correctAnswerId": "opt-5-a",
+          "explanation": "Điều kiện: $x - 1 > 0 \\Leftrightarrow x > 1$.\nBất phương trình $\\Leftrightarrow x - 1 \\le \\left(\\frac{1}{2}\\right)^{-2} = 4 \\Leftrightarrow x \\le 5$.\nKết hợp điều kiện: $1 < x \\le 5$. Các nghiệm nguyên là $x \\in \\{2; 3; 4; 5\\}$ (gồm 4 nghiệm).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q7",
+          "questionNumber": 22,
+          "text": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$, $AB = a$, $BC = a\\sqrt{3}$. Cạnh bên $SA$ vuông góc với đáy và $SA = 2a$. Thể tích khối chóp $S.ABC$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-7-a",
+              "text": "$\\frac{a^3\\sqrt{3}}{3}$"
+            },
+            {
+              "id": "opt-7-b",
+              "text": "$a^3\\sqrt{3}$"
+            },
+            {
+              "id": "opt-7-c",
+              "text": "$\\frac{2a^3\\sqrt{3}}{3}$"
+            },
+            {
+              "id": "opt-7-d",
+              "text": "$\\frac{a^3\\sqrt{3}}{6}$"
+            }
+          ],
+          "correctAnswerId": "opt-7-a",
+          "explanation": "Diện tích đáy $S_{ABC} = \\frac{1}{2} AB \\cdot BC = \\frac{1}{2} a \\cdot a\\sqrt{3} = \\frac{a^2\\sqrt{3}}{2}$.\nThể tích $V = \\frac{1}{3} S_{ABC} \\cdot SA = \\frac{1}{3} \\cdot \\frac{a^2\\sqrt{3}}{2} \\cdot 2a = \\frac{a^3\\sqrt{3}}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q4",
+          "questionNumber": 23,
+          "text": "Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 3$ và công bội $q = 2$. Giá trị của số hạng thứ $6$ ($u_6$) bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "96",
+          "explanation": "Áp dụng công thức $u_n = u_1 \\cdot q^{n-1} \\Rightarrow u_6 = 3 \\cdot 2^5 = 3 \\cdot 32 = 96$.",
+          "subject": "Toán học"
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "Phần 2: Tư duy định tính (Ngữ văn - Ngôn ngữ)",
+      "durationMinutes": 60,
+      "questions": [
+        {
+          "id": "bq-md-De_0001-308342",
+          "questionNumber": 24,
+          "text": "Chọn từ/cụm từ thích hợp nhất để điền vào chỗ trống dưới đây:\nLưu Trọng Lư là một trong những _______________ của Phong Trào Thơ Mới, không chỉ là một công trình nghệ thuật, những sáng tác của ông còn là “tiếng lòng thổn thức hòa cùng những chuyển biến âm thầm của đời sống xã hội”.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứng đầu."
+            },
+            {
+              "id": "opt-B",
+              "text": "tiên phong."
+            },
+            {
+              "id": "opt-C",
+              "text": "xuất sắc."
+            },
+            {
+              "id": "opt-D",
+              "text": "nổi bật."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Đọc ngữ liệu để xác định nội dung câu văn: đặc điểm của thơ Lưu Trọng Lư và vị trí của ông trong phong trào Thơ Mới nên từ cần điền là “tiên phong” (người đi đầu, ở câu này có nghĩa là một trong những người tham gia đầu tiên). Lưu ý, không sử dụng các từ đứng đầu, xuất sắc, nổi bật vì mang ý khẳng định tài năng của Lưu Trọng Lư cao hơn các tác giả Thơ Mới khác nên không phù hợp.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-304902",
+          "questionNumber": 25,
+          "text": "Xác định tâm trạng của tác giả được thể hiện trong đoạn thơ trên.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Cảm xúc bối rối khi quay trở về làng và bắt gặp những hình ảnh quen thuộc."
+            },
+            {
+              "id": "opt-B",
+              "text": "Cảm giác bình yên khi được trở về với không gian thân thuộc của làng quê."
+            },
+            {
+              "id": "opt-C",
+              "text": "Nỗi buồn khi trở về thăm quê nhưng thấy khung cảnh hoang tàn, nghèo đói."
+            },
+            {
+              "id": "opt-D",
+              "text": "Sự ân hận khi chạy theo mộng tưởng xa xôi mà bỏ lỡ những điều đáng quý."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Đọc toàn bộ đoạn trích, chú ý tới cách tác giả kết hợp từ ngữ: làng ta ở tận làng ta, xơ xác hơn ngày xa xưa, đủng đỉnh như ngàn năm nay... cho thấy tác giả đã có những tháng ngày xa nhà, luôn dùng cớ bận rộn để không ghé về và trong lần trở lại này mới chợt nhận ra sự khô nhọc của làng quê, cha mẹ, nhận ra những điều đáng quý mình đã vô tình đánh mất.",
+          "contextId": "ctx_grp_De_0001_q48",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393455",
+          "questionNumber": 26,
+          "text": "Chọn từ/cụm từ thích hợp nhất để điền vào chỗ trống trong câu sau:\nĐọc nhanh một văn bản có thể tạo ra cảm giác đã hiểu, nhưng những tầng nghĩa sâu hơn của nó nhiều khi vẫn nằm ngoài khả năng ___________ của người đọc.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "tiếp nhận"
+            },
+            {
+              "id": "opt-B",
+              "text": "lĩnh hội"
+            },
+            {
+              "id": "opt-C",
+              "text": "nhận thức"
+            },
+            {
+              "id": "opt-D",
+              "text": "thấu hiểu"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Câu văn phân biệt khá rõ giữa cảm giác hiểu ở bề mặt và khả năng đi sâu vào tầng nghĩa bên trong, vì vậy từ cần điền phải mang nét nghĩa hiểu sâu, chạm tới bản chất. “Thấu hiểu” đáp ứng yêu cầu đó. “Tiếp nhận” và “lĩnh hội” mới dừng nhiều ở quá trình thu nhận nội dung, trong khi “nhận thức” là một từ rất rộng, có thể bao trùm nhiều cấp độ hiểu khác nhau nhưng chưa diễn tả rõ chiều sâu mà câu văn hướng tới. Ở đây, nét nghĩa quyết định là độ sâu của sự hiểu, không chỉ là việc tiếp thu thông tin.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-307090",
+          "questionNumber": 27,
+          "text": "Chọn cặp từ/cụm từ thích hợp nhất điền vào chỗ trống.\nKhi phát biểu trước công chúng, một yêu cầu vô cùng quan trọng chính là trình bày thông tin rõ ràng, mạch lạc để người nghe dễ dàng ____________ thông điệp của diễn giả.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "tiếp thu."
+            },
+            {
+              "id": "opt-B",
+              "text": "đón nhận."
+            },
+            {
+              "id": "opt-C",
+              "text": "nắm bắt."
+            },
+            {
+              "id": "opt-D",
+              "text": "cảm nhận."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Câu văn bàn tới hoạt động diễn thuyết (phát biểu trước công chúng) nên từ phù hợp nhất là nắm bắt (hiểu được vấn đề nào đó). Từ tiếp thu có cùng ý nghĩa nhưng không phù hợp với mục tiêu của việc trình bày ý kiến trước đám đông.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393480",
+          "questionNumber": 28,
+          "text": "Chọn một từ mà nghĩa của nó không cùng nhóm với các từ còn lại.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Trung thực."
+            },
+            {
+              "id": "opt-B",
+              "text": "Trung thành."
+            },
+            {
+              "id": "opt-C",
+              "text": "Trung trinh."
+            },
+            {
+              "id": "opt-D",
+              "text": "Trung trực."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "- Trung thực:\n+ ngay thẳng, thật thà. Con người trung thực\n+ (phản ánh lại) đúng với sự thật, không làm sai lạc đi. Báo cáo thiếu trung thực.\n- Trung thành:\n+ trước sau một lòng một dạ, giữ trọn niềm tin, giữ trọn những tình cảm gắn bó, những điều đã cam kết đối với ai hay cái gì. Trung thành với tổ quốc. Bề tôi trung thành",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-392035",
+          "questionNumber": 29,
+          "text": "Xác định một từ/ cụm từ **SAI** về ngữ pháp/ hoặc ngữ nghĩa/ logic/ phong cách.\nTrong quá trình học tập, việc chỉ ghi nhớ kiến thức một cách **máy móc** mà không hiểu **bản chất** vấn đề sẽ khiến người học khó có thể vận dụng **linh hoạt** vào thực tiễn, đồng thời làm giảm khả năng tư duy độc lập và sáng tạo trong những tình huống đòi hỏi sự phân tích và tổng hợp thông tin một cách **tự phát**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "máy móc"
+            },
+            {
+              "id": "opt-B",
+              "text": "bản chất"
+            },
+            {
+              "id": "opt-C",
+              "text": "linh hoạt"
+            },
+            {
+              "id": "opt-D",
+              "text": "tự phát"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Phân tích câu: Ngữ cảnh nói về hoạt động học tập có ý thức, có phương pháp --> yêu cầu: phân tích, tổng hợp một cách chủ động – có định hướng\nSo sánh từ:\nmáy móc --> đúng (học không hiểu)\nbản chất --> đúng\nlinh hoạt --> đúng\ntự phát --> mang nghĩa không có định hướng, ngẫu nhiên --> không phù hợp với hoạt động học tập",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-1020437",
+          "questionNumber": 30,
+          "text": "Những hình ảnh nào trong đoạn trích gợi ra đặc trưng của thiên nhiên mùa hè?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Cây bàng trước ngõ, trăng sao, tơ trời giăng"
+            },
+            {
+              "id": "opt-B",
+              "text": "Cành phượng đỏ, nắng lửa, ve vàng lột vỏ"
+            },
+            {
+              "id": "opt-C",
+              "text": "Nhành cỏ úa ngoài sân, gió nồng, đầm sen"
+            },
+            {
+              "id": "opt-D",
+              "text": "Chim tha rác, hương tháng Năm, màu nắng lửa"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Các hình ảnh \"cành phượng đỏ\", \"nắng lửa\", \"con ve vàng lột vỏ\" là những tín hiệu đặc trưng nhất, mang tính định vị thời gian của mùa hè (đặc biệt là tháng Năm). Các phương án còn lại (A, C, D) có chứa một số hình ảnh xuất hiện ở nhiều mùa khác nhau hoặc không mang tính đại diện tuyệt đối cho cái oi nồng, rực rỡ của ngày hè như phương án B.",
+          "contextId": "ctx_grp_De_0001_q36_q40",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-1020438",
+          "questionNumber": 31,
+          "text": "Hiệu quả nghệ thuật của việc sử dụng điệp ngữ \"hãy nghe\" ở đầu đoạn trích là gì?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Nhấn mạnh sự ồn ào và náo nhiệt của thiên nhiên"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "contextId": "ctx_grp_De_0001_q36_q40",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-1020439",
+          "questionNumber": 32,
+          "text": "Dòng thơ: \"Tháng Năm - mùa sinh nở\" trong đoạn trích thể hiện ý nghĩa nào sau đây?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Sự tàn phai và kết thúc của các giá trị cũ kỹ"
+            },
+            {
+              "id": "opt-B",
+              "text": "Sự biến đổi và dịch chuyển của các mùa trong năm"
+            },
+            {
+              "id": "opt-C",
+              "text": "Sự khắc nghiệt và oi nồng của nắng lửa mùa hè"
+            },
+            {
+              "id": "opt-D",
+              "text": "Sự sinh sôi và trỗi dậy mãnh liệt của sự sống"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "",
+          "contextId": "ctx_grp_De_0001_q36_q40",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-1020440",
+          "questionNumber": 33,
+          "text": "Biện pháp tu từ so sánh được sử dụng ở hai dòng thơ cuối nhằm mục đích gì?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Có ý ngầm trách sự thay đổi tình cảm lứa đôi"
+            },
+            {
+              "id": "opt-B",
+              "text": "Thể hiện sự nuối tiếc về một tình yêu lụi tàn"
+            },
+            {
+              "id": "opt-C",
+              "text": "Thể hiện sự mong ước về một tình yêu nồng nhiệt"
+            },
+            {
+              "id": "opt-D",
+              "text": "Bộc lộ sự băn khoăn về tình cảm của người yêu"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Câu hỏi tu từ sử dụng cấu trúc lựa chọn kết hợp hình ảnh ẩn dụ đối lập: “Lòng anh là đầm sen / Hay là nhành cỏ úa”. Một bên là đầm sen tươi mát, ngào ngạt sức sống (tình yêu nồng nàn) và một bên là nhành cỏ úa tàn phai (tình yêu nguội lạnh). Việc đặt ra câu hỏi vấn này bộc lộ rõ nét tâm trạng băn khoăn, phấp phỏng, hoài nghi và muốn tìm kiếm lời định hình chân thực về tình cảm từ phía người minh.",
+          "contextId": "ctx_grp_De_0001_q36_q40",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-1020441",
+          "questionNumber": 34,
+          "text": "Đoạn trích chủ yếu nói lên điều gì?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Hoài niệm về tình yêu nồng nàn đã qua"
+            },
+            {
+              "id": "opt-B",
+              "text": "Sự giao hòa giữa thiên nhiên và tình yêu"
+            },
+            {
+              "id": "opt-C",
+              "text": "Ca ngợi vẻ đẹp rực rỡ của mùa hè"
+            },
+            {
+              "id": "opt-D",
+              "text": "Lo âu về tình cảm của mình yêu"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Cấu trúc của đoạn thơ được chia làm hai phần rõ rệt nhưng lồng ghép chặt chẽ: Phần lớn dung lượng đầu dành để vẽ nên bức tranh thiên nhiên tháng Năm đầy sức sống; phần cuối lập tức thực hiện phép bắc cầu sang thế giới cảm xúc: \"Tình yêu như tháng Năm / Mang gió nồng nắng lửa\". Bản chất của đoạn trích là sự soi chiếu, đồng hiện và giao hòa tuyệt đối giữa những biến chuyển của thiên nhiên mùa hè với các cung bậc của tình yêu lứa đôi.",
+          "contextId": "ctx_grp_De_0001_q36_q40",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-394415",
+          "questionNumber": 35,
+          "text": "Từ nào sau đây không cùng nhóm về nghĩa với các từ còn lại?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Đường đồng."
+            },
+            {
+              "id": "opt-B",
+              "text": "Đường bộ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Đường sông."
+            },
+            {
+              "id": "opt-D",
+              "text": "Đường sắt."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401275",
+          "questionNumber": 36,
+          "text": "Xác định một từ/cụm từ SAI về phong cách/ sắc thái biểu cảm.\nSức **cạnh tranh** của một nền kinh tế phải được tạo nêm trước hết từ những **lực lượng trực tiếp** tham gia vào các **hoạt động sản xuất**, kinh doanh của nền kinh tế, trong các lực lượng đó, tất nhiên là có, nhưng không phải chỉ có những **người làm việc bằng trí óc**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "cạnh tranh"
+            },
+            {
+              "id": "opt-B",
+              "text": "lực lượng trực tiếp"
+            },
+            {
+              "id": "opt-C",
+              "text": "hoạt động sản xuất"
+            },
+            {
+              "id": "opt-D",
+              "text": "người làm việc bằng trí óc."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Cụm từ \"người làm việc bằng trí óc\" tuy không sai về nội dung nhưng chưa phù hợp với phong cách ngôn ngữ của văn bản. Đây là cách diễn đạt mang tính giải thích, khẩu ngữ và thiếu tính khái quát. Trong khi đó, câu văn đang bàn về sức cạnh tranh của nền kinh tế bằng giọng điệu chính luận, khoa học, đòi hỏi cách dùng từ trang trọng và chính xác hơn. Trong trường hợp này, các khái niệm như \"người lao động trí óc\", \"đội ngũ trí thức\" hoặc \"người trí thức\" sẽ phù hợp hơn vì vừa ngắn gọn vừa mang tính học thuật.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401269",
+          "questionNumber": 37,
+          "text": "Xác định một từ/cụm từ **SAI** về ngữ pháp/lặp từ.\nTrong bối cảnh thế giới có nhiều biến động, khi đất nước đang trên đà **phát triển tiến lên** và hội nhập sâu rộng, việc trang bị kiến thức lịch sử không đơn thuần là **yêu cầu học tập**, mà còn là **nhu cầu tự thân** của mỗi cá nhân trong việc **định vị bản thân** giữa dòng chảy thời đại.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "phát triển tiến lên"
+            },
+            {
+              "id": "opt-B",
+              "text": "yêu cầu học tập"
+            },
+            {
+              "id": "opt-C",
+              "text": "nhu cầu tự thân"
+            },
+            {
+              "id": "opt-D",
+              "text": "định vị bản thân"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Cụm từ \"phát triển tiến lên\" bị lỗi lặp từ vì \"phát triển\" bản thân đã hàm ý là sự tiến lên, vận động hướng về phía trước.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228711",
+          "questionNumber": 38,
+          "text": "Xác định kiểu điệp ngữ được dùng trong đoạn thơ sau:\nAnh đi anh nhớ quê nhà\nNhớ canh rau muống nhớ cà dầm tương\nNhớ ai dãi nắng dầm sương\nNhớ ai tát nước bên đường hôm nao.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Điệp ngữ nối tiếp."
+            },
+            {
+              "id": "opt-B",
+              "text": "Điệp ngữ chuyển tiếp."
+            },
+            {
+              "id": "opt-C",
+              "text": "Điệp ngữ vòng."
+            },
+            {
+              "id": "opt-D",
+              "text": "Điệp ngữ cách quãng."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "- Điệp ngữ nối tiếp: từ ngữ lặp lại đứng liền kè nhau, đứng ngay sát cạnh nhau.\n- Điệp ngữ chuyển tiếp (còn gọi là điệp ngữ vòng): từ ngữ kết thúc câu thơ trước là mở đầu câu thơ sau.\n- Điệp ngữ cách quãng: các từ ngữ điệp lại không nằm cạnh nhau mà nằm ở đầu (hoặc cuối) các câu thơ liền",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-307618",
+          "questionNumber": 39,
+          "text": "Điền từ/cụm từ phù hợp nhất vào chỗ trống trong câu văn.\nTrong quá trình hội nhập quốc tế, chúng ta cần chú trọng bảo vệ bản sắc văn hóa dân tộc để không bị ____________________ trong dòng chảy toàn cầu hóa.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "hòa tan."
+            },
+            {
+              "id": "opt-B",
+              "text": "phai nhạt."
+            },
+            {
+              "id": "opt-C",
+              "text": "mất mát."
+            },
+            {
+              "id": "opt-D",
+              "text": "hòa nhập"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Nhiệm vụ được nhắc tới trong câu là “bảo vệ bản sắc văn hóa” nên từ phù hợp nhất để điền là hòa tan (được dùng với nghĩa ẩn dụ, chỉ những thứ tách rời nhau, hòa vào một thực thể đồng nhất).",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393069",
+          "questionNumber": 40,
+          "text": "Chọn từ/ cụm từ thích hợp để điền vào chỗ trống trong câu văn dưới đây:\nPhần đùi tỏi gà Mỹ được ướp gia vị, gói trong lá chuối và nướng chín, giữ trọn độ ẩm, không bị khô, hương thơm .................... của mắc khén .................... cùng các gia vị trong quá trình nướng giúp thịt gà dậy mùi, đậm đà và tròn vị.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "nồng nặc / pha trộn"
+            },
+            {
+              "id": "opt-B",
+              "text": "thoang thoảng / tách biệt"
+            },
+            {
+              "id": "opt-C",
+              "text": "mạnh mẽ / lấn át"
+            },
+            {
+              "id": "opt-D",
+              "text": "đặc trưng / hòa quyện"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Phương án A. nồng nặc / pha trộn\n+ Ở chỗ trống thứ nhất, từ “nồng nặc” thường mang sắc thái mùi quá mạnh, gây khó chịu, không phù hợp với việc miêu tả hương thơm hấp dẫn của món ăn.\n+ Ở chỗ trống thứ hai, “pha trộn” chỉ việc trộn lẫn đơn thuần, chưa thể hiện được sự kết hợp hài hòa của các gia vị trong quá trình nướng.\n-> Vì vậy phương án ănày không phù hợp.\nPhương án B. thoang thoảng / tách biệt\nỞ chỗ trống thứ nhất, “thoang thoảng” có thể sử dụng được. Nhưng ở chỗ trống thứ hai, “tách biệt” lại mang",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-303551",
+          "questionNumber": 41,
+          "text": "Chọn một từ/cụm từ mà nghĩa của nó KHÔNG cùng nhóm với các từ/cụm từ còn lại:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Tài trợ."
+            },
+            {
+              "id": "opt-B",
+              "text": "Giúp đỡ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Doanh thu."
+            },
+            {
+              "id": "opt-D",
+              "text": "Chi phí."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Căn cứ vào nghĩa của các từ để tiến hành phân nhóm. Các từ tài trợ, doanh thu, chi phí đều liên quan tới việc tổ chức một sự kiện, hoạt động nào đó nhằm mang lại lợi ích cho doanh nghiệp (về danh tiếng hoặc tiền bạc), còn giúp đỡ được dùng để chỉ hành động hỗ trợ một ai đó nhằm giảm bớt khó khăn cho họ.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401303",
+          "questionNumber": 42,
+          "text": "Xác định một từ/cụm từ SAI về ngữ pháp, logic.\nCâu mắc lỗi logic là câu có sự **mâu thuẫn** giữa các ý được trình bày, **lẫn lộn** các bình diện khi nói về đối tượng **cùng cấp độ** trong **quan hệ đồng đẳng**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "mâu thuẫn"
+            },
+            {
+              "id": "opt-B",
+              "text": "lẫn lộn"
+            },
+            {
+              "id": "opt-C",
+              "text": "cùng cấp độ"
+            },
+            {
+              "id": "opt-D",
+              "text": "quan hệ đồng đẳng"
+            }
+          ],
+          "correctAnswerId": "opt-tự phát",
+          "explanation": "Phân tích câu: Ngữ cảnh nói về hoạt động học tập có ý thức, có phương pháp ---> yêu cầu: phân tích, tổng hợp một cách chủ động - có định hướng\nSo sánh từ:\n máy móc --> đúng (học không hiểu)\n bản chất --> đúng\n linh hoạt --> đúng\n tự phát --> mang nghĩa không có định hướng, ngẫu nhiên ---> không phù hợp với hoạt động học tập",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228405",
+          "questionNumber": 43,
+          "text": "Xác định một từ/cụm từ SAI về mặt ngữ nghĩa hoặc ngữ pháp/logic/phong cách trong câu sau:\nTô Hoài cùng những “<u>đứa con tinh thần</u>” của ông luôn là người bạn <u>đồng hành</u> với tuổi thơ trên quá trình <u>trưởng thành</u> và là những <u>hồi kí</u> đẹp của người lớn khi nghĩ về thuở nhỏ.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứa con tinh thần."
+            },
+            {
+              "id": "opt-B",
+              "text": "đồng hành."
+            },
+            {
+              "id": "opt-C",
+              "text": "trưởng thành."
+            },
+            {
+              "id": "opt-D",
+              "text": "hồi kí."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "",
+          "subject": "Ngữ văn"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0001_q48",
+          "text": "**Đọc đoạn trích sau và trả lời câu hỏi:**\n\nLàng ta ở tận làng ta\nMấy năm một bận con xa về làng\nGốc cây, hòn đá cũ càng,\nTrào bò đủng đỉnh như ngàn năm nay\nCha ta cầm cuốc trên tay,\nNhà ta xơ xác hơn ngày xa xưa\nLưng trần bạc nắng thẳm mưa\nBụng nhăn lép kẹp như chưa có gì\n(Nguyễn Duy - trích Làng ta)"
+        },
+        {
+          "id": "ctx_grp_De_0001_q36_q40",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 36-40**\n\nNhưng hãy nghe hãy nghe\nTrên những cành phượng đỏ\nTrong những đầm sen nở\nHướng tháng Năm lan xa\nMàu tháng Năm rực rỡ\nTơ trời giăng ngoài sân\nCây bàng xoè trước ngõ\nĐêm xanh vời trăng sao\nCon ve vàng lột vỏ\nCon chim tha rác về\nTháng Năm - mùa sinh nở\nTình yêu như tháng Năm\nMang gió nồng nắng lửa\nLòng anh là đầm sen\nHay là nhành cỏ úa\n(Xuân Quỳnh, “Tháng Năm”, Xuân Quỳnh - thơ và đời, Nxb Văn hoá - Thông tin, Hà Nội, 2005, tr.14)"
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "Phần 3 (Tự chọn): Tiếng Anh",
+      "durationMinutes": 60,
+      "questions": [
+        {
+          "id": "bq-md-De_0007-238768",
+          "questionNumber": 44,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nMary left home to start an independent life. She realised how much her family meant to her.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Only when Mary realised how much her family meant to her did she leave home to start an independent life. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "To realise how much her family meant to her, Mary decided to leave home to start an independent life. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Not until Mary had left home to start an independent life did she realise how much her family meant to her. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Mary left home to start an independent life with a view to realising how much her family meant to her. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Tạm dịch: Mary rời khỏi nhà để bắt đầu một cuộc sống độc lập. Cô nhận ra gia đình có ý nghĩa với cô như thế nào.\nXét các phương án.\n(1) Chỉ khi Mary nhận ra gia đình có ấy có ý nghĩa thế nào thì cô ấy mới rời khỏi nhà để bắt đầu một cuộc sống tự lập. (sai nghĩa)\n(2) Để nhận ra gia đình có ý nghĩa thế nào với cô ấy, Mary quyết định rời khỏi nhà để bắt đầu một cuộc sống độc lập. (sai nghĩa)\n(3) Mãi đến khi Mary rời khỏi nhà để bắt đầu một cuộc sống tự lập, cô mới nhận ra gia đình mình có ý nghĩa như thế nào. (đúng)\n(4) Mary rời khỏi nhà để bắt đầu một cuộc sống độc lập với mục đích nhận ra gia đình có ý nghĩa như thế nào đối với cô. (sai nghĩa)\n- Only when + S + V + O + Aux + S + V + O. chỉ khi khi... thì...\n- Not until + S + V + O + Aux + S + V + O. không mãi cho đến khi..., thì...",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0005-23879",
+          "questionNumber": 45,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\n\"You look beautiful with your new hairstyle!\"\n\"________\"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Not at all (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "It's kind of you to say so (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Very kind of your part (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Willingly (4)"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "“Bạn trông thật tuyệt với kiểu tóc mới đó!”\n“________”\n(1) Không có gì\n(2) Thật tốt khi nghe bạn nói vậy\n(3) Bạn thật tốt bụng\n(4) Rất sẵn lòng\nCăn cứ vào ngữ cảnh chọn (2).",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-302239",
+          "questionNumber": 46,
+          "text": "Logical thinking and problem solving: Choose A, B C or D to answer each question.\nYou are in the middle of a lesson, and you want to ask the teacher for a permission to leave early today.\nWhat will you say?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Excuse me. May I leave early today?"
+            },
+            {
+              "id": "opt-B",
+              "text": "Hey there, if you will allow me to leave early?"
+            },
+            {
+              "id": "opt-C",
+              "text": "Teacher, you should let me leave early today."
+            },
+            {
+              "id": "opt-D",
+              "text": "What about me leaving early today, teacher?"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Cần chọn một đáp án phù hợp\nDịch đề bài: Bạn đang ở trong lớp học, và bạn muốn xin phép giáo viên để đi về sớm hôm nay. Bạn sẽ nói gì?\nExcuse me. May I leave early today?: xin lỗi cô, em có thể về sớm hôm nay được không ạ?\nHey there, if you will allow me to leave early?: Này cô, cô có cho em về sớm không?\nTeacher, you should let me leave early today: Cô ơi, cô nên để em về sớm hôm nay đi.\nWhat about me leaving early today, teacher?: Thế hôm nay em về sớm thì sao hả cô?\nĐể hỏi xin phép, câu hỏi phù hợp nên bắt đầu với can, could, may, và might.\nĐáp án “Excuse me. May I leave early today?” là đáp án phù hợp.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0004-237736",
+          "questionNumber": 47,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nMost teenagers long for the day when ____ will get their driving license and the freedom that comes with ____.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "they/ them"
+            },
+            {
+              "id": "opt-B",
+              "text": "it/ them"
+            },
+            {
+              "id": "opt-C",
+              "text": "it/ they"
+            },
+            {
+              "id": "opt-D",
+              "text": "they/ it"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Câu đầy đủ. Most teenagers long for the day when they will get their driving license and the freedom that comes with it.\nChủ thể của động từ “get”, “teenagers” là danh từ số nhiều chỉ nhiều người => they; dùng “it” ở đây để chỉ “day”.\nTạm dịch. Hầu hết thanh thiếu niên mong mỏi một ngày họ sẽ nhận được bằng lái xe và sự tự do đi kèm với nó.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0002-234694",
+          "questionNumber": 48,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nMs. Linda would not complete editing her new book this week if she could not type______ an average person.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "four times as fastly as"
+            },
+            {
+              "id": "opt-B",
+              "text": "four time as fastly as"
+            },
+            {
+              "id": "opt-C",
+              "text": "four time as fast as"
+            },
+            {
+              "id": "opt-D",
+              "text": "four times as fast as"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Cấu trúc so sánh gấp số lần: S + V + multiple numbers (số lần) + as + much/many/adj/adv + (N) + as + N/pronoun.\nLưu ý: \"fast\" vừa là tính từ vừa là trạng từ.\nTạm dịch: Cô Linda sẽ không hoàn thành việc chỉnh sửa cuốn sách mới của mình trong tuần này nếu cô không thể gõ nhanh gấp bốn lần một người bình thường.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-235818",
+          "questionNumber": 49,
+          "text": "They're going to **demolish** this beautiful old building.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "tear down"
+            },
+            {
+              "id": "opt-B",
+              "text": "give out"
+            },
+            {
+              "id": "opt-C",
+              "text": "clear away"
+            },
+            {
+              "id": "opt-D",
+              "text": "come into"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Hướng dẫn. tear down = demolish sth: phá hủy, dỡ bỏ cái gì. give out: phân phối, phân phát. clear away: lấy đi, mang đi. come into: thừa kế. Tạm dịch: Họ sắp phá hủy tòa nhà cũ mà đẹp này.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0010-403974",
+          "questionNumber": 50,
+          "text": "Choose A, B, C or D to make a complete dialogue for each question.\na. That's a good point. We should gather more feedback before making a decision.\nb. I'm not sure if launching the product next month is the best idea.\nc. Exactly. Rushing it might affect its overall quality.\nd. Why do you say that? Everything seems to be on schedule.\ne. Well, some features are still not fully tested yet.\nf. Then perhaps delaying it slightly would be a safer option.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "b-d-e-c-f-a"
+            },
+            {
+              "id": "opt-B",
+              "text": "b-e-d-c-f-a"
+            },
+            {
+              "id": "opt-C",
+              "text": "d-b-e-a-c-f"
+            },
+            {
+              "id": "opt-D",
+              "text": "b-d-c-e-f-a"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Dịch nghĩa:\na. Đó là một ý kiến hay. Chúng ta nên thu thập thêm phản hồi trước khi quyết định.\nb. Tôi không chắc việc ra mắt sản phẩm vào tháng tới là ý tưởng tốt nhất.\nc. Chính xác. Vối vàng có thể ảnh hưởng đến chất lượng tổng thể.\nd. Sao bạn lại nói vậy? Mọi thứ có vẻ đúng tiến độ.\ne. À, một số tính năng vẫn chưa được kiểm tra hết.\nf. Vậy thì trì hoãn một chút có lẽ sẽ là lựa chọn an toàn hơn.\nLogic: b → d → e → c → f → a (b: đưa ra ý kiến nghĩ ngờ; d: hỏi lý do; e: giải thích; c: đồng tình; f: đề xuất giải pháp; a: nhất trí thêm)\nĐáp án đúng: A",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-238459",
+          "questionNumber": 51,
+          "text": "The school orchestra's giving a _________ tonight, which sounds quite interesting.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "recital"
+            },
+            {
+              "id": "opt-B",
+              "text": "score"
+            },
+            {
+              "id": "opt-C",
+              "text": "concert"
+            },
+            {
+              "id": "opt-D",
+              "text": "rehearsal"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "recital /rɪˈsaɪtəl/ (n): sự kể lại, ngâm thơ, biểu diễn độc tấu. score /skɔːr/ (n): điểm. concert /ˈkɒnsət/ (n): buổi hòa nhạc. rehearsal /rɪˈhɜːsəl/ (n): sự diễn tập (vở kịch, bài múa,...). Tạm dịch: Dàn nhạc của trường sẽ có buổi biểu diễn độc tấu tối nay, điều này nghe có vẻ khá thú vị.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0002-236409",
+          "questionNumber": 52,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nNowhere in the northern section of the United States_________\nfor growing citrus crops.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "is there suitability of the climate"
+            },
+            {
+              "id": "opt-B",
+              "text": "where the climate is suitable"
+            },
+            {
+              "id": "opt-C",
+              "text": "the climate is suitable"
+            },
+            {
+              "id": "opt-D",
+              "text": "is the climate suitable"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-237103",
+          "questionNumber": 53,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.\n________ overfishing, global warming and loss of nesting habitat, sea turtles have become critically endangered.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Due to"
+            },
+            {
+              "id": "opt-B",
+              "text": "Thanks to"
+            },
+            {
+              "id": "opt-C",
+              "text": "In the event of"
+            },
+            {
+              "id": "opt-D",
+              "text": "In case of"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tạm dịch: Do bị đánh bắt quá mức, sự nóng lên toàn cầu và mất môi trường làm tổ, sự tồn tại của rùa biển đã trở nên cực kỳ nguy cấp.\nXét các phương án.\nDue to + N/Ving: vì\nThanks to → Nhờ có (Nếu cho vào câu sẽ vô nghĩa)\nIn the event of = In case of → Trong trường hợp (Nếu cho vào câu sẽ vô nghĩa. )\n=> Xét nghĩa của câu thì ta chọn “Due to”.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0004-238769",
+          "questionNumber": 54,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nKate completed her higher education. She then decided to travel the world before getting a job.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Without completing her higher education, Kate decided to travel the world before getting a job. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Given that Kate decided to travel the world before getting a job, she completed her higher education. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Having completed her higher education, Kate decided to travel the world before getting a job. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Kate had scarcely travelled the world before getting a job when she completed her higher education. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0004-234184",
+          "questionNumber": 55,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nHalf of the letters she sent him ______ in purple ink.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "wrote"
+            },
+            {
+              "id": "opt-B",
+              "text": "have written"
+            },
+            {
+              "id": "opt-C",
+              "text": "were written"
+            },
+            {
+              "id": "opt-D",
+              "text": "was written"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Chủ ngữ: “Half of the letters” (Một nửa những lá thư) là một cụm danh từ số nhiều (chia theo letters)→ động từ phải chia số nhiều. Đồng thời, chủ ngữ là vật, không tự thực hiện hành động nên ta chia dạng bị động (were written).\nTạm dịch: Một nửa những lá thư mà cô ấy gửi anh ta được viết bằng mực màu tím.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0002-395013",
+          "questionNumber": 56,
+          "text": "While visiting an orchard, you notice that many fruits on the trees are individually covered with small protective bags. What is the most plausible explanation for this practice?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Farmers use the bags mainly to discourage people from picking the fruits without permission."
+            },
+            {
+              "id": "opt-B",
+              "text": "The bags prevent the fruits from falling off the trees once they become fully ripe."
+            },
+            {
+              "id": "opt-C",
+              "text": "The bags are used to shield the fruits from insects, pests, and environmental damage while they are still developing."
+            },
+            {
+              "id": "opt-D",
+              "text": "The bags are intended to make the fruits grow faster and significantly improve their sweetness."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0009-235790",
+          "questionNumber": 57,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) CLOSEST in meaning to the underlined bold word(s) in each of the following questions.\nWhen the alarm **went off**, everyone proceeded calmly to the emergency exits:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "fell"
+            },
+            {
+              "id": "opt-B",
+              "text": "exploded"
+            },
+            {
+              "id": "opt-C",
+              "text": "called"
+            },
+            {
+              "id": "opt-D",
+              "text": "rang"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Hướng dẫn\nfell (v): ngã\nexploded (v): nổ\ncalled (v): gọi\nrang (v) = went off: (chuông) reo\nTạm dịch: Khi chuông báo reo, mọi người bình tĩnh đi ra lối thoát hiểm.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0005-237189",
+          "questionNumber": 58,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nI've never really enjoyed going to the ballet or the opera; they're not really my __________.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "piece of cake"
+            },
+            {
+              "id": "opt-B",
+              "text": "sweets and candy"
+            },
+            {
+              "id": "opt-C",
+              "text": "biscuit"
+            },
+            {
+              "id": "opt-D",
+              "text": "cup of tea"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0008-238271",
+          "questionNumber": 59,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nWhen my parents retired last year, they traded the________ skyscrapers and noise pollution of Los Angeles for the peace and quiet of a small_______city in southern France.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "towering/coastal"
+            },
+            {
+              "id": "opt-B",
+              "text": "high/sea"
+            },
+            {
+              "id": "opt-C",
+              "text": "high-rise/inner"
+            },
+            {
+              "id": "opt-D",
+              "text": "high-rise/coastal"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Towering skyscrapers/high-rise buildings: những tòa nhà chọc trời\nA coastal city: một thành phố ven biển\nTạm dịch: Năm ngoái, khi bố mẹ tôi nghỉ hưu, họ đã chọn đổi các tòa nhà chọc trời và ô nhiễm tiếng ồn của Los Angeles để lấy sự yên bình và tĩnh lặng của một thành phố nhỏ ven biển ở miền Nam nước Pháp.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0005-238872",
+          "questionNumber": 60,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nThe children were attracted by the show. It was performed by the animals.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "The children were attracted by the show performed by the animals. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Performing by the animals, the show attracted the children. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "The children were attracted by the show to have been performed by the animals. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "The children attracted by the show which was performed by the animals. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tạm dịch: Những đứa trẻ bị thu hút bởi chương trình. Nó được thực hiện bởi các động vật.\nXét các phương án.\n(1) Những đứa trẻ bị thu hút bởi chương trình được thực hiện bởi các con vật. (đúng)\n(2) Động từ \"perform\" phải để ở thể bị động, không phải chủ động.\n(3) Không cần dùng \"to have been performed\" mà chỉ cần rút gọn thành \"performed\" khi diễn tả ý bị động.\n(4) Thiếu dấu phẩy trước mệnh đề quan hệ. Vì đó là mệnh đề không xác định nên phải có dấu phẩy.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-235043",
+          "questionNumber": 61,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nI have left my book in ________ kitchen and I would like you to get it for me.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "a"
+            },
+            {
+              "id": "opt-B",
+              "text": "an"
+            },
+            {
+              "id": "opt-C",
+              "text": "the"
+            },
+            {
+              "id": "opt-D",
+              "text": "x"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Kiến thức mạo từ: \"kitchen\" là danh từ đếm được số ít, đã xác định trong trường hợp này nên ta chọn \"the\".\nTạm dịch: Tôi đã để cuốn sách của mình trong nhà bếp và tôi muốn bạn lấy nó cho tôi.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0005-238369",
+          "questionNumber": 62,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.\nThe government has made a serious attempt to raise the __________ of living.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "cost"
+            },
+            {
+              "id": "opt-B",
+              "text": "standard"
+            },
+            {
+              "id": "opt-C",
+              "text": "mode"
+            },
+            {
+              "id": "opt-D",
+              "text": "level"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "cost /kɔst/ (n): chi phí\nstandard /ˈstændərd/ (n): tiêu chuẩn\nmode /məʊd/ (n): cách thức, phương thức\nlevel /ˈlevəl/ (n): mức độ\nCụm từ: Standard of living: chất lượng cuộc sống\nTạm dịch: Chính phủ đã có nỗ lực đáng kể để làm tăng chất lượng cuộc sống.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-387388",
+          "questionNumber": 63,
+          "text": "Dialogue arrangement: Choose A, B, C or D to make a complete dialogue for each question.\na. Oh, couples place them here as a symbol of their everlasting love.\nb. Interesting! Do they usually throw the keys away afterward, like in the movies?\nc. Why are there locks attached to the bridge railing?\nd. Yes, they usually toss the keys into the river to seal their commitment.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "c-d-b-a"
+            },
+            {
+              "id": "opt-B",
+              "text": "c-a-b-d"
+            },
+            {
+              "id": "opt-C",
+              "text": "b-a-d-c"
+            },
+            {
+              "id": "opt-D",
+              "text": "b-a-c-d"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Thứ tự đúng: c-a-b-d\nc. Tại sao lại có những ổ khóa gắn trên lan can cây cầu vậy?\na. À, các cặp đôi đặt chúng ở đây như một biểu tượng cho tình yêu vĩnh cửu của họ.\nb. Thú vị thật! Họ thường ném chia khóa đi sau đó, giống như trong phim không?\nd. Đúng vậy, họ thường ném chia khóa xuống sông để gắn chặt lời cam kết của mình.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-392215",
+          "questionNumber": 64,
+          "text": "Dialouge arrangement: Choose A, B, C or D to make a complete dialogue for each question.\na. I watched a documentary called An Inconvenient Truth. It's about the planet and the environment.\nb. Hi, Amy, this is Jon. We met at the video store last week.\nc. I did! You have good taste in films. What did you end up watching?\nd. Hi, Jon. I remember. Did you enjoy my movie picks for you?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "c-b-d-a"
+            },
+            {
+              "id": "opt-B",
+              "text": "c-a-b-d"
+            },
+            {
+              "id": "opt-C",
+              "text": "a-b-c-d"
+            },
+            {
+              "id": "opt-D",
+              "text": "b-d-c-a"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Thứ tự đúng: D. b - d - c - a\nb. Chào Amy, mình là Jon đây. Chúng ta đã gặp nhau ở cửa hàng cho thuê băng đĩa tuần trước.\nd. Chào Jon. Mình nhớ rồi. Bạn có thích những bộ phim mình chọn cho bạn không?\nc. Có chứ! Bạn có gu xem phim đấy. Cuối cùng bạn đã xem phim gì vậy?\na. Mình xem một bộ phim tài liệu tên là \"An Inconvenient Truth\". Phim nói về Trái Đất và môi trường.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-236415",
+          "questionNumber": 65,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nHe listened so attentively that not a word ________.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "he had missed"
+            },
+            {
+              "id": "opt-B",
+              "text": "he missed"
+            },
+            {
+              "id": "opt-C",
+              "text": "he didn't miss"
+            },
+            {
+              "id": "opt-D",
+              "text": "did he miss"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Đảo ngữ với “not”:\nNot + a/an + N + trợ động từ + S + V\nTạm dịch: Anh ấy lắng nghe chăm chú đến nỗi anh ấy đã không bỏ sót từ nào cả.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0006-237953",
+          "questionNumber": 66,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\nHe said. \"I haven't met her since she left school. \"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "He said that he hadn't met her since he had left school. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "He said that he hadn't met her since he left school. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "He said that he hadn't met her since she left school. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "He said that he hadn't met her since she had left school. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Câu gốc: Anh ấy nói. “Tôi không gặp cô ấy kể từ khi cô ấy ra trường. ”\n(1) Anh ấy nói rằng anh ấy đã không gặp cô ấy kể từ khi anh ấy ra trường. (Không giống câu trên về nghĩa)\n(2) Anh ấy nói rằng anh ấy đã không gặp cô ấy kể từ khi anh ấy ra trường. (Không giống câu trên về nghĩa)\n(3) Anh ấy nói rằng anh ấy đã không gặp cô ấy kể từ khi cô ấy ra trường. (Đúng, theo quy tắc chuyển câu trực tiếp sang câu gián tiếp thì có mệnh đề chỉ thời gian thì không cần lùi, do đó chỉ lùi về trước của câu, về từ “since” trở đi không cần lùi)\n(4) Anh ấy nói rằng anh ấy đã không gặp cô ấy kể từ khi cô ấy ra trường. (Sai vì ở mệnh đề với “since”, thì quá khứ ở câu trực tiếp vẫn giữ nguyên khi chuyển sang câu gián tiếp).",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-235139",
+          "questionNumber": 67,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nFinal-year students _______ attend lectures. It is optional.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "mustn't"
+            },
+            {
+              "id": "opt-B",
+              "text": "don't have to"
+            },
+            {
+              "id": "opt-C",
+              "text": "shouldn't"
+            },
+            {
+              "id": "opt-D",
+              "text": "ought to"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Tạm dịch: Sinh viên năm cuối không cần tham dự bài giảng. Nó là tự chọn.\nmustn't: Không được phép\ndon't have to: Không cần phải\nshoudn't: không nên\nought to: nên\n(don't have to = needn't)\nVậy đáp án là don't have to.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-237955",
+          "questionNumber": 68,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\nGovernments should take measures to protect wildlife, or more and more animals will become endangered.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "The sooner governments take measures to protect wildlife, the fewer animals will become endangered. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "The more governments take measures to protect wildlife, the fewer animals will become endangered. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "The more measures governments take to protect wildlife, the fewer animals will become endangered. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Governments take measures to protect wildlife, so that fewer animals will become endangered. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tạm dịch. “Chính phủ nên đưa ra các biện pháp để bảo vệ động vật hoang dã, hoặc ngày càng nhiều động vật sẽ đứng trước nguy cơ tuyệt chủng.”\n(1) Chính phủ đưa ra các phương pháp để bảo vệ động vật hoang dã càng sớm bao nhiêu, càng ít động vật sẽ đứng trước nguy cơ tuyệt chủng bấy nhiêu.\n=> đúng nghĩa\n(2) Chính phủ đưa ra các phương pháp để bảo vệ động vật hoang dã càng nhiều, càng ít động vật sẽ phải đối mặt với nguy cơ tuyệt chủng. (Sai vì không giống với câu trên về nghĩa. )\n(3) Chính phủ đưa ra càng nhiều phương pháp để bảo vệ động vật hoang dã, càng ít động vật lâm vào tình trạng nguy hiểm. (Sai vì nghĩa không giống với câu bên trên. )\n(4) Chính phủ đưa ra các phương pháp để bảo vệ động vật hoang dã, vì vậy càng ít động vật phải đối mặt với nguy cơ tuyệt chủng. (Sai vì không giống với câu trên về nghĩa. )",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-238830",
+          "questionNumber": 69,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nI strongly disapproved of your behavior. But I will help you this time.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Despite of my strong disapproval of your behavior, I will help you this time. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Despite my strong disapproval of your behavior, I will help you this time. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Because of you behavior, I will help you this time. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Although I strongly disapproved of your behavior, but I will help you this time. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Tạm dịch: Tôi hoàn toàn không tán thành hành vi của bạn. Nhưng tôi sẽ giúp bạn lần này.\nXét các phương án.\n(1) Không có \"despite of\".\n(2) Mặc dù tôi không tán thành hành vi của bạn, tôi sẽ giúp bạn lần này. (đúng)\n(3) Vì hành vi của bạn, tôi sẽ giúp bạn lần này. (Sai vì khác câu gốc về nghĩa)\n(4) Thừa \"but\".\n- Mệnh đề chỉ sự nhượng bộ, các liên từ được dịch là mặc dù. Despite = In spite of + N-phrase.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-234672",
+          "questionNumber": 70,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\nWe cut down many forests. The Earth becomes hot.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "The more forests we cut down, the hotter the Earth becomes. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "The more we cut down forests, the hotter the Earth becomes. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "The more forests we cut down, the Earth becomes hotter. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "The more we cut down forests, the Earth becomes hotter. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "The more forests we cut down, the hotter the Earth becomes. (1)",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0002-238880",
+          "questionNumber": 71,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "It's serious to consider what contribution we can make to the ASEAN Development Fund. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Seriously speaking, we can make contribution to the ASEAN Development Fund. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Our contribution to the ASEAN Development Fund will be considered seriously. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Despite your consideration, the ASEAN Development Fund needs our contribution. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Tạm dịch: Chúng ta sẽ xem xét nó một cách nghiêm túc. Chúng ta có thể đóng góp cho Quỹ phát triển ASEAN.\nXét các phương án.\n(1) Xem xét những đóng góp nào chúng ta có thể đóng góp cho Quỹ phát triển ASEAN là việc nghiêm túc. (Sai nghĩa)\n(2) Nghiêm túc mà nói, chúng ta có thể đóng góp cho Quỹ phát triển ASEAN. (Đúng nghĩa)\n(3) Đóng góp của chúng tôi cho Quý phát triển ASEAN sẽ được xem xét nghiêm túc. (đúng)\n(4) Bất chấp sự cân nhắc của bạn, Quỹ Phát triển ASEAN cần sự đóng góp của chúng tôi. (Sai nghĩa)\n* Note: Make contribution to sth = contribute to sth: cống hiến.",
+          "contextId": "ctx_grp_De_0002_q29",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-238257",
+          "questionNumber": 72,
+          "text": "________ of a place is beautiful because it has not been changed or damaged by people.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Undamaged"
+            },
+            {
+              "id": "opt-B",
+              "text": "Unchanged"
+            },
+            {
+              "id": "opt-C",
+              "text": "Unspoilt"
+            },
+            {
+              "id": "opt-D",
+              "text": "Unaffected"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-237511",
+          "questionNumber": 73,
+          "text": "The police officer, _________ the thief, was pushing him into a police vehicle to be taken to the station.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "to catch"
+            },
+            {
+              "id": "opt-B",
+              "text": "to have caught"
+            },
+            {
+              "id": "opt-C",
+              "text": "having caught"
+            },
+            {
+              "id": "opt-D",
+              "text": "caught"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Tạm dịch: Viên cảnh sát, bắt được tên trộm, đang đẩy hắn vào xe cảnh sát để đưa về đồn. Rút gọn mệnh đề trạng ngữ (thể chủ động) => chỗ trống cần một V-ing. Chọn “having caught” - dạng “having + Ved/p2” nhấn mạnh hành động xảy ra trước hành động khác trong quá khứ.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-83254",
+          "questionNumber": 74,
+          "text": "What is **\"ingenuity\"** in paragraph 2 closest in meaning to?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "creativity"
+            },
+            {
+              "id": "opt-B",
+              "text": "complication"
+            },
+            {
+              "id": "opt-C",
+              "text": "tradition"
+            },
+            {
+              "id": "opt-D",
+              "text": "expense"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Xem giải thích chi tiết trong đề",
+          "contextId": "ctx_grp_De_0011_q41_q45",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-83253",
+          "questionNumber": 75,
+          "text": "What does **\"its\"** in paragraph 3 refer to?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "urban authorities"
+            },
+            {
+              "id": "opt-B",
+              "text": "outdoor television screens"
+            },
+            {
+              "id": "opt-C",
+              "text": "Tokyo"
+            },
+            {
+              "id": "opt-D",
+              "text": "poor imitations"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Xem giải thích chi tiết trong đề",
+          "contextId": "ctx_grp_De_0011_q41_q45",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0011-83255",
+          "questionNumber": 76,
+          "text": "Which of the following best paraphrases this sentence: \"According to Roberta, advertising can also influence the way we think and feel.\"?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Roberta argues that advertising affects our daily lifestyle choices."
+            },
+            {
+              "id": "opt-B",
+              "text": "Roberta claims that advertising changes our physical appearance to a great extent."
+            },
+            {
+              "id": "opt-C",
+              "text": "Roberta believes advertising has a significant impact on our thoughts and emotions."
+            },
+            {
+              "id": "opt-D",
+              "text": "Roberta states that advertising can lead to financial problems in our every day life."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Xem giải thích chi tiết trong đề",
+          "contextId": "ctx_grp_De_0011_q41_q45",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-305927",
+          "questionNumber": 77,
+          "text": "You've noticed that the office printer often jams, regardless of the document size. Upon inspection, you see the paper is curling inside the machine. What is the likely cause?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "The printer is outdated and needs to be replaced."
+            },
+            {
+              "id": "opt-B",
+              "text": "The printer's software needs a security update."
+            },
+            {
+              "id": "opt-C",
+              "text": "The printer is low on ink and needs to be refilled."
+            },
+            {
+              "id": "opt-D",
+              "text": "The paper being used is too damp or of the wrong weight for the printer."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Dịch đế: Bạn nhận thấy máy in văn phòng thường xuyên bị kẹt giấy, bất kể tài liệu lớn hay nhỏ. Khi kiểm tra, bạn thấy giấy bị cong gập bên trong máy. Đâu là nguyên nhân có khả năng nhất? A. Máy in đã lỗi thời và cần được thay thế. B. Phần mềm của máy in cần được cập nhật bảo mật. C. Máy in đang hết mực và cần được bơm thêm mực. D. Giấy đang sử dụng bị quá ẩm hoặc có định lượng (độ dày) phù hợp với máy in. => Hiện tượng vật lý: Để bài mô tả \"giấy bị cong gập\" (curling). Đây là dấu hiệu điển hình khi giấy quá mỏng hoặc bị ẩm, khiến nhiệt độ của cụm sấy trong máy in làm giấy biến dạng và gây kẹt. => Tính thực tế: Trong giải quyết vấn đề (Problem solving), nguyên tắc đầu tiên là kiểm tra vật tư tiêu hao (giấy, mực) trước khi kết luận lỗi do thiết bị hay phần mềm phức tạp. A sai: Là một kết luận cực đoan. Không ai vứt bỏ một chiếc máy in chỉ vì nó kẹt giấy mà chưa kiểm tra các yếu tố khác. B sai: Cập nhật bảo mật (security update) liên quan đến an toàn thông tin, không thể giải quyết lỗi cơ khí như kẹt giấy. C sai: Hết mực chỉ làm bản in bị mờ hoặc máy dừng in, không gây ra hiện tượng kẹt giấy vật lý. -> Chọn đáp án D",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0005-238555",
+          "questionNumber": 78,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.\nPointing at someone is usually considered rude but it is <u>acceptable</u> when teachers want to attract their students' attention in class.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "appropriate"
+            },
+            {
+              "id": "opt-B",
+              "text": "suitable"
+            },
+            {
+              "id": "opt-C",
+              "text": "welcome"
+            },
+            {
+              "id": "opt-D",
+              "text": "disagreeable"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "acceptable /əkˈseptəbl/ (a): có thể chấp nhận được >< disagreeable /ˌdɪsəˈɡriːəbl/ (a): không vừa ý\nappropriate /əˈprəʊpriət/ (a): thích hợp\nsuitable /ˈsuːtəbl/ (a): phù hợp\nwelcome /ˈwelkəm/ (a): được hoan nghênh\nTạm dịch: Chỉ vào ai đó thường được coi là thô lỗ nhưng có thể chấp nhận được khi giáo viên muốn thu hút sự chú ý của học sinh trong lớp.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-308194",
+          "questionNumber": 79,
+          "text": "Which of the following situations best exemplifies \"collaboration,\" where individuals work together to achieve a common goal?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Mark and Lisa independently write their sections of a group project and submit them without discussing their work with each other."
+            },
+            {
+              "id": "opt-B",
+              "text": "Mark and Lisa each come up with ideas for a group project, then meet to combine their ideas and create a cohesive presentation together."
+            },
+            {
+              "id": "opt-C",
+              "text": "Mark and Lisa disagree on the approach for the project, so they decide to work on separate projects instead."
+            },
+            {
+              "id": "opt-D",
+              "text": "Mark and Lisa complete their tasks but never communicate about their progress or help each other out."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0009-234016",
+          "questionNumber": 80,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nWhen Jane was cooking breakfast, the lights suddenly _______ out.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "went"
+            },
+            {
+              "id": "opt-B",
+              "text": "have gone"
+            },
+            {
+              "id": "opt-C",
+              "text": "would go"
+            },
+            {
+              "id": "opt-D",
+              "text": "is going"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Cách dùng của thì quá khứ đơn: diễn tả một hành động xen vào một hành động đang diễn ra trong quá khứ.\nTạm dịch: Khi Jane đang nấu bữa sáng thì đột nhiên đèn tắt.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0009-238756",
+          "questionNumber": 81,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nHe badly suffered cyberbullying himself. He realized the true dangers of social media only then.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Not until he had badly suffered cyberbullying himself did he realize the true dangers of social media. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Such was his suffering of cyberbullying that he didn't realize the true dangers of social media. (2)"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0006-235850",
+          "questionNumber": 82,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined bold word(s) in each of the following questions.\nPlease **cross out** your old paragraph and make your new one.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "come across"
+            },
+            {
+              "id": "opt-B",
+              "text": "come apart"
+            },
+            {
+              "id": "opt-C",
+              "text": "cut down"
+            },
+            {
+              "id": "opt-D",
+              "text": "write down"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Hướng dẫn\ncome across: tình cờ, không có dự định trước",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0002-393988",
+          "questionNumber": 83,
+          "text": "In an entrance exam, a student has to attempt 250 Câus in 4 hours. Out of these 250 Câus, 50 Câus are on Quantitative Ability (QA). How many minutes should be spent on the QA section if his mentor suggested that he must spend twice as much time on each maths problem as spent for every other question?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "60 minutes"
+            },
+            {
+              "id": "opt-B",
+              "text": "72 minutes"
+            },
+            {
+              "id": "opt-C",
+              "text": "80 minutes"
+            },
+            {
+              "id": "opt-D",
+              "text": "90 minutes"
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Trong một kỳ thi đầu vào, một học sinh phải hoàn thành 250 câu hỏi trong vòng 4 giờ. Trong số 250 câu này, có 50 câu thuộc phần Năng lực Định lượng (Toán - QA). Hỏi học sinh đó nên dành bao nhiêu phút cho phần QA, nếu người hướng dẫn khuyên rằng em phải dành thời gian cho mỗi câu hỏi Toán gấp đôi thời gian dành cho mỗi câu hỏi ở các phần khác?\n1. Phân loại số lượng câu hỏi:\n* Tổng số câu: 250 câu.\n* Số câu Toán (QA): 50 câu.\n* Số câu các môn khác (Other): 250 - 50 = 200 câu.\n2. Thiết lập thời gian theo tỉ lệ:\n* Gọi thời gian dành cho mỗi câu hỏi ở các môn khác là x (phút).\n* Theo đề bài, thời gian dành cho mỗi câu Toán là 2x (phút).\n3. Lập phương trình tổng thời gian:\nTổng thời gian làm bài là 4 giờ, tương đương với 4 x 60 = 240 phút.\nTa có phương trình:\n(50 câu Toán nhân 2x) + (200 câu khác nhân x) = 240 phút\n100x + 200x = 240\n300x = 240\nx = 0.8 phút\n4. Tính thời gian cho phần QA:\nThời gian dành cho mỗi câu Toán là: 2x = 2 x 0.8 = 1.6 phút\nTổng thời gian cho 50 câu Toán (QA) là: Total = 50 x 1.6 = 80 phút\nĐáp án: 80 minutes",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0004-305914",
+          "questionNumber": 84,
+          "text": "Dialogue arrangement: Choose A, B, C or D to make a complete dialogue for each question.\na. Definitely! Start by focusing on a balanced diet - more veggies and fruits, less processed food.\nb. I should try that. Anything else I should keep in mind?\nc. That sounds good. What about exercise?\nd. Don't forget about sleep and staying hydrated.\ne. Regular exercise is key. Even just a 30-minute walk each day can make a big difference.\nf. I've been thinking about making some changes to live a healthier lifestyle. Any tips?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "f - d - c - a - b - e"
+            },
+            {
+              "id": "opt-B",
+              "text": "f - e - b - d - c - a"
+            },
+            {
+              "id": "opt-C",
+              "text": "f - a - b - e - c - d"
+            },
+            {
+              "id": "opt-D",
+              "text": "f - a - c - e - b - d"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "DỊCH BÀI:\nI've been thinking about making some changes to live a healthier lifestyle. Any tips? / Mình đang nghĩ đến việc thay đổi lối sống lành mạnh hơn. Bạn có lời khuyên nào không?\nDefinitely! Start by focusing on a balanced diet - more veggies and fruits, less processed food. / Chắc chắn rồi! Hãy bắt đầu bằng cách tập trung vào chế độ ăn cân bằng - nhiều rau củ và trái cây hơn, ít đồ ăn chế biến sẵn hơn.\nThat sounds good. What about exercise? / Nghe hay đấy. Còn tập thể dục thì sao?\nRegular exercise is key. Even just a 30-minute walk each day can make a big difference. / Tập thể dục thường xuyên cũng rất quan trọng. Ngay cả chỉ cần đi bộ 30 phút mỗi ngày cũng có thể tạo ra sự khác biệt lớn.\nI should try that. Anything else I should keep in mind? / Mình sẽ thử xem sao. Có điều gì khác mình cần lưu ý không?\nDon't forget about sleep and staying hydrated. / Đừng quên ngủ đủ giấc và giữ cơ thể đủ nước.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0004-234409",
+          "questionNumber": 85,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nCultural ______ can be found in such simple processes as giving or receiving a gift.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "differences"
+            },
+            {
+              "id": "opt-B",
+              "text": "different"
+            },
+            {
+              "id": "opt-C",
+              "text": "differently"
+            },
+            {
+              "id": "opt-D",
+              "text": "differ"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Hướng dẫn\ndifference (n): sự khác biệt\ndifferent (a): khác nhau\ndifferently (adv): một cách khác biệt\ndiffer (v): khác với...; bất đồng với ai\n=> Sau tính từ, ta điền một danh từ để tạo thành chủ ngữ của câu.\nTạm dịch: Sự khác biệt về văn hóa có thể được tìm thấy trong những quy trình bình thường như tặng hay nhận quà.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-235830",
+          "questionNumber": 86,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the <u>underlined</u> bold word(s) in each of the following questions.\nHe was offered a new job, but he <u>turned down</u> it because he didn't want to move house.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "refused"
+            },
+            {
+              "id": "opt-B",
+              "text": "accepted"
+            },
+            {
+              "id": "opt-C",
+              "text": "expected"
+            },
+            {
+              "id": "opt-D",
+              "text": "reminded"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0003-238896",
+          "questionNumber": 87,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nHer living conditions were not good. She studied very well.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Difficult as her living conditions were, she studied very well. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "She studied very well just because she lived in difficult conditions. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Living in difficult conditions forced her to study very well. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Living in difficult conditions, she had no choice but to study well. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Tạm dịch: Điều kiện sống của cô không được tốt. Cô học rất giỏi.\nXét các phương án.\n(1) Dù điều kiện sống của cô ấy rất khó khăn, cô ấy học rất giỏi. (đúng)\n(2) Cô ấy học rất giỏi chỉ vì cô ấy sống trong điều kiện khó khăn. (Sai nghĩa)\n(3) Sống trong điều kiện khó khăn buộc cô phải học rất giỏi. (Sai nghĩa)\n(4) Sống trong điều kiện khó khăn, cô không còn cách nào khác là phải học giỏi. (Sai nghĩa)\n- Adj + as = although: mặc dù.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0002-237932",
+          "questionNumber": 88,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nA: \"Good morning, could I speak to Mr. David, please?\"\nB: \"______\"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "He's in a meeting. Can I take a message? (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "Probably by Monday next week. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "I'll have to ask the person you want to ring first. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "Certainly. Would two o'clock be OK? (4)"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Dịch đê: A: “ Chào buổi sáng, vui lòng cho tôi nói chuyện với ông David?”\nB: “______\"\n(1) Ông ấy đang họp. Bạn có cần tôi chuyển lời không?\n(2) Có lẽ trước thứ 2 tuần tới.\n(3) Tôi sẽ phải hỏi người bạn muốn gọi trước.\n(4) Chắc chắn rồi. 2h thì được chứ.\nCăn cứ vào ngữ cảnh chọn (1).",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0005-235310",
+          "questionNumber": 89,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nFamily members reach out to one another and share ______ happy and sad time together.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "between"
+            },
+            {
+              "id": "opt-B",
+              "text": "both"
+            },
+            {
+              "id": "opt-C",
+              "text": "either"
+            },
+            {
+              "id": "opt-D",
+              "text": "whether"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "between...and...: ở giữa (hai đối tượng)\nboth...and...: cả hai\neither...or...: cái này hoặc cái kia\nwhether: nếu\nCăn cứ vào ngữ cảnh chọn both.\nTạm dịch: Các thành viên trong gia đình liên hệ với nhau và chia sẻ những khoảng thời gian vui buồn cùng nhau.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0009-235205",
+          "questionNumber": 90,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nIt isn't necessary for you to send her a letter today.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Her letter must have been sent today. (1)"
+            },
+            {
+              "id": "opt-B",
+              "text": "I mustn't send her letter today. (2)"
+            },
+            {
+              "id": "opt-C",
+              "text": "Her letter was required to send today. (3)"
+            },
+            {
+              "id": "opt-D",
+              "text": "You needn't send her a letter today. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Tạm dịch: Bạn không cần phải gửi thư cho cô ta trong hôm nay.\n(1) Thư của cô ta chắc chắn đã được gửi trong hôm nay. (Sai nghĩa so với câu gốc)\n(2) Tôi không được phép gửi thư của cô ta trong hôm nay. (Sai nghĩa so với câu gốc)\n(3) Thư của cô ta được yêu cầu gửi trong hôm nay. (Sai nghĩa so với câu gốc)\n(4) Bạn không cần thiết phải gửi thư cho cô ta trong hôm nay. (Đúng)\nVậy đáp án là You needn't send her a letter today.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0006-235851",
+          "questionNumber": 91,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.\nI had to <u>hold my dog back</u> because there was a cat in the park.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "prevent"
+            },
+            {
+              "id": "opt-B",
+              "text": "encourage"
+            },
+            {
+              "id": "opt-C",
+              "text": "rely on"
+            },
+            {
+              "id": "opt-D",
+              "text": "hold on"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Hướng dẫn\nprevent: ngăn cản, ngăn chặn\nencourage: khuyến khích, ủng hộ >< hold back: giữ lại, ngăn cản\nrely on: dựa vào\nhold on: đợi một thời gian ngắn\nTạm dịch: Tôi phải ngăn cản chú chó của tôi bởi vì trong công viên có một bé mèo.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0001-238443",
+          "questionNumber": 92,
+          "text": "Established on 7 April 1948, and headquartered in Geneva, Switzerland, the World Health Organization inherited the mandate and resources of its ________ the Health Organization.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "ancestor"
+            },
+            {
+              "id": "opt-B",
+              "text": "predecessor"
+            },
+            {
+              "id": "opt-C",
+              "text": "father"
+            },
+            {
+              "id": "opt-D",
+              "text": "origin"
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "ancestor /ˈænsestər/ (n): tổ tiên\npredecessor /ˈpriːdesesər/ (n): ông cha, người tiền nhiệm\nfather /ˈfɑːðər/ (n): cha\norigin /ˈɒrɪdʒɪn/ (n): nguồn gốc\nTạm dịch: Được thành lập vào ngày mùng 7 tháng 4 năm 1948 và đặt trụ sở chính tại Geneva, Switzerland, Tổ chức Y tế thế giới (WHO) kế thừa ủy nhiệm và các nguồn lực từ tổ chức tiền nhiệm, tổ chức sức khỏe thế giới.",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-md-De_0007-234921",
+          "questionNumber": 93,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nBetty was ________ pain, but she couldn't use the painkiller she had at home because it was ________ date.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "in – out of"
+            },
+            {
+              "id": "opt-B",
+              "text": "at – outside"
+            },
+            {
+              "id": "opt-C",
+              "text": "for – under"
+            },
+            {
+              "id": "opt-D",
+              "text": "with – up to"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Ta có:\nin pain: trong cơn đau\nout of date: hết hạn sử dụng\nTạm dịch: Betty đang trong cơn đau, nhưng cô ấy không thể sử dụng thuốc giảm đau mà cô ấy có ở nhà bởi vì nó đã hết hạn sử dụng.",
+          "subject": "Tiếng Anh"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0002_q29",
+          "text": "We will consider it seriously. We can make contribution to the ASEAN Development Fund."
+        },
+        {
+          "id": "ctx_grp_De_0011_q41_q45",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu hỏi 41-45**\n\nHow many adverts do you think you'll see today? 30? 30? According to the market research firm Yankelovich, some of us see as many as 2,000-5,000 adverts a day! There are adverts all around us. Most of the time we're not even consciously aware of them. But think about your town or city. How many billboards, shop signs and posters does it have?\nTokyo, in Japan, takes urban advertising to the extreme. Although the city temples may still lay claim to being more impressive, the explosion of sound and colour in the commercial centre can take your breath away. Whether you find the overall effect stunning or nightmarish is a question of personal taste.However, it would be hard not to admire the advertisers' **ingenuity**. Recent innovations include interactive games projected onto walls for people to play. 'Smellvertising' is also catching on - that's the idea of using pleasant smells like chocolate to attract consumers' attention!\nInnovations in Tokyo are of huge significance in the world of advertising because where Tokyo leads, other cities soon follow. Big cities from New York to London already have outdoor television screens. Although Tokyo is far from being universally admired, many urban authorities find **its** approach to advertising exciting and dynamic. So what's the problem?\nIf every city copied Tokyo, it would be absolutely terrible!' exclaims Roberta Calvino of the advertising watchdog group, Ad Alert. \"At the moment, Tokyo's futuristic style sets it apart. It invites our attention because there's simply nothing like it. But we don't need 100 poor imitations. In many cities, advertising is as bad as litter or vandalism - it spoils our environment. Go beyond the city outskirts and you'll find that advertising is taking over the countryside, too. The world's biggest advert was actually in a field in Austria, below the flight path to Vienna airport. It was the size of 50 football pitches!\"\nAccording to Roberta, advertising can also influence the way we think and feel. “Advertisers want to convince us that their products will make us happy or successful. Unfortunately, that's all an illusion - you can't simply \"buy\" a celebrity lifestyle at the shops! Nevertheless, advertisers work hard to get us to swallow this message. For instance, fashion brands prefer to advertise using images of glamorously made-up supermodels because they want \"ordinary\" girls to feel inadequate in comparison as the more dissatisfied we feel with our lives, the more we'll spend to cheer ourselves up!Although outdoor advertising may seem to make less of an immediate impression than TV commercials, its message can have greater force.\nIn 2007, one Brazilian city made a radical protest. Gilberto Kassab, the mayor of São Paulo, ordered the removal of more than 15,000 adverts!"
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-09-18T14:18:45.430Z"
+}

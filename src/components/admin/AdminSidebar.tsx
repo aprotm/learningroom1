@@ -10,7 +10,8 @@ import {
   Upload, 
   Shuffle, 
   ExternalLink,
-  ShieldCheck
+  ShieldCheck,
+  BookOpen
 } from "lucide-react";
 
 export function AdminSidebar() {
@@ -27,6 +28,14 @@ export function AdminSidebar() {
       </div>
       
       <nav className="flex-1 px-4 py-6 space-y-1.5">
+        <Link 
+          href="/admin/courses" 
+          className="flex items-center px-3.5 py-2.5 text-xs font-bold rounded-xl text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors"
+        >
+          <BookOpen className="w-4 h-4 mr-3 text-blue-600" />
+          Quản lý Bài học (Course)
+        </Link>
+
         <Link 
           href="/admin/exams" 
           className="flex items-center px-3.5 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"

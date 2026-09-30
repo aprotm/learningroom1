@@ -58,3 +58,47 @@ Integrity mode: development
 ### Actionable Product Requirements
 - [ ] Phased roadmap clearly defines MVP vs V2 vs V3.
 - [ ] Prioritized product requirements matrix contains ID, Priority (P0/P1/P2), Requirement, Rationale, Evidence, and Implementation Implications.
+
+## 2026-09-30T11:01:03Z
+
+Execute a comprehensive multi-agent end-to-end user audit of the HSA Master platform (running at http://localhost:3000), testing the system as real student users through complete learning journeys, auditing every interactive button and state mutation with the click-path methodology, and fixing any discovered defects with automated regression tests.
+
+Working directory: E:\hsa-practice-platform
+Integrity mode: development
+
+## Requirements
+
+### R1. Student User Journey Audit (Product Lens)
+Simulate realistic student usage from cold start across key milestones:
+1. Landing on Homepage (/), interacting with Daily Streak check-in, reviewing Featured Course (Hàm hợp - Sơ đồ V), and navigating through the 3-step learning methodology.
+2. Launching an exam session (e.g. 15-minute quick sprint or full exam) from /exams or /exam/[id], selecting choices, testing answer retention, navigation between questions, timer countdown, and submitting the test.
+3. Reviewing test results, verifying that incorrect answers automatically propagate into the Mistake Notebook (/mistakes).
+4. Entering Mistake Notebook (/mistakes), toggling question expansion, starting practice mode for mistakes, verifying answer checking, and confirming status transition to "Đã thành thạo".
+5. Accessing Student Dashboard (/dashboard), switching between the 3 Section 3 tracks (Tổ Hợp 1: Tiếng Anh, Tổ Hợp 2: KHTN, Tổ Hợp 3: KHXH), and verifying that dynamic pillar progress, target score, and radar competency chart update accurately.
+
+### R2. Exhaustive Click-Path & State Mutation Audit (Click-Path Audit)
+Trace every user-facing button, tab, filter, modal, and input across the target pages to identify subtle state interaction bugs:
+- **Sequential Undo**: Handlers where action A sets a state and action B immediately resets it.
+- **Dead Paths**: Buttons or links that visually appear interactive but execute no-op or dead handlers.
+- **Async Race Conditions**: Multiple async state dispatches that resolve out of order.
+- **Stale Closures & Missing State Transitions**: Forms or buttons where state updates fail to render or fail to persist to localStorage/DB.
+
+### R3. Defect Remediation & Verification Loop
+For every issue discovered:
+- Document with issue code (CLICK-PATH-NNN or UX-FRICTION-NNN), affected component, trace, expected vs actual behavior.
+- Implement the minimal, robust code fix.
+- Verify through automated browser interaction and ensure all 14 test suites (node --test tests/*.test.js) remain 100% passing.
+- Keep source files synchronized across drive paths (E:, D:, and C:).
+
+## Acceptance Criteria
+
+### Click-Path & State Integrity
+- [ ] Every primary CTA (Start Exam, Quick Practice, Daily Check-in, Submit Exam, Filter Track, Master Mistake) performs its exact promised action without silent failures.
+- [ ] Track selector on Dashboard switches cleanly between Tiếng Anh, KHTN, and KHXH, updating the 3rd pillar and radar axes with zero state desynchronization.
+- [ ] Mistake Notebook practice mode allows answering, checking explanations, toggling mastery, and exiting back to the notebook with persistent updated counts.
+- [ ] No button suffers from sequential state resets, dead click handlers, or unhandled promise rejections.
+
+### Product Experience & Quality Standards
+- [ ] First learning action reachable within 60 seconds of cold start with zero blocking UI errors.
+- [ ] Visual asset rendering (KaTeX math typography, images, sign tables) remains crisp and unobstructed during interactive testing.
+- [ ] Full test regression suite passes with 0 failures (14/14 test suites, 17/17 tests passing).

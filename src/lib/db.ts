@@ -102,8 +102,31 @@ export async function initDatabase() {
   if (isInitialized) return;
   ensureDbDirectory();
 
-  // 1. Try Loading from Firebase Firestore
-  if (firestore) {
+  // 1. Load from Local Files first (Fast local disk read)
+  if (fs.existsSync(USERS_FILE)) {
+    try {
+      const raw = fs.readFileSync(USERS_FILE, "utf-8");
+      const list: StoredUser[] = JSON.parse(raw);
+      usersCache = new Map(list.map((u) => [u.id, u]));
+    } catch (e) {}
+  }
+
+  if (fs.existsSync(ATTEMPTS_FILE)) {
+    try {
+      const raw = fs.readFileSync(ATTEMPTS_FILE, "utf-8");
+      attemptsCache = JSON.parse(raw);
+    } catch (e) {}
+  }
+
+  if (fs.existsSync(AUDIT_LOGS_FILE)) {
+    try {
+      const raw = fs.readFileSync(AUDIT_LOGS_FILE, "utf-8");
+      auditLogsCache = JSON.parse(raw);
+    } catch (e) {}
+  }
+
+  // 2. Try Loading from Firebase Firestore only if local files were empty and Firestore is active
+  if (usersCache.size === 0 && firestore) {
     try {
       const usersSnap = await firestore.collection("users").get();
       if (!usersSnap.empty) {
@@ -120,29 +143,6 @@ export async function initDatabase() {
     } catch (e) {
       console.error("Failed to load initial data from Firestore:", e);
     }
-  }
-
-  // 2. Load from Local Files if cache still empty
-  if (usersCache.size === 0 && fs.existsSync(USERS_FILE)) {
-    try {
-      const raw = fs.readFileSync(USERS_FILE, "utf-8");
-      const list: StoredUser[] = JSON.parse(raw);
-      usersCache = new Map(list.map((u) => [u.id, u]));
-    } catch (e) {}
-  }
-
-  if (attemptsCache.length === 0 && fs.existsSync(ATTEMPTS_FILE)) {
-    try {
-      const raw = fs.readFileSync(ATTEMPTS_FILE, "utf-8");
-      attemptsCache = JSON.parse(raw);
-    } catch (e) {}
-  }
-
-  if (auditLogsCache.length === 0 && fs.existsSync(AUDIT_LOGS_FILE)) {
-    try {
-      const raw = fs.readFileSync(AUDIT_LOGS_FILE, "utf-8");
-      auditLogsCache = JSON.parse(raw);
-    } catch (e) {}
   }
 
   // Check if Admin exists, if not, create default secure Admin with Bcrypt salt 12
@@ -390,6 +390,39 @@ export const db = {
       }
 
       return { allowed: true, retryAfterSeconds: 0 };
+    },
+
+    consume(key: string, limit = 10, windowMs = 60 * 1000): { allowed: boolean; remaining: number; retryAfterSeconds: number } {
+      const now = Date.now();
+      let record = rateLimitsCache.get(key);
+
+      if (!record || now - record.firstAttemptAt > windowMs) {
+        record = { key, attempts: 1, firstAttemptAt: now };
+        rateLimitsCache.set(key, record);
+        return { allowed: true, remaining: limit - 1, retryAfterSeconds: 0 };
+      }
+
+      if (record.lockedUntil && now < record.lockedUntil) {
+        return {
+          allowed: false,
+          remaining: 0,
+          retryAfterSeconds: Math.ceil((record.lockedUntil - now) / 1000),
+        };
+      }
+
+      record.attempts += 1;
+      if (record.attempts > limit) {
+        record.lockedUntil = now + windowMs;
+        rateLimitsCache.set(key, record);
+        return {
+          allowed: false,
+          remaining: 0,
+          retryAfterSeconds: Math.ceil(windowMs / 1000),
+        };
+      }
+
+      rateLimitsCache.set(key, record);
+      return { allowed: true, remaining: limit - record.attempts, retryAfterSeconds: 0 };
     },
 
     recordFailure(key: string) {

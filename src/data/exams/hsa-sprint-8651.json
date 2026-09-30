@@ -1,0 +1,359 @@
+{
+  "id": "hsa-sprint-8651",
+  "title": "Sprint 15 Phút: Luyện Phản Xạ Nhanh HSA (Đề Số 04)",
+  "description": "15 câu hỏi phản xạ nhanh rèn luyện tư duy nhạy bén và tốc độ làm bài dưới áp lực thời gian.",
+  "category": "full",
+  "durationMinutes": 15,
+  "totalQuestions": 15,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Sprint 15 Câu Tăng Tốc",
+      "durationMinutes": 15,
+      "questions": [
+        {
+          "id": "bq-ocr-quan-240556",
+          "questionNumber": 1,
+          "text": "Cho hàm số $y = f(x)$ thỏa mãn $f(2) = -\\frac{4}{19}$ và $f'(x) = x^3 f^2(x) \\forall x \\in \\mathbb{R}$. Giá trị của $f(1)$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\frac{2}{3}."
+            },
+            {
+              "id": "b",
+              "text": "$-\\frac{1}{2}."
+            },
+            {
+              "id": "c",
+              "text": "$-1."
+            },
+            {
+              "id": "d",
+              "text": "$-\\frac{3}{4}."
+            }
+          ],
+          "correctAnswerId": "-1.",
+          "explanation": "Ta có $f'(x) = x^3 f^2(x) \\Leftrightarrow \\frac{f'(x)}{f^2(x)} = x^3 \\Leftrightarrow \\int \\frac{f'(x)}{f^2(x)} dx = \\int x^3 dx \\Leftrightarrow -\\frac{1}{f(x)} = \\frac{x^4}{4} + C$.\nMà $f(2) = -\\frac{4}{19} \\Rightarrow \\frac{19}{4} = \\frac{16}{4} + C \\Rightarrow C = \\frac{3}{4}$. Suy ra $f(x) = -\\frac{4}{x^4 + 3}$.\nVậy $f(1) = -1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-254076",
+          "questionNumber": 2,
+          "text": "Người ta dự định dùng hai nguyên liệu là mía và củ cải đường để chiết xuất ít nhất 140kg đường kính và 9kg đường cát. Từ mỗi tấn mía giá 4 triệu đồng có thể chiết xuất được 20kg đường kính và 0,6kg đường cát. Từ mỗi tấn củ cải đường giá 3 triệu ta chiết xuất được 10kg đường kính và 1,5kg đường cát. Hỏi phải dùng bao nhiêu tấn nguyên liệu mỗi loại để chi phí mua nguyên liệu là ít nhất, biết cơ sở cung cấp nguyên liệu chỉ cung cấp không quá 10 tấn mía và không quá 9 tấn củ cải đường.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "2,5 tấn mía và 9 tấn củ cải đường."
+            },
+            {
+              "id": "b",
+              "text": "6 tấn mía và 3 tấn củ cải đường."
+            },
+            {
+              "id": "c",
+              "text": "5 tấn mía và 4 tấn củ cải đường."
+            },
+            {
+              "id": "d",
+              "text": "7 tấn mía và 2 tấn củ cải đường."
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "![đồ thị miền nghiệm](Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-294551",
+          "questionNumber": 3,
+          "text": "Từ các chữ số 2; 3; 4 lập được bao nhiêu số tự nhiên có 9 chữ số, trong đó chữ số 2 có mặt 2 lần, chữ số 3 có mặt 3 lần, chữ số 4 có mặt 4 lần?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "1260",
+          "explanation": "Cách 1: Dùng tổ hợp\nChọn vị trí cho 2 chữ số 2 có $C_{9}^{2}$ cách.\nChọn vị trí cho 3 chữ số 3 có $C_{7}^{3}$ cách.\nChọn vị trí cho 4 chữ số 4 có $C_{4}^{4}$ cách.\nVậy số các số tự nhiên thỏa yêu cầu bài toán là $C_{9}^{2}C_{7}^{3}C_{4}^{4}=1260$ số.\nCách 2: Dùng hoán vị lặp\nSố các số tự nhiên thỏa yêu cầu bài toán là $\\frac{9!}{2!3!4!} = 1260$ số.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-255780",
+          "questionNumber": 4,
+          "text": "Tại Việt Nam, số lao động từ 15 tuổi trở lên có việc làm trong giai đoạn từ quý I năm 2019 đến quý I năm 2021 được thống kê như sau (đơn vị: triệu người):\n\n(Nguồn: gso.gov.vn)\nMệnh đề nào sau đây là sai về mẫu dữ liệu trên?\n\n![đồ thị biểu diễn số lượng lao động theo thời gian](Images/fig_cau_0024_stem_0_d61d46.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "Trung bình mỗi quý có 50,16 triệu người lao động."
+            },
+            {
+              "id": "b",
+              "text": "Khoảng biến thiên là 0,6 triệu người."
+            },
+            {
+              "id": "c",
+              "text": "Quý IV năm 2020 có 50,9 triệu người lao động, giảm 0,2 so với cùng kì năm trước."
+            },
+            {
+              "id": "d",
+              "text": "Thời điểm có ít người lao động nhất trong giai đoạn này là quý II năm 2020."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "+) Giá trị 48,1 nhỏ nhất trong mẫu dữ liệu, tương ứng với quý II năm 2020\n⇒ \"Thời điểm có ít người lao động nhất trong giai đoạn này là quý II năm 2020\" là mệnh đề đúng.\n+) Trung bình mỗi quý có: $\\frac{50,5+50,3+50,6+51,0+50,1+48,1+50,0+50,9+49,9}{9} \\approx 50,16$ (triệu người)\n⇒ \"Trung bình mỗi quý có 50,16 triệu người lao động\" là mệnh đề đúng.\n+) Khoảng biến thiên của mẫu dữ liệu là: $51,0-48,1=2,9$ (triệu người).\n⇒ \"Khoảng biến thiên là 0,6 triệu người\" là mệnh đề sai.\n+) Số người lao động quý IV năm 2020 giảm $\\frac{51,0-50,9}{51,0}.100$\n⇒ \"Quý IV năm 2020 có 50,9 triệu người lao động, giảm 0,2 so với cùng kì năm trước\" là mệnh đề đúng.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-387841",
+          "questionNumber": 5,
+          "text": "Câu 50: Nếu trước khi bắt đầu năm học 2016 – 2017 có $7\\%$ số giảng viên đại học về hưu và nghỉ việc thì trong năm học 2016– 2017 đã có bao nhiêu giảng viên bắt đầu tham gia giảng dạy đại học?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "8071."
+            },
+            {
+              "id": "b",
+              "text": "4871."
+            },
+            {
+              "id": "c",
+              "text": "4872."
+            },
+            {
+              "id": "d",
+              "text": "8072."
+            }
+          ],
+          "correctAnswerId": "d, 8072.",
+          "explanation": "Tổng số giảng viên đại học năm 2015 – 2016 là\n$550 + 3317 + 9731 + 40426 + 620 + 14897 + 50 = 69591$ người.\n\nTổng số giảng viên đại học năm 2016 – 2017 là 72792 người.\n\nNếu trước khi bắt đầu năm học 2016 – 2017 có\n$69591. 7\\% \\approx 4871$ giảng viên đại học về hưu và nghỉ việc thì có\n$72792 - 69591 + 4871 = 8072$ giảng viên bắt đầu tham gia giảng dạy đại học.",
+          "contextId": "ctx_grp_De_0002_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-220897",
+          "questionNumber": 6,
+          "text": "Cho $f(x)$ là đa thức thỏa mãn $\\lim _{x \\rightarrow 2} \\frac{f(x)-20}{x-2}=10$. Tính $T=\\lim _{x \\rightarrow 2} \\frac{\\sqrt[3]{6f(x)+5}-5}{x^{2}+x-6}$",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$T=\\frac{6}{25}$."
+            },
+            {
+              "id": "b",
+              "text": "$T=\\frac{12}{25}$."
+            },
+            {
+              "id": "c",
+              "text": "$T=\\frac{4}{25}$."
+            },
+            {
+              "id": "d",
+              "text": "$T=\\frac{4}{15}$."
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "Đáp án\n$T=\\frac{4}{25}$.\n\nGiải thích\nTheo giả thiết có $\\lim _{x \\rightarrow 2}(f(x)-20)=0$ hay $\\lim _{x \\rightarrow 2} f(x)=20$ (*)\nKhi đó $T=\\lim _{x \\rightarrow 2} \\frac{\\sqrt[3]{6f(x)+5}-5}{x^{2}+x-6}=\\lim _{x \\rightarrow 2} \\frac{6f(x)+5-125}{\\left(x^{2}+x-6\\right)\\left[\\left(\\sqrt[3]{6f(x)+5}\\right)^{2}+5\\left(\\sqrt[3]{6f(x)+5}\\right)+25\\right]}$\n$T=\\lim _{x \\rightarrow 2} \\frac{6[f(x)-20]}{(x-2)(x+3)\\left[\\left(\\sqrt[3]{6f(x)+5}\\right)^{2}+5\\left(\\sqrt[3]{6f(x)+5}\\right)+25\\right]}$\nDo $\\lim _{x \\rightarrow 2} \\frac{f(x)-20}{x-2}=10$ nên $T=\\frac{10.6}{5.75}=\\frac{4}{25}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-305620",
+          "questionNumber": 7,
+          "text": "Một người gửi 50 triệu đồng vào một ngân hàng với lãi suất 6%/năm. Biết rằng nếu không rút tiền ra khỏi ngân hàng thì cứ sau mỗi năm số tiền lãi sẽ được nhập vào gốc để tính lãi cho năm tiếp theo. Sau ít nhất bao nhiêu năm người đó nhận được số tiền hơn 100 triệu đồng bao gồm cả gốc và lãi? Giả định trong suốt thời gian gửi, lãi suất không đổi và người đó không rút tiền ra.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "12",
+          "explanation": "Ta có số tiền cả gốc và lãi người đó nhận được sau $n$ năm là: $S_n = 50.(1 + 6\\%)^n = 50.1,06^n$\n$S_n > 100 \\Leftrightarrow 50.1,06^n > 100 \\Leftrightarrow n > 11,9$.\nVậy sau ít nhất 12 năm người đó sẽ nhận được số tiền cả gốc lẫn lãi là hơn 100 triệu đồng.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q9",
+          "questionNumber": 8,
+          "text": "Biết rằng $\\int_1^2 \\frac{x+1}{x^2+x} dx = a \\ln 2 + b \\ln 3$. Tổng $a + b$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-9-b",
+              "text": "$0$"
+            },
+            {
+              "id": "opt-9-c",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-9-d",
+              "text": "$-1$"
+            }
+          ],
+          "correctAnswerId": "opt-9-a",
+          "explanation": "Ta có $\\frac{x+1}{x(x+1)} = \\frac{1}{x}$. Do đó $\\int_1^2 \\frac{1}{x} dx = \\ln|x||_1^2 = \\ln 2$.\nSuy ra $a = 1, b = 0 \\Rightarrow a + b = 1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-257808",
+          "questionNumber": 9,
+          "text": "Có 12 cây giống gồm 6 cây cam, 4 cây chanh, 2 cây quýt. Cần chọn ra 6 cây giống để trồng. Có bao nhiêu cách chọn sao cho mỗi loại có ít nhất một cây?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "732"
+            },
+            {
+              "id": "b",
+              "text": "924"
+            },
+            {
+              "id": "c",
+              "text": "684"
+            },
+            {
+              "id": "d",
+              "text": "686"
+            }
+          ],
+          "correctAnswerId": "684",
+          "explanation": "Số cách chọn 6 cây giống từ 12 cây là $C_{12}^6$ cách.\nSố cách chọn 6 cây giống trong đó chỉ có cam và chanh là $C_{10}^6$.\nSố cách chọn 6 cây giống trong đó chỉ có cam và quýt là $C_8^6$.\nSố cách chọn 6 cây giống trong chỉ có quýt và chanh là $C_6^6$.\nSố cách chọn 6 cây giống trong đó chỉ có cam là $C_6^6$.\nVậy số cách chọn để thỏa mãn yêu cầu là: $C_{12}^6 - C_{10}^6 - C_8^6 - C_6^6 - C_6^6 = 684$ (cách).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-241111",
+          "questionNumber": 10,
+          "text": "Tập nghiệm của phương trình $x-\\sqrt{x-3}=\\sqrt{3-x}+3$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$S = \\emptyset$."
+            },
+            {
+              "id": "b",
+              "text": "$S = \\{3\\}$."
+            },
+            {
+              "id": "c",
+              "text": "$S = [3; +\\infty)$."
+            },
+            {
+              "id": "d",
+              "text": "$S = \\mathbb{R}$."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Cách 1. Điều kiện $\\begin{cases} x-3 \\ge 0 \\\\ 3-x \\ge 0 \\end{cases} \\Leftrightarrow \\begin{cases} x \\ge 3 \\\\ x \\le 3 \\end{cases} \\Leftrightarrow x = 3$.\nThử lại, $x = 3$ thỏa mãn.\nVậy phương trình có nghiệm $x = 3$.\nCách 2. Sử dụng Casio\nNhập $X - \\sqrt{X - 3} - (\\sqrt{3 - X} + 3)$\n$\\xrightarrow{CALC} X = 3$ ta được kết quả bằng $0$. Vậy $x = 3$ là một nghiệm của phương trình.\n$\\xrightarrow{CALC} X = 4$ ta ra lỗi phép tính. Vậy ta loại trừ được các phương án $S =",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758943-qm22w",
+          "questionNumber": 11,
+          "text": "Đa giác đều có 44 đường chéo, thì số cạnh của đa giác là bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "11",
+          "explanation": "Cứ hai đỉnh của đa giác $n$ ($n \\in \\mathbb{N}, n \\ge 3$) đỉnh tạo thành một đoạn thẳng (bao gồm cả cạnh và đường chéo)\nKhi đó số đường chéo là: $C_n^2 - 12 = 44 \\Leftrightarrow \\frac{n!}{(n-2)!.2!} - n = 44$\n$\\Leftrightarrow n(n-1) - 2n = 88 \\Leftrightarrow \\begin{bmatrix} n = 11 \\\\ n = -8 \\end{bmatrix} \\Leftrightarrow n = 11$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758802-qemrm",
+          "questionNumber": 12,
+          "text": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$ và $D$, $AB = AD = 2a$, $CD = a$, góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ bằng $30^0$. Gọi $I$ là trung điểm của $AD$. Biết hai mặt phẳng $(SBI)$ và $(SCI)$ cùng vuông góc với mặt phẳng $(ABCD)$, tính theo $a$ khoảng cách $d$ giữa $SA$ và $CD$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$d = \\frac{a\\sqrt{6}}{4}$."
+            },
+            {
+              "id": "b",
+              "text": "$d = \\frac{a\\sqrt{6}}{2}$."
+            },
+            {
+              "id": "c",
+              "text": "$d = \\frac{a\\sqrt{5}}{10}$."
+            },
+            {
+              "id": "d",
+              "text": "$d = \\frac{a\\sqrt{3}}{5}$."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Ta có: $\\left\\{\\begin{matrix}(SBI)\\perp(ABCD)\\\\(SCI)\\perp(ABCD)\\\\(SBI)\\cap(SCI)=SI\\end{matrix}\\right.\\Rightarrow SI\\perp(ABCD)$\nKẻ $IM\\perp BC$ $(M\\in BC)\\Rightarrow BC\\perp(SIM)$ suy ra góc tạo bởi $(SBC)$ và $(ABCD)$ là $\\widehat{SMI}=30^0$\nTa có: $CD//AB\\Rightarrow d(CD;SA)=d(CD;(SAB))=d(D;(SAB))$\nMặt khác $\\frac{d(D;(SAB))}{d(I;(SAB))}=\\frac{DA}{IA}=2$\nKẻ $IH\\perp SA\\Rightarrow d(I;(SAB))=IH$\nTa có: $S_{ABCD}=\\frac{(AB+CD).AD}{2}=3a^2$, $S_{IAB}+S_{ICD}=\\frac{AI.AB}{2}+\\frac{ID.IC}{2}=\\frac{3a^2}{2}$\nSuy ra $S_{IBC}=S_{ABCD}-(S_{IAB}+S_{ICD})=\\frac{3a^2}{2}$\nMặt khác $BC=\\sqrt{(AB-DC)^2+AD^2}=a\\sqrt{5}\\Rightarrow IM=\\frac{2S_{IBC}}{BC}=\\frac{2\\frac{3a^2}{2}}{a\\sqrt{5}}=\\frac{3a\\sqrt{5}}{5}$\nXét tam giác $SIM$ ta có: $SI=IM.\\tan\\widehat{HMI}=\\frac{3a\\sqrt{5}}{5}.\\tan 30^0=\\frac{a\\sqrt{15}}{5}$\n$\\Rightarrow \\frac{1}{IH^2}=\\frac{1}{SI^2}+\\frac{1}{AI^2}=\\frac{8}{3a^2}\\Rightarrow IH=\\frac{a\\sqrt{6}}{4}\\Rightarrow d(CD;SA)=\\frac{a\\sqrt{6}}{2}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742759127-445z4",
+          "questionNumber": 13,
+          "text": "Gọi $x_1, x_2$ ($x_1 < x_2$) là hai nghiệm của phương trình $\\log_7 \\left(\\frac{4x^2 - 4x + 1}{2x}\\right) + 4x^2 + 1 = 6x$. Biết $x_1 + 2x_2 = \\frac{1}{4}(a + \\sqrt{b})$, trong đó $a, b$ là các số nguyên dương. Tính tổng $a + b$.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "14",
+          "explanation": "Điều kiện xác định $\\frac{4x^2 - 4x + 1}{2x} > 0 \\Leftrightarrow x \\in (0; +\\infty) \\setminus \\left\\{\\frac{1}{2}\\right\\}$.\nKhi đó $\\log_7 \\left(\\frac{4x^2 - 4x + 1}{2x}\\right) + 4x^2 + 1 = 6x \\Leftrightarrow \\log_7 \\left(4x^2 - 4x + 1\\right) + \\left(4x^2 - 4x + 1\\right) = \\log_7 (2x) + 2x$ (*).\nXét hàm số $f(t) = \\log_7 t + t, \\, t > 0 \\Rightarrow f'(t) = \\frac{1}{t\\ln 7} + 1 > 0, \\, \\forall t > 0$.\n$\\Rightarrow$ Hàm số $f(t)$ đồng biến trên khoảng $(0; +\\infty)$.\nDo đó (*) $\\Leftrightarrow 4x^2 - 4x + 1 = 2x \\Leftrightarrow 4x^2 - 6x + 1 = 0 \\Leftrightarrow x = \\frac{3 \\pm \\sqrt{5}}{4}$ (thỏa mãn đk).\n$\\Rightarrow x_1 = \\frac{3 - \\sqrt{5}}{4}; x_2 = \\frac{3 + \\sqrt{5}}{4} \\Rightarrow x_1 + 2x_2 = \\frac{9 + \\sqrt{5}}{4}$.\n$\\Rightarrow a = 9; b = 5 \\Rightarrow a + b = 14$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-244597",
+          "questionNumber": 14,
+          "text": "Cho tứ diện $SABC, E, F$ lần lượt thuộc đoạn $AC, AB$. Gọi $K$ là giao điểm của $BE$ và $CF$. Gọi $D$ là giao điểm của $(SAK)$ với $BC$. Mệnh đề nào sau đây đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} \\ge 6$."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} \\le 6$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} > 6$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} < 6$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Nếu K trùng với trọng tâm G thì $\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} = 6$.\nTa có $\\frac{DK}{DA} + \\frac{EK}{EB} + \\frac{FK}{FC} = \\frac{S_{KBC}}{S_{ABC}} + \\frac{S_{KAC}}{S_{ABC}} + \\frac{S_{KAB}}{S_{ABC}} = 1$.\nÁp dụng định lý bất đẳng thức Cauchy ta có\n$\\left( \\frac{DK}{DA} + \\frac{EK}{EB} + \\frac{FK}{FC} \\right) \\left( \\frac{DA}{DK} + \\frac{EB}{EK} + \\frac{FC}{FK} \\right) \\ge 9 \\Rightarrow \\frac{DA}{DK} + \\frac{EB}{EK} + \\frac{FC}{FK} \\ge 9 \\Rightarrow \\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} \\ge 6$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-394858",
+          "questionNumber": 15,
+          "text": "Cho hình chóp $SABC$ có $SA=SB=SC=12cm$, $\\widehat{ASB}=90^{\\circ}$, $\\widehat{BSC}=60^{\\circ}$, $\\widehat{ASC}=120^{\\circ}$. Bán kính mặt cầu ngoại tiếp hình chóp $SABC$ bằng bao nhiêu?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$8cm$."
+            },
+            {
+              "id": "b",
+              "text": "$12cm$."
+            },
+            {
+              "id": "c",
+              "text": "$10cm$."
+            },
+            {
+              "id": "d",
+              "text": "$13cm$."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "![khối chóp SABC](Images/fig_cau_0009_expl_0_21b098.png)\n\nĐặt $SA=SB=SC=a$.\nXét $\\Delta SBC: BC = SB = SC = a$; $\\Delta SAB: AB = \\sqrt{SA^{2}+SB^{2}}=a\\sqrt{2}$.\n$\\Delta SAC: AC^{2}=SA^{2}+SC^{2}-2SA.SC\\cos 120^{\\circ}=a^{2}+a^{2}-2a^{2}\\left(-\\frac{1}{2}\\right)=3a^{2}$.\n$\\Rightarrow AC^{2}=AB^{2}+BC^{2}\\Rightarrow \\Delta ABC$ vuông tại $B$.\nGọi $M$ là trung điểm $AC \\Rightarrow AM = BM = CM \\Rightarrow \\Delta SAM = \\Delta SBM = \\Delta SCM$ (c.c.c).\n$\\Rightarrow \\widehat{SMB}=\\widehat{SMA}=\\widehat{SMC}=90^{\\circ}\\Rightarrow SM\\perp AC, SM\\perp MB \\Rightarrow SM\\perp(ABC)$.\nTrong $(SAC)$, đường trung trực của $SA$ cắt $SM$ ở $I$. Khi đó $I$ cách đều $S, A, B, C$ nên $I$ là tâm mặt cầu ngoại tiếp hình chóp $SABC$.\nXét $\\Delta SEI$, ta có $\\widehat{E}=90^{\\circ}$, $SE=\\frac{a}{2}$, $\\widehat{ESI}=60^{\\circ}\\Rightarrow IS=a$. Vậy bán kính mặt cầu ngoại tiếp $SABC$ bằng $a=12cm$.",
+          "subject": "Toán học"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0002_q48_q50",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50**\n\nBảng trên cho biết số lượng giảng viên theo trình độ chức danh trong hai năm học 2015 – 2016 và 2016 –2017."
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-09-20T01:44:46.962Z"
+}

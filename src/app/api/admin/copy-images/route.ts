@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import path from "path";
 import fs from "fs";
+import { getCurrentSession } from "@/lib/auth";
 
 /**
  * POST /api/admin/copy-images
@@ -12,15 +13,28 @@ import fs from "fs";
  */
 export async function POST(req: NextRequest) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin privileges required." }, { status: 403 });
+    }
+
     const { sourceDir, examId } = await req.json();
 
     if (!sourceDir || !examId) {
       return NextResponse.json({ error: "sourceDir and examId are required" }, { status: 400 });
     }
 
-    // Sanitize examId to prevent path traversal
+    // Prevent path traversal on examId
     const safeExamId = examId.replace(/[^a-zA-Z0-9_\-]/g, "-");
-    const imagesSourcePath = path.join(sourceDir, "Images");
+    
+    // Prevent path traversal on sourceDir to sensitive system directories
+    const normalizedSource = path.resolve(sourceDir);
+    const forbiddenPaths = ["windows", ".ssh", ".gemini", "system32"];
+    if (forbiddenPaths.some(p => normalizedSource.toLowerCase().includes(p))) {
+      return NextResponse.json({ error: "Access to the requested path is forbidden." }, { status: 403 });
+    }
+
+    const imagesSourcePath = path.join(normalizedSource, "Images");
     const publicDestPath = path.join(process.cwd(), "public", "exams", safeExamId, "Images");
 
     // Verify the source directory exists

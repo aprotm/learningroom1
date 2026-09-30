@@ -100,10 +100,20 @@ Do đó, $\\max_{[${p}; ${q}]} y = ${maxVal}$.`;
       const { x0, y0, z0, A, B, C, D } = vars;
       const num = Math.abs(A * x0 + B * y0 + C * z0 + D);
       const denomSq = A * A + B * B + C * C;
-      const denom = Math.sqrt(denomSq);
-
-      const isInteger = Number.isInteger(num / denom);
-      const correctValue = isInteger ? `${num / denom}` : `\\frac{${num}}{\\sqrt{${denomSq}}}`;
+      const root = Math.round(Math.sqrt(denomSq));
+      const isSquare = root * root === denomSq;
+      let correctValue = "";
+      if (isSquare) {
+        if (num % root === 0) {
+          correctValue = `${num / root}`;
+        } else {
+          const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+          const g = gcd(num, root);
+          correctValue = `\\frac{${num / g}}{${root / g}}`;
+        }
+      } else {
+        correctValue = `\\frac{${num}}{\\sqrt{${denomSq}}}`;
+      }
 
       const explanation = `Áp dụng công thức khoảng cách từ điểm $M(x_0; y_0; z_0)$ đến mặt phẳng $(P): Ax + By + Cz + D = 0$:
 $$d(M, (P)) = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$$

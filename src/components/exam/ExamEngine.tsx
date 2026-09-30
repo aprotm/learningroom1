@@ -1,20 +1,35 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef, useCallback } from "react";
-import { Exam, Question, Context } from "@/types/exam";
-import { QuestionRenderer } from "./QuestionRenderer";
-import { ExamNavigator } from "./ExamNavigator";
-import { Timer } from "./Timer";
-import { ResultSummary } from "./ResultSummary";
-import { useAutoSave } from "@/hooks/useAutoSave";
-import { WatermarkOverlay } from "./WatermarkOverlay";
-import { AntiCheatWrapper } from "./AntiCheatWrapper";
-import { preprocessLatex } from "@/lib/latexHelper";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
+import { preprocessLatex } from "@/lib/latexHelper";
+import { Exam, Question, Context } from "@/types/exam";
+import dynamic from "next/dynamic";
+import { QuestionRenderer } from "./QuestionRenderer";
+import { ExamNavigator } from "./ExamNavigator";
+import { Timer } from "./Timer";
+import { useAutoSave } from "@/hooks/useAutoSave";
+import { WatermarkOverlay } from "./WatermarkOverlay";
+import { AntiCheatWrapper } from "./AntiCheatWrapper";
+
+const ResultSummary = dynamic(
+  () => import("./ResultSummary").then((mod) => mod.ResultSummary),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+        <div className="text-center space-y-3">
+          <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-sm font-bold text-slate-700">Đang tổng hợp kết quả & phân tích năng lực HSA...</p>
+        </div>
+      </div>
+    ),
+  }
+);
 import { 
   Send, 
   ChevronRight, 
@@ -625,6 +640,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
           allQuestions={allQuestions}
           timeUsedSeconds={timeUsedSeconds}
           serverResult={submitResult || undefined}
+          isAdmin={isAdmin}
           onReview={() => {
             setExamState("review");
             setCurrentSectionIndex(0);

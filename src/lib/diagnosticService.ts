@@ -3,10 +3,8 @@
  * Analyzes exam errors, pinpoints competency gaps, and generates targeted drill sessions.
  */
 import { HsaSkill } from "@/types/skills";
-import { BankQuestion } from "@/types/questionBank";
 import { HSA_QUANT_SKILLS, getSkillById, getPrerequisiteTree, inferSkillForQuestion } from "./skillTaxonomy";
-import { questionBank } from "./questionBankService";
-import { sanitizeExamForClient } from "./examService";
+import { Question } from "@/types/exam";
 
 export interface DiagnosticWeakSkill {
   skill: HsaSkill;
@@ -38,7 +36,7 @@ export interface TargetedPracticeSession {
   title: string;
   targetSkills: string[];
   durationMinutes: number;
-  questions: ReturnType<typeof sanitizeExamForClient>["sections"][0]["questions"];
+  questions: Question[];
 }
 
 export const diagnosticService = {
@@ -79,7 +77,24 @@ export const diagnosticService = {
         sId = inferSkillForQuestion({ text: q.text, subject: q.subject });
       }
       if (!sId) {
-        sId = "QUANT_FUNC_MONOTONICITY"; // fallback
+        const sub = (q.subject || "").toLowerCase();
+        if (sub.includes("văn") || sub.includes("tiếng việt") || sub.includes("định tính")) {
+          sId = "QUAL_READING_COMPREHENSION";
+        } else if (sub.includes("lý") || sub.includes("vật lý")) {
+          sId = "SCI_PHYSICS";
+        } else if (sub.includes("hóa") || sub.includes("hóa học")) {
+          sId = "SCI_CHEMISTRY";
+        } else if (sub.includes("sinh") || sub.includes("sinh học")) {
+          sId = "SCI_BIOLOGY";
+        } else if (sub.includes("sử") || sub.includes("lịch sử")) {
+          sId = "SCI_HISTORY";
+        } else if (sub.includes("địa") || sub.includes("địa lý") || sub.includes("địa lí")) {
+          sId = "SCI_GEOGRAPHY";
+        } else if (sub.includes("anh") || sub.includes("english")) {
+          sId = "ENG_GRAMMAR_VOCAB";
+        } else {
+          sId = "QUANT_FUNC_MONOTONICITY";
+        }
       }
 
       skillCountMap.set(sId, (skillCountMap.get(sId) || 0) + 1);
@@ -141,51 +156,6 @@ export const diagnosticService = {
         recommendedCount: Math.min(15, Math.max(5, topWeakSkillIds.length * 3)),
         focusSummary: `Tập trung khắc phục 3 chuyên đề: ${topSkillNames.join(", ")}`,
       },
-    };
-  },
-
-  /**
-   * Tạo đề luyện tập trọng tâm tức thì (Targeted Practice Drill) dựa trên chẩn đoán
-   */
-  async generateTargetedPractice(
-    targetSkillIds: string[],
-    count: number = 10
-  ): Promise<{
-    id: string;
-    title: string;
-    targetSkills: HsaSkill[];
-    questions: BankQuestion[];
-  }> {
-    const { questions: allQuestions } = await questionBank.getAllQuestions({
-      section: "quantitative",
-      limit: 1000,
-    });
-
-    const targetSet = new Set(targetSkillIds);
-
-    // Lọc các câu hỏi khớp với kỹ năng đích
-    let matched = allQuestions.filter(
-      (q) => (q.skillId && targetSet.has(q.skillId)) || targetSkillIds.length === 0
-    );
-
-    // Nếu không đủ câu khớp chính xác, bổ sung các câu định lượng chất lượng cao
-    if (matched.length < count) {
-      const remaining = allQuestions.filter((q) => !matched.some((m) => m.id === q.id));
-      matched = [...matched, ...remaining.slice(0, count - matched.length)];
-    }
-
-    // Lấy đúng số lượng mong muốn
-    const selectedQuestions = matched.slice(0, count);
-
-    const skillsMetadata = targetSkillIds
-      .map((id) => getSkillById(id))
-      .filter((s): s is HsaSkill => Boolean(s));
-
-    return {
-      id: `drill-${Date.now()}`,
-      title: `Luyện tập trọng tâm: ${skillsMetadata.map((s) => s.name).slice(0, 2).join(" & ") || "Tư duy định lượng"}`,
-      targetSkills: skillsMetadata,
-      questions: selectedQuestions,
     };
   },
 };

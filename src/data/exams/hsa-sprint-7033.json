@@ -1,0 +1,377 @@
+{
+  "id": "hsa-sprint-7033",
+  "title": "Sprint 15 Phút: Luyện Phản Xạ Nhanh HSA",
+  "description": "Đề thi được sinh tự động từ Ngân Hàng Câu Hỏi Tập Trung HSA (15 câu hỏi, tối đa 2-3 chùm câu hỏi/phần).",
+  "category": "full",
+  "durationMinutes": 15,
+  "totalQuestions": 15,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Sprint 15 Câu Tăng Tốc",
+      "durationMinutes": 15,
+      "questions": [
+        {
+          "id": "bq-ocr-quan-1789742759167-n334w",
+          "questionNumber": 1,
+          "text": "Siêu thị còn 10 chai nước rửa bát giống hệt nhau được bán giảm giá, có 5 khách hàng ở quầy nước rửa bát đang định mua hàng. Hỏi siêu thị có tất cả bao nhiêu cách bán 10 chai nước rửa bát cho 5 vị khách đó.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "3003",
+          "explanation": "Số chai nước rửa bát bán cho mỗi vị khách lần lượt là $x_i, i = \\overline{1,5}$. Khi đó mỗi bộ $(x_i)_{i=\\overline{1,5}}$ là một nghiệm không âm của bất phương trình $x_1 + x_2 + \\cdots x_5 \\le 10$.\nBất phương trình đưa về dạng tìm số nghiệm không âm của phương trình $x_1 + x_2 + \\cdots x_5 + m = 10$\nVậy có $C_{15}^5 = 3003$ cách.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q6",
+          "questionNumber": 2,
+          "text": "Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a$, chiều cao $h = a\\sqrt{2}$. Thể tích của khối chóp $S.ABCD$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f6-a",
+              "text": "$\\frac{a^3\\sqrt{2}}{3}$"
+            },
+            {
+              "id": "opt-f6-b",
+              "text": "$a^3\\sqrt{2}$"
+            },
+            {
+              "id": "opt-f6-c",
+              "text": "$\\frac{a^3\\sqrt{2}}{6}$"
+            },
+            {
+              "id": "opt-f6-d",
+              "text": "$\\frac{2a^3\\sqrt{2}}{3}$"
+            }
+          ],
+          "correctAnswerId": "opt-f6-a",
+          "explanation": "Diện tích đáy hình vuông $S = a^2$. Thể tích $V = \\frac{1}{3} S \\cdot h = \\frac{1}{3} a^2 \\cdot a\\sqrt{2} = \\frac{a^3\\sqrt{2}}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758997-eqq5e",
+          "questionNumber": 3,
+          "text": "Có bao nhiêu cách chọn ra 3 học sinh từ 20 học sinh làm các chức danh lớp trưởng, lớp phó và bí thư.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$20!$"
+            },
+            {
+              "id": "b",
+              "text": "$C_{20}^{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$A_{20}^{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$60$"
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "Số cách chọn ra 3 học sinh từ 20 học sinh làm các chức danh lớp trưởng, lớp phó và bí thư là $A_{20}^{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742759073-prbc9",
+          "questionNumber": 4,
+          "text": "Có bao nhiêu số nguyên $m \\in [-10; 10]$ để hàm số $y = \\left|mx^3 - 3mx^2 + (3m - 2)x + 2 - m\\right|$ có 5 điểm cực trị?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "7."
+            },
+            {
+              "id": "b",
+              "text": "10."
+            },
+            {
+              "id": "c",
+              "text": "9."
+            },
+            {
+              "id": "d",
+              "text": "11."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Xét $f(x) = mx^3 - 3mx^2 + (3m - 2)x + 2 - m = (x - 1)\\left(mx^2 - 2mx + m - 2\\right)$\n$\\Rightarrow f'(x) = 3mx^2 - 6mx + (3m - 2)$\nVì hàm số $y = f(x)$ có tối đa hai điểm cực trị và phương trình $f(x) = 0$ có tối đa 3 nghiệm thực phân biệt\nnên hàm số $y = |f(x)|$ có 5 điểm cực trị.\n$\\Leftrightarrow$ Hàm số $y = f(x)$ có hai điểm cực trị và phương trình $f(x) = 0$ có 3 nghiệm thực phân biệt.\n$\\Leftrightarrow$ Phương trình $f'(x) = 0$ có hai nghiệm phân biệt và phương trình $mx^2 - 2mx + m - 2 = 0$ (*) có 3 nghiệm thực phân biệt khác 1.\n$\\Leftrightarrow \\begin{cases} m \\neq 0 \\\\ \\Delta'_{f'(x)} = 9m^2 - 3m(3m - 2) > 0 \\\\ \\Delta'_{(*)} = m^2 - m(m - 2) > 0 \\\\ m - 2m + m - 2 \\neq 0 \\end{cases} \\Leftrightarrow m > 0$.\nMà $m \\in [-10; 10], m \\in \\mathbb{Z}$ nên $m \\in \\{1; 2; \\dots; 10\\}$.\nVậy có 10 giá trị $m$ thỏa mãn ycbt.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-393236",
+          "questionNumber": 5,
+          "text": "Nếu Z ngồi cạnh P và M thì phát biểu nào sau đây luôn sai?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "M và P ngồi bên phải X."
+            },
+            {
+              "id": "b",
+              "text": "M và Y ngồi bên phải Z."
+            },
+            {
+              "id": "c",
+              "text": "M và Z ngồi bên trái Y."
+            },
+            {
+              "id": "d",
+              "text": "M và X ngồi bên trái Q."
+            }
+          ],
+          "correctAnswerId": "m và y ngồi bên phải z.",
+          "explanation": "Từ các điều kiện “Z ngồi cạnh P và M”; “Các học sinh nam không ngồi cạnh nhau”; “P ngồi ở ghế thứ năm”; “Y ngồi ở phía bên phải P” ⇒ Học sinh ngồi ở ghế thứ 3, 4, 5, 6 lần lượt là M, Z, P, Y. Kết hợp với điều kiện “M ngồi cạnh X” ⇒ M ngồi ở ghế thứ 2. ⇒ “M và Y ngồi bên phải Z” không thể xảy ra.",
+          "contextId": "ctx_grp_De_0011_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-239651",
+          "questionNumber": 6,
+          "text": "Cho hàm số $f(x)$ xác định và liên tục trên $\\mathbb{R} \\setminus \\{-1\\}$ có bảng biến thiên như sau:\nHỏi đồ thị hàm số $y = \\frac{1}{f(x)}$ có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "4."
+            },
+            {
+              "id": "b",
+              "text": "3."
+            },
+            {
+              "id": "c",
+              "text": "2."
+            },
+            {
+              "id": "d",
+              "text": "1."
+            }
+          ],
+          "correctAnswerId": "4",
+          "explanation": "Giải thích\nTa có: $\\lim_{x \\to -\\infty} f(x) = 2 \\Rightarrow \\lim_{x \\to -\\infty} \\frac{1}{f(x)} = \\frac{1}{2}$; $\\lim_{x \\to +\\infty} f(x) = -2 \\Rightarrow \\lim_{x \\to +\\infty} \\frac{1}{f(x)} = -\\frac{1}{2}$.\nSuy ra đồ thị hàm số $y = \\frac{1}{f(x)}$ có hai đường tiệm cận ngang là $y = \\frac{1}{2}$ và $y = -\\frac{1}{2}$.\nDựa vào bảng biến thiên của hàm số $y = f(x)$ ta thấy: phương trình $f(x) = 0$ có hai nghiệm phân biệt $x_1 < -1 < x_2$.\nKhi đó: $f(x_1) = f(x_2) = 0$.\nTa có: $\\begin{cases} \\lim_{x \\to x_1^-} f(x) = 0 \\\\ f(x) > 0 \\text{ khi } x \\to x_1^- \\end{cases} \\Rightarrow \\lim_{x \\to x_1^-} \\frac{1}{f(x)} = +\\infty$ và $\\begin{cases} \\lim_{x \\to x_2^-} f(x) = 0 \\\\ f(x) > 0 \\text{ khi } x \\to x_2^- \\end{cases} \\Rightarrow \\lim_{x \\to x_2^-} \\frac{1}{f(x)} = +\\infty$.\nVậy đồ thị hàm số $y = \\frac{1}{f(x)}$ có hai tiệm cận đứng là đường thẳng $x = x_1$ và $x = x_2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-241520",
+          "questionNumber": 7,
+          "text": "Bất phương trình $\\frac{\\sqrt{2+3^{2x}}}{\\sqrt{2+3^{2x}}-\\sqrt{2-3^{2x}}}+\\frac{3^{4x}+\\sqrt{4-3^{4x}}-7}{3^{2x}}\\ge\\frac{3^{2x}-2}{\\sqrt{4-3^{4x}}-2+3^{2x}}$ có bao nhiêu nghiệm?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "Vô số."
+            },
+            {
+              "id": "b",
+              "text": "1."
+            },
+            {
+              "id": "c",
+              "text": "2."
+            },
+            {
+              "id": "d",
+              "text": "3"
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Đặt $t = 3^{2x} > 0$, bất phương trình đã cho trở thành\n$\\frac{\\sqrt{2+t}}{\\sqrt{2+t}-\\sqrt{2-t}}+\\frac{t^2+\\sqrt{4-t^2}-7}{t} \\ge \\frac{t-2}{\\sqrt{4-t^2}-2+t}$ (1)\nĐiều kiện: $0 < t < 2$\n(1) $\\Leftrightarrow \\frac{\\sqrt{2+t}(\\sqrt{2+t}+\\sqrt{2-t})}{2t} + \\frac{t^2+\\sqrt{4-t^2}-7}{t} \\ge \\frac{t-2}{\\sqrt{4-t^2}-2+t}$\n$\\Leftrightarrow \\frac{t+3\\sqrt{4-t^2}+2t^2-12}{2t} \\ge \\frac{t-2}{\\sqrt{4-t^2}-2+t} \\Leftrightarrow \\frac{t+3\\sqrt{4-t^2}+2t^2-12}{2t} \\ge \\frac{(t-2)\\left(\\sqrt{4-t^2}+2-t\\right)}{-2t^2+4t}$\n$\\Leftrightarrow t+3\\sqrt{4-t^2}+2t^2-12 \\ge -\\sqrt{4-t^2}-2+t \\Leftrightarrow 4\\sqrt{4-t^2}+2t^2-10 \\ge 0$\n$\\Leftrightarrow \\left(\\sqrt{4-t^2}-1\\right)^2 \\le 0 \\Leftrightarrow t = \\sqrt{3}$. Với $t = \\sqrt{3} \\Rightarrow 3^{2x} = \\sqrt{3} \\Leftrightarrow x = \\frac{1}{4}$.\nVậy bất phương trình có 1 nghiệm duy nhất.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-241536",
+          "questionNumber": 8,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m$ để tập nghiệm của bất phương trình $\\left(\\frac{1}{7}\\right)^{\\ln(x^2+2x+m)} - \\left(\\frac{1}{7}\\right)^{2\\ln(2x-1)} < 0$ chứa đúng ba số nguyên.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$15$."
+            },
+            {
+              "id": "b",
+              "text": "$9$."
+            },
+            {
+              "id": "c",
+              "text": "$16$."
+            },
+            {
+              "id": "d",
+              "text": "$14$."
+            }
+          ],
+          "correctAnswerId": "15 .",
+          "explanation": "Điều kiện: $\\begin{cases} x^2+2x+m>0 \\\\ 2x-1>0 \\end{cases} \\Leftrightarrow \\begin{cases} x>\\frac{1}{2} \\\\ m>-\\frac{5}{4} \\end{cases}$.\nTa có: $\\left(\\frac{1}{7}\\right)^{\\ln(x^2+2x+m)} - \\left(\\frac{1}{7}\\right)^{2\\ln(2x-1)} < 0$\n$\\Leftrightarrow \\left(\\frac{1}{7}\\right)^{\\ln(x^2+2x+m)} < \\left(\\frac{1}{7}\\right)^{2\\ln(2x-1)}$\n$\\Leftrightarrow \\ln(x^2+2x+m) > 2\\ln(2x-1)$\n$\\Leftrightarrow x^2+2x+m > (2x-1)^2 \\Leftrightarrow m > 3x^2-6x+1 \\left(\\forall x \\in \\left(\\frac{1}{2};+\\infty\\right)\\right)$.\nXét $f(x) = 3x^2-6x+1$ có: $f'(x) = 6x-6$.\n$f'(x) = 0 \\Leftrightarrow x=1$.\nTa có đồ thị hàm số:\nTừ đồ thị ta thấy, để tập nghiệm của bất phương trình chứa đúng ba số nguyên thì tập nghiệm của bất phương trình là $\\left(\\frac{1}{2}; b\\right)$ với $3 < b \\le 4$.\n$\\Leftrightarrow$ Đường thẳng $y=m$ phải cắt đồ thị hàm số $y=f(x)$ tại duy nhất 1 điểm có hoành độ thỏa mãn $3 < b \\le 4$.\n$\\Leftrightarrow f(3) < m \\le f(4) \\Leftrightarrow 10 < m \\le 25$.\nVậy có 15 giá trị nguyên của $m$ thỏa mãn bài toán.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-244597",
+          "questionNumber": 9,
+          "text": "Cho tứ diện $SABC, E, F$ lần lượt thuộc đoạn $AC, AB$. Gọi $K$ là giao điểm của $BE$ và $CF$. Gọi $D$ là giao điểm của $(SAK)$ với $BC$. Mệnh đề nào sau đây đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} \\ge 6$."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} \\le 6$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} > 6$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} < 6$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Nếu K trùng với trọng tâm G thì $\\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} = 6$.\nTa có $\\frac{DK}{DA} + \\frac{EK}{EB} + \\frac{FK}{FC} = \\frac{S_{KBC}}{S_{ABC}} + \\frac{S_{KAC}}{S_{ABC}} + \\frac{S_{KAB}}{S_{ABC}} = 1$.\nÁp dụng định lý bất đẳng thức Cauchy ta có\n$\\left( \\frac{DK}{DA} + \\frac{EK}{EB} + \\frac{FK}{FC} \\right) \\left( \\frac{DA}{DK} + \\frac{EB}{EK} + \\frac{FC}{FK} \\right) \\ge 9 \\Rightarrow \\frac{DA}{DK} + \\frac{EB}{EK} + \\frac{FC}{FK} \\ge 9 \\Rightarrow \\frac{AK}{KD} + \\frac{BK}{KE} + \\frac{CK}{KF} \\ge 6$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-240095",
+          "questionNumber": 10,
+          "text": "Tìm các giá trị thực của tham số $a$ để hàm số $f(x)=\\begin{cases} \\frac{\\sqrt[3]{3x+2}-2}{x-2} & \\text{khi } x > 2 \\\\ ax + \\frac{1}{4} & \\text{khi } x \\le 2 \\end{cases}$ tồn tại $\\lim_{x \\to 2} f(x)$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a = 0$."
+            },
+            {
+              "id": "b",
+              "text": "$a = 3$."
+            },
+            {
+              "id": "c",
+              "text": "$a = 2$."
+            },
+            {
+              "id": "d",
+              "text": "$a = 1$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Ta có $\\begin{cases} \\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^+} \\frac{\\sqrt[3]{3x+2}-2}{x-2} = \\lim_{x \\to 2^+} \\frac{3}{\\sqrt[3]{(3x+2)^2}+2\\sqrt[3]{3x+2}+4} = \\frac{1}{4} \\\\ \\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} \\left(ax + \\frac{1}{4}\\right) = 2a + \\frac{1}{4} \\end{cases}$.\nHàm số có giới hạn tại $x = 2 \\Leftrightarrow \\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^-} f(x) \\Leftrightarrow 2a + \\frac{1}{4} = \\frac{1}{4} \\Leftrightarrow a = 0$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-323672",
+          "questionNumber": 11,
+          "text": "Cho hình chóp đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $a\\sqrt{2}$, cạnh bên $SA = 2a$. Côsin của góc giữa hai mặt phẳng $(SDC)$ và $(SAC)$ bằng $\\sqrt{\\frac{b}{c}}$ với phân số $\\frac{b}{c}$ tối giản, $b > 0, c > 0$. Tính $T = b + 2c$.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "17",
+          "explanation": "Chọn hệ trục tọa độ như hình vẽ.\nDo tam giác $ABC$ vuông cân tại $B$ nên $AC = AB.\\sqrt{2} = 2a \\Rightarrow OA = OC = a$\nXét tam giác vuông $SAO$ ta có: $SO = \\sqrt{SA^2 - OA^2} = a\\sqrt{3}$.\nKhi đó $C(a; 0; 0); A(-a; 0; 0); S(0; 0; a\\sqrt{3}); D(0; -a; 0)$ ta có:\n$\\vec{CA} = (-2a; 0; 0); \\vec{CS} = (-a; 0; a\\sqrt{3}); \\vec{CD} = (-a; -a; 0)$\nVTPT của mặt phẳng $(SCA)$ là: $\\vec{n} = [\\vec{CS}, \\vec{CA}] = (0; 2\\sqrt{3}a^2; 0)$\nVTPT của mặt phẳng $(SCD)$ là: $\\vec{m} = [\\vec{CS}, \\vec{CD}] = (\\sqrt{3}a^2; -\\sqrt{3}a^2; a^2)$\nĐặt $\\varphi = ((SCA); (SCD))$, ta có:\n$\\cos \\varphi = |\\cos(\\vec{n}, \\vec{m})| = \\frac{|6|}{\\sqrt{(2\\sqrt{3})^2 \\cdot \\sqrt{(\\sqrt{3})^2 + (-\\sqrt{3})^2 + 1^2}} = \\frac{3}{\\sqrt{21}} = \\sqrt{\\frac{3}{7}}$\n$T = 3 + 2.7 = 17$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758803-a61g9",
+          "questionNumber": 12,
+          "text": "Cho $\\Delta ABC$ có $BC = a, CA = b, AB = c$, gọi $r, R$ lần lượt là bán kính đường tròn nội tiếp và bán kính đường tròn ngoại tiếp của tam giác $ABC$ thỏa mãn $\\frac{r}{R} \\le \\frac{1}{2}$. Khi đó, $\\Delta ABC$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "tam giác đều."
+            },
+            {
+              "id": "b",
+              "text": "tam giác vuông."
+            },
+            {
+              "id": "c",
+              "text": "tam giác cân."
+            },
+            {
+              "id": "d",
+              "text": "tam giác tù."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Ta có: $\\frac{r}{R} = \\frac{\\frac{S}{p}}{\\frac{abc}{4S}} = \\frac{4S^2}{p.abc} = \\frac{4.p.(p-a).(p-b).(p-c)}{p.abc}\n= \\frac{4.(p-a).(p-b).(p-c)}{abc} = \\frac{4.\\left(\\frac{a+b+c}{2} - a\\right).\\left(\\frac{a+b+c}{2} - b\\right).\\left(\\frac{a+b+c}{2} - c\\right)}{abc}\n= \\frac{4.\\left(\\frac{1}{2}\\right)^3.(b+c-a).(a+c-b).(a+b-c)}{abc} = \\frac{\\frac{1}{2}.(b+c-a).(a+c-b).(a+b-c)}{abc} (1)\nTheo bất đẳng thức Cauchy ta có:\n$\\begin{cases} \\sqrt{(c+a-b).(a+b-c)} \\le \\frac{c+a-b+a+b-c}{2} = a \\\\ \\sqrt{(a+b-c).(b+c-a)} \\le \\frac{a+b-c+b+c-a}{2} = b \\\\ \\sqrt{(b+c-a).(c+a-b)} \\le \\frac{b+c-a+c+a-b}{2} = c \\end{cases}$\nSuy ra $(b+c-a).(a+b-c).(c+a-b) \\le abc$ thay vào (1), ta suy ra $\\frac{r}{R} \\le \\frac{1}{2}$.\nĐẳng thức xảy ra khi và chỉ khi $b+c-a = c+a-b = a+b-c \\Leftrightarrow a = b = c$.\nTừ đó suy ra $\\Delta ABC$ là tam giác đều.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-303188",
+          "questionNumber": 13,
+          "text": "Cho dãy số $(u_n)$ với $u_n = \\sqrt{2 + \\sqrt{2 + \\sqrt{\\dots + \\sqrt{2}}}}$ ($n$ dấu căn). Khẳng định nào dưới đây là đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ là dãy số tăng và bị chặn trên."
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ là dãy số giảm và bị chặn trên."
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ là dãy số tăng và không bị chặn trên."
+            },
+            {
+              "id": "d",
+              "text": "$(u_n)$ là dãy số không tăng không giảm."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Đáp án\n$(u_n)$ là dãy số tăng và bị chặn trên.\n\nGiải thích\nTa chứng minh $(u_n)$ là dãy số bị chặn trên bởi $2$\nThật vậy, $u_1 = \\sqrt{2} < 2$\n\nGiả sử $u_k < 2$, tức là $u_k = \\sqrt{2 + \\sqrt{2 + \\sqrt{\\dots + \\sqrt{2}}}} < 2$ ($k$ dấu căn)\nTa chứng minh $u_{k+1} < 2$\nThật vậy, $u_{k+1} = \\sqrt{2 + u_k}$, mà $u_k < 2$ nên $u_{k+1} < \\sqrt{2 + 2} = 2$\nDễ thấy $(u_n)$ là dãy số tăng.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-239713",
+          "questionNumber": 14,
+          "text": "Trong không gian với hệ trục tọa độ $Oxyz$ , cho hai vectơ $\\vec{a}=(2;1;0)$ và $\\vec{b}=(-1;0;-2)$ . Tính $\\cos(\\vec{a},\\vec{b})$ .",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\cos(\\vec{a},\\vec{b})=-\\frac{2}{25}$."
+            },
+            {
+              "id": "b",
+              "text": "$\\cos(\\vec{a},\\vec{b})=-\\frac{2}{5}$."
+            },
+            {
+              "id": "c",
+              "text": "$\\cos(\\vec{a},\\vec{b})=\\frac{2}{25}$."
+            },
+            {
+              "id": "d",
+              "text": "$\\cos(\\vec{a},\\vec{b})=\\frac{2}{5}$."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Ta có: $\\cos(\\vec{a},\\vec{b})=\\frac{\\vec{a}.\\vec{b}}{|\\vec{a}|.|\\vec{b}|}=\\frac{-2}{\\sqrt{5}.\\sqrt{5}}=-\\frac{2}{5}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-290263",
+          "questionNumber": 15,
+          "text": "Cho hình chóp đều $S.ABC$ có đáy cạnh $\\sqrt{3}$ và cạnh bên $2\\sqrt{3}$. Biết thể tích khối chóp $S.ABC$ bằng $\\frac{\\sqrt{a}}{b}$ $((a, b) = 1)$. Giá trị của biểu thức $P = a^2 - b^2 - ab$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "941",
+          "explanation": "![khối chóp đều S.ABC](Images/fig_cau_0034_expl_0_eac83e.png)\n\n$\\Delta ABC$ đều cạnh bằng $\\sqrt{3} \\Rightarrow S_{ABC} = \\frac{3\\sqrt{3}}{4}$.\\nGọi $O$ trọng tâm $\\Delta ABC$. Vì $S.ABC$ là hình chóp đều nên $\\Rightarrow SO \\perp (ABC)$.\\nTa có: $SO = \\sqrt{SB^2 - BO^2} = \\sqrt{11}$\\n$\\Rightarrow V_{S.ABC} = \\frac{1}{3} \\cdot S_{ABC}SO = \\frac{\\sqrt{33}}{4}$\\n$\\Rightarrow a = 33, b = 4 \\Rightarrow P = 941$.",
+          "subject": "Toán học"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0011_q48_q50",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50**\n\nCó 7 học sinh được xếp ngồi vào 7 ghế trong một hàng từ trái sang phải. Trong đó có 4 học sinh nam là M, N, P, Q và 3 học sinh nữ là X, Y, Z. Chỗ ngồi của học sinh được xếp theo các nguyên tắc:\n• Mỗi ghế chỉ có 1 học sinh ngồi;\n• Các học sinh nam không ngồi cạnh nhau;\n• P ngồi ở ghế thứ năm (từ trái qua phải);\n• Y ngồi ở phía bên phải P;\n• M ngồi cạnh X."
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-09-20T05:51:44.429Z"
+}

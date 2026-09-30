@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { questionBank } from "@/lib/questionBankService";
 import { getCurrentSession } from "@/lib/auth";
 import { ExamGenerationConfig } from "@/types/questionBank";
+import { db } from "@/lib/db";
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,6 +10,15 @@ export async function POST(req: NextRequest) {
     // Allow admin or student to generate exams
     if (!session) {
       return NextResponse.json({ error: "Unauthorized. Please login to generate exams." }, { status: 401 });
+    }
+
+    // Rate limit: max 10 generations per 5 minutes per user
+    const rate = db.rateLimit.consume(`exam_gen:${session.id}`, 10, 5 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: `Tạo đề quá nhanh! Vui lòng thử lại sau ${rate.retryAfterSeconds} giây.` },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
     }
 
     const body: ExamGenerationConfig = await req.json();

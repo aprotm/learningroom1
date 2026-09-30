@@ -47,7 +47,44 @@ export async function getAllExams(): Promise<ExamSummary[]> {
     return cachedExamSummaries;
   }
 
-  // 1. If Firebase Firestore is active, fetch exams from Firestore
+  // 1. Check Local Filesystem FIRST (Instant local disk read)
+  await ensureDir(EXAMS_DIR);
+
+  try {
+    const files = await fs.readdir(EXAMS_DIR).catch(() => [] as string[]);
+    const jsonFiles = files.filter(file => file.endsWith(".json"));
+
+    if (jsonFiles.length > 0) {
+      const summaries: ExamSummary[] = [];
+
+      for (const file of jsonFiles) {
+        try {
+          const filePath = path.join(EXAMS_DIR, file);
+          const fileContent = await fs.readFile(filePath, "utf-8");
+          const exam: Exam = JSON.parse(fileContent);
+          
+          globalCache.set(exam.id, exam);
+          summaries.push(createExamSummary(exam));
+        } catch (err) {
+          console.error(`Error reading exam file ${file}:`, err);
+        }
+      }
+
+      // Sort: Full exams first, then by title
+      summaries.sort((a, b) => {
+        if (a.category === "full" && b.category !== "full") return -1;
+        if (a.category !== "full" && b.category === "full") return 1;
+        return a.title.localeCompare(b.title);
+      });
+
+      cachedExamSummaries = summaries;
+      return summaries;
+    }
+  } catch (error) {
+    console.error("Error reading exams directory:", error);
+  }
+
+  // 2. Fallback to Firebase Firestore if local disk has no exams
   if (firestore) {
     try {
       const snap = await firestore.collection("exams").get();
@@ -73,41 +110,7 @@ export async function getAllExams(): Promise<ExamSummary[]> {
     }
   }
 
-  // 2. Fallback to Local Filesystem
-  await ensureDir(EXAMS_DIR);
-
-  try {
-    const files = await fs.readdir(EXAMS_DIR).catch(() => [] as string[]);
-    const jsonFiles = files.filter(file => file.endsWith(".json"));
-
-    const summaries: ExamSummary[] = [];
-
-    for (const file of jsonFiles) {
-      try {
-        const filePath = path.join(EXAMS_DIR, file);
-        const fileContent = await fs.readFile(filePath, "utf-8");
-        const exam: Exam = JSON.parse(fileContent);
-        
-        globalCache.set(exam.id, exam);
-        summaries.push(createExamSummary(exam));
-      } catch (err) {
-        console.error(`Error reading exam file ${file}:`, err);
-      }
-    }
-
-    // Sort: Full exams first, then by title
-    summaries.sort((a, b) => {
-      if (a.category === "full" && b.category !== "full") return -1;
-      if (a.category !== "full" && b.category === "full") return 1;
-      return a.title.localeCompare(b.title);
-    });
-
-    cachedExamSummaries = summaries;
-    return summaries;
-  } catch (error) {
-    console.error("Error reading exams directory:", error);
-    return [];
-  }
+  return [];
 }
 
 /**
@@ -121,7 +124,18 @@ export async function getExamById(id: string): Promise<Exam | null> {
     return globalCache.get(sanitizedId) || null;
   }
 
-  // 2. Check Firestore
+  // 2. Check Static Exam Files in src/data/exams (Fast local disk)
+  try {
+    const filePath = path.join(EXAMS_DIR, `${sanitizedId}.json`);
+    const fileContent = await fs.readFile(filePath, "utf-8");
+    const exam: Exam = JSON.parse(fileContent);
+    globalCache.set(exam.id, exam);
+    return exam;
+  } catch {
+    // Not found in static files, fallback to remote
+  }
+
+  // 3. Check Firestore
   if (firestore) {
     try {
       const docSnap = await firestore.collection("exams").doc(sanitizedId).get();
@@ -133,17 +147,6 @@ export async function getExamById(id: string): Promise<Exam | null> {
     } catch (e) {
       console.error(`Firestore getExamById error for ${sanitizedId}:`, e);
     }
-  }
-
-  // 3. Check Static Exam Files in src/data/exams
-  try {
-    const filePath = path.join(EXAMS_DIR, `${sanitizedId}.json`);
-    const fileContent = await fs.readFile(filePath, "utf-8");
-    const exam: Exam = JSON.parse(fileContent);
-    globalCache.set(exam.id, exam);
-    return exam;
-  } catch {
-    // Not found in static files
   }
 
   // 4. Check /tmp Directory (For Serverless runtime files)
@@ -176,7 +179,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
       if (sanitizedId.includes("-en-") || sanitizedId.includes("-english")) {
         config = {
           id: sanitizedId,
-          title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Tiếng Anh) #${sanitizedId.slice(-4)}`,
+          title: "Đề Thi ĐGNL Chuẩn HSA (Phần 3: Tiếng Anh)",
           category: "full",
           durationMinutes: 195,
           maxGroupsPerSection: 2,
@@ -189,7 +192,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
       } else if (sanitizedId.includes("-nat-") || sanitizedId.includes("-natural")) {
         config = {
           id: sanitizedId,
-          title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Vật lý, Hóa học, Sinh học) #${sanitizedId.slice(-4)}`,
+          title: "Đề Thi ĐGNL Chuẩn HSA (Phần 3: KHTN)",
           category: "full",
           durationMinutes: 195,
           maxGroupsPerSection: 2,
@@ -202,7 +205,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
       } else if (sanitizedId.includes("-soc-") || sanitizedId.includes("-social")) {
         config = {
           id: sanitizedId,
-          title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Sinh học, Lịch sử, Địa lí) #${sanitizedId.slice(-4)}`,
+          title: "Đề Thi ĐGNL Chuẩn HSA (Phần 3: KHXH)",
           category: "full",
           durationMinutes: 195,
           maxGroupsPerSection: 2,
@@ -215,7 +218,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
       } else if (sanitizedId.startsWith("hsa-math-") || sanitizedId.startsWith("dinh-luong-")) {
         config = {
           id: sanitizedId,
-          title: `Đề Luyện Tư Duy Định Lượng (Toán học) #${sanitizedId.slice(-4)}`,
+          title: "Đề Luyện Tư Duy Định Lượng (Toán học)",
           category: "quantitative",
           durationMinutes: 75,
           sections: [
@@ -225,7 +228,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
       } else if (sanitizedId.startsWith("hsa-lit-") || sanitizedId.startsWith("dinh-tinh-")) {
         config = {
           id: sanitizedId,
-          title: `Đề Luyện Tư Duy Định Tính (Ngữ văn) #${sanitizedId.slice(-4)}`,
+          title: "Đề Luyện Tư Duy Định Tính (Ngữ văn)",
           category: "qualitative",
           durationMinutes: 60,
           sections: [
@@ -235,7 +238,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
       } else if (sanitizedId.startsWith("hsa-eng-")) {
         config = {
           id: sanitizedId,
-          title: `Đề Luyện Tiếng Anh HSA #${sanitizedId.slice(-4)}`,
+          title: "Đề Luyện Tiếng Anh HSA",
           category: "english",
           durationMinutes: 60,
           sections: [
@@ -245,7 +248,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
       } else {
         config = {
           id: sanitizedId,
-          title: `Đề Luyện Khoa Học HSA #${sanitizedId.slice(-4)}`,
+          title: "Đề Luyện Khoa Học HSA",
           category: "science",
           durationMinutes: 60,
           sections: [

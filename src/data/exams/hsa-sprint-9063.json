@@ -1,0 +1,359 @@
+{
+  "id": "hsa-sprint-9063",
+  "title": "Sprint 15 Phút: Luyện Phản Xạ Nhanh HSA (Đề Số 05)",
+  "description": "15 câu hỏi phản xạ nhanh rèn luyện tư duy nhạy bén và tốc độ làm bài dưới áp lực thời gian.",
+  "category": "full",
+  "durationMinutes": 15,
+  "totalQuestions": 15,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Sprint 15 Câu Tăng Tốc",
+      "durationMinutes": 15,
+      "questions": [
+        {
+          "id": "bq-ocr-quan-1789742758803-pcnk5",
+          "questionNumber": 1,
+          "text": "Cho $P = \\frac{\\cos 15^\\circ \\cos 42^\\circ \\cos 86^\\circ \\sin 15^\\circ \\sin 42^\\circ \\sin 86^\\circ}{\\cos 75^\\circ \\cos 48^\\circ \\cos 4^\\circ \\sin 75^\\circ \\sin 48^\\circ \\sin 4^\\circ}$. Giá trị của biểu thức $P^{10} - P$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{1}{\\sqrt{2}}$."
+            },
+            {
+              "id": "b",
+              "text": "$1$."
+            },
+            {
+              "id": "c",
+              "text": "$-1$."
+            },
+            {
+              "id": "d",
+              "text": "$0$."
+            }
+          ],
+          "correctAnswerId": "d",
+          "explanation": "Ta có: $\\cos 15^\\circ = \\cos (90^\\circ - 75^\\circ) = \\sin 75^\\circ$; $\\sin 15^\\circ = \\sin (90^\\circ - 75^\\circ) = \\cos 75^\\circ$.\n$\\cos 42^\\circ = \\cos (90^\\circ - 48^\\circ) = \\sin 48^\\circ$; $\\sin 42^\\circ = \\sin (90^\\circ - 48^\\circ) = \\cos 48^\\circ$.\n$\\cos 86^\\circ = \\cos (90^\\circ - 4^\\circ) = \\sin 4^\\circ$; $\\sin 86^\\circ = \\sin (90^\\circ - 4^\\circ) = \\cos 4^\\circ$.\n$P = \\frac{\\cos 15^\\circ \\cos 42^\\circ \\cos 86^\\circ \\sin 15^\\circ \\sin 42^\\circ \\sin 86^\\circ}{\\cos 75^\\circ \\cos 48^\\circ \\cos 4^\\circ \\sin 75^\\circ \\sin 48^\\circ \\sin 4^\\circ}$\n$\\Leftrightarrow P = \\frac{\\sin 75^\\circ \\sin 48^\\circ \\sin 4^\\circ \\cos 75^\\circ \\cos 48^\\circ \\cos 4^\\circ}{\\cos 75^\\circ \\cos 48^\\circ \\cos 4^\\circ \\sin 75^\\circ \\sin 48^\\circ \\sin 4^\\circ} = 1 \\Rightarrow P^{10} - P = 0$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-290891",
+          "questionNumber": 2,
+          "text": "Một ứng dụng trên điện thoại thực hiện khảo sát ý kiến người dùng về tính năng mới cập nhật. Kết quả được ghi như bảng sau:\n\n| Thái độ Giới tính | Hài lòng | Không hài lòng |\n| --- | --- | --- |\n| Nam | 35 | 25 |\n| Nữ | 10 | 50 |\n\nCần chọn ngẫu nhiên một ý kiến người dùng để làm báo cáo. Xác suất để ý kiến đó đến từ người dùng nam, bằng rằng đó là ý kiến hài lòng bằng bao nhiêu? (Kết quả viết dưới dạng phân số tối giản)",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "7/9",
+          "explanation": "![bảng số liệu](Images/fig_cau_0038_expl_0_544974.png)\n\nGọi $A$ là biến cố: “Ý kiến được chọn đến từ người dùng nam”.\nGọi $B$ là biến cố: “Ý kiến được chọn là hài lòng” .\nTổng số ý kiến của người dùng nam là $35 + 25 = 60$ (ý kiến).\nTổng số ý kiến hài lòng là $35 + 10 = 45$ (ý kiến).\nTổng số ý kiến là $35 + 10 + 25 + 50 = 120$ (ý kiến).\nTa có: $P(A) = \\frac{60}{120} = \\frac{1}{2}$; $P(B|A) = \\frac{35}{60} = \\frac{7}{12}$; $P(B) = \\frac{45}{120} = \\frac{3}{8}$.\nÁp dụng công thức Bayes, xác suất cần tìm là:\n$P(A|B) = \\frac{P(A)P(B|A)}{P(B)} = \\frac{7}{9}$.",
+          "contextId": "ctx_grp_De_0009_q38",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758997-eqq5e",
+          "questionNumber": 3,
+          "text": "Có bao nhiêu cách chọn ra 3 học sinh từ 20 học sinh làm các chức danh lớp trưởng, lớp phó và bí thư.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$20!$"
+            },
+            {
+              "id": "b",
+              "text": "$C_{20}^{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$A_{20}^{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$60$"
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "Số cách chọn ra 3 học sinh từ 20 học sinh làm các chức danh lớp trưởng, lớp phó và bí thư là $A_{20}^{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-211894",
+          "questionNumber": 4,
+          "text": "Hội đua ghe truyền thống tỉnh Thừa Thiên Huế là một ngày lễ hội mới được tổ chức sau ngày Giải phóng miền Nam 1975. Hội được tổ chức trong một ngày, địa điểm đua là bờ sông Hương trước trường Quốc Học. Trong cuộc đua ghe, ghe $A$ và ghe $B$ ở vị trí như hình vẽ. Điểm $K$ là vị trí khán giả đứng xem và quan sát thấy ghe $A$ và ghe $B$ theo các góc tạo với bờ $IK$ lần lượt là $50^{\\circ}$ và $65^{\\circ}$. Điểm $I$ là đích đến của cuộc đua. Lúc ghe $A$, ghe $B$ và đích $I$ thẳng hàng, từ điểm $I$ quan sát thấy ghe $A$ và ghe $B$ tạo với bờ một góc bằng $60^{\\circ}$. Tính khoảng cách giữa hai ghe thuyền (đơn vị: mét, làm tròn đến chữ số thập phân thứ hai).",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$110,65$."
+            },
+            {
+              "id": "b",
+              "text": "$107,03$."
+            },
+            {
+              "id": "c",
+              "text": "$103,33$."
+            },
+            {
+              "id": "d",
+              "text": "$103,97$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Trong $\\Delta AKI$ ta có:\n$\\widehat{AIK} + \\widehat{IKA} + \\widehat{KAI} = 180^{\\circ}$ (tổng ba góc trong một tam giác)\n$\\Rightarrow \\widehat{IAK} = 180^{\\circ} - \\widehat{AIK} - \\widehat{AKI} = 180^{\\circ} - 60^{\\circ} - 50^{\\circ} = 70^{\\circ}$.\nÁp dụng định lí sin vào $\\Delta AKI$, ta có:\n$\\dfrac{AK}{\\sin \\widehat{AIK}} = \\dfrac{IK}{\\sin \\widehat{KAI}} = \\dfrac{AI}{\\sin \\widehat{IKA}}$\n$\\Rightarrow AK = \\dfrac{IK . \\sin \\widehat{AIK}}{\\sin \\widehat{KAI}} = \\dfrac{380 . \\sin 60^{\\circ}}{\\sin 70^{\\circ}} \\approx 350,21$ (m).\nTa có $\\widehat{KAI} + \\widehat{KAB} = 180^{\\circ}$ (hai góc kề bù)\n$\\widehat{KAB} = 180^{\\circ} - \\widehat{KAI} = 180^{\\circ} - 70^{\\circ} = 110^{\\circ}$.\nÁp dụng định lí sin vào $\\Delta AKB$, ta có:\n$\\Rightarrow AB = \\dfrac{AK . \\sin \\widehat{AKB}}{\\sin \\widehat{ABK}} = \\dfrac{350,21 . \\sin(65^{\\circ} - 50^{\\circ})}{\\sin(180^{\\circ} - 110^{\\circ} - 15^{\\circ})} \\approx 110,65$ (m).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-241405",
+          "questionNumber": 5,
+          "text": "Ông An muốn xây một bể nước dạng hình hộp chữ nhật có nắp với dung tích 3 mét khối. Đáy bể là một hình chữ nhật có chiều dài gấp đôi chiều rộng. Giá thuê nhân công để xây bể là 500000 đồng cho mỗi mét vuông. Hỏi chi phí thấp nhất ông An cần bỏ ra để xây bể nước là bao nhiêu?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "6490123 đồng."
+            },
+            {
+              "id": "b",
+              "text": "7500000 đồng."
+            },
+            {
+              "id": "c",
+              "text": "6500000 đồng."
+            },
+            {
+              "id": "d",
+              "text": "5151214 đồng."
+            }
+          ],
+          "correctAnswerId": "6490123 đồng.",
+          "explanation": "Gọi $x$ ($x > 0$) là chiều rộng của đáy bể, suy ra chiều dài của đáy bể là $2x$ và gọi $h$ là chiều cao của bể.\nDiện tích xây dựng là diện tích toàn phần của bể $S = 2.2xh + 2.xh + 2.2x.x = 4x^2 + 6xh \\quad (1)$\nTa có $V = 3 = 2x.x.h \\Rightarrow h = \\frac{3}{2x^2} \\quad (2)$.\nThay (2) vào (1), ta được hàm $S(x) = 4x^2 + \\frac{9}{x}$, với $x > 0$\nTa có $S(x) = 4x^2 + \\frac{9}{x} = 4x^2 + \\frac{9}{2x} + \\frac{9}{2x} \\ge 3\\sqrt[3]{4x^2. \\frac{9}{2x} \\cdot \\frac{9}{2x}} = 3\\sqrt[3]{81}$.\nDấu “=” xảy ra khi và chỉ khi $4x^2 = \\frac{9}{2x} \\Leftrightarrow x = \\frac{\\sqrt[3]{9}}{2}$.\nKhi đó chi phí thấp nhất là $3\\sqrt[3]{81} \\times 500000 \\approx 6490123$ (đồng).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-240684",
+          "questionNumber": 6,
+          "text": "Tập nghiệm của bất phương trình $2\\sqrt{x^3} + \\frac{5-4x}{\\sqrt{x}} \\ge \\sqrt{x + \\frac{10}{x} - 2}$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left[4; \\frac{13}{2}\\right)$."
+            },
+            {
+              "id": "b",
+              "text": "$[0; 12]$."
+            },
+            {
+              "id": "c",
+              "text": "$[4; +\\infty)$."
+            },
+            {
+              "id": "d",
+              "text": "$(0; +\\infty)$."
+            }
+          ],
+          "correctAnswerId": "$(0; +\\infty)$",
+          "explanation": "Điều kiện: $x > 0$ .\nBất phương trình tương đương:\n$2x^2 - 4x + 5 \\ge \\sqrt{x^2 - 2x + 10}$\n$\\Leftrightarrow 2\\left(x^2 - 2x + 10\\right) - \\sqrt{x^2 - 2x + 10} - 15 \\ge 0$\n$\\xrightarrow[t \\ge 0]{t = \\sqrt{x^2 - 2x + 10}} 2t^2 - t - 15 \\ge 0 \\Leftrightarrow t \\ge 3$\nKhi đó $\\sqrt{x^2 - 2x + 10} \\ge 3 \\Leftrightarrow x^2 - 2x + 10 \\ge 9 \\Leftrightarrow (x - 1)^2 \\ge 0$ (luôn đúng)\nVậy tập nghiệm của bất phương trình là $(0; +\\infty)$ .",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758997-y8ym1",
+          "questionNumber": 7,
+          "text": "Tung một đồng xu hai lần liên tiếp. Tính số phần tử của không gian mẫu trong trò chơi trên.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "1."
+            },
+            {
+              "id": "b",
+              "text": "2."
+            },
+            {
+              "id": "c",
+              "text": "3."
+            },
+            {
+              "id": "d",
+              "text": "4."
+            }
+          ],
+          "correctAnswerId": "d",
+          "explanation": "Số phần tử không gian mẫu là $n (\\Omega) = 2.2 = 4$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742759167-xj4qf",
+          "questionNumber": 8,
+          "text": "Cho đường thẳng $d: \\dfrac{x}{1} = \\dfrac{y - 1}{2} = \\dfrac{z + 1}{-1}$ và điểm $A (1; 2; -3)$. Phương trình mặt cầu đi qua $A$ và có tâm là giao điểm $d$ với $(Oxy)$ có dạng: $(x - a)^2 + (y - b)^2 + (z - c)^2 = d$. Tổng $a + b + c + d$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "20",
+          "explanation": "Gọi $I$ là giao điểm của $d$ và $(Oxy)$. Vì $I \\in d$ nên $I (t; 1 + 2t; -1 - t)$ mà $I \\in (Oxy): z = 0$ nên:\n$-1 - t = 0 \\Leftrightarrow t = -1 \\Rightarrow I (-1; -1; 0) \\Rightarrow R = IA = \\sqrt{(-1 - 1)^2 + (-1 - 2)^2 + 3^2} = \\sqrt{22}$ là bán kính của mặt cầu cần tìm.\nVậy phương trình mặt cầu cần tìm là: $(x + 1)^2 + (y + 1)^2 + z^2 = 22$ hay $a + b + c + d = -1 - 1 + 0 + 22 = 20$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742759074-k49vd",
+          "questionNumber": 9,
+          "text": "Trong không gian $Oxyz$, cho điểm $A\\left(2;3;-1\\right)$, $B\\left(-8;7;-3\\right)$ và điểm $M\\left(a;b;c\\right)$ thuộc mặt phẳng $\\left(Oxy\\right)$. Biết rằng $A, B, M$ thẳng hàng khi đó $2a - b + 3c$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "13",
+          "explanation": "$M\\left(a;b;c\\right)$ thuộc mặt phẳng $\\left(Oxy\\right)$ nên $M\\left(a;b;0\\right)$.\n$A, B, M$ thẳng hàng nên $\\dfrac{a - 2}{-10} = \\dfrac{b - 3}{4} = \\dfrac{0 + 1}{-2} \\Rightarrow M\\left(7;1;0\\right)$.\n$\\Rightarrow 2a - b + 3c = 2.7 - 1 + 0 = 13$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q10",
+          "questionNumber": 10,
+          "text": "Tập nghiệm của bất phương trình $3^{2x-1} < 27$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-10-a",
+              "text": "$(-\\infty; 2)$"
+            },
+            {
+              "id": "opt-10-b",
+              "text": "$(2; +\\infty)$"
+            },
+            {
+              "id": "opt-10-c",
+              "text": "$(-\\infty; 1)$"
+            },
+            {
+              "id": "opt-10-d",
+              "text": "$(0; 2)$"
+            }
+          ],
+          "correctAnswerId": "opt-10-a",
+          "explanation": "$3^{2x-1} < 3^3 \\Leftrightarrow 2x - 1 < 3 \\Leftrightarrow 2x < 4 \\Leftrightarrow x < 2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758943-qm22w",
+          "questionNumber": 11,
+          "text": "Đa giác đều có 44 đường chéo, thì số cạnh của đa giác là bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "11",
+          "explanation": "Cứ hai đỉnh của đa giác $n$ ($n \\in \\mathbb{N}, n \\ge 3$) đỉnh tạo thành một đoạn thẳng (bao gồm cả cạnh và đường chéo)\nKhi đó số đường chéo là: $C_n^2 - 12 = 44 \\Leftrightarrow \\frac{n!}{(n-2)!.2!} - n = 44$\n$\\Leftrightarrow n(n-1) - 2n = 88 \\Leftrightarrow \\begin{bmatrix} n = 11 \\\\ n = -8 \\end{bmatrix} \\Leftrightarrow n = 11$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-238981",
+          "questionNumber": 12,
+          "text": "Hàm số $y = \\cot \\frac{2x}{n} - \\sin (mx - \\pi)$, $m \\in \\mathbb{N}^*$ là hàm số tuần hoàn với chu kì là $2\\pi$ thì tất cả các giá trị m thỏa mãn là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m > 2$"
+            },
+            {
+              "id": "b",
+              "text": "$m$ là số lẻ"
+            },
+            {
+              "id": "c",
+              "text": "$m$ là số chẵn"
+            },
+            {
+              "id": "d",
+              "text": "$1 < m < 5$"
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Chu kì của $\\cot \\frac{2x}{n}$ là $T_1 = \\frac{n\\pi}{2}$\nChu kì của $\\sin (mx - \\pi)$ là $T_2 = \\frac{2\\pi}{m}$\n$\\Rightarrow$ Chu kì của hàm số $y = \\cot \\frac{2x}{n} - \\sin (mx - \\pi)$ là $BCNN \\left( \\frac{n\\pi}{2}; \\frac{2\\pi}{m} \\right) = \\begin{cases} \\pi, m = 2k \\\\ 2\\pi, m = 2k + 1 \\end{cases} (k \\in \\mathbb{Z}^+)",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-239651",
+          "questionNumber": 13,
+          "text": "Cho hàm số $f(x)$ xác định và liên tục trên $\\mathbb{R} \\setminus \\{-1\\}$ có bảng biến thiên như sau:\nHỏi đồ thị hàm số $y = \\frac{1}{f(x)}$ có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "4."
+            },
+            {
+              "id": "b",
+              "text": "3."
+            },
+            {
+              "id": "c",
+              "text": "2."
+            },
+            {
+              "id": "d",
+              "text": "1."
+            }
+          ],
+          "correctAnswerId": "4",
+          "explanation": "Giải thích\nTa có: $\\lim_{x \\to -\\infty} f(x) = 2 \\Rightarrow \\lim_{x \\to -\\infty} \\frac{1}{f(x)} = \\frac{1}{2}$; $\\lim_{x \\to +\\infty} f(x) = -2 \\Rightarrow \\lim_{x \\to +\\infty} \\frac{1}{f(x)} = -\\frac{1}{2}$.\nSuy ra đồ thị hàm số $y = \\frac{1}{f(x)}$ có hai đường tiệm cận ngang là $y = \\frac{1}{2}$ và $y = -\\frac{1}{2}$.\nDựa vào bảng biến thiên của hàm số $y = f(x)$ ta thấy: phương trình $f(x) = 0$ có hai nghiệm phân biệt $x_1 < -1 < x_2$.\nKhi đó: $f(x_1) = f(x_2) = 0$.\nTa có: $\\begin{cases} \\lim_{x \\to x_1^-} f(x) = 0 \\\\ f(x) > 0 \\text{ khi } x \\to x_1^- \\end{cases} \\Rightarrow \\lim_{x \\to x_1^-} \\frac{1}{f(x)} = +\\infty$ và $\\begin{cases} \\lim_{x \\to x_2^-} f(x) = 0 \\\\ f(x) > 0 \\text{ khi } x \\to x_2^- \\end{cases} \\Rightarrow \\lim_{x \\to x_2^-} \\frac{1}{f(x)} = +\\infty$.\nVậy đồ thị hàm số $y = \\frac{1}{f(x)}$ có hai tiệm cận đứng là đường thẳng $x = x_1$ và $x = x_2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-324037",
+          "questionNumber": 14,
+          "text": "Tọa độ điểm cực tiểu của đồ thị hàm số $y = \\frac{1}{3}x^3 - 2x^2 + 3x - 1$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left(4; \\frac{7}{3}\\right)$."
+            },
+            {
+              "id": "b",
+              "text": "$(3; -1)$."
+            },
+            {
+              "id": "c",
+              "text": "$\\left(1; \\frac{7}{3}\\right)$."
+            },
+            {
+              "id": "d",
+              "text": "$(0; -1)$."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "$y' = x^2 - 4x + 3 = 0 \\Leftrightarrow \\begin{cases} x = 1 \\\\ x = 3 \\end{cases}$\n$y'' = 2x - 4$.\nTa có: $y''(3) = 2 > 0 \\Rightarrow$ Hàm số đạt cực tiểu tại $x = 3$; $y_{CT} = y(3) = -1$.\nVậy điểm cực tiểu của đồ thị hàm số là $(3; -1)$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-239511",
+          "questionNumber": 15,
+          "text": "Tập xác định của hàm số $y = \\log_2 (3x - 6)$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(-\\infty; 2)$."
+            },
+            {
+              "id": "b",
+              "text": "$(2; +\\infty)$."
+            },
+            {
+              "id": "c",
+              "text": "$(-\\infty; +\\infty)$."
+            },
+            {
+              "id": "d",
+              "text": "$(0; +\\infty)$."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Hàm số xác định $\\Leftrightarrow 3x - 6 > 0 \\Leftrightarrow x > 2$.\nVậy $D = (2; +\\infty)$.",
+          "subject": "Toán học"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0009_q38",
+          "text": "Thái độ Giới tính | Hài lòng | Không hài lòng\nNam | 35 | 25\nNữ | 10 | 50"
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-09-20T02:15:31.871Z"
+}

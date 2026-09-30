@@ -16,6 +16,7 @@ export interface User {
 
 export interface UserSession {
   userId: string;
+  id?: string;
   username: string;
   email: string;
   fullName: string;

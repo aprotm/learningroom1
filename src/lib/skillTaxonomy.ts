@@ -1,12 +1,13 @@
 /**
- * HSA Quantitative Skill Taxonomy Registry (Phase 3)
- * Maps competencies, dependencies, traps, and solving strategies.
+ * HSA Comprehensive Competency Taxonomy Registry (Phase 3 & Expansion)
+ * Maps competencies across Quantitative, Qualitative, Science, and English.
  */
 import { HsaSkill } from "@/types/skills";
-import { BankQuestion } from "@/types/questionBank";
 
-export const HSA_QUANT_SKILLS: HsaSkill[] = [
-  // 1. Hàm số & Đồ thị
+export const HSA_ALL_SKILLS: HsaSkill[] = [
+  // ==========================================
+  // 1. TƯ DUY ĐỊNH LƯỢNG (HSA Quantitative)
+  // ==========================================
   {
     id: "QUANT_FUNC_MONOTONICITY",
     code: "HSA_MATH_01",
@@ -92,8 +93,6 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
     solvingStrategy: "Bấm máy tính $\\lim$ với $x = \\pm 10^{10}$ (ngang) và $x = x_0 \\pm 10^{-6}$ (đứng).",
     estimatedTimeSec: 75,
   },
-
-  // 2. Mũ & Logarit
   {
     id: "QUANT_EXP_LOG_EQUATION",
     code: "HSA_MATH_06",
@@ -111,8 +110,6 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
     solvingStrategy: "Đặt điều kiện xác định trước tiên! Quy về cùng cơ số hoặc đặt ẩn phụ $t = a^x$ ($t > 0$).",
     estimatedTimeSec: 80,
   },
-
-  // 3. Tích phân & Ứng dụng
   {
     id: "QUANT_INTEGRAL_BASIC",
     code: "HSA_MATH_07",
@@ -147,8 +144,6 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
     solvingStrategy: "Tìm hoành độ giao điểm, phác thảo hình dạng tương đối hoặc chia khoảng phá trị tuyệt đối.",
     estimatedTimeSec: 100,
   },
-
-  // 4. Hình học không gian & Oxyz
   {
     id: "QUANT_OXYZ_BASIC",
     code: "HSA_MATH_09",
@@ -163,7 +158,7 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
       "Nhầm lẫn giữa vectơ pháp tuyến của mặt phẳng và vectơ chỉ phương của đường thẳng",
       "Quên đổi dấu khi chuyển từ dạng chính tắc $\\frac{x-x_0}{a}$ sang tọa độ điểm đi qua $(x_0; y_0; z_0)$",
     ],
-    solvingStrategy: "Xác định rõ yếu tố đi qua (điểm) và yếu tố định hướng (VTPT hoặc VTCP). Tích có hướng để tìm vectơ vuông góc chung.",
+    solvingStrategy: "Xác định rõ yếu tố đi qua (điểm) và yếu tố định hướng (VTPT hoặc VTCP).",
     estimatedTimeSec: 75,
   },
   {
@@ -177,10 +172,9 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
     level: 3,
     prerequisites: ["QUANT_OXYZ_BASIC"],
     commonTraps: [
-      "Góc giữa đường thẳng và mặt phẳng dùng hàm $\\sin$, trong khi góc giữa 2 mặt phẳng hoặc 2 đường thẳng dùng hàm $\\cos$",
-      "Sai công thức khoảng cách giữa 2 đường thẳng chéo nhau: $d = \\frac{|[\\vec{u}_1, \\vec{u}_2] \\cdot \\vec{AB}|}{|[\\vec{u}_1, \\vec{u}_2]|}$",
+      "Góc giữa đường thẳng và mặt phẳng dùng hàm $\\sin$, góc giữa 2 mặt phẳng dùng hàm $\\cos$",
     ],
-    solvingStrategy: "Áp dụng chính xác công thức tọa độ. Tận dụng Casio Vector mode (Menu 5 trên 580VNX/880BTG) để tính tích có hướng.",
+    solvingStrategy: "Áp dụng chính xác công thức tọa độ. Tận dụng Casio Vector mode.",
     estimatedTimeSec: 110,
   },
   {
@@ -196,11 +190,9 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
     commonTraps: [
       "Phương trình tổng quát $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ có $R = \\sqrt{a^2+b^2+c^2-d}$, hay quên dấu trừ trước $d$",
     ],
-    solvingStrategy: "Mối liên hệ tương giao: $R^2 = d^2 + r^2$ trong đó $d$ là khoảng cách từ tâm mặt cầu đến mặt phẳng, $r$ là bán kính đường tròn giao tuyến.",
+    solvingStrategy: "$R^2 = d^2 + r^2$.",
     estimatedTimeSec: 100,
   },
-
-  // 5. Xác suất - Thống kê - Tổ hợp
   {
     id: "QUANT_COMBINATORICS",
     code: "HSA_MATH_12",
@@ -212,10 +204,9 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
     level: 2,
     prerequisites: [],
     commonTraps: [
-      "Dùng nhầm tổ hợp $C_n^k$ thay vì chỉnh hợp $A_n^k$ trong bài toán xếp hàng hoặc lập số tự nhiên",
-      "Đếm trùng lặp (double counting) khi phân chia trường hợp không rời nhau",
+      "Dùng nhầm tổ hợp $C_n^k$ thay vì chỉnh hợp $A_n^k$",
     ],
-    solvingStrategy: "Tư duy: Nếu hoán đổi vị trí mà sinh ra kết quả mới thì dùng Chỉnh hợp; nếu hoán đổi vị trí kết quả không đổi thì dùng Tổ hợp.",
+    solvingStrategy: "Có thứ tự -> Chỉnh hợp; Không thứ tự -> Tổ hợp.",
     estimatedTimeSec: 85,
   },
   {
@@ -229,14 +220,11 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
     level: 3,
     prerequisites: ["QUANT_COMBINATORICS"],
     commonTraps: [
-      "Quên dùng biến cố đối khi gặp cụm từ 'có ít nhất một', dẫn đến chia quá nhiều trường hợp phức tạp",
-      "Tính sai số phần tử của không gian mẫu $\\Omega$",
+      "Quên dùng biến cố đối khi gặp cụm từ 'có ít nhất một'",
     ],
-    solvingStrategy: "Khi đề bài hỏi 'có ít nhất 1', 90% nên sử dụng biến cố đối $\\bar{A}$ để tính nhanh: $P(A) = 1 - P(\\bar{A})$.",
+    solvingStrategy: "Khi có 'ít nhất 1', ưu tiên biến cố đối $P(A) = 1 - P(\\bar{A})$.",
     estimatedTimeSec: 90,
   },
-
-  // 6. Dãy số & Cấp số & Toán thực tế
   {
     id: "QUANT_PROGRESSIONS",
     code: "HSA_MATH_14",
@@ -244,18 +232,13 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
     topic: "Dãy số & Cấp số",
     subtopic: "Cấp số cộng & Cấp số nhân",
     name: "Số hạng tổng quát và tổng n số hạng của CSC, CSN",
-    description: "Công thức $u_n = u_1 + (n-1)d$, $S_n = \\frac{n(u_1+u_n)}{2}$, $u_n = u_1 \\cdot q^{n-1}$, bài toán tài chính/lãi suất.",
+    description: "Công thức $u_n = u_1 + (n-1)d$, $S_n = \\frac{n(u_1+u_n)}{2}$, $u_n = u_1 \\cdot q^{n-1}$.",
     level: 2,
     prerequisites: [],
-    commonTraps: [
-      "Nhầm số số hạng là $n-1$ thay vì $n$",
-      "Áp dụng sai công thức lãi kép định kỳ vs gửi tiền đều đặn hàng tháng",
-    ],
-    solvingStrategy: "Xác định rõ $u_1$ và công sai $d$ hoặc công bội $q$. Dùng công thức tổng $S_n$ chính xác.",
+    commonTraps: ["Nhầm số số hạng là $n-1$ thay vì $n$"],
+    solvingStrategy: "Xác định rõ $u_1$ và công sai $d$ hoặc công bội $q$.",
     estimatedTimeSec: 75,
   },
-
-  // 7. Kỹ năng Casio & Ước lượng
   {
     id: "QUANT_CASIO_SPEED",
     code: "HSA_MATH_15",
@@ -263,33 +246,161 @@ export const HSA_QUANT_SKILLS: HsaSkill[] = [
     topic: "Kỹ năng Casio & Tối ưu thời gian",
     subtopic: "Bấm máy & Loại trừ",
     name: "Kỹ năng Casio tốc độ cao và ước lượng loại trừ nghiệm vô lý",
-    description: "Sử dụng Table (Menu 8), Solve (Shift Solve), tích phân số, giải hệ nhanh để tiết kiệm 50% thời gian thi.",
+    description: "Sử dụng Table, Solve, tích phân số, giải hệ nhanh để tiết kiệm thời gian.",
     level: 2,
     prerequisites: [],
-    commonTraps: [
-      "Máy đang ở chế độ Deg nhưng đề bài cho góc Radian làm sai toàn bộ kết quả lượng giác",
-      "Shift Solve chỉ tìm được 1 nghiệm gần điểm đoán và bỏ sót nghiệm cần tìm",
-    ],
-    solvingStrategy: "Luôn kiểm tra góc Radian trước khi bấm. Thử các giá trị đặc biệt $x = 0, 1, 2$ hoặc thay ngược 4 đáp án.",
+    commonTraps: ["Máy đang ở chế độ Deg nhưng đề bài cho góc Radian"],
+    solvingStrategy: "Luôn kiểm tra góc Radian. Thử các giá trị đặc biệt hoặc thay ngược 4 đáp án.",
     estimatedTimeSec: 45,
   },
+
+  // ==========================================
+  // 2. TƯ DUY ĐỊNH TÍNH (HSA Qualitative / Ngữ văn)
+  // ==========================================
+  {
+    id: "QUAL_READING_COMPREHENSION",
+    code: "HSA_LIT_01",
+    domain: "qualitative",
+    topic: "Đọc hiểu Ngữ liệu",
+    name: "Đọc hiểu văn bản văn học và văn bản thông tin",
+    description: "Xác định nội dung chính, phong cách ngôn ngữ, phương thức biểu đạt và thông điệp văn bản.",
+    level: 2,
+    prerequisites: [],
+    commonTraps: ["Suy diễn quá đà không dựa trên chi tiết trong văn bản"],
+    solvingStrategy: "Đọc lướt nắm ý chính, đối chiếu trực tiếp từ khóa từ câu hỏi vào ngữ liệu.",
+    estimatedTimeSec: 70,
+  },
+  {
+    id: "QUAL_RHETORIC_DEVICES",
+    code: "HSA_LIT_02",
+    domain: "qualitative",
+    topic: "Tiếng Việt & Tu từ",
+    name: "Nhận biết và phân tích tác dụng của biện pháp tu từ",
+    description: "So sánh, ẩn dụ, hoán dụ, điệp từ, nói quá, nói giảm nói tránh trong ngữ cảnh.",
+    level: 2,
+    prerequisites: ["QUAL_READING_COMPREHENSION"],
+    commonTraps: ["Nhầm lẫn giữa ẩn dụ (dựa trên nét tương đồng) và hoán dụ (dựa trên nét tương cận)"],
+    solvingStrategy: "Xác định từ ngữ mang nghĩa chuyển và mối liên hệ giữa cái được biểu đạt và cái biểu đạt.",
+    estimatedTimeSec: 60,
+  },
+  {
+    id: "QUAL_GRAMMAR_SYNTAX",
+    code: "HSA_LIT_03",
+    domain: "qualitative",
+    topic: "Ngữ pháp & Lỗi diễn đạt",
+    name: "Phát hiện và sửa lỗi câu, dùng từ, logic tiếng Việt",
+    description: "Phát hiện câu thiếu chủ ngữ - vị ngữ, câu sai logic, lỗi kết hợp từ không chuẩn.",
+    level: 3,
+    prerequisites: [],
+    commonTraps: ["Nhầm lẫn thành phần trạng ngữ đứng đầu câu thành chủ ngữ"],
+    solvingStrategy: "Phân tích cấu trúc ngữ pháp C - V của câu, kiểm tra quan hệ ngữ nghĩa giữa các vế.",
+    estimatedTimeSec: 65,
+  },
+
+  // ==========================================
+  // 3. PHẦN KHOA HỌC (HSA Science / Lý - Hóa - Sinh - Sử - Địa)
+  // ==========================================
+  {
+    id: "SCI_PHYSICS",
+    code: "HSA_SCI_PHYS",
+    domain: "science",
+    topic: "Vật lí",
+    name: "Kiến thức Vật lí đại cương và thực nghiệm",
+    description: "Dao động cơ, sóng cơ, dòng điện xoay chiều, sóng ánh sáng và vật lí hạt nhân.",
+    level: 3,
+    prerequisites: [],
+    commonTraps: ["Sai lệch đơn vị đo (cm vs m, ms vs s)"],
+    solvingStrategy: "Đổi đơn vị chuẩn SI trước khi thay số vào công thức.",
+    estimatedTimeSec: 80,
+  },
+  {
+    id: "SCI_CHEMISTRY",
+    code: "HSA_SCI_CHEM",
+    domain: "science",
+    topic: "Hóa học",
+    name: "Kiến thức Hóa học vô cơ và hữu cơ thực tiễn",
+    description: "Phản ứng oxi hóa - khử, polime, este - lipit, kim loại kiềm, nhôm, sắt.",
+    level: 3,
+    prerequisites: [],
+    commonTraps: ["Quên cân bằng số electron nhường - nhận trong định luật bảo toàn e"],
+    solvingStrategy: "Bảo toàn khối lượng, bảo toàn electron và bảo toàn nguyên tố.",
+    estimatedTimeSec: 80,
+  },
+  {
+    id: "SCI_BIOLOGY",
+    code: "HSA_SCI_BIO",
+    domain: "science",
+    topic: "Sinh học",
+    name: "Di truyền, biến dị, tiến hóa và sinh thái học",
+    description: "Cơ chế di truyền cấp phân tử, quy luật Menđen, phả hệ và cân bằng hệ sinh thái.",
+    level: 3,
+    prerequisites: [],
+    commonTraps: ["Nhầm giữa tần số alen và thành phần kiểu gen"],
+    solvingStrategy: "Viết sơ đồ lai, sử dụng công thức quần thể ngẫu phối Hardy-Weinberg.",
+    estimatedTimeSec: 75,
+  },
+  {
+    id: "SCI_HISTORY",
+    code: "HSA_SCI_HIST",
+    domain: "science",
+    topic: "Lịch sử",
+    name: "Lịch sử Việt Nam và Lịch sử thế giới cận - hiện đại",
+    description: "Cách mạng tháng Tám 1945, hai cuộc kháng chiến chống Pháp - Mỹ, quan hệ quốc tế.",
+    level: 2,
+    prerequisites: [],
+    commonTraps: ["Nhầm lẫn mốc thời gian và ý nghĩa quyết định của các chiến dịch"],
+    solvingStrategy: "Nhớ theo sơ đồ tiến trình lịch sử và nguyên nhân - kết quả - ý nghĩa.",
+    estimatedTimeSec: 60,
+  },
+  {
+    id: "SCI_GEOGRAPHY",
+    code: "HSA_SCI_GEO",
+    domain: "science",
+    topic: "Địa lí",
+    name: "Địa lí tự nhiên, dân cư và kinh tế các vùng Việt Nam",
+    description: "Khí hậu nhiệt đới ẩm gió mùa, chuyển dịch cơ cấu kinh tế, thế mạnh kinh tế vùng.",
+    level: 2,
+    prerequisites: [],
+    commonTraps: ["Đọc nhầm biểu đồ hoặc Atlat Địa lí"],
+    solvingStrategy: "Bám sát từ khóa vùng kinh tế và các thế mạnh tự nhiên.",
+    estimatedTimeSec: 60,
+  },
+
+  // ==========================================
+  // 4. TIẾNG ANH (HSA English)
+  // ==========================================
+  {
+    id: "ENG_GRAMMAR_VOCAB",
+    code: "HSA_ENG_01",
+    domain: "english",
+    topic: "Tiếng Anh",
+    name: "Ngữ pháp, từ vựng và đọc hiểu tiếng Anh chuẩn HSA",
+    description: "Thì của động từ, mệnh đề quan hệ, câu điều kiện, cấu trúc đảo ngữ, từ đồng nghĩa/trái nghĩa.",
+    level: 2,
+    prerequisites: [],
+    commonTraps: ["Nhầm lẫn thì quá khứ hoàn thành và quá khứ đơn trong mệnh đề chỉ thời gian"],
+    solvingStrategy: "Xác định từ khóa thời gian (signals) và cấu trúc câu chủ vị trước khi chọn đáp án.",
+    estimatedTimeSec: 50,
+  },
 ];
+
+export const HSA_QUANT_SKILLS = HSA_ALL_SKILLS;
 
 /**
  * Skill Registry Lookup Map
  */
-const skillMap = new Map<string, HsaSkill>(HSA_QUANT_SKILLS.map((s) => [s.id, s]));
+const skillMap = new Map<string, HsaSkill>(HSA_ALL_SKILLS.map((s) => [s.id, s]));
 
 export function getSkillById(id: string): HsaSkill | undefined {
   return skillMap.get(id);
 }
 
 export function getAllSkills(): HsaSkill[] {
-  return HSA_QUANT_SKILLS;
+  return HSA_ALL_SKILLS;
 }
 
 export function getSkillsByTopic(topic: string): HsaSkill[] {
-  return HSA_QUANT_SKILLS.filter((s) => s.topic.toLowerCase().includes(topic.toLowerCase()));
+  return HSA_ALL_SKILLS.filter((s) => s.topic.toLowerCase().includes(topic.toLowerCase()));
 }
 
 /**
@@ -320,19 +431,44 @@ export function getPrerequisiteTree(skillId: string): HsaSkill[] {
 }
 
 /**
- * Heuristic tagger: Tự động phân tích nội dung câu hỏi để gán mã kỹ năng năng lực HSA
+ * Heuristic tagger: Tự động phân tích nội dung câu hỏi và môn học để gán mã kỹ năng năng lực HSA
  */
 export function inferSkillForQuestion(q: { text: string; subject?: string }): string | undefined {
   const text = (q.text || "").toLowerCase();
+  const sub = (q.subject || "").toLowerCase();
 
-  // 1. Oxyz
-  if (text.includes("oxzy") || text.includes("oxyz") || text.includes("mặt cầu") || text.includes("mặt phẳng") || text.includes("vectơ") || text.includes("tọa độ")) {
+  // 1. Phân loại theo Môn học trước (Subject-first dispatch)
+  if (sub.includes("văn") || sub.includes("tiếng việt") || sub.includes("định tính")) {
+    if (text.includes("tu từ") || text.includes("hoán dụ") || text.includes("ẩn dụ") || text.includes("so sánh") || text.includes("nhân hóa")) {
+      return "QUAL_RHETORIC_DEVICES";
+    }
+    if (text.includes("lỗi") || text.includes("sai ngữ pháp") || text.includes("câu nào sau đây đúng") || text.includes("câu nào sau đây sai")) {
+      return "QUAL_GRAMMAR_SYNTAX";
+    }
+    return "QUAL_READING_COMPREHENSION";
+  }
+
+  if (sub.includes("lý") || sub.includes("vật lý")) return "SCI_PHYSICS";
+  if (sub.includes("hóa") || sub.includes("hóa học")) return "SCI_CHEMISTRY";
+  if (sub.includes("sinh") || sub.includes("sinh học")) return "SCI_BIOLOGY";
+  if (sub.includes("sử") || sub.includes("lịch sử")) return "SCI_HISTORY";
+  if (sub.includes("địa") || sub.includes("địa lí") || sub.includes("địa lý")) return "SCI_GEOGRAPHY";
+  if (sub.includes("anh") || sub.includes("english")) return "ENG_GRAMMAR_VOCAB";
+
+  // 2. Phân loại Toán học / Định lượng
+  if (
+    text.includes("oxzy") ||
+    text.includes("oxyz") ||
+    text.includes("mặt cầu") ||
+    text.includes("mặt phẳng") ||
+    text.includes("vectơ") ||
+    text.includes("tọa độ")
+  ) {
     if (text.includes("mặt cầu") || text.includes("bán kính r")) return "QUANT_OXYZ_SPHERE";
     if (text.includes("khoảng cách") || text.includes("góc")) return "QUANT_OXYZ_DISTANCE_ANGLE";
     return "QUANT_OXYZ_BASIC";
   }
 
-  // 2. Tích phân & diện tích
   if (
     text.includes("tích phân") ||
     text.includes("nguyên hàm") ||
@@ -344,21 +480,17 @@ export function inferSkillForQuestion(q: { text: string; subject?: string }): st
     return "QUANT_INTEGRAL_BASIC";
   }
 
-  // 3. Xác suất & tổ hợp
   if (text.includes("xác suất") || text.includes("biến cố")) return "QUANT_PROBABILITY";
   if (text.includes("chỉnh hợp") || text.includes("tổ hợp") || text.includes("có bao nhiêu cách") || text.includes("chọn ngẫu nhiên")) return "QUANT_COMBINATORICS";
 
-  // 4. Mũ & logarit
   if (text.includes("log") || text.includes("ln") || text.includes("mũ") || text.includes("e^") || /2\^x|3\^x|10\^x/.test(text)) {
     return "QUANT_EXP_LOG_EQUATION";
   }
 
-  // 5. Cấp số & tài chính
   if (text.includes("cấp số cộng") || text.includes("cấp số nhân") || text.includes("lãi suất") || text.includes("dãy số")) {
     return "QUANT_PROGRESSIONS";
   }
 
-  // 6. Hàm số & Đồ thị
   if (text.includes("f'(x)") || text.includes("đồ thị hàm số y = f'(x)") || text.includes("hàm số g(x) = f(")) return "QUANT_FUNC_DERIV_GRAPH";
   if (text.includes("giá trị lớn nhất") || text.includes("giá trị nhỏ nhất") || text.includes("max") || text.includes("min")) return "QUANT_FUNC_MINMAX";
   if (text.includes("cực đại") || text.includes("cực tiểu") || text.includes("cực trị")) return "QUANT_FUNC_EXTREMA";

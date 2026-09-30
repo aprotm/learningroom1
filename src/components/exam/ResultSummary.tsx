@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { Exam, Question } from "@/types/exam";
 import { recordExamMistakes } from "@/lib/mistakeStorage";
+import { diagnosticService, DiagnosticReport } from "@/lib/diagnosticService";
 import { RadarCompetencyChart } from "@/components/dashboard/RadarCompetencyChart";
 import { 
   Award, 
@@ -20,12 +21,14 @@ import {
   Minus,
   BookMarked,
   Zap,
-  Target
+  Target,
+  ShieldCheck,
 } from "lucide-react";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { SubmitExamResult } from "@/actions/exam";
-import { diagnosticService, DiagnosticReport } from "@/lib/diagnosticService";
+import { Loader2 } from "lucide-react";
 
 interface ResultSummaryProps {
   exam: Exam;
@@ -35,6 +38,7 @@ interface ResultSummaryProps {
   onReview: () => void;
   onRetake: () => void;
   serverResult?: SubmitExamResult;
+  isAdmin?: boolean;
 }
 
 export function ResultSummary({
@@ -45,8 +49,25 @@ export function ResultSummary({
   onReview,
   onRetake,
   serverResult,
+  isAdmin,
 }: ResultSummaryProps) {
+  const router = useRouter();
+  const [isGeneratingDrill, setIsGeneratingDrill] = useState(false);
   const [filter, setFilter] = useState<"all" | "correct" | "wrong" | "unanswered">("all");
+  const [userIsAdmin, setUserIsAdmin] = useState(isAdmin ?? false);
+
+  useEffect(() => {
+    if (isAdmin !== undefined) {
+      setUserIsAdmin(isAdmin);
+    } else {
+      fetch("/api/auth/me")
+        .then((res) => res.json())
+        .then((data) => {
+          if (data?.isAdmin) setUserIsAdmin(true);
+        })
+        .catch(() => {});
+    }
+  }, [isAdmin]);
 
   // Format time
   const formatTime = (totalSec: number) => {
@@ -201,6 +222,32 @@ export function ResultSummary({
     return null;
   }, [serverResult]);
 
+  const handleStartTargetedDrill = async () => {
+    if (!diagnosticReport?.recommendedDrill?.skillIds?.length) return;
+    setIsGeneratingDrill(true);
+    try {
+      const res = await fetch("/api/practice/targeted", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          skillIds: diagnosticReport.recommendedDrill.skillIds,
+          count: 10,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.exam?.id) {
+        router.push(`/exam/${data.exam.id}`);
+      } else {
+        alert(data.error || "Không thể khởi tạo bài luyện tập lúc này.");
+        setIsGeneratingDrill(false);
+      }
+    } catch (err) {
+      console.error("Error launching targeted drill:", err);
+      alert("Lỗi kết nối khi khởi tạo đề luyện tập.");
+      setIsGeneratingDrill(false);
+    }
+  };
+
   // Attempt ID from server or local fallback
   const [savedAttemptId, setSavedAttemptId] = useState<string | null>(serverResult?.attemptId || null);
 
@@ -312,52 +359,175 @@ export function ResultSummary({
     });
   }, [allQuestions, answers, filter]);
 
+  // Performance tier based on standard HSA ĐHQGHN benchmark
+  const performanceTier = useMemo(() => {
+    const s = overall.scaledScore;
+    if (s >= 110) {
+      return {
+        label: "Xuất Sắc (Top 5% Toàn Quốc)",
+        badgeBg: "bg-amber-400/20 text-amber-300 border-amber-400/40",
+        desc: "Cơ hội tuyển thẳng & học bổng các ngành hot nhất ĐHQG",
+      };
+    }
+    if (s >= 90) {
+      return {
+        label: "Khá Giỏi (Cạnh Tranh Cao)",
+        badgeBg: "bg-emerald-400/20 text-emerald-300 border-emerald-400/40",
+        desc: "Điểm số rất an toàn xét tuyển các trường thành viên ĐHQG",
+      };
+    }
+    if (s >= 75) {
+      return {
+        label: "Đạt Ngưỡng Xét Tuyển",
+        badgeBg: "bg-blue-400/20 text-blue-300 border-blue-400/40",
+        desc: "Đạt điều kiện nộp hồ sơ xét tuyển ĐGNL",
+      };
+    }
+    return {
+      label: "Cần Cố Gắng",
+      badgeBg: "bg-rose-400/20 text-rose-300 border-rose-400/40",
+      desc: "Nên tập trung luyện tập theo chuyên đề để tăng tốc",
+    };
+  }, [overall.scaledScore]);
+
   return (
     <div className="max-w-5xl mx-auto space-y-8 animate-in fade-in duration-200">
       
-      {/* ===== TOP SCORE & METRICS HERO CARD ===== */}
-      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-md relative overflow-hidden">
+      {/* ===== TOP SCORE & CERTIFICATE HERO CARD ===== */}
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-100">
+        {/* 1. Header & Big Score Box */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60 mb-2">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Đã hoàn thành bài thi
-            </span>
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
+                <Award className="w-3.5 h-3.5 text-blue-600" /> Chuẩn HSA ĐHQGHN
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                <Clock className="w-3.5 h-3.5 text-slate-500" /> {formatTime(timeUsedSeconds)}
+              </span>
+            </div>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
-              Báo Cáo Kết Quả Đánh Giá Năng Lực
+              Phiếu Báo Điểm Đánh Giá Năng Lực (HSA)
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Đề thi: <strong>{exam.title}</strong>
+              Đề thi: <strong className="text-slate-700">{exam.title}</strong>
             </p>
           </div>
 
-          {/* Big Score Box */}
-          <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-6 rounded-2xl text-center shadow-lg shadow-blue-500/20 shrink-0 min-w-[160px]">
-            <div className="text-xs uppercase font-bold tracking-widest text-blue-200 mb-1">
-              Điểm Quy Đổi
+          {/* Master Total Score Box - Strictly /150 without "Đúng x/y câu" */}
+          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-6 rounded-3xl text-center shadow-xl shadow-blue-950/20 shrink-0 min-w-[220px] border border-blue-900/50 relative overflow-hidden">
+            <div className="absolute -top-12 -right-12 w-28 h-28 bg-blue-500/20 rounded-full blur-xl pointer-events-none" />
+            <div className="text-xs uppercase font-extrabold tracking-widest text-blue-300 mb-1">
+              Tổng Điểm Chuẩn HSA
             </div>
-            <div className="text-4xl sm:text-5xl font-black tracking-tight">
-              {overall.scaledScore}
-              <span className="text-xl font-normal text-blue-200">/150</span>
+            <div className="text-5xl sm:text-6xl font-black tracking-tight flex items-baseline justify-center">
+              <span>{overall.scaledScore}</span>
+              <span className="text-2xl font-bold text-blue-300 ml-1">/150</span>
             </div>
-            <div className="text-[11px] text-blue-200 font-semibold mt-1">
-              Đúng {overall.correct}/{overall.total} câu ({overall.accuracy}%)
+            <div className="mt-2.5">
+              <span className={`inline-block px-3 py-1 rounded-full text-[11px] font-black tracking-wide border ${performanceTier.badgeBg}`}>
+                {performanceTier.label}
+              </span>
             </div>
           </div>
         </div>
 
-        {/* 4 Stat Boxes */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
-            <Clock className="w-5 h-5 text-slate-500 mx-auto mb-1" />
-            <div className="text-sm sm:text-base font-bold text-slate-900">
-              {formatTime(timeUsedSeconds)}
-            </div>
-            <div className="text-[11px] text-slate-400 font-medium">Thời gian hoàn thành</div>
+        {/* 2. Section Scoreboard - Hiển thị điểm số từng phần thi trên 50 */}
+        <div className="mt-6 pt-2">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-600 flex items-center gap-2">
+              <BarChart3 className="w-4 h-4 text-blue-600" />
+              Điểm số từng phần thi (Thang điểm 50 chuẩn HSA ĐHQGHN)
+            </h3>
+            <span className="text-xs font-semibold text-slate-400">
+              {sectionStats.length} phần thi độc lập
+            </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {sectionStats.map((sec, idx) => {
+              const secLower = sec.title.toLowerCase();
+              const isQuant = secLower.includes("toán") || secLower.includes("định lượng");
+              const isQual = secLower.includes("văn") || secLower.includes("định tính");
+
+              const theme = isQuant
+                ? {
+                    bg: "bg-blue-50/60 hover:bg-blue-50/90",
+                    border: "border-blue-200/80",
+                    text: "text-blue-700",
+                    pill: "bg-blue-100 text-blue-800 border-blue-200",
+                    badge: "Tư duy định lượng",
+                    bar: "bg-blue-600",
+                  }
+                : isQual
+                ? {
+                    bg: "bg-purple-50/60 hover:bg-purple-50/90",
+                    border: "border-purple-200/80",
+                    text: "text-purple-700",
+                    pill: "bg-purple-100 text-purple-800 border-purple-200",
+                    badge: "Tư duy định tính",
+                    bar: "bg-purple-600",
+                  }
+                : {
+                    bg: "bg-emerald-50/60 hover:bg-emerald-50/90",
+                    border: "border-emerald-200/80",
+                    text: "text-emerald-700",
+                    pill: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                    badge: secLower.includes("anh") ? "Tiếng Anh" : "Khoa học",
+                    bar: "bg-emerald-600",
+                  };
+
+              return (
+                <div
+                  key={sec.id}
+                  className={`p-5 rounded-2xl border ${theme.border} ${theme.bg} transition-all flex flex-col justify-between`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                        Phần {idx + 1}
+                      </span>
+                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${theme.pill}`}>
+                        {theme.badge}
+                      </span>
+                    </div>
+                    <h4 className="font-bold text-slate-900 text-sm line-clamp-1 mb-4" title={sec.title}>
+                      {sec.title}
+                    </h4>
+                  </div>
+
+                  <div>
+                    <div className="flex items-baseline justify-between mb-2">
+                      <div className="flex items-baseline gap-1">
+                        <span className={`text-3xl sm:text-4xl font-black tracking-tight ${theme.text}`}>
+                          {sec.score}
+                        </span>
+                        <span className="text-sm font-bold text-slate-400">/ 50</span>
+                      </div>
+                      <span className="text-xs font-bold text-slate-600">
+                        {sec.accuracy}% độ chính xác
+                      </span>
+                    </div>
+
+                    {/* Progress bar */}
+                    <div className="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full ${theme.bar} rounded-full transition-all duration-700`}
+                        style={{ width: `${Math.min(100, Math.max(5, sec.accuracy))}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 3. Stat Row (Đúng, Sai, Chưa làm) */}
+        <div className="grid grid-cols-3 gap-3 sm:gap-4 mt-6">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-center">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 mx-auto mb-1" />
             <div className="text-sm sm:text-base font-bold text-emerald-700">
               {overall.correct} câu
@@ -365,7 +535,7 @@ export function ResultSummary({
             <div className="text-[11px] text-emerald-600 font-medium">Số câu trả lời đúng</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 text-center">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-rose-50/70 border border-rose-100 text-center">
             <XCircle className="w-5 h-5 text-rose-600 mx-auto mb-1" />
             <div className="text-sm sm:text-base font-bold text-rose-700">
               {overall.wrong} câu
@@ -373,7 +543,7 @@ export function ResultSummary({
             <div className="text-[11px] text-rose-600 font-medium">Số câu trả lời sai</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-100/70 border border-slate-200 text-center">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-100/70 border border-slate-200 text-center">
             <Minus className="w-5 h-5 text-slate-500 mx-auto mb-1" />
             <div className="text-sm sm:text-base font-bold text-slate-700">
               {overall.unanswered} câu
@@ -382,7 +552,7 @@ export function ResultSummary({
           </div>
         </div>
 
-        {/* Action Buttons */}
+        {/* 4. Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-end gap-3 mt-8 pt-6 border-t border-slate-100 flex-wrap">
           <Link
             href="/exams"
@@ -390,8 +560,6 @@ export function ResultSummary({
           >
             <ArrowLeft className="w-4 h-4" /> Về kho đề thi
           </Link>
-
-          
 
           <button
             type="button"
@@ -430,13 +598,14 @@ export function ResultSummary({
           </div>
         )}
       </div>
-      {/* ===== DIAGNOSTIC & TARGETED PRACTICE RECOMMENDATION CARD ===== */}
-      {diagnosticReport && diagnosticReport.weakSkills.length > 0 && (
+
+      {/* ===== DIAGNOSTIC CARD - CHỈ HIỂN THỊ VỚI ADMIN (TEST MODE) ===== */}
+      {userIsAdmin && diagnosticReport && diagnosticReport.weakSkills.length > 0 && (
         <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white rounded-3xl p-6 sm:p-8 border border-indigo-700/40 shadow-xl relative overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-indigo-800/60">
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-2">
-                <Target className="w-3.5 h-3.5" /> Chẩn đoán năng lực HSA
+                <ShieldCheck className="w-3.5 h-3.5" /> [CHẾ ĐỘ THỬ NGHIỆM - QUẢN TRỊ VIÊN] Chẩn đoán năng lực HSA
               </span>
               <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
                 Phát Hiện Điểm Nghẽn & Kỹ Năng Yếu
@@ -446,16 +615,35 @@ export function ResultSummary({
               </p>
             </div>
 
-            <Link
-              href="/mistakes"
-              className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-400/20 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer shrink-0"
-            >
-              <Zap className="w-4 h-4 fill-current" /> Luyện tập khắc phục ngay ({Math.min(10, diagnosticReport.totalErrors)} câu)
-            </Link>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={handleStartTargetedDrill}
+                disabled={isGeneratingDrill}
+                className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 disabled:opacity-50 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-400/20 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                {isGeneratingDrill ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" /> Đang tạo đề mục tiêu...
+                  </>
+                ) : (
+                  <>
+                    <Zap className="w-4 h-4 fill-current" /> Luyện tập mục tiêu ngay ({Math.min(10, diagnosticReport.totalErrors)} câu)
+                  </>
+                )}
+              </button>
+
+              <Link
+                href="/mistakes"
+                className="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all border border-white/20 flex items-center justify-center gap-1.5"
+              >
+                <BookMarked className="w-3.5 h-3.5" /> Sổ lỗi sai
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-            {diagnosticReport.weakSkills.slice(0, 3).map((item, idx) => (
+            {diagnosticReport.weakSkills.slice(0, 3).map((item: any, idx: number) => (
               <div
                 key={item.skill.id}
                 className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-400/40 transition-colors"

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgEng" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1128" />
+      <stop offset="60%" stop-color="#141E3C" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="crimsonGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <radialGradient id="engGlow" cx="75%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#0A1128" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="640" height="240" fill="url(#bgEng)" />
+  <rect width="640" height="240" fill="url(#engGlow)" />
+
+  <!-- Global Longitude / Latitude Arc Lines -->
+  <g opacity="0.15" stroke="#93C5FD" stroke-width="0.8">
+    <ellipse cx="485" cy="120" rx="95" ry="95" fill="none" />
+    <ellipse cx="485" cy="120" rx="95" ry="50" fill="none" />
+    <ellipse cx="485" cy="120" rx="95" ry="20" fill="none" />
+    <ellipse cx="485" cy="120" rx="50" ry="95" fill="none" />
+    <ellipse cx="485" cy="120" rx="20" ry="95" fill="none" />
+    <line x1="390" y1="120" x2="580" y2="120" />
+    <line x1="485" y1="25" x2="485" y2="215" />
+  </g>
+
+  <!-- International Academic Architecture &amp; Globe Elements (Right side) -->
+  <g transform="translate(485, 120)">
+    <!-- Oxford / Clocktower Silhouette (Geometric Minimalist) -->
+    <polygon points="0,-75 14,-45 14,50 -14,50 -14,-45" fill="#0A1128" stroke="#93C5FD" stroke-width="1.2" opacity="0.6" />
+    <circle cx="0" cy="-25" r="7" fill="none" stroke="#F59E0B" stroke-width="1.2" />
+    <line x1="0" y1="-25" x2="0" y2="-21" stroke="#F59E0B" stroke-width="1" />
+    <line x1="0" y1="-25" x2="3" y2="-25" stroke="#F59E0B" stroke-width="1" />
+
+    <!-- Orbital Communication Waves -->
+    <ellipse cx="0" cy="0" rx="80" ry="32" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="8 4" transform="rotate(-25)" opacity="0.75" />
+    <circle cx="65" cy="-26" r="3.5" fill="#F87171" />
+    <circle cx="-65" cy="26" r="3.5" fill="#FBBF24" />
+
+    <!-- Floating Lexicon / English Language Badges -->
+    <rect x="-70" y="-60" width="45" height="20" rx="4" fill="#1E293B" stroke="#60A5FA" stroke-width="1" opacity="0.85" />
+    <text x="-47" y="-46" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="bold" fill="#E2E8F0">CEFR</text>
+
+    <rect x="25" y="-55" width="52" height="20" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-width="1" opacity="0.85" />
+    <text x="51" y="-41" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="bold" fill="#FDE047">IELTS</text>
+
+    <text x="-55" y="45" font-family="Georgia, serif" font-size="16" font-style="italic" fill="#93C5FD" opacity="0.8">A → Z</text>
+    <text x="35" y="48" font-family="ui-monospace, monospace" font-size="12" fill="#FCA5A5" opacity="0.75">SYNTAX</text>
+  </g>
+
+  <!-- Left Content Typography &amp; Metadata -->
+  <g transform="translate(40, 48)">
+    <!-- Subject Badge -->
+    <rect x="0" y="0" width="168" height="24" rx="12" fill="#0A1128" stroke="#3B82F6" stroke-width="1" />
+    <circle cx="12" cy="12" r="3" fill="#60A5FA" />
+    <text x="22" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" fill="#DBEAFE" letter-spacing="0.8">NGOẠI NGỮ • TIẾNG ANH</text>
+
+    <!-- Main Title -->
+    <text x="0" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="900" font-size="24" fill="#FFFFFF" letter-spacing="-0.5">Tổ Hợp Tiếng Anh HSA</text>
+    <text x="0" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="14" fill="#93C5FD" opacity="0.95">Đọc hiểu, Từ vựng ngữ cảnh, Ngữ pháp &amp; Điền từ</text>
+
+    <!-- Specs Row -->
+    <g transform="translate(0, 110)">
+      <rect x="0" y="0" width="82" height="22" rx="4" fill="#0A1128" stroke="#1E293B" stroke-width="1" />
+      <text x="41" y="15" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#CBD5E1">150 ITEMS</text>
+
+      <rect x="90" y="0" width="76" height="22" rx="4" fill="#0A1128" stroke="#1E293B" stroke-width="1" />
+      <text x="128" y="15" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#60A5FA">195 MIN</text>
+
+      <rect x="174" y="0" width="102" height="22" rx="4" fill="#0A1128" stroke="#1E293B" stroke-width="1" />
+      <text x="225" y="15" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#FCA5A5">ENGLISH TRACK</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,359 @@
+{
+  "id": "hsa-sprint-4232",
+  "title": "Sprint 15 Phút: Luyện Phản Xạ Nhanh HSA (Đề Số 02)",
+  "description": "15 câu hỏi phản xạ nhanh rèn luyện tư duy nhạy bén và tốc độ làm bài dưới áp lực thời gian.",
+  "category": "full",
+  "durationMinutes": 15,
+  "totalQuestions": 15,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Sprint 15 Câu Tăng Tốc",
+      "durationMinutes": 15,
+      "questions": [
+        {
+          "id": "bq-dinh-luong-01-dl-q9",
+          "questionNumber": 1,
+          "text": "Biết rằng $\\int_1^2 \\frac{x+1}{x^2+x} dx = a \\ln 2 + b \\ln 3$. Tổng $a + b$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-9-b",
+              "text": "$0$"
+            },
+            {
+              "id": "opt-9-c",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-9-d",
+              "text": "$-1$"
+            }
+          ],
+          "correctAnswerId": "opt-9-a",
+          "explanation": "Ta có $\\frac{x+1}{x(x+1)} = \\frac{1}{x}$. Do đó $\\int_1^2 \\frac{1}{x} dx = \\ln|x||_1^2 = \\ln 2$.\nSuy ra $a = 1, b = 0 \\Rightarrow a + b = 1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758907-vzsmj",
+          "questionNumber": 2,
+          "text": "Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a$, tâm $O$. Gọi $M$ và $N$ lần lượt là trung điểm của $SA$ và $BC$. Biết rằng góc giữa $MN$ và $(ABCD)$ bằng $60^{\\circ}$, côsin góc giữa $MN$ và mặt phẳng $(SBD)$ bằng $\\frac{k\\sqrt{5}}{5}$. Giá trị của $k$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "2",
+          "explanation": "Ta có $AN \\cap CD = F \\Rightarrow MN // SF; (MN, (ABCD)) = (SF, (ABCD)) = \\widehat{SFO} = 60^{\\circ}$.\nVới\n$OC = \\frac{1}{2}AC = \\frac{1}{2}\\sqrt{AB^2 + BC^2} = \\frac{a\\sqrt{2}}{2}; CF = CD = a \\Rightarrow OF = \\sqrt{a^2 + \\frac{a^2}{2} - 2a\\frac{a\\sqrt{2}}{2}\\cos 135^{\\circ}} = \\frac{a\\sqrt{10}}{2}$.\n.\nKhi đó $SF = \\frac{OF}{\\cos 60^{\\circ}} = \\frac{a\\sqrt{10}}{2} : \\frac{1}{2} = a\\sqrt{10}$.\nTa có $OC \\perp BD, OC \\perp SO \\Rightarrow OC \\perp (SBD)$, lại có $OC // BF \\Rightarrow BF \\perp (SBD)$, do vậy\n$(MN, (SBD)) = (SF, (SBD)) = \\widehat{FSB}$.\n$BF = 2OC = a\\sqrt{2}$ ($OC$ là đường trung bình trong tam giác $BDF$), $SB = \\sqrt{SF^2 - BF^2} = 2\\sqrt{2}a$. Vậy\n$\\cos \\widehat{BSF} = \\frac{SB}{SF} = \\frac{2\\sqrt{5}}{5}$. Vậy $k = 2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-239861",
+          "questionNumber": 3,
+          "text": "Cho hình chóp $S.ABCD$ có đáy là hình thoi tâm $O$ cạnh $2a\\sqrt{3}$, $\\widehat{BAD} = 120^\\circ$. Hai mặt phẳng $(SAB)$ và $(SAD)$ cùng vuông góc với mặt phẳng đáy. Góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ bằng $45^\\circ$. Tính khoảng cách từ $D$ đến mặt phẳng $(SBC)$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{3a\\sqrt{2}}{4}$."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{3a\\sqrt{2}}{2}$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{a\\sqrt{3}}{3}$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{2a\\sqrt{3}}{3}$."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Do $\\begin{cases} (SAB) \\perp (ABCD) \\\\ (SAD) \\perp (ABCD) \\\\ (SAB) \\cap (SAD) = SA \\end{cases} \\Rightarrow SA \\perp (ABCD)$.\nDo $AD \\parallel BC \\Rightarrow AD \\parallel (SBC) \\Rightarrow d(D, (SBC)) = d(A, (SBC))$.\nTừ giả thiết suy ra tam giác $ABC$ đều. Lấy $M$ là trung điểm của $BC$, ta có $AM \\perp BC$.\nVậy $\\begin{cases} BC \\perp AM \\\\ BC \\perp SA \\end{cases} \\Rightarrow BC \\perp (SAM) \\Rightarrow BC \\perp SM$.\nTa có $\\begin{cases} AM \\cap SA = A \\\\ BC = (ABCD) \\cap (SBC) \\\\ AM \\subset (ABCD), AM \\perp BC \\Rightarrow ((ABCD), (SBC)) = (AM, SM) = \\widehat{SMA} \\\\ SM \\subset (SBC), SM \\perp BC \\end{cases}$.\nTheo đề bài $\\widehat{SMA} = 45^\\circ$. Suy ra tam giác $SAM$ vuông cân tại $A \\Rightarrow SA = AM = \\frac{AB\\sqrt{3}}{2} = 3a$.\n$BC \\perp (SAM) \\Rightarrow (SBC) \\perp (SAM)$.\nKẻ $AH \\perp SM$ ($H \\in SM$). Khi đó $AH \\perp (SBC)$ nên $AH = d(A, (SBC))$.\nTa có $AH = \\frac{AM}{\\sqrt{2}} = \\frac{3a\\sqrt{2}}{2}$. Vậy $d(D, (SBC)) = \\frac{3a\\sqrt{2}}{2}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-290258",
+          "questionNumber": 4,
+          "text": "Cho khối lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác cân với $AB = AC = 2, \\widehat{BAC} = 120^\\circ$. Mặt phẳng $(AB'C')$ tạo với đáy một góc $60^\\circ$. Thể tích $V$ của khối lăng trụ đã cho bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "3",
+          "explanation": "![khối lăng trụ đứng](Images/fig_cau_0034_expl_0_86cd03.png)\n\nGọi $H$ là trung điểm của $B'C'$, khi đó góc giữa $(AB'C')$ và đáy là góc $\\widehat{AHA'} = 60^\\circ$.\nTa có $S_{\\Delta ABC} = \\frac{1}{2} AC.AB.\\sin 120^\\circ = \\sqrt{3}$.\n$B'C' = BC = \\sqrt{AB^2 + AC^2 - 2AB.AC.\\cos 120^\\circ} = \\sqrt{2^2 + 2^2 - 2.2.2.\\frac{-1}{2}} = 2\\sqrt{3}$\n$\\Rightarrow A'H = \\frac{2S_{\\Delta ABC}}{B'C'} = 1 \\Rightarrow AA' = A'H.\\tan 60^\\circ = \\sqrt{3}$.\nVậy $V = S_{\\Delta ACB}.AA' = 3$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-268294",
+          "questionNumber": 5,
+          "text": "Số ca mắc Covid-19 ở Mỹ nhiều hơn Ấn Độ là bao nhiêu phần trăm?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "32,8%."
+            },
+            {
+              "id": "b",
+              "text": "72,6%."
+            },
+            {
+              "id": "c",
+              "text": "58,9%."
+            },
+            {
+              "id": "d",
+              "text": "75,2%."
+            }
+          ],
+          "correctAnswerId": "72,6%.",
+          "explanation": "Số người mắc Covid-19 tính đến 16/12/2020 ở:\nMỹ: 17 143 779 ca.\nẤn Độ: 9 932 908 ca.\nSố ca mắc Covid-19 ở Mỹ nhiều hơn Ấn Độ số phần trăm là:\n$\\frac{17143779 - 9932908}{9932908} \\times 100\\% \\approx 72,6\\%$.",
+          "contextId": "ctx_grp_De_0009_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q6",
+          "questionNumber": 6,
+          "text": "Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a$, chiều cao $h = a\\sqrt{2}$. Thể tích của khối chóp $S.ABCD$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f6-a",
+              "text": "$\\frac{a^3\\sqrt{2}}{3}$"
+            },
+            {
+              "id": "opt-f6-b",
+              "text": "$a^3\\sqrt{2}$"
+            },
+            {
+              "id": "opt-f6-c",
+              "text": "$\\frac{a^3\\sqrt{2}}{6}$"
+            },
+            {
+              "id": "opt-f6-d",
+              "text": "$\\frac{2a^3\\sqrt{2}}{3}$"
+            }
+          ],
+          "correctAnswerId": "opt-f6-a",
+          "explanation": "Diện tích đáy hình vuông $S = a^2$. Thể tích $V = \\frac{1}{3} S \\cdot h = \\frac{1}{3} a^2 \\cdot a\\sqrt{2} = \\frac{a^3\\sqrt{2}}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-241318",
+          "questionNumber": 7,
+          "text": "Cho hàm số $f(x)$ liên tục và là hàm số chẵn trên $\\mathbb{R}$ thỏa mãn $I=\\int\\limits_{0}^{3} f(x) \\mathrm{d}x=6$. Tính tích phân\n$$J=\\int\\limits_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x . f(3 \\sin x) \\mathrm{d}x.$$",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$J=-4$."
+            },
+            {
+              "id": "b",
+              "text": "$J=4$."
+            },
+            {
+              "id": "c",
+              "text": "$J=0$."
+            },
+            {
+              "id": "d",
+              "text": "$J=6$."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Đáp án\n$J=4$.\n\nGiải thích\nCách 1. Ta có: $J=\\int\\limits_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x . f(3 \\sin x) \\mathrm{d}x$.\n\nĐặt $t=3 \\sin x \\Rightarrow \\mathrm{d}t=3 \\cos x \\mathrm{d}x$.\nĐổi cận:\n+ $x=\\frac{-\\pi}{2} \\Rightarrow t=-3$\n+ $x=\\frac{\\pi}{2} \\Rightarrow t=3$.\n\nKhi đó, $J=\\int\\limits_{-3}^{3} \\frac{f(t)}{3} \\mathrm{d}t=\\frac{2}{3} \\int\\limits_{0}^{3} f(t) \\mathrm{d}t=\\frac{2}{3} .6=4$.\n\nCách 2. Vì $f(x)$ là hàm số chẵn nên đặt $f(x)=a x^2$.\nTa có: $I=\\int\\limits_{0}^{3} f(x) \\mathrm{d}x=6 \\Leftrightarrow \\int\\limits_{0}^{3} a x^2 \\mathrm{d}x=6 \\Rightarrow a=\\frac{6}{\\int\\limits_{0}^{3} x^2 \\mathrm{d}x}=\\frac{2}{3}$.\n\nKhi đó, $J=\\int\\limits_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x . f(3 \\sin x) \\mathrm{d}x=\\int\\limits_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x . \\frac{2}{3}.(3 \\sin x)^2 \\mathrm{d}x=4$",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758620-jr75u",
+          "questionNumber": 8,
+          "text": "Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$, $B(7;10;6)$. Hai điểm $M, N$ thay đổi trên mặt phẳng $(Oxy)$ sao cho $MN = 4$. Khi $AM + BN$ nhỏ nhất, tổng hoành độ của $M$ và tung độ của $N$ bằng bao nhiêu?\n\n![hình học không gian mặt phẳng Oxy](Images/fig_cau_0047_stem_0_68fb7d.png)",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "9",
+          "explanation": "![bảng biến thiên](Images/fig_cau_0047_expl_1_2f320a.png)\n\nGọi $C, D$ lần lượt là hình chiếu vuông góc của $A, B$ trên mặt phẳng $(Oxy)$. Suy ra tọa độ $C(1;2;0)$, $D(7;10;0)$. Khi đó $CD = \\sqrt{(7 - 1)^2 + (10 - 2)^2 + 0^2} = 10$. Ta có: $AM + BN = \\sqrt{AC^2 + CM^2} + \\sqrt{BD^2 + DN^2} = \\sqrt{9 + CM^2} + \\sqrt{36 + DN^2}$. Khi đó $AM + BN$ nhỏ nhất khi $C, M, N, D$ thẳng hàng. Đặt $CM = x$ với $0 < x < 6$. Suy ra $ND = 6 - x$. Ta có: $AM + BN = \\sqrt{9 + x^2} + \\sqrt{36 + (6 - x)^2} = \\sqrt{9 + x^2} + \\sqrt{x^2 - 12x + 72}$. Xét hàm số $f(x) = \\sqrt{9 + x^2} + \\sqrt{x^2 - 12x + 72}$ với $0 < x < 6$. Ta có: $f'(x) = \\frac{x}{\\sqrt{9 + x^2}} + \\frac{x - 6}{\\sqrt{x^2 - 12x + 72}}$. Khi đó $f'(x) = 0 \\Leftrightarrow \\frac{x}{\\sqrt{9 + x^2}} + \\frac{x - 6}{\\sqrt{x^2 - 12x + 72}} = 0 \\Leftrightarrow x = 2$. Bảng biến thiên: (x từ 0 đến 6, f'(x) âm từ 0 đến 2, dương từ 2 đến 6, f(x) giảm rồi tăng, đạt cực tiểu $3\\sqrt{13}$ tại $x = 2$). Vậy $\\min(AM + BN) = 3\\sqrt{13}$ khi $CM = x = 2$. Khi đó $\\vec{CM} = \\frac{1}{5}\\vec{CD}$. Suy ra $x_M = x_C + \\frac{1}{5}(x_D - x_C) = \\frac{11}{5}$. Mặt khác $\\vec{CN} = \\frac{3}{5}\\vec{CD}$. Suy ra $y_N = y_C + \\frac{3}{5}(y_D - y_C) = \\frac{34}{5}$. Vậy tổng hoành độ của $M$ và tung độ của $N$ là $x_M + y_N = \\frac{11}{5} + \\frac{34}{5} = 9$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758802-ynbjq",
+          "questionNumber": 9,
+          "text": "Cho $a, b$ là các số thực dương lớn hơn $1$ thỏa mãn $\\log_a b = 2$. Tính giá trị biểu thức $P = \\log_{a^2} b + \\log_{ab^2} b^5$",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$P = 3$."
+            },
+            {
+              "id": "b",
+              "text": "$P = 4$."
+            },
+            {
+              "id": "c",
+              "text": "$P = 2$."
+            },
+            {
+              "id": "d",
+              "text": "$P = 5$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Ta có $P = \\log_{a^2} b + \\log_{ab^2} b^5 = \\log_{a^2} b + \\frac{1}{\\log_{b^5} ab^2} = \\frac{1}{2}\\log_a b + \\frac{1}{\\log_{b^5} a + \\log_{b^5} b^2} = \\frac{1}{2}\\log_a b + \\frac{1}{\\frac{1}{5}\\log_b a + \\frac{2}{5}} = \\frac{1}{2} \\cdot 2 + \\frac{1}{\\frac{1}{5} \\cdot \\frac{1}{2} + \\frac{2}{5}} = 1 + 2 = 3$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-380750",
+          "questionNumber": 10,
+          "text": "Kì thi tốt nghiệp THPT năm 2025 dự kiến thi ba buổi. Ngày đầu thi chung Văn và Toán, buổi thứ ba tổ chức thi tất cả các môn còn lại theo đúng hai khung giờ. Bạn Hiền và bạn Hòa thi chung một phòng thi nhưng thuộc hai nhóm môn khác nhau. Bạn Hiền học nhóm môn (Sử; Anh; Lý; Hóa; Sinh; Tin) còn Bạn Hòa học nhóm môn (Sử; Anh; Địa; KT&PL; Công nghệ). Mỗi bạn chọn ngẫu nhiên theo thứ tự 2 môn trong nhóm môn mình học để thi. Xác suất để bạn Hiền và bạn Hòa thi buổi thứ ba trùng đúng một môn thi trong cùng một khung giờ bằng $\\frac{a}{b}$ (tối giản). Tính $a + b$.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "169",
+          "explanation": "Xét phép thử T: Bạn Hiền và Hòa mỗi bạn chọn ngẫu nhiên theo thứ tự hai môn trong nhóm môn mình học để thi vào buổi thứ ba.\nBạn Hiền có $A_6^2$ cách chọn hai môn theo thứ tự và bạn Hòa có $A_5^2$ cách chọn hai môn theo thứ tự. Do đó số phần tử của không gian mẫu là $n(\\Omega) = A_6^2 \\cdot A_5^2 = 600$.\nGọi $A$ là biến cố: Hai bạn trùng nhau đúng một môn thi trong cùng 1 khung giờ ở buổi thi thứ ba.\nĐể đếm $n(A)$ ta chia thành 2 trường hợp:\n+ TH1: Hai bạn trùng nhau môn thi Lịch sử: Hiền có 5 cách chọn môn thi còn lại, Hòa có 4 cách chọn môn thi còn lại và hai bạn không được cùng chọn môn Tiếng Anh cho môn còn lại; có 2 cách sắp ca thi cho môn Lịch sử (ca 1 hoặc ca 2). Do đó trong trường hợp này có $(5 \\times 4 - 1) \\times 2 = 38$ (cách xếp).\n+ TH2: Hai bạn trùng nhau môn Tiếng Anh: Lập luận tương tự như trường hợp 1, trường hợp này cũng có $(5 \\times 4 - 1) \\times 2 = 38$ (cách xếp).\nTổng hai trường hợp ta có $n(A) = 76$.\nVậy xác suất xảy ra biến cố $A$ là $P(A) = \\frac{76}{600} = \\frac{19}{150} \\Rightarrow a + b = 169$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758670-5gj72",
+          "questionNumber": 11,
+          "text": "Trong không gian $Oxyz$ cho hai đường thẳng $d_1:\\frac{x+1}{1}=\\frac{y+2}{2}=\\frac{z}{1}; d_2:\\frac{x-2}{2}=\\frac{y-1}{1}=\\frac{z-1}{1}$ và mặt phẳng $(P):x+y-2z+5=0$. Phương trình đường thẳng $d$ song song với mặt phẳng $(P)$ và cắt $d_1, d_2$ lần lượt tại $A$ và $B$ sao cho $AB=3\\sqrt{3}$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{x-1}{1}=\\frac{y-2}{1}=\\frac{z-2}{1}$."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{x-1}{1}=\\frac{y-2}{1}=\\frac{z+2}{1}$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{x-1}{1}=\\frac{y+2}{1}=\\frac{z-2}{1}$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{x+1}{1}=\\frac{y-2}{1}=\\frac{z-2}{1}$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Ta có vecto pháp tuyến của mp $(P)$ là $\\vec{n}=(1;1;-2)$; $A \\in d_1 \\Rightarrow A(-1+t;-2+2t;t)$; $B \\in d_2 \\Rightarrow B(2+2s;1+s;1+s)$.\nDo đó $\\overrightarrow{AB}=(3+2s-t;3+s-2t;1+s-t)$.\nVì $AB // (P) \\Rightarrow \\overrightarrow{AB}.\\vec{n}=0 \\iff (3+2s-t)+(3+s-2t)-2(1+s-t)=0 \\iff s=t-4$.\nSuy ra $\\overrightarrow{AB}=(t-5;-t-1;-3)$.\nMặt khác $AB=3\\sqrt{3} \\iff (t-5)^2+(-t-1)^2+9=27 \\iff 2t^2-8t+8=0 \\iff t=2 \\Rightarrow s=-2$.\nKhi đó $\\overrightarrow{AB}=(-3;-3;-3)=-3(1;1;1)$.\nVậy đường thẳng $d$ đi qua điểm $A(1;2;2)$ và nhận $\\vec{u}=(1;1;1)$ làm vec tơ chỉ phương có phương trình là $\\frac{x-1}{1}=\\frac{y-2}{1}=\\frac{z-2}{1}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-270272",
+          "questionNumber": 12,
+          "text": "Mệnh đề nào sau đây có thể sai?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song."
+            },
+            {
+              "id": "b",
+              "text": "Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song."
+            },
+            {
+              "id": "c",
+              "text": "Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song."
+            },
+            {
+              "id": "d",
+              "text": "Một đường thẳng và một mặt phẳng cùng vuông góc với một đường thẳng thì song song nhau."
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song chỉ đúng khi ba đường thẳng đó đồng phẳng.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-241442",
+          "questionNumber": 13,
+          "text": "Hệ phương trình $\\left\\{\\begin{matrix} x-\\frac{1}{x} = y-\\frac{1}{y} \\\\ 2y = x^{3} + 1 \\end{matrix}\\right.$ có bao nhiêu nghiệm nguyên?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$."
+            },
+            {
+              "id": "b",
+              "text": "$3$."
+            },
+            {
+              "id": "c",
+              "text": "$1$."
+            },
+            {
+              "id": "d",
+              "text": "$0$."
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "Xét hàm số $f(t) = t-\\frac{1}{t} \\quad (t \\neq 0) \\Rightarrow f'(t) = 1+\\frac{1}{t^{2}} > 0$ nên hàm số đồng biến.\\nKhi đó, $x-\\frac{1}{x} = y-\\frac{1}{y} \\Leftrightarrow f(x)=f(y) \\Leftrightarrow x=y$\\nThay vào phương trình thứ hai ta có: $2x = x^{3} + 1 \\Leftrightarrow \\left[\\begin{matrix} x = 1 \\\\ x = \\frac{-1 \\pm \\sqrt{5}}{4} \\end{matrix}\\right.\\nVậy tập nghiệm của hệ phương trình là $S = \\left\\{(1; 1); \\left(\\frac{-1+\\sqrt{5}}{4}; \\frac{-1+\\sqrt{5}}{4}\\right); \\left(\\frac{-1-\\sqrt{5}}{4}; \\frac{-1-\\sqrt{5}}{4}\\right)\\right\\}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-240006",
+          "questionNumber": 14,
+          "text": "Cho dãy số $(u_n)$ với $\\left\\{\\begin{matrix} u_1 = 1 \\\\ u_{n+1} = u_n + n^2, n \\in \\mathbb{N}^* \\end{matrix}\\right.$. Tính $u_{21}$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$u_{21} = 3080$."
+            },
+            {
+              "id": "b",
+              "text": "$u_{21} = 3312$."
+            },
+            {
+              "id": "c",
+              "text": "$u_{21} = 2871$."
+            },
+            {
+              "id": "d",
+              "text": "$u_{21} = 3011$."
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "Từ $u_{n+1} = u_n + n^2$, với mọi $n \\in \\mathbb{N}^*$, ta có:\n$u_2 = u_1 + 1^2$.\n$u_3 = u_2 + 2^2$.\n...\n$u_n = u_{n-1} + (n-1)^2$.\n$u_{n+1} = u_n + n^2$.\nCộng $n$ đẳng thức trên theo vế ta được: $u_{n+1} = 1 + (1^2 + 2^2 + ... + n^2)$, với mọi $n \\in \\mathbb{N}^*$.\nMặt khác, ta luôn có: $1^2 + 2^2 + ... + n^2 = \\frac{n(n+1)(2n+1)}{6}$ nên suy ra\n$u_{n+1} = 1 + \\frac{n(n+1)(2n+1)}{6}$, với mọi $n \\in \\mathbb{N}^*$.\nCho $n = 20$, ta được: $u_{21} = 1 + \\frac{20.21.(2.20+1)}{6} = 2871$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-221049",
+          "questionNumber": 15,
+          "text": "$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x}$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$."
+            },
+            {
+              "id": "b",
+              "text": "$0$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{5}{3}$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{5}{6}$. (K,BT,VDC)"
+            }
+          ],
+          "correctAnswerId": "\\frac{5}{6}",
+          "explanation": "Đáp án\n$\\frac{5}{6}$.\n(K,BT,VDC)\n\nGiải thích\n$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1 - \\sqrt{1-x} + 1}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} - \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = A - B$\n$A = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt[3]{1+x} - 1)\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\lim_{x \\to 0} \\frac{1+x-1}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}$\n$= \\lim_{x \\to 0} \\frac{1}{\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\frac{1}{3}$\n$B = \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt{1-x} - 1)(\\sqrt{1-x} + 1)}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{1-x-1}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{-x}{x(\\sqrt{1-x} + 1)}$\n$= \\lim_{x \\to 0} \\frac{-1}{(\\sqrt{1-x} + 1)} = -\\frac{1}{2}$\n$\\Rightarrow \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\frac{1}{3} + \\frac{1}{2} = \\frac{5}{6}$",
+          "subject": "Toán học"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0009_q48_q50",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50\nTính đến 10 giờ 45 (giờ VN) ngày 16/12/2020 đã có 15 quốc gia ghi nhận số ca mắc COVID-19 trên 1 triệu.**\n\n15 NƯỚC CÓ TRÊN 1 TRIỆU CA MẮC COVID-19\nIran | 1121474\nBa Lan | 1147416\nMexico | 1267202\nĐức | 1378518\nColombia | 1444645\nArgentina | 1510203\nTây Ban Nha | 1771485\nItaly | 1870576\nAnh | 1888116\nThổ Nhĩ Kỳ | 1918447\nPháp | 2391447\nNga | 2707945\nBrazil | 6974258\nẤn Độ | 9932908\nMỹ | 17143779\n(Nguồn: worldometers.info)"
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-09-20T02:03:24.143Z"
+}

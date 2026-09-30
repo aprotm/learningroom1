@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -20,8 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HSA Practice Platform - Luyện Thi Đánh Giá Năng Lực ĐHQGHN",
-  description: "Nền tảng luyện thi ĐGNL ĐHQGHN trực tuyến.",
+  title: "HSA Master - Luyện Thi Đánh Giá Năng Lực ĐHQGHN",
+  description: "Nền tảng học phương pháp chuẩn, tối ưu tốc độ giải đề ĐGNL ĐHQGHN.",
 };
 
 export default function RootLayout({
@@ -86,8 +87,9 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="font-sans min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased" suppressHydrationWarning>
+      <body className="font-sans min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased pb-16 md:pb-0" suppressHydrationWarning>
         {children}
+        <MobileBottomNav />
       </body>
     </html>
   );

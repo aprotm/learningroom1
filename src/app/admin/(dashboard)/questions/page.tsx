@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { BankQuestion, BankSection, BankStats, BankHealthReport } from "@/types/questionBank";
 import { detectSubjectMismatch } from "@/lib/subjectDetector";
+import { detectBareLatex } from "@/lib/latexHelper";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
 
 
@@ -291,6 +292,33 @@ export default function AdminQuestionsPage() {
     }
   };
 
+  // Xóa toàn bộ các câu hỏi import OCR chưa hoàn thiện
+  const handlePurgeImported = async () => {
+    if (
+      !confirm(
+        "Bạn có chắc chắn muốn xóa TOÀN BỘ các câu hỏi import OCR chưa hoàn thiện? Thao tác này sẽ dọn dẹp các câu thô và bảo toàn các câu hỏi chuẩn."
+      )
+    )
+      return;
+    try {
+      setFixing(true);
+      const res = await fetch("/api/admin/questions/purge-imported", { method: "POST" });
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message || `Đã dọn dẹp ${data.purgedCount} câu hỏi import.`);
+        fetchHealthReport();
+        fetchQuestions();
+      } else {
+        alert(data.error || "Không thể dọn dẹp câu hỏi import.");
+      }
+    } catch {
+      alert("Lỗi kết nối khi xóa câu hỏi import.");
+    } finally {
+      setFixing(false);
+      setShowToolsDropdown(false);
+    }
+  };
+
   // Chuyển nhanh câu hỏi sang môn học được hệ thống gợi ý
   const handleQuickReassignSubject = async (
     q: BankQuestion,
@@ -337,6 +365,48 @@ export default function AdminQuestionsPage() {
       list = list.filter((q) => q.subject === activeSubject);
     }
 
+    if (activeType === "broken_options") {
+      return list.filter((q) => {
+        if (q.type === "multiple-choice") {
+          return !q.options || q.options.length < 2 || q.options.some((o) => !o.text || o.text.trim() === "");
+        }
+        return false;
+      });
+    }
+    if (activeType === "latex_error") {
+      return list.filter((q) => {
+        const text = q.text || "";
+        const rawMatches = text.match(/(?<!\\)\$/g);
+        const hasUnbalanced = Boolean(rawMatches && rawMatches.length % 2 !== 0);
+        const hasBare =
+          detectBareLatex(text) ||
+          detectBareLatex(q.explanation || "") ||
+          Boolean(q.options && q.options.some((o) => detectBareLatex(o.text || "")));
+        return hasUnbalanced || hasBare;
+      });
+    }
+    if (activeType === "missing_image") {
+      const visualKeywords = [
+        "như hình vẽ",
+        "hình vẽ bên",
+        "cho hình vẽ",
+        "đồ thị bên",
+        "hình bên là đồ thị",
+        "bảng biến thiên như sau",
+        "bảng xét dấu như sau",
+        "sơ đồ bên",
+        "biểu đồ bên",
+      ];
+      return list.filter((q) => {
+        const lower = (q.text || "").toLowerCase();
+        const mentionsVisual = visualKeywords.some((kw) => lower.includes(kw));
+        const hasImage =
+          Boolean(q.imageUrl) ||
+          (q.text && q.text.includes("![")) ||
+          Boolean(q.options && q.options.some((o) => o.imageUrl || (o.text && o.text.includes("!["))));
+        return mentionsVisual && !hasImage;
+      });
+    }
     if (activeType === "missing_answer") {
       return list.filter((q) => {
         if (q.type === "multiple-choice" && q.options && q.options.length > 0) {
@@ -509,6 +579,54 @@ export default function AdminQuestionsPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    setActiveType(activeType === "broken_options" ? "" : "broken_options");
+                    setShowToolsDropdown(false);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-rose-50 text-slate-700 hover:text-rose-800 flex items-center justify-between transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-rose-500" /> Lỗi đáp án rỗng (Ảnh 1)
+                  </span>
+                  <span className="text-[10px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-bold">
+                    {healthReport?.issueBreakdown?.EMPTY_OPTIONS ?? 0}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveType(activeType === "latex_error" ? "" : "latex_error");
+                    setShowToolsDropdown(false);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-amber-50 text-slate-700 hover:text-amber-800 flex items-center justify-between transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <Calculator className="w-3.5 h-3.5 text-amber-500" /> Lỗi render LaTeX (Ảnh 2)
+                  </span>
+                  <span className="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold">
+                    {(healthReport?.issueBreakdown?.BARE_LATEX ?? 0) + (healthReport?.issueBreakdown?.UNBALANCED_LATEX ?? 0)}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveType(activeType === "missing_image" ? "" : "missing_image");
+                    setShowToolsDropdown(false);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 flex items-center justify-between transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <ImageIcon className="w-3.5 h-3.5 text-indigo-500" /> Khuyết hình minh họa
+                  </span>
+                  <span className="text-[10px] bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full font-bold">
+                    {healthReport?.issueBreakdown?.MISSING_VISUAL_ASSET ?? 0}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
                     setActiveType(activeType === "missing_answer" ? "" : "missing_answer");
                     setShowToolsDropdown(false);
                   }}
@@ -519,6 +637,16 @@ export default function AdminQuestionsPage() {
                 </button>
 
                 <div className="border-t border-slate-100 my-1"></div>
+
+                <button
+                  type="button"
+                  disabled={fixing}
+                  onClick={handlePurgeImported}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-black text-rose-700 bg-rose-50 hover:bg-rose-100 flex items-center gap-2 transition-colors"
+                >
+                  <Trash2 className="w-3.5 h-3.5 text-rose-700" />
+                  <span>Xóa HẾT câu Import OCR thô</span>
+                </button>
 
                 <button
                   type="button"
@@ -619,6 +747,68 @@ export default function AdminQuestionsPage() {
                 {subjectMismatchCount}
               </span>
             )}
+          </button>
+        </div>
+
+        {/* Error & Quality Filter Chips */}
+        <div className="flex items-center gap-1.5 overflow-x-auto p-2 bg-slate-50 rounded-2xl border border-slate-200/80 text-xs">
+          <span className="text-[11px] font-bold text-slate-500 px-2 flex items-center gap-1 shrink-0">
+            <SlidersHorizontal className="w-3.5 h-3.5 text-purple-600" /> Bộ lọc lỗi:
+          </span>
+          <button
+            type="button"
+            onClick={() => setActiveType("")}
+            className={`px-3 py-1.5 rounded-xl font-bold transition-all shrink-0 cursor-pointer ${
+              activeType === ""
+                ? "bg-slate-800 text-white shadow-xs"
+                : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+            }`}
+          >
+            Tất cả
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveType(activeType === "broken_options" ? "" : "broken_options")}
+            className={`px-3 py-1.5 rounded-xl font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+              activeType === "broken_options"
+                ? "bg-rose-600 text-white shadow-xs"
+                : "bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100"
+            }`}
+          >
+            <AlertTriangle className="w-3.5 h-3.5" /> Lỗi đáp án rỗng (Ảnh 1)
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveType(activeType === "latex_error" ? "" : "latex_error")}
+            className={`px-3 py-1.5 rounded-xl font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+              activeType === "latex_error"
+                ? "bg-amber-600 text-white shadow-xs"
+                : "bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
+            }`}
+          >
+            <Calculator className="w-3.5 h-3.5" /> Lỗi render LaTeX (Ảnh 2)
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveType(activeType === "missing_image" ? "" : "missing_image")}
+            className={`px-3 py-1.5 rounded-xl font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+              activeType === "missing_image"
+                ? "bg-indigo-600 text-white shadow-xs"
+                : "bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100"
+            }`}
+          >
+            <ImageIcon className="w-3.5 h-3.5" /> Khuyết hình minh họa
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveType(activeType === "missing_answer" ? "" : "missing_answer")}
+            className={`px-3 py-1.5 rounded-xl font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+              activeType === "missing_answer"
+                ? "bg-rose-700 text-white shadow-xs"
+                : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+            }`}
+          >
+            <HelpCircle className="w-3.5 h-3.5" /> Chưa có đáp án
           </button>
         </div>
 

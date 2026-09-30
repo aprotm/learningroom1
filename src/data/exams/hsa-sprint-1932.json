@@ -1,0 +1,379 @@
+{
+  "id": "hsa-sprint-1932",
+  "title": "Sprint 15 Phút: Luyện Phản Xạ Nhanh HSA",
+  "description": "Đề thi được sinh tự động từ Ngân Hàng Câu Hỏi Tập Trung HSA (15 câu hỏi, tối đa 2-3 chùm câu hỏi/phần).",
+  "category": "full",
+  "durationMinutes": 15,
+  "totalQuestions": 15,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Sprint 15 Câu Tăng Tốc",
+      "durationMinutes": 15,
+      "questions": [
+        {
+          "id": "bq-ocr-quan-1789742758802-fs82s",
+          "questionNumber": 1,
+          "text": "Cho hình lăng trụ đứng $ABC.A'B'C'$, đáy $ABC$ là tam giác cân $AB = AC = a$, $\\widehat{BAC} = 120^0$, $BB' = a$, $I$ là trung điểm của $CC'$. Tính cosin của góc giữa hai mp $(ABC)$ và $(AB'I)$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt{\\frac{3}{10}}$."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{\\sqrt{2}}{5}$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{\\sqrt{3}}{2}$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{\\sqrt{2}}{3}$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Ta thấy tam giác ABC là hình chiếu vuông góc của tam giác AB'I lên mặt phẳng (ABC). Gọi $\\varphi$ là góc giữa hai mặt phẳng $(ABC)$ và $(AB'I)$.\nTheo công thức hình chiếu ta có $\\cos \\varphi = \\frac{S_{ABC}}{S_{AB'I}}$.\nTa có $S_{ABC} = \\frac{1}{2}.AB.AC.\\sin 120^0 = \\frac{a^2\\sqrt{3}}{4}$.\n$AI = \\sqrt{AC^2 + CI^2} = \\frac{a\\sqrt{5}}{2}$, $AB' = \\sqrt{AB^2 + BB'^2} = a\\sqrt{2}$, $IB' = \\sqrt{B'C'^2 + IC'^2} = \\frac{a\\sqrt{13}}{2}$.\nTam giác $AB'I$ vuông tại A nên $S_{AB'I} = \\frac{1}{2}.AB'.AI = \\frac{a^2\\sqrt{10}}{4}$.\nVậy $\\cos \\varphi = \\frac{S_{ABC}}{S_{AB'I}} = \\sqrt{\\frac{3}{10}}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758709-luaqq",
+          "questionNumber": 2,
+          "text": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Gọi $K$ là trung điểm của $DD'$. Khoảng cách giữa hai đường thẳng $CK$ và $A'D$ bằng $\\frac{a}{k}$. Giá trị của $k$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "3",
+          "explanation": "![hình lập phương Oxyz](Images/fig_cau_0040_expl_0_96d8c1.png)\n\nChọn $a = 1$ ta có hệ trục tọa độ $Oxyz$ sao cho $D(0;0;0)$, $A'(1;0;1)$, $K\\left(0;0;\\frac{1}{2}\\right)$ và $C(0;1;0)$\nTa có $\\overrightarrow{DA'} = (1;0;1); \\overrightarrow{CK}\\left(0;-1;\\frac{1}{2}\\right)$ và $\\overrightarrow{DK}\\left(0;0;\\frac{1}{2}\\right)$\nTa có $\\left[\\overrightarrow{DA'}, \\overrightarrow{CK}\\right] = \\left(1;-\\frac{1}{2};-1\\right)$, $\\left[\\overrightarrow{DA'}, \\overrightarrow{CK}\\right] \\cdot \\overrightarrow{DK} = -\\frac{1}{2}$\nDo đó $d(DA', CK) = \\frac{\\left|-\\frac{1}{2}\\right|}{\\sqrt{1+\\left(-\\frac{1}{2}\\right)^2+(-1)^2}} = \\frac{1}{3}$. Vậy $d(DA', CK) = \\frac{a}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-241405",
+          "questionNumber": 3,
+          "text": "Ông An muốn xây một bể nước dạng hình hộp chữ nhật có nắp với dung tích 3 mét khối. Đáy bể là một hình chữ nhật có chiều dài gấp đôi chiều rộng. Giá thuê nhân công để xây bể là 500000 đồng cho mỗi mét vuông. Hỏi chi phí thấp nhất ông An cần bỏ ra để xây bể nước là bao nhiêu?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "6490123 đồng."
+            },
+            {
+              "id": "b",
+              "text": "7500000 đồng."
+            },
+            {
+              "id": "c",
+              "text": "6500000 đồng."
+            },
+            {
+              "id": "d",
+              "text": "5151214 đồng."
+            }
+          ],
+          "correctAnswerId": "6490123 đồng.",
+          "explanation": "Gọi $x$ ($x > 0$) là chiều rộng của đáy bể, suy ra chiều dài của đáy bể là $2x$ và gọi $h$ là chiều cao của bể.\nDiện tích xây dựng là diện tích toàn phần của bể $S = 2.2xh + 2.xh + 2.2x.x = 4x^2 + 6xh \\quad (1)$\nTa có $V = 3 = 2x.x.h \\Rightarrow h = \\frac{3}{2x^2} \\quad (2)$.\nThay (2) vào (1), ta được hàm $S(x) = 4x^2 + \\frac{9}{x}$, với $x > 0$\nTa có $S(x) = 4x^2 + \\frac{9}{x} = 4x^2 + \\frac{9}{2x} + \\frac{9}{2x} \\ge 3\\sqrt[3]{4x^2. \\frac{9}{2x} \\cdot \\frac{9}{2x}} = 3\\sqrt[3]{81}$.\nDấu “=” xảy ra khi và chỉ khi $4x^2 = \\frac{9}{2x} \\Leftrightarrow x = \\frac{\\sqrt[3]{9}}{2}$.\nKhi đó chi phí thấp nhất là $3\\sqrt[3]{81} \\times 500000 \\approx 6490123$ (đồng).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-256571",
+          "questionNumber": 4,
+          "text": "Trong buổi sinh hoạt nhóm của lớp, tổ một có 12 học sinh gồm 4 học sinh nữ trong đó có Linh và 8 học sinh nam trong đó có Minh. Chia tổ thành 3 nhóm, mỗi nhóm gồm 4 học sinh và phải có ít nhất 1 học sinh nữ. Tính xác suất để Linh và Minh thuộc cùng một nhóm.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{7}{32}$."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{11}{16}$."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{3}{16}$."
+            },
+            {
+              "id": "d",
+              "text": "$\\frac{5}{16}$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Số phần tử của không gian mẫu là số cách chia 12 học sinh thành 3 nhóm, mỗi nhóm gồm 4 học sinh và mỗi nhóm có ít nhất 1 học sinh nữ.\\n+ Nhóm thứ nhất có 2 học sinh nữ, 2 học sinh nam, có $C_{4}^{2}.C_{8}^{2}$ cách.\\n+ Nhóm thứ hai có 1 học sinh nữ và 3 học sinh nam, có $C_{2}^{1}.C_{6}^{3}$ cách.\\n+ Nhóm thứ ba có 1 học sinh nữ và 3 học sinh nam, có duy nhất 1 cách.\\nVậy số phần tử không gian mẫu là $n(\\Omega) = C_{4}^{2}.C_{8}^{2}.C_{2}^{1}.C_{6}^{3} = 6720$ cách.\\nGọi $A$ là biến cố: \"Linh và Minh thuộc cùng một nhóm\". Ta có các trường hợp sau:\\nTrường hợp 1. Linh và Minh cùng với 1 bạn nam và 1 bạn nữ tạo thành 1 nhóm nên có $C_{3}^{1}.C_{7}^{1}$ cách. Nhóm thứ hai có 3 bạn nam và 1 bạn nữ có $C_{2}^{1}.C_{6}^{3}$ cách. Cuối cùng còn lại 3 bạn nam và 1 bạn nữ nên chỉ có duy nhất 1 cách. Suy ra trường hợp này có $C_{3}^{1}.C_{7}^{1}.C_{2}^{1}.C_{6}^{3}$ cách.\\nTrường hợp 2. Linh và Minh cùng với 2 bạn nam tạo thành 1 nhóm nên có $C_{7}^{2}$ cách. Nhóm thứ hai có 2 bạn nam và 2 bạn nữ nên có $C_{5}^{2}.C_{3}^{2}$ cách. Còn lại 3 bạn nam và 1 bạn nữ nên chỉ có duy nhất 1 cách cho nhóm thứ ba. Suy ra trường hợp này có $C_{5}^{2}.C_{3}^{2}.C_{7}^{2}$ cách.\\nVậy số phần tử của biến cố $A$ là: $n(A) = C_{3}^{1}.C_{7}^{1}.C_{2}^{1}.C_{6}^{3} + C_{5}^{2}.C_{3}^{2}.C_{7}^{2} = 1470$ cách.\\nKhi đó, xác suất để Linh và Minh thuộc cùng một nhóm là $P = \\frac{n(A)}{n(\\Omega)} = \\frac{1470}{6720} = \\frac{7}{32}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-255229",
+          "questionNumber": 5,
+          "text": "Muốn đo chiều cao của một tòa nhà, người ta lấy hai điểm $A, B$ trên mặt đất cách nhau $10 m$ cùng thẳng hàng với chân $C$ của tòa nhà để đặt hai giác kế. Chân của hai giác kế có cùng chiều cao là $1\\text{ m}$. Gọi $D$ là đỉnh tòa nhà và hai điểm $A_1, B_1$ cùng thẳng hàng với $C_1$ thuộc đường cao $CD$ của tòa nhà. Người ta đo được $\\widehat{DA_1C_1} = 48^\\circ$, $\\widehat{DB_1C_1} = 36^\\circ$. Tính chiều cao $CD$ của tòa nhà.\n\n![hình minh họa thực tế](Images/fig_cau_0006_stem_0_b83eb9.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$CD \\approx 25,77\\text{ m}."
+            },
+            {
+              "id": "b",
+              "text": "$CD \\approx 23,08\\text{ m}."
+            },
+            {
+              "id": "c",
+              "text": "$CD \\approx 24,84\\text{ m}."
+            },
+            {
+              "id": "d",
+              "text": "$CD \\approx 22,01\\text{ m}."
+            }
+          ],
+          "correctAnswerId": "d",
+          "explanation": "Xét $\\Delta DA_1B_1$ có $\\widehat{DA_1C_1}$ là góc ngoài $\\Rightarrow \\widehat{DB_1A_1} + \\widehat{A_1DB_1} = \\widehat{DA_1C_1} \\Leftrightarrow \\widehat{A_1DB_1} = 48^\\circ - 36^\\circ = 12^\\circ$.\nÁp dụng định lí sin cho $\\Delta A_1DB_1$, ta có:\n$\\frac{A_1D}{\\sin \\widehat{DB_1A_1}} = \\frac{A_1B_1}{\\sin \\widehat{A_1DB_1}} \\Leftrightarrow A_1D = \\frac{A_1B_1 \\sin \\widehat{DB_1A_1}}{\\sin \\widehat{A_1DB_1}} = \\frac{10. \\sin 36^\\circ}{\\sin 12^\\circ} \\approx 28,27\\text{ (m)}$.\nXét $\\Delta DA_1C_1$ vuông tại $C_1$ có:\n$\\frac{DC_1}{DA_1} = \\sin \\widehat{DA_1C_1} \\Leftrightarrow DC_1 = DA_1 \\sin \\widehat{DA_1C_1} \\approx 28,27. \\sin 48^\\circ \\approx 21,01\\text{ (m)}$.\nTa có: $CD = CC_1 + DC_1 \\approx 1 + 21,01 = 22,01\\text{ (m)}$.\nVậy chiều cao của tòa nhà là $CD \\approx 22,01\\text{ m}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-257638",
+          "questionNumber": 6,
+          "text": "Trong một đám cưới, cô dâu và chú rể mời gia đình nội ngoại hai bên chụp ảnh kỉ niệm. Biết rằng cô dâu và chú rể luôn đứng cạnh nhau và đứng ở giữa, gia đình bên nội có 7 người luôn đứng thành nhóm, gia đình bên ngoại có 8 người luôn đứng thành nhóm. Hỏi thợ chụp ảnh có bao nhiêu cách sắp xếp mọi người để chụp ảnh?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "3!2!3!4! cách."
+            },
+            {
+              "id": "b",
+              "text": "2.2!7!8! cách."
+            },
+            {
+              "id": "c",
+              "text": "3!4! cách."
+            },
+            {
+              "id": "d",
+              "text": "1!2!3!4! cách."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Ta coi cô dâu chú rể là một nhóm, gia đình bên nội là một nhóm, gia đình bên ngoại là một nhóm. Chọn vị trí sắp xếp nhóm có 2 cách (do cô dâu và chú rể luôn đứng giữa).\nTrong một nhóm thì:\n+ Số cách sắp xếp cô dâu và chú rể là 2!.\n+ Số cách sắp xếp gia đình bên nội là 7!.\n+ Sô cách sắp xếp gia đình bên ngoại là 8!.\nVậy số cách sắp xếp mọi người để chụp ảnh là: 2.2!7!8! (cách).",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-272952",
+          "questionNumber": 7,
+          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](Images/fig_cau_0048_stem_0_005e0a.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "Điện áp từ 110 kV trở lên."
+            },
+            {
+              "id": "b",
+              "text": "Điện áp từ 6 kV đến dưới 22 kV."
+            },
+            {
+              "id": "c",
+              "text": "Điện áp từ 22 kV đến dưới 110 kV."
+            },
+            {
+              "id": "d",
+              "text": "Điện áp dưới 6 kV."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "Bảng số liệu:\n\n| | Giờ bình thường | Giờ thấp điểm | Giờ cao điểm | Bình quân giá bán lẻ 1 kWh |\n|---|---|---|---|---|\n| Điện áp từ 110 kV trở lên | 1649 | 1044 | 2973 | 1888,67 |\n| Điện áp từ 22 kV đến dưới 110 kV | 1669 | 1084 | 3093 | 1948,67 |\n| Điện áp từ 6 kV đến dưới 22 kV | 1729 | 1124 | 3194 | 2015,67 |\n| Điện áp dưới 6 kV | 1809 | 1184 | 3314 | 2102,33 |\n\nVậy bình quân giá bán lẻ điện của 1 kWh của điện áp từ 110 kV trở lên là thấp nhất.",
+          "contextId": "ctx_grp_De_0010_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-292144",
+          "questionNumber": 8,
+          "text": "Trong tháng 2/2024, sản lượng tiêu thụ điện của một công ty thép X là 35 428 kWh với mức điện áp là 22kV. Trong đó, điện năng tiêu thụ trong giờ bình thường đạt 85% và trong giờ cao điểm đạt 15%. Tiền điện trong tháng 2/2024 công ty thép X cần trả là bao nhiêu triệu đồng? (Kết quả làm tròn đến hàng phần nghìn)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "66, 700."
+            },
+            {
+              "id": "b",
+              "text": "50, 260."
+            },
+            {
+              "id": "c",
+              "text": "6670, 000."
+            },
+            {
+              "id": "d",
+              "text": "66, 697."
+            }
+          ],
+          "correctAnswerId": "d",
+          "explanation": "Số tiền điện tiêu thụ trong giờ bình thường của công ty thép là:\n85%.35428.1669 = 50 259 932, 2 (đồng)\nSố tiền điện tiêu thụ trong giờ cao điểm của công ty thép là:\n15%.35428.3093 = 16 436 820, 6 (đồng)\nTiền điện trong tháng 2/2024, công ty thép X cần trả là:\n50 259 932, 2 + 16 436 820, 6 = 66 696752, 8 (đồng) ≈ 66, 697 (triệu đồng)",
+          "contextId": "ctx_grp_De_0010_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-292145",
+          "questionNumber": 9,
+          "text": "Trong tháng 2/2024, một khu công nghiệp Y tiêu thụ một lượng điện có mức điện áp 10kV. Biết rằng, khu công nghiệp chỉ sản xuất trong giờ bình thường và giờ cao điểm; trong khung giờ cao điểm, sản lượng tiêu thụ điện của khu công nghiệp đạt 15 324 kWh, chiếm 29,1% lượng điện tiêu thụ trong tháng. Để tiết kiệm khoảng 10% tiền điện trong tháng thì sản lượng tiêu thụ điện của khu công nghiệp trong giờ bình thường tăng bao nhiêu phần trăm so với lượng điện tiêu thụ ứng trước đó? Giả sử lượng điện năng tiêu thụ trong tháng của khu công nghiệp không đổi.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "20, 69%."
+            },
+            {
+              "id": "b",
+              "text": "9, 94%."
+            },
+            {
+              "id": "c",
+              "text": "20, 75%."
+            },
+            {
+              "id": "d",
+              "text": "17, 14%."
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "Tổng sản lượng tiêu thụ điện của khu công nghiệp là:\n15324 : 29, 1% = 52659, 79381 (kWh)\nSản lượng tiêu thụ điện của khu công nghiệp trong giờ bình thường là:\n52659, 79381 - 15324 = 37335, 79381 (kWh)\n\n| | Giờ bình thường | Giờ cao điểm |\n|---|---|---|\n| Tiền điện cần trả (đồng) | 1729 . 37335, 79381 = 64553587, 51 | 3194 . 15324 = 48944856 |\n| TỔNG | 113 498 443, 5 | |\n\nKhi tiết kiệm khoảng 10% tiền điện trong tháng thì tiền điện cần trả là:\n113 498 443, 5 (100% - 10%) = 102 148 599, 2 (đồng)\nGọi sản lượng tiêu thụ điện trong tháng của khu công nghiệp trong giờ bình thường là x (kWh) (0 < x < 52659, 79381).\n⇒ Sản lượng tiêu thụ điện trong tháng của khu công nghiệp trong giờ cao điểm là 52659, 79381 - x.\nTheo bài ra ta có:\n1729x + 3194 (52659, 79381 - x) = 102 148 599, 2 ⇔ x = 45083, 1278\nVậy sản lượng tiêu thụ điện của khu công nghiệp trong giờ bình thường tăng $\\frac{45083, 1278 - 37335, 79381}{37335, 79381} . 100\\% \\approx 20, 75$ so với lượng điện tiêu thụ tương ứng trước đó.",
+          "contextId": "ctx_grp_De_0010_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-1789742758709-4268q",
+          "questionNumber": 10,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y = \\frac{1}{3}x^3 - (2m + 1)x^2 - mx - 4$ luôn đồng biến với mọi $x$ thuộc $\\mathbb{R}$?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "1",
+          "explanation": "Giải thích\n$y' = x^2 - 2(2m + 1) - m$\nHàm số luôn đồng biến với mọi $x$ thuộc $\\mathbb{R}$\n$\\Leftrightarrow y' \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = (2m + 1)^2 + m \\le 0 \\Leftrightarrow 4m^2 + 5m + 1 \\le 0 \\Leftrightarrow -1 \\le m \\le -\\frac{1}{4}$.\nVậy có 1 giá trị nguyên của $m$ thỏa mãn.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-239469",
+          "questionNumber": 11,
+          "text": "Phương trình $\\frac{\\sin^4 2x + \\cos^4 2x}{\\tan\\left(\\frac{\\pi}{4}-x\\right)\\tan\\left(\\frac{\\pi}{4}+x\\right)} = \\cos^4 x$ có số điểm biểu diễn nghiệm trên đường tròn lượng giác là.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "2"
+            },
+            {
+              "id": "b",
+              "text": "4"
+            },
+            {
+              "id": "c",
+              "text": "6"
+            },
+            {
+              "id": "d",
+              "text": "8"
+            }
+          ],
+          "correctAnswerId": "6",
+          "explanation": "Điều kiện $x \\neq \\frac{\\pi}{4} + k\\frac{\\pi}{2}$\n$\\frac{\\sin^4 2x + \\cos^4 2x}{\\tan\\left(\\frac{\\pi}{4}-x\\right)\\tan\\left(\\frac{\\pi}{4}+x\\right)} = \\cos^4 x$\n$\\Leftrightarrow \\sin^4 2x + \\cos^4 2x = \\cos^4 x \\tan\\left(\\frac{\\pi}{4}-x\\right)\\tan\\left(\\frac{\\pi}{4}+x\\right)$\n$\\Leftrightarrow \\sin^4 2x + \\cos^4 2x = \\cos^4 x$\n$\\Leftrightarrow \\left(1 - \\cos^2 2x\\right)^2 + \\cos^4 2x = \\left(\\frac{\\cos 2x+1}{2}\\right)^2$\nĐặt $t = \\cos 2x \\left(t \\neq \\pm \\frac{1}{\\sqrt{2}}; -1 \\le t \\le 1\\right)$. Phương trình trở thành:\n$\\left(1 - t^2\\right)^2 + t^4 = \\left(\\frac{t+1}{2}\\right)^2 \\Leftrightarrow 8t^4 - 9t^2 - 2t + 3 = 0$\n$\\Leftrightarrow \\begin{cases} t = 1 \\\\ 8t^3 + 8t^2 - t - 3 = 0 \\, (*) \\end{cases}$\nVới $t = 1 \\Rightarrow \\cos 2x = 1 \\Leftrightarrow x = k\\pi$\nPT $(*)$ có nghiệm duy nhất $t = t_0$ thỏa mãn điều kiện\n$\\Rightarrow \\cos 2x = t_0 \\Leftrightarrow \\cos 2x = \\cos \\alpha \\Leftrightarrow x = \\pm \\frac{\\alpha}{2} + k\\pi$\nVậy có 6 điểm biểu diễn nghiệm trên đường tròn lượng giác",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-253707",
+          "questionNumber": 12,
+          "text": "Miền biểu diễn nghiệm của hệ bất phương trình $\\left\\{\\begin{array}{l}2x - y \\ge -8\\\\x + 2y \\le 6\\\\x - 2y \\le -4\\end{array}\\right.$ là một miền đa giác. Tính chu vi $P$ và diện tích $S$ của đa giác đó.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$P = 6\\sqrt{5}; S = \\frac{15}{2}$."
+            },
+            {
+              "id": "b",
+              "text": "$P = 3; S = \\frac{3\\sqrt{5}}{2}$."
+            },
+            {
+              "id": "c",
+              "text": "$P = \\frac{3\\sqrt{5}}{2}; S = 3$."
+            },
+            {
+              "id": "d",
+              "text": "$P = \\frac{15}{2}; S = 6\\sqrt{5}$."
+            }
+          ],
+          "correctAnswerId": "a",
+          "explanation": "![đồ thị miền nghiệm](Images/fig_cau_0023_expl_0_ea44b1.png)\n\nMiền nghiệm của hệ là miền tam giác $ABC$ (kể cả các cạnh) với $A(-4; 0), B(-2; 4), C\\left(1; \\frac{5}{2}\\right)$.\n\nTa có: $AB = \\sqrt{(-4 - (-2))^2 + (0 - 4)^2} = 2\\sqrt{5}$; $BC = \\sqrt{(-2 - 1)^2 + \\left(4 - \\frac{5}{2}\\right)^2} = \\frac{3\\sqrt{5}}{2}$;\n\n$AC = \\sqrt{(-4 - 1)^2 + \\left(0 - \\frac{5}{2}\\right)^2} = \\frac{5\\sqrt{5}}{2}$.\n\nXét tam giác $ABC$ có: $AB^2 + BC^2 = (2\\sqrt{5})^2 + \\left(\\frac{3\\sqrt{5}}{2}\\right)^2 = \\frac{125}{4} = \\left(\\frac{5\\sqrt{5}}{2}\\right)^2 = AC^2$.\n\nSuy ra $\\Delta ABC$ vuông tại $B$.\n\nVậy $P = AB + BC + AC = 2\\sqrt{5} + \\frac{3\\sqrt{5}}{2} + \\frac{5\\sqrt{5}}{2} = 6\\sqrt{5}$; $S = \\frac{1}{2}AB.BC = \\frac{1}{2}.2\\sqrt{5}.\\frac{3\\sqrt{5}}{2} = \\frac{15}{2}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-386361",
+          "questionNumber": 13,
+          "text": "Trong không gian $Oxyz$, cho các điểm $A(1; -1; 2)$, $B(-1; 1; 1)$, $C(-3; -3; 4)$, $D\\left(1; \\frac{1}{2}; 1\\right)$. Điểm $M$ thay đổi trên mặt phẳng $(Oxy)$. Khi biểu thức $T = -3\\left(\\frac{MA}{MD}\\right)^2 - 2\\left(\\frac{MB}{MD}\\right)^2 + \\left(\\frac{MC}{MD}\\right)^2$ đạt giá trị lớn nhất thì hoành độ của điểm $M$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "1",
+          "explanation": "Giải thích\\nGiả sử $M(x; y; 0)$. Ta có: $MA^2 = (x - 1)^2 + (y + 1)^2 + 4$, $MB^2 = (x + 1)^2 + (y - 1)^2 + 1$,\\n$MC^2 = (x + 3)^2 + (y + 3)^2 + 16$, $MD^2 = (x - 1)^2 + \\left(y - \\frac{1}{2}\\right)^2 + 1$.\\n$T = \\frac{-3MA^2 - 2MB^2 + MC^2}{MD^2} = \\frac{-4x^2 + 8x - 4y^2 + 4y + 10}{(x - 1)^2 + \\left(y - \\frac{1}{2}\\right)^2 + 1}$\\n$= -4 - \\frac{(x - 1)^2 + \\left(y - \\frac{1}{2}\\right)^2 + 1 - \\frac{19}{4}}{(x - 1)^2 + \\left(y - \\frac{1}{2}\\right)^2 + 1} = -4.1 + \\frac{19}{(x - 1)^2 + \\left(y - \\frac{1}{2}\\right)^2 + 1} \\le -4 + 19 = 15$.\\nDấu bằng xảy ra khi và chỉ khi $\\begin{cases} x = 1 \\\\ y = \\frac{1}{2} \\end{cases} \\Rightarrow M\\left(1; \\frac{1}{2}; 0\\right)$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-240057",
+          "questionNumber": 14,
+          "text": "Cho hàm số $f(x), g(x)$ có đồ thị như hình vẽ. Đặt $h(x)=\\frac{f(x)}{g(x)}$. Tính $h^{\\prime}(2)$ (đạo hàm của hàm số $h(x)$ tại $x=2$).",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "$h^{\\prime}(2)=\\frac{4}{49}$."
+            },
+            {
+              "id": "b",
+              "text": "$h^{\\prime}(2)=-\\frac{4}{49}$."
+            },
+            {
+              "id": "c",
+              "text": "$h^{\\prime}(2)=\\frac{2}{7}$."
+            },
+            {
+              "id": "d",
+              "text": "$h^{\\prime}(2)=-\\frac{2}{7}$."
+            }
+          ],
+          "correctAnswerId": "b",
+          "explanation": "Đáp án\n$h^{\\prime}(2)=-\\frac{4}{49}$.\nGiải thích\nXét $x \\in(-\\infty ; 4)$, ta có:\nĐồ thị $y=g(x)$ là đường thẳng nên $g(x)$ có dạng $g(x)=a x+b$ và đồ thị $y=g(x)$ đi qua hai điểm $(0 ; 3)$ và $(2 ; 7)$ nên $g(x)=2 x+3$.\nĐồ thị $y=f(x)$ là Parabol nên $f(x)$ có dạng $f(x)=c x^{2}+d x+e$ và đồ thị $y=f(x)$ đi qua điểm $(0 ; 6)$ và có đỉnh là $(2 ; 2)$ nên $f(x)=x^{2}-4 x+6$.\nSuy ra $h(x)=\\frac{f(x)}{g(x)}=\\frac{x^{2}-4 x+6}{2 x+3}$ khi $x \\in(-\\infty ; 4)$,\nTa có $h^{\\prime}(x)=\\frac{(2 x-4)(2 x+3)-2\\left(x^{2}-4 x+6\\right)}{(2 x+3)^{2}}$ mà $2 \\in(-\\infty ; 4)$ nên $h^{\\prime}(2)=-\\frac{4}{49}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-ocr-quan-212895",
+          "questionNumber": 15,
+          "text": "Biểu đồ bên dưới thể hiện tỷ lệ phần trăm chi phí trong một năm của một công ty.\n\nNếu chi phí cho Lãi vay là 280 triệu đồng thì tổng chi phí cho Quảng cáo, Thuế và Nghiên cứu là bao nhiêu triệu đồng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "700."
+            },
+            {
+              "id": "b",
+              "text": "540."
+            },
+            {
+              "id": "c",
+              "text": "480."
+            },
+            {
+              "id": "d",
+              "text": "300."
+            }
+          ],
+          "correctAnswerId": "c",
+          "explanation": "Chi phí Quảng cáo là 280 triệu đồng.\nBên cạnh đó, chi phí Lãi vay chiếm $17,5$ tổng chi phí.\n$\\Rightarrow 1$ tương đương $\\frac{280}{17,5} = 16$ (triệu đồng).\nTổng chi phí cho Quảng cáo, Thuế, Nghiên cứu là $16.(15 + 10 + 5) = 16.30 = 480$ (triệu đồng).",
+          "subject": "Toán học"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0010_q48_q50",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50\nBiểu đồ dưới đây cho biết biểu giá bán lẻ điện cho các ngành sản xuất (theo QĐ 2941-BCT ngày 8/11/2023)**\n\nĐơn vị: đồng/kWh\n\n(Nguồn số liệu: https://www.evn.com.vn)"
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-09-20T05:52:04.778Z"
+}

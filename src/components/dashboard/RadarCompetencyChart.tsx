@@ -15,6 +15,7 @@ import Link from "next/link";
 
 interface RadarCompetencyChartProps {
   attempts: ExamAttempt[];
+  selectedTrack?: "english" | "natural-sci" | "social-sci";
 }
 
 interface CompetencyAxis {
@@ -25,7 +26,7 @@ interface CompetencyAxis {
   totalCorrect: number;
 }
 
-export function RadarCompetencyChart({ attempts }: RadarCompetencyChartProps) {
+export function RadarCompetencyChart({ attempts, selectedTrack = "english" }: RadarCompetencyChartProps) {
   // Aggregate stats across all attempts
   const axesData: CompetencyAxis[] = useMemo(() => {
     const map: Record<string, { name: string; correct: number; total: number }> = {
@@ -78,10 +79,20 @@ export function RadarCompetencyChart({ attempts }: RadarCompetencyChartProps) {
     });
   }, [attempts]);
 
-  // Find weakest and strongest area
-  const sortedAxes = [...axesData].sort((a, b) => a.accuracy - b.accuracy);
-  const weakest = sortedAxes[0];
-  const strongest = sortedAxes[sortedAxes.length - 1];
+  // Filter relevant axes for student's chosen track
+  const relevantAxes = useMemo(() => {
+    return axesData.filter(axis => {
+      if (axis.key === "quant" || axis.key === "qual") return true;
+      if (selectedTrack === "english") return axis.key === "eng";
+      if (selectedTrack === "natural-sci") return axis.key === "nat_sci";
+      return axis.key === "soc_sci";
+    });
+  }, [axesData, selectedTrack]);
+
+  // Find weakest and strongest area within selected track
+  const sortedAxes = [...relevantAxes].sort((a, b) => a.accuracy - b.accuracy);
+  const weakest = sortedAxes[0] || axesData[0];
+  const strongest = sortedAxes[sortedAxes.length - 1] || axesData[1];
 
   // SVG Geometry Calculation for 5-Axis Radar Chart
   const size = 320;
@@ -265,23 +276,46 @@ export function RadarCompetencyChart({ attempts }: RadarCompetencyChartProps) {
               Chi tiết từng phân môn:
             </div>
             <div className="space-y-1.5">
-              {axesData.map(axis => (
-                <div key={axis.key} className="flex items-center justify-between text-xs p-2 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="font-semibold text-slate-700">{axis.name}</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-blue-700">{axis.accuracy}%</span>
-                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${
-                      axis.accuracy >= 75
-                        ? "bg-emerald-100 text-emerald-800"
-                        : axis.accuracy >= 50
-                        ? "bg-blue-100 text-blue-800"
-                        : "bg-rose-100 text-rose-800"
-                    }`}>
-                      {axis.accuracy >= 75 ? "Vững" : axis.accuracy >= 50 ? "Khá" : "Cần ôn"}
-                    </span>
+              {axesData.map(axis => {
+                const isActive = 
+                  axis.key === "quant" || 
+                  axis.key === "qual" || 
+                  (selectedTrack === "english" && axis.key === "eng") ||
+                  (selectedTrack === "natural-sci" && axis.key === "nat_sci") ||
+                  (selectedTrack === "social-sci" && axis.key === "soc_sci");
+
+                return (
+                  <div 
+                    key={axis.key} 
+                    className={`flex items-center justify-between text-xs p-2.5 rounded-xl border transition-all ${
+                      isActive 
+                        ? "bg-blue-50/60 border-blue-200/80 shadow-2xs" 
+                        : "bg-slate-50/50 border-slate-100 opacity-60"
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-semibold text-slate-800">{axis.name}</span>
+                      {isActive ? (
+                        <span className="text-[10px] font-bold text-blue-600 bg-blue-100/70 px-1.5 py-0.2 rounded">Tổ hợp thi</span>
+                      ) : (
+                        <span className="text-[10px] text-slate-400 font-normal">Không tính</span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono font-bold text-blue-700">{axis.accuracy}%</span>
+                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${
+                        axis.accuracy >= 75
+                          ? "bg-emerald-100 text-emerald-800"
+                          : axis.accuracy >= 50
+                          ? "bg-blue-100 text-blue-800"
+                          : "bg-rose-100 text-rose-800"
+                      }`}>
+                        {axis.accuracy >= 75 ? "Vững" : axis.accuracy >= 50 ? "Khá" : "Cần ôn"}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

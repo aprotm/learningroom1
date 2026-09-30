@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 370" width="100%" height="100%">
+  <defs>
+    <style>
+      .axis-sym { font-family: 'Cambria Math', 'KaTeX_Math', 'Times New Roman', serif; font-size: 15px; font-style: italic; fill: #475569; }
+      .tick-sym { font-family: 'Cambria Math', 'KaTeX_Math', 'Times New Roman', serif; font-size: 13px; fill: #475569; }
+      .side-head { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; }
+      .tag-warn { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; font-weight: 800; fill: #b91c1c; }
+      .tag-good { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; font-weight: 800; fill: #047857; }
+      .fold-arrow-txt { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 800; fill: #7c3aed; }
+    </style>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- Left Card: f goc -->
+  <g transform="translate(20, 20)">
+    <rect x="0" y="0" width="370" height="325" rx="16" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="24" y="32" class="side-head" fill="#1e293b">1. Đồ thị f(t) gốc (chưa gấp)</text>
+
+    <!-- Axes: Origin (150, 180) -->
+    <g transform="translate(10, 20)">
+      <line x1="30" y1="160" x2="310" y2="160" stroke="#64748b" stroke-width="1.2"/>
+      <text x="318" y="164" class="axis-sym">t</text>
+      <line x1="150" y1="240" x2="150" y2="25" stroke="#64748b" stroke-width="1.2"/>
+      <text x="150" y="16" text-anchor="middle" class="axis-sym">f(t)</text>
+      <text x="138" y="174" class="tick-sym">O</text>
+
+      <!-- Curve f(t) = (t-1)^2 - 1, vertex (1, -1) -> (200, 210) -->
+      <path d="M 70 85 Q 150 250, 200 210 Q 250 170, 290 85" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+      <circle cx="200" cy="210" r="4.5" fill="#2563eb"/>
+      <line x1="200" y1="160" x2="200" y2="210" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <line x1="150" y1="210" x2="200" y2="210" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <text x="200" y="152" text-anchor="middle" class="tick-sym">1</text>
+      <text x="138" y="214" text-anchor="end" class="tick-sym">-1</text>
+      <text x="280" y="100" class="axis-sym" fill="#2563eb">y = f(t)</text>
+    </g>
+
+    <!-- Warning Bottom Tag -->
+    <rect x="20" y="275" width="330" height="32" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="185" y="296" text-anchor="middle" class="tag-warn">⚠️ Đếm bằng mốc này → Thiếu 2 cực trị!</text>
+  </g>
+
+  <!-- Center Arrow -->
+  <g transform="translate(400, 150)">
+    <path d="M 0 0 L 115 0" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr-purple)"/>
+    <text x="60" y="-12" text-anchor="middle" class="fold-arrow-txt">Gấp qua Oy</text>
+    <text x="60" y="24" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#6d28d9">F(t) = f(|t|)</text>
+  </g>
+
+  <!-- Right Card: F da gap (dang chu W) -->
+  <g transform="translate(535, 20)">
+    <rect x="0" y="0" width="385" height="325" rx="16" fill="#f8fafc" stroke="#c084fc" stroke-width="1.8"/>
+    <text x="24" y="32" class="side-head" fill="#6d28d9">2. Đồ thị F(t) = f(|t|) đã gấp</text>
+
+    <!-- Axes: Origin (192, 180) -->
+    <g transform="translate(10, 20)">
+      <line x1="30" y1="160" x2="340" y2="160" stroke="#64748b" stroke-width="1.2"/>
+      <text x="348" y="164" class="axis-sym">t</text>
+      <line x1="185" y1="240" x2="185" y2="25" stroke="#64748b" stroke-width="1.2"/>
+      <text x="185" y="16" text-anchor="middle" class="axis-sym">F(t)</text>
+      <text x="173" y="174" class="tick-sym">O</text>
+
+      <!-- W Curve: Vertices at (-1, -1) -> (135, 210), (0, 0) -> (185, 160), (1, -1) -> (235, 210) -->
+      <path d="M 75 85 Q 105 180, 135 210 Q 165 240, 185 160 Q 205 240, 235 210 Q 265 180, 295 85" fill="none" stroke="#7c3aed" stroke-width="2.6"/>
+
+      <!-- 3 Extrema Dots -->
+      <circle cx="135" cy="210" r="4.5" fill="#7c3aed"/>
+      <circle cx="185" cy="160" r="4.5" fill="#ea580c"/>
+      <circle cx="235" cy="210" r="4.5" fill="#7c3aed"/>
+
+      <line x1="135" y1="160" x2="135" y2="210" stroke="#c084fc" stroke-dasharray="3 3"/>
+      <line x1="235" y1="160" x2="235" y2="210" stroke="#c084fc" stroke-dasharray="3 3"/>
+      <text x="135" y="152" text-anchor="middle" class="tick-sym" fill="#7c3aed">-1</text>
+      <text x="235" y="152" text-anchor="middle" class="tick-sym" fill="#7c3aed">1</text>
+      <text x="185" y="148" text-anchor="middle" class="tick-sym" font-weight="bold" fill="#ea580c">0</text>
+      <text x="295" y="100" class="axis-sym" fill="#7c3aed">Dáng W</text>
+    </g>
+
+    <!-- Success Bottom Tag -->
+    <rect x="20" y="275" width="345" height="32" rx="8" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1"/>
+    <text x="192" y="296" text-anchor="middle" class="tag-good">✓ Đủ 3 mốc: t = -1, t = 0, t = 1 → Ra 5 cực trị!</text>
+  </g>
+</svg>

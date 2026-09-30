@@ -91,33 +91,57 @@
    Bảo tồn font metrics KaTeX, ẩn MathML triệt để chống vẽ đè,
    giữ containment và bảo đảm tính tương thích với Tailwind v4.
    ========================================================================== */
+/* ==========================================================================
+   TỐI ƯU HIỂN THỊ CÔNG THỨC TOÁN KATEX
+   Sử dụng toàn bộ layout engine nguyên bản của KaTeX (katex.min.css),
+   chỉ bổ sung:
+   - Màu chữ cho chế độ tối (dark mode)
+   - Chống tràn màn hình cho công thức display dài
+   - Đảm bảo MathML ẩn hoàn toàn (tránh native MathML render đè)
+   - Khoảng cách dòng thoáng cho văn bản chứa công thức
+   ========================================================================== */
+/* ==========================================================================
+   TIÊU CHUẨN TOÁN HỌC CHUẨN (UNIFIED MATHEMATICAL TYPESETTING STANDARD)
+   - Tỷ lệ kích thước cân đối hài hòa với font chữ tiếng Việt (1.15em).
+   - Bảo tồn 100% engine font metrics nguyên bản của Donald Knuth / KaTeX:
+     Không can thiệp thủ công vào .msupsub, .vlist, .mtight làm lệch tọa độ số mũ / chỉ số dưới.
+   - Ẩn triệt để MathML thô chống vẽ đè trên trình duyệt Chromium hiện đại.
+   ========================================================================== */
 .katex {
-  font-size: 1.25em;
+  font-size: 1.12em;
+  line-height: normal;
   color: #0f172a;
+  white-space: normal;
   text-indent: 0;
-  text-rendering: geometricPrecision;
-  -webkit-font-smoothing: subpixel-antialiased;
-  -moz-osx-font-smoothing: auto;
-  direction: ltr;
+  text-rendering: optimizeLegibility;
 }
 
-/* Đảm bảo glyph toán học có độ sắc nét, ink-density rõ ràng trên màn hình Windows / LCD */
-.katex .mord,
-.katex .mop,
-.katex .mrel,
-.katex .mbin,
-.katex .mopen,
-.katex .mclose,
-.katex .mpunct,
-.katex .accent {
-  -webkit-text-stroke: 0.15px currentColor;
+.katex, .katex * {
+  box-sizing: content-box;
 }
 
-/* Làm đậm rõ đường gạch phân số và căn thức, tránh bị mờ nhạt */
-.katex .mfrac .frac-line,
-.katex .katex-overline .overline-line,
+/* Khắc phục triệt để Tailwind v4 Preflight đè border-color: var(--border) */
+.katex .hline,
+.katex .katex-hline {
+  border-bottom-color: #0f172a !important;
+}
+.dark .katex .hline,
+.dark .katex .katex-hline {
+  border-bottom-color: #f8fafc !important;
+}
+
+.katex .vertical-separator {
+  border-right-color: #0f172a !important;
+}
+.dark .katex .vertical-separator {
+  border-right-color: #f8fafc !important;
+}
+
+.katex .frac-line,
+.katex .rule,
+.katex .katex-rule,
 .katex .sqrt-line {
-  min-height: 1.25px !important;
+  border-color: currentColor !important;
 }
 
 .dark .katex {
@@ -126,68 +150,21 @@
 
 /* Đảm bảo MathML luôn được ẩn hoàn toàn để tránh native MathML render đè lên KaTeX HTML */
 .katex .katex-mathml {
-  position: absolute !important; /* TODO: remove after reset refactor */
-  clip: rect(1px, 1px, 1px, 1px) !important; /* TODO: remove after reset refactor */
-  clip-path: inset(50%) !important; /* TODO: remove after reset refactor */
-  padding: 0 !important; /* TODO: remove after reset refactor */
-  border: 0 !important; /* TODO: remove after reset refactor */
-  height: 1px !important; /* TODO: remove after reset refactor */
-  width: 1px !important; /* TODO: remove after reset refactor */
-  overflow: hidden !important; /* TODO: remove after reset refactor */
-}
-
-/* KaTeX v0.16.x layout elements */
-.katex .strut {
-  display: inline-block;
-}
-
-.katex .vlist-t {
-  display: inline-table;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
-
-.katex .vlist-r {
-  display: table-row;
-}
-
-.katex .vlist {
-  display: table-cell;
-  vertical-align: bottom;
-  position: relative;
-}
-
-.katex .vlist > span {
-  display: block;
-  height: 0;
-  position: relative;
-}
-
-.katex .vlist > span > span {
-  display: inline-block;
-}
-
-.katex .vlist > span > .pstrut {
-  overflow: hidden;
-  width: 0;
-  display: inline-block;
-}
-
-.katex .mfrac .frac-line {
-  display: inline-block;
-  width: 100%;
-  border-bottom-style: solid;
-  min-height: 1px;
-}
-
-.katex .msupsub {
-  text-align: left;
+  display: none !important;
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  clip-path: inset(50%) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  height: 1px !important;
+  width: 1px !important;
+  overflow: hidden !important;
 }
 
 /* Containment và scroll ngang cho công thức dài, chống tràn màn hình */
 .katex-display {
   display: block;
-  margin: 0.75rem 0;
+  margin: 0.75rem 0 !important;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
@@ -207,13 +184,18 @@
   margin-bottom: 0.6em;
 }
 
+/* Cấm faux-bolding / synthetic bolding trên font KaTeX_Math-Italic (chỉ có weight 400) */
 .prose .katex {
-  font-weight: normal;
+  font-weight: 400 !important;
+  color: #0f172a;
+}
+.dark .prose .katex {
+  color: #f8fafc;
 }
 
-/* Đảm bảo khoảng cách dòng thoáng, tránh va chạm các chỉ số mũ / tích phân */
+/* Đảm bảo khoảng cách dòng thoáng, tránh va chạm các chỉ số mũ / tích phân / phân số */
 .prose {
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 /* Loại bỏ margin thừa của thẻ p trong ReactMarkdown để ô đáp án không bị kéo giãn */
@@ -302,4 +284,114 @@
 .animate-pulse-subtle {
   animation: pulse-subtle 2.5s infinite ease-in-out;
 }
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes orbit-spin-1 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-counter-1 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes orbit-spin-2 {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes orbit-counter-2 {
+  from { transform: rotate(-360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes orbit-spin-3 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-counter-3 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes laser-dash {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -320; }
+}
+
+@keyframes pulse-core {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 16px rgba(37, 99, 235, 0.45));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 28px rgba(245, 158, 11, 0.65));
+  }
+}
+
+@keyframes conic-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-orbit-1 {
+  animation: orbit-spin-1 2.8s linear infinite;
+}
+
+.animate-counter-1 {
+  animation: orbit-counter-1 2.8s linear infinite;
+}
+
+.animate-orbit-2 {
+  animation: orbit-spin-2 3.4s linear infinite;
+}
+
+.animate-counter-2 {
+  animation: orbit-counter-2 3.4s linear infinite;
+}
+
+.animate-orbit-3 {
+  animation: orbit-spin-3 4.0s linear infinite;
+}
+
+.animate-counter-3 {
+  animation: orbit-counter-3 4.0s linear infinite;
+}
+
+.animate-core-pulse {
+  animation: pulse-core 2.4s ease-in-out infinite;
+}
+
+.animate-conic-spin {
+  animation: conic-spin 6s linear infinite;
+}
+
+.laser-line-1 {
+  stroke-dasharray: 60 100;
+  animation: laser-dash 2.4s linear infinite;
+}
+
+.laser-line-2 {
+  stroke-dasharray: 45 90;
+  animation: laser-dash 3.0s linear infinite reverse;
+}
+
+.laser-line-3 {
+  stroke-dasharray: 50 110;
+  animation: laser-dash 3.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-1, .animate-orbit-2, .animate-orbit-3 {
+    animation-duration: 8s !important;
+  }
+}
+
 
