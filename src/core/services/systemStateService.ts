@@ -136,7 +136,7 @@ export class SystemStateService {
       actorEmail: actor.email,
       actorRole: actor.role,
       action: "BREAK_GLASS_ALL_SESSIONS_REVOKED",
-      targetType: "security",
+      targetType: "break_glass",
       targetId: "jwt_sessions",
       reason: reason || "Thu hồi tất cả phiên đăng nhập hệ thống",
       ipAddress: actor.ipAddress,
