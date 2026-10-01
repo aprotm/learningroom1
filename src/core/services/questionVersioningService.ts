@@ -6,7 +6,12 @@
 
 import fs from "fs";
 import path from "path";
-import { QuestionVersionRecord, AttemptQuestionSnapshot } from "../domain/questionVersion";
+import { 
+  QuestionVersionRecord, 
+  AttemptQuestionSnapshot, 
+  QuestionOption, 
+  FillInRule 
+} from "../domain/questionVersion";
 
 const VERSIONS_DIR = path.join(process.cwd(), "src", "data", "questions", "versions");
 
@@ -23,15 +28,17 @@ function ensureVersionsDir() {
 
 export class QuestionVersioningService {
   /**
-   * Lưu snapshot version mới của câu hỏi
+   * Lưu snapshot version mới của câu hỏi (Hỗ trợ chùm câu, ảnh phương án, luật điền số)
    */
   async saveNewVersion(params: {
     questionId: string;
     newVersion: number;
     text: string;
     type: "multiple-choice" | "fill-in-the-blank";
-    options?: { id: string; text: string }[];
+    options?: QuestionOption[];
     correctAnswerId: string;
+    fillInRule?: FillInRule;
+    stimulusId?: string;
     explanation?: string;
     imageUrl?: string;
     subject?: string;
@@ -59,6 +66,8 @@ export class QuestionVersioningService {
       type: params.type,
       options: params.options,
       correctAnswerId: params.correctAnswerId,
+      fillInRule: params.fillInRule,
+      stimulusId: params.stimulusId,
       explanation: params.explanation,
       imageUrl: params.imageUrl,
       subject: params.subject,
@@ -109,6 +118,8 @@ export class QuestionVersioningService {
     questionVersion: number;
     evaluatedAnswer: string;
     correctAnswerId: string;
+    fillInRule?: FillInRule;
+    stimulusId?: string;
     isCorrect: boolean;
     scoreAwarded: number;
   }): AttemptQuestionSnapshot {

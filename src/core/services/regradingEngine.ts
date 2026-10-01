@@ -13,6 +13,7 @@
 import fs from "fs";
 import path from "path";
 import { executeAdminAction, AdminActor } from "./adminActionLayer";
+import { ScoreRevision } from "../domain/questionVersion";
 
 export interface RegradeDiffItem {
   attemptId: string;
@@ -49,6 +50,7 @@ export interface RegradeSnapshot {
   appliedBy: string;
   reason: string;
   totalAffectedAttempts: number;
+  scoreRevisions?: ScoreRevision[];
   previousAttemptsState: {
     attemptId: string;
     score: number;
@@ -189,6 +191,25 @@ export class BatchRegradingEngine {
         ensureDir(SNAPSHOTS_DIR);
 
         const snapshotId = `regrade_snap_${Date.now()}`;
+        const scoreRevisions: ScoreRevision[] = report.sampleDiffs.map((d) => ({
+          id: `rev_${d.attemptId}_${snapshotId}`,
+          attemptId: d.attemptId,
+          examId: d.examId,
+          previousScore: d.oldScore,
+          revisedScore: d.newScore,
+          delta: d.delta,
+          regradedAt: new Date().toISOString(),
+          actorId: params.actor.id,
+          reason: input.reason,
+          questionId: report.questionId,
+          questionVersion: 2,
+          details: {
+            studentAnswer: d.studentAnswer,
+            oldIsCorrect: d.oldIsCorrect,
+            newIsCorrect: d.newIsCorrect,
+          },
+        }));
+
         const snapshot: RegradeSnapshot = {
           snapshotId,
           analysisId: report.analysisId,
@@ -197,6 +218,7 @@ export class BatchRegradingEngine {
           appliedBy: params.actor.id,
           reason: input.reason,
           totalAffectedAttempts: report.scoreChangedCount,
+          scoreRevisions,
           previousAttemptsState: report.sampleDiffs.map(d => ({
             attemptId: d.attemptId,
             score: d.oldScore,
@@ -213,6 +235,7 @@ export class BatchRegradingEngine {
             regradedCount: report.scoreChangedCount,
             scoreIncreasedCount: report.scoreIncreasedCount,
             scoreDecreasedCount: report.scoreDecreasedCount,
+            scoreRevisions,
             status: "SUCCESS_COMPLETED",
           },
           beforeState: {
