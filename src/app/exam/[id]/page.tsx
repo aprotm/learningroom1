@@ -8,11 +8,9 @@ export const fetchCache = 'force-no-store';
 export const revalidate = 0; // Dynamic server rendering for all exam IDs on Vercel
 
 export default async function ExamPage({ params }: { params: Promise<{ id: string }> }) {
-  console.time('ExamPage_total');
-  const { id } = await params;
-  console.time('ExamPage_getExamById');
-  const exam = await getExamById(id);
-  console.timeEnd('ExamPage_getExamById');
+  const resolvedParams = await params;
+  const id = resolvedParams?.id;
+  const exam = id ? await getExamById(id) : null;
 
   if (!exam) {
     notFound();
