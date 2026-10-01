@@ -56,7 +56,14 @@ import {
   Square,
   Zap,
   BookMarked,
-  ShieldCheck
+  ShieldCheck,
+  Play,
+  Trash2,
+  History,
+  Timer as TimerIcon,
+  Globe,
+  Atom,
+  Languages
 } from "lucide-react";
 import Link from "next/link";
 import { SubmitExamResult } from "@/actions/exam";
@@ -96,24 +103,30 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
   const [sectionTimeRemaining, setSectionTimeRemaining] = useState<number | undefined>(undefined);
 
   const { savedState, isRestored, saveState, clearSavedState } = useAutoSave(exam.id);
+  const [showRestoreModal, setShowRestoreModal] = useState(false);
 
-  // Restore state from auto-save
+  // Trigger visual restore modal if an unexpired in-progress attempt is detected
   useEffect(() => {
     if (isRestored && savedState && examState === "intro") {
-      const confirmRestore = window.confirm(
-        "Hệ thống phát hiện bạn có một bài thi đang làm dở. Bạn có muốn tiếp tục làm bài không?"
-      );
-      if (confirmRestore) {
-        setAnswers(savedState.answers || {});
-        setFlagged(savedState.flagged || {});
-        setCurrentSectionIndex(savedState.currentSectionIndex || 0);
-        setSectionTimeRemaining(savedState.timeRemainingSeconds);
-        setExamState("taking");
-      } else {
-        clearSavedState();
-      }
+      setShowRestoreModal(true);
     }
-  }, [isRestored, savedState, examState, clearSavedState]);
+  }, [isRestored, savedState, examState]);
+
+  const handleConfirmRestore = () => {
+    if (savedState) {
+      setAnswers(savedState.answers || {});
+      setFlagged(savedState.flagged || {});
+      setCurrentSectionIndex(savedState.currentSectionIndex || 0);
+      setSectionTimeRemaining(savedState.timeRemainingSeconds);
+      setExamState("taking");
+    }
+    setShowRestoreModal(false);
+  };
+
+  const handleDeclineRestore = () => {
+    clearSavedState();
+    setShowRestoreModal(false);
+  };
 
   // Active exam: in review mode, merges verified review keys and explanations from server
   const activeExam = useMemo(() => {
@@ -406,24 +419,102 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
     }
   }, [themeMode]);
 
-  // 1. INTRO SCREEN
+  // 1. INTRO SCREEN (Pre-Exam Lobby & Option Matrix)
   if (examState === "intro") {
     const isFullExam = exam.category === "full" || exam.sections.length >= 3;
 
     return (
-      <div className="min-h-screen bg-slate-50 py-6 sm:py-12 px-3 sm:px-6 lg:px-8 flex items-center justify-center font-sans">
-        <div className="max-w-3xl w-full bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/90 space-y-7">
-          <div className="flex items-center gap-3.5 pb-5 border-b border-slate-100">
+      <div className="min-h-screen bg-slate-50/70 py-6 sm:py-12 px-3 sm:px-6 lg:px-8 flex items-center justify-center font-sans">
+        
+        {/* Visual Modal Khôi Phục Tiến Trình Làm Bài Dở (Thay thế hoàn toàn window.confirm browser dialog) */}
+        {showRestoreModal && savedState && (
+          <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 flex min-h-screen items-center justify-center animate-in fade-in duration-200">
+            <div 
+              className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200/90 overflow-hidden my-auto p-6 sm:p-7 space-y-6 animate-in zoom-in-95 duration-150"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header Icon + Badge */}
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
+                  <History className="w-6 h-6 text-blue-600 animate-pulse" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 mb-1.5">
+                    <Sparkles className="w-3 h-3 text-amber-600" />
+                    Tiến trình lưu tự động
+                  </div>
+                  <h3 className="text-lg font-black text-slate-900 leading-tight">
+                    Tiếp Tục Bài Thi Đang Làm Dở?
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                    Hệ thống nhận diện bạn có bài làm dở được lưu trữ an toàn. Bạn có thể tiếp tục ngay hoặc bắt đầu lại từ đầu.
+                  </p>
+                </div>
+              </div>
+
+              {/* Info Summary Box */}
+              <div className="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+                <div className="text-xs font-bold text-slate-700 truncate">
+                  Đề thi: <span className="text-slate-900 font-extrabold">{exam.title}</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className="p-2.5 rounded-xl bg-white border border-slate-200/60 shadow-2xs">
+                    <span className="text-slate-400 block text-[10px] font-bold uppercase">Phần thi đang làm</span>
+                    <span className="font-extrabold text-blue-700 text-sm">Phần {(savedState.currentSectionIndex || 0) + 1}</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-slate-200/60 shadow-2xs">
+                    <span className="text-slate-400 block text-[10px] font-bold uppercase">Số câu đã trả lời</span>
+                    <span className="font-extrabold text-emerald-700 text-sm">{Object.keys(savedState.answers || {}).length} câu</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-slate-200/60 shadow-2xs col-span-2 flex items-center justify-between">
+                    <span className="text-slate-500 font-medium">Thời gian còn lại:</span>
+                    <span className="font-extrabold text-slate-900 font-mono text-sm">
+                      {Math.floor((savedState.timeRemainingSeconds || 0) / 60)} phút {(savedState.timeRemainingSeconds || 0) % 60} giây
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={handleConfirmRestore}
+                  className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-500/20 active:scale-[0.98] transition-all cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-white" />
+                  <span>Tiếp tục làm bài (Khôi phục)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDeclineRestore}
+                  className="py-3 px-4 rounded-xl border border-slate-200 hover:border-rose-200 hover:bg-rose-50 text-slate-600 hover:text-rose-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  title="Bỏ qua bản lưu và làm lại từ đầu"
+                >
+                  <Trash2 className="w-3.5 h-3.5 text-slate-400 hover:text-rose-600" />
+                  <span>Làm lại từ đầu</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Main Pre-Exam Configuration Card */}
+        <div className="max-w-3xl w-full bg-white rounded-3xl p-6 sm:p-9 shadow-xl shadow-slate-200/60 border border-slate-200/90 space-y-7">
+          
+          {/* Top Bar Navigation & Exam Title */}
+          <div className="flex items-center gap-4 pb-5 border-b border-slate-100">
             <Link
               href="/exams"
-              className="p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors shrink-0"
+              className="p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors shrink-0 cursor-pointer shadow-2xs"
               title="Quay lại danh sách đề thi"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-blue-600 block mb-1">
-                Phòng Thi Mô Phỏng ĐGNL ĐHQGHN (HSA)
+              <span className="text-[11px] font-black uppercase tracking-wider text-blue-600 block mb-1">
+                Phòng Thi Chuẩn Hóa ĐGNL ĐHQGHN (HSA)
               </span>
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 leading-tight">
                 {exam.title}
@@ -431,199 +522,287 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
             </div>
           </div>
 
+          {/* Bento Stats Matrix */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
-            <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 border border-blue-100 text-center">
+            <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 border border-blue-100/90 text-center shadow-2xs transition-all hover:shadow-xs">
               <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 mx-auto mb-1.5" />
-              <div className="text-base sm:text-xl font-black text-slate-900">{exam.durationMinutes} phút</div>
-              <div className="text-xs sm:text-sm text-slate-500 font-medium">Thời gian thi</div>
+              <div className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">{exam.durationMinutes} phút</div>
+              <div className="text-xs text-slate-500 font-semibold mt-0.5">Thời gian thi</div>
             </div>
-            <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-center">
+            <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100/90 text-center shadow-2xs transition-all hover:shadow-xs">
               <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600 mx-auto mb-1.5" />
-              <div className="text-base sm:text-xl font-black text-slate-900">{allQuestions.length} câu</div>
-              <div className="text-xs sm:text-sm text-slate-500 font-medium">Tổng câu hỏi</div>
+              <div className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">{allQuestions.length} câu</div>
+              <div className="text-xs text-slate-500 font-semibold mt-0.5">Tổng câu hỏi</div>
             </div>
-            <div className="p-4 sm:p-5 rounded-2xl bg-purple-50/70 border border-purple-100 text-center">
+            <div className="p-4 sm:p-5 rounded-2xl bg-purple-50/70 border border-purple-100/90 text-center shadow-2xs transition-all hover:shadow-xs">
               <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600 mx-auto mb-1.5" />
-              <div className="text-base sm:text-xl font-black text-slate-900">{exam.sections.length} phần</div>
-              <div className="text-xs sm:text-sm text-slate-500 font-medium">Cấu trúc đề</div>
+              <div className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">{exam.sections.length} phần</div>
+              <div className="text-xs text-slate-500 font-semibold mt-0.5">Cấu trúc đề</div>
             </div>
           </div>
 
-          <div className="space-y-3">
-            <label className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-700 block">
-              Chọn Chế Độ Vào Phòng:
+          {/* Section 1: Choose Exam Mode (Thi Thử vs Luyện Tập) */}
+          <div className="space-y-2.5">
+            <label className="text-[11px] font-black uppercase tracking-wider text-slate-400 block px-1">
+              CHỌN CHẾ ĐỘ VÀO PHÒNG
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              
+              {/* Option 1: Thi Thử Chuẩn Thật */}
               <div
                 role="button"
                 tabIndex={0}
                 onClick={() => setExamMode("exam")}
-                className={`p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
+                className={`p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between group ${
                   examMode === "exam"
-                    ? "border-blue-600 bg-blue-50/50 ring-2 ring-blue-100 shadow-sm"
-                    : "border-slate-200 bg-white hover:border-slate-300"
+                    ? "border-blue-600 bg-blue-50/40 ring-3 ring-blue-100 shadow-xs"
+                    : "border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50/50"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-sm sm:text-base font-black text-blue-950 flex items-center gap-1.5">
-                      ⏱️ Thi Thử Chuẩn Thật (HSA)
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+                      <TimerIcon className={`w-4 h-4 ${examMode === "exam" ? "text-blue-600" : "text-slate-400"}`} />
+                      <span>Thi Thử Chuẩn Thật</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-black uppercase">
+                    <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-black uppercase tracking-wider">
                       Recommended
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Tính giờ 3 phần độc lập, khóa chuyển tab chống gian lận, chấm điểm chuẩn hóa sau khi nộp.
+                    Tính giờ 3 phần độc lập, kích hoạt chống chuyển tab gian lận, xếp hạng và phổ điểm chuẩn hóa sau khi nộp.
                   </p>
+                </div>
+
+                <div className="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                  <span className="text-slate-500 font-medium">Khóa chuyển tab & bấm giờ</span>
+                  <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                    examMode === "exam" ? "border-blue-600 bg-blue-600" : "border-slate-300"
+                  }`}>
+                    {examMode === "exam" && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                  </div>
                 </div>
               </div>
 
+              {/* Option 2: Luyện Tập Tự Do */}
               <div
                 role="button"
                 tabIndex={0}
                 onClick={() => setExamMode("practice")}
-                className={`p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
+                className={`p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between group ${
                   examMode === "practice"
-                    ? "border-emerald-600 bg-emerald-50/50 ring-2 ring-emerald-100 shadow-sm"
-                    : "border-slate-200 bg-white hover:border-slate-300"
+                    ? "border-emerald-600 bg-emerald-50/40 ring-3 ring-emerald-100 shadow-xs"
+                    : "border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50/50"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-sm sm:text-base font-black text-emerald-950 flex items-center gap-1.5">
-                      🎯 Luyện Tập Tự Do
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+                      <Sparkles className={`w-4 h-4 ${examMode === "practice" ? "text-emerald-600" : "text-slate-400"}`} />
+                      <span>Luyện Tập Tự Do</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider">
                       Practice
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Không ép giờ, hiển thị đáp án và lời giải chi tiết ngay sau mỗi câu, hỗ trợ lưu câu hỏi vào Sổ lỗi sai.
+                    Không áp lực thời gian, hiển thị ngay đáp án và giải thích chi tiết sau mỗi câu, lưu câu sai vào Sổ lỗi.
                   </p>
                 </div>
+
+                <div className="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                  <span className="text-slate-500 font-medium">Xem giải thích từng câu</span>
+                  <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                    examMode === "practice" ? "border-emerald-600 bg-emerald-600" : "border-slate-300"
+                  }`}>
+                    {examMode === "practice" && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                  </div>
+                </div>
               </div>
+
             </div>
           </div>
 
-          <div className="space-y-3">
-            <label className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-700 block">
-              Góc Nhìn Làm Bài Ban Đầu:
+          {/* Section 2: View Mode Switcher (Linear / macOS Segmented Control) */}
+          <div className="space-y-2">
+            <label className="text-[11px] font-black uppercase tracking-wider text-slate-400 block px-1">
+              GÓC NHÌN LÀM BÀI BAN ĐẦU
             </label>
-            <div className="grid grid-cols-2 gap-3.5">
+            <div className="bg-slate-100 p-1.5 rounded-2xl flex gap-1.5 border border-slate-200/70">
               <button
                 type="button"
                 onClick={() => setViewMode("single")}
-                className={`p-3.5 rounded-2xl border-2 text-center transition-all cursor-pointer ${
+                className={`flex-1 py-2.5 px-3 rounded-xl text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
                   viewMode === "single"
-                    ? "border-blue-600 bg-blue-50/50 text-blue-950 font-black shadow-xs"
-                    : "border-slate-200 bg-white text-slate-700 font-bold hover:bg-slate-50"
+                    ? "bg-white text-blue-900 font-extrabold shadow-xs border border-slate-200/80"
+                    : "text-slate-600 hover:text-slate-900 font-medium hover:bg-slate-200/50"
                 }`}
               >
-                <div className="text-xs sm:text-sm">🎯 Tập trung 1 câu / trang</div>
-                <div className="text-[11px] text-slate-500 font-normal mt-0.5">Focus Mode (Khuyên dùng)</div>
+                <span className="text-sm">🎯</span>
+                <div className="text-left">
+                  <div className="text-xs font-bold leading-tight">Tập trung 1 câu / trang</div>
+                  <div className="text-[10px] text-slate-400 font-normal leading-tight">Focus Mode (Khuyên dùng)</div>
+                </div>
               </button>
 
               <button
                 type="button"
                 onClick={() => setViewMode("all")}
-                className={`p-3.5 rounded-2xl border-2 text-center transition-all cursor-pointer ${
+                className={`flex-1 py-2.5 px-3 rounded-xl text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
                   viewMode === "all"
-                    ? "border-blue-600 bg-blue-50/50 text-blue-950 font-black shadow-xs"
-                    : "border-slate-200 bg-white text-slate-700 font-bold hover:bg-slate-50"
+                    ? "bg-white text-blue-900 font-extrabold shadow-xs border border-slate-200/80"
+                    : "text-slate-600 hover:text-slate-900 font-medium hover:bg-slate-200/50"
                 }`}
               >
-                <div className="text-xs sm:text-sm">📜 Cuộn toàn bộ đề</div>
-                <div className="text-[11px] text-slate-500 font-normal mt-0.5">Giống thi trên giấy</div>
+                <span className="text-sm">📜</span>
+                <div className="text-left">
+                  <div className="text-xs font-bold leading-tight">Cuộn toàn bộ đề</div>
+                  <div className="text-[10px] text-slate-400 font-normal leading-tight">Toàn cảnh giống thi giấy</div>
+                </div>
               </button>
             </div>
           </div>
 
+          {/* Section 3: Subject Group Option for Part 3 */}
           {isFullExam && (
-            <div className="p-5 sm:p-7 rounded-3xl bg-purple-50/60 border-2 border-purple-200 space-y-4">
-              <div>
-                <h3 className="font-black text-base sm:text-lg text-purple-950 flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-purple-600 shrink-0" /> Chọn Tổ Hợp Môn Thi Phần 3 (Tự Chọn)
-                </h3>
-                <p className="text-xs sm:text-sm text-purple-900/80 mt-1.5 leading-relaxed italic font-medium">
-                  (*) Lưu ý: Hệ thống hỗ trợ 3 tổ hợp môn cố định cho Phần 3.
-                </p>
+            <div className="p-5 sm:p-6 rounded-3xl bg-purple-50/50 border border-purple-200/80 space-y-3.5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-extrabold text-sm sm:text-base text-purple-950 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-purple-600" />
+                    <span>Chọn Tổ Hợp Môn Thi Phần 3 (Tự Chọn)</span>
+                  </h3>
+                  <p className="text-[11px] text-purple-800/80 mt-0.5">
+                    Hệ thống tự động lọc đề thi Phần 3 theo tổ hợp đăng ký của bạn
+                  </p>
+                </div>
+                <span className="text-[10px] font-black uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full shrink-0">
+                  50 câu · 60 phút
+                </span>
               </div>
 
-              <div className="space-y-3">
-                <label
+              <div className="space-y-2.5">
+                
+                {/* Nhóm 1: Tiếng Anh */}
+                <div
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelectedGroup("group-1")}
-                  className={`flex items-start sm:items-center gap-3.5 p-4 sm:p-4.5 rounded-2xl border-2 transition-all cursor-pointer ${
+                  className={`flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                     selectedGroup === "group-1"
-                      ? "border-purple-600 bg-white ring-3 ring-purple-100 shadow-sm"
-                      : "border-purple-100 bg-white/80 hover:bg-white text-slate-700"
+                      ? "border-purple-600 bg-white ring-3 ring-purple-100 shadow-xs"
+                      : "border-purple-100/80 bg-white/70 hover:bg-white text-slate-700"
                   }`}
                 >
-                  <input
-                    type="radio"
-                    name="subject-group"
-                    checked={selectedGroup === "group-1"}
-                    onChange={() => setSelectedGroup("group-1")}
-                    className="w-5 h-5 text-purple-600 mt-0.5 sm:mt-0 shrink-0"
-                  />
-                  <div className="flex-1 text-sm sm:text-base">
-                    <strong className="text-slate-900 block font-black">Nhóm 1: Tiếng Anh (50 câu)</strong>
-                    <span className="text-xs sm:text-sm text-slate-500 leading-normal">Đọc hiểu, ngữ pháp và hoàn thành câu (Thời gian: 60 phút)</span>
+                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                    selectedGroup === "group-1" ? "bg-purple-100 text-purple-700" : "bg-slate-100 text-slate-500"
+                  }`}>
+                    <Globe className="w-4 h-4" />
                   </div>
-                </label>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <strong className="text-slate-900 text-xs sm:text-sm font-extrabold truncate">
+                        Nhóm 1: Tiếng Anh
+                      </strong>
+                      <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-100 text-slate-600">
+                        50 câu
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-slate-500 block truncate">
+                      Đọc hiểu ngữ liệu, ngữ pháp & hoàn thành câu tiếng Anh
+                    </span>
+                  </div>
+                  <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                    selectedGroup === "group-1" ? "border-purple-600 bg-purple-600" : "border-slate-300"
+                  }`}>
+                    {selectedGroup === "group-1" && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                  </div>
+                </div>
 
-                <label
+                {/* Nhóm 2: KHTN */}
+                <div
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelectedGroup("group-2")}
-                  className={`flex items-start sm:items-center gap-3.5 p-4 sm:p-4.5 rounded-2xl border-2 transition-all cursor-pointer ${
+                  className={`flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                     selectedGroup === "group-2"
-                      ? "border-purple-600 bg-white ring-3 ring-purple-100 shadow-sm"
-                      : "border-purple-100 bg-white/80 hover:bg-white text-slate-700"
+                      ? "border-purple-600 bg-white ring-3 ring-purple-100 shadow-xs"
+                      : "border-purple-100/80 bg-white/70 hover:bg-white text-slate-700"
                   }`}
                 >
-                  <input
-                    type="radio"
-                    name="subject-group"
-                    checked={selectedGroup === "group-2"}
-                    onChange={() => setSelectedGroup("group-2")}
-                    className="w-5 h-5 text-purple-600 mt-0.5 sm:mt-0 shrink-0"
-                  />
-                  <div className="flex-1 text-sm sm:text-base">
-                    <strong className="text-slate-900 block font-black">Nhóm 2: Vật lý, Hóa học, Sinh học (50 câu)</strong>
-                    <span className="text-xs sm:text-sm text-slate-500 leading-normal">Khoa học tự nhiên chuyên sâu (Thời gian: 60 phút)</span>
+                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                    selectedGroup === "group-2" ? "bg-purple-100 text-purple-700" : "bg-slate-100 text-slate-500"
+                  }`}>
+                    <Atom className="w-4 h-4" />
                   </div>
-                </label>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <strong className="text-slate-900 text-xs sm:text-sm font-extrabold truncate">
+                        Nhóm 2: Khoa Học Tự Nhiên (Vật lý, Hóa học, Sinh học)
+                      </strong>
+                      <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-100 text-slate-600">
+                        50 câu
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-slate-500 block truncate">
+                      Khoa học tự nhiên chuyên sâu, ứng dụng thực nghiệm
+                    </span>
+                  </div>
+                  <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                    selectedGroup === "group-2" ? "border-purple-600 bg-purple-600" : "border-slate-300"
+                  }`}>
+                    {selectedGroup === "group-2" && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                  </div>
+                </div>
 
-                <label
+                {/* Nhóm 3: KHXH */}
+                <div
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelectedGroup("group-3")}
-                  className={`flex items-start sm:items-center gap-3.5 p-4 sm:p-4.5 rounded-2xl border-2 transition-all cursor-pointer ${
+                  className={`flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                     selectedGroup === "group-3"
-                      ? "border-purple-600 bg-white ring-3 ring-purple-100 shadow-sm"
-                      : "border-purple-100 bg-white/80 hover:bg-white text-slate-700"
+                      ? "border-purple-600 bg-white ring-3 ring-purple-100 shadow-xs"
+                      : "border-purple-100/80 bg-white/70 hover:bg-white text-slate-700"
                   }`}
                 >
-                  <input
-                    type="radio"
-                    name="subject-group"
-                    checked={selectedGroup === "group-3"}
-                    onChange={() => setSelectedGroup("group-3")}
-                    className="w-5 h-5 text-purple-600 mt-0.5 sm:mt-0 shrink-0"
-                  />
-                  <div className="flex-1 text-sm sm:text-base">
-                    <strong className="text-slate-900 block font-black">Nhóm 3: Sinh học, Lịch sử, Địa lí (50 câu)</strong>
-                    <span className="text-xs sm:text-sm text-slate-500 leading-normal">Khoa học xã hội & đời sống (Thời gian: 60 phút)</span>
+                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                    selectedGroup === "group-3" ? "bg-purple-100 text-purple-700" : "bg-slate-100 text-slate-500"
+                  }`}>
+                    <Compass className="w-4 h-4" />
                   </div>
-                </label>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <strong className="text-slate-900 text-xs sm:text-sm font-extrabold truncate">
+                        Nhóm 3: Khoa Học Xã Hội (Sinh học, Lịch sử, Địa lí)
+                      </strong>
+                      <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-100 text-slate-600">
+                        50 câu
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-slate-500 block truncate">
+                      Khoa học xã hội, phân tích dữ liệu & đời sống thực tiễn
+                    </span>
+                  </div>
+                  <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                    selectedGroup === "group-3" ? "border-purple-600 bg-purple-600" : "border-slate-300"
+                  }`}>
+                    {selectedGroup === "group-3" && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                  </div>
+                </div>
+
               </div>
             </div>
           )}
 
+          {/* Hero Action CTA Button */}
           <button
             type="button"
             onClick={() => setExamState("taking")}
-            className="w-full py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-base sm:text-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-black text-sm sm:text-base shadow-xl shadow-blue-500/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer group"
           >
-            {examMode === "exam" ? "Bắt đầu làm bài thi (Tính giờ)" : "Vào phòng luyện tập ngay (Tự do)"}
-            <ChevronRight className="w-5 h-5" />
+            <span>{examMode === "exam" ? "Bắt đầu làm bài thi (Tính giờ)" : "Vào phòng luyện tập ngay (Tự do)"}</span>
+            <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>
       </div>
