@@ -880,6 +880,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                     examMode={examMode}
                     fontSize={fontSize}
                     examTitle={exam.title}
+                    isAdmin={isAdmin}
                   />
 
                   {/* Single View Navigation Footer Bar */}
@@ -984,6 +985,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                                 examMode={examMode}
                                 fontSize={fontSize}
                                 examTitle={exam.title}
+                                isAdmin={isAdmin}
                               />
                             ))}
                           </div>
@@ -1005,6 +1007,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                         examMode={examMode}
                         fontSize={fontSize}
                         examTitle={exam.title}
+                        isAdmin={isAdmin}
                       />
                     );
                   })}

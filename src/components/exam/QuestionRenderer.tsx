@@ -8,7 +8,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { Question } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
-import { Flag, Check, X, HelpCircle, ZoomIn, Sparkles } from "lucide-react";
+import { Flag, Check, X, HelpCircle, ZoomIn, Sparkles, Copy } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 interface QuestionRendererProps {
@@ -22,6 +22,7 @@ interface QuestionRendererProps {
   examMode?: "exam" | "practice";
   fontSize?: "small" | "normal" | "large";
   examTitle?: string;
+  isAdmin?: boolean;
 }
 
 export const QuestionRenderer = React.memo(function QuestionRenderer({
@@ -35,7 +36,26 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   examMode = "exam",
   fontSize = "normal",
   examTitle = "Luyện thi HSA",
+  isAdmin,
 }: QuestionRendererProps) {
+  const [userIsAdmin, setUserIsAdmin] = useState(isAdmin ?? false);
+  const [copiedId, setCopiedId] = useState(false);
+
+  useEffect(() => {
+    if (isAdmin !== undefined) {
+      setUserIsAdmin(isAdmin);
+      return;
+    }
+    fetch("/api/auth/me")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.isAdmin || data?.user?.role === "admin") {
+          setUserIsAdmin(true);
+        }
+      })
+      .catch(() => {});
+  }, [isAdmin]);
+
   const isAnswered = Boolean(selectedAnswerId && selectedAnswerId.trim() !== "");
   const isCorrect = selectedAnswerId === question.correctAnswerId;
 
@@ -87,15 +107,63 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
     }
   }, [fontSize]);
 
+  // Custom components for Markdown images (ensures charts, graphs, tables are large, crisp, and zoomable)
+  const customMarkdownComponents = useMemo(() => ({
+    img: ({ src, alt, ...props }: any) => {
+      const rawSrc = typeof src === "string" ? src : "";
+      const cleanSrc = rawSrc.startsWith("Images/") ? `/${rawSrc}` : rawSrc;
+
+      return (
+        <span className="block my-4 max-w-full">
+          <span className="inline-block relative group rounded-2xl overflow-hidden border border-slate-200/90 bg-white p-2.5 sm:p-4 shadow-sm hover:shadow-md transition-all max-w-full">
+            <button
+              type="button"
+              onClick={() => {
+                if (cleanSrc) {
+                  setLightboxSrc(cleanSrc);
+                  setLightboxAlt(alt || `Bảng biểu / Đồ thị câu ${question.questionNumber}`);
+                }
+              }}
+              className="block text-left relative cursor-zoom-in"
+              title="Nhấp để phóng to bảng thống kê / hình ảnh toàn màn hình"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={cleanSrc}
+                alt={alt || `Hình minh họa câu ${question.questionNumber}`}
+                className="w-full sm:min-w-[480px] max-w-3xl h-auto object-contain rounded-xl bg-white transition-all group-hover:brightness-95"
+                style={{ 
+                  imageRendering: "-webkit-optimize-contrast",
+                  maxHeight: "520px"
+                }}
+                {...props}
+              />
+              <span className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-slate-900/85 backdrop-blur-md text-white text-xs font-bold flex items-center gap-1.5 shadow-lg border border-white/20 transition-all opacity-90 group-hover:opacity-100 group-hover:scale-105 group-hover:bg-blue-600">
+                <ZoomIn className="w-4 h-4 text-blue-300 group-hover:text-white" />
+                <span>Phóng to xem rõ (Zoom)</span>
+              </span>
+            </button>
+          </span>
+          {alt && alt !== "biểu đồ cột" && alt !== "image" && (
+            <span className="block text-center text-xs text-slate-500 mt-1.5 italic font-sans">
+              {alt}
+            </span>
+          )}
+        </span>
+      );
+    },
+  }), [question.questionNumber]);
+
   // Memoize Question Text Markdown parsing (Zero Delay, Preprocessed KaTeX)
   const renderedQuestionText = useMemo(() => (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath]}
       rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+      components={customMarkdownComponents}
     >
       {preprocessLatex(question.text)}
     </ReactMarkdown>
-  ), [question.text]);
+  ), [question.text, customMarkdownComponents]);
 
   // Memoize Explanation Markdown parsing
   const renderedExplanation = useMemo(() => {
@@ -104,11 +172,12 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+        components={customMarkdownComponents}
       >
         {preprocessLatex(question.explanation)}
       </ReactMarkdown>
     );
-  }, [question.explanation]);
+  }, [question.explanation, customMarkdownComponents]);
 
   // Determine if answers / results should be revealed
   const isRevealed = showResult || (examMode === "practice" && showPracticeExplanation);
@@ -125,9 +194,9 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
           : "border-slate-200/90 shadow-2xs hover:border-slate-300"
       }`}
     >
-      {/* Header Bar: Question Number + Subject + Mode Badge + Flag */}
+      {/* Header Bar: Question Number + Subject + Mode Badge + Flag + Admin Question ID */}
       <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100 gap-2 flex-wrap">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 flex-wrap">
           <span className={`inline-flex items-center justify-center font-black px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm tracking-wide ${
             isActive 
               ? "bg-blue-600 text-white shadow-xs" 
@@ -144,6 +213,34 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-black uppercase tracking-wider">
               Luyện tập
             </span>
+          )}
+
+          {/* ADMIN ONLY: Hiển thị Question ID trực tiếp cho tài khoản Admin */}
+          {userIsAdmin && (
+            <div 
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100/80 text-purple-900 border border-purple-200/90 font-mono text-xs font-bold shadow-2xs transition-colors"
+              title="Question ID (Chế độ Quản trị viên)"
+            >
+              <span className="text-purple-400 select-none text-[10px] font-sans font-black uppercase">ID:</span>
+              <span className="select-all tracking-tight font-semibold">{question.id}</span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigator.clipboard.writeText(question.id);
+                  setCopiedId(true);
+                  setTimeout(() => setCopiedId(false), 2000);
+                }}
+                className="p-1 rounded hover:bg-purple-200/70 text-purple-600 hover:text-purple-950 transition-colors cursor-pointer ml-0.5"
+                title="Sao chép ID câu hỏi vào bộ nhớ tạm"
+              >
+                {copiedId ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+              </button>
+            </div>
           )}
         </div>
 
@@ -176,7 +273,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
       {/* Question Image with Lightbox Zoom Trigger */}
       {question.imageUrl && (
-        <div className="mb-6 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 p-3 max-w-xl group relative">
+        <div className="mb-6 rounded-2xl overflow-hidden border border-slate-200/90 bg-white p-3 sm:p-4 max-w-3xl group relative shadow-xs">
           <button
             type="button"
             onClick={() => {
@@ -190,10 +287,15 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             <img 
               src={question.imageUrl} 
               alt={`Hình minh họa câu ${question.questionNumber}`} 
-              className="w-full h-auto object-contain rounded-xl transition-transform group-hover:scale-[1.01]"
+              className="w-full sm:min-w-[480px] max-w-3xl h-auto object-contain rounded-xl transition-all group-hover:brightness-95"
+              style={{
+                imageRendering: "-webkit-optimize-contrast",
+                maxHeight: "520px"
+              }}
             />
-            <span className="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-bold flex items-center gap-1 shadow-md opacity-90 group-hover:opacity-100">
-              <ZoomIn className="w-3.5 h-3.5" /> Phóng to
+            <span className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-slate-900/85 backdrop-blur-md text-white text-xs font-bold flex items-center gap-1.5 shadow-lg border border-white/20 transition-all opacity-90 group-hover:opacity-100 group-hover:scale-105 group-hover:bg-blue-600">
+              <ZoomIn className="w-4 h-4 text-blue-300 group-hover:text-white" />
+              <span>Phóng to xem rõ (Zoom)</span>
             </span>
           </button>
         </div>
