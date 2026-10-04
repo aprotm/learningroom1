@@ -52,7 +52,7 @@ export async function getAllExams(): Promise<ExamSummary[]> {
 
   try {
     const files = await fs.readdir(EXAMS_DIR).catch(() => [] as string[]);
-    const jsonFiles = files.filter(file => file.endsWith(".json"));
+    const jsonFiles = files.filter(file => file.endsWith(".json") && !file.includes(".backup."));
 
     if (jsonFiles.length > 0) {
       const summaries: ExamSummary[] = [];

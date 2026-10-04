@@ -4,11 +4,13 @@ import { getExamById } from "@/lib/examService";
 import { getCurrentSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { SectionScoreSummary } from "@/types/user";
+import { QuestionTelemetry } from "@/types/autopsy";
 
 export interface SubmitExamPayload {
   examId: string;
   answers: Record<string, string>;
   durationSeconds: number;
+  telemetry?: Record<string, QuestionTelemetry>;
 }
 
 export interface ExamReviewKey {
@@ -26,6 +28,7 @@ export interface SubmitExamResult {
   percentage: number;
   sectionScores: SectionScoreSummary[];
   reviewKeys: Record<string, ExamReviewKey>;
+  telemetry?: Record<string, QuestionTelemetry>;
   wrongQuestions: Array<{
     questionId: string;
     questionNumber: number;
@@ -195,6 +198,7 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
       sectionScores,
       reviewKeys,
       wrongQuestions,
+      telemetry: payload.telemetry || {},
     };
   } catch (err: any) {
     console.error("Critical error in submitExamAction:", err);

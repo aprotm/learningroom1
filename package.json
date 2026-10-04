@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "compile:math": "node scripts/compileRawMath.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

@@ -8,6 +8,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { preprocessLatex } from "@/lib/latexHelper";
 import { Exam, Question, Context } from "@/types/exam";
+import { QuestionTelemetry } from "@/types/autopsy";
 import dynamic from "next/dynamic";
 import { QuestionRenderer } from "./QuestionRenderer";
 import { ExamNavigator } from "./ExamNavigator";
@@ -190,18 +191,58 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
     }
   }, [answers, flagged, currentSectionIndex, examState, saveState]);
 
+  const telemetryRef = useRef<Record<string, QuestionTelemetry>>({});
+
   const handleAnswer = useCallback((questionId: string, answerId: string) => {
     setAnswers(prev => ({ ...prev, [questionId]: answerId }));
+
+    // Telemetry capture: track answer changes
+    const current = telemetryRef.current[questionId] || {
+      questionId,
+      timeSpentSeconds: 0,
+      answerChanges: [],
+      revisitCount: 1,
+    };
+    if (!current.initialAnswer) {
+      current.initialAnswer = answerId;
+    }
+    current.answerChanges.push(answerId);
+    current.finalAnswer = answerId;
+    telemetryRef.current[questionId] = current;
   }, []);
 
   const handleToggleFlag = useCallback((questionId: string) => {
-    setFlagged(prev => ({ ...prev, [questionId]: !prev[questionId] }));
+    setFlagged(prev => {
+      const nextVal = !prev[questionId];
+      if (!telemetryRef.current[questionId]) {
+        telemetryRef.current[questionId] = {
+          questionId,
+          timeSpentSeconds: 0,
+          answerChanges: [],
+          revisitCount: 1,
+        };
+      }
+      telemetryRef.current[questionId].flagged = nextVal;
+      return { ...prev, [questionId]: nextVal };
+    });
   }, []);
 
   const handleTimerTick = useCallback((secondsLeft: number) => {
     timeRemainingRef.current = secondsLeft;
     setTimeUsedSeconds(prev => prev + 1);
-  }, []);
+
+    if (activeQuestionId) {
+      if (!telemetryRef.current[activeQuestionId]) {
+        telemetryRef.current[activeQuestionId] = {
+          questionId: activeQuestionId,
+          timeSpentSeconds: 0,
+          answerChanges: [],
+          revisitCount: 1,
+        };
+      }
+      telemetryRef.current[activeQuestionId].timeSpentSeconds += 1;
+    }
+  }, [activeQuestionId]);
 
   // Update active question when section changes
   useEffect(() => {
@@ -214,6 +255,17 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
   // Navigate to specific question ID
   const handleNavigate = useCallback((questionId: string) => {
     setActiveQuestionId(questionId);
+    if (!telemetryRef.current[questionId]) {
+      telemetryRef.current[questionId] = {
+        questionId,
+        timeSpentSeconds: 0,
+        answerChanges: [],
+        revisitCount: 1,
+      };
+    } else {
+      telemetryRef.current[questionId].revisitCount += 1;
+    }
+
     const qIndex = currentSection.questions.findIndex(q => q.id === questionId);
     if (qIndex >= 0) {
       setSingleViewIndex(qIndex);
@@ -346,6 +398,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
         examId: exam.id,
         answers,
         durationSeconds: timeUsedSeconds,
+        telemetry: telemetryRef.current,
       });
 
       if (res.success) {
@@ -819,6 +872,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
           allQuestions={allQuestions}
           timeUsedSeconds={timeUsedSeconds}
           serverResult={submitResult || undefined}
+          telemetry={submitResult?.telemetry || telemetryRef.current}
           isAdmin={isAdmin}
           onReview={() => {
             setExamState("review");

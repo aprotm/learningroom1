@@ -114,10 +114,36 @@
   white-space: normal;
   text-indent: 0;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 .katex, .katex * {
   box-sizing: content-box;
+}
+
+/* ==========================================================================
+   GIA CỐ ĐỘ SẮC NÉT VÀ ĐỘ ĐẬM TOÁN TỬ KATEX (=, -, +, ±, ≤, ≥, ≠, ≈)
+   Khắc phục triệt để hiện tượng nét mảnh < 1px bị khử răng cưa mờ nhạt (subpixel alpha blending)
+   ========================================================================== */
+.katex .mrel,
+.katex .mbin,
+.katex .math-operator,
+.katex .math-minus {
+  font-weight: 600 !important;
+  -webkit-text-stroke: 0.25px currentColor;
+  color: #0f172a !important;
+}
+
+.dark .katex .mrel,
+.dark .katex .mbin,
+.dark .katex .math-operator,
+.dark .katex .math-minus {
+  color: #f8fafc !important;
+}
+
+/* Đảm bảo inline math không bị co nhỏ dưới ngưỡng dễ đọc (tối thiểu 13px) */
+.katex-inline {
+  font-size: max(0.95em, 13px);
 }
 
 /* Khắc phục triệt để Tailwind v4 Preflight đè border-color: var(--border) */
@@ -185,12 +211,31 @@
 }
 
 /* Cấm faux-bolding / synthetic bolding trên font KaTeX_Math-Italic (chỉ có weight 400) */
-.prose .katex {
+.prose .katex .mathnormal {
   font-weight: 400 !important;
+}
+.prose .katex {
   color: #0f172a;
 }
 .dark .prose .katex {
   color: #f8fafc;
+}
+
+/* Bảo toàn độ đậm nét của toán tử ngay cả bên trong khối .prose */
+.prose .katex .mrel,
+.prose .katex .mbin,
+.prose .katex .math-operator,
+.prose .katex .math-minus {
+  font-weight: 600 !important;
+  -webkit-text-stroke: 0.25px currentColor;
+  color: #0f172a !important;
+}
+
+.dark .prose .katex .mrel,
+.dark .prose .katex .mbin,
+.dark .prose .katex .math-operator,
+.dark .prose .katex .math-minus {
+  color: #f8fafc !important;
 }
 
 /* Đảm bảo khoảng cách dòng thoáng, tránh va chạm các chỉ số mũ / tích phân / phân số */

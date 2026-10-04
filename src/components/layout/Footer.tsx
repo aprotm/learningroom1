@@ -14,9 +14,6 @@ import {
 import { HsaLogoIcon } from "@/components/ui/HsaLogo";
 
 export function Footer() {
-  // Tạm ẩn footer theo yêu cầu UI/UX tối ưu không gian hiển thị toàn trang
-  return null;
-
   return (
     <footer className="bg-white border-t border-slate-200/80 text-slate-600 font-sans mt-auto">
       {/* Upper Content Section */}

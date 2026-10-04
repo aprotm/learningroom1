@@ -47,6 +47,40 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
+                // Intercept and silence noisy third-party Chrome/browser extension errors (e.g. Urban VPN, ChatGPT stealer extensions)
+                if (typeof window !== 'undefined') {
+                  window.addEventListener('error', function(event) {
+                    var filename = event.filename || '';
+                    var stack = (event.error && event.error.stack) || '';
+                    var msg = event.message || '';
+                    if (
+                      filename.indexOf('chrome-extension://') !== -1 ||
+                      filename.indexOf('moz-extension://') !== -1 ||
+                      stack.indexOf('chrome-extension://') !== -1 ||
+                      stack.indexOf('moz-extension://') !== -1 ||
+                      msg.indexOf('M_ID') !== -1
+                    ) {
+                      event.stopImmediatePropagation();
+                      event.preventDefault();
+                      return true;
+                    }
+                  }, true);
+
+                  window.addEventListener('unhandledrejection', function(event) {
+                    var reason = event.reason || '';
+                    var stack = (reason && reason.stack) || '';
+                    var str = String(reason);
+                    if (
+                      stack.indexOf('chrome-extension://') !== -1 ||
+                      stack.indexOf('moz-extension://') !== -1 ||
+                      str.indexOf('M_ID') !== -1
+                    ) {
+                      event.stopImmediatePropagation();
+                      event.preventDefault();
+                    }
+                  }, true);
+                }
+
                 function clean(root) {
                   var target = root || document;
                   if (!target.querySelectorAll) return;

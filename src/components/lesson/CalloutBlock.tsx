@@ -19,13 +19,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import { replaceInlineTags } from "@/lib/lessonParser";
-import { preprocessLatex } from "@/lib/latexHelper";
+import { preprocessLatex, enhanceKatexHtml } from "@/lib/latexHelper";
 import katex from "katex";
 
 function MathSpan({ math, className = "" }: { math: string; className?: string }) {
   const html = useMemo(() => {
     try {
-      return katex.renderToString(math, { throwOnError: false });
+      const rawHtml = katex.renderToString(math, { throwOnError: false });
+      return enhanceKatexHtml(rawHtml);
     } catch {
       return math;
     }

@@ -28,7 +28,10 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SubmitExamResult } from "@/actions/exam";
-import { Loader2 } from "lucide-react";
+import { Loader2, BrainCircuit, ArrowRight, Layers } from "lucide-react";
+import { QuestionTelemetry } from "@/types/autopsy";
+import { autopsyService } from "@/lib/autopsyService";
+import { ExamAutopsyView } from "./autopsy/ExamAutopsyView";
 
 interface ResultSummaryProps {
   exam: Exam;
@@ -39,6 +42,7 @@ interface ResultSummaryProps {
   onRetake: () => void;
   serverResult?: SubmitExamResult;
   isAdmin?: boolean;
+  telemetry?: Record<string, QuestionTelemetry>;
 }
 
 export function ResultSummary({
@@ -50,8 +54,10 @@ export function ResultSummary({
   onRetake,
   serverResult,
   isAdmin,
+  telemetry,
 }: ResultSummaryProps) {
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState<"summary" | "autopsy" | "review">("summary");
   const [isGeneratingDrill, setIsGeneratingDrill] = useState(false);
   const [filter, setFilter] = useState<"all" | "correct" | "wrong" | "unanswered">("all");
   const [userIsAdmin, setUserIsAdmin] = useState(isAdmin ?? false);
@@ -205,6 +211,19 @@ export function ResultSummary({
       }
     ];
   }, [exam, overall, sectionStats, timeUsedSeconds, answers, serverResult]);
+
+  // HSA Exam Autopsy Report Computation
+  const autopsyReport = useMemo(() => {
+    return autopsyService.generateReport({
+      examId: exam.id,
+      attemptId: serverResult?.attemptId || "current-attempt",
+      allQuestions,
+      answers,
+      reviewKeys: serverResult?.reviewKeys,
+      telemetry,
+      totalTimeSeconds: timeUsedSeconds,
+    });
+  }, [exam.id, serverResult, allQuestions, answers, telemetry, timeUsedSeconds]);
 
   // Diagnostic analysis of mistakes (Phase 4)
   const diagnosticReport: DiagnosticReport | null = useMemo(() => {
@@ -391,11 +410,65 @@ export function ResultSummary({
   }, [overall.scaledScore]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 animate-in fade-in duration-200">
+    <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-200">
       
-      {/* ===== TOP SCORE & CERTIFICATE HERO CARD ===== */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+      {/* ===== TOP NAVIGATION TABS (REFERO / CLEANSHOT STUDIO) ===== */}
+      <div className="bg-white rounded-2xl p-1.5 border border-slate-200/90 shadow-xs flex items-center gap-1.5 overflow-x-auto text-xs sm:text-sm font-bold">
+        <button
+          type="button"
+          onClick={() => setActiveTab("summary")}
+          className={`flex-1 min-w-[150px] py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            activeTab === "summary"
+              ? "bg-slate-900 text-white shadow-xs"
+              : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+          }`}
+        >
+          <BarChart3 className="w-4 h-4" />
+          <span>Tổng Quan Điểm Số</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("autopsy")}
+          className={`flex-1 min-w-[220px] py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            activeTab === "autopsy"
+              ? "bg-blue-600 text-white shadow-xs"
+              : "text-slate-600 hover:text-blue-600 hover:bg-blue-50/50"
+          }`}
+        >
+          <BrainCircuit className="w-4 h-4" />
+          <span>Khám Nghiệm Tử Huyệt (Autopsy)</span>
+          {autopsyReport.findings.length > 0 && (
+            <span className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+              activeTab === "autopsy" 
+                ? "bg-white text-blue-700" 
+                : "bg-rose-500 text-white"
+            }`}>
+              {autopsyReport.findings.length}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("review")}
+          className={`flex-1 min-w-[170px] py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            activeTab === "review"
+              ? "bg-slate-900 text-white shadow-xs"
+              : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+          }`}
+        >
+          <Eye className="w-4 h-4" />
+          <span>Xem Lại Câu Hỏi ({allQuestions.length})</span>
+        </button>
+      </div>
+
+      {/* ===== TAB 1: TỔNG QUAN ĐIỂM SỐ ===== */}
+      {activeTab === "summary" && (
+        <div className="space-y-8 animate-in fade-in duration-200">
+          {/* ===== TOP SCORE & CERTIFICATE HERO CARD ===== */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* 1. Header & Big Score Box */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
@@ -599,6 +672,36 @@ export function ResultSummary({
         )}
       </div>
 
+      {/* Autopsy Teaser Callout Banner */}
+      {autopsyReport.findings.length > 0 && (
+        <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 border border-indigo-900/50 shadow-lg">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 border border-blue-400/30 flex items-center justify-center shrink-0">
+              <BrainCircuit className="w-6 h-6 text-blue-400" />
+            </div>
+            <div>
+              <h4 className="text-base font-bold text-white flex items-center gap-2">
+                Khám Nghiệm Tử Huyệt Tư Duy (HSA Autopsy™)
+                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-black">
+                  {autopsyReport.findings.length} Vấn Đề
+                </span>
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
+                Phát hiện {autopsyReport.pacingSummary.timeSinkCount} câu sa lầy nhịp độ ({formatTime(autopsyReport.pacingSummary.timeWastedSeconds)} lãng phí), {autopsyReport.hesitationSummary.switchedCorrectToWrongCount} câu tự đổi đúng thành sai, và các bẫy đề thi ĐHQGHN.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveTab("autopsy")}
+            className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shrink-0 flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer"
+          >
+            <span>Xem Khám Nghiệm Bài Thi</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
       {/* ===== DIAGNOSTIC CARD - CHỈ HIỂN THỊ VỚI ADMIN (TEST MODE) ===== */}
       {userIsAdmin && diagnosticReport && diagnosticReport.weakSkills.length > 0 && (
         <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white rounded-3xl p-6 sm:p-8 border border-indigo-700/40 shadow-xl relative overflow-hidden">
@@ -713,90 +816,128 @@ export function ResultSummary({
           ))}
         </div>
       </div>
+        </div>
+      )}
 
-      {/* ===== QUICK QUESTION LIST FILTER & GRID ===== */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <h3 className="text-lg font-bold text-slate-900">
-            Danh sách câu hỏi & Đáp án
-          </h3>
+      {/* ===== TAB 2: KHÁM NGHIỆM TỬ HUYỆT (HSA AUTOPSY™) ===== */}
+      {activeTab === "autopsy" && (
+        <ExamAutopsyView
+          report={autopsyReport}
+          onRetakeExam={onRetake}
+          onReviewFull={() => setActiveTab("review")}
+        />
+      )}
 
-          {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto text-xs font-bold">
+      {/* ===== TAB 3: XEM LẠI CÂU HỎI & ĐÁP ÁN ===== */}
+      {activeTab === "review" && (
+        <div className="space-y-6 animate-in fade-in duration-200">
+          {/* Action Header for Review */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <div>
+              <h3 className="text-base font-bold text-slate-900">Chi Tiết Từng Câu Hỏi & Đáp Án</h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Bấm "Mở Chế Độ Xem Lại Toàn Đề" để vào phòng làm bài lật từng câu kèm lời giải và công thức KaTeX.
+              </p>
+            </div>
             <button
-              onClick={() => setFilter("all")}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${
-                filter === "all" ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
+              type="button"
+              onClick={onReview}
+              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
             >
-              Tất cả ({allQuestions.length})
-            </button>
-            <button
-              onClick={() => setFilter("correct")}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${
-                filter === "correct" ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-              }`}
-            >
-              Đúng ({overall.correct})
-            </button>
-            <button
-              onClick={() => setFilter("wrong")}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${
-                filter === "wrong" ? "bg-rose-600 text-white" : "bg-rose-50 text-rose-700 hover:bg-rose-100"
-              }`}
-            >
-              Sai ({overall.wrong})
-            </button>
-            <button
-              onClick={() => setFilter("unanswered")}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${
-                filter === "unanswered" ? "bg-slate-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              Chưa làm ({overall.unanswered})
+              <Eye className="w-4 h-4" />
+              <span>Mở Chế Độ Xem Lại Toàn Đề</span>
             </button>
           </div>
-        </div>
 
-        {/* Grid of Results */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-6 gap-3">
-          {filteredQuestions.map((q) => {
-            const userAns = answers[q.id];
-            const hasAns = Boolean(userAns && userAns.trim() !== "");
-            const isCorrect = userAns === q.correctAnswerId;
+          {/* QUICK QUESTION LIST FILTER & GRID */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <h3 className="text-lg font-bold text-slate-900">
+                Danh sách câu hỏi & Đáp án
+              </h3>
 
-            let badgeClass = "bg-slate-50 border-slate-200 text-slate-400";
-            let statusText = "Chưa làm";
-
-            if (isCorrect) {
-              badgeClass = "bg-emerald-50 border-emerald-200 text-emerald-700";
-              statusText = "Chính xác";
-            } else if (hasAns && !isCorrect) {
-              badgeClass = "bg-rose-50 border-rose-200 text-rose-700";
-              statusText = "Sai";
-            }
-
-            return (
-              <div
-                key={q.id}
-                className={`p-3 rounded-xl border text-center transition-all ${badgeClass}`}
-              >
-                <div className="text-xs font-bold">Câu {q.questionNumber}</div>
-                <div className="text-[11px] font-semibold mt-0.5 flex items-center justify-center gap-1">
-                  {isCorrect ? (
-                    <Check className="w-3 h-3 text-emerald-600" />
-                  ) : hasAns ? (
-                    <X className="w-3 h-3 text-rose-600" />
-                  ) : (
-                    <Minus className="w-3 h-3 text-slate-400" />
-                  )}
-                  {statusText}
-                </div>
+              {/* Filter Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setFilter("all")}
+                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                    filter === "all" ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
+                >
+                  Tất cả ({allQuestions.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilter("correct")}
+                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                    filter === "correct" ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                  }`}
+                >
+                  Đúng ({overall.correct})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilter("wrong")}
+                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                    filter === "wrong" ? "bg-rose-600 text-white" : "bg-rose-50 text-rose-700 hover:bg-rose-100"
+                  }`}
+                >
+                  Sai ({overall.wrong})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilter("unanswered")}
+                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                    filter === "unanswered" ? "bg-slate-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
+                >
+                  Chưa làm ({overall.unanswered})
+                </button>
               </div>
-            );
-          })}
+            </div>
+
+            {/* Grid of Results */}
+            <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-6 gap-3">
+              {filteredQuestions.map((q) => {
+                const userAns = answers[q.id];
+                const hasAns = Boolean(userAns && userAns.trim() !== "");
+                const isCorrect = userAns === q.correctAnswerId;
+
+                let badgeClass = "bg-slate-50 border-slate-200 text-slate-400";
+                let statusText = "Chưa làm";
+
+                if (isCorrect) {
+                  badgeClass = "bg-emerald-50 border-emerald-200 text-emerald-700";
+                  statusText = "Chính xác";
+                } else if (hasAns && !isCorrect) {
+                  badgeClass = "bg-rose-50 border-rose-200 text-rose-700";
+                  statusText = "Sai";
+                }
+
+                return (
+                  <div
+                    key={q.id}
+                    className={`p-3 rounded-xl border text-center transition-all ${badgeClass}`}
+                  >
+                    <div className="text-xs font-bold">Câu {q.questionNumber}</div>
+                    <div className="text-[11px] font-semibold mt-0.5 flex items-center justify-center gap-1">
+                      {isCorrect ? (
+                        <Check className="w-3 h-3 text-emerald-600" />
+                      ) : hasAns ? (
+                        <X className="w-3 h-3 text-rose-600" />
+                      ) : (
+                        <Minus className="w-3 h-3 text-slate-400" />
+                      )}
+                      {statusText}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

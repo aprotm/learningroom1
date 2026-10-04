@@ -2,10 +2,19 @@
 /**
  * Utility helper to preprocess and sanitize LaTeX strings before rendering in KaTeX / ReactMarkdown
  */
+const { compileMathInText, compileRawMathToLatex } = require("./mathCompiler.js");
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.autoWrapBareLatex = autoWrapBareLatex;
+exports.enhanceKatexHtml = enhanceKatexHtml;
 exports.normalizeFractions = normalizeFractions;
 exports.preprocessLatex = preprocessLatex;
+exports.compileMathInText = compileMathInText;
+exports.compileRawMathToLatex = compileRawMathToLatex;
+function enhanceKatexHtml(html) {
+    if (!html || typeof html !== "string")
+        return html;
+    return html.replace(/<span class="mord">−<\/span>/g, '<span class="mord math-minus">−</span>');
+}
 function autoWrapBareLatex(str) {
     if (!str || typeof str !== "string")
         return str;

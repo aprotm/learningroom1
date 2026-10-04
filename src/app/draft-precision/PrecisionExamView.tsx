@@ -35,6 +35,11 @@ import {
   FileText
 } from "lucide-react";
 import { StudentActivityStreakCard } from "@/components/home/StudentActivityStreakCard";
+import { InteractiveHeroTeaser } from "@/components/home/InteractiveHeroTeaser";
+import { BentoPillarsShowcase } from "@/components/home/BentoPillarsShowcase";
+import { HsaAutopsyHeroSpotlight } from "@/components/home/HsaAutopsyHeroSpotlight";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
+import { MathText } from "@/components/ui/MathText";
 
 interface PrecisionExamViewProps {
   initialExams: ExamSummary[];
@@ -261,6 +266,9 @@ export function PrecisionExamView({
               <button onClick={() => scrollToSection("hero-section")} className="hover:text-blue-600 transition-colors cursor-pointer">
                 Giới Thiệu
               </button>
+              <button onClick={() => scrollToSection("pillars-section")} className="hover:text-blue-600 transition-colors cursor-pointer">
+                3 Trụ Cột
+              </button>
               <button onClick={() => scrollToSection("featured-course")} className="hover:text-blue-600 transition-colors cursor-pointer font-bold text-blue-600">
                 Chuyên Đề
               </button>
@@ -309,151 +317,189 @@ export function PrecisionExamView({
       <main className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16 flex-1">
         
         {/* ======================================================================= */}
-        {/* 🔹 KHỐI 1: HERO — VÀO THẲNG VẤN ĐỀ                                      */}
+        {/* 🔹 KHỐI 1: HERO — ĐỊNH VỊ GIÁ TRỊ & TRẢI NGHIỆM TRỰC TIẾP               */}
         {/* ======================================================================= */}
         <section id="hero-section" className="relative pt-2 pb-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Cột Trái: Thông điệp tinh gọn, thực chất */}
-            <div className="lg:col-span-7 space-y-6">
+            <ScrollReveal direction="up" delay={0.05} duration={0.6} className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold tracking-wide">
-                <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                <span>CHUYÊN ĐỀ & KHẢO THÍ ĐÁNH GIÁ NĂNG LỰC ĐHQGHN</span>
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>ĐGNL ĐHQGHN 2026 · HỆ THỐNG KHẢO THÍ CHUẨN HÓA</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
-                Học Phương Pháp Chuẩn. <br />
+                Học Đúng Trọng Tâm. <br />
                 <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 bg-clip-text text-transparent">
-                  Tối Ưu Tốc Độ Giải Đề HSA.
+                  Bứt Phá Điểm Số HSA ĐHQGHN.
                 </span>
               </h1>
 
               <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
-                Nền tảng học các chuyên đề trọng tâm với phương pháp đếm nhanh, trực quan hóa bằng đồ thị và bấm máy tính thực chiến. Giúp bạn xử lý gọn gàng từng nhóm câu hỏi trong bài thi ĐGNL ĐHQGHN mà không tốn thời gian giải tay dài dòng.
+                Nền tảng khảo thí và chẩn đoán năng lực bám sát ma trận 150 câu 2026. Thay vì giải tay dàn trải, hệ thống chỉ rõ lỗ hổng kiến thức, cung cấp phương pháp đếm nhanh và tự động lưu sổ lỗi lặp lại ngắt quãng (Spaced Repetition).
               </p>
 
-              {/* Hai nút hành động chính (CTA) */}
+              {/* Nhóm nút hành động chính (CTA) */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                 <button
-                  onClick={() => scrollToSection("featured-course")}
+                  onClick={() => scrollToSection("practice-hub")}
                   className="px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-500/25 hover:shadow-lg cursor-pointer group"
                 >
-                  <span>Vào Học Chuyên Đề Ngay</span>
+                  <Play className="w-4 h-4 fill-white" />
+                  <span>Bắt Đầu Thi Thử 150 Câu</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </button>
 
-                <button
-                  onClick={() => scrollToSection("practice-hub")}
-                  className="px-5 py-3.5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-semibold text-sm transition-all text-center hover:bg-slate-50 cursor-pointer shadow-xs"
+                <Link
+                  href="/exam/hsa-sprint-2101"
+                  className="px-5 py-3.5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 text-slate-800 font-semibold text-sm transition-all text-center hover:bg-slate-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
                 >
-                  Làm Thử Đề Thi HSA
+                  <Zap className="w-4 h-4 text-amber-500 fill-amber-500/20" />
+                  <span>Luyện Nhanh 15 Phút</span>
+                </Link>
+
+                <button
+                  onClick={() => scrollToSection("pillars-section")}
+                  className="px-3 py-3.5 text-xs sm:text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors cursor-pointer text-center sm:text-left"
+                >
+                  Khám phá 3 trụ cột →
+                </button>
+
+                <button
+                  onClick={() => scrollToSection("autopsy-spotlight")}
+                  className="px-3 py-3.5 text-xs sm:text-sm font-bold text-slate-500 hover:text-rose-600 transition-colors cursor-pointer text-center sm:text-left flex items-center justify-center sm:justify-start gap-1"
+                >
+                  <span>Khám nghiệm tử huyệt</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
                 </button>
               </div>
 
-              {/* Dòng cam kết ngắn (3 gạch đầu dòng mộc mạc) */}
-              <div className="pt-4 border-t border-slate-200/80 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600 font-medium">
+              {/* Dòng cam kết & chỉ số học thuật chuẩn */}
+              <div className="pt-4 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-600 font-medium">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Bài giảng ngắn gọn (5–8 phút/bài)</span>
+                  <span>150 câu chuẩn ma trận</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Hướng dẫn Casio chi tiết</span>
+                  <span>3 phần thi độc lập</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Luyện tập có chẩn đoán đúng/sai tại chỗ</span>
+                  <span>100% KaTeX chuẩn nét</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Spaced Repetition</span>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
-            {/* Cột Phải: Thống Kê Đăng Nhập & Chuỗi Streak Học Tập */}
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <StudentActivityStreakCard />
-            </div>
+            {/* Cột Phải: Thử Thách Trực Tiếp & Chuỗi Streak Học Tập */}
+            <ScrollReveal direction="up" delay={0.15} duration={0.6} className="lg:col-span-5 flex items-center justify-center w-full">
+              <InteractiveHeroTeaser />
+            </ScrollReveal>
 
           </div>
         </section>
 
         {/* ======================================================================= */}
-        {/* 🔹 KHỐI 2: SPOTLIGHT CHUYÊN ĐỀ ĐANG MỞ (FEATURED COURSE)                 */}
+        {/* 🔹 KHỐI 1.5: BENTO GRID 3 TRỤ CỘT ĐỘT PHÁ CỦA HSA MASTER                 */}
+        {/* ======================================================================= */}
+        <BentoPillarsShowcase />
+
+        {/* ======================================================================= */}
+        {/* 🔹 KHỐI 2: HSA EXAM AUTOPSY™ — KHÁM NGHIỆM TỬ HUYỆT BÀI THI             */}
+        {/* ======================================================================= */}
+        <ScrollReveal direction="up" delay={0.08} duration={0.6}>
+          <HsaAutopsyHeroSpotlight />
+        </ScrollReveal>
+
+        {/* ======================================================================= */}
+        {/* 🔹 KHỐI 3: SPOTLIGHT CHUYÊN ĐỀ ĐANG MỞ (FEATURED COURSE)                 */}
         {/* ======================================================================= */}
         <section id="featured-course" className="scroll-mt-20 space-y-6 pt-2">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200/80">
-                <Compass className="w-3.5 h-3.5 text-indigo-600" />
-                <span>Chuyên Đề Trọng Tâm Đang Mở</span>
+          <ScrollReveal direction="up" delay={0.05}>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200/80">
+                  <Compass className="w-3.5 h-3.5 text-indigo-600" />
+                  <span>Chuyên Đề Trọng Tâm Đang Mở</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                  Chuyên Đề Trọng Tâm: Hàm Hợp — Sơ Đồ V & Ghép Trục
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
+                  Một phương pháp xuyên suốt giúp giải quyết triệt để các câu hỏi cực trị hàm hợp vận dụng cao trong phần Tư duy Định lượng.
+                </p>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Chuyên Đề Trọng Tâm: Hàm Hợp — Sơ Đồ V & Ghép Trục
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
-                Một phương pháp xuyên suốt giúp giải quyết triệt để các câu hỏi cực trị hàm hợp vận dụng cao trong phần Tư duy Định lượng.
-              </p>
-            </div>
 
-            <Link
-              href="/courses"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-300 text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 shadow-xs hover:shadow-sm transition-all self-start sm:self-auto shrink-0 group"
-            >
-              <span>Xem toàn bộ chuyên đề</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
+              <Link
+                href="/courses"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-300 text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 shadow-xs hover:shadow-sm transition-all self-start sm:self-auto shrink-0 group"
+              >
+                <span>Xem toàn bộ chuyên đề</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </ScrollReveal>
 
           {/* Danh sách 5 bài học tóm tắt */}
-          <div className="bg-white border border-slate-200/90 rounded-2xl divide-y divide-slate-100 shadow-xs overflow-hidden">
+          <StaggerContainer staggerDelay={0.06} className="bg-white border border-slate-200/90 rounded-2xl divide-y divide-slate-100 shadow-xs overflow-hidden">
             {featuredLessons.map((lesson) => (
-              <Link
-                key={lesson.id}
-                href={lesson.href}
-                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-blue-50/40 transition-colors group"
-              >
-                <div className="flex items-start sm:items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white flex items-center justify-center font-black text-xs shrink-0 transition-colors">
-                    {lesson.number}
+              <StaggerItem key={lesson.id}>
+                <Link
+                  href={lesson.href}
+                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-blue-50/40 transition-colors group block"
+                >
+                  <div className="flex items-start sm:items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white flex items-center justify-center font-black text-xs shrink-0 transition-colors">
+                      {lesson.number}
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-sm sm:text-base text-slate-900 group-hover:text-blue-700 transition-colors">
+                        <MathText text={lesson.title} />
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        <MathText text={lesson.highlight} />
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-bold text-sm sm:text-base text-slate-900 group-hover:text-blue-700 transition-colors">
-                      {lesson.title}
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      {lesson.highlight}
-                    </p>
-                  </div>
-                </div>
 
-                <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
-                  <span className="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
-                    {lesson.meta}
-                  </span>
-                  <span className="text-[11px] sm:text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
-                    {lesson.level}
-                  </span>
-                  <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
-                </div>
-              </Link>
+                  <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
+                    <span className="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                      {lesson.meta}
+                    </span>
+                    <span className="text-[11px] sm:text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
+                      {lesson.level}
+                    </span>
+                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+                  </div>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md">
-            <div>
-              <div className="font-bold text-sm sm:text-base">
-                Sẵn sàng giải quyết trọn vẹn câu hỏi cực trị hàm hợp?
+          <ScrollReveal direction="up" delay={0.1}>
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md">
+              <div>
+                <div className="font-bold text-sm sm:text-base">
+                  Sẵn sàng giải quyết trọn vẹn câu hỏi cực trị hàm hợp?
+                </div>
+                <div className="text-xs text-blue-100 mt-0.5">
+                  5 bài học chuẩn mực · 23 câu luyện tập có giải thích chi tiết · Tối ưu Casio
+                </div>
               </div>
-              <div className="text-xs text-blue-100 mt-0.5">
-                5 bài học chuẩn mực · 23 câu luyện tập có giải thích chi tiết · Tối ưu Casio
-              </div>
+
+              <Link
+                href="/courses/so-do-v-l1"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-blue-700 font-extrabold text-xs sm:text-sm text-center shadow-xs hover:shadow-md transition-all shrink-0"
+              >
+                Bắt đầu học từ Bài 1 &rarr;
+              </Link>
             </div>
-
-            <Link
-              href="/courses/so-do-v-l1"
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-blue-700 font-extrabold text-xs sm:text-sm text-center shadow-xs hover:shadow-md transition-all shrink-0"
-            >
-              Bắt đầu học từ Bài 1 &rarr;
-            </Link>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* ======================================================================= */}
@@ -461,24 +507,27 @@ export function PrecisionExamView({
         {/* 🔹 KHỐI 3: 3 BƯỚC HỌC TẬP THỰC TẾ (HIGHLIGHTED BOX & CHIA BÀI)            */}
         {/* ======================================================================= */}
         <section id="how-it-works" className="scroll-mt-20 space-y-8 pt-4">
-          <div className="text-center max-w-2xl mx-auto space-y-2.5">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-black uppercase tracking-wider border border-blue-200/80 shadow-2xs">
-              <Layers className="w-3.5 h-3.5 text-blue-600" />
-              <span>Quy Trình Học Tập Thực Chất · Chuẩn Ma Trận HSA</span>
+          <ScrollReveal direction="up" delay={0.05}>
+            <div className="text-center max-w-2xl mx-auto space-y-2.5">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-black uppercase tracking-wider border border-blue-200/80 shadow-2xs">
+                <Layers className="w-3.5 h-3.5 text-blue-600" />
+                <span>Quy Trình Học Tập Thực Chất · Chuẩn Ma Trận HSA</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                3 Bước Học Tập Thực Tế
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+                Không học dàn trải lý thuyết suông. Mỗi chuyên đề đi thẳng từ bản chất phương pháp đến nhận diện bẫy đề thi và khắc phục dứt điểm câu sai.
+              </p>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              3 Bước Học Tập Thực Tế
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
-              Không học dàn trải lý thuyết suông. Mỗi chuyên đề đi thẳng từ bản chất phương pháp đến nhận diện bẫy đề thi và khắc phục dứt điểm câu sai.
-            </p>
-          </div>
+          </ScrollReveal>
 
           {/* 3 HIGHLIGHTED BOXES WITH MODULAR CHIA BÀI */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
+          <StaggerContainer staggerDelay={0.12} className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
             
             {/* BOX 1: BLUE HIGHLIGHTED BOX */}
-            <div className="relative rounded-3xl p-6 sm:p-7 border-2 border-blue-400/50 bg-gradient-to-b from-blue-50/90 via-white to-white shadow-md shadow-blue-500/5 hover:shadow-xl hover:border-blue-600 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+            <StaggerItem className="h-full flex flex-col">
+              <div className="h-full relative rounded-3xl p-6 sm:p-7 border-2 border-blue-400/50 bg-gradient-to-b from-blue-50/90 via-white to-white shadow-md shadow-blue-500/5 hover:shadow-xl hover:border-blue-600 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
               <div className="space-y-4">
                 {/* Header step & badges */}
                 <div className="flex items-center justify-between">
@@ -536,668 +585,697 @@ export function PrecisionExamView({
                 <span className="text-blue-600 group-hover:translate-x-1 transition-transform font-black">→</span>
               </div>
             </div>
+            </StaggerItem>
 
             {/* BOX 2: INDIGO HIGHLIGHTED BOX */}
-            <div className="relative rounded-3xl p-6 sm:p-7 border-2 border-indigo-400/50 bg-gradient-to-b from-indigo-50/90 via-white to-white shadow-md shadow-indigo-500/5 hover:shadow-xl hover:border-indigo-600 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-              <div className="space-y-4">
-                {/* Header step & badges */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-xl bg-indigo-600 text-white font-black text-xs uppercase tracking-wider shadow-xs shadow-indigo-500/30">
-                      Chặng 02
-                    </span>
-                    <span className="text-[11px] font-bold text-indigo-800 bg-indigo-100/80 px-2.5 py-0.5 rounded-lg flex items-center gap-1">
-                      <Target className="w-3 h-3 text-indigo-600" /> 4–5 câu then chốt
-                    </span>
+            <StaggerItem className="h-full flex flex-col">
+              <div className="h-full relative rounded-3xl p-6 sm:p-7 border-2 border-indigo-400/50 bg-gradient-to-b from-indigo-50/90 via-white to-white shadow-md shadow-indigo-500/5 hover:shadow-xl hover:border-indigo-600 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                <div className="space-y-4">
+                  {/* Header step & badges */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="px-3 py-1 rounded-xl bg-indigo-600 text-white font-black text-xs uppercase tracking-wider shadow-xs shadow-indigo-500/30">
+                        Chặng 02
+                      </span>
+                      <span className="text-[11px] font-bold text-indigo-800 bg-indigo-100/80 px-2.5 py-0.5 rounded-lg flex items-center gap-1">
+                        <Target className="w-3 h-3 text-indigo-600" /> 4–5 câu then chốt
+                      </span>
+                    </div>
+                    <div className="w-10 h-10 rounded-2xl bg-indigo-600/10 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-2xs">
+                      <Target className="w-5 h-5" />
+                    </div>
                   </div>
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-600/10 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-2xs">
-                    <Target className="w-5 h-5" />
+
+                  {/* Title */}
+                  <div>
+                    <h3 className="font-black text-slate-900 text-lg leading-snug">
+                      Bước 2: Luyện ngay 4–5 câu then chốt
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                      Làm bài tập mục tiêu bám sát định dạng đề thi. Nhận diện ngay các bẫy đề thi hay gài (tiếp xúc đỉnh, đếm trùng, nghiệm kép).
+                    </p>
+                  </div>
+
+                  {/* Chia bài - Key Action Checklist */}
+                  <div className="p-3.5 rounded-2xl bg-white/90 border border-indigo-200/70 space-y-2 text-xs">
+                    <div className="font-black text-indigo-900 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" /> Kỹ năng bẻ khóa bẫy đề:
+                    </div>
+                    <ul className="space-y-1.5 text-slate-700">
+                      <li className="flex items-start gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-0.5" />
+                        <span>Hóa giải bẫy đếm trùng và nghiệm kép</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-0.5" />
+                        <span>
+                          <MathText text="Nhận diện điểm tiếp xúc đỉnh u(x) = m" />
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-0.5" />
+                        <span>Chẩn đoán đúng/sai và phân tích lỗi tại chỗ</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
 
-                {/* Title */}
-                <div>
-                  <h3 className="font-black text-slate-900 text-lg leading-snug">
-                    Bước 2: Luyện ngay 4–5 câu then chốt
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Làm bài tập mục tiêu bám sát định dạng đề thi. Nhận diện ngay các bẫy đề thi hay gài (tiếp xúc đỉnh, đếm trùng, nghiệm kép).
-                  </p>
-                </div>
-
-                {/* Chia bài - Key Action Checklist */}
-                <div className="p-3.5 rounded-2xl bg-white/90 border border-indigo-200/70 space-y-2 text-xs">
-                  <div className="font-black text-indigo-900 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" /> Kỹ năng bẻ khóa bẫy đề:
-                  </div>
-                  <ul className="space-y-1.5 text-slate-700">
-                    <li className="flex items-start gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-0.5" />
-                      <span>Hóa giải bẫy đếm trùng và nghiệm kép</span>
-                    </li>
-                    <li className="flex items-start gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-0.5" />
-                      <span>Nhận diện điểm tiếp xúc đỉnh u(x) = m</span>
-                    </li>
-                    <li className="flex items-start gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-0.5" />
-                      <span>Chẩn đoán đúng/sai và phân tích lỗi tại chỗ</span>
-                    </li>
-                  </ul>
+                {/* Bottom Target Highlight Strip */}
+                <div className="mt-5 pt-3.5 border-t border-indigo-100 flex items-center justify-between text-xs font-bold text-indigo-700">
+                  <span className="flex items-center gap-1.5">
+                    <Target className="w-3.5 h-3.5 text-indigo-600" />
+                    Hóa giải bẫy đếm nghiệm
+                  </span>
+                  <span className="text-indigo-600 group-hover:translate-x-1 transition-transform font-black">→</span>
                 </div>
               </div>
-
-              {/* Bottom Target Highlight Strip */}
-              <div className="mt-5 pt-3.5 border-t border-indigo-100 flex items-center justify-between text-xs font-bold text-indigo-700">
-                <span className="flex items-center gap-1.5">
-                  <Target className="w-3.5 h-3.5 text-indigo-600" />
-                  Hóa giải bẫy đếm nghiệm
-                </span>
-                <span className="text-indigo-600 group-hover:translate-x-1 transition-transform font-black">→</span>
-              </div>
-            </div>
+            </StaggerItem>
 
             {/* BOX 3: EMERALD HIGHLIGHTED BOX */}
-            <div className="relative rounded-3xl p-6 sm:p-7 border-2 border-emerald-400/50 bg-gradient-to-b from-emerald-50/90 via-white to-white shadow-md shadow-emerald-500/5 hover:shadow-xl hover:border-emerald-600 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-              <div className="space-y-4">
-                {/* Header step & badges */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-xl bg-emerald-600 text-white font-black text-xs uppercase tracking-wider shadow-xs shadow-emerald-500/30">
-                      Chặng 03
-                    </span>
-                    <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100/80 px-2.5 py-0.5 rounded-lg flex items-center gap-1">
-                      <Repeat className="w-3 h-3 text-emerald-600" /> Spaced Repetition
-                    </span>
+            <StaggerItem className="h-full flex flex-col">
+              <div className="h-full relative rounded-3xl p-6 sm:p-7 border-2 border-emerald-400/50 bg-gradient-to-b from-emerald-50/90 via-white to-white shadow-md shadow-emerald-500/5 hover:shadow-xl hover:border-emerald-600 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                <div className="space-y-4">
+                  {/* Header step & badges */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="px-3 py-1 rounded-xl bg-emerald-600 text-white font-black text-xs uppercase tracking-wider shadow-xs shadow-emerald-500/30">
+                        Chặng 03
+                      </span>
+                      <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100/80 px-2.5 py-0.5 rounded-lg flex items-center gap-1">
+                        <Repeat className="w-3 h-3 text-emerald-600" /> Spaced Repetition
+                      </span>
+                    </div>
+                    <div className="w-10 h-10 rounded-2xl bg-emerald-600/10 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-2xs">
+                      <BookMarked className="w-5 h-5" />
+                    </div>
                   </div>
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-600/10 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-2xs">
-                    <BookMarked className="w-5 h-5" />
+
+                  {/* Title */}
+                  <div>
+                    <h3 className="font-black text-slate-900 text-lg leading-snug">
+                      Bước 3: Tự động lưu và sửa câu sai
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                      Những câu làm sai được tự động ghi nhận vào sổ theo dõi kèm nguyên nhân sai sót, giúp bạn ôn lại đúng chỗ hổng trước kỳ thi.
+                    </p>
+                  </div>
+
+                  {/* Chia bài - Key Action Checklist */}
+                  <div className="p-3.5 rounded-2xl bg-white/90 border border-emerald-200/70 space-y-2 text-xs">
+                    <div className="font-black text-emerald-900 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                      <BookMarked className="w-3.5 h-3.5 text-emerald-600" /> Cơ chế khắc phục lỗ hổng:
+                    </div>
+                    <ul className="space-y-1.5 text-slate-700">
+                      <li className="flex items-start gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>Tự động phân loại: Cần ôn vs Đã thành thạo</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>Nhắc lịch ôn lại ngắt quãng (Ngày 1, 3, 7)</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>Thu hồi trọn vẹn điểm số bị mất oan</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
 
-                {/* Title */}
-                <div>
-                  <h3 className="font-black text-slate-900 text-lg leading-snug">
-                    Bước 3: Tự động lưu và sửa câu sai
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Những câu làm sai được tự động ghi nhận vào sổ theo dõi kèm nguyên nhân sai sót, giúp bạn ôn lại đúng chỗ hổng trước kỳ thi.
-                  </p>
-                </div>
-
-                {/* Chia bài - Key Action Checklist */}
-                <div className="p-3.5 rounded-2xl bg-white/90 border border-emerald-200/70 space-y-2 text-xs">
-                  <div className="font-black text-emerald-900 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
-                    <BookMarked className="w-3.5 h-3.5 text-emerald-600" /> Cơ chế khắc phục lỗ hổng:
-                  </div>
-                  <ul className="space-y-1.5 text-slate-700">
-                    <li className="flex items-start gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>Tự động phân loại: Cần ôn vs Đã thành thạo</span>
-                    </li>
-                    <li className="flex items-start gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>Nhắc lịch ôn lại ngắt quãng (Ngày 1, 3, 7)</span>
-                    </li>
-                    <li className="flex items-start gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>Thu hồi trọn vẹn điểm số bị mất oan</span>
-                    </li>
-                  </ul>
+                {/* Bottom Target Highlight Strip */}
+                <div className="mt-5 pt-3.5 border-t border-emerald-100 flex items-center justify-between text-xs font-bold text-emerald-700">
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    Sổ theo dõi & lặp lại ngắt quãng
+                  </span>
+                  <span className="text-emerald-600 group-hover:translate-x-1 transition-transform font-black">→</span>
                 </div>
               </div>
+            </StaggerItem>
 
-              {/* Bottom Target Highlight Strip */}
-              <div className="mt-5 pt-3.5 border-t border-emerald-100 flex items-center justify-between text-xs font-bold text-emerald-700">
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                  Sổ theo dõi & lặp lại ngắt quãng
-                </span>
-                <span className="text-emerald-600 group-hover:translate-x-1 transition-transform font-black">→</span>
-              </div>
-            </div>
-
-          </div>
+          </StaggerContainer>
         </section>
 
         {/* ======================================================================= */}
-        {/* 🔹 KHỐI 4: PHÒNG THI MÔ PHỎNG HSA (EXAM SECTION)                         */}
+        {/* ======================================================================= */}
+        {/* 🔹 KHỐI 5: PHÒNG THI MÔ PHỎNG HSA (EXAM SECTION)                         */}
         {/* ======================================================================= */}
         <section id="practice-hub" className="scroll-mt-20 space-y-8 pt-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-bold text-xs border border-blue-200/60 mb-1">
-                ⚡ TRUNG TÂM LUYỆN ĐỀ TRỰC TUYẾN
+          <ScrollReveal direction="up" delay={0.05}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-bold text-xs border border-blue-200/60 mb-1">
+                  ⚡ TRUNG TÂM LUYỆN ĐỀ TRỰC TUYẾN
+                </div>
+                <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+                  Thi Thử Thực Chiến Theo Ma Trận HSA
+                </h2>
               </div>
-              <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-                Thi Thử Thực Chiến Theo Ma Trận HSA
-              </h2>
+              <span className="text-xs text-slate-500 font-medium">Cấu trúc đề cập nhật mới nhất 2026</span>
             </div>
-            <span className="text-xs text-slate-500 font-medium">Cấu trúc đề cập nhật mới nhất 2026</span>
-          </div>
+          </ScrollReveal>
 
           {/* ===== BÀN ĐIỀU KHIỂN THI THỬ CHUẨN HSA ===== */}
-          <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl text-white relative overflow-hidden flex flex-col justify-between space-y-6">
-            <div 
-              className="absolute inset-0 opacity-10 pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
-                backgroundSize: "20px 20px"
-              }}
-            />
-            <div className="absolute -top-20 -right-20 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
+          <ScrollReveal direction="up" delay={0.1}>
+            <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl text-white relative overflow-hidden flex flex-col justify-between space-y-6">
+              <div 
+                className="absolute inset-0 opacity-10 pointer-events-none"
+                style={{
+                  backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+                  backgroundSize: "20px 20px"
+                }}
+              />
+              <div className="absolute -top-20 -right-20 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="space-y-4 relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/25 text-blue-300 text-xs font-semibold font-mono">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
-                MÔ HÌNH THI FULL 150 CÂU KHẢO THÍ
-              </div>
+              <div className="space-y-4 relative z-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/25 text-blue-300 text-xs font-semibold font-mono">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
+                  MÔ HÌNH THI FULL 150 CÂU KHẢO THÍ
+                </div>
 
-              <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                  Thi Thử Thực Chiến Theo Ma Trận HSA
-                </h3>
-                <div className="text-xs text-blue-300/80 font-mono mt-1">
-                  (150 câu · 195 phút · Thang điểm 150)
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    Thi Thử Thực Chiến Theo Ma Trận HSA
+                  </h3>
+                  <div className="text-xs text-blue-300/80 font-mono mt-1">
+                    (150 câu · 195 phút · Thang điểm 150)
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                  Đề thi đầy đủ 3 phần độc lập (Định lượng, Định tính, Tự chọn Tiếng Anh/KHTN/KHXH) với giao diện làm bài, đồng hồ đếm ngược và bảng điểm chi tiết.
+                </p>
+
+                {/* 3 Lựa chọn nhanh */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+                  <span className="text-xs text-slate-400 font-medium shrink-0 font-mono">Chọn Tổ hợp thi:</span>
+                  <div className="inline-flex flex-wrap p-1 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedGroup("group-1")}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        selectedGroup === "group-1"
+                          ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
+                          : "text-slate-300 hover:text-white hover:bg-white/10"
+                      }`}
+                    >
+                      Đề Toàn Diện: Tổ hợp 1 (Tiếng Anh)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedGroup("group-2")}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        selectedGroup === "group-2"
+                          ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
+                          : "text-slate-300 hover:text-white hover:bg-white/10"
+                      }`}
+                    >
+                      Đề Toàn Diện: Tổ hợp 2 (KHTN: Lý - Hóa - Sinh)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedGroup("group-3")}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        selectedGroup === "group-3"
+                          ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
+                          : "text-slate-300 hover:text-white hover:bg-white/10"
+                      }`}
+                    >
+                      Đề Toàn Diện: Tổ hợp 3 (KHXH: Sử - Địa)
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                Đề thi đầy đủ 3 phần độc lập (Định lượng, Định tính, Tự chọn Tiếng Anh/KHTN/KHXH) với giao diện làm bài, đồng hồ đếm ngược và bảng điểm chi tiết.
-              </p>
+              {/* Action Buttons */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3 border-t border-white/10 relative z-10">
+                <button
+                  onClick={() => handleStartPractice(getFullModeName())}
+                  className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-600/30 cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-white" />
+                  <span>Vào Thi Đề Full 150 Câu Ngay</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-              {/* 3 Lựa chọn nhanh */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
-                <span className="text-xs text-slate-400 font-medium shrink-0 font-mono">Chọn Tổ hợp thi:</span>
-                <div className="inline-flex flex-wrap p-1 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedGroup("group-1")}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      selectedGroup === "group-1"
-                        ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
-                        : "text-slate-300 hover:text-white hover:bg-white/10"
-                    }`}
-                  >
-                    Đề Toàn Diện: Tổ hợp 1 (Tiếng Anh)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedGroup("group-2")}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      selectedGroup === "group-2"
-                        ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
-                        : "text-slate-300 hover:text-white hover:bg-white/10"
-                    }`}
-                  >
-                    Đề Toàn Diện: Tổ hợp 2 (KHTN: Lý - Hóa - Sinh)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedGroup("group-3")}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      selectedGroup === "group-3"
-                        ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
-                        : "text-slate-300 hover:text-white hover:bg-white/10"
-                    }`}
-                  >
-                    Đề Toàn Diện: Tổ hợp 3 (KHXH: Sử - Địa)
-                  </button>
-                </div>
+                <button
+                  onClick={() => scrollToSection("exam-library")}
+                  className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-medium text-sm text-center transition-all cursor-pointer"
+                >
+                  Xem Toàn Bộ Kho Đề ({initialExams.length}) →
+                </button>
               </div>
             </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3 border-t border-white/10 relative z-10">
-              <button
-                onClick={() => handleStartPractice(getFullModeName())}
-                className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-600/30 cursor-pointer"
-              >
-                <Play className="w-4 h-4 fill-white" />
-                <span>Vào Thi Đề Full 150 Câu Ngay</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={() => scrollToSection("exam-library")}
-                className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-medium text-sm text-center transition-all cursor-pointer"
-              >
-                Xem Toàn Bộ Kho Đề ({initialExams.length}) →
-              </button>
-            </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* ======================================================================= */}
-        {/* 🔹 KHỐI 5: KHO ĐỀ MẪU TỐI ƯU THÔNG MINH (NON-BLOATED SMART CATALOG)      */}
+        {/* ======================================================================= */}
+        {/* 🔹 KHỐI 6: KHO ĐỀ MẪU TỐI ƯU THÔNG MINH (NON-BLOATED SMART CATALOG)      */}
         {/* ======================================================================= */}
         <section id="exam-library" className="space-y-6 pt-6 border-t border-slate-200/80">
           {/* Header & Controls */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-mono text-xs font-bold border border-blue-200/60 mb-1.5">
-                KHO ĐỀ THI KHẢO THÍ CHUẨN HÓA ({initialExams.length} ĐỀ)
+          <ScrollReveal direction="up" delay={0.05}>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-mono text-xs font-bold border border-blue-200/60 mb-1.5">
+                  KHO ĐỀ THI KHẢO THÍ CHUẨN HÓA ({initialExams.length} ĐỀ)
+                </div>
+                <h2 className="text-2xl font-black tracking-tight text-slate-900">
+                  Ngân Hàng Đề Thi Khảo Thí Thông Minh
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
+                  Hệ thống gom nhóm bộ đề khoa học, loại bỏ thẻ lặp trùng lặp và hỗ trợ bảng tra cứu kinh điển theo ma trận ĐHQGHN 2026.
+                </p>
               </div>
-              <h2 className="text-2xl font-black tracking-tight text-slate-900">
-                Ngân Hàng Đề Thi Khảo Thí Thông Minh
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
-                Hệ thống gom nhóm bộ đề khoa học, loại bỏ thẻ lặp trùng lặp và hỗ trợ bảng tra cứu kinh điển theo ma trận ĐHQGHN 2026.
-              </p>
+
+              {/* Smart View Switcher: Grid vs Classic Table */}
+              <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0 self-start md:self-auto">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("smart")}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                    viewMode === "smart"
+                      ? "bg-white text-slate-900 shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5 text-blue-600" />
+                  <span>🗂️ Bộ Đề Trọng Tâm</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setViewMode("table")}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                    viewMode === "table"
+                      ? "bg-white text-slate-900 shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <TableIcon className="w-3.5 h-3.5 text-indigo-600" />
+                  <span>📋 Bảng Tra Cứu Classic</span>
+                </button>
+              </div>
             </div>
 
-            {/* Smart View Switcher: Grid vs Classic Table */}
-            <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0 self-start md:self-auto">
-              <button
-                type="button"
-                onClick={() => setViewMode("smart")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                  viewMode === "smart"
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <LayoutGrid className="w-3.5 h-3.5 text-blue-600" />
-                <span>🗂️ Bộ Đề Trọng Tâm</span>
-              </button>
+            {/* Search bar & Filter Pills */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3">
+              <div className="relative max-w-md w-full">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Tìm kiếm theo mã đề, tên đề, phân môn..."
+                  className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-xs"
+                />
+              </div>
 
-              <button
-                type="button"
-                onClick={() => setViewMode("table")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                  viewMode === "table"
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <TableIcon className="w-3.5 h-3.5 text-indigo-600" />
-                <span>📋 Bảng Tra Cứu Classic</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100/90 border border-slate-200 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setActiveFilter("all")}
+                  className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    activeFilter === "all" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Tất cả ({initialExams.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveFilter("full")}
+                  className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    activeFilter === "full" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Đề Full 150 câu
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveFilter("sprint")}
+                  className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    activeFilter === "sprint" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Luyện Tốc Độ 15p
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveFilter("english")}
+                  className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    activeFilter === "english" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Tiếng Anh
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveFilter("science")}
+                  className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    activeFilter === "science" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Khoa học
+                </button>
+              </div>
             </div>
-          </div>
-
-          {/* Search bar & Filter Pills */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-            <div className="relative max-w-md w-full">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Tìm kiếm theo mã đề, tên đề, phân môn..."
-                className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-xs"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100/90 border border-slate-200 text-xs">
-              <button
-                type="button"
-                onClick={() => setActiveFilter("all")}
-                className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                  activeFilter === "all" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Tất cả ({initialExams.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveFilter("full")}
-                className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                  activeFilter === "full" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Đề Full 150 câu
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveFilter("sprint")}
-                className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                  activeFilter === "sprint" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Luyện Tốc Độ 15p
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveFilter("english")}
-                className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                  activeFilter === "english" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Tiếng Anh
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveFilter("science")}
-                className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                  activeFilter === "science" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Khoa học
-              </button>
-            </div>
-          </div>
+          </ScrollReveal>
 
           {/* =================================================================== */}
           {/* VIEW 1: SMART BUNDLE CARDS (6 Smart Cards instead of 23 bloated)     */}
           {/* =================================================================== */}
           {viewMode === "smart" ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+            <StaggerContainer staggerDelay={0.07} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
               
               {/* SMART CARD 1: SPRINT SERIES (Gom 7 đề Sprint) */}
-              <div className="bg-white border border-amber-300/80 hover:border-amber-500 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group relative overflow-hidden">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-extrabold text-[11px] flex items-center gap-1 border border-amber-200">
-                      <Zap className="w-3 h-3 text-amber-600 fill-amber-600" />
-                      Phản xạ 15 phút (15 câu)
-                    </span>
-                    <span className="text-xs font-mono text-slate-400">15p · 7 đề</span>
-                  </div>
+              <StaggerItem className="h-full flex flex-col">
+                <div className="h-full bg-white border border-amber-300/80 hover:border-amber-500 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group relative overflow-hidden">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-extrabold text-[11px] flex items-center gap-1 border border-amber-200">
+                        <Zap className="w-3 h-3 text-amber-600 fill-amber-600" />
+                        Phản xạ 15 phút (15 câu)
+                      </span>
+                      <span className="text-xs font-mono text-slate-400">15p · 7 đề</span>
+                    </div>
 
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-amber-700 transition-colors">
-                      Sprint Series: Luyện Phản Xạ Nhanh
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                      Bộ 7 đề trắc nghiệm ngắn quét toàn bộ dạng câu hỏi nhận biết - thông hiểu, tối ưu phản xạ dưới áp lực 1 phút/câu.
-                    </p>
-                  </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-amber-700 transition-colors">
+                        Sprint Series: Luyện Phản Xạ Nhanh
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        Bộ 7 đề trắc nghiệm ngắn quét toàn bộ dạng câu hỏi nhận biết - thông hiểu, tối ưu phản xạ dưới áp lực 1 phút/câu.
+                      </p>
+                    </div>
 
-                  {/* Smart Series Selector */}
-                  <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                    <div className="text-[11px] font-semibold text-slate-500 font-mono">CHỌN ĐỀ TRONG BỘ (7 ĐỀ):</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {sprintOptions.map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setSelectedSprintId(opt.id)}
-                          className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
-                            selectedSprintId === opt.id
-                              ? "bg-amber-500 text-slate-950 shadow-xs"
-                              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
+                    {/* Smart Series Selector */}
+                    <div className="pt-2 border-t border-slate-100 space-y-1.5">
+                      <div className="text-[11px] font-semibold text-slate-500 font-mono">CHỌN ĐỀ TRONG BỘ (7 ĐỀ):</div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {sprintOptions.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setSelectedSprintId(opt.id)}
+                            className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                              selectedSprintId === opt.id
+                                ? "bg-amber-500 text-slate-950 shadow-xs"
+                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <Link
-                  href={`/exam/${selectedSprintId}`}
-                  className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-slate-950 font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                >
-                  <span>Bắt đầu {sprintOptions.find(o => o.id === selectedSprintId)?.desc || "Đề Sprint"} (15p)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+                  <Link
+                    href={`/exam/${selectedSprintId}`}
+                    className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-slate-950 font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  >
+                    <span>Bắt đầu {sprintOptions.find(o => o.id === selectedSprintId)?.desc || "Đề Sprint"} (15p)</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </StaggerItem>
 
               {/* SMART CARD 2: CHUỖI ĐỀ TỔ HỢP 1 TIẾNG ANH (Gom 5 đề Tiếng Anh) */}
-              <div className="bg-white border border-slate-200/90 hover:border-blue-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-[11px] flex items-center gap-1 border border-blue-200/60">
-                      <Globe2 className="w-3 h-3 text-blue-600" />
-                      Tổ Hợp 1: Tiếng Anh (150 câu)
-                    </span>
-                    <span className="text-xs font-mono text-slate-400">195p · 5 đề</span>
-                  </div>
+              <StaggerItem className="h-full flex flex-col">
+                <div className="h-full bg-white border border-slate-200/90 hover:border-blue-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-[11px] flex items-center gap-1 border border-blue-200/60">
+                        <Globe2 className="w-3 h-3 text-blue-600" />
+                        Tổ Hợp 1: Tiếng Anh (150 câu)
+                      </span>
+                      <span className="text-xs font-mono text-slate-400">195p · 5 đề</span>
+                    </div>
 
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-blue-600 transition-colors">
-                      Chuỗi Đề Thi Chuẩn: Tổ Hợp Tiếng Anh
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                      Cấu trúc chuẩn 3 phần: Định lượng (50 câu) + Định tính (50 câu) + Ngoại ngữ Tiếng Anh (50 câu) bám sát đề thi ĐHQGHN.
-                    </p>
-                  </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-blue-600 transition-colors">
+                        Chuỗi Đề Thi Chuẩn: Tổ Hợp Tiếng Anh
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        Cấu trúc chuẩn 3 phần: Định lượng (50 câu) + Định tính (50 câu) + Ngoại ngữ Tiếng Anh (50 câu) bám sát đề thi ĐHQGHN.
+                      </p>
+                    </div>
 
-                  {/* Smart Series Selector */}
-                  <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                    <div className="text-[11px] font-semibold text-slate-500 font-mono">CHỌN ĐỀ TRONG BỘ (5 ĐỀ):</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {englishOptions.map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setSelectedEngId(opt.id)}
-                          className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
-                            selectedEngId === opt.id
-                              ? "bg-blue-600 text-white shadow-xs"
-                              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
+                    {/* Smart Series Selector */}
+                    <div className="pt-2 border-t border-slate-100 space-y-1.5">
+                      <div className="text-[11px] font-semibold text-slate-500 font-mono">CHỌN ĐỀ TRONG BỘ (5 ĐỀ):</div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {englishOptions.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setSelectedEngId(opt.id)}
+                            className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                              selectedEngId === opt.id
+                                ? "bg-blue-600 text-white shadow-xs"
+                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <Link
-                  href={`/exam/${selectedEngId}`}
-                  className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                >
-                  <span>Vào Thi {englishOptions.find(o => o.id === selectedEngId)?.desc || "Đề Tiếng Anh"}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+                  <Link
+                    href={`/exam/${selectedEngId}`}
+                    className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  >
+                    <span>Vào Thi {englishOptions.find(o => o.id === selectedEngId)?.desc || "Đề Tiếng Anh"}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </StaggerItem>
 
               {/* SMART CARD 3: TỔ HỢP 2/3 KHOA HỌC TỰ NHIÊN & XÃ HỘI */}
-              <div className="bg-white border border-slate-200/90 hover:border-indigo-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-[11px] flex items-center gap-1 border border-indigo-200/60">
-                      <Compass className="w-3 h-3 text-indigo-600" />
-                      Tổ Hợp 2/3: Khoa Học (150 câu)
-                    </span>
-                    <span className="text-xs font-mono text-slate-400">195p · Đầy đủ</span>
+              <StaggerItem className="h-full flex flex-col">
+                <div className="h-full bg-white border border-slate-200/90 hover:border-indigo-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-[11px] flex items-center gap-1 border border-indigo-200/60">
+                        <Compass className="w-3 h-3 text-indigo-600" />
+                        Tổ Hợp 2/3: Khoa Học (150 câu)
+                      </span>
+                      <span className="text-xs font-mono text-slate-400">195p · Đầy đủ</span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-indigo-600 transition-colors">
+                        Đề Thi Chuẩn: Khoa Học Tự Nhiên & Xã Hội
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        Mô phỏng 3 phần độc lập: Toán học + Ngữ văn + Phần 3 liên môn Sinh học, Lịch sử, Địa lí với ma trận đề thi 2026.
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-600">
+                      <div className="flex items-center justify-between">
+                        <span>Độ phân hóa:</span>
+                        <span className="font-bold text-indigo-600">Vận dụng cao</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Kiểm duyệt:</span>
+                        <span className="font-semibold text-emerald-600">100% Ma trận chuẩn</span>
+                      </div>
+                    </div>
                   </div>
 
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-indigo-600 transition-colors">
-                      Đề Thi Chuẩn: Khoa Học Tự Nhiên & Xã Hội
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                      Mô phỏng 3 phần độc lập: Toán học + Ngữ văn + Phần 3 liên môn Sinh học, Lịch sử, Địa lí với ma trận đề thi 2026.
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-600">
-                    <div className="flex items-center justify-between">
-                      <span>Độ phân hóa:</span>
-                      <span className="font-bold text-indigo-600">Vận dụng cao</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>Kiểm duyệt:</span>
-                      <span className="font-semibold text-emerald-600">100% Ma trận chuẩn</span>
-                    </div>
-                  </div>
+                  <Link
+                    href="/exam/hsa-full-soc-5995"
+                    className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  >
+                    <span>Vào Thi Đề Khoa Học (195p)</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
-
-                <Link
-                  href="/exam/hsa-full-soc-5995"
-                  className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                >
-                  <span>Vào Thi Đề Khoa Học (195p)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+              </StaggerItem>
 
               {/* SMART CARD 4: ĐỀ MẪU TOÀN DIỆN SỐ 01 (FLAGSHIP) */}
-              <div className="bg-white border border-slate-200/90 hover:border-slate-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 font-extrabold text-[11px] border border-slate-200">
-                      🏆 Đề Toàn Diện Tiêu Chuẩn
-                    </span>
-                    <span className="text-xs font-mono text-slate-400">150 câu · 195p</span>
+              <StaggerItem className="h-full flex flex-col">
+                <div className="h-full bg-white border border-slate-200/90 hover:border-slate-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 font-extrabold text-[11px] border border-slate-200">
+                        🏆 Đề Toàn Diện Tiêu Chuẩn
+                      </span>
+                      <span className="text-xs font-mono text-slate-400">150 câu · 195p</span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-blue-600 transition-colors">
+                        Đề Thi Thử Toàn Diện HSA (Đề Số 01)
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        Đề thi chuẩn hóa khảo thí ĐHQGHN. Đầy đủ bảng biến thiên, đồ thị không gian, bảng xét dấu KaTeX và phân tích năng lực.
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-600">
+                      <div className="flex items-center justify-between">
+                        <span>Mã định danh:</span>
+                        <span className="font-mono text-blue-600 font-bold">HSA-FULL-01</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Lời giải chi tiết:</span>
+                        <span className="text-emerald-600 font-medium">Đầy đủ 150 câu</span>
+                      </div>
+                    </div>
                   </div>
 
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-blue-600 transition-colors">
-                      Đề Thi Thử Toàn Diện HSA (Đề Số 01)
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                      Đề thi chuẩn hóa khảo thí ĐHQGHN. Đầy đủ bảng biến thiên, đồ thị không gian, bảng xét dấu KaTeX và phân tích năng lực.
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-600">
-                    <div className="flex items-center justify-between">
-                      <span>Mã định danh:</span>
-                      <span className="font-mono text-blue-600 font-bold">HSA-FULL-01</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>Lời giải chi tiết:</span>
-                      <span className="text-emerald-600 font-medium">Đầy đủ 150 câu</span>
-                    </div>
-                  </div>
+                  <Link
+                    href="/exam/hsa-full-01"
+                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  >
+                    <span>Vào Thi Đề Số 01 Ngay</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
-
-                <Link
-                  href="/exam/hsa-full-01"
-                  className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                >
-                  <span>Vào Thi Đề Số 01 Ngay</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+              </StaggerItem>
 
               {/* SMART CARD 5: CHUYÊN ĐỀ ĐỊNH LƯỢNG (TOÁN HỌC) */}
-              <div className="bg-white border border-slate-200/90 hover:border-blue-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-[11px] border border-blue-200/60">
-                      📐 Tư Duy Định Lượng (Toán)
-                    </span>
-                    <span className="text-xs font-mono text-slate-400">50 câu · 75p</span>
+              <StaggerItem className="h-full flex flex-col">
+                <div className="h-full bg-white border border-slate-200/90 hover:border-blue-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-[11px] border border-blue-200/60">
+                        📐 Tư Duy Định Lượng (Toán)
+                      </span>
+                      <span className="text-xs font-mono text-slate-400">50 câu · 75p</span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-blue-600 transition-colors">
+                        Luyện Kỹ Năng: Tư Duy Định Lượng #01
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        Tập trung 50 câu hỏi Toán học: Hàm số, Tích phân, Mũ - Logarit, Hình không gian Oxyz và Xác suất thống kê.
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                      <span>Mục tiêu tốc độ:</span>
+                      <span className="font-mono font-bold text-slate-700">1.5 phút/câu</span>
+                    </div>
                   </div>
 
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-blue-600 transition-colors">
-                      Luyện Kỹ Năng: Tư Duy Định Lượng #01
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                      Tập trung 50 câu hỏi Toán học: Hàm số, Tích phân, Mũ - Logarit, Hình không gian Oxyz và Xác suất thống kê.
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                    <span>Mục tiêu tốc độ:</span>
-                    <span className="font-mono font-bold text-slate-700">1.5 phút/câu</span>
-                  </div>
+                  <Link
+                    href="/exam/dinh-luong-01"
+                    className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  >
+                    <span>Luyện 50 Câu Toán (75p)</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
-
-                <Link
-                  href="/exam/dinh-luong-01"
-                  className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                >
-                  <span>Luyện 50 Câu Toán (75p)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+              </StaggerItem>
 
               {/* SMART CARD 6: CHUYÊN ĐỀ ĐỊNH TÍNH (NGỮ VĂN) */}
-              <div className="bg-white border border-slate-200/90 hover:border-emerald-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-extrabold text-[11px] border border-emerald-200/60">
-                      📖 Tư Duy Định Tính (Văn)
-                    </span>
-                    <span className="text-xs font-mono text-slate-400">50 câu · 60p</span>
+              <StaggerItem className="h-full flex flex-col">
+                <div className="h-full bg-white border border-slate-200/90 hover:border-emerald-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-extrabold text-[11px] border border-emerald-200/60">
+                        📖 Tư Duy Định Tính (Văn)
+                      </span>
+                      <span className="text-xs font-mono text-slate-400">50 câu · 60p</span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-emerald-700 transition-colors">
+                        Luyện Kỹ Năng: Tư Duy Định Tính #01
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        Chùm ngữ liệu dài Văn học & Ngôn ngữ tiếng Việt, rèn luyện kỹ năng đọc hiểu suy luận và loại trừ phương án nhiễu.
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                      <span>Mục tiêu đọc nhanh:</span>
+                      <span className="font-mono font-bold text-slate-700">1.2 phút/câu</span>
+                    </div>
                   </div>
 
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-emerald-700 transition-colors">
-                      Luyện Kỹ Năng: Tư Duy Định Tính #01
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                      Chùm ngữ liệu dài Văn học & Ngôn ngữ tiếng Việt, rèn luyện kỹ năng đọc hiểu suy luận và loại trừ phương án nhiễu.
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                    <span>Mục tiêu đọc nhanh:</span>
-                    <span className="font-mono font-bold text-slate-700">1.2 phút/câu</span>
-                  </div>
+                  <Link
+                    href="/exam/dinh-tinh-01"
+                    className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  >
+                    <span>Luyện 50 Câu Văn (60p)</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
+              </StaggerItem>
 
-                <Link
-                  href="/exam/dinh-tinh-01"
-                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                >
-                  <span>Luyện 50 Câu Văn (60p)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-
-            </div>
+            </StaggerContainer>
           ) : (
             /* =================================================================== */
             /* VIEW 2: CLASSIC ACADEMIC TABLE (High density, zero visual clutter) */
             /* =================================================================== */
-            <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="border-b border-slate-200 bg-slate-100/70 text-slate-600 font-mono text-[11px] uppercase tracking-wider">
-                      <th className="py-3 px-4">Mã Đề</th>
-                      <th className="py-3 px-4">Tên Đề Thi</th>
-                      <th className="py-3 px-4">Phân Môn / Tổ Hợp</th>
-                      <th className="py-3 px-4">Thời Lượng</th>
-                      <th className="py-3 px-4">Số Câu</th>
-                      <th className="py-3 px-4">Độ Khó</th>
-                      <th className="py-3 px-4 text-right">Thao Tác</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {filteredExams.map((exam) => {
-                      const { code, badge, badgeColor, isSprint } = getCleanExamMeta(exam);
-                      const cleanTitle = exam.title.replace(/\s*#\d+/g, "").trim();
-                      return (
-                        <tr key={exam.id} className="hover:bg-blue-50/40 transition-colors">
-                          <td className="py-3 px-4 font-mono font-bold text-slate-700">
-                            {code}
-                          </td>
-                          <td className="py-3 px-4 font-bold text-slate-900">
-                            {cleanTitle}
-                          </td>
-                          <td className="py-3 px-4">
-                            <span className={`px-2 py-0.5 rounded text-[11px] font-bold border ${badgeColor}`}>
-                              {badge}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4 font-mono text-slate-600">
-                            {exam.durationMinutes} phút
-                          </td>
-                          <td className="py-3 px-4 font-mono text-slate-600">
-                            {isSprint ? "15 câu" : (exam.totalQuestions ? `${exam.totalQuestions} câu` : (exam.durationMinutes > 60 ? "150 câu" : "50 câu"))}
-                          </td>
-                          <td className="py-3 px-4">
-                            <span className={`text-[11px] font-medium ${isSprint ? "text-amber-600" : "text-emerald-600"}`}>
-                              {isSprint ? "Thông hiểu" : "Chuẩn ma trận"}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4 text-right">
-                            <Link
-                              href={`/exam/${exam.id}`}
-                              className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors shadow-2xs"
-                            >
-                              <span>Vào thi</span>
-                              <ArrowRight className="w-3 h-3" />
-                            </Link>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+            <ScrollReveal direction="up" delay={0.05}>
+              <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-100/70 text-slate-600 font-mono text-[11px] uppercase tracking-wider">
+                        <th className="py-3 px-4">Mã Đề</th>
+                        <th className="py-3 px-4">Tên Đề Thi</th>
+                        <th className="py-3 px-4">Phân Môn / Tổ Hợp</th>
+                        <th className="py-3 px-4">Thời Lượng</th>
+                        <th className="py-3 px-4">Số Câu</th>
+                        <th className="py-3 px-4">Độ Khó</th>
+                        <th className="py-3 px-4 text-right">Thao Tác</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {filteredExams.map((exam) => {
+                        const { code, badge, badgeColor, isSprint } = getCleanExamMeta(exam);
+                        const cleanTitle = exam.title.replace(/\s*#\d+/g, "").trim();
+                        return (
+                          <tr key={exam.id} className="hover:bg-blue-50/40 transition-colors">
+                            <td className="py-3 px-4 font-mono font-bold text-slate-700">
+                              {code}
+                            </td>
+                            <td className="py-3 px-4 font-bold text-slate-900">
+                              {cleanTitle}
+                            </td>
+                            <td className="py-3 px-4">
+                              <span className={`px-2 py-0.5 rounded text-[11px] font-bold border ${badgeColor}`}>
+                                {badge}
+                              </span>
+                            </td>
+                            <td className="py-3 px-4 font-mono text-slate-600">
+                              {exam.durationMinutes} phút
+                            </td>
+                            <td className="py-3 px-4 font-mono text-slate-600">
+                              {isSprint ? "15 câu" : (exam.totalQuestions ? `${exam.totalQuestions} câu` : (exam.durationMinutes > 60 ? "150 câu" : "50 câu"))}
+                            </td>
+                            <td className="py-3 px-4">
+                              <span className={`text-[11px] font-medium ${isSprint ? "text-amber-600" : "text-emerald-600"}`}>
+                                {isSprint ? "Thông hiểu" : "Chuẩn ma trận"}
+                              </span>
+                            </td>
+                            <td className="py-3 px-4 text-right">
+                              <Link
+                                href={`/exam/${exam.id}`}
+                                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors shadow-2xs"
+                              >
+                                <span>Vào thi</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </Link>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
           )}
         </section>
 

@@ -19,7 +19,7 @@ export default async function HomePage() {
         <PrecisionExamView 
           initialExams={publishedExams} 
           showHeader={false} 
-          showFooter={true} 
+          showFooter={false} 
         />
       </div>
 

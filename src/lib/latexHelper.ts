@@ -1,6 +1,5 @@
-/**
- * Utility helper to preprocess and sanitize LaTeX strings before rendering in KaTeX / ReactMarkdown
- */
+import { compileMathInText, compileRawMathToLatex } from "./mathCompiler";
+export { compileMathInText, compileRawMathToLatex };
 
 export function autoWrapBareLatex(str: string): string {
   if (!str || typeof str !== "string") return str;
@@ -23,6 +22,120 @@ export function autoWrapBareLatex(str: string): string {
         return `$${expr}$`;
       }
     );
+    parts[i] = segment;
+  }
+
+  return parts.join("");
+}
+
+/**
+ * Gia cố đầu ra HTML của KaTeX để đảm bảo các toán tử mỏng nét (như dấu trừ đơn unary minus '-')
+ * mang class rõ ràng (.math-minus), đồng bộ hoàn hảo với các toán tử .mrel (=) và .mbin (+, -).
+ */
+export function enhanceKatexHtml(html: string): string {
+  if (!html || typeof html !== "string") return html;
+  return html.replace(/<span class="mord">−<\/span>/g, '<span class="mord math-minus">−</span>');
+}
+
+/**
+ * Tự động phát hiện và chuyển hóa các ký tự toán học thô trong văn bản sang công thức LaTeX ($...$)
+ * Phục vụ chuẩn hóa tự động các chuỗi ký tự f(x), u'(x) = 0, u(x) = t_i, f(ax+b), f(|x|), |f(u)|, N = A + B, u >= 0
+ */
+export function autoConvertRawMathToLatex(content: string): string {
+  if (!content || typeof content !== "string") return content;
+
+  // 0. Chạy qua Mathematical Code Compiler Engine để xử lý phân số phức, giải tích, vector, logarit
+  const precompiled = compileMathInText(content);
+
+  // Tách theo các khối toán học đã có ($$...$$ hoặc $...$)
+  const parts = precompiled.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
+
+  for (let i = 0; i < parts.length; i += 2) {
+    let segment = parts[i];
+    if (!segment) continue;
+
+    // 0. Bọc các lệnh LaTeX bị rò rỉ bên ngoài $...$
+    segment = segment.replace(
+      /(\\([a-zA-Z]+)(?:\{[^}]*\}|\[[^\]]*\])*(?:_\{?[^}\s\\]+\}?)?(?:\^\{?[^}\s\\]+\}?)?)/g,
+      (match, expr, cmd) => {
+        if (
+          ["begin", "end", "newline", "indent", "vspace", "hspace", "Images", "href"].includes(
+            cmd
+          )
+        ) {
+          return match;
+        }
+        return `\uE000${expr}\uE001`;
+      }
+    );
+
+    // 1. Hàm có trị tuyệt đối bao quanh: |f(u)|, |f(x)|, |f(u(x))|, |f(|u|)|
+    segment = segment.replace(
+      /(?<![a-zA-Z0-9$])\|([fghuvw]\'*)\s*\(([^)]+)\)\|(?![\$])/g,
+      (_m, fn, inner) => `\uE000|${fn}(${inner})|\uE001`
+    );
+
+    // 2. Phương trình hàm số: u'(x) = 0, u(x) = t_i, f(x) = 0, g(x) = f(x^2 - 2x)
+    segment = segment.replace(
+      /(?<![a-zA-Z0-9$\uE000\uE001\\|])([fghuvw]\'*)\s*\(([^)\n]+)\)\s*(=|!=|<>|<=|>=|<|>)\s*([a-zA-Z0-9_\{\}\^\+\-\*\/\s\|]+?)(?=[,;\.\s\?]|$)/g,
+      (_m, fn, arg, op, res) => {
+        let latexOp = op;
+        if (op === ">=") latexOp = "\\ge";
+        else if (op === "<=") latexOp = "\\le";
+        else if (op === "!=" || op === "<>") latexOp = "\\ne";
+        return `\uE000${fn}(${arg}) ${latexOp} ${res.trim()}\uE001`;
+      }
+    );
+
+    // 3. Hàm số đơn lẻ: f(ax+b), f(|x|), f(|u|), f(x), u(x), u'(x), g(x), h(x), f(u)
+    segment = segment.replace(
+      /(?<![a-zA-Z0-9$\uE000\uE001\\|])([fghuvw]\'*)\s*\(([^\)\n]+)\)(?![a-zA-Z0-9$\uE000\uE001\\|])/g,
+      (match, fn, inner) => {
+        if (/[à-ỹÀ-Ỹ]/.test(inner)) return match;
+        return `\uE000${fn}(${inner})\uE001`;
+      }
+    );
+
+    // 4. Biến & Bất phương trình: x = -1, x = 2, u >= 0, u <= 0, x >= -4, y = 2
+    segment = segment.replace(
+      /(?<![a-zA-Z0-9$\uE000\uE001\\|])([xyzutkmn]\'*)\s*(=|!=|<>|<=|>=|<|>)\s*(-?\d+(?:\/\d+)?|[a-zA-Z0-9_\{\}\^]+)(?![a-zA-Z0-9$\uE000\uE001\\|])/g,
+      (_m, v, op, val) => {
+        let latexOp = op;
+        if (op === ">=") latexOp = "\\ge";
+        else if (op === "<=") latexOp = "\\le";
+        else if (op === "!=" || op === "<>") latexOp = "\\ne";
+        return `\uE000${v} ${latexOp} ${val}\uE001`;
+      }
+    );
+
+    // 5. Biểu thức công thức chữ hoa: N = A + B
+    segment = segment.replace(
+      /(?<![a-zA-Z0-9$\uE000\uE001])([A-Z])\s*=\s*([A-Z])\s*([\+\-\*\/])\s*([A-Z])(?![a-zA-Z0-9$\uE000\uE001])/g,
+      (_m, a, b, op, c) => `\uE000${a} = ${b} ${op} ${c}\uE001`
+    );
+
+    // 6. Biến có chỉ số dưới: t_i, x_i, u_min
+    segment = segment.replace(
+      /(?<![a-zA-Z0-9$\uE000\uE001])([utxy])_([a-zA-Z0-9]+)(?![a-zA-Z0-9$\uE000\uE001])/g,
+      (_m, v, sub) => {
+        if (sub === "min") return `\uE000${v}_{\\min}\uE001`;
+        if (sub === "max") return `\uE000${v}_{\\max}\uE001`;
+        return `\uE000${v}_{${sub}}\uE001`;
+      }
+    );
+
+    // 7. Lũy thừa trần: 10^-6, 10^{-6}, 10^6
+    segment = segment.replace(
+      /(?<![a-zA-Z0-9$\uE000\uE001])(\d+)\^(\{?[\+\-]?[a-zA-Z0-9]+\}?)(?![a-zA-Z0-9$\uE000\uE001])/g,
+      (_m, b, p) => {
+        const cleanP = p.startsWith("{") && p.endsWith("}") ? p.slice(1, -1) : p;
+        return `\uE000${b}^{${cleanP}}\uE001`;
+      }
+    );
+
+    // Thay thế lại các marker tạm thành dấu $
+    segment = segment.replace(/\uE000/g, "$").replace(/\uE001/g, "$");
+
     parts[i] = segment;
   }
 
