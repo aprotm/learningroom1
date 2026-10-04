@@ -13,8 +13,8 @@ export async function Header() {
         
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center p-1 shadow-xs group-hover:border-blue-400 group-hover:shadow-md transition-all">
-            <HsaLogoIcon size={32} />
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+            <HsaLogoIcon size={38} />
           </div>
           <span className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight group-hover:text-blue-600 transition-colors">
             HSA Master

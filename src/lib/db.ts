@@ -3,6 +3,7 @@ import path from "path";
 import bcrypt from "bcryptjs";
 import { User, ExamAttempt, AuditLog, UserRole, SectionScoreSummary } from "@/types/user";
 import { firestore, isFirebaseConfigured } from "./firebase";
+import { tursoDb, isTursoActive, StoredUser } from "./turso";
 
 // File storage path for local fallback database
 const DB_DIR = path.join(process.cwd(), "src", "data", "db");
@@ -10,10 +11,6 @@ const USERS_FILE = path.join(DB_DIR, "users.json");
 const ATTEMPTS_FILE = path.join(DB_DIR, "attempts.json");
 const RATE_LIMITS_FILE = path.join(DB_DIR, "rate_limits.json");
 const AUDIT_LOGS_FILE = path.join(DB_DIR, "audit_logs.json");
-
-interface StoredUser extends User {
-  passwordHash: string;
-}
 
 interface RateLimitRecord {
   key: string;
@@ -40,6 +37,15 @@ function ensureDbDirectory() {
 async function saveUser(user: StoredUser) {
   usersCache.set(user.id, user);
 
+  // If Turso Cloud (9GB Free Tier) is active
+  if (isTursoActive()) {
+    try {
+      await tursoDb.saveUser(user);
+    } catch (err) {
+      console.error("Turso user save error:", err);
+    }
+  }
+
   // If Firebase Firestore is active
   if (firestore) {
     try {
@@ -60,6 +66,15 @@ async function saveUser(user: StoredUser) {
 async function saveAttempt(attempt: ExamAttempt) {
   attemptsCache.unshift(attempt);
 
+  // If Turso Cloud (9GB Free Tier) is active
+  if (isTursoActive()) {
+    try {
+      await tursoDb.saveAttempt(attempt);
+    } catch (err) {
+      console.error("Turso attempt save error:", err);
+    }
+  }
+
   // If Firebase Firestore is active
   if (firestore) {
     try {
@@ -78,6 +93,15 @@ async function saveAttempt(attempt: ExamAttempt) {
 
 async function saveAuditLog(log: AuditLog) {
   auditLogsCache.unshift(log);
+
+  // If Turso Cloud (9GB Free Tier) is active
+  if (isTursoActive()) {
+    try {
+      await tursoDb.saveAuditLog(log);
+    } catch (err) {
+      console.error("Turso audit log save error:", err);
+    }
+  }
 
   // If Firebase Firestore is active
   if (firestore) {
@@ -125,7 +149,23 @@ export async function initDatabase() {
     } catch (e) {}
   }
 
-  // 2. Try Loading from Firebase Firestore only if local files were empty and Firestore is active
+  // 2. Try Loading from Turso (9GB Free Tier) if local files were empty and Turso is active
+  if (usersCache.size === 0 && isTursoActive()) {
+    try {
+      const tursoUsers = await tursoDb.getAllUsers();
+      if (tursoUsers.length > 0) {
+        usersCache = new Map(tursoUsers.map((u) => [u.id, u]));
+      }
+      const tursoAttempts = await tursoDb.getAllAttempts(200);
+      if (tursoAttempts.length > 0) {
+        attemptsCache = tursoAttempts;
+      }
+    } catch (e) {
+      console.error("Failed to load initial data from Turso:", e);
+    }
+  }
+
+  // 3. Try Loading from Firebase Firestore only if still empty and Firestore is active
   if (usersCache.size === 0 && firestore) {
     try {
       const usersSnap = await firestore.collection("users").get();
@@ -269,6 +309,15 @@ export const db = {
     async getAll(): Promise<User[]> {
       await initDatabase();
       return Array.from(usersCache.values()).map(({ passwordHash, ...u }) => u);
+    },
+
+    async updateAvatar(userId: string, avatarUrl: string): Promise<boolean> {
+      await initDatabase();
+      const user = usersCache.get(userId);
+      if (!user) return false;
+      user.avatarUrl = avatarUrl;
+      await saveUser(user);
+      return true;
     },
   },
 

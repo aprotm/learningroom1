@@ -15,6 +15,7 @@ import {
   CheckCircle2
 } from "lucide-react";
 import Link from "next/link";
+import { HsaLogoIcon } from "@/components/ui/HsaLogo";
 
 function LoginForm() {
   const router = useRouter();
@@ -171,9 +172,9 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link href="/" className="inline-flex items-center gap-2.5 mb-6 group">
-          <div className="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-            <GraduationCap className="w-7 h-7" />
+        <Link href="/" className="inline-flex items-center gap-3 mb-6 group">
+          <div className="w-12 h-12 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-md shadow-blue-900/20">
+            <HsaLogoIcon size={48} />
           </div>
           <div className="text-left">
             <span className="text-xl font-black text-slate-900 tracking-tight block leading-tight">HSA Master</span>

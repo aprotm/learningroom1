@@ -1,0 +1,251 @@
+import { createClient, Client } from "@libsql/client";
+import { User, ExamAttempt, AuditLog } from "@/types/user";
+
+export interface StoredUser extends User {
+  passwordHash: string;
+}
+
+let tursoClient: Client | null = null;
+let isTursoConfigured = false;
+let schemaInitialized = false;
+
+/**
+ * Get or initialize the Turso / libSQL Client
+ * Supports both Turso Cloud (libsql://... with 9GB Free) and local SQLite (file:...)
+ */
+export function getTursoClient(): Client | null {
+  if (tursoClient) return tursoClient;
+
+  const url = process.env.TURSO_DATABASE_URL;
+  const authToken = process.env.TURSO_AUTH_TOKEN;
+
+  if (!url) {
+    return null;
+  }
+
+  try {
+    tursoClient = createClient({
+      url,
+      authToken: authToken || undefined,
+    });
+    isTursoConfigured = true;
+    const isCloud = url.startsWith("libsql://");
+    console.log(
+      `⚡ [TURSO] Connected to ${isCloud ? "Turso Cloud (9GB Free Tier)" : "Local libSQL database"}`
+    );
+    return tursoClient;
+  } catch (err) {
+    console.error("❌ [TURSO] Failed to initialize Turso client:", err);
+    return null;
+  }
+}
+
+export function isTursoActive(): boolean {
+  return Boolean(process.env.TURSO_DATABASE_URL);
+}
+
+/**
+ * Auto-create tables & indexes in Turso / libSQL
+ */
+export async function initTursoSchema(client: Client): Promise<void> {
+  if (schemaInitialized) return;
+  try {
+    await client.batch([
+      `CREATE TABLE IF NOT EXISTS users (
+        id TEXT PRIMARY KEY,
+        username TEXT UNIQUE NOT NULL,
+        email TEXT,
+        fullName TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'student',
+        passwordHash TEXT NOT NULL,
+        avatarUrl TEXT,
+        isActive INTEGER DEFAULT 1,
+        createdAt TEXT NOT NULL,
+        failedLoginAttempts INTEGER DEFAULT 0,
+        lockedUntil TEXT
+      )`,
+      `CREATE TABLE IF NOT EXISTS attempts (
+        id TEXT PRIMARY KEY,
+        userId TEXT NOT NULL,
+        examId TEXT NOT NULL,
+        examTitle TEXT NOT NULL,
+        score REAL NOT NULL,
+        maxScore REAL NOT NULL,
+        percentage REAL NOT NULL,
+        durationSeconds INTEGER NOT NULL,
+        sectionScores TEXT,
+        answers TEXT,
+        createdAt TEXT NOT NULL
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_attempts_userId ON attempts(userId)`,
+      `CREATE INDEX IF NOT EXISTS idx_attempts_createdAt ON attempts(createdAt DESC)`,
+      `CREATE TABLE IF NOT EXISTS audit_logs (
+        id TEXT PRIMARY KEY,
+        userId TEXT,
+        action TEXT NOT NULL,
+        details TEXT,
+        ip TEXT,
+        createdAt TEXT NOT NULL
+      )`
+    ], "write");
+    schemaInitialized = true;
+    console.log("⚡ [TURSO] Schema verified: users, attempts, audit_logs ready.");
+  } catch (err) {
+    console.error("❌ [TURSO] Schema initialization error:", err);
+  }
+}
+
+/**
+ * Turso Database Operations Adapter
+ */
+export const tursoDb = {
+  async saveUser(user: StoredUser): Promise<void> {
+    const client = getTursoClient();
+    if (!client) return;
+    await initTursoSchema(client);
+
+    try {
+      await client.execute({
+        sql: `INSERT INTO users (id, username, email, fullName, role, passwordHash, avatarUrl, isActive, createdAt, failedLoginAttempts, lockedUntil)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              ON CONFLICT(id) DO UPDATE SET
+                username = excluded.username,
+                email = excluded.email,
+                fullName = excluded.fullName,
+                role = excluded.role,
+                passwordHash = excluded.passwordHash,
+                avatarUrl = excluded.avatarUrl,
+                isActive = excluded.isActive,
+                failedLoginAttempts = excluded.failedLoginAttempts,
+                lockedUntil = excluded.lockedUntil`,
+        args: [
+          user.id,
+          user.username,
+          user.email || null,
+          user.fullName || user.username,
+          user.role || "student",
+          user.passwordHash || "",
+          user.avatarUrl || null,
+          user.isActive !== false ? 1 : 0,
+          user.createdAt || new Date().toISOString(),
+          user.failedLoginAttempts || 0,
+          user.lockedUntil || null,
+        ],
+      });
+    } catch (err) {
+      console.error("❌ [TURSO] Error saving user:", err);
+    }
+  },
+
+  async getAllUsers(): Promise<StoredUser[]> {
+    const client = getTursoClient();
+    if (!client) return [];
+    await initTursoSchema(client);
+
+    try {
+      const rs = await client.execute("SELECT * FROM users");
+      return rs.rows.map((row) => ({
+        id: String(row.id),
+        username: String(row.username),
+        email: row.email ? String(row.email) : "",
+        fullName: String(row.fullName),
+        role: String(row.role) as any,
+        passwordHash: String(row.passwordHash),
+        avatarUrl: row.avatarUrl ? String(row.avatarUrl) : undefined,
+        isActive: Boolean(row.isActive),
+        createdAt: String(row.createdAt),
+        failedLoginAttempts: Number(row.failedLoginAttempts || 0),
+        lockedUntil: row.lockedUntil ? String(row.lockedUntil) : undefined,
+      }));
+    } catch (err) {
+      console.error("❌ [TURSO] Error loading users:", err);
+      return [];
+    }
+  },
+
+  async saveAttempt(attempt: ExamAttempt): Promise<void> {
+    const client = getTursoClient();
+    if (!client) return;
+    await initTursoSchema(client);
+
+    try {
+      await client.execute({
+        sql: `INSERT INTO attempts (id, userId, examId, examTitle, score, maxScore, percentage, durationSeconds, sectionScores, answers, createdAt)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              ON CONFLICT(id) DO UPDATE SET
+                score = excluded.score,
+                percentage = excluded.percentage,
+                durationSeconds = excluded.durationSeconds,
+                sectionScores = excluded.sectionScores,
+                answers = excluded.answers`,
+        args: [
+          attempt.id,
+          attempt.userId,
+          attempt.examId,
+          attempt.examTitle || "Đề thi HSA",
+          attempt.score ?? 0,
+          attempt.maxScore ?? 150,
+          attempt.percentage ?? 0,
+          attempt.durationSeconds ?? 0,
+          attempt.sectionScores ? JSON.stringify(attempt.sectionScores) : null,
+          attempt.answers ? JSON.stringify(attempt.answers) : null,
+          attempt.createdAt || new Date().toISOString(),
+        ],
+      });
+    } catch (err) {
+      console.error("❌ [TURSO] Error saving attempt:", err);
+    }
+  },
+
+  async getAllAttempts(limit: number = 200): Promise<ExamAttempt[]> {
+    const client = getTursoClient();
+    if (!client) return [];
+    await initTursoSchema(client);
+
+    try {
+      const rs = await client.execute({
+        sql: "SELECT * FROM attempts ORDER BY createdAt DESC LIMIT ?",
+        args: [limit],
+      });
+
+      return rs.rows.map((row) => ({
+        id: String(row.id),
+        userId: String(row.userId),
+        examId: String(row.examId),
+        examTitle: String(row.examTitle),
+        score: Number(row.score),
+        maxScore: Number(row.maxScore),
+        percentage: Number(row.percentage),
+        durationSeconds: Number(row.durationSeconds),
+        sectionScores: row.sectionScores ? JSON.parse(String(row.sectionScores)) : [],
+        answers: row.answers ? JSON.parse(String(row.answers)) : {},
+        createdAt: String(row.createdAt),
+      }));
+    } catch (err) {
+      console.error("❌ [TURSO] Error loading attempts:", err);
+      return [];
+    }
+  },
+
+  async saveAuditLog(log: AuditLog): Promise<void> {
+    const client = getTursoClient();
+    if (!client) return;
+    await initTursoSchema(client);
+
+    try {
+      await client.execute({
+        sql: `INSERT INTO audit_logs (id, userId, action, details, ip, createdAt) VALUES (?, ?, ?, ?, ?, ?)`,
+        args: [
+          log.id,
+          log.userId || null,
+          log.action,
+          log.details ? JSON.stringify(log.details) : null,
+          log.ipAddress || null,
+          log.createdAt || new Date().toISOString(),
+        ],
+      });
+    } catch (err) {
+      console.error("❌ [TURSO] Error saving audit log:", err);
+    }
+  },
+};

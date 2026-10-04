@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface ScrollRevealProps {
@@ -21,22 +21,14 @@ export function ScrollReveal({
   yOffset = 20,
   direction = "up",
 }: ScrollRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
-  // If user prefers reduced motion, disable transform animations and fade gently
-  if (shouldReduceMotion) {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.3, delay }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
-  }
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const shouldReduce = mounted && Boolean(prefersReducedMotion);
 
   const initialVariants = {
     up: { opacity: 0, y: yOffset },
@@ -46,15 +38,19 @@ export function ScrollReveal({
     none: { opacity: 0 },
   };
 
+  const initial = shouldReduce
+    ? { opacity: 0 }
+    : (initialVariants[direction] || initialVariants.up);
+
   return (
     <motion.div
-      initial={initialVariants[direction] || initialVariants.up}
+      initial={initial}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{
-        duration,
+        duration: shouldReduce ? 0.2 : duration,
         delay,
-        ease: [0.21, 0.47, 0.32, 0.98], // Cubic bezier smooth deceleration
+        ease: [0.21, 0.47, 0.32, 0.98],
       }}
       className={className}
     >
@@ -77,12 +73,6 @@ export function StaggerContainer({
   className = "",
   staggerDelay = 0.08,
 }: StaggerContainerProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       initial="hidden"
@@ -111,12 +101,6 @@ export function StaggerItem({
   className?: string;
   yOffset?: number;
 }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       variants={{

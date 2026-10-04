@@ -319,3 +319,30 @@ export async function saveExamAttemptAction(data: {
     return { success: false, error: "Lỗi lưu kết quả thi" };
   }
 }
+
+/**
+ * Server Action: Cập nhật ảnh đại diện (Avatar) cho tài khoản
+ */
+export async function updateAvatarAction(avatarUrl: string) {
+  const session = await getCurrentSession();
+  if (!session) {
+    return { success: false, error: "Vui lòng đăng nhập để thay đổi ảnh đại diện." };
+  }
+
+  try {
+    await db.users.updateAvatar(session.userId, avatarUrl);
+
+    // Dynamic cookie payload update
+    const updatedSession: UserSession = {
+      ...session,
+      avatarUrl,
+    };
+    await setSessionCookie(updatedSession);
+
+    return { success: true, avatarUrl };
+  } catch (err: any) {
+    console.error("Update avatar error:", err);
+    return { success: false, error: "Không thể cập nhật ảnh đại diện lúc này." };
+  }
+}
+

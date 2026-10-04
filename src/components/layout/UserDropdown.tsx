@@ -12,7 +12,8 @@ import {
   LogOut, 
   ChevronDown,
   Eye,
-  AlertTriangle
+  AlertTriangle,
+  Camera
 } from "lucide-react";
 import { 
   getViewAsStudentData, 
@@ -20,6 +21,7 @@ import {
   ViewAsStudentState 
 } from "@/components/layout/ViewAsStudentBanner";
 import { ViewAsStudentModal } from "@/components/admin/ViewAsStudentModal";
+import { AvatarSelectorModal } from "@/components/user/AvatarSelectorModal";
 
 interface UserDropdownProps {
   session: UserSession;
@@ -29,6 +31,7 @@ export function UserDropdown({ session }: UserDropdownProps) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
   const [viewState, setViewState] = useState<ViewAsStudentState | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -78,12 +81,16 @@ export function UserDropdown({ session }: UserDropdownProps) {
           aria-expanded={isOpen}
           aria-haspopup="true"
         >
-          <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs text-white shadow-xs transition-transform group-hover:scale-105 ${
+          <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs text-white shadow-xs transition-transform group-hover:scale-105 overflow-hidden ${
             isAdmin 
               ? "bg-gradient-to-tr from-purple-600 to-indigo-600 shadow-purple-500/20" 
               : "bg-gradient-to-tr from-blue-600 to-sky-500 shadow-blue-500/20"
           }`}>
-            {session.fullName.charAt(0).toUpperCase()}
+            {session.avatarUrl ? (
+              <img src={session.avatarUrl} alt={session.fullName} className="w-full h-full object-cover" />
+            ) : (
+              session.fullName.charAt(0).toUpperCase()
+            )}
           </div>
           <div className="text-left hidden sm:block">
             <div className="text-xs font-bold text-slate-800 leading-tight truncate max-w-[120px]">
@@ -101,18 +108,39 @@ export function UserDropdown({ session }: UserDropdownProps) {
 
         {isOpen && (
           <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white border border-slate-200/80 shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-            {/* User Info Header */}
-            <div className="px-4 py-2.5 border-b border-slate-100">
-              <p className="text-xs font-bold text-slate-900 truncate">{session.fullName}</p>
-              <p className="text-[11px] text-slate-500 truncate">{session.email}</p>
-              <div className="mt-1.5">
-                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${
-                  isAdmin 
-                    ? "bg-purple-50 text-purple-700 border border-purple-200/60" 
-                    : "bg-blue-50 text-blue-700 border border-blue-200/60"
-                }`}>
-                  {isAdmin ? "Quản trị viên" : "Học sinh"}
-                </span>
+            {/* User Info Header with Avatar Change Button */}
+            <div className="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
+              <div className="flex items-center gap-3 overflow-hidden">
+                <div 
+                  onClick={() => {
+                    setIsOpen(false);
+                    setIsAvatarModalOpen(true);
+                  }}
+                  className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-black text-sm text-white shadow-xs shrink-0 overflow-hidden cursor-pointer group"
+                  title="Bấm để đổi ảnh đại diện"
+                >
+                  {session.avatarUrl ? (
+                    <img src={session.avatarUrl} alt={session.fullName} className="w-full h-full object-cover" />
+                  ) : (
+                    session.fullName.charAt(0).toUpperCase()
+                  )}
+                  <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Camera className="w-4 h-4 text-white" />
+                  </div>
+                </div>
+                <div className="truncate">
+                  <p className="text-xs font-bold text-slate-900 truncate">{session.fullName}</p>
+                  <p className="text-[11px] text-slate-500 truncate">{session.email}</p>
+                  <div className="mt-1">
+                    <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase ${
+                      isAdmin 
+                        ? "bg-purple-50 text-purple-700 border border-purple-200/60" 
+                        : "bg-blue-50 text-blue-700 border border-blue-200/60"
+                    }`}>
+                      {isAdmin ? "Quản trị viên" : "Học sinh"}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -181,14 +209,17 @@ export function UserDropdown({ session }: UserDropdownProps) {
                 </>
               )}
 
-              <Link
-                href="/dashboard"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-slate-50 transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  setIsAvatarModalOpen(true);
+                }}
+                className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-slate-50 transition-colors text-left cursor-pointer"
               >
-                <Settings className="w-4 h-4 text-slate-400" />
-                <span>Cài đặt tài khoản</span>
-              </Link>
+                <Camera className="w-4 h-4 text-slate-400" />
+                <span>Cài đặt & Đổi Avatar</span>
+              </button>
             </div>
 
             {/* Logout Action */}
@@ -212,6 +243,15 @@ export function UserDropdown({ session }: UserDropdownProps) {
         isOpen={isModalOpen} 
         onClose={() => setIsModalOpen(false)} 
       />
+
+      {/* Avatar Selector Modal */}
+      <AvatarSelectorModal
+        isOpen={isAvatarModalOpen}
+        onClose={() => setIsAvatarModalOpen(false)}
+        currentAvatarUrl={session.avatarUrl}
+        userFullName={session.fullName}
+      />
     </>
   );
 }
+
