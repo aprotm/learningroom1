@@ -17,8 +17,8 @@ export async function GET(
     const isAdmin = session?.role === "admin";
 
     if (!isAdmin) {
-      // Zero Client-Side Answer Leak: Sanitize answer keys for non-admin
-      const { correctAnswerId, explanation, keyImageUrl, ...safeQuestion } = q;
+      // Zero Client-Side Answer Leak & Psychometrics Confidentiality: Sanitize for non-admin
+      const { correctAnswerId, explanation, keyImageUrl, psychometrics, ...safeQuestion } = q as any;
       return NextResponse.json(safeQuestion);
     }
 

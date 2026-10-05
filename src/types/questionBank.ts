@@ -47,8 +47,48 @@ export interface BankQuestion {
   errorPatterns?: string[];
   updatedAt?: string;
 
+  // Psychometrics & Item Analysis (Admin Only)
+  psychometrics?: QuestionPsychometrics;
+
   source?: string;
   createdAt: string;
+}
+
+export interface QuestionPsychometrics {
+  questionId: string;
+  totalAttempts: number;
+  correctCount: number;
+  incorrectCount: number;
+  skippedCount: number;
+  difficultyIndex: number; // P-value = correctCount / totalAttempts (0.0 to 1.0)
+  discriminationIndex?: number;
+  avgTimeSeconds?: number;
+  lastCalculatedAt: string;
+}
+
+export type ReportIssueType =
+  | "WRONG_QUESTION"
+  | "WRONG_ANSWER"
+  | "LATEX_OR_IMAGE_ERROR"
+  | "AMBIGUOUS"
+  | "OTHER";
+
+export type ReportStatus = "PENDING" | "IN_REVIEW" | "RESOLVED" | "REJECTED";
+
+export interface QuestionReport {
+  id: string;
+  questionId: string;
+  examId: string;
+  examTitle?: string;
+  studentId: string;
+  studentName?: string;
+  issueType: ReportIssueType;
+  description: string;
+  questionSnippet?: string;
+  status: ReportStatus;
+  resolutionNotes?: string;
+  createdAt: string;
+  resolvedAt?: string;
 }
 
 export interface ExamSectionConfig {

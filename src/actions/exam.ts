@@ -3,6 +3,7 @@
 import { getExamById } from "@/lib/examService";
 import { getCurrentSession } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { isAnswerCorrect } from "@/lib/scoringHelper";
 import { SectionScoreSummary } from "@/types/user";
 import { QuestionTelemetry } from "@/types/autopsy";
 
@@ -44,38 +45,6 @@ export interface SubmitExamResult {
 }
 
 /**
- * Normalizes and compares user answer with correct answer
- */
-function isAnswerCorrect(
-  userAns: string | undefined,
-  correctAns: string | undefined,
-  type?: string
-): boolean {
-  if (!userAns || !correctAns) return false;
-  const u = userAns.trim();
-  const c = correctAns.trim();
-  if (u === "" || c === "") return false;
-
-  // Direct match
-  if (u.toLowerCase() === c.toLowerCase()) return true;
-
-  // Normalize option key (e.g. "opt-A" vs "A", "opt-1-a" vs "opt-A")
-  const cleanKey = (s: string) => s.replace(/^opt-(?:\d+-)?/i, "").toUpperCase();
-  if (cleanKey(u) === cleanKey(c)) return true;
-
-  // For fill-in-the-blank, numeric normalization (comma vs dot, trailing zeros)
-  if (type === "fill-in-the-blank" || (!u.startsWith("opt-") && !c.startsWith("opt-"))) {
-    const numU = parseFloat(u.replace(",", "."));
-    const numC = parseFloat(c.replace(",", "."));
-    if (!isNaN(numU) && !isNaN(numC) && Math.abs(numU - numC) < 1e-6) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
-/**
  * Server Action: Chấm điểm bài thi tập trung phía Server (Server-Side Scoring Engine)
  * Đảm bảo 100% tính khách quan, chống giả mạo điểm số và bảo vệ đáp án gốc.
  */
@@ -99,6 +68,7 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
 
     const reviewKeys: Record<string, ExamReviewKey> = {};
     const wrongQuestions: SubmitExamResult["wrongQuestions"] = [];
+    const questionPsychometricsResults: Array<{ questionId: string; isCorrect: boolean; isSkipped: boolean }> = [];
     let totalQuestionsCount = 0;
     let totalCorrectCount = 0;
 
@@ -143,6 +113,19 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
             imageUrl: q.imageUrl,
           });
         }
+
+        // Psychometric item tracking (real-time increment)
+        questionPsychometricsResults.push({
+          questionId: q.id,
+          isCorrect,
+          isSkipped: !isUserAnswered,
+        });
+        // Also map to bank id format bq-{examId}-{qId} if applicable
+        questionPsychometricsResults.push({
+          questionId: `bq-${exam.id}-${q.id}`,
+          isCorrect,
+          isSkipped: !isUserAnswered,
+        });
       });
 
       // Standard HSA Section Score: 50 points per section
@@ -187,6 +170,13 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
       }
     } catch (saveErr) {
       console.error("Error saving attempt in submitExamAction:", saveErr);
+    }
+
+    // Atomically record psychometric statistics
+    try {
+      await db.questionStats.recordAttemptResults(questionPsychometricsResults);
+    } catch (statErr) {
+      console.error("Error updating question psychometrics:", statErr);
     }
 
     return {

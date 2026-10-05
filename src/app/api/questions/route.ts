@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { questionBank } from "@/lib/questionBankService";
 import { getCurrentSession } from "@/lib/auth";
-import { BankSection } from "@/types/questionBank";
+import { db } from "@/lib/db";
+import { BankSection, QuestionPsychometrics } from "@/types/questionBank";
 
 export async function GET(req: NextRequest) {
   try {
@@ -13,36 +14,71 @@ export async function GET(req: NextRequest) {
     const subject = searchParams.get("subject") || undefined;
     const search = searchParams.get("search") || undefined;
     const type = searchParams.get("type") || undefined;
+    const pTier = searchParams.get("pTier") || undefined;
     
     // Non-admin can query at most 30 questions at a time
     const rawLimit = parseInt(searchParams.get("limit") || "20", 10);
     const limit = isAdmin ? rawLimit : Math.min(rawLimit, 30);
     const offset = parseInt(searchParams.get("offset") || "0", 10);
 
-    const [result, stats] = await Promise.all([
+    const [result, stats, psychometricsMap] = await Promise.all([
       questionBank.getAllQuestions({
         section: section || undefined,
         subject,
         search,
         type,
-        limit,
-        offset,
+        limit: pTier ? 2000 : limit,
+        offset: pTier ? 0 : offset,
       }),
       questionBank.getStats(),
+      isAdmin ? db.questionStats.getAll() : Promise.resolve({} as Record<string, QuestionPsychometrics>),
     ]);
 
-    // Sanitize questions for non-admin: strip correctAnswerId, explanation, and keyImageUrl
-    const safeQuestions = isAdmin 
-      ? result.questions 
-      : result.questions.map(q => {
-          const { correctAnswerId, explanation, keyImageUrl, ...safeQ } = q;
+    let questions = result.questions;
+
+    if (isAdmin) {
+      // Attach psychometrics data
+      questions = questions.map((q) => {
+        const stat = psychometricsMap[q.id] || psychometricsMap[q.id.replace(/^bq-[^-]+-/, "")];
+        return {
+          ...q,
+          psychometrics: stat || q.psychometrics,
+        };
+      });
+
+      // Filter by psychometric difficulty tier if requested
+      if (pTier) {
+        questions = questions.filter((q) => {
+          const p = q.psychometrics;
+          const attempts = p?.totalAttempts || 0;
+          const pVal = p?.difficultyIndex ?? 0;
+          if (pTier === "UNATTEMPTED") return attempts === 0;
+          if (attempts === 0) return false;
+          if (pTier === "EASY") return pVal >= 0.75;
+          if (pTier === "MEDIUM") return pVal >= 0.50 && pVal < 0.75;
+          if (pTier === "HARD") return pVal >= 0.25 && pVal < 0.50;
+          if (pTier === "VERY_HARD") return pVal < 0.25;
+          return true;
+        });
+      }
+    }
+
+    const total = pTier && isAdmin ? questions.length : result.total;
+    const paginatedQuestions = pTier && isAdmin ? questions.slice(offset, offset + limit) : questions;
+
+    // Strict Level 2 Sanitization for non-admin: strip answer keys, explanations, and psychometrics
+    const safeQuestions = isAdmin
+      ? paginatedQuestions
+      : paginatedQuestions.map((q) => {
+          const { correctAnswerId, explanation, keyImageUrl, ...safeQ } = q as any;
+          delete safeQ.psychometrics;
           return safeQ;
         });
 
     return NextResponse.json({
       success: true,
       questions: safeQuestions,
-      total: result.total,
+      total,
       stats,
     });
   } catch (err: any) {

@@ -11,6 +11,7 @@ import { Exam, Question, Context } from "@/types/exam";
 import { QuestionTelemetry } from "@/types/autopsy";
 import dynamic from "next/dynamic";
 import { QuestionRenderer } from "./QuestionRenderer";
+import { QuestionReportModal } from "./QuestionReportModal";
 import { ExamNavigator } from "./ExamNavigator";
 import { Timer } from "./Timer";
 import { useAutoSave } from "@/hooks/useAutoSave";
@@ -100,6 +101,9 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
 
   // Pre-Exam Subject Group Selector State for Part 3
   const [selectedGroup, setSelectedGroup] = useState<"group-1" | "group-2" | "group-3">("group-1");
+
+  // In-Exam Question Reporting State
+  const [reportingQuestion, setReportingQuestion] = useState<Question | null>(null);
 
   const [sectionTimeRemaining, setSectionTimeRemaining] = useState<number | undefined>(undefined);
 
@@ -1109,6 +1113,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                     showResult={examState === "review"}
                     isFlagged={Boolean(flagged[activeSingleQuestion.id])}
                     onToggleFlag={handleToggleFlag}
+                    onReportQuestion={setReportingQuestion}
                     isActive={true}
                     examMode={examMode}
                     fontSize={fontSize}
@@ -1214,6 +1219,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                                 showResult={examState === "review"}
                                 isFlagged={Boolean(flagged[q.id])}
                                 onToggleFlag={handleToggleFlag}
+                                onReportQuestion={setReportingQuestion}
                                 isActive={activeQuestionId === q.id}
                                 examMode={examMode}
                                 fontSize={fontSize}
@@ -1236,6 +1242,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                         showResult={examState === "review"}
                         isFlagged={Boolean(flagged[singleQ.id])}
                         onToggleFlag={handleToggleFlag}
+                        onReportQuestion={setReportingQuestion}
                         isActive={activeQuestionId === singleQ.id}
                         examMode={examMode}
                         fontSize={fontSize}
@@ -1364,6 +1371,15 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
             </div>
           </div>
         )}
+
+        {/* In-Exam Question Reporting Modal */}
+        <QuestionReportModal
+          isOpen={Boolean(reportingQuestion)}
+          onClose={() => setReportingQuestion(null)}
+          question={reportingQuestion}
+          examId={exam.id}
+          examTitle={exam.title}
+        />
       </div>
     </AntiCheatWrapper>
   );

@@ -342,7 +342,7 @@ export async function deleteExam(id: string): Promise<boolean> {
 
 /**
  * Sanitize an Exam object before sending to client for test taking.
- * Strips correctAnswerId, explanation, and keyImageUrl to prevent client-side answer leakage (Level 2 Defense).
+ * Strips correctAnswerId, explanation, keyImageUrl, and psychometrics to prevent answer leakage and test bias (Level 2 Defense).
  */
 export function sanitizeExamForClient(exam: Exam): Exam {
   return {
@@ -350,7 +350,8 @@ export function sanitizeExamForClient(exam: Exam): Exam {
     sections: exam.sections.map((section) => ({
       ...section,
       questions: section.questions.map((q) => {
-        const { correctAnswerId, explanation, keyImageUrl, ...safeQuestion } = q;
+        const { correctAnswerId, explanation, keyImageUrl, ...safeQuestion } = q as any;
+        delete safeQuestion.psychometrics;
         return safeQuestion;
       }),
     })),

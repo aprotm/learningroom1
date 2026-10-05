@@ -31,7 +31,8 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronsUpDown,
-  FolderArchive
+  FolderArchive,
+  AlertTriangle
 } from "lucide-react";
 import { ViewAsStudentModal } from "./ViewAsStudentModal";
 
@@ -138,6 +139,8 @@ export function AdminSidebar() {
     studentView: true,
   });
 
+  const [pendingReportsCount, setPendingReportsCount] = useState<number>(0);
+
   // Load trạng thái lưu từ localStorage
   useEffect(() => {
     try {
@@ -148,12 +151,25 @@ export function AdminSidebar() {
     } catch {}
   }, []);
 
+  // Fetch pending reports count
+  useEffect(() => {
+    fetch("/api/admin/reports")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.stats?.pending !== undefined) {
+          setPendingReportsCount(data.stats.pending);
+        }
+      })
+      .catch(() => {});
+  }, [pathname]);
+
   // Tự động mở tệp chứa trang đang được kích hoạt
   useEffect(() => {
     if (!pathname) return;
 
     if (
       pathname.startsWith("/admin/questions") || 
+      pathname.startsWith("/admin/reports") ||
       pathname.startsWith("/admin/latex-studio") ||
       pathname.startsWith("/admin/import") ||
       pathname.startsWith("/admin/courses") ||
@@ -276,7 +292,7 @@ export function AdminSidebar() {
         <div className="space-y-0.5">
           <FolderHeader
             label="Nội Dung & Đề Thi"
-            count={7}
+            count={8}
             isOpen={folders.content}
             onToggle={() => toggleFolder("content")}
             accentColor="text-indigo-600"
@@ -289,6 +305,15 @@ export function AdminSidebar() {
                 label="Ngân Hàng Câu Hỏi"
                 icon={HelpCircle}
                 isActive={isActive("/admin/questions")}
+              />
+
+              <NavItem
+                href="/admin/reports"
+                label="Báo Lỗi Đề Thi"
+                icon={AlertTriangle}
+                badge={pendingReportsCount > 0 ? String(pendingReportsCount) : undefined}
+                badgeVariant="rose"
+                isActive={isActive("/admin/reports")}
               />
 
               <NavItem

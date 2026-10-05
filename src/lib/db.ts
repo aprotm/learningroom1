@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import bcrypt from "bcryptjs";
 import { User, ExamAttempt, AuditLog, UserRole, SectionScoreSummary } from "@/types/user";
+import { QuestionPsychometrics, QuestionReport, ReportStatus, ReportIssueType } from "@/types/questionBank";
 import { firestore, isFirebaseConfigured } from "./firebase";
 import { tursoDb, isTursoActive, StoredUser } from "./turso";
 
@@ -11,6 +12,8 @@ const USERS_FILE = path.join(DB_DIR, "users.json");
 const ATTEMPTS_FILE = path.join(DB_DIR, "attempts.json");
 const RATE_LIMITS_FILE = path.join(DB_DIR, "rate_limits.json");
 const AUDIT_LOGS_FILE = path.join(DB_DIR, "audit_logs.json");
+const QUESTION_STATS_FILE = path.join(DB_DIR, "question_stats.json");
+const QUESTION_REPORTS_FILE = path.join(DB_DIR, "question_reports.json");
 
 interface RateLimitRecord {
   key: string;
@@ -22,8 +25,10 @@ interface RateLimitRecord {
 // In-memory cache for ultra-fast response
 let usersCache: Map<string, StoredUser> = new Map();
 let attemptsCache: ExamAttempt[] = [];
-let rateLimitsCache: Map<string, RateLimitRecord> = new Map();
+const rateLimitsCache: Map<string, RateLimitRecord> = new Map();
 let auditLogsCache: AuditLog[] = [];
+let questionStatsCache: Map<string, QuestionPsychometrics> = new Map();
+let questionReportsCache: QuestionReport[] = [];
 let isInitialized = false;
 
 function ensureDbDirectory() {
@@ -119,6 +124,48 @@ async function saveAuditLog(log: AuditLog) {
   } catch (err) {}
 }
 
+async function saveQuestionStats(stats: QuestionPsychometrics) {
+  questionStatsCache.set(stats.questionId, stats);
+
+  if (isTursoActive()) {
+    try {
+      await tursoDb.saveQuestionStats(stats);
+    } catch (err) {
+      console.error("Turso question stats save error:", err);
+    }
+  }
+
+  // Local fallback
+  try {
+    ensureDbDirectory();
+    const data = Object.fromEntries(questionStatsCache.entries());
+    fs.writeFileSync(QUESTION_STATS_FILE, JSON.stringify(data, null, 2), "utf-8");
+  } catch (err) {}
+}
+
+async function saveQuestionReport(report: QuestionReport) {
+  const existingIdx = questionReportsCache.findIndex((r) => r.id === report.id);
+  if (existingIdx >= 0) {
+    questionReportsCache[existingIdx] = report;
+  } else {
+    questionReportsCache.unshift(report);
+  }
+
+  if (isTursoActive()) {
+    try {
+      await tursoDb.saveQuestionReport(report);
+    } catch (err) {
+      console.error("Turso question report save error:", err);
+    }
+  }
+
+  // Local fallback
+  try {
+    ensureDbDirectory();
+    fs.writeFileSync(QUESTION_REPORTS_FILE, JSON.stringify(questionReportsCache.slice(0, 1000), null, 2), "utf-8");
+  } catch (err) {}
+}
+
 /**
  * Initialize Database and seed default secure Admin if not exists
  */
@@ -149,16 +196,47 @@ export async function initDatabase() {
     } catch (e) {}
   }
 
-  // 2. Try Loading from Turso (9GB Free Tier) if local files were empty and Turso is active
-  if (usersCache.size === 0 && isTursoActive()) {
+  if (fs.existsSync(QUESTION_STATS_FILE)) {
     try {
-      const tursoUsers = await tursoDb.getAllUsers();
-      if (tursoUsers.length > 0) {
-        usersCache = new Map(tursoUsers.map((u) => [u.id, u]));
+      const raw = fs.readFileSync(QUESTION_STATS_FILE, "utf-8");
+      const obj = JSON.parse(raw);
+      questionStatsCache = new Map(Object.entries(obj));
+    } catch (e) {}
+  }
+
+  if (fs.existsSync(QUESTION_REPORTS_FILE)) {
+    try {
+      const raw = fs.readFileSync(QUESTION_REPORTS_FILE, "utf-8");
+      questionReportsCache = JSON.parse(raw);
+    } catch (e) {}
+  }
+
+  // 2. Try Loading from Turso (9GB Free Tier) if local files were empty and Turso is active
+  if (isTursoActive()) {
+    try {
+      if (usersCache.size === 0) {
+        const tursoUsers = await tursoDb.getAllUsers();
+        if (tursoUsers.length > 0) {
+          usersCache = new Map(tursoUsers.map((u) => [u.id, u]));
+        }
       }
-      const tursoAttempts = await tursoDb.getAllAttempts(200);
-      if (tursoAttempts.length > 0) {
-        attemptsCache = tursoAttempts;
+      if (attemptsCache.length === 0) {
+        const tursoAttempts = await tursoDb.getAllAttempts(200);
+        if (tursoAttempts.length > 0) {
+          attemptsCache = tursoAttempts;
+        }
+      }
+      if (questionStatsCache.size === 0) {
+        const statsMap = await tursoDb.getAllQuestionStats();
+        if (Object.keys(statsMap).length > 0) {
+          questionStatsCache = new Map(Object.entries(statsMap));
+        }
+      }
+      if (questionReportsCache.length === 0) {
+        const reports = await tursoDb.getAllQuestionReports(300);
+        if (reports.length > 0) {
+          questionReportsCache = reports;
+        }
       }
     } catch (e) {
       console.error("Failed to load initial data from Turso:", e);
@@ -510,6 +588,125 @@ export const db = {
     async getRecent(limit = 100): Promise<AuditLog[]> {
       await initDatabase();
       return auditLogsCache.slice(0, limit);
+    },
+  },
+
+  // ITEM ANALYSIS & QUESTION PSYCHOMETRICS (ADMIN ONLY)
+  questionStats: {
+    async getStats(questionId: string): Promise<QuestionPsychometrics | null> {
+      await initDatabase();
+      return questionStatsCache.get(questionId) || null;
+    },
+
+    async getAll(): Promise<Record<string, QuestionPsychometrics>> {
+      await initDatabase();
+      return Object.fromEntries(questionStatsCache.entries());
+    },
+
+    async setStats(stats: QuestionPsychometrics): Promise<void> {
+      await initDatabase();
+      await saveQuestionStats(stats);
+    },
+
+    async recordAttemptResults(
+      results: Array<{ questionId: string; isCorrect: boolean; isSkipped: boolean; timeSeconds?: number }>
+    ): Promise<void> {
+      await initDatabase();
+      for (const res of results) {
+        const current = questionStatsCache.get(res.questionId) || {
+          questionId: res.questionId,
+          totalAttempts: 0,
+          correctCount: 0,
+          incorrectCount: 0,
+          skippedCount: 0,
+          difficultyIndex: 0,
+          avgTimeSeconds: undefined,
+          lastCalculatedAt: new Date().toISOString(),
+        };
+
+        current.totalAttempts += 1;
+        if (res.isSkipped) {
+          current.skippedCount += 1;
+        } else if (res.isCorrect) {
+          current.correctCount += 1;
+        } else {
+          current.incorrectCount += 1;
+        }
+
+        current.difficultyIndex = current.totalAttempts > 0
+          ? Number((current.correctCount / current.totalAttempts).toFixed(4))
+          : 0;
+
+        if (res.timeSeconds !== undefined && res.timeSeconds > 0) {
+          const prevAvg = current.avgTimeSeconds || res.timeSeconds;
+          current.avgTimeSeconds = Number(
+            ((prevAvg * (current.totalAttempts - 1) + res.timeSeconds) / current.totalAttempts).toFixed(1)
+          );
+        }
+
+        current.lastCalculatedAt = new Date().toISOString();
+        await saveQuestionStats(current);
+      }
+    },
+  },
+
+  // IN-EXAM QUESTION REPORTING & SUPPORT TICKETS
+  questionReports: {
+    async create(
+      data: Omit<QuestionReport, "id" | "createdAt" | "status"> & { id?: string; status?: ReportStatus; createdAt?: string }
+    ): Promise<QuestionReport> {
+      await initDatabase();
+      const newReport: QuestionReport = {
+        id: data.id || `rep-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+        questionId: data.questionId,
+        examId: data.examId,
+        examTitle: data.examTitle,
+        studentId: data.studentId,
+        studentName: data.studentName,
+        issueType: data.issueType,
+        description: data.description,
+        questionSnippet: data.questionSnippet,
+        status: data.status || "PENDING",
+        resolutionNotes: data.resolutionNotes,
+        createdAt: data.createdAt || new Date().toISOString(),
+      };
+      await saveQuestionReport(newReport);
+      return newReport;
+    },
+
+    async getAll(filters?: { status?: ReportStatus; issueType?: ReportIssueType }): Promise<QuestionReport[]> {
+      await initDatabase();
+      let list = [...questionReportsCache];
+      if (filters?.status) {
+        list = list.filter((r) => r.status === filters.status);
+      }
+      if (filters?.issueType) {
+        list = list.filter((r) => r.issueType === filters.issueType);
+      }
+      return list;
+    },
+
+    async findById(id: string): Promise<QuestionReport | null> {
+      await initDatabase();
+      return questionReportsCache.find((r) => r.id === id) || null;
+    },
+
+    async updateStatus(id: string, status: ReportStatus, notes?: string): Promise<boolean> {
+      await initDatabase();
+      const report = questionReportsCache.find((r) => r.id === id);
+      if (!report) return false;
+      report.status = status;
+      if (notes) report.resolutionNotes = notes;
+      if (status === "RESOLVED" || status === "REJECTED") {
+        report.resolvedAt = new Date().toISOString();
+      }
+      await saveQuestionReport(report);
+      return true;
+    },
+
+    async getPendingCount(): Promise<number> {
+      await initDatabase();
+      return questionReportsCache.filter((r) => r.status === "PENDING").length;
     },
   },
 };

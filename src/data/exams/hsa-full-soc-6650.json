@@ -1,0 +1,998 @@
+{
+  "id": "hsa-full-soc-6650",
+  "title": "Đề Thi ĐGNL Chuẩn HSA (Phần 3: KHXH)",
+  "description": "Đề thi được sinh tự động từ Ngân Hàng Câu Hỏi Tập Trung HSA (39 câu hỏi, tối đa 2-3 chùm câu hỏi/phần).",
+  "category": "full",
+  "durationMinutes": 195,
+  "totalQuestions": 39,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học)",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "bq-dinh-luong-01-dl-q10",
+          "questionNumber": 1,
+          "text": "Tập nghiệm của bất phương trình $3^{2x-1} < 27$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-10-a",
+              "text": "$(-\\infty; 2)$"
+            },
+            {
+              "id": "opt-10-b",
+              "text": "$(2; +\\infty)$"
+            },
+            {
+              "id": "opt-10-c",
+              "text": "$(-\\infty; 1)$"
+            },
+            {
+              "id": "opt-10-d",
+              "text": "$(0; 2)$"
+            }
+          ],
+          "correctAnswerId": "opt-10-a",
+          "explanation": "$3^{2x-1} < 3^3 \\Leftrightarrow 2x - 1 < 3 \\Leftrightarrow 2x < 4 \\Leftrightarrow x < 2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q9",
+          "questionNumber": 2,
+          "text": "Biết rằng $\\int_1^2 \\frac{x+1}{x^2+x} dx = a \\ln 2 + b \\ln 3$. Tổng $a + b$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-9-b",
+              "text": "$0$"
+            },
+            {
+              "id": "opt-9-c",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-9-d",
+              "text": "$-1$"
+            }
+          ],
+          "correctAnswerId": "opt-9-a",
+          "explanation": "Ta có $\\frac{x+1}{x(x+1)} = \\frac{1}{x}$. Do đó $\\int_1^2 \\frac{1}{x} dx = \\ln|x||_1^2 = \\ln 2$.\nSuy ra $a = 1, b = 0 \\Rightarrow a + b = 1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q8",
+          "questionNumber": 3,
+          "text": "Cho hàm số $f(x) = x^3 - 3x^2 + 2$. Giá trị lớn nhất của hàm số trên đoạn $[0; 3]$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "2",
+          "explanation": "$f'(x) = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$.\n$f(0) = 2$, $f(2) = -2$, $f(3) = 2$.\nDo đó giá trị lớn nhất của hàm số trên đoạn $[0; 3]$ là $2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q2",
+          "questionNumber": 4,
+          "text": "Tính tích phân $I = \\int_0^1 (2x + 1) e^x dx$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "$e + 1$"
+            },
+            {
+              "id": "opt-2-b",
+              "text": "$e - 1$"
+            },
+            {
+              "id": "opt-2-c",
+              "text": "$2e - 1$"
+            },
+            {
+              "id": "opt-2-d",
+              "text": "$2e + 1$"
+            }
+          ],
+          "correctAnswerId": "opt-2-a",
+          "explanation": "Đặt $u = 2x+1 \\Rightarrow du = 2dx$; $dv = e^x dx \\Rightarrow v = e^x$.\nTa có: $I = (2x+1)e^x|_0^1 - \\int_0^1 2e^x dx = 3e - 1 - 2(e - 1) = e + 1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q4",
+          "questionNumber": 5,
+          "text": "Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 3$ và công bội $q = 2$. Giá trị của số hạng thứ $6$ ($u_6$) bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "96",
+          "explanation": "Áp dụng công thức $u_n = u_1 \\cdot q^{n-1} \\Rightarrow u_6 = 3 \\cdot 2^5 = 3 \\cdot 32 = 96$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q4",
+          "questionNumber": 6,
+          "text": "Trong không gian $Oxyz$, cho mặt cầu $(S): (x-1)^2 + (y+2)^2 + (z-3)^2 = 16$. Tọa độ tâm $I$ và bán kính $R$ của $(S)$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f4-a",
+              "text": "$I(1; -2; 3), R = 4$"
+            },
+            {
+              "id": "opt-f4-b",
+              "text": "$I(-1; 2; -3), R = 4$"
+            },
+            {
+              "id": "opt-f4-c",
+              "text": "$I(1; -2; 3), R = 16$"
+            },
+            {
+              "id": "opt-f4-d",
+              "text": "$I(-1; 2; -3), R = 16$"
+            }
+          ],
+          "correctAnswerId": "opt-f4-a",
+          "explanation": "Từ phương trình $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$, ta có tâm $I(1; -2; 3)$ và bán kính $R = \\sqrt{16} = 4$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q5",
+          "questionNumber": 7,
+          "text": "Tập xác định của hàm số $y = (x - 2)^{\\frac{1}{3}}$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f5-a",
+              "text": "$(2; +\\infty)$"
+            },
+            {
+              "id": "opt-f5-b",
+              "text": "$[2; +\\infty)$"
+            },
+            {
+              "id": "opt-f5-c",
+              "text": "$\\mathbb{R} \\setminus \\{2\\}$"
+            },
+            {
+              "id": "opt-f5-d",
+              "text": "$\\mathbb{R}$"
+            }
+          ],
+          "correctAnswerId": "opt-f5-a",
+          "explanation": "Hàm số lũy thừa với số mũ không nguyên có điều kiện cơ số phải dương: $x - 2 > 0 \\Leftrightarrow x > 2$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q3",
+          "questionNumber": 8,
+          "text": "Trong không gian $Oxyz$, cho mặt phẳng $(P): 2x - y + 2z - 4 = 0$ và điểm $A(1; 2; 3)$. Khoảng cách từ $A$ đến $(P)$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-3-a",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-3-b",
+              "text": "$\\frac{2}{3}$"
+            },
+            {
+              "id": "opt-3-c",
+              "text": "$\\frac{4}{3}$"
+            },
+            {
+              "id": "opt-3-d",
+              "text": "$4$"
+            }
+          ],
+          "correctAnswerId": "opt-3-b",
+          "explanation": "$d(A, (P)) = \\frac{|2(1) - 2 + 2(3) - 4|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{|2 - 2 + 6 - 4|}{3} = \\frac{2}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q7",
+          "questionNumber": 9,
+          "text": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$, $AB = a$, $BC = a\\sqrt{3}$. Cạnh bên $SA$ vuông góc với đáy và $SA = 2a$. Thể tích khối chóp $S.ABC$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-7-a",
+              "text": "$\\frac{a^3\\sqrt{3}}{3}$"
+            },
+            {
+              "id": "opt-7-b",
+              "text": "$a^3\\sqrt{3}$"
+            },
+            {
+              "id": "opt-7-c",
+              "text": "$\\frac{2a^3\\sqrt{3}}{3}$"
+            },
+            {
+              "id": "opt-7-d",
+              "text": "$\\frac{a^3\\sqrt{3}}{6}$"
+            }
+          ],
+          "correctAnswerId": "opt-7-a",
+          "explanation": "Diện tích đáy $S_{ABC} = \\frac{1}{2} AB \\cdot BC = \\frac{1}{2} a \\cdot a\\sqrt{3} = \\frac{a^2\\sqrt{3}}{2}$.\nThể tích $V = \\frac{1}{3} S_{ABC} \\cdot SA = \\frac{1}{3} \\cdot \\frac{a^2\\sqrt{3}}{2} \\cdot 2a = \\frac{a^3\\sqrt{3}}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q14",
+          "questionNumber": 10,
+          "text": "Đạo hàm của hàm số $y = \\log_3(x^2 + 1)$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-14-a",
+              "text": "$y' = \\frac{2x}{(x^2 + 1) \\ln 3}$"
+            },
+            {
+              "id": "opt-14-b",
+              "text": "$y' = \\frac{2x}{x^2 + 1}$"
+            },
+            {
+              "id": "opt-14-c",
+              "text": "$y' = \\frac{1}{(x^2 + 1) \\ln 3}$"
+            },
+            {
+              "id": "opt-14-d",
+              "text": "$y' = \\frac{2x \\ln 3}{x^2 + 1}$"
+            }
+          ],
+          "correctAnswerId": "opt-14-a",
+          "explanation": "Áp dụng công thức $(\\log_a u)' = \\frac{u'}{u \\ln a} \\Rightarrow y' = \\frac{(x^2+1)'}{(x^2+1) \\ln 3} = \\frac{2x}{(x^2+1) \\ln 3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q2",
+          "questionNumber": 11,
+          "text": "Tính tích phân $I = \\int_1^e \\frac{\\ln x}{x} dx$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f2-a",
+              "text": "$\\frac{1}{2}$"
+            },
+            {
+              "id": "opt-f2-b",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-f2-c",
+              "text": "$\\frac{1}{e}$"
+            },
+            {
+              "id": "opt-f2-d",
+              "text": "$e - 1$"
+            }
+          ],
+          "correctAnswerId": "opt-f2-a",
+          "explanation": "Đặt $t = \\ln x \\Rightarrow dt = \\frac{1}{x} dx$. Đổi cận: $x = 1 \\Rightarrow t = 0$; $x = e \\Rightarrow t = 1$.\n$I = \\int_0^1 t dt = \\frac{t^2}{2}\\Big|_0^1 = \\frac{1}{2}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q15",
+          "questionNumber": 12,
+          "text": "Một người gửi tiết kiệm ngân hàng 100 triệu đồng với lãi suất $6\\%/năm$ theo hình thức lãi kép hàng năm. Sau đúng 3 năm người đó rút toàn bộ số tiền. Hỏi số tiền lãi người đó nhận được (làm tròn đến hàng nghìn đồng) là bao nhiêu triệu đồng? (Ví dụ 19.102 triệu thì nhập 19.102)",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "19.102",
+          "explanation": "Tổng tiền nhận được sau 3 năm: $A = 100 \\times (1 + 0.06)^3 = 100 \\times 1.191016 = 119.1016$ triệu đồng.\nSố tiền lãi nhận được: $119.1016 - 100 = 19.1016 \\approx 19.102$ triệu đồng.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q13",
+          "questionNumber": 13,
+          "text": "Cho hình nón có bán kính đáy $r = 3$ và chiều cao $h = 4$. Diện tích xung quanh của hình nón bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-13-a",
+              "text": "$15\\pi$"
+            },
+            {
+              "id": "opt-13-b",
+              "text": "$12\\pi$"
+            },
+            {
+              "id": "opt-13-c",
+              "text": "$24\\pi$"
+            },
+            {
+              "id": "opt-13-d",
+              "text": "$20\\pi$"
+            }
+          ],
+          "correctAnswerId": "opt-13-a",
+          "explanation": "Độ dài đường sinh $l = \\sqrt{r^2 + h^2} = \\sqrt{3^2 + 4^2} = 5$.\nDiện tích xung quanh $S_{xq} = \\pi r l = \\pi \\cdot 3 \\cdot 5 = 15\\pi$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q7",
+          "questionNumber": 14,
+          "text": "Có bao nhiêu cách chọn 4 học sinh từ một nhóm gồm 10 học sinh để đi tham gia cuộc thi?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "210",
+          "explanation": "Số cách chọn là tổ hợp chập 4 của 10: $C_{10}^4 = \\frac{10!}{4! \\cdot 6!} = \\frac{10 \\times 9 \\times 8 \\times 7}{24} = 210$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q6",
+          "questionNumber": 15,
+          "text": "Một tổ có $7$ nam và $5$ nữ. Chọn ngẫu nhiên $3$ học sinh đi làm nhiệm vụ. Xác suất để chọn được ít nhất $1$ nữ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-6-a",
+              "text": "$\\frac{37}{44}$"
+            },
+            {
+              "id": "opt-6-b",
+              "text": "$\\frac{7}{44}$"
+            },
+            {
+              "id": "opt-6-c",
+              "text": "$\\frac{5}{12}$"
+            },
+            {
+              "id": "opt-6-d",
+              "text": "$\\frac{21}{44}$"
+            }
+          ],
+          "correctAnswerId": "opt-6-a",
+          "explanation": "Số phần tử không gian mẫu: $n(\\Omega) = C_{12}^3 = 220$.\nSố cách chọn không có học sinh nữ nào (toàn nam): $C_7^3 = 35$.\nSố cách chọn có ít nhất 1 nữ: $220 - 35 = 185$.\nXác suất: $P = \\frac{185}{220} = \\frac{37}{44}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q6",
+          "questionNumber": 16,
+          "text": "Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a$, chiều cao $h = a\\sqrt{2}$. Thể tích của khối chóp $S.ABCD$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-f6-a",
+              "text": "$\\frac{a^3\\sqrt{2}}{3}$"
+            },
+            {
+              "id": "opt-f6-b",
+              "text": "$a^3\\sqrt{2}$"
+            },
+            {
+              "id": "opt-f6-c",
+              "text": "$\\frac{a^3\\sqrt{2}}{6}$"
+            },
+            {
+              "id": "opt-f6-d",
+              "text": "$\\frac{2a^3\\sqrt{2}}{3}$"
+            }
+          ],
+          "correctAnswerId": "opt-f6-a",
+          "explanation": "Diện tích đáy hình vuông $S = a^2$. Thể tích $V = \\frac{1}{3} S \\cdot h = \\frac{1}{3} a^2 \\cdot a\\sqrt{2} = \\frac{a^3\\sqrt{2}}{3}$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-hsa-full-01-full-q3",
+          "questionNumber": 17,
+          "text": "Số nghiệm thực của phương trình $2^{x^2 - x} = 4$ là bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "2",
+          "explanation": "$2^{x^2 - x} = 2^2 \\Leftrightarrow x^2 - x = 2 \\Leftrightarrow x^2 - x - 2 = 0 \\Leftrightarrow x = -1$ hoặc $x = 2$. Vậy phương trình có 2 nghiệm thực.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q1",
+          "questionNumber": 18,
+          "text": "Cho hàm số $y = f(x)$ có bảng xét dấu đạo hàm như sau:\n\n$$\\begin{array}{c|ccccccc} x & -\\infty & & -1 & & 2 & & +\\infty \\\\ \\hline f'(x) & & + & 0 & - & 0 & + & \\end{array}$$\n\nHàm số đã cho đạt cực đại tại điểm nào?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-1-a",
+              "text": "$x = -1$"
+            },
+            {
+              "id": "opt-1-b",
+              "text": "$x = 2$"
+            },
+            {
+              "id": "opt-1-c",
+              "text": "$x = 0$"
+            },
+            {
+              "id": "opt-1-d",
+              "text": "$y = -1$"
+            }
+          ],
+          "correctAnswerId": "opt-1-a",
+          "explanation": "Đạo hàm đổi dấu từ dương sang âm khi qua điểm $x = -1$, do đó hàm số đạt cực đại tại $x = -1$.",
+          "subject": "Toán học"
+        },
+        {
+          "id": "bq-dinh-luong-01-dl-q12",
+          "questionNumber": 19,
+          "text": "Tìm số tiệm cận đứng của đồ thị hàm số $y = \\frac{\\sqrt{x+4} - 2}{x^2 - x}$.",
+          "type": "fill-in-the-blank",
+          "correctAnswerId": "1",
+          "explanation": "Điều kiện xác định: $x \\ge -4, x \\ne 0, x \\ne 1$.\nTại $x = 0$: $\\lim_{x \\to 0} \\frac{\\sqrt{x+4}-2}{x(x-1)} = \\lim_{x \\to 0} \\frac{x}{x(x-1)(\\sqrt{x+4}+2)} = \\lim_{x \\to 0} \\frac{1}{(x-1)(\\sqrt{x+4}+2)} = -\\frac{1}{4} \\ne \\infty$ (không phải TCĐ).\nTại $x = 1$: $\\lim_{x \\to 1^+} y = +\\infty \\Rightarrow x = 1$ là tiệm cận đứng duy nhất. Vậy có 1 tiệm cận đứng.",
+          "subject": "Toán học"
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "Phần 2: Tư duy định tính (Ngữ văn)",
+      "durationMinutes": 60,
+      "questions": [
+        {
+          "id": "bq-md-De_0001-307618",
+          "questionNumber": 20,
+          "text": "Điền từ/cụm từ phù hợp nhất vào chỗ trống trong câu văn.\nTrong quá trình hội nhập quốc tế, chúng ta cần chú trọng bảo vệ bản sắc văn hóa dân tộc để không bị ____________________ trong dòng chảy toàn cầu hóa.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "hòa tan."
+            },
+            {
+              "id": "opt-B",
+              "text": "phai nhạt."
+            },
+            {
+              "id": "opt-C",
+              "text": "mất mát."
+            },
+            {
+              "id": "opt-D",
+              "text": "hòa nhập"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Nhiệm vụ được nhắc tới trong câu là “bảo vệ bản sắc văn hóa” nên từ phù hợp nhất để điền là hòa tan (được dùng với nghĩa ẩn dụ, chỉ những thứ tách rời nhau, hòa vào một thực thể đồng nhất).",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393480",
+          "questionNumber": 21,
+          "text": "Chọn một từ mà nghĩa của nó không cùng nhóm với các từ còn lại.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Trung thực."
+            },
+            {
+              "id": "opt-B",
+              "text": "Trung thành."
+            },
+            {
+              "id": "opt-C",
+              "text": "Trung trinh."
+            },
+            {
+              "id": "opt-D",
+              "text": "Trung trực."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "- Trung thực:\n+ ngay thẳng, thật thà. Con người trung thực\n+ (phản ánh lại) đúng với sự thật, không làm sai lạc đi. Báo cáo thiếu trung thực.\n- Trung thành:\n+ trước sau một lòng một dạ, giữ trọn niềm tin, giữ trọn những tình cảm gắn bó, những điều đã cam kết đối với ai hay cái gì. Trung thành với tổ quốc. Bề tôi trung thành",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393455",
+          "questionNumber": 22,
+          "text": "Chọn từ/cụm từ thích hợp nhất để điền vào chỗ trống trong câu sau:\nĐọc nhanh một văn bản có thể tạo ra cảm giác đã hiểu, nhưng những tầng nghĩa sâu hơn của nó nhiều khi vẫn nằm ngoài khả năng ___________ của người đọc.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "tiếp nhận"
+            },
+            {
+              "id": "opt-B",
+              "text": "lĩnh hội"
+            },
+            {
+              "id": "opt-C",
+              "text": "nhận thức"
+            },
+            {
+              "id": "opt-D",
+              "text": "thấu hiểu"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Câu văn phân biệt khá rõ giữa cảm giác hiểu ở bề mặt và khả năng đi sâu vào tầng nghĩa bên trong, vì vậy từ cần điền phải mang nét nghĩa hiểu sâu, chạm tới bản chất. “Thấu hiểu” đáp ứng yêu cầu đó. “Tiếp nhận” và “lĩnh hội” mới dừng nhiều ở quá trình thu nhận nội dung, trong khi “nhận thức” là một từ rất rộng, có thể bao trùm nhiều cấp độ hiểu khác nhau nhưng chưa diễn tả rõ chiều sâu mà câu văn hướng tới. Ở đây, nét nghĩa quyết định là độ sâu của sự hiểu, không chỉ là việc tiếp thu thông tin.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-390058",
+          "questionNumber": 23,
+          "text": "Hai câu thơ “Dù ai ngon ngọt nuông chiều.../Dù ai cầm dao doạ giết...” đã mang lại hiệu quả nghệ thuật gì trong văn bản trên?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Tạo đối sánh hai cực để nhấn mạnh nguyên tắc nhất quán của “chân thật”: không đổi trắng thay đen trước cả cám dỗ lẫn đe dọa."
+            },
+            {
+              "id": "opt-B",
+              "text": "Kể lại hai sự kiện có thật theo trật tự thời gian, nhằm cung cấp bối cảnh tiểu sử của nhân vật “tôi” trong dòng hồi tưởng về “mẹ”."
+            },
+            {
+              "id": "opt-C",
+              "text": "Dùng những hình ảnh đơn giản, nhẹ nhàng để người đọc dễ dàng tiếp nhận những bài học đạo đức vốn khô khan và giáo điều."
+            },
+            {
+              "id": "opt-D",
+              "text": "Tạo sự đối lập trong cách nhìn nhận về con người, phủ nhận khả năng tồn tại của sự “chân thật” tuyệt đối trong cuộc sống."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Cặp “ngon ngọt nuông chiều” (mềm) ↔ “cầm dao doạ giết” (cứng) là đối lập cực; kết luận “cũng không nói yêu thành ghét/... ghét thành yêu” làm rõ bản lĩnh chân thật.",
+          "contextId": "ctx_grp_De_0001_q50",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-307090",
+          "questionNumber": 24,
+          "text": "Chọn cặp từ/cụm từ thích hợp nhất điền vào chỗ trống.\nKhi phát biểu trước công chúng, một yêu cầu vô cùng quan trọng chính là trình bày thông tin rõ ràng, mạch lạc để người nghe dễ dàng ____________ thông điệp của diễn giả.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "tiếp thu."
+            },
+            {
+              "id": "opt-B",
+              "text": "đón nhận."
+            },
+            {
+              "id": "opt-C",
+              "text": "nắm bắt."
+            },
+            {
+              "id": "opt-D",
+              "text": "cảm nhận."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Câu văn bàn tới hoạt động diễn thuyết (phát biểu trước công chúng) nên từ phù hợp nhất là nắm bắt (hiểu được vấn đề nào đó). Từ tiếp thu có cùng ý nghĩa nhưng không phù hợp với mục tiêu của việc trình bày ý kiến trước đám đông.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-40182",
+          "questionNumber": 25,
+          "text": "Đoạn văn trên được viết theo phong cách nghệ thuật nào?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Trữ tình."
+            },
+            {
+              "id": "opt-B",
+              "text": "Hiện thực."
+            },
+            {
+              "id": "opt-C",
+              "text": "Lãng mạn."
+            },
+            {
+              "id": "opt-D",
+              "text": "Bi hùng."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "- Xác định nội dung đoạn trích:\n+ Đoạn 1: Nhân vật “tôi” đến thăm hỏi cháu bé ốm nặng nơi xóm nghèo.\n+ Đoạn 2: Nỗi đau đớn, bi thương của người mẹ và bà cháu bé.\n+ Đoạn 3: Cảm xúc xót xa và hành động của nhân vật “tôi” khi chứng kiến bi kịch của cháu bé.\n+ Đoạn 4: Cái chết của cháu bé.\n+ Đoạn 5: Tâm sự, chiêm nghiệm của nhân vật “tôi”.\n- Nhân vật “tôi” đến thăm cháu bé ốm nặng, chứng kiến sự héo hon của cháu bé cùng hoàn cảnh nghiệt",
+          "contextId": "ctx_grp_De_0001_q16_q20",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-40183",
+          "questionNumber": 26,
+          "text": "Câu trả lời nào sau đây thể hiện tác dụng nghệ thuật của đoạn văn: “Trên cánh tay người mẹ, chỉ còn là một dúm thịt con đã nhăn nheo: đứa bé há hốc miệng thở ra, mặt xám nhợt. Người mẹ thỉnh thoảng lấy cái lông gà nhúng vào chén mật ong để bên cạnh, phết lên lưỡi của đứa bé.”",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Nhấn mạnh sự yếu đuối của những con người dưới đáy xã hội."
+            },
+            {
+              "id": "opt-B",
+              "text": "Tái hiện sự mệt mỏi, chán chường của người mẹ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Khắc họa sự đói ăn, gầy guộc của đứa bé."
+            },
+            {
+              "id": "opt-D",
+              "text": "Tô đậm sự héo tàn, hấp hối của đứa bé."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Tô đậm sự héo tàn, hấp hối của đứa bé.",
+          "contextId": "ctx_grp_De_0001_q16_q20",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-40185",
+          "questionNumber": 27,
+          "text": "Câu \"Hôm nọ đã đỡ.\" thuộc kiểu câu gì?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Thiếu chủ ngữ."
+            },
+            {
+              "id": "opt-B",
+              "text": "Thiếu vị ngữ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Thiếu cả chủ ngữ và vị ngữ."
+            },
+            {
+              "id": "opt-D",
+              "text": "Đầy đủ kết cấu chủ - vị."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Thiếu chủ ngữ.",
+          "contextId": "ctx_grp_De_0001_q16_q20",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-40184",
+          "questionNumber": 28,
+          "text": "Khi thấy hoàn cảnh của đứa bé, nhân vật Thanh đã không làm hành động gì dưới đây?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Vội vàng chạy trốn."
+            },
+            {
+              "id": "opt-B",
+              "text": "Rơm rớm nước mắt."
+            },
+            {
+              "id": "opt-C",
+              "text": "Dúi tờ giấy bạc năm đồng vào tay người mẹ."
+            },
+            {
+              "id": "opt-D",
+              "text": "Nghẹn ngào trong lòng."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Xác định các chi tiết trong đoạn (3)\n+ “Cái cảnh đau thương ấy làm tôi rơm rớm nước mắt.” → Loại B.\n+ “Một cảm giác nghẹn ngào đưa lên chẹn lấy cổ.” → Loại D.\n+ “Tôi lấy tờ giấy bạc năm đồng đưa cho người mẹ” → Loại C.",
+          "contextId": "ctx_grp_De_0001_q16_q20",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-40186",
+          "questionNumber": 29,
+          "text": "Câu nào sau đây là nội dung KHÔNG được đề cập trong đoạn văn trên?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Đứa trẻ ốm yếu đã qua đời do không được thuốc thang kịp thời."
+            },
+            {
+              "id": "opt-B",
+              "text": "Thanh đau đớn, xót xa khi nhớ đến kỉ niệm buồn về anh phu xe ngoại ô."
+            },
+            {
+              "id": "opt-C",
+              "text": "Thanh ao ước biết đến hoàn cảnh của đứa bé sớm hơn để kịp thời chạy chữa."
+            },
+            {
+              "id": "opt-D",
+              "text": "Ác độc, tàn nhẫn là điều con người ta dễ dàng phạm phải."
+            }
+          ],
+          "correctAnswerId": "opt-C",
+          "explanation": "Thanh ao ước biết đến hoàn cảnh của đứa bé sớm hơn để kịp thời chạy chữa.\n\nGiải thích:\nXác định các chi tiết có trong đoạn trích:\n+ Đoạn 1 có các hình ảnh “Cháu nó sài đã hơn một tháng nay. Hôm nọ đã đỡ. Mấy hôm nay vì không có tiền mua thuốc lại tăng. Ông lang bảo cháu khó qua khỏi được.” và đoạn (4) có hình ảnh “đứa bé con đã chết” khẳng định cháu bé bị bệnh sài nhưng không có tiền mua thuốc nên cuối cùng đã chết → Loại đáp án A.\n+ Ở đoạn (5) Thanh đã nói:“và mỗi lần tôi nghĩ đến anh phu xe ngoại ô kia, lại thấy đau đớn trong lòng, như có một vết thương chưa khỏi.” nên Thanh đau đớn, xót xa khi nhớ đến kỉ niệm buồn về anh phu xe ngoại ô. → Loại đáp án B.\n+ Ở đoạn (5) Thanh có nói “sự do nhắc cho tôi nhớ rằng người ta có thể tàn ác một cách dễ dàng.” Tương đồng với ý “ác độc, tàn nhẫn là điều con người ta dễ dàng phạm phải.” → Loại đáp án D.\n+ Phương án C không được nhắc tới trong bài đọc →",
+          "contextId": "ctx_grp_De_0001_q16_q20",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401275",
+          "questionNumber": 30,
+          "text": "Xác định một từ/cụm từ SAI về phong cách/ sắc thái biểu cảm.\nSức **cạnh tranh** của một nền kinh tế phải được tạo nêm trước hết từ những **lực lượng trực tiếp** tham gia vào các **hoạt động sản xuất**, kinh doanh của nền kinh tế, trong các lực lượng đó, tất nhiên là có, nhưng không phải chỉ có những **người làm việc bằng trí óc**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "cạnh tranh"
+            },
+            {
+              "id": "opt-B",
+              "text": "lực lượng trực tiếp"
+            },
+            {
+              "id": "opt-C",
+              "text": "hoạt động sản xuất"
+            },
+            {
+              "id": "opt-D",
+              "text": "người làm việc bằng trí óc."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Cụm từ \"người làm việc bằng trí óc\" tuy không sai về nội dung nhưng chưa phù hợp với phong cách ngôn ngữ của văn bản. Đây là cách diễn đạt mang tính giải thích, khẩu ngữ và thiếu tính khái quát. Trong khi đó, câu văn đang bàn về sức cạnh tranh của nền kinh tế bằng giọng điệu chính luận, khoa học, đòi hỏi cách dùng từ trang trọng và chính xác hơn. Trong trường hợp này, các khái niệm như \"người lao động trí óc\", \"đội ngũ trí thức\" hoặc \"người trí thức\" sẽ phù hợp hơn vì vừa ngắn gọn vừa mang tính học thuật.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-303551",
+          "questionNumber": 31,
+          "text": "Chọn một từ/cụm từ mà nghĩa của nó KHÔNG cùng nhóm với các từ/cụm từ còn lại:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Tài trợ."
+            },
+            {
+              "id": "opt-B",
+              "text": "Giúp đỡ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Doanh thu."
+            },
+            {
+              "id": "opt-D",
+              "text": "Chi phí."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Căn cứ vào nghĩa của các từ để tiến hành phân nhóm. Các từ tài trợ, doanh thu, chi phí đều liên quan tới việc tổ chức một sự kiện, hoạt động nào đó nhằm mang lại lợi ích cho doanh nghiệp (về danh tiếng hoặc tiền bạc), còn giúp đỡ được dùng để chỉ hành động hỗ trợ một ai đó nhằm giảm bớt khó khăn cho họ.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-308342",
+          "questionNumber": 32,
+          "text": "Chọn từ/cụm từ thích hợp nhất để điền vào chỗ trống dưới đây:\nLưu Trọng Lư là một trong những _______________ của Phong Trào Thơ Mới, không chỉ là một công trình nghệ thuật, những sáng tác của ông còn là “tiếng lòng thổn thức hòa cùng những chuyển biến âm thầm của đời sống xã hội”.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứng đầu."
+            },
+            {
+              "id": "opt-B",
+              "text": "tiên phong."
+            },
+            {
+              "id": "opt-C",
+              "text": "xuất sắc."
+            },
+            {
+              "id": "opt-D",
+              "text": "nổi bật."
+            }
+          ],
+          "correctAnswerId": "opt-B",
+          "explanation": "Đọc ngữ liệu để xác định nội dung câu văn: đặc điểm của thơ Lưu Trọng Lư và vị trí của ông trong phong trào Thơ Mới nên từ cần điền là “tiên phong” (người đi đầu, ở câu này có nghĩa là một trong những người tham gia đầu tiên). Lưu ý, không sử dụng các từ đứng đầu, xuất sắc, nổi bật vì mang ý khẳng định tài năng của Lưu Trọng Lư cao hơn các tác giả Thơ Mới khác nên không phù hợp.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228405",
+          "questionNumber": 33,
+          "text": "Xác định một từ/cụm từ SAI về mặt ngữ nghĩa hoặc ngữ pháp/logic/phong cách trong câu sau:\nTô Hoài cùng những “<u>đứa con tinh thần</u>” của ông luôn là người bạn <u>đồng hành</u> với tuổi thơ trên quá trình <u>trưởng thành</u> và là những <u>hồi kí</u> đẹp của người lớn khi nghĩ về thuở nhỏ.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "đứa con tinh thần."
+            },
+            {
+              "id": "opt-B",
+              "text": "đồng hành."
+            },
+            {
+              "id": "opt-C",
+              "text": "trưởng thành."
+            },
+            {
+              "id": "opt-D",
+              "text": "hồi kí."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228315",
+          "questionNumber": 34,
+          "text": "Đọc câu sau và cho biết phương châm hội thoại nào đã không được tuân thủ:\nTrâu là một loài gia súc nuôi ở nhà.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Phương châm về lượng."
+            },
+            {
+              "id": "opt-B",
+              "text": "Phương châm về chất."
+            },
+            {
+              "id": "opt-C",
+              "text": "Phương châm quan hệ."
+            },
+            {
+              "id": "opt-D",
+              "text": "Phương châm cách thức."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Vi phạm phương châm về lượng -> Câu này thừa cụm từ “nuôi ở nhà” bởi vì từ “gia súc” đã hàm chứa nghĩa là “thú nuôi trong nhà”.",
+          "contextId": "ctx_grp_De_0001_q42",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-228711",
+          "questionNumber": 35,
+          "text": "Xác định kiểu điệp ngữ được dùng trong đoạn thơ sau:\nAnh đi anh nhớ quê nhà\nNhớ canh rau muống nhớ cà dầm tương\nNhớ ai dãi nắng dầm sương\nNhớ ai tát nước bên đường hôm nao.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Điệp ngữ nối tiếp."
+            },
+            {
+              "id": "opt-B",
+              "text": "Điệp ngữ chuyển tiếp."
+            },
+            {
+              "id": "opt-C",
+              "text": "Điệp ngữ vòng."
+            },
+            {
+              "id": "opt-D",
+              "text": "Điệp ngữ cách quãng."
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "- Điệp ngữ nối tiếp: từ ngữ lặp lại đứng liền kè nhau, đứng ngay sát cạnh nhau.\n- Điệp ngữ chuyển tiếp (còn gọi là điệp ngữ vòng): từ ngữ kết thúc câu thơ trước là mở đầu câu thơ sau.\n- Điệp ngữ cách quãng: các từ ngữ điệp lại không nằm cạnh nhau mà nằm ở đầu (hoặc cuối) các câu thơ liền",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-394415",
+          "questionNumber": 36,
+          "text": "Từ nào sau đây không cùng nhóm về nghĩa với các từ còn lại?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "Đường đồng."
+            },
+            {
+              "id": "opt-B",
+              "text": "Đường bộ."
+            },
+            {
+              "id": "opt-C",
+              "text": "Đường sông."
+            },
+            {
+              "id": "opt-D",
+              "text": "Đường sắt."
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-392035",
+          "questionNumber": 37,
+          "text": "Xác định một từ/ cụm từ **SAI** về ngữ pháp/ hoặc ngữ nghĩa/ logic/ phong cách.\nTrong quá trình học tập, việc chỉ ghi nhớ kiến thức một cách **máy móc** mà không hiểu **bản chất** vấn đề sẽ khiến người học khó có thể vận dụng **linh hoạt** vào thực tiễn, đồng thời làm giảm khả năng tư duy độc lập và sáng tạo trong những tình huống đòi hỏi sự phân tích và tổng hợp thông tin một cách **tự phát**.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "máy móc"
+            },
+            {
+              "id": "opt-B",
+              "text": "bản chất"
+            },
+            {
+              "id": "opt-C",
+              "text": "linh hoạt"
+            },
+            {
+              "id": "opt-D",
+              "text": "tự phát"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Phân tích câu: Ngữ cảnh nói về hoạt động học tập có ý thức, có phương pháp --> yêu cầu: phân tích, tổng hợp một cách chủ động – có định hướng\nSo sánh từ:\nmáy móc --> đúng (học không hiểu)\nbản chất --> đúng\nlinh hoạt --> đúng\ntự phát --> mang nghĩa không có định hướng, ngẫu nhiên --> không phù hợp với hoạt động học tập",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-401269",
+          "questionNumber": 38,
+          "text": "Xác định một từ/cụm từ **SAI** về ngữ pháp/lặp từ.\nTrong bối cảnh thế giới có nhiều biến động, khi đất nước đang trên đà **phát triển tiến lên** và hội nhập sâu rộng, việc trang bị kiến thức lịch sử không đơn thuần là **yêu cầu học tập**, mà còn là **nhu cầu tự thân** của mỗi cá nhân trong việc **định vị bản thân** giữa dòng chảy thời đại.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "phát triển tiến lên"
+            },
+            {
+              "id": "opt-B",
+              "text": "yêu cầu học tập"
+            },
+            {
+              "id": "opt-C",
+              "text": "nhu cầu tự thân"
+            },
+            {
+              "id": "opt-D",
+              "text": "định vị bản thân"
+            }
+          ],
+          "correctAnswerId": "opt-A",
+          "explanation": "Cụm từ \"phát triển tiến lên\" bị lỗi lặp từ vì \"phát triển\" bản thân đã hàm ý là sự tiến lên, vận động hướng về phía trước.",
+          "subject": "Ngữ văn"
+        },
+        {
+          "id": "bq-md-De_0001-393069",
+          "questionNumber": 39,
+          "text": "Chọn từ/ cụm từ thích hợp để điền vào chỗ trống trong câu văn dưới đây:\nPhần đùi tỏi gà Mỹ được ướp gia vị, gói trong lá chuối và nướng chín, giữ trọn độ ẩm, không bị khô, hương thơm .................... của mắc khén .................... cùng các gia vị trong quá trình nướng giúp thịt gà dậy mùi, đậm đà và tròn vị.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-A",
+              "text": "nồng nặc / pha trộn"
+            },
+            {
+              "id": "opt-B",
+              "text": "thoang thoảng / tách biệt"
+            },
+            {
+              "id": "opt-C",
+              "text": "mạnh mẽ / lấn át"
+            },
+            {
+              "id": "opt-D",
+              "text": "đặc trưng / hòa quyện"
+            }
+          ],
+          "correctAnswerId": "opt-D",
+          "explanation": "Phương án A. nồng nặc / pha trộn\n+ Ở chỗ trống thứ nhất, từ “nồng nặc” thường mang sắc thái mùi quá mạnh, gây khó chịu, không phù hợp với việc miêu tả hương thơm hấp dẫn của món ăn.\n+ Ở chỗ trống thứ hai, “pha trộn” chỉ việc trộn lẫn đơn thuần, chưa thể hiện được sự kết hợp hài hòa của các gia vị trong quá trình nướng.\n-> Vì vậy phương án ănày không phù hợp.\nPhương án B. thoang thoảng / tách biệt\nỞ chỗ trống thứ nhất, “thoang thoảng” có thể sử dụng được. Nhưng ở chỗ trống thứ hai, “tách biệt” lại mang",
+          "subject": "Ngữ văn"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0001_q50",
+          "text": "**Đọc đoạn trích sau đây và trả lời câu hỏi.**\n\n- Mẹ ơi, chân thật là gì?\nMẹ tôi hôn lên đôi mắt\nCon ơi một người chân thật\nThấy vui muốn cười cứ cười\nThấy buồn muốn khóc là khóc.\nYêu ai cứ bảo là yêu\nGhét ai cứ bảo là ghét\nDù ai ngon ngọt nuông chiều\nCũng không nói yêu thành ghét.\nDù ai cầm dao doạ giết\nCũng không nói ghét thành yêu.\nTừ đấy người lớn hỏi tôi:\n- Bé ơi, Bé yêu ai nhất?\nNhớ lời mẹ tôi trả lời:\n- Bé yêu những người chân thật.\n(Phùng Quán - Lời mẹ dặn)"
+        },
+        {
+          "id": "ctx_grp_De_0001_q16_q20",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 16-20**\n\n(1) Tôi đứng lại gần xem. Trên cánh tay người mẹ, chỉ còn là một dúm thịt con đã nhãn nheo: đứa bé há hốc miệng thở ra, mặt xám nhợt. Người mẹ thỉnh thoảng lấy cái lông gà dúng vào chén mật ong để bên cạnh, phết lên lưỡi của đứa bé.\n- Cháu nó sài đã hơn một tháng nay. Hôm nọ đã đỡ. Mấy hôm nay vì không có tiền mua thuốc lại tăng. Ông lang bảo cháu khó qua khỏi được.\n(2) Người mẹ nói xong nấc lên một tiếng rồi nức nở khóc. Bà cụ già lê nhích lại gần, cúi xuống khe khé kéo lại những cái tã rách như xơ mướp.\n(3) Cái cảnh đau thương ấy làm tôi rớm rớm nước mắt. Cảm giác nghẹn ngào đưa lên chặn lấy cổ. Tôi lấy tờ giấy bạc năm đồng đưa cho người mẹ, rồi vội vàng bước ra cửa, để mặc hai người nhìn theo ngờ vực.\n(4) Qua ngưỡng cửa, tôi phải một người đàn ông ốm yếu tay cầm một cái áo quan con bằng gỗ mới. Đến bên đường, tôi nghe thấy trong căn nhà lụp xụp đưa ra tiếng khóc của hai người đàn bà. Đứa bé con đã chết.\n(5) Anh Thanh lặng yên một lát như nghĩ ngợi, rồi nói tiếp:\n- Cái kỷ niệm buồn rầu ấy cứ đuổi tôi mãi mãi đến bây giờ, rõ rệt như các việc mới xảy ra hôm qua. Sự đó nhắc cho tôi nhớ rằng người ta có thể tàn ác một cách dễ dàng. Và mỗi lần tôi đến gần đến anh phu xe ngoại ô kia, lại thấy đau đớn trong lòng, như một vết thương chưa khỏi.\n(Thạch Lam, Một cơn giận, Truyện ngắn Thạch Lam, NXB Văn học, 2003)"
+        },
+        {
+          "id": "ctx_grp_De_0001_q42",
+          "text": "Đọc câu sau và cho biết phương châm hội thoại nào đã không được tuân thủ:\nTrâu là một loài gia súc nuôi ở nhà."
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "Phần 3 (Tự chọn): Sinh học, Lịch sử, Địa lí",
+      "durationMinutes": 60,
+      "questions": []
+    }
+  ],
+  "createdAt": "2026-10-05T14:28:41.669Z"
+}

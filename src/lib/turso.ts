@@ -1,5 +1,6 @@
 import { createClient, Client } from "@libsql/client";
 import { User, ExamAttempt, AuditLog } from "@/types/user";
+import { QuestionPsychometrics, QuestionReport, ReportIssueType, ReportStatus } from "@/types/questionBank";
 
 export interface StoredUser extends User {
   passwordHash: string;
@@ -86,10 +87,40 @@ export async function initTursoSchema(client: Client): Promise<void> {
         details TEXT,
         ip TEXT,
         createdAt TEXT NOT NULL
-      )`
+      )`,
+      `CREATE TABLE IF NOT EXISTS question_stats (
+        questionId TEXT PRIMARY KEY,
+        totalAttempts INTEGER NOT NULL DEFAULT 0,
+        correctCount INTEGER NOT NULL DEFAULT 0,
+        incorrectCount INTEGER NOT NULL DEFAULT 0,
+        skippedCount INTEGER NOT NULL DEFAULT 0,
+        difficultyIndex REAL NOT NULL DEFAULT 0.0,
+        discriminationIndex REAL,
+        avgTimeSeconds REAL,
+        lastCalculatedAt TEXT NOT NULL
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_question_stats_difficulty ON question_stats(difficultyIndex)`,
+      `CREATE TABLE IF NOT EXISTS question_reports (
+        id TEXT PRIMARY KEY,
+        questionId TEXT NOT NULL,
+        examId TEXT NOT NULL,
+        examTitle TEXT,
+        studentId TEXT NOT NULL,
+        studentName TEXT,
+        issueType TEXT NOT NULL,
+        description TEXT NOT NULL,
+        questionSnippet TEXT,
+        status TEXT NOT NULL DEFAULT 'PENDING',
+        resolutionNotes TEXT,
+        createdAt TEXT NOT NULL,
+        resolvedAt TEXT
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_question_reports_status ON question_reports(status)`,
+      `CREATE INDEX IF NOT EXISTS idx_question_reports_questionId ON question_reports(questionId)`,
+      `CREATE INDEX IF NOT EXISTS idx_question_reports_createdAt ON question_reports(createdAt DESC)`
     ], "write");
     schemaInitialized = true;
-    console.log("⚡ [TURSO] Schema verified: users, attempts, audit_logs ready.");
+    console.log("⚡ [TURSO] Schema verified: users, attempts, audit_logs, question_stats, question_reports ready.");
   } catch (err) {
     console.error("❌ [TURSO] Schema initialization error:", err);
   }
@@ -246,6 +277,153 @@ export const tursoDb = {
       });
     } catch (err) {
       console.error("❌ [TURSO] Error saving audit log:", err);
+    }
+  },
+
+  async saveQuestionStats(stats: QuestionPsychometrics): Promise<void> {
+    const client = getTursoClient();
+    if (!client) return;
+    await initTursoSchema(client);
+
+    try {
+      await client.execute({
+        sql: `INSERT INTO question_stats (questionId, totalAttempts, correctCount, incorrectCount, skippedCount, difficultyIndex, discriminationIndex, avgTimeSeconds, lastCalculatedAt)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+              ON CONFLICT(questionId) DO UPDATE SET
+                totalAttempts = excluded.totalAttempts,
+                correctCount = excluded.correctCount,
+                incorrectCount = excluded.incorrectCount,
+                skippedCount = excluded.skippedCount,
+                difficultyIndex = excluded.difficultyIndex,
+                discriminationIndex = excluded.discriminationIndex,
+                avgTimeSeconds = excluded.avgTimeSeconds,
+                lastCalculatedAt = excluded.lastCalculatedAt`,
+        args: [
+          stats.questionId,
+          stats.totalAttempts,
+          stats.correctCount,
+          stats.incorrectCount,
+          stats.skippedCount,
+          stats.difficultyIndex,
+          stats.discriminationIndex ?? null,
+          stats.avgTimeSeconds ?? null,
+          stats.lastCalculatedAt || new Date().toISOString(),
+        ],
+      });
+    } catch (err) {
+      console.error("❌ [TURSO] Error saving question stats:", err);
+    }
+  },
+
+  async getAllQuestionStats(): Promise<Record<string, QuestionPsychometrics>> {
+    const client = getTursoClient();
+    if (!client) return {};
+    await initTursoSchema(client);
+
+    try {
+      const rs = await client.execute("SELECT * FROM question_stats");
+      const result: Record<string, QuestionPsychometrics> = {};
+      for (const row of rs.rows) {
+        const qId = String(row.questionId);
+        result[qId] = {
+          questionId: qId,
+          totalAttempts: Number(row.totalAttempts || 0),
+          correctCount: Number(row.correctCount || 0),
+          incorrectCount: Number(row.incorrectCount || 0),
+          skippedCount: Number(row.skippedCount || 0),
+          difficultyIndex: Number(row.difficultyIndex || 0),
+          discriminationIndex: row.discriminationIndex !== null ? Number(row.discriminationIndex) : undefined,
+          avgTimeSeconds: row.avgTimeSeconds !== null ? Number(row.avgTimeSeconds) : undefined,
+          lastCalculatedAt: String(row.lastCalculatedAt || ""),
+        };
+      }
+      return result;
+    } catch (err) {
+      console.error("❌ [TURSO] Error loading question stats:", err);
+      return {};
+    }
+  },
+
+  async saveQuestionReport(report: QuestionReport): Promise<void> {
+    const client = getTursoClient();
+    if (!client) return;
+    await initTursoSchema(client);
+
+    try {
+      await client.execute({
+        sql: `INSERT INTO question_reports (id, questionId, examId, examTitle, studentId, studentName, issueType, description, questionSnippet, status, resolutionNotes, createdAt, resolvedAt)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              ON CONFLICT(id) DO UPDATE SET
+                status = excluded.status,
+                resolutionNotes = excluded.resolutionNotes,
+                resolvedAt = excluded.resolvedAt`,
+        args: [
+          report.id,
+          report.questionId,
+          report.examId,
+          report.examTitle || null,
+          report.studentId,
+          report.studentName || null,
+          report.issueType,
+          report.description,
+          report.questionSnippet || null,
+          report.status,
+          report.resolutionNotes || null,
+          report.createdAt || new Date().toISOString(),
+          report.resolvedAt || null,
+        ],
+      });
+    } catch (err) {
+      console.error("❌ [TURSO] Error saving question report:", err);
+    }
+  },
+
+  async getAllQuestionReports(limit: number = 300): Promise<QuestionReport[]> {
+    const client = getTursoClient();
+    if (!client) return [];
+    await initTursoSchema(client);
+
+    try {
+      const rs = await client.execute({
+        sql: "SELECT * FROM question_reports ORDER BY createdAt DESC LIMIT ?",
+        args: [limit],
+      });
+      return rs.rows.map((row) => ({
+        id: String(row.id),
+        questionId: String(row.questionId),
+        examId: String(row.examId),
+        examTitle: row.examTitle ? String(row.examTitle) : undefined,
+        studentId: String(row.studentId),
+        studentName: row.studentName ? String(row.studentName) : undefined,
+        issueType: String(row.issueType) as ReportIssueType,
+        description: String(row.description),
+        questionSnippet: row.questionSnippet ? String(row.questionSnippet) : undefined,
+        status: String(row.status) as ReportStatus,
+        resolutionNotes: row.resolutionNotes ? String(row.resolutionNotes) : undefined,
+        createdAt: String(row.createdAt),
+        resolvedAt: row.resolvedAt ? String(row.resolvedAt) : undefined,
+      }));
+    } catch (err) {
+      console.error("❌ [TURSO] Error loading question reports:", err);
+      return [];
+    }
+  },
+
+  async updateQuestionReportStatus(id: string, status: ReportStatus, notes?: string): Promise<boolean> {
+    const client = getTursoClient();
+    if (!client) return false;
+    await initTursoSchema(client);
+
+    try {
+      const now = new Date().toISOString();
+      await client.execute({
+        sql: `UPDATE question_reports SET status = ?, resolutionNotes = COALESCE(?, resolutionNotes), resolvedAt = ? WHERE id = ?`,
+        args: [status, notes || null, status === "RESOLVED" || status === "REJECTED" ? now : null, id],
+      });
+      return true;
+    } catch (err) {
+      console.error("❌ [TURSO] Error updating question report status:", err);
+      return false;
     }
   },
 };

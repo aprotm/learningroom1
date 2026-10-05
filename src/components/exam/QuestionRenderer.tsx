@@ -8,7 +8,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { Question } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
-import { Flag, Check, X, HelpCircle, ZoomIn, Sparkles, Copy } from "lucide-react";
+import { Flag, Check, X, HelpCircle, ZoomIn, Sparkles, Copy, AlertTriangle } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 interface QuestionRendererProps {
@@ -18,6 +18,7 @@ interface QuestionRendererProps {
   showResult?: boolean;
   isFlagged?: boolean;
   onToggleFlag?: (questionId: string) => void;
+  onReportQuestion?: (question: Question) => void;
   isActive?: boolean;
   examMode?: "exam" | "practice";
   fontSize?: "small" | "normal" | "large";
@@ -32,6 +33,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   showResult = false,
   isFlagged = false,
   onToggleFlag,
+  onReportQuestion,
   isActive = false,
   examMode = "exam",
   fontSize = "normal",
@@ -247,6 +249,19 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         {/* Action buttons (Flag + Quick Bookmark) */}
         <div className="flex items-center gap-2">
 
+
+          {/* Report Issue Button */}
+          {onReportQuestion && (
+            <button
+              type="button"
+              onClick={() => onReportQuestion(question)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-500 hover:text-rose-700 bg-slate-50 hover:bg-rose-50 border border-slate-200/80 hover:border-rose-200 transition-all cursor-pointer"
+              title="Báo lỗi đề bài hoặc lỗi hiển thị công thức/hình vẽ"
+            >
+              <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
+              <span>Báo lỗi</span>
+            </button>
+          )}
 
           {!showResult && onToggleFlag && (
             <button

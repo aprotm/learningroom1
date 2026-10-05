@@ -592,8 +592,8 @@ export const questionHealthService = {
     for (const [, group] of fingerprintMap.entries()) {
       if (group.length > 1) {
         group.sort((a, b) => {
-          let scoreA = (a.imageUrl ? 5 : 0) + (a.isGroup ? 4 : 0) + (a.explanation ? 3 : 0);
-          let scoreB = (b.imageUrl ? 5 : 0) + (b.isGroup ? 4 : 0) + (b.explanation ? 3 : 0);
+          const scoreA = (a.imageUrl ? 5 : 0) + (a.isGroup ? 4 : 0) + (a.explanation ? 3 : 0);
+          const scoreB = (b.imageUrl ? 5 : 0) + (b.isGroup ? 4 : 0) + (b.explanation ? 3 : 0);
           return scoreB - scoreA;
         });
 

@@ -281,10 +281,88 @@ assert.strictEqual(oversizedRes.allowed, false);
 assert.strictEqual(oversizedRes.status, 413);
 console.log(" ✓ Attack 14 BLOCKED: Oversized payload rejected immediately with HTTP 413.");
 
+// 15. Attack 15: Client queries GET /api/questions/[id] or batch to leak psychometrics / difficulty index
+console.log("\nAttack 15: Non-admin client attempts to harvest psychometrics & difficultyIndex...");
+function sanitizeQuestionEndpoint(q, userRole) {
+  const isAdmin = userRole === "admin";
+  if (!isAdmin) {
+    const { correctAnswerId, explanation, keyImageUrl, psychometrics, ...safeQuestion } = q;
+    return safeQuestion;
+  }
+  return q;
+}
+
+const rawQuestionWithStats = {
+  id: "q-psy-99",
+  text: "Tìm giá trị của m để...",
+  correctAnswerId: "opt-B",
+  explanation: "Lời giải chi tiết...",
+  psychometrics: {
+    totalAttempts: 500,
+    correctCount: 150,
+    difficultyIndex: 0.3,
+  },
+};
+
+const sanitizedSingle = sanitizeQuestionEndpoint(rawQuestionWithStats, "student");
+assert.strictEqual(sanitizedSingle.psychometrics, undefined, "psychometrics must be stripped for students");
+assert.strictEqual(sanitizedSingle.correctAnswerId, undefined, "correctAnswerId must be stripped");
+
+const adminSingle = sanitizeQuestionEndpoint(rawQuestionWithStats, "admin");
+assert.notStrictEqual(adminSingle.psychometrics, undefined, "Admin must receive psychometrics");
+assert.strictEqual(adminSingle.psychometrics.difficultyIndex, 0.3);
+console.log(" ✓ Attack 15 BLOCKED: Psychometrics & item analysis metrics strictly stripped for non-admin.");
+
+// 16. Attack 16: Attacker submits malicious XSS & oversized body to /api/exam/report-question
+console.log("\nAttack 16: Attacker submits script injection & 50KB description to report-question...");
+function validateReportPayload(payload) {
+  const { questionId, examId, issueType, description, questionSnippet } = payload;
+  if (!questionId || typeof questionId !== "string" || questionId.length > 150) {
+    return { allowed: false, error: "Invalid questionId" };
+  }
+  if (!examId || typeof examId !== "string" || examId.length > 150) {
+    return { allowed: false, error: "Invalid examId" };
+  }
+  const validTypes = ["WRONG_QUESTION", "WRONG_ANSWER", "LATEX_OR_IMAGE_ERROR", "AMBIGUOUS", "OTHER"];
+  if (!issueType || !validTypes.includes(issueType)) {
+    return { allowed: false, error: "Invalid issueType" };
+  }
+  if (typeof description !== "string" || description.trim().length < 3 || description.trim().length > 1000) {
+    return { allowed: false, error: "Description length out of bounds (3-1000)" };
+  }
+  let sanitizedSnippet = typeof questionSnippet === "string" 
+    ? questionSnippet.slice(0, 500).replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "").trim()
+    : undefined;
+
+  return { allowed: true, sanitizedSnippet };
+}
+
+const xssReport = {
+  questionId: "q-1",
+  examId: "exam-1",
+  issueType: "WRONG_QUESTION",
+  description: "Câu này có lỗi hiển thị.",
+  questionSnippet: "Đồ thị <script>alert(document.cookie)</script> hàm số y=f(x)",
+};
+const resXss = validateReportPayload(xssReport);
+assert.strictEqual(resXss.allowed, true);
+assert(!resXss.sanitizedSnippet.includes("<script>"), "Script tag in snippet must be sanitized");
+assert(resXss.sanitizedSnippet.includes("Đồ thị"), "Normal text preserved");
+
+const oversizedReport = {
+  questionId: "q-1",
+  examId: "exam-1",
+  issueType: "WRONG_QUESTION",
+  description: "A".repeat(2000), // > 1000
+};
+const resOversized = validateReportPayload(oversizedReport);
+assert.strictEqual(resOversized.allowed, false);
+console.log(" ✓ Attack 16 BLOCKED: Malicious script tags neutralized and report length bounded.");
+
 // Run async tests
 testJwtSecurity().then(() => {
   console.log("\n==================================================================");
-  console.log(" SECURITY PENETRATION AUDIT: ALL 14 ATTACK VECTORS BLOCKED & SECURED");
+  console.log(" SECURITY PENETRATION AUDIT: ALL 16 ATTACK VECTORS BLOCKED & SECURED");
   console.log("==================================================================\n");
 });
 

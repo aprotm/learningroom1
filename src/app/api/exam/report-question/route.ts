@@ -1,0 +1,99 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getCurrentSession } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { ReportIssueType } from "@/types/questionBank";
+
+const VALID_ISSUE_TYPES: ReportIssueType[] = [
+  "WRONG_QUESTION",
+  "WRONG_ANSWER",
+  "LATEX_OR_IMAGE_ERROR",
+  "AMBIGUOUS",
+  "OTHER",
+];
+
+export async function POST(req: NextRequest) {
+  try {
+    const session = await getCurrentSession();
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0] || "127.0.0.1";
+    
+    // Rate limit: Max 10 reports per 5 minutes per user/IP
+    const rateKey = `report:${session?.userId || ip}`;
+    const rateCheck = db.rateLimit.consume(rateKey, 10, 5 * 60 * 1000);
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          error: "Bạn đã gửi quá nhiều phản hồi trong thời gian ngắn. Vui lòng tập trung làm bài thi.",
+          retryAfterSeconds: rateCheck.retryAfterSeconds,
+        },
+        { status: 429 }
+      );
+    }
+
+    const body = await req.json();
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "Dữ liệu yêu cầu không hợp lệ." }, { status: 400 });
+    }
+
+    const { questionId, examId, examTitle, issueType, description, questionSnippet } = body;
+
+    if (!questionId || typeof questionId !== "string" || questionId.trim().length === 0 || questionId.length > 150) {
+      return NextResponse.json({ error: "Mã câu hỏi không hợp lệ (tối đa 150 ký tự)." }, { status: 400 });
+    }
+
+    if (!examId || typeof examId !== "string" || examId.trim().length === 0 || examId.length > 150) {
+      return NextResponse.json({ error: "Mã đề thi không hợp lệ (tối đa 150 ký tự)." }, { status: 400 });
+    }
+
+    if (!issueType || !VALID_ISSUE_TYPES.includes(issueType)) {
+      return NextResponse.json({ error: "Loại lỗi báo cáo không hợp lệ." }, { status: 400 });
+    }
+
+    if (typeof description !== "string") {
+      return NextResponse.json({ error: "Mô tả lỗi không hợp lệ." }, { status: 400 });
+    }
+
+    const trimmedDesc = description.trim();
+    if (trimmedDesc.length < 3) {
+      return NextResponse.json(
+        { error: "Vui lòng mô tả chi tiết lỗi (ít nhất 3 ký tự)." },
+        { status: 400 }
+      );
+    }
+    if (trimmedDesc.length > 1000) {
+      return NextResponse.json(
+        { error: "Mô tả lỗi vượt quá độ dài tối đa cho phép (tối đa 1000 ký tự)." },
+        { status: 400 }
+      );
+    }
+
+    // Strip any raw executable script tags from questionSnippet to prevent stored XSS
+    let sanitizedSnippet: string | undefined;
+    if (typeof questionSnippet === "string" && questionSnippet.trim()) {
+      sanitizedSnippet = questionSnippet
+        .slice(0, 500)
+        .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
+        .trim();
+    }
+
+    const report = await db.questionReports.create({
+      questionId: questionId.trim(),
+      examId: examId.trim(),
+      examTitle: typeof examTitle === "string" ? examTitle.trim().slice(0, 200) : undefined,
+      studentId: session?.userId || `guest-${ip}`,
+      studentName: session?.fullName || session?.username || "Thí sinh ẩn danh",
+      issueType,
+      description: trimmedDesc,
+      questionSnippet: sanitizedSnippet,
+      status: "PENDING",
+    });
+
+    return NextResponse.json({
+      success: true,
+      reportId: report.id,
+      message: "Đã tiếp nhận báo cáo thành công. Cảm ơn bạn đã đóng góp cho hội đồng khảo thí!",
+    });
+  } catch (err: any) {
+    console.error("Error in /api/exam/report-question:", err);
+    return NextResponse.json({ error: err.message || "Lỗi máy chủ nội bộ." }, { status: 500 });
+  }
+}
