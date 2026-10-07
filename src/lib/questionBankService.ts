@@ -154,7 +154,7 @@ export async function initQuestionBank() {
     try {
       const snap = await firestore.collection("questions").get();
       if (!snap.empty) {
-        snap.forEach((doc) => {
+        snap.forEach((doc: any) => {
           const q = doc.data() as BankQuestion;
           questionsCache.set(q.id, q);
         });

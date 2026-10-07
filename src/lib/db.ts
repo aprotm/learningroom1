@@ -252,7 +252,7 @@ export async function initDatabase() {
     try {
       const usersSnap = await firestore.collection("users").get();
       if (!usersSnap.empty) {
-        usersSnap.forEach((doc) => {
+        usersSnap.forEach((doc: any) => {
           const u = doc.data() as StoredUser;
           usersCache.set(u.id, u);
         });
@@ -260,7 +260,7 @@ export async function initDatabase() {
 
       const attemptsSnap = await firestore.collection("attempts").orderBy("createdAt", "desc").limit(200).get().catch(() => null);
       if (attemptsSnap && !attemptsSnap.empty) {
-        attemptsCache = attemptsSnap.docs.map((doc) => doc.data() as ExamAttempt);
+        attemptsCache = attemptsSnap.docs.map((doc: any) => doc.data() as ExamAttempt);
       }
     } catch (e) {
       console.error("Failed to load initial data from Firestore:", e);

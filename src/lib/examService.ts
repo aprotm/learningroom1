@@ -92,7 +92,7 @@ export async function getAllExams(): Promise<ExamSummary[]> {
       const snap = await firestore.collection("exams").get();
       if (!snap.empty) {
         const summaries: ExamSummary[] = [];
-        snap.forEach((doc) => {
+        snap.forEach((doc: any) => {
           const exam = doc.data() as Exam;
           globalCache.set(exam.id, exam);
           summaries.push(createExamSummary(exam));
