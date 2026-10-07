@@ -4,6 +4,7 @@ import path from "path";
 
 export async function GET() {
   const info: Record<string, any> = {
+    deploymentVersion: "v_deploy_d3e5c09e",
     cwd: process.cwd(),
     nodeVersion: process.version,
     platform: process.platform,
