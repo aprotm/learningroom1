@@ -22,20 +22,27 @@ let questionsCache: Map<string, BankQuestion> = new Map();
 let isInitialized = false;
 
 function ensureDbDirectory() {
-  if (!fs.existsSync(DB_DIR)) {
-    try {
+  try {
+    if (!fs.existsSync(DB_DIR)) {
       fs.mkdirSync(DB_DIR, { recursive: true });
-    } catch {}
+    }
+  } catch (err) {
+    // Read-only filesystem in serverless environments (e.g., Vercel)
   }
 }
 
 function saveToDisk() {
+  // If running in a read-only environment like Vercel serverless, skip writing to disk
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return;
+  }
+
   try {
     ensureDbDirectory();
     const list = Array.from(questionsCache.values());
     fs.writeFileSync(QUESTION_BANK_FILE, JSON.stringify(list, null, 2), "utf-8");
   } catch (err) {
-    console.error("Error saving question bank to disk:", err);
+    console.warn("Notice: Question bank cannot be saved to disk (read-only environment):", err);
   }
 }
 
@@ -176,15 +183,18 @@ export async function initQuestionBank() {
     }
   }
 
-  if (questionsCache.size < 50) {
+  // Only run migration if not on Vercel or if explicitly required
+  if (questionsCache.size < 50 && !process.env.VERCEL) {
     await autoMigrateExistingQuestions();
   }
 
   isInitialized = true;
 }
 
-// Auto init on module load
-initQuestionBank();
+// Auto init on module load (safe non-blocking)
+if (!process.env.VERCEL) {
+  initQuestionBank().catch(() => {});
+}
 
 export const questionBank = {
   /**

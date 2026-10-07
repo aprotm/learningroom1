@@ -48,7 +48,9 @@ export async function getAllExams(): Promise<ExamSummary[]> {
   }
 
   // 1. Check Local Filesystem FIRST (Instant local disk read)
-  await ensureDir(EXAMS_DIR);
+  if (!process.env.VERCEL) {
+    await ensureDir(EXAMS_DIR);
+  }
 
   try {
     const files = await fs.readdir(EXAMS_DIR).catch(() => [] as string[]);

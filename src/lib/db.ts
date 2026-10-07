@@ -32,10 +32,12 @@ let questionReportsCache: QuestionReport[] = [];
 let isInitialized = false;
 
 function ensureDbDirectory() {
-  if (!fs.existsSync(DB_DIR)) {
-    try {
+  try {
+    if (!fs.existsSync(DB_DIR)) {
       fs.mkdirSync(DB_DIR, { recursive: true });
-    } catch {}
+    }
+  } catch (err) {
+    // Read-only filesystem in serverless environments
   }
 }
 
@@ -60,12 +62,14 @@ async function saveUser(user: StoredUser) {
     }
   }
 
-  // Local fallback
-  try {
-    ensureDbDirectory();
-    const data = Array.from(usersCache.values());
-    fs.writeFileSync(USERS_FILE, JSON.stringify(data, null, 2), "utf-8");
-  } catch (err) {}
+  // Local fallback (only if not on serverless read-only filesystem)
+  if (!process.env.VERCEL) {
+    try {
+      ensureDbDirectory();
+      const data = Array.from(usersCache.values());
+      fs.writeFileSync(USERS_FILE, JSON.stringify(data, null, 2), "utf-8");
+    } catch (err) {}
+  }
 }
 
 async function saveAttempt(attempt: ExamAttempt) {
@@ -286,7 +290,9 @@ export async function initDatabase() {
 }
 
 // Ensure DB is initialized on module load
-initDatabase();
+if (!process.env.VERCEL) {
+  initDatabase().catch(() => {});
+}
 
 export const db = {
   // USER OPERATIONS
