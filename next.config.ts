@@ -11,9 +11,6 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
 
-  // Firebase Admin chạy server-side
-  serverExternalPackages: ['firebase-admin'],
-
   // Optimize package imports to speed up compilation
   experimental: {
     optimizePackageImports: [
