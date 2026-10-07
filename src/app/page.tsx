@@ -6,8 +6,14 @@ import { PrecisionExamView } from "@/app/draft-precision/PrecisionExamView";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const exams = await getAllExams();
-  const publishedExams = exams.filter((e) => e.isPublished);
+  let publishedExams: any[] = [];
+  try {
+    const exams = await getAllExams();
+    publishedExams = exams.filter((e) => e.isPublished);
+  } catch (err) {
+    console.error("Failed to load exams on HomePage:", err);
+    publishedExams = [];
+  }
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] flex flex-col font-sans selection:bg-[#005fff] selection:text-white">

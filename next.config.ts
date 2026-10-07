@@ -22,6 +22,12 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // Đảm bảo Vercel Serverless Function đóng gói toàn bộ dữ liệu đề thi và json
+  outputFileTracingIncludes: {
+    '/*': ['./src/data/**/*', './src/data/exams/**/*', './src/data/db/**/*'],
+    '/api/**/*': ['./src/data/**/*', './src/data/exams/**/*', './src/data/db/**/*'],
+  },
+
   // HTTP Security Headers (OWASP & Hardening Best Practices)
   async headers() {
     return [

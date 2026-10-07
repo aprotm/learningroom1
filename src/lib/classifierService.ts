@@ -20,9 +20,19 @@ export interface ClassificationMappingItem {
   topic: string;
 }
 
-const TOOL_DIR = path.join("E:", "testcapture", "HSA_CLASSIFIER_TOOL");
-const MAPPING_TSV_PATH = path.join(TOOL_DIR, "classification_mapping.tsv");
-const TAXONOMY_CONFIG_PATH = path.join(TOOL_DIR, "taxonomy_config.json");
+const PROJECT_DATA_DIR = path.join(process.cwd(), "src", "data");
+const LOCAL_TOOL_DIR = path.join("E:", "testcapture", "HSA_CLASSIFIER_TOOL");
+
+function resolveClassifierFilePath(fileName: string): string {
+  const projectPath = path.join(PROJECT_DATA_DIR, fileName);
+  if (fs.existsSync(projectPath)) return projectPath;
+  const localToolPath = path.join(LOCAL_TOOL_DIR, fileName);
+  if (fs.existsSync(localToolPath)) return localToolPath;
+  return projectPath;
+}
+
+const MAPPING_TSV_PATH = resolveClassifierFilePath("classification_mapping.tsv");
+const TAXONOMY_CONFIG_PATH = resolveClassifierFilePath("taxonomy_config.json");
 
 let cachedMapping: Map<string, ClassificationMappingItem> | null = null;
 let cachedTaxonomy: TaxonomyConfig | null = null;
