@@ -14,10 +14,10 @@ function getExamBannerSrc(exam: ExamSummary): string {
   const title = exam.title.toLowerCase();
 
   if (title.includes("sprint") || exam.durationMinutes <= 20) {
-    return "/banners/banner_hsa_sprint.svg";
+    return "/thumbnails/thumb_math.jpg";
   }
   if (cat === "english" || title.includes("tiếng anh") || title.includes("ngoại ngữ")) {
-    return "/banners/banner_hsa_english.svg";
+    return "/thumbnails/thumb_english.jpg";
   }
   if (
     cat === "science" ||
@@ -30,15 +30,15 @@ function getExamBannerSrc(exam: ExamSummary): string {
     title.includes("địa lý") ||
     title.includes("phần 3")
   ) {
-    return "/banners/banner_hsa_science.svg";
+    return "/thumbnails/thumb_science.jpg";
   }
   if (cat === "quantitative" || title.includes("định lượng") || title.includes("toán")) {
-    return "/banners/banner_hsa_quantitative.svg";
+    return "/thumbnails/thumb_math.jpg";
   }
   if (cat === "qualitative" || title.includes("định tính") || title.includes("ngữ văn") || title.includes("văn học")) {
-    return "/banners/banner_hsa_qualitative.svg";
+    return "/thumbnails/thumb_literature.jpg";
   }
-  return "/banners/banner_hsa_full.svg";
+  return "/thumbnails/thumb_full.jpg";
 }
 
 export function ExamCard({ exam }: ExamCardProps) {
@@ -82,15 +82,15 @@ export function ExamCard({ exam }: ExamCardProps) {
   return (
     <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs hover:border-blue-300 hover:shadow-lg transition-all flex flex-col justify-between">
       <div>
-        {/* Visual Banner Header */}
-        <Link href={`/exam/${exam.id}`} className="block relative w-full aspect-[8/3] bg-slate-900 overflow-hidden group">
+        {/* Visual 3D Thumbnail Banner */}
+        <Link href={`/exam/${exam.id}`} className="block relative w-full aspect-[16/9] bg-[#EEF8FF] overflow-hidden group">
           <img
             src={bannerSrc}
             alt={cleanTitle}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/10 via-transparent to-transparent pointer-events-none" />
         </Link>
 
         {/* Card Body */}
