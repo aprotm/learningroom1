@@ -44,9 +44,9 @@ export function ScrollReveal({
 
   return (
     <motion.div
-      initial={initial}
+      initial={mounted && !shouldReduce ? initial : false}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
+      viewport={{ once: true, margin: "100px" }}
       transition={{
         duration: shouldReduce ? 0.2 : duration,
         delay,

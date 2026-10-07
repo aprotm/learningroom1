@@ -12,6 +12,7 @@ import { Exam, Question, Context, Section } from "@/types/exam";
 import { saveExam } from "./examService";
 import { firestore, isFirebaseConfigured } from "./firebase";
 import { calculateQualityScore } from "./questionHealthService";
+import { resolveQuestionTopic } from "./classifierService";
 
 const DB_DIR = path.join(process.cwd(), "src", "data", "db");
 const QUESTION_BANK_FILE = path.join(DB_DIR, "question_bank.json");
@@ -162,7 +163,14 @@ export async function initQuestionBank() {
     try {
       const raw = fs.readFileSync(QUESTION_BANK_FILE, "utf-8");
       const list: BankQuestion[] = JSON.parse(raw);
-      questionsCache = new Map(list.map((q) => [q.id, q]));
+      questionsCache = new Map(
+        list.map((q) => {
+          if (!q.topic || q.topic === "Unknown") {
+            q.topic = resolveQuestionTopic(q.id, q.text, q.section, q.subject, q.explanation);
+          }
+          return [q.id, q];
+        })
+      );
     } catch (e) {
       console.error("Failed to load question_bank.json:", e);
     }
@@ -185,6 +193,7 @@ export const questionBank = {
   async getAllQuestions(filters?: {
     section?: BankSection;
     subject?: string;
+    topic?: string;
     search?: string;
     type?: string; // 'multiple-choice' | 'fill-in-the-blank' | 'group' | 'single'
     difficulty?: QuestionDifficulty;
@@ -204,6 +213,11 @@ export const questionBank = {
     if (filters?.subject) {
       const sub = filters.subject.toLowerCase();
       list = list.filter((q) => q.subject && q.subject.toLowerCase().includes(sub));
+    }
+
+    if (filters?.topic) {
+      const top = filters.topic.toLowerCase().trim();
+      list = list.filter((q) => q.topic && q.topic.toLowerCase().includes(top));
     }
 
     if (filters?.difficulty) {
@@ -409,6 +423,7 @@ export const questionBank = {
       singleCount: 0,
       bySubject: {},
       bySource: {},
+      byTopic: {},
     };
 
     for (const q of all) {
@@ -428,6 +443,9 @@ export const questionBank = {
 
       const src = q.source || "Mặc định";
       stats.bySource[src] = (stats.bySource[src] || 0) + 1;
+
+      const top = q.topic || "Chưa phân loại";
+      stats.byTopic![top] = (stats.byTopic![top] || 0) + 1;
     }
 
     return stats;

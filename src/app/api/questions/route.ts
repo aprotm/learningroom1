@@ -12,6 +12,7 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const section = searchParams.get("section") as BankSection | null;
     const subject = searchParams.get("subject") || undefined;
+    const topic = searchParams.get("topic") || undefined;
     const search = searchParams.get("search") || undefined;
     const type = searchParams.get("type") || undefined;
     const pTier = searchParams.get("pTier") || undefined;
@@ -25,6 +26,7 @@ export async function GET(req: NextRequest) {
       questionBank.getAllQuestions({
         section: section || undefined,
         subject,
+        topic,
         search,
         type,
         limit: pTier ? 2000 : limit,

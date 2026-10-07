@@ -48,7 +48,8 @@ import {
   MapPin,
   Eye,
   EyeOff,
-  Zap
+  Zap,
+  Tag
 } from "lucide-react";
 
 
@@ -147,12 +148,14 @@ export default function AdminQuestionsPage() {
   // Filter & Search states
   const [activeSection, setActiveSection] = useState<string>("");
   const [activeSubject, setActiveSubject] = useState<string>("");
+  const [activeTopic, setActiveTopic] = useState<string>("");
   const [activeType, setActiveType] = useState<string>(""); // '', 'ocr_error', 'duplicate', 'missing_answer'
   const [search, setSearch] = useState<string>("");
   const [pTierFilter, setPTierFilter] = useState<string>("");
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(25);
   const [isAggregating, setIsAggregating] = useState(false);
+  const [isSyncingClassifier, setIsSyncingClassifier] = useState(false);
 
   // Visual Tools states
   const [expandAllExplanations, setExpandAllExplanations] = useState(false);
@@ -174,6 +177,8 @@ export default function AdminQuestionsPage() {
       setLoading(true);
       const params = new URLSearchParams();
       if (activeSection) params.set("section", activeSection);
+      if (activeSubject) params.set("subject", activeSubject);
+      if (activeTopic) params.set("topic", activeTopic);
       if (search.trim()) params.set("search", search.trim());
       if (pTierFilter) params.set("pTier", pTierFilter);
       params.set("limit", limit.toString());
@@ -212,6 +217,29 @@ export default function AdminQuestionsPage() {
     }
   };
 
+  const handleSyncClassifier = async () => {
+    try {
+      setIsSyncingClassifier(true);
+      const res = await fetch("/api/admin/classifier/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ forceAll: false }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        alert(data.message || "Đồng bộ chuyên đề thành công!");
+        fetchQuestions();
+      } else {
+        alert(data.error || "Không thể đồng bộ chuyên đề.");
+      }
+    } catch {
+      alert("Lỗi kết nối khi đồng bộ chuyên đề từ Tool Phân Loại.");
+    } finally {
+      setIsSyncingClassifier(false);
+      setShowToolsDropdown(false);
+    }
+  };
+
   // Fetch Health Report
   const fetchHealthReport = async () => {
     try {
@@ -227,7 +255,7 @@ export default function AdminQuestionsPage() {
 
   useEffect(() => {
     fetchQuestions();
-  }, [activeSection, page, limit, pTierFilter]);
+  }, [activeSection, activeSubject, activeTopic, page, limit, pTierFilter]);
 
   useEffect(() => {
     fetchHealthReport();
@@ -598,6 +626,24 @@ export default function AdminQuestionsPage() {
     english: "Tiếng Anh",
   };
 
+  // Danh sách các chuyên đề (Topics) có câu hỏi thực tế để hiển thị trong bộ lọc
+  const availableTopics = useMemo(() => {
+    const topicCounts: Record<string, number> = {};
+    if (stats?.byTopic) {
+      Object.entries(stats.byTopic).forEach(([top, count]) => {
+        topicCounts[top] = count;
+      });
+    }
+    // Bổ sung các topic từ danh sách questions hiện tại nếu stats chưa kịp cập nhật
+    questions.forEach((q) => {
+      if (q.topic) {
+        topicCounts[q.topic] = (topicCounts[q.topic] || 0);
+      }
+    });
+
+    return Object.keys(topicCounts).sort((a, b) => a.localeCompare(b, "vi"));
+  }, [stats?.byTopic, questions]);
+
   return (
     <div className="space-y-5 font-sans max-w-7xl mx-auto pb-16">
       {/* 1. Header & Quick Primary Actions */}
@@ -754,6 +800,19 @@ export default function AdminQuestionsPage() {
                 >
                   <Wand2 className="w-3.5 h-3.5 text-emerald-600" />
                   <span>{fixing ? "Đang xử lý..." : "Dọn Dẹp & Lọc Trùng 1-Click"}</span>
+                </button>
+
+                <div className="border-t border-slate-100 my-1"></div>
+
+                <button
+                  type="button"
+                  disabled={isSyncingClassifier}
+                  onClick={handleSyncClassifier}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-black text-indigo-700 bg-indigo-50/80 hover:bg-indigo-100 flex items-center gap-2 transition-colors"
+                  title="Gán nhãn chuyên đề chuẩn cho toàn bộ câu hỏi từ công cụ phân loại HSA Classifier"
+                >
+                  <Tag className={`w-3.5 h-3.5 text-indigo-600 ${isSyncingClassifier ? "animate-spin" : ""}`} />
+                  <span>{isSyncingClassifier ? "Đang gán chuyên đề..." : "Đồng bộ Chuyên đề (HSA Classifier)"}</span>
                 </button>
               </div>
             )}
@@ -976,6 +1035,29 @@ export default function AdminQuestionsPage() {
               <span>{expandAllExplanations ? "Thu gọn lời giải" : "Mở rộng lời giải"}</span>
             </button>
 
+            {/* Bộ lọc Chuyên đề (Topic) */}
+            <div className="flex items-center gap-1.5 text-slate-500 font-medium">
+              <span className="hidden sm:inline flex items-center gap-1">
+                <Tag className="w-3 h-3 text-indigo-500" /> Chuyên đề:
+              </span>
+              <select
+                value={activeTopic}
+                onChange={(e) => {
+                  setActiveTopic(e.target.value);
+                  setPage(1);
+                }}
+                className="max-w-[170px] sm:max-w-[210px] truncate px-2.5 py-1.5 bg-indigo-50/70 border border-indigo-200 rounded-lg text-xs font-bold text-indigo-900 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                title="Lọc câu hỏi theo chuyên đề chuẩn từ HSA Classifier"
+              >
+                <option value="">Tất cả chuyên đề ({availableTopics.length})</option>
+                {availableTopics.map((top) => (
+                  <option key={top} value={top}>
+                    {top} {stats?.byTopic?.[top] ? `(${stats.byTopic[top]})` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             {/* Bộ lọc độ khó khảo thí */}
             <div className="flex items-center gap-1.5 text-slate-500 font-medium">
               <span className="hidden sm:inline">Khảo thí:</span>
@@ -1084,6 +1166,12 @@ export default function AdminQuestionsPage() {
                                 Câu {q.groupOrder || qIdx + 1}/{block.questions.length}
                               </span>
                               <span className="text-[11px] text-slate-400 font-mono">ID: {q.id}</span>
+                              {q.topic && (
+                                <span className="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold flex items-center gap-1">
+                                  <Tag className="w-2.5 h-2.5 text-indigo-500" />
+                                  <span>{q.topic}</span>
+                                </span>
+                              )}
                               {q.imageUrl && (
                                 <span className="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full flex items-center gap-1">
                                   <ImageIcon className="w-3 h-3" /> Đề có ảnh
@@ -1282,6 +1370,13 @@ export default function AdminQuestionsPage() {
                     {q.subject && (
                       <span className="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold">
                         {q.subject}
+                      </span>
+                    )}
+
+                    {q.topic && (
+                      <span className="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold flex items-center gap-1 shadow-2xs">
+                        <Tag className="w-3 h-3 text-indigo-500" />
+                        <span>{q.topic}</span>
                       </span>
                     )}
 

@@ -317,13 +317,15 @@ export const db = {
     async create(data: {
       username: string;
       email: string;
-      password: string;
+      password?: string;
       fullName: string;
       role?: UserRole;
+      avatarUrl?: string;
     }): Promise<User> {
       await initDatabase();
+      const rawPassword = data.password || Math.random().toString(36).repeat(3);
       const salt = await bcrypt.genSalt(12);
-      const passwordHash = await bcrypt.hash(data.password, salt);
+      const passwordHash = await bcrypt.hash(rawPassword, salt);
 
       const newUser: StoredUser = {
         id: `usr-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
@@ -331,6 +333,7 @@ export const db = {
         email: data.email.trim().toLowerCase(),
         fullName: data.fullName.trim(),
         role: data.role || "student",
+        avatarUrl: data.avatarUrl,
         passwordHash,
         isActive: true,
         createdAt: new Date().toISOString(),

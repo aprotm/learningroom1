@@ -41,8 +41,8 @@ async function run() {
     }
 
     await send('Page.enable');
-    await send('Page.navigate', { url: 'http://localhost:3000' });
-    await new Promise(r => setTimeout(r, 3000));
+    await send('Page.navigate', { url: 'http://localhost:3001' });
+    await new Promise(r => setTimeout(r, 4000));
 
     const outDir = 'C:\\Users\\Admin\\.gemini\\antigravity\\brain\\84997d56-52b0-4832-8658-4b2aa5d7b6fb';
 

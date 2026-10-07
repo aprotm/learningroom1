@@ -145,4 +145,5 @@ export interface BankStats {
   singleCount: number;
   bySubject: Record<string, number>;
   bySource: Record<string, number>;
+  byTopic?: Record<string, number>;
 }

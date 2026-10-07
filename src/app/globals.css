@@ -439,4 +439,30 @@
   }
 }
 
+/* ========================================================================== */
+/* 9study Visual Standards - KaTeX & Math Container Styles                    */
+/* ========================================================================== */
+.katex-block-wrapper {
+  scrollbar-width: thin;
+  scrollbar-color: #DBE7F8 transparent;
+}
+.katex-block-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+.katex-block-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+.katex-block-wrapper::-webkit-scrollbar-thumb {
+  background-color: #DBE7F8;
+  border-radius: 10px;
+}
+.katex-block-wrapper::-webkit-scrollbar-thumb:hover {
+  background-color: #BACEEA;
+}
+
+.katex-inline-wrapper .katex {
+  line-height: normal;
+  white-space: nowrap;
+}
+
 

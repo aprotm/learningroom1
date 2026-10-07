@@ -14,6 +14,7 @@ export interface Question {
   explanation?: string;
   contextId?: string; 
   subject?: string;
+  topic?: string;
   imageUrl?: string;
   keyImageUrl?: string;
 }

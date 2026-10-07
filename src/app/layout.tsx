@@ -134,7 +134,7 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="font-sans min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased pb-16 md:pb-0" suppressHydrationWarning>
+      <body className="font-sans min-h-full flex flex-col bg-[#FAFAFA] text-[#0F1730] antialiased pb-16 md:pb-0 selection:bg-[#005fff] selection:text-white" suppressHydrationWarning>
         <ViewAsStudentBanner />
         {children}
         <MobileBottomNav />

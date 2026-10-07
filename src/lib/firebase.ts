@@ -1,14 +1,17 @@
 import { initializeApp, getApps, cert, getApp, App } from "firebase-admin/app";
 import { getFirestore, Firestore } from "firebase-admin/firestore";
+import { getAuth, Auth, DecodedIdToken } from "firebase-admin/auth";
 
 let app: App | null = null;
 let firestore: Firestore | null = null;
+let auth: Auth | null = null;
 let isFirebaseConfigured = false;
 
 function initFirebase() {
   if (getApps().length > 0) {
     app = getApp();
     firestore = getFirestore(app);
+    auth = getAuth(app);
     isFirebaseConfigured = true;
     return;
   }
@@ -26,6 +29,7 @@ function initFirebase() {
         credential: cert(parsed),
       });
       firestore = getFirestore(app);
+      auth = getAuth(app);
       isFirebaseConfigured = true;
       console.log("🔥 Firebase Admin initialized successfully from Service Account Key JSON.");
       return;
@@ -52,6 +56,7 @@ function initFirebase() {
         }),
       });
       firestore = getFirestore(app);
+      auth = getAuth(app);
       isFirebaseConfigured = true;
       console.log(`🔥 Firebase Admin initialized successfully for Project: ${projectId}`);
       return;
@@ -67,4 +72,22 @@ function initFirebase() {
 // Auto-initialize on module import
 initFirebase();
 
-export { firestore, isFirebaseConfigured };
+/**
+ * Verifies a Firebase ID token sent from the client.
+ * Returns decoded token if valid, or null if invalid/not configured.
+ */
+export async function verifyFirebaseIdToken(idToken: string): Promise<DecodedIdToken | null> {
+  if (!auth) {
+    return null;
+  }
+  try {
+    const decodedToken = await auth.verifyIdToken(idToken, true);
+    return decodedToken;
+  } catch (err) {
+    console.error("Firebase ID Token verification error:", err);
+    return null;
+  }
+}
+
+export { firestore, auth, isFirebaseConfigured };
+

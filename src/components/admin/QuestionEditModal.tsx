@@ -48,6 +48,7 @@ export function QuestionEditModal({
   const [type, setType] = useState(question.type || "multiple-choice");
   const [section, setSection] = useState(question.section || "quantitative");
   const [subject, setSubject] = useState(question.subject || "Toán học");
+  const [topic, setTopic] = useState(question.topic || "");
   const [correctAnswerId, setCorrectAnswerId] = useState(
     question.correctAnswerId || "opt-A"
   );
@@ -89,6 +90,7 @@ export function QuestionEditModal({
     setType(question.type || "multiple-choice");
     setSection(question.section || "quantitative");
     setSubject(question.subject || "Toán học");
+    setTopic(question.topic || "");
     setCorrectAnswerId(question.correctAnswerId || "opt-A");
     setExplanation(question.explanation || "");
     setSharedPassage(question.sharedPassage || "");
@@ -218,6 +220,7 @@ export function QuestionEditModal({
         type,
         section,
         subject,
+        topic: topic.trim() || undefined,
         correctAnswerId: correctAnswerId.trim(),
         explanation: explanation.trim(),
 
@@ -379,6 +382,17 @@ export function QuestionEditModal({
                       </>
                     )}
                   </select>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-500">Chuyên đề (Topic):</span>
+                  <input
+                    type="text"
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    placeholder="VD: Hàm số và Đồ thị, Grammar..."
+                    className="p-2 bg-white border border-purple-200 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-purple-500 min-w-[200px]"
+                  />
                 </div>
               </div>
             </div>
