@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { 
   ShieldAlert, 
   ShieldCheck, 
@@ -21,6 +22,7 @@ import {
   Ban
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BreakGlassPanel } from "@/components/admin/BreakGlassPanel";
 
 interface SecurityIncident {
   id: string;
@@ -45,7 +47,20 @@ interface SecurityTelemetry {
   integrityScorePercent: number;
 }
 
-export default function AdminSecurityPage() {
+function SecurityDashboardInner() {
+  const searchParams = useSearchParams();
+  const [activeTab, setActiveTab] = useState<"incidents" | "danger">(
+    searchParams.get("tab") === "danger" ? "danger" : "incidents"
+  );
+
+  useEffect(() => {
+    if (searchParams.get("tab") === "danger") {
+      setActiveTab("danger");
+    } else {
+      setActiveTab("incidents");
+    }
+  }, [searchParams]);
+
   const [telemetry, setTelemetry] = useState<SecurityTelemetry | null>(null);
   const [incidents, setIncidents] = useState<SecurityIncident[]>([]);
   const [loading, setLoading] = useState(true);
@@ -156,28 +171,67 @@ export default function AdminSecurityPage() {
         </div>
       </div>
 
-      {statusMsg && (
-        <div
-          className={`p-4 rounded-2xl border text-xs font-semibold flex items-center gap-2 ${
-            statusMsg.type === "success"
-              ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-              : "bg-rose-50 text-rose-800 border-rose-200"
+      {/* Tab Switch: Incidents vs Danger Zone */}
+      <div className="flex items-center gap-2 border-b border-slate-200">
+        <button
+          onClick={() => setActiveTab("incidents")}
+          className={`pb-3 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+            activeTab === "incidents"
+              ? "border-rose-600 text-rose-700 font-extrabold"
+              : "border-transparent text-slate-500 hover:text-slate-900"
           }`}
         >
-          {statusMsg.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-          ) : (
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-          )}
-          <span>{statusMsg.text}</span>
-        </div>
-      )}
+          <Radio className="w-4 h-4" />
+          <span>Cảnh Báo An Ninh & Anti-Cheat</span>
+          {telemetry?.unresolvedCount ? (
+            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-100 text-rose-700 font-extrabold">
+              {telemetry.unresolvedCount}
+            </span>
+          ) : null}
+        </button>
 
-      {/* Security Telemetry KPI Grid */}
-      {telemetry && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-2xs space-y-1">
-            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider block">
+        <button
+          onClick={() => setActiveTab("danger")}
+          className={`pb-3 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+            activeTab === "danger"
+              ? "border-rose-600 text-rose-700 font-extrabold"
+              : "border-transparent text-slate-500 hover:text-slate-900"
+          }`}
+        >
+          <ShieldAlert className="w-4 h-4" />
+          <span>Vùng Nguy Hiểm & Break-Glass</span>
+          <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-slate-100 text-slate-600 border border-slate-200">
+            Protected
+          </span>
+        </button>
+      </div>
+
+      {activeTab === "danger" ? (
+        <BreakGlassPanel isEmbedded />
+      ) : (
+        <>
+          {statusMsg && (
+            <div
+              className={`p-4 rounded-2xl border text-xs font-semibold flex items-center gap-2 ${
+                statusMsg.type === "success"
+                  ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                  : "bg-rose-50 text-rose-800 border-rose-200"
+              }`}
+            >
+              {statusMsg.type === "success" ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              ) : (
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              )}
+              <span>{statusMsg.text}</span>
+            </div>
+          )}
+
+          {/* Security Telemetry KPI Grid */}
+          {telemetry && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-2xs space-y-1">
+                <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider block">
               Cảnh Báo Chưa Xử Lý
             </span>
             <div className="flex items-baseline gap-2">
@@ -475,6 +529,17 @@ export default function AdminSecurityPage() {
           </div>
         </div>
       )}
+        </>
+      )}
     </div>
   );
 }
+
+export default function AdminSecurityPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-xs text-slate-500 font-bold">Đang tải trung tâm an ninh...</div>}>
+      <SecurityDashboardInner />
+    </Suspense>
+  );
+}
+

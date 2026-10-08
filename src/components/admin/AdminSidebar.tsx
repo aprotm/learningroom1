@@ -36,7 +36,7 @@ import {
 } from "lucide-react";
 import { ViewAsStudentModal } from "./ViewAsStudentModal";
 
-const SIDEBAR_STORAGE_KEY = "hsa_admin_sidebar_folders_v1";
+const SIDEBAR_STORAGE_KEY = "hsa_admin_sidebar_folders_v2";
 
 interface NavItemProps {
   href: string;
@@ -131,12 +131,12 @@ export function AdminSidebar() {
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Trạng thái thu gọn / mở ra từng tệp (thư mục)
+  // 4 Nhóm điều hướng chuẩn Lean / Commercial-First
   const [folders, setFolders] = useState({
     content: true,
-    academics: true,
+    students: true,
     operations: true,
-    studentView: true,
+    security: true,
   });
 
   const [pendingReportsCount, setPendingReportsCount] = useState<number>(0);
@@ -173,22 +173,23 @@ export function AdminSidebar() {
       pathname.startsWith("/admin/latex-studio") ||
       pathname.startsWith("/admin/import") ||
       pathname.startsWith("/admin/courses") ||
-      pathname.startsWith("/admin/exams") ||
-      pathname.startsWith("/admin/regrading")
+      pathname.startsWith("/admin/exams")
     ) {
       setFolders((prev) => ({ ...prev, content: true }));
     } else if (
-      pathname.startsWith("/admin/users") ||
-      pathname.startsWith("/admin/analytics")
+      pathname.startsWith("/admin/users")
     ) {
-      setFolders((prev) => ({ ...prev, academics: true }));
+      setFolders((prev) => ({ ...prev, students: true }));
     } else if (
-      pathname.startsWith("/admin/ai-ops") ||
-      pathname.startsWith("/admin/security") ||
-      pathname.startsWith("/admin/audit") ||
-      pathname.startsWith("/admin/break-glass")
+      pathname.startsWith("/admin/regrading") ||
+      pathname.startsWith("/admin/audit")
     ) {
       setFolders((prev) => ({ ...prev, operations: true }));
+    } else if (
+      pathname.startsWith("/admin/security") ||
+      pathname.startsWith("/admin/break-glass")
+    ) {
+      setFolders((prev) => ({ ...prev, security: true }));
     }
   }, [pathname]);
 
@@ -208,9 +209,9 @@ export function AdminSidebar() {
     const nextState = !areAllOpen;
     const next = {
       content: nextState,
-      academics: nextState,
+      students: nextState,
       operations: nextState,
-      studentView: nextState,
+      security: nextState,
     };
     setFolders(next);
     try {
@@ -219,6 +220,9 @@ export function AdminSidebar() {
   };
 
   const isActive = (href: string) => {
+    if (href === "/admin") {
+      return pathname === "/admin";
+    }
     if (href === "/admin/exams") {
       return pathname === "/admin/exams" || (pathname?.startsWith("/admin/exams/") && !pathname?.startsWith("/admin/exams/generate"));
     }
@@ -230,7 +234,7 @@ export function AdminSidebar() {
       
       {/* Brand Header */}
       <div className="h-14 flex items-center justify-between px-4 border-b border-slate-200/80 bg-white/60">
-        <div className="flex items-center gap-2.5">
+        <Link href="/admin" className="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
           <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-purple-700 to-indigo-600 flex items-center justify-center text-white shadow-xs">
             <ShieldCheck className="w-4 h-4" />
           </div>
@@ -241,7 +245,7 @@ export function AdminSidebar() {
             </div>
             <span className="text-[10px] font-medium text-slate-500 block leading-tight">HSA Master Admin</span>
           </div>
-        </div>
+        </Link>
 
         {/* Nút thu gọn/mở nhanh tất cả tệp */}
         <button
@@ -254,7 +258,7 @@ export function AdminSidebar() {
         </button>
       </div>
 
-      {/* Command Palette Trigger & Folder Action Bar */}
+      {/* Command Palette Trigger & Overview Link */}
       <div className="p-3 pb-1 space-y-1.5">
         <button
           type="button"
@@ -272,8 +276,16 @@ export function AdminSidebar() {
           </kbd>
         </button>
 
+        {/* Quick Nav: Tổng Quan Vận Hành */}
+        <NavItem
+          href="/admin"
+          label="Tổng Quan Vận Hành"
+          icon={LayoutDashboard}
+          isActive={isActive("/admin")}
+        />
+
         {/* Status bar tệp thư mục */}
-        <div className="flex items-center justify-between px-1 text-[10px] text-slate-400 font-semibold">
+        <div className="flex items-center justify-between px-1 pt-1 text-[10px] text-slate-400 font-semibold border-t border-slate-200/60">
           <span>DANH MỤC QUẢN TRỊ</span>
           <button
             type="button"
@@ -288,11 +300,11 @@ export function AdminSidebar() {
       {/* Navigation Links - Scrollable Container */}
       <nav className="flex-1 px-3 py-1 space-y-3 overflow-y-auto min-h-0 text-slate-700 scrollbar-thin">
         
-        {/* DOMAIN 1: NỘI DUNG & ĐỀ THI (Tệp 1) */}
+        {/* DOMAIN 1: NỘI DUNG & ĐỀ THI (CONTENT) */}
         <div className="space-y-0.5">
           <FolderHeader
             label="Nội Dung & Đề Thi"
-            count={8}
+            count={6}
             isOpen={folders.content}
             onToggle={() => toggleFolder("content")}
             accentColor="text-indigo-600"
@@ -305,6 +317,27 @@ export function AdminSidebar() {
                 label="Ngân Hàng Câu Hỏi"
                 icon={HelpCircle}
                 isActive={isActive("/admin/questions")}
+              />
+
+              <NavItem
+                href="/admin/exams"
+                label="Kho Đề & Sinh Đề"
+                icon={FileText}
+                isActive={isActive("/admin/exams") || isActive("/admin/exams/generate")}
+              />
+
+              <NavItem
+                href="/admin/courses"
+                label="Chuyên Đề & Sơ Đồ V"
+                icon={BookOpen}
+                isActive={isActive("/admin/courses")}
+              />
+
+              <NavItem
+                href="/admin/import"
+                label="Nhập Liệu OCR / AI"
+                icon={Upload}
+                isActive={isActive("/admin/import")}
               />
 
               <NavItem
@@ -322,178 +355,101 @@ export function AdminSidebar() {
                 icon={Sigma}
                 isActive={isActive("/admin/latex-studio")}
               />
-
-              <NavItem
-                href="/admin/import"
-                label="Nhập Liệu OCR / AI"
-                icon={Upload}
-                isActive={isActive("/admin/import")}
-              />
-
-              <NavItem
-                href="/admin/courses"
-                label="Chuyên Đề & Sơ Đồ V"
-                icon={BookOpen}
-                isActive={isActive("/admin/courses")}
-              />
-
-              <NavItem
-                href="/admin/exams"
-                label="Kho Đề Thi (54 Đề)"
-                icon={FileText}
-                isActive={isActive("/admin/exams")}
-              />
-
-              <NavItem
-                href="/admin/exams/generate"
-                label="Sinh Đề Ma Trận HSA"
-                icon={Shuffle}
-                isActive={isActive("/admin/exams/generate")}
-              />
-
-              <NavItem
-                href="/admin/regrading"
-                label="Batch Re-grading"
-                icon={RefreshCw}
-                isActive={isActive("/admin/regrading")}
-              />
             </div>
           )}
         </div>
 
-        {/* DOMAIN 2: HỌC VIÊN & HỌC THUẬT (Tệp 2) */}
+        {/* DOMAIN 2: HỌC VIÊN (STUDENTS) */}
         <div className="space-y-0.5">
           <FolderHeader
-            label="Học Viên & Học Thuật"
+            label="Học Viên"
             count={2}
-            isOpen={folders.academics}
-            onToggle={() => toggleFolder("academics")}
+            isOpen={folders.students}
+            onToggle={() => toggleFolder("students")}
             accentColor="text-blue-600"
           />
 
-          {folders.academics && (
+          {folders.students && (
             <div className="space-y-0.5 pl-1.5 pt-0.5 border-l-2 border-slate-200/70 ml-2 animate-in fade-in duration-150">
               <NavItem
                 href="/admin/users"
-                label="Học Sinh & Cấp Quyền (RBAC)"
+                label="Học Sinh & Cấp Quyền"
                 icon={Users}
                 isActive={isActive("/admin/users")}
               />
 
-              <NavItem
-                href="/admin/analytics"
-                label="Phổ Điểm & Lỗ Hổng Học Thuật"
-                icon={BarChart3}
-                badge="Live"
-                badgeVariant="emerald"
-                isActive={isActive("/admin/analytics")}
-              />
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-blue-700 hover:bg-blue-50/70 transition-all cursor-pointer group"
+              >
+                <div className="flex items-center min-w-0">
+                  <Eye className="w-4 h-4 mr-2.5 text-slate-400 group-hover:text-blue-600 shrink-0 transition-transform group-hover:scale-105" />
+                  <span className="truncate">Góc Nhìn Học Sinh</span>
+                </div>
+                <span className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0 ml-1.5">
+                  Read-Only
+                </span>
+              </button>
             </div>
           )}
         </div>
 
-        {/* DOMAIN 3: VẬN HÀNH & BẢO MẬT (Tệp 3) */}
+        {/* DOMAIN 3: VẬN HÀNH (OPERATIONS) */}
         <div className="space-y-0.5">
           <FolderHeader
-            label="Vận Hành & Bảo Mật"
-            count={4}
+            label="Vận Hành"
+            count={2}
             isOpen={folders.operations}
             onToggle={() => toggleFolder("operations")}
-            accentColor="text-rose-600"
+            accentColor="text-emerald-600"
           />
 
           {folders.operations && (
             <div className="space-y-0.5 pl-1.5 pt-0.5 border-l-2 border-slate-200/70 ml-2 animate-in fade-in duration-150">
               <NavItem
-                href="/admin/ai-ops"
-                label="AI Operations & Queue"
-                icon={Bot}
-                isActive={isActive("/admin/ai-ops")}
+                href="/admin/regrading"
+                label="Chấm Lại Điểm (Re-grade)"
+                icon={RefreshCw}
+                isActive={isActive("/admin/regrading")}
               />
-
-              <Link
-                href="/admin/security"
-                className={`group flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  isActive("/admin/security")
-                    ? "bg-white text-slate-900 font-bold shadow-2xs border border-slate-200/80"
-                    : "text-slate-600 hover:text-slate-950 hover:bg-slate-100/70"
-                }`}
-              >
-                <div className="flex items-center min-w-0">
-                  <Radio className={`w-4 h-4 mr-2.5 shrink-0 transition-colors ${
-                    isActive("/admin/security") ? "text-rose-600" : "text-rose-500 animate-pulse"
-                  }`} />
-                  <span className="truncate">Cảnh Báo & Anti-Cheat</span>
-                </div>
-                <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping shrink-0 ml-1.5" />
-              </Link>
 
               <NavItem
                 href="/admin/audit"
-                label="Nhật Ký Kiểm Toán (Audit)"
+                label="Nhật Ký Kiểm Toán"
                 icon={History}
                 isActive={isActive("/admin/audit")}
               />
-
-              <Link
-                href="/admin/break-glass"
-                className={`group flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  isActive("/admin/break-glass")
-                    ? "bg-rose-50 text-rose-700 font-bold border border-rose-200 shadow-2xs"
-                    : "text-rose-600 hover:bg-rose-50/70 hover:text-rose-700"
-                }`}
-              >
-                <div className="flex items-center min-w-0">
-                  <ShieldAlert className="w-4 h-4 mr-2.5 shrink-0 text-rose-600" />
-                  <span className="truncate">Break-Glass Khẩn Cấp</span>
-                </div>
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-rose-100 text-rose-700 shrink-0 ml-1.5">
-                  Danger
-                </span>
-              </Link>
             </div>
           )}
         </div>
 
-        {/* DOMAIN 4: GIAO DIỆN HỌC SINH (Tệp 4) */}
-        <div className="space-y-0.5 pt-1 border-t border-slate-200/60">
+        {/* DOMAIN 4: BẢO MẬT (SECURITY) */}
+        <div className="space-y-0.5">
           <FolderHeader
-            label="Giao Diện Học Sinh"
-            count={3}
-            isOpen={folders.studentView}
-            onToggle={() => toggleFolder("studentView")}
-            accentColor="text-emerald-600"
+            label="Bảo Mật"
+            count={2}
+            isOpen={folders.security}
+            onToggle={() => toggleFolder("security")}
+            accentColor="text-rose-600"
           />
 
-          {folders.studentView && (
+          {folders.security && (
             <div className="space-y-0.5 pl-1.5 pt-0.5 border-l-2 border-slate-200/70 ml-2 animate-in fade-in duration-150">
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(true)}
-                className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-bold text-blue-700 bg-blue-50/70 hover:bg-blue-100/80 border border-blue-200/60 transition-all cursor-pointer group shadow-2xs"
-              >
-                <div className="flex items-center min-w-0">
-                  <Eye className="w-4 h-4 mr-2 text-blue-600 group-hover:scale-110 transition-transform" />
-                  <span className="truncate">Góc Nhìn Học Sinh</span>
-                </div>
-                <span className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">
-                  Read-Only
-                </span>
-              </button>
-
               <NavItem
-                href="/dashboard"
-                label="Dashboard Học Sinh"
-                icon={LayoutDashboard}
-                isActive={false}
+                href="/admin/security"
+                label="Cảnh Báo & Anti-Cheat"
+                icon={Radio}
+                isActive={isActive("/admin/security") && !pathname?.includes("tab=danger")}
               />
 
               <NavItem
-                href="/exams"
-                label="Kho Đề Luyện Thi"
-                icon={Brain}
-                isActive={false}
-                isExternal
+                href="/admin/security?tab=danger"
+                label="Vùng Nguy Hiểm (Danger)"
+                icon={ShieldAlert}
+                badge="Protected"
+                badgeVariant="rose"
+                isActive={isActive("/admin/security") && typeof window !== "undefined" && window.location.search.includes("tab=danger")}
               />
             </div>
           )}
