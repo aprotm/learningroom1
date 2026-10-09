@@ -589,20 +589,38 @@ export const questionHealthService = {
       fingerprintMap.get(fp)!.push(q);
     }
 
+    const idsToDelete: string[] = [];
+
     for (const [, group] of fingerprintMap.entries()) {
       if (group.length > 1) {
         group.sort((a, b) => {
-          const scoreA = (a.imageUrl ? 5 : 0) + (a.isGroup ? 4 : 0) + (a.explanation ? 3 : 0);
-          const scoreB = (b.imageUrl ? 5 : 0) + (b.isGroup ? 4 : 0) + (b.explanation ? 3 : 0);
-          return scoreB - scoreA;
+          const getScore = (q: BankQuestion) => {
+            let s = calculateQualityScore(q);
+            const report = lintQuestion3Tier(q);
+            
+            // Penalize missing images and broken latex heavily
+            if (report.technicalHealth.issues.some((i) => i.type === "MISSING_VISUAL_ASSET")) s -= 50;
+            if (report.technicalHealth.issues.some((i) => i.type === "BARE_LATEX")) s -= 30;
+            
+            // Reward existing assets and explanations
+            if (q.imageUrl) s += 20;
+            if (q.isGroup) s += 10;
+            if (q.explanation && q.explanation.length > 20) s += 15;
+            
+            return s;
+          };
+          return getScore(b) - getScore(a);
         });
 
         const toDelete = group.slice(1);
         for (const redundant of toDelete) {
-          await questionBank.deleteQuestion(redundant.id);
-          removedDuplicatesCount++;
+          idsToDelete.push(redundant.id);
         }
       }
+    }
+
+    if (idsToDelete.length > 0) {
+      removedDuplicatesCount += await questionBank.deleteQuestions(idsToDelete);
     }
 
     const { total } = await questionBank.getAllQuestions({ limit: 1 });

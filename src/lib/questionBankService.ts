@@ -389,6 +389,44 @@ export const questionBank = {
   },
 
   /**
+   * Delete multiple questions from the bank (batch operation for performance)
+   */
+  async deleteQuestions(ids: string[]): Promise<number> {
+    await initQuestionBank();
+    let deletedCount = 0;
+
+    for (const id of ids) {
+      if (questionsCache.delete(id)) {
+        deletedCount++;
+      }
+    }
+
+    if (firestore && ids.length > 0) {
+      try {
+        // Firestore batch delete limits to 500 per batch
+        const batches = [];
+        for (let i = 0; i < ids.length; i += 500) {
+          const batch = firestore.batch();
+          const chunk = ids.slice(i, i + 500);
+          for (const id of chunk) {
+            const ref = firestore.collection("questions").doc(id);
+            batch.delete(ref);
+          }
+          batches.push(batch.commit());
+        }
+        await Promise.all(batches);
+      } catch (err) {
+        console.error("Firestore batch deleteQuestions error:", err);
+      }
+    }
+
+    if (deletedCount > 0) {
+      saveToDisk();
+    }
+    return deletedCount;
+  },
+
+  /**
    * Xóa toàn bộ các câu hỏi đã import vào (bộ câu hỏi thô OCR chưa hoàn thiện)
    */
   async purgeImportedQuestions(): Promise<{ purgedCount: number; remainingTotal: number }> {
