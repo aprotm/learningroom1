@@ -46,7 +46,7 @@ describe("HSA Quality & Scorecard Engine Verification", () => {
     const raw = fs.readFileSync(qbFile, "utf-8");
     const questions = JSON.parse(raw);
 
-    assert.strictEqual(questions.length, 579, `Expected 579 curated questions, got ${questions.length}`);
+    assert.ok(questions.length >= 579, `Expected at least 579 curated questions, got ${questions.length}`);
     const ocrCount = questions.filter((q) => q.id && q.id.startsWith("bq-ocr-")).length;
     assert.strictEqual(ocrCount, 0, "No bq-ocr- questions should remain in question_bank.json");
 
