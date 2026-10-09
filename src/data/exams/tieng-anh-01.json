@@ -1,167 +1,1606 @@
 {
   "id": "tieng-anh-01",
-  "title": "Đề Luyện Kỹ Năng: Ngoại Ngữ - Tiếng Anh (Số 01)",
-  "description": "50 câu hỏi Ngữ pháp chuyên sâu, Từ vựng học thuật, Tìm lỗi sai và Đọc hiểu chuẩn ĐGNL.",
+  "title": "Đề Luyện Thi Chuẩn HSA: Tiếng Anh #01",
+  "description": "Đề thi chuẩn cấu trúc ĐGNL ĐHQGHN - Ngoại ngữ (Tiếng Anh) #01 gồm 50 câu trắc nghiệm khách quan và chùm bài đọc hiểu.",
   "category": "english",
   "durationMinutes": 60,
-  "totalQuestions": 10,
+  "totalQuestions": 50,
   "isPublished": true,
-  "createdAt": "2026-08-15T11:00:00Z",
+  "createdAt": "2026-10-09T15:09:19.640Z",
   "sections": [
     {
-      "id": "sec-ta-1",
+      "id": "sec-tieng-anh-01-1",
       "title": "Phần 3: Ngoại ngữ (Tiếng Anh)",
-      "description": "60 phút | 50 câu hỏi trắc nghiệm tiếng Anh.",
       "durationMinutes": 60,
-      "contexts": [
-        {
-          "id": "ctx-reading-ai",
-          "text": "**Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 1 to 3:**\n\nArtificial Intelligence (AI) has rapidly transformed modern society, automating complex tasks and augmenting human capability across various industries. In healthcare, machine learning algorithms can analyze medical imaging with unprecedented precision, often identifying anomalies faster than experienced physicians. However, the proliferation of AI also raises ethical dilemmas, particularly regarding algorithmic bias and data privacy. Without transparent governance and robust regulatory frameworks, algorithmic systems risk perpetuating existing societal inequalities."
-        }
-      ],
       "questions": [
         {
-          "id": "ta-q1",
+          "id": "tieng-anh-01-q1",
           "questionNumber": 1,
-          "subject": "Tiếng Anh",
-          "contextId": "ctx-reading-ai",
-          "text": "What is the primary topic of the passage?",
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nIn the USA, the twenty largest newspaper chains ______ for almost half of the circulation, reflecting a trend that ______ in the 1970s.",
           "options": [
-            { "id": "opt-ta-1-a", "text": "The advancements of AI and its associated ethical concerns." },
-            { "id": "opt-ta-1-b", "text": "The exclusive replacement of human doctors by medical robots." },
-            { "id": "opt-ta-1-c", "text": "The complete prohibition of algorithmic systems in healthcare." },
-            { "id": "opt-ta-1-d", "text": "The history of computer science in modern education." }
+            {
+              "id": "opt-1-a",
+              "text": "accounts/ has started"
+            },
+            {
+              "id": "opt-1-b",
+              "text": "has accounted/ was starting"
+            },
+            {
+              "id": "opt-1-c",
+              "text": "accounted/ is starting"
+            },
+            {
+              "id": "opt-1-d",
+              "text": "account/ started"
+            }
           ],
-          "correctAnswerId": "opt-ta-1-a",
-          "explanation": "Đoạn văn thảo luận cả về mặt tích cực (tự động hóa, y tế) và các thách thức đạo đức (thiên vị thuật toán, quyền riêng tư) của trí tuệ nhân tạo."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-1-d",
+          "explanation": "**Tạm dịch:** Tại Hoa Kỳ, 20 chuỗi báo lớn nhất chiếm gần một nửa số lượng phát hành, phản ánh xu hướng bắt đầu từ những năm 1970.\nHành động 1 \"chiếm gần một nửa...\" là một sự thật ở hiện tại nên chia ở hiện tại đơn.\nthe twenty largest newspaper chains -> là chủ ngữ số nhiều nên chia ở động cơ từ số nhiều\nXu hướng này có từ những năm 1970 (năm trong quá khứ) -> chia ở thì quá khứ đơn.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
         },
         {
-          "id": "ta-q2",
+          "id": "tieng-anh-01-q2",
           "questionNumber": 2,
-          "subject": "Tiếng Anh",
-          "contextId": "ctx-reading-ai",
-          "text": "The word \"**proliferation**\" in the passage is closest in meaning to:",
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nThe more you have tried to edit the article, ________.",
           "options": [
-            { "id": "opt-ta-2-a", "text": "rapid spread and increase" },
-            { "id": "opt-ta-2-b", "text": "gradual decline" },
-            { "id": "opt-ta-2-c", "text": "complete cessation" },
-            { "id": "opt-ta-2-d", "text": "temporary postponement" }
+            {
+              "id": "opt-2-a",
+              "text": "it becomes better"
+            },
+            {
+              "id": "opt-2-b",
+              "text": "the better it becomes"
+            },
+            {
+              "id": "opt-2-c",
+              "text": "the more it has become"
+            },
+            {
+              "id": "opt-2-d",
+              "text": "it has becomes better and better"
+            }
           ],
-          "correctAnswerId": "opt-ta-2-a",
-          "explanation": "'Proliferation' có nghĩa là sự sinh sôi nảy nở nhanh chóng, sự bùng nổ gia tăng (rapid growth/spread)."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-2-b",
+          "explanation": "- **Cấu trúc so sánh đồng tiến:** ** ** ** The + so sánh hơn + S + V, the + so sánh hơn + S + V: Càng...càng\n\n**Tạm dịch:** Bạn càng cố gắng chỉnh sửa bài viết, nó càng trở nên tốt hơn.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
         },
         {
-          "id": "ta-q3",
+          "id": "tieng-anh-01-q3",
           "questionNumber": 3,
-          "subject": "Tiếng Anh",
-          "contextId": "ctx-reading-ai",
-          "text": "According to the passage, what is required to prevent AI from worsening social inequalities?",
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nJoana wondered how many friends Dan ______ while he ______ around America.",
           "options": [
-            { "id": "opt-ta-3-a", "text": "Transparent governance and regulatory frameworks." },
-            { "id": "opt-ta-3-b", "text": "Completely halting the development of machine learning." },
-            { "id": "opt-ta-3-c", "text": "Allowing tech companies to operate without oversight." },
-            { "id": "opt-ta-3-d", "text": "Replacing all human workers in every sector." }
+            {
+              "id": "opt-3-a",
+              "text": "had – was travelling"
+            },
+            {
+              "id": "opt-3-b",
+              "text": "had had – had been travelling"
+            },
+            {
+              "id": "opt-3-c",
+              "text": "would have – travelled"
+            },
+            {
+              "id": "opt-3-d",
+              "text": "had – would have travelled"
+            }
           ],
-          "correctAnswerId": "opt-ta-3-a",
-          "explanation": "Câu cuối của đoạn văn nêu rõ: 'Without transparent governance and robust regulatory frameworks, algorithmic systems risk perpetuating existing societal inequalities.'"
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-3-b",
+          "explanation": "Câu gián tiếp với câu hỏi có từ hỏi\n\n**Ta có:** S + wondered + wh_question + S + V(lùi thì).\n\n**Tạm dịch:** Joana thắc mắc không biết Dan có thêm bao nhiêu người bạn mới khi đang du lịch vòng quanh nước Mỹ.\n\n**Đáp án:** had had – had been travelling",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
         },
         {
-          "id": "ta-q4",
+          "id": "tieng-anh-01-q4",
           "questionNumber": 4,
-          "subject": "Tiếng Anh",
-          "text": "If she ______ harder for the entrance examination, she would have entered her dream university.",
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nJane bought herself a case of beer and proceeded to get as drunk as a ____________.",
           "options": [
-            { "id": "opt-ta-4-a", "text": "had studied" },
-            { "id": "opt-ta-4-b", "text": "studied" },
-            { "id": "opt-ta-4-c", "text": "has studied" },
-            { "id": "opt-ta-4-d", "text": "studies" }
+            {
+              "id": "opt-4-a",
+              "text": "beetroot"
+            },
+            {
+              "id": "opt-4-b",
+              "text": "drank"
+            },
+            {
+              "id": "opt-4-c",
+              "text": "drunk"
+            },
+            {
+              "id": "opt-4-d",
+              "text": "pig"
+            }
           ],
-          "correctAnswerId": "opt-ta-4-a",
-          "explanation": "Câu điều kiện loại 3 diễn tả giả định trái ngược với quá khứ: If + S + had + PII, S + would have + PII."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-4-c",
+          "explanation": "beetroot /ˈbiːtruːt/ (n). củ cải đường\ndrank /dræŋk/ (v-quá khứ của drink)\ndrunk /drʌŋk/ (v-pp của drink)\npig /pɪɡ/ (n). con lợn\n\n**Ta có:** as drunk as drunk. uống say mèm\n\n**Tạm dịch:** Jane đã mua cho mình một thùng bia và bắt đầu uống say mèm.",
+          "subject": "Tiếng Anh",
+          "topic": "Từ vựng",
+          "imageUrl": null,
+          "isGroup": false
         },
         {
-          "id": "ta-q5",
+          "id": "tieng-anh-01-q5",
           "questionNumber": 5,
-          "subject": "Tiếng Anh",
-          "text": "Rarely ______ such a mesmerizing performance in her entire professional career.",
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nI think your son is old enough to go to school by ____.",
           "options": [
-            { "id": "opt-ta-5-a", "text": "had she witnessed" },
-            { "id": "opt-ta-5-b", "text": "she had witnessed" },
-            { "id": "opt-ta-5-c", "text": "did she witnessed" },
-            { "id": "opt-ta-5-d", "text": "she witnessed" }
+            {
+              "id": "opt-5-a",
+              "text": "he"
+            },
+            {
+              "id": "opt-5-b",
+              "text": "his"
+            },
+            {
+              "id": "opt-5-c",
+              "text": "him"
+            },
+            {
+              "id": "opt-5-d",
+              "text": "himself"
+            }
           ],
-          "correctAnswerId": "opt-ta-5-a",
-          "explanation": "Đảo ngữ với trạng từ phủ định đứng đầu câu: Rarely + Trợ động từ (had) + S (she) + V (witnessed)..."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-5-d",
+          "explanation": "Câu đầy đủ. I think your son is old enough to go to school by himself.\nby + đại từ phản thân. tự làm gì đó => himself\n\n**Tạm dịch:** Tôi nghĩ con trai bạn đủ lớn để tự đi học.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
         },
         {
-          "id": "ta-q6",
+          "id": "tieng-anh-01-q6",
           "questionNumber": 6,
-          "subject": "Tiếng Anh",
-          "text": "The government is implementing stringent measures to crack down ______ environmental pollution.",
+          "text": "Peter's wife gave him a (n) ______ bike as a birthday present last week.",
           "options": [
-            { "id": "opt-ta-6-a", "text": "on" },
-            { "id": "opt-ta-6-b", "text": "with" },
-            { "id": "opt-ta-6-c", "text": "against" },
-            { "id": "opt-ta-6-d", "text": "at" }
+            {
+              "id": "opt-6-a",
+              "text": "blue Japanese cheap"
+            },
+            {
+              "id": "opt-6-b",
+              "text": "cheap Japanese blue"
+            },
+            {
+              "id": "opt-6-c",
+              "text": "Japanese cheap blue"
+            },
+            {
+              "id": "opt-6-d",
+              "text": "cheap blue Japanese"
+            }
           ],
-          "correctAnswerId": "opt-ta-6-a",
-          "explanation": "Cụm động từ cố định 'crack down on something': trừng trị, thẳng tay đàn áp, xử lý nghiêm minh vấn đề gì."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-6-d",
+          "explanation": "*Theo quy tắc trật tự từ tính từ trong câu.\nOSASCOMP\ncheap - Opinion; blue - C; Japanese - Origin\n\n**Tạm dịch:** Vợ của Peter tặng anh ấy chiếc xe đạp Nhật màu xanh rẻ tiền như một món quà sinh nhật tuần trước.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
         },
         {
-          "id": "ta-q7",
+          "id": "tieng-anh-01-q7",
           "questionNumber": 7,
-          "subject": "Tiếng Anh",
-          "text": "Choose the word whose underlined part is pronounced differently from the others:",
+          "text": "________of a place is beautiful because it has not been changed or damaged by people.",
           "options": [
-            { "id": "opt-ta-7-a", "text": "laugh**ed**" },
-            { "id": "opt-ta-7-b", "text": "play**ed**" },
-            { "id": "opt-ta-7-c", "text": "clean**ed**" },
-            { "id": "opt-ta-7-d", "text": "stay**ed**" }
+            {
+              "id": "opt-7-a",
+              "text": "Undamaged"
+            },
+            {
+              "id": "opt-7-b",
+              "text": "Unchanged"
+            },
+            {
+              "id": "opt-7-c",
+              "text": "Unspoilt"
+            },
+            {
+              "id": "opt-7-d",
+              "text": "Unaffected"
+            }
           ],
-          "correctAnswerId": "opt-ta-7-a",
-          "explanation": "'laughed' có đuôi -ed phát âm là /t/ (vì sau âm vô thanh /f/), trong khi các từ còn lại phát âm là /d/."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-7-c",
+          "explanation": "- **Unspoilt of a place:** ** ** ** địa điểm hoang sơ, chốn hoang sơ\n\n**Tạm dịch:** Địa điểm hoang sơ là một nơi tuyệt đẹp vì nó không bị thay đổi hay phá hoại bởi con người.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
         },
         {
-          "id": "ta-q8",
+          "id": "tieng-anh-01-q8",
           "questionNumber": 8,
-          "subject": "Tiếng Anh",
-          "text": "The company was on the ______ of bankruptcy before receiving a massive government bailout.",
+          "text": "Established on 7 April 1948, and headquartered in Geneva, Switzerland, the World Health Organization inherited the mandate and resources of its _________ the Health Organization.",
           "options": [
-            { "id": "opt-ta-8-a", "text": "brink" },
-            { "id": "opt-ta-8-b", "text": "edge" },
-            { "id": "opt-ta-8-c", "text": "border" },
-            { "id": "opt-ta-8-d", "text": "rim" }
+            {
+              "id": "opt-8-a",
+              "text": "ancestor"
+            },
+            {
+              "id": "opt-8-b",
+              "text": "predecessor"
+            },
+            {
+              "id": "opt-8-c",
+              "text": "father"
+            },
+            {
+              "id": "opt-8-d",
+              "text": "origin"
+            }
           ],
-          "correctAnswerId": "opt-ta-8-a",
-          "explanation": "Thành ngữ 'on the brink of something' (đặc biệt là bankruptcy, collapse, extinction): trên bờ vực của cái gì."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-8-b",
+          "explanation": "- **ancestor / ˈænsestər / (n):** ** ** ** tổ tiên\n- **predecessor / ˈpredəsesər / (n):** ** ** ** ông cha, người tiền nhiệm\n- **father / ˈfɑːðər / (n):** ** ** ** cha\n- **origin / ˈɒrɪdʒɪn / (n):** ** ** ** nguồn gốc\n\n**Tạm dịch:** Được thành lập vào ngày mùng 7 tháng 4 năm 1948 và đặt trụ sở chính tại Geneva, Switzerland, Tổ chức Y tế Thế giới (WHO) kế thừa sự ủy nhiệm và các nguồn lực từ tổ chức tiền nhiệm, tổ chức sức khỏe thế giới.",
+          "subject": "Tiếng Anh",
+          "topic": "Từ vựng",
+          "imageUrl": null,
+          "isGroup": false
         },
         {
-          "id": "ta-q9",
+          "id": "tieng-anh-01-q9",
           "questionNumber": 9,
-          "subject": "Tiếng Anh",
-          "text": "Not only the manager but also his assistants ______ invited to the international symposium.",
+          "text": "Sports stars have dedicated hours of practice to developing their fitness and skills, along side with _________ foods in their diets which are important for building muscle mass and promoting recovery.",
           "options": [
-            { "id": "opt-ta-9-a", "text": "were" },
-            { "id": "opt-ta-9-b", "text": "was" },
-            { "id": "opt-ta-9-c", "text": "is" },
-            { "id": "opt-ta-9-d", "text": "has been" }
+            {
+              "id": "opt-9-a",
+              "text": "nutrient-dense"
+            },
+            {
+              "id": "opt-9-b",
+              "text": "close-season"
+            },
+            {
+              "id": "opt-9-c",
+              "text": "home-made"
+            },
+            {
+              "id": "opt-9-d",
+              "text": "ready-made"
+            }
           ],
-          "correctAnswerId": "opt-ta-9-a",
-          "explanation": "Cấu trúc 'Not only A but also B' thì động từ chia theo chủ ngữ gần nhất (B = his assistants là danh từ số nhiều) -> dùng 'were'."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-9-a",
+          "explanation": "- **nutrient-dense / ˈnuːtriənt dens / (a):** ** ** ** giàu dinh dưỡng\n- **close-season / kləʊz ˈsiːzn / (a):** ** ** ** mùa cấm săn bắt\n- **home-made / həʊm ˈmeɪd / (a):** ** ** ** nhà làm\n- **ready-made / ˈredi ˈmeɪd / (a):** ** ** ** may sẵn\n\n**Tạm dịch:** Những ngôi sao thể thao đã dành ra hàng giờ luyện tập để phát triển sự cân đối và kĩ năng của họ bên cạnh việc ăn những thức ăn giàu dinh dưỡng quan trọng cho việc tăng cơ bắp và thúc đẩy sự phục hồi.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
         },
         {
-          "id": "ta-q10",
+          "id": "tieng-anh-01-q10",
           "questionNumber": 10,
-          "subject": "Tiếng Anh",
-          "text": "Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to:\n\n*\"It is mandatory for all students to submit their research proposals by Friday.\"*",
+          "text": "The new students hope ______ in many of the school's social activities.",
           "options": [
-            { "id": "opt-ta-10-a", "text": "All students must submit their research proposals by Friday." },
-            { "id": "opt-ta-10-b", "text": "Students may submit their research proposals on Friday." },
-            { "id": "opt-ta-10-c", "text": "Students needn't submit their research proposals before Friday." },
-            { "id": "opt-ta-10-d", "text": "Students ought not to submit their research proposals by Friday." }
+            {
+              "id": "opt-10-a",
+              "text": "to be included"
+            },
+            {
+              "id": "opt-10-b",
+              "text": "being included"
+            },
+            {
+              "id": "opt-10-c",
+              "text": "including"
+            },
+            {
+              "id": "opt-10-d",
+              "text": "to include"
+            }
           ],
-          "correctAnswerId": "opt-ta-10-a",
-          "explanation": "'It is mandatory' (bắt buộc) đồng nghĩa với động từ khiếm khuyết 'must' (phải làm gì)."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-10-a",
+          "explanation": "Kiến thức câu bị động với một số từ đặc biệt:\n- **S + hope + to + have been + P2/V_ed + by + O:** ** ** ** mong được làm gì.\n\n**Tạm dịch:** Những học sinh mới mong được có mặt trong nhiều hoạt động xã hội của trường.\n\n**Đáp án:** to be included",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q11",
+          "questionNumber": 11,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) CLOSEST in meaning to the underlined bold word(s) in each of the following questions.\nHow did the accident **happen**?",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "come about"
+            },
+            {
+              "id": "opt-11-b",
+              "text": "come aboard"
+            },
+            {
+              "id": "opt-11-c",
+              "text": "come against"
+            },
+            {
+              "id": "opt-11-d",
+              "text": "come apart"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-11-a",
+          "explanation": "Hướng dẫn\n- **come about = happen:** ** ** ** xảy ra\n- **come aboard:** ** ** ** lên tàu\n- **come against:** ** ** ** đụng phải, va phải\n- **come apart:** ** ** ** tách khỏi, rời ra\n\n**Tạm dịch:** Vụ tai nạn đã xảy ra như thế nào?",
+          "subject": "Tiếng Anh",
+          "topic": "Từ vựng",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q12",
+          "questionNumber": 12,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) CLOSEST in meaning to the underlined bold word(s) in each of the following questions.\nLunar New Year is an **irreplaceable** part of Vietnamese people when families gather together to recollected past events and honor ancestors.",
+          "options": [
+            {
+              "id": "opt-12-a",
+              "text": "flawless"
+            },
+            {
+              "id": "opt-12-b",
+              "text": "powerful"
+            },
+            {
+              "id": "opt-12-c",
+              "text": "vital"
+            },
+            {
+              "id": "opt-12-d",
+              "text": "dispensable"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-12-c",
+          "explanation": "- **bl/ (a):** ** ** ** không thể thay thế = vital /ˈvaɪtl/\n- **(a):** ** ** ** quan trọng\n- **flawless /ˈflɔːləs/ (a):** ** ** ** hoàn hảo\n- **powerful /ˈpaʊəfl/ (a):** ** ** ** quyền lực\n- **dispensable /dɪˈspensəbl/ (a):** ** ** ** không cần thiết\n\n**Tạm dịch:** Tết Nguyên đán là một phần không thể thay thế của người Việt Nam, là khoảng thời gian cho các gia đình quây quần cùng nhau để ôn lại quá khứ và tỏ lòng thành kính với tổ tiên.",
+          "subject": "Tiếng Anh",
+          "topic": "Từ vựng",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q13",
+          "questionNumber": 13,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined bold word(s) in each of the following questions.\nLast week she was really stress, because she had to work too hard to **meet** the deadlines.",
+          "options": [
+            {
+              "id": "opt-13-a",
+              "text": "satisfy"
+            },
+            {
+              "id": "opt-13-b",
+              "text": "miss"
+            },
+            {
+              "id": "opt-13-c",
+              "text": "see"
+            },
+            {
+              "id": "opt-13-d",
+              "text": "require"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-13-b",
+          "explanation": "- **meet the deadlines:** ** ** ** hoàn thành đúng thời hạn ><\n- **miss the deadlines:** ** ** ** không hoàn thành đúng thời hạn\n- **satisfy:** ** ** ** làm thỏa mãn/ hài lòng\n- **see:** ** ** ** thấy\n- **require:** ** ** ** yêu cầu\n\n**Tạm dịch:** Tuần trước cô ấy thực sự rất căng thẳng, vì phải làm việc quá sức để hoàn thành đúng thời hạn.",
+          "subject": "Tiếng Anh",
+          "topic": "Từ vựng",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q14",
+          "questionNumber": 14,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined bold word(s) in each of the following questions.\nThe second summit between US President Donald Trump and North Korean leader Kim Jong Un ended **abruptly** on Thursday, with a working lunch and a scheduled signing ceremony being called off.",
+          "options": [
+            {
+              "id": "opt-14-a",
+              "text": "unexpectedly"
+            },
+            {
+              "id": "opt-14-b",
+              "text": "gradually"
+            },
+            {
+              "id": "opt-14-c",
+              "text": "suddenly"
+            },
+            {
+              "id": "opt-14-d",
+              "text": "courteously"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-14-b",
+          "explanation": "- **ptli/ (adv):** ** ** ** đột nhiên, đột ngột >< gradually /ˈɡrædʒuəli/\n- **(adv):** ** ** ** dần dần\n- **unexpectedly /ˌʌnɪkˈspektɪdli/ (adv):** ** ** ** bất ngờ\n- **suddenly /ˈsʌdənli/ (adv):** ** ** ** đột nhiên\n- **courteously /ˈkɜːtɪəsli/ (adv):** ** ** ** lịch sự, nhã nhặn\n\n**Tạm dịch:** Hội nghị thượng đỉnh lần thứ hai giữa Tổng thống Mỹ Donald Trump và nhà lãnh đạo Triều Tiên Kim Jong Un đã kết thúc đột ngột vào thứ Năm, với một buổi làm việc vào ăn trưa và một buổi lễ ký kết theo lịch trình đã bị hủy bỏ.",
+          "subject": "Tiếng Anh",
+          "topic": "Từ vựng",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q15",
+          "questionNumber": 15,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nLan: “What can government do to punish factories that violate environmental law?”\nNam: “_______”",
+          "options": [
+            {
+              "id": "opt-15-a",
+              "text": "So many of them are polluting the environment. (1)"
+            },
+            {
+              "id": "opt-15-b",
+              "text": "Yes, I think a big fine would be relevant. (2)"
+            },
+            {
+              "id": "opt-15-c",
+              "text": "They may force those factories to close down. (3)"
+            },
+            {
+              "id": "opt-15-d",
+              "text": "There are no factories in this region. (4)"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-15-c",
+          "explanation": "- **Dịch đề:** ** ** ** Lan: “Chính phủ có thể làm gì để trừng phạt các nhà máy vi phạm luật môi trường?”\n- **Nam:** ** ** ** “_______”\n- **(1)** Vì vậy, nhiều người trong số họ đang gây ô nhiễm môi trường.\n- **(2)** Vâng, tôi nghĩ rằng một khoản tiền phạt lớn sẽ là thích hợp.\n- **(3)** Họ có thể buộc các nhà máy đó đóng cửa.\n- **(4)** Không có nhà máy trong khu vực này.\n\nCăn cứ vào ngữ cảnh (3).",
+          "subject": "Tiếng Anh",
+          "topic": "Giao tiếp & Tình huống",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q16",
+          "questionNumber": 16,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nKate has just arrived at David's house and accidentally seen some of his cats.\nKate: “How lovely your cats are!”\nDavid: “______”",
+          "options": [
+            {
+              "id": "opt-16-a",
+              "text": "Really? They are. (1)"
+            },
+            {
+              "id": "opt-16-b",
+              "text": "Thank you, it is nice of you to say so. (2)"
+            },
+            {
+              "id": "opt-16-c",
+              "text": "Can you say it again? (3)"
+            },
+            {
+              "id": "opt-16-d",
+              "text": "I love them, too. (4)"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-16-b",
+          "explanation": "Kate vừa tới nhà David và tình cờ thấy những con mèo của anh ấy.\n- **Kate:** ** ** ** “Những con mèo của bạn thật xinh xắn!”\n- **David:** ** ** ** “______”\n- **(1)** Thật hả? Chúng xinh xắn.\n- **(2)** Cảm ơn, mình rất vui khi nghe bạn nói vậy.\n- **(3)** Bạn có thể nhắc lại được không?\n- **(4)** Tôi cũng yêu chúng.\n\nCăn cứ vào ngữ cảnh chọn (2).",
+          "subject": "Tiếng Anh",
+          "topic": "Giao tiếp & Tình huống",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q17",
+          "questionNumber": 17,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nNam: “When is the assignment due?”\nHarry: “_______”",
+          "options": [
+            {
+              "id": "opt-17-a",
+              "text": "You have to hand it in tomorrow (1)"
+            },
+            {
+              "id": "opt-17-b",
+              "text": "You have to show up tomorrow (2)"
+            },
+            {
+              "id": "opt-17-c",
+              "text": "It may be handed out tomorrow (3)"
+            },
+            {
+              "id": "opt-17-d",
+              "text": "It may come up one day (4)"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-17-a",
+          "explanation": "- **Dịch đề:** ** ** ** Nam: “Hạn nộp bài tập là khi nào?”\n\n- **Harry:** ** ** ** “_______”\n- **(1)** Bạn phải nộp vào ngày mai\n- **(2)** Bạn phải xuất hiện vào ngày mai\n- **(3)** Nó có thể được phát vào ngày mai\n- **(4)** Nó có thể xảy ra vào ngày nào đó\n\nCăn cứ vào ngữ cảnh chọn (1).",
+          "subject": "Tiếng Anh",
+          "topic": "Giao tiếp & Tình huống",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q18",
+          "questionNumber": 18,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nAlex is talking to his colleague, Tom, at tea break.\nAlex: “Do you fancy a drink this evening?”\nTom: “ _________”",
+          "options": [
+            {
+              "id": "opt-18-a",
+              "text": "I'm afraid not. I can manage without you. (1)"
+            },
+            {
+              "id": "opt-18-b",
+              "text": "Thank you. I'm glad you could go. (2)"
+            },
+            {
+              "id": "opt-18-c",
+              "text": "Some other time, perhaps. I'm busy tonight. (3)"
+            },
+            {
+              "id": "opt-18-d",
+              "text": "Why not? Pleased to meet you, too. (4)"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-18-c",
+          "explanation": "- **Dịch đề:** ** ** ** Alex đang nói chuyện với đồng nghiệp của anh ấy, Tom, tại buổi tiệc trà.\n- **Alex:** ** ** ** “Bạn có thích tối nay đi uống gì không?”\n- **Tom:** ** ** ** “ _________”\n- **(1)** Mình e rằng là không. Mình có thể xoay sở mà không cần bạn.\n- **(2)** Cảm ơn. Mình rất vui vì cậu có thể đi được.\n- **(3)** Có lẽ lúc khác đi. Tối nay mình bận rồi.\n- **(4)** Tại sao không nhỉ? Rất vui được gặp bạn.\n\nCăn cứ vào ngữ cảnh chọn (3).",
+          "subject": "Tiếng Anh",
+          "topic": "Giao tiếp & Tình huống",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q19",
+          "questionNumber": 19,
+          "text": "Dialogue arrangement: Choose A, B, C or D to make a complete dialogue for each question.\na. That sounds exciting! Where do you want to go?\nb. Maybe France, I love its culture and food.\nc. I really want to travel to another country.\nd. Good choice! Paris is a beautiful, romantic city.",
+          "options": [
+            {
+              "id": "opt-19-a",
+              "text": "c-d-b-a"
+            },
+            {
+              "id": "opt-19-b",
+              "text": "c-a-b-d"
+            },
+            {
+              "id": "opt-19-c",
+              "text": "a-b-c-d"
+            },
+            {
+              "id": "opt-19-d",
+              "text": "b-d-c-a"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-19-b",
+          "explanation": "Kiến thức về sắp xếp trật tự câu để tạo thành đoạn hội thoại\n*Tạo có:\nĐể tạo nên 1 đoạn hội thoại hoàn chỉnh, ta sắp xếp chúng sao cho phù hợp về mặt ngữ nghĩa, ngữ pháp, câu sau là sự tiếp nối về nội dung với câu trước.\n=> Cách sắp xếp đúng:\nc. I really want to travel to another country. (Tôi thực sự muốn đi du lịch đến một quốc gia khác.)\na. That sounds exciting! Where do you want to go? (Nghe có vẻ thú vị! Bạn muốn đi đâu?)\nb. Maybe France, I love its culture and food. (Có lẽ là Pháp, tôi thích văn hóa và ẩm thực của nước này.)\nd. Good choice! Paris is a beautiful, romantic city. (Lựa chọn tốt đấy! Paris là một thành phố xinh đẹp và lãng mạn.)\n- **Thứ tự đúng:** ** ** ** c-a-b-d\n\nDo đó, đáp án phù hợp là B",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q20",
+          "questionNumber": 20,
+          "text": "Dialogue arrangement: Choose A, B, C or D to make a complete dialogue for each question.\na. Oh, couples place them here as a symbol of their everlasting love.\nb. Interesting! Do they usually throw the keys away afterward, like in the movies?\nc. Why are there locks attached to the bridge railing?\nd. Yes, they usually toss the keys into the river to seal their commitment.",
+          "options": [
+            {
+              "id": "opt-20-a",
+              "text": "c-d-b-a"
+            },
+            {
+              "id": "opt-20-b",
+              "text": "c-a-b-d"
+            },
+            {
+              "id": "opt-20-c",
+              "text": "b-a-d-c"
+            },
+            {
+              "id": "opt-20-d",
+              "text": "b-a-c-d"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-20-b",
+          "explanation": "- **Thứ tự đúng:** ** ** ** c-a-b-d\nc. Tại sao lại có những ổ khóa gắn trên lan can cầu vậy?\na. À, các cặp đôi đặt chúng ở đây như một biểu tượng cho tình yêu vĩnh cửu của họ.\nb. Thú vị thật! Họ thường ném chìa khóa đi sau đó, giống như trong phim không?\nd. Đúng vậy, họ thường ném chìa khóa xuống sông để gắn chặt lời cam kết của mình.",
+          "subject": "Tiếng Anh",
+          "topic": "Giao tiếp & Tình huống",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q21",
+          "questionNumber": 21,
+          "text": "Dialouge arrangement: Choose A, B, C or D to make a complete dialogue for each question.\na. I watched a documentary called An Inconvenient Truth. It's about the planet and the environment.\nb. Hi, Amy, this is Jon. We met at the video store last week.\nc. I did! You have good taste in films. What did you end up watching?\nd. Hi, Jon. I remember. Did you enjoy my movie picks for you?",
+          "options": [
+            {
+              "id": "opt-21-a",
+              "text": "c-b-d-a"
+            },
+            {
+              "id": "opt-21-b",
+              "text": "c-a-b-d"
+            },
+            {
+              "id": "opt-21-c",
+              "text": "a-b-c-d"
+            },
+            {
+              "id": "opt-21-d",
+              "text": "b-d-c-a"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-21-d",
+          "explanation": "- **Thứ tự đúng:** ** ** ** D, b - d - c - a\nb. Chào Amy, mình là Jon đây. Chúng ta đã gặp nhau ở cửa hàng cho thuê băng đĩa tuần trước.\nd. Chào Jon. Mình nhớ rồi. Bạn có thích những bộ phim mình chọn cho bạn không?\nc. Có chứ! Bạn có gu xem phim rất đấy. Cuối cùng bạn đã xem phim gì vậy?\na. Mình xem một bộ phim tài liệu tên là \"An Inconvenient Truth\". Phim nói về Trái Đất và môi trường.",
+          "subject": "Tiếng Anh",
+          "topic": "Giao tiếp & Tình huống",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q22",
+          "questionNumber": 22,
+          "text": "Sentence rewriting: Choose A, B, C or D that has the CLOSEST meaning to the given sentence in each question.\nYou are not required to submit your application today, but waiting too long might mean losing the opportunity.",
+          "options": [
+            {
+              "id": "opt-22-a",
+              "text": "The company is accepting applications today, but you should take your time to ensure your application is perfect for the opportunity."
+            },
+            {
+              "id": "opt-22-b",
+              "text": "If you don't submit your application soon, someone else will likely get the opportunity."
+            },
+            {
+              "id": "opt-22-c",
+              "text": "You don't have to rush your application today, but the company can't guarantee the position will be open indefinitely."
+            },
+            {
+              "id": "opt-22-d",
+              "text": "You should wait before submitting your application, even if you feel qualified for the position."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-22-c",
+          "explanation": "Đáp án đúng là C\n- **Dịch đề bài:** ** ** ** Bạn không bắt buộc phải nộp đơn hôm nay, nhưng chờ quá lâu có thể khiến bạn mất cơ hội.\n\nCông ty đang nhận hồ sơ hôm nay, nhưng bạn nên dành thời gian để đảm bảo hồ sơ của mình hoàn hảo.\nB. Nếu bạn không nộp đơn sớm, rất có thể người khác sẽ giành mất cơ hội.\nC. Bạn không cần phải vội nộp đơn hôm nay, nhưng công ty không thể đảm bảo vị trí sẽ còn trống mãi.\nD. Bạn nên chờ trước khi nộp đơn, ngay cả khi bạn cảm thấy mình đủ điều kiện cho vị trí đó.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q23",
+          "questionNumber": 23,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\nI haven't seen a worse film than this one.",
+          "options": [
+            {
+              "id": "opt-23-a",
+              "text": "This film is the worst in the world. (1)"
+            },
+            {
+              "id": "opt-23-b",
+              "text": "This is the worst film I have ever seen. (2)"
+            },
+            {
+              "id": "opt-23-c",
+              "text": "There is no film better than this one. (3)"
+            },
+            {
+              "id": "opt-23-d",
+              "text": "The film I have seen is the worst. (4)"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-23-b",
+          "explanation": "- **Cấu trúc so sánh hơn nhất với tính từ ngắn:** ** ** ** S + V + the + adj + est ...\nLoại (1),\n- **(3)** và\n- **(4)** vì không giữ nguyên nghĩa so với câu đề.\n\n**Tạm dịch:** Tôi chưa bao giờ xem một bộ phim nào tệ hơn bộ phim này.\n- **(1)** Bộ phim này tệ nhất trên thế giới.\n- **(2)** Đây là bộ phim tệ nhất mà tôi từng xem.\n- **(3)** Không có phim nào tốt hơn bộ phim này.\n- **(4)** Bộ phim tôi đã từng xem là tệ nhất.\n\nĐáp án (2).",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q24",
+          "questionNumber": 24,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\n\"When did you buy this cake, Jenny?\" Tom said.",
+          "options": [
+            {
+              "id": "opt-24-a",
+              "text": "Tom asked Jenny when she had bought this cake."
+            },
+            {
+              "id": "opt-24-b",
+              "text": "Tom asked Jenny when she bought that cake."
+            },
+            {
+              "id": "opt-24-c",
+              "text": "Tom asked Jenny when she had bought that cake."
+            },
+            {
+              "id": "opt-24-d",
+              "text": "Tom asked Jenny if she bought this cake."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-24-c",
+          "explanation": "Câu gián tiếp với câu hỏi với từ hỏi.\n\n**Ta có:** S + asked/told + O + wh_question + S + V(lùi thì)\n\n**Tạm dịch:**\n- **\"When did you buy this cake, Jenny?\" Tom said:** ** ** ** \"Cậu mua chiếc bánh này khi nào vậy, Jenny?\", Tom nói.\n- **Tom asked Jenny when she had bought that cake:** ** ** ** Tom hỏi Jenny xem cô ấy đã mua chiếc bánh đó khi nào.\n\n**Đáp án:** Tom asked Jenny when she had bought that cake.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q25",
+          "questionNumber": 25,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\n\"Would you feel sorry if you were me?\", Nancy said to Jack.",
+          "options": [
+            {
+              "id": "opt-25-a",
+              "text": "Nancy asked Jack if he would have felt sorry if he had been her."
+            },
+            {
+              "id": "opt-25-b",
+              "text": "Nancy asked Jack if he would feel sorry if he were her."
+            },
+            {
+              "id": "opt-25-c",
+              "text": "Nancy asked Jack whether she had felt sorry if he had been her."
+            },
+            {
+              "id": "opt-25-d",
+              "text": "Nancy asked Jack whether she would feel sorry if he were her."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-25-b",
+          "explanation": "Câu gián tiếp với câu hỏi yes/no question\nTrong câu gián tiếp, câu điều kiện loại II sẽ được giữ nguyên.\n\n**Tạm dịch:**\n- **\"Would you feel sorry if you were me?\", Nancy said to Jack:** ** ** ** “Cậu có cảm thấy có lỗi không nếu cậu là tớ?\", Nancy nói với Jack.\n- **Nancy asked Jack if he would feel sorry if he were her:** ** ** ** Nancy hỏi Jack xem anh ấy có thấy có lỗi không nếu như anh ấy là cô ấy.\n\n**Đáp án:** Nancy asked Jack if he would feel sorry if he were her.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q26",
+          "questionNumber": 26,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\nFansipan is the highest mountain in the Indochinese Peninsula.",
+          "options": [
+            {
+              "id": "opt-26-a",
+              "text": "There are some mountains in the Indochinese Peninsula higher than Fansipan. (1)"
+            },
+            {
+              "id": "opt-26-b",
+              "text": "The Indochinese Peninsula includes one of the highest mountains on earth. (2)"
+            },
+            {
+              "id": "opt-26-c",
+              "text": "The highest mountain in the Indochinese Peninsula is exclusive Fansipan. (3)"
+            },
+            {
+              "id": "opt-26-d",
+              "text": "No mountains in the Indochinese Peninsula are higher than Fansipan. (4)"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-26-c",
+          "explanation": "- **Câu gốc:** ** ** ** Phan-si-păng là ngọn núi cao nhất ở bán đảo Đông Dương.\n- **(1)** Có một vài ngọn núi ở bán đảo Đông Dương cao hơn Phan-si-păng. (Sai vì khác nghĩa so với câu gốc)\n- **(2)** Bán đảo Đông Dương có một trong những ngọn núi cao nhất trên trái đất. (Sai vì khác nghĩa so với câu gốc)\n- **(3)** Ngọn núi cao nhất ở bán đảo Đông Dương chỉ có Phan-si-păng\n\n=> Đúng nghĩa. \"Exclusive\" ở đây mang nghĩa là \"không bao gồm cái nào khác, chỉ có, độc quyền là...\".\n*Note. Lưu ý \"Exclusive\" là tính từ, đứng sau danh từ sẽ có nghĩa như trên. Ngoài ra, tránh nhầm lẫn với\n\n**cấu trúc:** \"exclusive of sb/sth. không bao gồm ai/cái gì\".\n- **(4)** Không có ngọn núi nào ở bán đảo Đông Dương cao hơn Phan-si-păng -> Sai vì không sát nghĩa so với câu gốc, ý câu này có thể hiểu là \"vẫn có ngọn núi cao bằng\" khi \"nó không có ngọn núi nào cao hơn\".",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q27",
+          "questionNumber": 27,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nHe must have canceled his e-mail account. I can't get hold of him.",
+          "options": [
+            {
+              "id": "opt-27-a",
+              "text": "Since I'm unable to get in contact with him, it seems certain that he's closed his e-mail account. (1)"
+            },
+            {
+              "id": "opt-27-b",
+              "text": "If no one is able to get in contact with him, he ought to get an e-mail account for himself. (2)"
+            },
+            {
+              "id": "opt-27-c",
+              "text": "I must have got his e-mail address wrong, because he's not giving me any reply. (3)"
+            },
+            {
+              "id": "opt-27-d",
+              "text": "He may have closed his e-mail account, but I won't know for sure until I get in touch with him. (4)"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-27-a",
+          "explanation": "**Tạm dịch:** Anh ta chắc hẳn đã hủy tài khoản e-mail của mình. Tôi không thể tìm được anh ấy.\n\n**Xét các phương án:**\n- **(1)** Vì tôi không thể liên lạc với anh ấy, nên có vẻ như anh ấy đã đóng tài khoản email của mình. (đúng)\n- **(2)** Nếu không ai có thể liên lạc với anh ta, anh ta nên tự mình lấy một tài khoản e-mail. (sai nghĩa)\n- **(3)** Tôi chắc hẳn đã đánh sai địa chỉ e-mail của anh ấy, vì anh ấy không trả lời tôi. (sai nghĩa)\n- **(4)** Anh ấy có thể đã đóng tài khoản e-mail của mình, nhưng tôi không thể chắc chắn cho đến khi tôi liên lạc với anh ấy. (sai nghĩa)\n- must have. việc chắc chắn đã xảy ra trong quá khứ.\n- may have. một việc có lẽ đã xảy ra trong quá khứ.\n- tobe able to do sth. có thể làm gì.\n- get in touch with sb. liên lạc với ai.\n- get hold of. liên lạc với.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q28",
+          "questionNumber": 28,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nYou have to finish this work. You don't want to do it though.",
+          "options": [
+            {
+              "id": "opt-28-a",
+              "text": "Although you have to finish this work, you should want to do it. (1)"
+            },
+            {
+              "id": "opt-28-b",
+              "text": "As you don't feel like doing this work, you have to finish it. (2)"
+            },
+            {
+              "id": "opt-28-c",
+              "text": "You have to finish this work, however much you don't feel like doing it. (3)"
+            },
+            {
+              "id": "opt-28-d",
+              "text": "Unless you want to do it, you don't have to finish this work. (4)"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-28-c",
+          "explanation": "**Tạm dịch:** Bạn phải hoàn thành công việc này. Mặc dù bạn không muốn làm điều đó.\n\n**Xét các phương án:**\n- **(1)** Mặc dù bạn phải hoàn thành công việc này, bạn nên muốn làm nó. (Sai vì khác câu gốc về nghĩa)\n- **(2)** Vì bạn không cảm thấy thích làm công việc này, bạn phải hoàn thành nó. (Sai vì khác câu gốc về nghĩa)\n- **(3)** Bạn phải hoàn thành công việc này, dù bạn có cảm thấy thích làm việc đó như thế nào. (đúng)\n- **(4)** Trừ khi bạn muốn làm điều đó, bạn không phải hoàn thành công việc này. (Sai vì khác câu gốc về nghĩa)\n- **Unless = If not:** ** ** ** trừ khi.\n- **Hovwer = whenever:** ** ** ** như thế nào.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q29",
+          "questionNumber": 29,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nThe girls sailed their boat very quickly. I couldn't keep up with them.",
+          "options": [
+            {
+              "id": "opt-29-a",
+              "text": "The girls sailed their boat so quickly that I couldn't keep up with them. (1)"
+            },
+            {
+              "id": "opt-29-b",
+              "text": "The girls sailed their boat very quickly and I could keep up with them. (2)"
+            },
+            {
+              "id": "opt-29-c",
+              "text": "The girls sailed their boat too quickly for me to keep up with them. (3)"
+            },
+            {
+              "id": "opt-29-d",
+              "text": "The girls sailed their boat quickly enough for me to keep up with them. (4)"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-29-a",
+          "explanation": "**Tạm dịch:** Các cô gái chèo thuyền rất nhanh. Tôi không thể đuổi kịp họ.\n- **(1)** đúng cả ngữ pháp và ngữ nghĩa so với câu gốc.\n- **(2)** sai về nghĩa so với câu gốc.\n- **(3)** sai về ngữ pháp vì khi dùng cấu trúc \"too + adj + to V\" thì không lặp lại tân ngữ.\n- **(4)** sai cả về ngữ pháp và ngữ nghĩa.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q30",
+          "questionNumber": 30,
+          "text": "Sentence combination: Choose A, B, C or D that has the CLOSEST meaning to the given pair of sentences in each question.\nNo one but the experts was able to realize that the painting was an imitation. It greatly resembled the original.",
+          "options": [
+            {
+              "id": "opt-30-a",
+              "text": "It was obvious that only a person with great talent could fake a painting so successfully."
+            },
+            {
+              "id": "opt-30-b",
+              "text": "It was hard for ordinary people to judge between the fake painting and the real one, but not for the experts."
+            },
+            {
+              "id": "opt-30-c",
+              "text": "It was almost impossible for amateurs to realize that the painting was not authentic, though the experts could judge it quite easily."
+            },
+            {
+              "id": "opt-30-d",
+              "text": "The painting looked so much like the authentic one that only the experts could tell it wasn't genuine."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-30-d",
+          "explanation": "Đáp án đúng là D\n- **Dịch đề bài:** ** ** ** Không ai ngoài các chuyên gia có thể nhận ra rằng bức tranh đó là đồ giả. Nó rất giống với bản gốc.\n\nA. Rõ ràng là chỉ người có tài năng lớn mới có thể làm giả một bức tranh thành công đến như vậy.\nB. Người bình thường rất khó phân biệt giữa bức tranh giả và bức tranh thật, nhưng các chuyên gia thì không.\nC. Gần như không thể để những người không chuyên nhận ra bức tranh đó không phải là thật, mặc dù các chuyên gia có thể đánh giá nó khá dễ dàng.\nD. Bức tranh trông giống bức tranh thật đến mức chỉ các chuyên gia mới có thể biết rằng nó không phải là hàng thật.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q31",
+          "questionNumber": 31,
+          "text": "Sustainable living is essential for ensuring a healthier planet for children today and for future (31) _______.",
+          "options": [
+            {
+              "id": "opt-31-a",
+              "text": "ancestries"
+            },
+            {
+              "id": "opt-31-b",
+              "text": "lineages"
+            },
+            {
+              "id": "opt-31-c",
+              "text": "offsprings"
+            },
+            {
+              "id": "opt-31-d",
+              "text": "generations"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-31-d",
+          "explanation": "Đáp án đúng là D\n- **A.\n- **ancestries:** ** ** ** tổ tiên, nguồn gốc dòng họ\n- **B.\n- **lineages:** ** ** ** dòng dõi, huyết thống\n- **C.\n- **offsprings:** ** ** ** con cháu, thế hệ sau\n- **D.\n- **generations:** ** ** ** các thế hệ\n- **Ta có cụm future generations:** ** ** ** các thế hệ trong tương lai\n- **Trích bài:** ** ** ** Sustainable living is essential for ensuring a healthier planet for children today and for future generations.\n\n**Tạm dịch:** Lối sống bền vững là điều cần thiết để đảm bảo một hành tinh khỏe mạnh hơn cho trẻ em ngày nay và cho các thế hệ tương lai.",
+          "subject": "Tiếng Anh",
+          "topic": "Từ vựng",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q31_q35",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q31_q35",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu từ 31-35",
+          "groupRange": "31-35",
+          "sharedPassage": "Sustainable living is essential for ensuring a healthier planet for children today and for future (31) _______. By adopting eco-friendly practices, individuals can significantly contribute to reducing poverty, combating climate change, and promoting fair wages. Each decision we make whether it involves transportation, shopping, or consumption presents an opportunity to make positive environmental choices.\n(32) _______ emerged in the 1990s as a response to economic practices that overlooked the needs of future communities. Initially, the Millennium Development Goals (MDGs) aimed to improve child survival and education but often left vulnerable groups behind. In 2015, these goals were replaced by the Sustainable Development Goals (SDGs), which tackle critical issues such as extreme poverty and climate change.\nIt's essential (33) _______ to protect the environment. One of the first steps is educating oneself about environmental issues, which fosters a deeper understanding of how individual actions impact the planet. This awareness encourages advocacy for sustainable practices within communities and beyond. Another vital aspect is limiting waste; by reducing single-use plastics and opting (34) _______ reusable alternatives, individuals can significantly decrease their environmental footprint. Furthermore, conserving resources is crucial; simple changes like using water and energy more efficiently not only help the environment but also lead to cost savings. Additionally, choosing eco-friendly products helps avoid toxic chemicals that can harm both personal health and the ecosystem.\nBy (35) _______ these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q32",
+          "questionNumber": 32,
+          "text": "(32) _______ emerged in the 1990s as a response to economic practices that overlooked the needs of future communities.",
+          "options": [
+            {
+              "id": "opt-32-a",
+              "text": "The developed concept"
+            },
+            {
+              "id": "opt-32-b",
+              "text": "The concept of sustainable development"
+            },
+            {
+              "id": "opt-32-c",
+              "text": "Such the development of the concept"
+            },
+            {
+              "id": "opt-32-d",
+              "text": "The development of the sustainable concept"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-32-b",
+          "explanation": "Đáp án đúng là B\nA. Khái niệm đã được phát triển\nB. Khái niệm phát triển bền vững\nC. Sự phát triển như vậy của khái niệm\nD. Sự phát triển của khái niệm bền vững\nPhương án B phù hợp nhất với thông tin phía sau về sự xuất hiện hay chính là sự ra đời của khái niệm phát triển bền vững, và không hợp lí với các phương án còn lại nói về sự phát triển của khái niệm này.\n- **Trích bài:** ** ** ** The concept of sustainable development emerged in the 1990s as a response to economic practices that overlooked the needs of future communities.\n\n**Tạm dịch:** Khái niệm phát triển bền vững xuất hiện vào những năm 1990 như một phản ứng trước các hoạt động kinh tế để bỏ qua nhu cầu của các cộng đồng trong tương lai.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q31_q35",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q31_q35",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu từ 31-35",
+          "groupRange": "31-35",
+          "sharedPassage": "Sustainable living is essential for ensuring a healthier planet for children today and for future (31) _______. By adopting eco-friendly practices, individuals can significantly contribute to reducing poverty, combating climate change, and promoting fair wages. Each decision we make whether it involves transportation, shopping, or consumption presents an opportunity to make positive environmental choices.\n(32) _______ emerged in the 1990s as a response to economic practices that overlooked the needs of future communities. Initially, the Millennium Development Goals (MDGs) aimed to improve child survival and education but often left vulnerable groups behind. In 2015, these goals were replaced by the Sustainable Development Goals (SDGs), which tackle critical issues such as extreme poverty and climate change.\nIt's essential (33) _______ to protect the environment. One of the first steps is educating oneself about environmental issues, which fosters a deeper understanding of how individual actions impact the planet. This awareness encourages advocacy for sustainable practices within communities and beyond. Another vital aspect is limiting waste; by reducing single-use plastics and opting (34) _______ reusable alternatives, individuals can significantly decrease their environmental footprint. Furthermore, conserving resources is crucial; simple changes like using water and energy more efficiently not only help the environment but also lead to cost savings. Additionally, choosing eco-friendly products helps avoid toxic chemicals that can harm both personal health and the ecosystem.\nBy (35) _______ these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q33",
+          "questionNumber": 33,
+          "text": "It's essential (33) _______ to protect the environment.",
+          "options": [
+            {
+              "id": "opt-33-a",
+              "text": "for knowing several sustainable practices in our daily lives"
+            },
+            {
+              "id": "opt-33-b",
+              "text": "how we need to apply several sustainable practices into our daily lives"
+            },
+            {
+              "id": "opt-33-c",
+              "text": "that we need to adopt several sustainable practices in our daily lives"
+            },
+            {
+              "id": "opt-33-d",
+              "text": "when we leverage several sustainable practices in our daily lives"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-33-c",
+          "explanation": "Đáp án đúng là C.\nTa có\n\n**cấu trúc:** It's essential that + S + V (bare infinitive) hoặc It's essential (for Sb) to do sth để diễn đạt điều gì đó là cần thiết.\nC. that we need to adopt several sustainable practices in our daily lives → đúng cả ngữ pháp và ý nghĩa.\nA sai vì \"essential for knowing\" không phù hợp với cấu trúc của câu.\nB, D sai vì cụm thông tin phía sau không phù hợp để dùng sau \"It's essential\".\n- **Trích bài:** ** ** ** It's essential that we need to adopt several sustainable practices in our daily lives to protect the environment.\n\n**Tạm dịch:** Điều cần thiết là chúng ta cần áp dụng nhiều hành động bền vững trong cuộc sống hằng ngày để bảo vệ môi trường.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q31_q35",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q31_q35",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu từ 31-35",
+          "groupRange": "31-35",
+          "sharedPassage": "Sustainable living is essential for ensuring a healthier planet for children today and for future (31) _______. By adopting eco-friendly practices, individuals can significantly contribute to reducing poverty, combating climate change, and promoting fair wages. Each decision we make whether it involves transportation, shopping, or consumption presents an opportunity to make positive environmental choices.\n(32) _______ emerged in the 1990s as a response to economic practices that overlooked the needs of future communities. Initially, the Millennium Development Goals (MDGs) aimed to improve child survival and education but often left vulnerable groups behind. In 2015, these goals were replaced by the Sustainable Development Goals (SDGs), which tackle critical issues such as extreme poverty and climate change.\nIt's essential (33) _______ to protect the environment. One of the first steps is educating oneself about environmental issues, which fosters a deeper understanding of how individual actions impact the planet. This awareness encourages advocacy for sustainable practices within communities and beyond. Another vital aspect is limiting waste; by reducing single-use plastics and opting (34) _______ reusable alternatives, individuals can significantly decrease their environmental footprint. Furthermore, conserving resources is crucial; simple changes like using water and energy more efficiently not only help the environment but also lead to cost savings. Additionally, choosing eco-friendly products helps avoid toxic chemicals that can harm both personal health and the ecosystem.\nBy (35) _______ these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q34",
+          "questionNumber": 34,
+          "text": "Another vital aspect is limiting waste; by reducing single-use plastics and opting (34) _______ reusable alternatives, individuals can significantly decrease their environmental footprint.",
+          "options": [
+            {
+              "id": "opt-34-a",
+              "text": "to"
+            },
+            {
+              "id": "opt-34-b",
+              "text": "for"
+            },
+            {
+              "id": "opt-34-c",
+              "text": "in"
+            },
+            {
+              "id": "opt-34-d",
+              "text": "by"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-34-b",
+          "explanation": "Đáp án đúng là B.\n- **Ta có opt for:** ** ** ** lựa chọn cho\n- **Trích bài:** ** ** ** Another vital aspect is limiting waste; by reducing single-use plastics and opting for reusable alternatives, individuals can significantly decrease their environmental footprint.\n\n**Tạm dịch:** Một khía cạnh quan trọng khác là hạn chế rác thải; bằng cách giảm việc sử dụng nhựa dùng một lần và lựa chọn các giải pháp có thể tái sử dụng, mỗi cá nhân có thể giảm đáng kể dấu chân môi trường của mình.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q31_q35",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q31_q35",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu từ 31-35",
+          "groupRange": "31-35",
+          "sharedPassage": "Sustainable living is essential for ensuring a healthier planet for children today and for future (31) _______. By adopting eco-friendly practices, individuals can significantly contribute to reducing poverty, combating climate change, and promoting fair wages. Each decision we make whether it involves transportation, shopping, or consumption presents an opportunity to make positive environmental choices.\n(32) _______ emerged in the 1990s as a response to economic practices that overlooked the needs of future communities. Initially, the Millennium Development Goals (MDGs) aimed to improve child survival and education but often left vulnerable groups behind. In 2015, these goals were replaced by the Sustainable Development Goals (SDGs), which tackle critical issues such as extreme poverty and climate change.\nIt's essential (33) _______ to protect the environment. One of the first steps is educating oneself about environmental issues, which fosters a deeper understanding of how individual actions impact the planet. This awareness encourages advocacy for sustainable practices within communities and beyond. Another vital aspect is limiting waste; by reducing single-use plastics and opting (34) _______ reusable alternatives, individuals can significantly decrease their environmental footprint. Furthermore, conserving resources is crucial; simple changes like using water and energy more efficiently not only help the environment but also lead to cost savings. Additionally, choosing eco-friendly products helps avoid toxic chemicals that can harm both personal health and the ecosystem.\nBy (35) _______ these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q35",
+          "questionNumber": 35,
+          "text": "By (35) _______ these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs.",
+          "options": [
+            {
+              "id": "opt-35-a",
+              "text": "embracing"
+            },
+            {
+              "id": "opt-35-b",
+              "text": "prefering"
+            },
+            {
+              "id": "opt-35-c",
+              "text": "objecting"
+            },
+            {
+              "id": "opt-35-d",
+              "text": "converting"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-35-a",
+          "explanation": "Đáp án đúng là A\nA. đón nhận\nB. thích hơn\nC. phản đối\nD. chuyển đổi\n- **Trích bài:** ** ** ** By embracing these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs.\n\n**Tạm dịch:** Bằng cách đón nhận những thay đổi có liên kết này, chúng ta có thể cùng nhau tạo ra một thế giới bền vững, nơi mọi trẻ em đều có thể phát triển, đảm bảo rằng các thế hệ trẻ trong tương lai sẽ được thừa hưởng một hành tinh có khả năng đáp ứng nhu cầu của họ.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q31_q35",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q31_q35",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu từ 31-35",
+          "groupRange": "31-35",
+          "sharedPassage": "Sustainable living is essential for ensuring a healthier planet for children today and for future (31) _______. By adopting eco-friendly practices, individuals can significantly contribute to reducing poverty, combating climate change, and promoting fair wages. Each decision we make whether it involves transportation, shopping, or consumption presents an opportunity to make positive environmental choices.\n(32) _______ emerged in the 1990s as a response to economic practices that overlooked the needs of future communities. Initially, the Millennium Development Goals (MDGs) aimed to improve child survival and education but often left vulnerable groups behind. In 2015, these goals were replaced by the Sustainable Development Goals (SDGs), which tackle critical issues such as extreme poverty and climate change.\nIt's essential (33) _______ to protect the environment. One of the first steps is educating oneself about environmental issues, which fosters a deeper understanding of how individual actions impact the planet. This awareness encourages advocacy for sustainable practices within communities and beyond. Another vital aspect is limiting waste; by reducing single-use plastics and opting (34) _______ reusable alternatives, individuals can significantly decrease their environmental footprint. Furthermore, conserving resources is crucial; simple changes like using water and energy more efficiently not only help the environment but also lead to cost savings. Additionally, choosing eco-friendly products helps avoid toxic chemicals that can harm both personal health and the ecosystem.\nBy (35) _______ these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q36",
+          "questionNumber": 36,
+          "text": "What is the main idea of this reading?",
+          "options": [
+            {
+              "id": "opt-36-a",
+              "text": "Choosing names in Italian culture."
+            },
+            {
+              "id": "opt-36-b",
+              "text": "Choosing traditional names."
+            },
+            {
+              "id": "opt-36-c",
+              "text": "How names reflect a person's culture."
+            },
+            {
+              "id": "opt-36-d",
+              "text": "How Asian people name their children."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-36-c",
+          "explanation": "- **Dịch đề:** ** ** ** Ý chính của đoạn văn là gì?\n\n- **Choosing names in Italian culture:** ** ** ** Văn hóa chọn tên ở Ý\n\n- **Choosing traditional names:** ** ** ** Chọn tên truyền thống\n\n- **How names reflect a person's culture:** ** ** ** Tên phản ánh văn hóa của một người như thế nào\n\n- **How Asian people name their children:** ** ** ** Người châu Á đặt tên con như thế nào\n\nĐọc bài thì chúng ta sẽ thấy đoạn văn không chỉ nói đến việc chọn tên ở riêng Ấn Độ hay châu Á mà còn ở châu Phi. Đoạn văn cũng không chỉ đề cập đến việc đặt tên truyền thống. Mà việc đặt tên phản ánh văn hóa của một người hay nói cách khác tùy từng nền văn hóa sẽ có những cách chọn tên khác nhau.\n\nĐáp án \"How names reflect a person's culture\".",
+          "subject": "Tiếng Anh",
+          "topic": "Đọc hiểu",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q36_q40",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q36_q40",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 36-40\n\nRead the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.",
+          "groupRange": "36-40",
+          "sharedPassage": "When parents name their children, they often take into consideration their own preferences, family traditions, or beliefs. In many European cultures, parents typically select names based on family connections, often honoring grandparents or ancestors. For instance, in Italy, children are commonly named after their grandparents, starting with the father's parents and then the mother's. Similarly, in Eastern Europe, children may be named after their deceased relatives to protect them from harm.\nIn some Asian countries, the naming process may involve the child's grandfather or a fortune-teller, who chooses a name believed to shape the child's character. Names might be inspired by elements like fire, water, earth, wood, or metal, or they may convey qualities such as beauty, strength, or kindness.\nAfrican cultures also have unique naming traditions, such as in Ghana's Akan culture, where a child's name is determined by the day of their birth. Each day has specific names for boys and girls, reflecting characteristics associated with that day. For example, a boy born on Friday might be named Kofi, symbolizing a \"wanderer\" or \"explorer\" while a girl born on the same day could be named Afua, also representing a traveler.\nNo matter where a name originates, it holds significant meaning and reflects the child's cultural heritage. Whether chosen out of preference or dictated by tradition, a child's name is a cherished and respected gift.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q37",
+          "questionNumber": 37,
+          "text": "It can be inferred from the passage that______ names in China would relate to______.",
+          "options": [
+            {
+              "id": "opt-37-a",
+              "text": "a child's birth date"
+            },
+            {
+              "id": "opt-37-b",
+              "text": "a child's personality"
+            },
+            {
+              "id": "opt-37-c",
+              "text": "a child's birth element"
+            },
+            {
+              "id": "opt-37-d",
+              "text": "a child's ancestors"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-37-b",
+          "explanation": "- **Dịch đề:** ** ** ** Có thể suy ra từ đoạn văn rằng việc đặt tên ở Trung Quốc liên quan đến ______.\n\n- **a child's birth date:** ** ** ** ngày sinh của một đứa trẻ\n- **a child's personality:** ** ** ** tính cách của một đứa trẻ\n- **a child's birth element:** ** ** ** yếu tố ngày sinh của một đứa trẻ\n- **a child's ancestors:** ** ** ** tổ tiên của một đứa trẻ\n\n- **Trích bài:** ** ** ** In some Asian countries, the naming process may involve the child's grandfather or a fortune-teller, who chooses a name believed to shape the child's character. Names might be inspired by elements like fire, water, earth, wood, or metal, or they may convey qualities such as beauty, strength, or kindness.\n\n**Tạm dịch:** Ở các nước châu Á, quá trình đặt tên có thể liên quan đến ông nội của đứa trẻ hoặc một thầy bói, người chọn một cái tên được cho là sẽ hình thành nên tính cách của đứa trẻ. Tên có thể được lấy cảm hứng từ các yếu tố như lửa, nước, đất, gỗ hoặc kim loại hoặc cũng có thể truyền tải những phẩm chất như vẻ đẹp, sức mạnh hoặc lòng tốt.\n\nNhư vậy việc đặt tên ở Trung Quốc liên quan đến tính cách của đứa trẻ. Các yếu tố về nước, lửa.... chỉ làm rõ thêm ý định hình tính cách của đứa trẻ chứ không phải là liên quan đến yếu tố ngày sinh.",
+          "subject": "Tiếng Anh",
+          "topic": "Đọc hiểu",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q36_q40",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q36_q40",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 36-40\n\nRead the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.",
+          "groupRange": "36-40",
+          "sharedPassage": "When parents name their children, they often take into consideration their own preferences, family traditions, or beliefs. In many European cultures, parents typically select names based on family connections, often honoring grandparents or ancestors. For instance, in Italy, children are commonly named after their grandparents, starting with the father's parents and then the mother's. Similarly, in Eastern Europe, children may be named after their deceased relatives to protect them from harm.\nIn some Asian countries, the naming process may involve the child's grandfather or a fortune-teller, who chooses a name believed to shape the child's character. Names might be inspired by elements like fire, water, earth, wood, or metal, or they may convey qualities such as beauty, strength, or kindness.\nAfrican cultures also have unique naming traditions, such as in Ghana's Akan culture, where a child's name is determined by the day of their birth. Each day has specific names for boys and girls, reflecting characteristics associated with that day. For example, a boy born on Friday might be named Kofi, symbolizing a \"wanderer\" or \"explorer\" while a girl born on the same day could be named Afua, also representing a traveler.\nNo matter where a name originates, it holds significant meaning and reflects the child's cultural heritage. Whether chosen out of preference or dictated by tradition, a child's name is a cherished and respected gift.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q38",
+          "questionNumber": 38,
+          "text": "Which is true in Akan culture if a twin sister and sister are born on a Friday?",
+          "options": [
+            {
+              "id": "opt-38-a",
+              "text": "They will both be named Afua."
+            },
+            {
+              "id": "opt-38-b",
+              "text": "They will have to travel to a different city."
+            },
+            {
+              "id": "opt-38-c",
+              "text": "They will both be named Kofi."
+            },
+            {
+              "id": "opt-38-d",
+              "text": "They will have different names."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-38-d",
+          "explanation": "- **Dịch đề:** ** ** ** Ý nào sau đây thì đúng về văn hóa Akan nếu anh em sinh đôi một nam một nữ được sinh ra vào ngày thứ 6?\n\n- **Trích bài:** ** ** ** For example, a boy born on Friday might be named Kofi, symbolizing a \"wanderer\" or \"explorer\" while a girl born on the same day could be named Afua, also representing a traveler.\n\nNghĩa là chúng sẽ có tên khác nhau.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q36_q40",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q36_q40",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 36-40\n\nRead the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.",
+          "groupRange": "36-40",
+          "sharedPassage": "When parents name their children, they often take into consideration their own preferences, family traditions, or beliefs. In many European cultures, parents typically select names based on family connections, often honoring grandparents or ancestors. For instance, in Italy, children are commonly named after their grandparents, starting with the father's parents and then the mother's. Similarly, in Eastern Europe, children may be named after their deceased relatives to protect them from harm.\nIn some Asian countries, the naming process may involve the child's grandfather or a fortune-teller, who chooses a name believed to shape the child's character. Names might be inspired by elements like fire, water, earth, wood, or metal, or they may convey qualities such as beauty, strength, or kindness.\nAfrican cultures also have unique naming traditions, such as in Ghana's Akan culture, where a child's name is determined by the day of their birth. Each day has specific names for boys and girls, reflecting characteristics associated with that day. For example, a boy born on Friday might be named Kofi, symbolizing a \"wanderer\" or \"explorer\" while a girl born on the same day could be named Afua, also representing a traveler.\nNo matter where a name originates, it holds significant meaning and reflects the child's cultural heritage. Whether chosen out of preference or dictated by tradition, a child's name is a cherished and respected gift.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q39",
+          "questionNumber": 39,
+          "text": "The word **dictated** in the passage is closest in meaning to ______.",
+          "options": [
+            {
+              "id": "opt-39-a",
+              "text": "determined"
+            },
+            {
+              "id": "opt-39-b",
+              "text": "recorded"
+            },
+            {
+              "id": "opt-39-c",
+              "text": "written"
+            },
+            {
+              "id": "opt-39-d",
+              "text": "changed"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-39-a",
+          "explanation": "- **Dịch đề:** ** ** ** Từ **dictated** gần nghĩa với ______:\n- **determined:** ** ** ** quyết tâm, quy định = dictated\n- **recorded:** ** ** ** ghi lại\n- **written:** ** ** ** được viết ra\n- **changed:** ** ** ** được thay đổi\n\n- **Trích bài:** ** ** ** Whether chosen out of preference or dictated by tradition, a child's name is a cherished and respected gift.\n\n**Tạm dịch:** Dù được lựa chọn theo sở thích hay do truyền thống quy định, tên của một đứa trẻ là một món quà được trân trọng và trân trọng.",
+          "subject": "Tiếng Anh",
+          "topic": "Đọc hiểu",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q36_q40",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q36_q40",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 36-40\n\nRead the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.",
+          "groupRange": "36-40",
+          "sharedPassage": "When parents name their children, they often take into consideration their own preferences, family traditions, or beliefs. In many European cultures, parents typically select names based on family connections, often honoring grandparents or ancestors. For instance, in Italy, children are commonly named after their grandparents, starting with the father's parents and then the mother's. Similarly, in Eastern Europe, children may be named after their deceased relatives to protect them from harm.\nIn some Asian countries, the naming process may involve the child's grandfather or a fortune-teller, who chooses a name believed to shape the child's character. Names might be inspired by elements like fire, water, earth, wood, or metal, or they may convey qualities such as beauty, strength, or kindness.\nAfrican cultures also have unique naming traditions, such as in Ghana's Akan culture, where a child's name is determined by the day of their birth. Each day has specific names for boys and girls, reflecting characteristics associated with that day. For example, a boy born on Friday might be named Kofi, symbolizing a \"wanderer\" or \"explorer\" while a girl born on the same day could be named Afua, also representing a traveler.\nNo matter where a name originates, it holds significant meaning and reflects the child's cultural heritage. Whether chosen out of preference or dictated by tradition, a child's name is a cherished and respected gift.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q40",
+          "questionNumber": 40,
+          "text": "According to the reading passage, which of (73265) would probably NOT be found in the meaning of children's name across the world?",
+          "options": [
+            {
+              "id": "opt-40-a",
+              "text": "their ancestor's names"
+            },
+            {
+              "id": "opt-40-b",
+              "text": "their expected personality"
+            },
+            {
+              "id": "opt-40-c",
+              "text": "their place of birth"
+            },
+            {
+              "id": "opt-40-d",
+              "text": "their date of birth"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-40-c",
+          "explanation": "- **Dịch đề:** ** ** ** Theo bài đọc, điều gì có lẽ KHÔNG được tìm thấy ý nghĩa tên của trẻ em trên toàn thế giới?\n\nIn many European cultures, parents typically select names based on family connections, often honoring grandparents or ancestors. -> their ancestor's names được đề cập nên loại.\n\nIn some Asian countries, the naming process may involve the child's grandfather or a fortune-teller, who chooses a name believed to shape the child's character. -> their expected personality được đề cập nên loại.\n\nAfrican cultures also have unique naming traditions, such as in Ghana's Akan culture, where a child's name is determined by the day of their birth. -> their date of birth được đề cập nên loại.\n\nĐáp án không được đề cập là \"their place of birth\".",
+          "subject": "Tiếng Anh",
+          "topic": "Đọc hiểu",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q36_q40",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q36_q40",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 36-40\n\nRead the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.",
+          "groupRange": "36-40",
+          "sharedPassage": "When parents name their children, they often take into consideration their own preferences, family traditions, or beliefs. In many European cultures, parents typically select names based on family connections, often honoring grandparents or ancestors. For instance, in Italy, children are commonly named after their grandparents, starting with the father's parents and then the mother's. Similarly, in Eastern Europe, children may be named after their deceased relatives to protect them from harm.\nIn some Asian countries, the naming process may involve the child's grandfather or a fortune-teller, who chooses a name believed to shape the child's character. Names might be inspired by elements like fire, water, earth, wood, or metal, or they may convey qualities such as beauty, strength, or kindness.\nAfrican cultures also have unique naming traditions, such as in Ghana's Akan culture, where a child's name is determined by the day of their birth. Each day has specific names for boys and girls, reflecting characteristics associated with that day. For example, a boy born on Friday might be named Kofi, symbolizing a \"wanderer\" or \"explorer\" while a girl born on the same day could be named Afua, also representing a traveler.\nNo matter where a name originates, it holds significant meaning and reflects the child's cultural heritage. Whether chosen out of preference or dictated by tradition, a child's name is a cherished and respected gift.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q41",
+          "questionNumber": 41,
+          "text": "What is the main topic of paragraph 1?",
+          "options": [
+            {
+              "id": "opt-41-a",
+              "text": "The physical appearance and cuteness of sea otters"
+            },
+            {
+              "id": "opt-41-b",
+              "text": "The diet and hunting techniques of sea otters"
+            },
+            {
+              "id": "opt-41-c",
+              "text": "The history of commercial fishing in coastal ecosystems"
+            },
+            {
+              "id": "opt-41-d",
+              "text": "The ecological importance of sea otters"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-41-d",
+          "explanation": "Đáp án đúng là D\n\n- **• Dịch đề:** ** ** ** Đâu là chủ đề chính của đoạn 1?\n\nA. Ngoại hình và sự dễ thương của ráy cá biển\nB. Chế độ ăn uống và kỹ năng săn mồi của ráy cá biển\nC. Lịch sử đánh bắt thương mại trong các hệ sinh thái ven biển\nD. Tầm quan trọng sinh thái của ráy cá biển\n\n• Phân tích:\n- **Đoạn văn tập trung vào:** ** ** ** Vai trò của ráy cá biển trong việc bảo vệ rừng tảo bẹ (kelp forests). Việc chúng là keystone species (loài chủ chốt của hệ sinh thái) ảnh hưởng của chúng đến toàn bộ hệ sinh thái biển.",
+          "subject": "Tiếng Anh",
+          "topic": "Đọc hiểu",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q41_q45",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q41_q45",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 41-45",
+          "groupRange": "41-45",
+          "sharedPassage": "Sea otters: Back from the brink\nSea otters aren't just cute to look at, they also play a critical role in preserving the environment. By hunting invertebrates like clams and sea urchins, sea otters help preserve kelp forests, which in turn sequester carbon, protect coastlines and provide food and shelter for other marine life. Their hunting prowess makes sea otters a keystone species, meaning that other aspects of the ecosystem rely on their existence. Without the sea otters, many species sheltering in the kelp forests that they help protect would die. But the species has faced numerous threats, from hunting, commercial fishing and oil spills, and populations dropped to near extinction in 1911. Thanks to conservation initiatives, numbers have started to bounce back, with around 130,000 sea otters worldwide.\nConservation efforts include translocating otters from established areas to new locations to reintroduce them to their former habitat. In the 1980s, the US Fish & Wildlife Service (FWS) moved 140 otters from the central California coast to San Nicolas Island, 61 miles from the mainland, to increase the otter's range. There is now a small but stable population of the species in the area, according to FWS. Here, a seven-week-old sea otter pup and participant in the Sea Otter Rescue Program receives her first solid food at the Monterey Aquarium, California.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q42",
+          "questionNumber": 42,
+          "text": "According to the passage, what are some of the threats that sea otters have faced?",
+          "options": [
+            {
+              "id": "opt-42-a",
+              "text": "Predation by larger marine animals"
+            },
+            {
+              "id": "opt-42-b",
+              "text": "Lack of food resources"
+            },
+            {
+              "id": "opt-42-c",
+              "text": "Hunting, commercial fishing, and oil spills"
+            },
+            {
+              "id": "opt-42-d",
+              "text": "Competition with other marine species"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-42-c",
+          "explanation": "Đáp án đúng là C\n\n- **• Dịch đề:** ** ** ** Theo đoạn văn, ráy cá biển đã phải đối mặt với những mối đe dọa nào?\n\nA. Bị săn mồi bởi các loài động vật biển lớn hơn\nB. Thiếu nguồn thức ăn\nC. Săn bắt, đánh bắt thương mại và tràn dầu\nD. Cạnh tranh với các loài sinh vật biển khác\n\n• Thông tin:\n\"But the species has faced numerous threats, from hunting, commercial fishing and oil spills,...\"\n(Nhưng loài này đã phải đối mặt với nhiều mối đe dọa, từ săn bắt, đánh bắt thương mại cho đến tràn dầu, ...)",
+          "subject": "Tiếng Anh",
+          "topic": "Đọc hiểu",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q41_q45",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q41_q45",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 41-45",
+          "groupRange": "41-45",
+          "sharedPassage": "Sea otters: Back from the brink\nSea otters aren't just cute to look at, they also play a critical role in preserving the environment. By hunting invertebrates like clams and sea urchins, sea otters help preserve kelp forests, which in turn sequester carbon, protect coastlines and provide food and shelter for other marine life. Their hunting prowess makes sea otters a keystone species, meaning that other aspects of the ecosystem rely on their existence. Without the sea otters, many species sheltering in the kelp forests that they help protect would die. But the species has faced numerous threats, from hunting, commercial fishing and oil spills, and populations dropped to near extinction in 1911. Thanks to conservation initiatives, numbers have started to bounce back, with around 130,000 sea otters worldwide.\nConservation efforts include translocating otters from established areas to new locations to reintroduce them to their former habitat. In the 1980s, the US Fish & Wildlife Service (FWS) moved 140 otters from the central California coast to San Nicolas Island, 61 miles from the mainland, to increase the otter's range. There is now a small but stable population of the species in the area, according to FWS. Here, a seven-week-old sea otter pup and participant in the Sea Otter Rescue Program receives her first solid food at the Monterey Aquarium, California.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q43",
+          "questionNumber": 43,
+          "text": "Which statement is NOT true according to the passage?",
+          "options": [
+            {
+              "id": "opt-43-a",
+              "text": "Sea otters contribute to the protection of kelp forests by preying on invertebrates such as clams and sea urchins."
+            },
+            {
+              "id": "opt-43-b",
+              "text": "To expand the habitat range of sea otters, the US Fish & Wildlife Service relocated 140 otters to San Nicolas Island."
+            },
+            {
+              "id": "opt-43-c",
+              "text": "The number of sea otters was at its peak in 1911."
+            },
+            {
+              "id": "opt-43-d",
+              "text": "Conservation efforts have led to the recovery of the sea otter population, which now stands at approximately 130,000 individuals worldwide."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-43-c",
+          "explanation": "Đáp án đúng là C\n\n- **• Dịch đề:** ** ** ** Phát biểu nào dưới đây KHÔNG đúng theo nội dung của đoạn văn?\n\nA. Ráy cá biển góp phần bảo vệ rừng tảo bẹ bằng cách săn các loài động vật không xương sống như sò và nhím biển.\nB. Để mở rộng phạm vi sinh sống của ráy cá biển, cơ quan Cá và Động vật hoang dã Hoa Kỳ (US Fish & Wildlife Service) đã dời 140 con ráy cá đến đảo San Nicolas.\nC. Số lượng ráy cá biển đạt mức cao nhất vào năm 1911.\nD. Các nỗ lực bảo tồn đã giúp quần thể ráy cá biển phục hồi, hiện nay vào khoảng 130.000 cá thể trên toàn thế giới.\n\n•\n\n**Giải thích:**\n- **C sai do thông tin trong bài:** ** ** ** \"...and populations dropped to near extinction in 1911.\" (... và quần thể của chúng đã suy giảm suýt gần như tuyệt chủng vào năm 1911).",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q41_q45",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q41_q45",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 41-45",
+          "groupRange": "41-45",
+          "sharedPassage": "Sea otters: Back from the brink\nSea otters aren't just cute to look at, they also play a critical role in preserving the environment. By hunting invertebrates like clams and sea urchins, sea otters help preserve kelp forests, which in turn sequester carbon, protect coastlines and provide food and shelter for other marine life. Their hunting prowess makes sea otters a keystone species, meaning that other aspects of the ecosystem rely on their existence. Without the sea otters, many species sheltering in the kelp forests that they help protect would die. But the species has faced numerous threats, from hunting, commercial fishing and oil spills, and populations dropped to near extinction in 1911. Thanks to conservation initiatives, numbers have started to bounce back, with around 130,000 sea otters worldwide.\nConservation efforts include translocating otters from established areas to new locations to reintroduce them to their former habitat. In the 1980s, the US Fish & Wildlife Service (FWS) moved 140 otters from the central California coast to San Nicolas Island, 61 miles from the mainland, to increase the otter's range. There is now a small but stable population of the species in the area, according to FWS. Here, a seven-week-old sea otter pup and participant in the Sea Otter Rescue Program receives her first solid food at the Monterey Aquarium, California.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q44",
+          "questionNumber": 44,
+          "text": "The word \"they\" in paragraph 1 refers to ________.",
+          "options": [
+            {
+              "id": "opt-44-a",
+              "text": "sea otters"
+            },
+            {
+              "id": "opt-44-b",
+              "text": "species"
+            },
+            {
+              "id": "opt-44-c",
+              "text": "shelter"
+            },
+            {
+              "id": "opt-44-d",
+              "text": "forests"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-44-a",
+          "explanation": "Đáp án đúng là A\n\n- **• Dịch đề:** ** ** ** Từ \"they\" trong đoạn 1 dùng để chỉ đối tượng nào?\n- **A.\n- **sea otters:** ** ** ** ráy cá biển\n- **B.\n- **species:** ** ** ** loài\n- **C.\n- **shelter:** ** ** ** nơi trú ẩn\n- **D.\n- **forests:** ** ** ** rừng\n\n• Thông tin:\n\"Without the sea otters, many species sheltering in the kelp forests that they help protect would die.\"\nNếu không có ráy cá biển, nhiều loài sinh vật đang trú ẩn trong các rừng tảo bẹ mà chúng giúp bảo vệ sẽ bị chết.\nChúng ở đây chính là sea otters.",
+          "subject": "Tiếng Anh",
+          "topic": "Đọc hiểu",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q41_q45",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q41_q45",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 41-45",
+          "groupRange": "41-45",
+          "sharedPassage": "Sea otters: Back from the brink\nSea otters aren't just cute to look at, they also play a critical role in preserving the environment. By hunting invertebrates like clams and sea urchins, sea otters help preserve kelp forests, which in turn sequester carbon, protect coastlines and provide food and shelter for other marine life. Their hunting prowess makes sea otters a keystone species, meaning that other aspects of the ecosystem rely on their existence. Without the sea otters, many species sheltering in the kelp forests that they help protect would die. But the species has faced numerous threats, from hunting, commercial fishing and oil spills, and populations dropped to near extinction in 1911. Thanks to conservation initiatives, numbers have started to bounce back, with around 130,000 sea otters worldwide.\nConservation efforts include translocating otters from established areas to new locations to reintroduce them to their former habitat. In the 1980s, the US Fish & Wildlife Service (FWS) moved 140 otters from the central California coast to San Nicolas Island, 61 miles from the mainland, to increase the otter's range. There is now a small but stable population of the species in the area, according to FWS. Here, a seven-week-old sea otter pup and participant in the Sea Otter Rescue Program receives her first solid food at the Monterey Aquarium, California.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q45",
+          "questionNumber": 45,
+          "text": "Which of the following would the author most likely support?",
+          "options": [
+            {
+              "id": "opt-45-a",
+              "text": "Expanding conservation programs to protect and restore sea otter populations."
+            },
+            {
+              "id": "opt-45-b",
+              "text": "Allowing commercial fishing to expand freely in kelp forest areas."
+            },
+            {
+              "id": "opt-45-c",
+              "text": "Ending translocation programs because they interfere with natural ecosystems."
+            },
+            {
+              "id": "opt-45-d",
+              "text": "Reducing protection laws for sea otters since their population has recovered."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-45-a",
+          "explanation": "Đáp án đúng là A\n\n- **• Dịch đề:** ** ** ** Tác giả có thể sẽ ủng hộ điều nào sau đây?\n\nA. Mở rộng các chương trình bảo tồn để bảo vệ và phục hồi quần thể ráy cá biển.\nB. Cho phép hoạt động đánh bắt thương mại mở rộng tự do trong các khu rừng tảo bẹ.\nC. Chấm dứt các chương trình di dời (tái thả) vì chúng can thiệp vào hệ sinh thái tự nhiên.\nD. Giảm các luật bảo vệ ráy cá biển vì số lượng của chúng đã phục hồi.\n\n• Phân tích:\nBài văn nhấn mạnh tầm quan trọng sinh thái của ráy cá biển, vai trò của chúng như một loài then chốt, những mối đe dọa mà chúng từng đối mặt, và sự thành công của các nỗ lực bảo tồn nhu chương trình di dời và cứu hộ. Vì vậy, tác giả gia chắc chắn sẽ ủng hộ việc mở rộng các chương trình bảo tồn để tiếp tục bảo vệ và phục hồi quần thể ráy cá biển.",
+          "subject": "Tiếng Anh",
+          "topic": "Đọc hiểu",
+          "imageUrl": null,
+          "contextId": "ctx-tieng-anh-01-grp_De_0001_q41_q45",
+          "groupId": "grp_tieng-anh-01_grp_De_0001_q41_q45",
+          "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 41-45",
+          "groupRange": "41-45",
+          "sharedPassage": "Sea otters: Back from the brink\nSea otters aren't just cute to look at, they also play a critical role in preserving the environment. By hunting invertebrates like clams and sea urchins, sea otters help preserve kelp forests, which in turn sequester carbon, protect coastlines and provide food and shelter for other marine life. Their hunting prowess makes sea otters a keystone species, meaning that other aspects of the ecosystem rely on their existence. Without the sea otters, many species sheltering in the kelp forests that they help protect would die. But the species has faced numerous threats, from hunting, commercial fishing and oil spills, and populations dropped to near extinction in 1911. Thanks to conservation initiatives, numbers have started to bounce back, with around 130,000 sea otters worldwide.\nConservation efforts include translocating otters from established areas to new locations to reintroduce them to their former habitat. In the 1980s, the US Fish & Wildlife Service (FWS) moved 140 otters from the central California coast to San Nicolas Island, 61 miles from the mainland, to increase the otter's range. There is now a small but stable population of the species in the area, according to FWS. Here, a seven-week-old sea otter pup and participant in the Sea Otter Rescue Program receives her first solid food at the Monterey Aquarium, California.",
+          "isGroup": true
+        },
+        {
+          "id": "tieng-anh-01-q46",
+          "questionNumber": 46,
+          "text": "Which of the following situations best exemplifies being \"reimbursed\" where someone is paid back what they have spent or lost?",
+          "options": [
+            {
+              "id": "opt-46-a",
+              "text": "Alex is upgraded to a better seat after his original reservation was overbooked."
+            },
+            {
+              "id": "opt-46-b",
+              "text": "Alex's travel expenses are covered by the company after he submits the receipts."
+            },
+            {
+              "id": "opt-46-c",
+              "text": "Alex receives his money back for a movie ticket he bought but didn't use."
+            },
+            {
+              "id": "opt-46-d",
+              "text": "Alex is given a voucher for future purchases after returning a defective product."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-46-b",
+          "explanation": "Tình huống nào sau đây thể hiện rõ nhất việc “reimbursed,” tức là khi ai đó được hoàn trả lại số tiền họ đã chi tiêu hoặc mất đi?\n\nA. Alex được nâng cấp lên chỗ ngồi tốt hơn sau khi đặt chỗ ban đầu bị hết chỗ.\nB. Công ty chi trả chi phí đi lại cho Alex sau khi anh nộp hóa đơn.\nC. Alex nhận lại tiền cho vé xem phim mà anh đã mua nhưng không sử dụng.\nD. Alex được tặng phiếu mua hàng cho lần mua sau khi trả lại sản phẩm bị lỗi.\n\n‘reimbursed’ mang nghĩa trả lại tiền cho người đã chi cho bạn hoặc đã mất tiền vì bạn. Do vậy, B là đáp án phù hợp nhất vì Alex tự bỏ tiền túi ra trong chuyến công tác, nên giờ công ty trả lại cho anh ấy số tiền đó.\n→ Chọn đáp án B",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q47",
+          "questionNumber": 47,
+          "text": "You notice that every time you leave your kitchen lights on at night, you find more bugs around the kitchen in the morning. What is the most logical conclusion based on this observation?",
+          "options": [
+            {
+              "id": "opt-47-a",
+              "text": "The bugs are attracted to the food in the kitchen."
+            },
+            {
+              "id": "opt-47-b",
+              "text": "The light attracts the bugs to the kitchen."
+            },
+            {
+              "id": "opt-47-c",
+              "text": "The bugs only come out at night."
+            },
+            {
+              "id": "opt-47-d",
+              "text": "The bugs live inside the kitchen during the day."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-47-b",
+          "explanation": "Đáp án đúng là B\n\n- **Dịch để bài:** ** ** ** Bạn nhận thấy rằng mỗi khi bạn để đèn nhà bếp bật vào ban đêm, thì vào buổi sáng bạn thấy có nhiều côn trùng hơn trong bếp. Kết luận hợp lý nhất dựa trên quan sát này là gì?\n\nA. Côn trùng bị thu hút bởi thức ăn trong bếp.\nB. Ánh sáng thu hút côn trùng vào bếp.\nC. Côn trùng chỉ xuất hiện vào ban đêm.\nD. Côn trùng sống trong bếp vào ban ngày.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q48",
+          "questionNumber": 48,
+          "text": "In a group assignment, you discover that one of your teammates has copied parts of a published article without crediting the source. The group is about to submit the final version, and there's limited time left. What is the most ethical way to respond to this situation?",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "Quietly fix the issue yourself so the group doesn't get into trouble."
+            },
+            {
+              "id": "opt-48-b",
+              "text": "Ignore the problem and submit the assignment as planned."
+            },
+            {
+              "id": "opt-48-c",
+              "text": "Inform the teacher right away without speaking to your teammate."
+            },
+            {
+              "id": "opt-48-d",
+              "text": "Speak to your teammate about the issue and suggest revising the section."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-48-d",
+          "explanation": "Trong một bài tập nhóm, bạn phát hiện ra một trong những người đồng đội của mình đã sao chép các phần của một bài báo đã xuất bản mà không trích dẫn nguồn. Nhóm chuẩn bị nộp bản cuối cùng và thời gian còn lại rất ít. Cách ứng xử nào là đạo đức nhất trong tình huống này?\n\nA. Âm thầm tự sửa lỗi để nhóm không gặp rắc rối.\nB. Lờ vấn đề đi và nộp bài tập theo kế hoạch.\nC. Báo ngay cho giáo viên mà không nói chuyện với người đồng đội đó.\nD. Nói chuyện với người đồng đội về vấn đề này và đề nghị chỉnh sửa lại phần đó.\n\nPhân tích các\n\n**đáp án:**\nTrong môi trường học thuật, việc sao chép không trích dẫn nguồn (plagiarism) là một vi phạm nghiêm trọng. Cách giải quyết cần đảm bảo tính trung thực nhưng cũng cần giữ vững tinh thần đồng đội.\n\n- **A:** ** ** ** Sai. Mặc dù giúp nhóm tránh rắc rối, nhưng hành động này không giúp người đồng đội nhận ra sai lầm và có thể khiến bạn phải gánh vác trách nhiệm quá mức một mình một cách không công bằng.\n- **B:** ** ** ** Sai. Đây là hành vi đồng lõa với sự thiếu trung thực. Nếu bị giáo viên phát hiện, cả nhóm sẽ phải chịu kỷ luật nặng nề.\n- **C:** ** ** ** Sai. Việc \"mách\" giáo viên ngay lập tức mà chưa thảo luận nội bộ là hành động phá vỡ lòng tin trong nhóm. Đây nên là bước cuối cùng nếu người đồng đội kia từ chối sửa đổi.\n- **D:** ** ** ** Đúng. Đây là cách giải quyết chuyên nghiệp và đạo đức nhất. Nó cho người đồng đội cơ hội để sửa sai và học hỏi, đồng thời bảo vệ uy tín và điểm số của cả nhóm một cách minh bạch. Dù thời gian gấp rút, việc sửa lỗi trích dẫn quan trọng hơn là nộp một bài viết vi phạm bản quyền.\n\n- **Đáp án chính xác là:** ** ** ** D",
+          "subject": "Tiếng Anh",
+          "topic": "Giao tiếp & Tình huống",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q49",
+          "questionNumber": 49,
+          "text": "Find the least positive integer which, when divided by 35, 45, and 55, leaves remainders of 30, 40, and 50, respectively.",
+          "options": [
+            {
+              "id": "opt-49-a",
+              "text": "3460"
+            },
+            {
+              "id": "opt-49-b",
+              "text": "3465"
+            },
+            {
+              "id": "opt-49-c",
+              "text": "3462"
+            },
+            {
+              "id": "opt-49-d",
+              "text": "3464"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-49-a",
+          "explanation": "Để giải bài toán này, chúng ta cần tìm mối liên hệ giữa số chia và số dư.\n\n1. Nhận xét quan trọng:\n- **Khi chia cho 35 dư 30:** ** ** ** Thiếu 35 - 30 = 5 đơn vị nữa là chia hết cho 35.\n- **Khi chia cho 45 dư 40:** ** ** ** Thiếu 45 - 40 = 5 đơn vị nữa là chia hết cho 45.\n- **Khi chia cho 55 dư 50:** ** ** ** Thiếu 55 - 50 = 5 đơn vị nữa là chia hết cho 55.\n\n2. Tìm Bội chung nhỏ nhất (BCNN):\nSố nhỏ nhất (n + 5) chính là BCNN(35, 45, 55).\nTa phân tích các số ra thừa số nguyên tố:\n35 = 5 x 7\n45 = 3^2 x 5\n55 = 5 x 11\n\nBCNN(35, 45, 55) = 3^2 x 5 x 7 x 11\nBCNN = 9 x 5 x 7 x 11\n\n3. Tìm số n:\nn + 5 = 3465\nn = 3465 - 5 = 3460\n\n**Đáp án:** 3460",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        },
+        {
+          "id": "tieng-anh-01-q50",
+          "questionNumber": 50,
+          "text": "You are a university student living alone. You have a final exam at 9:00 AM that determines 40% of your grade. At 7:30 AM, you wake up feeling feverish and weak. Your roommate texts that they locked themselves out of the apartment and need you to let them in-they are 20 minutes away. Your laptop (with all your notes) just showed a low-battery warning, and you can't find the charger. You have a mild but persistent cough. What is your best course of action?",
+          "options": [
+            {
+              "id": "opt-50-a",
+              "text": "Let your roommate in first, then search for the charger while making coffee, and head to the exam hoping the fever doesn't get worse."
+            },
+            {
+              "id": "opt-50-b",
+              "text": "Email your professor immediately explaining you're sick, skip the exam to rest, and ask your roommate to pick up a charger on their way in."
+            },
+            {
+              "id": "opt-50-c",
+              "text": "Take fever-reducing medication, leave the apartment door unlocked for your roommate, borrow a friend's charger on campus, and go to the exam wearing a mask."
+            },
+            {
+              "id": "opt-50-d",
+              "text": "Call campus security to let your roommate in, skip the exam to go to the health clinic, and request a makeup exam later."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-50-c",
+          "explanation": "Đáp án C là tốt nhất vì:\n- Giữ được việc chính (thi 40% điểm) - uống thuốc hạ sốt, đeo khẩu trang để vẫn đi thi được.\n- Xử lý nhanh bạn cùng phòng - mở cửa sẵn, không mất 20 phút chờ.\n- Xử lý hết pin laptop - mượn sạc trên trường, không mất thời gian tìm trong nhà.\n\nLoại trừ:\nCác đáp án khác sai vì:\n- **A:** ** ** ** Mất 20 phút chờ -> dễ trễ thi, không hạ sốt.\n- **B:** ** ** ** Bỏ thi vì sốt nhẹ là quá sớm, rủi ro mất điểm cao.\n- **D:** ** ** ** Làm phiền an ninh trường, bỏ thi không cần thiết.",
+          "subject": "Tiếng Anh",
+          "topic": "Ngữ pháp",
+          "imageUrl": null,
+          "isGroup": false
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx-tieng-anh-01-grp_De_0001_q31_q35",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 31-35**\n\nSustainable living is essential for ensuring a healthier planet for children today and for future (31) _______. By adopting eco-friendly practices, individuals can significantly contribute to reducing poverty, combating climate change, and promoting fair wages. Each decision we make whether it involves transportation, shopping, or consumption presents an opportunity to make positive environmental choices.\n(32) _______ emerged in the 1990s as a response to economic practices that overlooked the needs of future communities. Initially, the Millennium Development Goals (MDGs) aimed to improve child survival and education but often left vulnerable groups behind. In 2015, these goals were replaced by the Sustainable Development Goals (SDGs), which tackle critical issues such as extreme poverty and climate change.\nIt's essential (33) _______ to protect the environment. One of the first steps is educating oneself about environmental issues, which fosters a deeper understanding of how individual actions impact the planet. This awareness encourages advocacy for sustainable practices within communities and beyond. Another vital aspect is limiting waste; by reducing single-use plastics and opting (34) _______ reusable alternatives, individuals can significantly decrease their environmental footprint. Furthermore, conserving resources is crucial; simple changes like using water and energy more efficiently not only help the environment but also lead to cost savings. Additionally, choosing eco-friendly products helps avoid toxic chemicals that can harm both personal health and the ecosystem.\nBy (35) _______ these interconnected changes, we can collectively create a sustainable world where all children can thrive, ensuring that future children inherit a planet capable of supporting their needs."
+        },
+        {
+          "id": "ctx-tieng-anh-01-grp_De_0001_q36_q40",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 36-40\n\nRead the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.**\n\nWhen parents name their children, they often take into consideration their own preferences, family traditions, or beliefs. In many European cultures, parents typically select names based on family connections, often honoring grandparents or ancestors. For instance, in Italy, children are commonly named after their grandparents, starting with the father's parents and then the mother's. Similarly, in Eastern Europe, children may be named after their deceased relatives to protect them from harm.\nIn some Asian countries, the naming process may involve the child's grandfather or a fortune-teller, who chooses a name believed to shape the child's character. Names might be inspired by elements like fire, water, earth, wood, or metal, or they may convey qualities such as beauty, strength, or kindness.\nAfrican cultures also have unique naming traditions, such as in Ghana's Akan culture, where a child's name is determined by the day of their birth. Each day has specific names for boys and girls, reflecting characteristics associated with that day. For example, a boy born on Friday might be named Kofi, symbolizing a \"wanderer\" or \"explorer\" while a girl born on the same day could be named Afua, also representing a traveler.\nNo matter where a name originates, it holds significant meaning and reflects the child's cultural heritage. Whether chosen out of preference or dictated by tradition, a child's name is a cherished and respected gift."
+        },
+        {
+          "id": "ctx-tieng-anh-01-grp_De_0001_q41_q45",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 41-45**\n\nSea otters: Back from the brink\nSea otters aren't just cute to look at, they also play a critical role in preserving the environment. By hunting invertebrates like clams and sea urchins, sea otters help preserve kelp forests, which in turn sequester carbon, protect coastlines and provide food and shelter for other marine life. Their hunting prowess makes sea otters a keystone species, meaning that other aspects of the ecosystem rely on their existence. Without the sea otters, many species sheltering in the kelp forests that they help protect would die. But the species has faced numerous threats, from hunting, commercial fishing and oil spills, and populations dropped to near extinction in 1911. Thanks to conservation initiatives, numbers have started to bounce back, with around 130,000 sea otters worldwide.\nConservation efforts include translocating otters from established areas to new locations to reintroduce them to their former habitat. In the 1980s, the US Fish & Wildlife Service (FWS) moved 140 otters from the central California coast to San Nicolas Island, 61 miles from the mainland, to increase the otter's range. There is now a small but stable population of the species in the area, according to FWS. Here, a seven-week-old sea otter pup and participant in the Sea Otter Rescue Program receives her first solid food at the Monterey Aquarium, California."
         }
       ]
     }
