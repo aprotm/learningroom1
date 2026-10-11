@@ -82,49 +82,87 @@ export default function AdminImportPage() {
   // Edit Question Modal state
   const [editingQuestion, setEditingQuestion] = useState<ExtendedImportQuestion | null>(null);
 
-  // Normalizer: Converts raw AI OCR questions into standard web Question objects
+  // Helper to resolve image path from extractor JSON
+  const resolveImportImagePath = (imgPath?: string, currentExamId?: string): string | undefined => {
+    if (!imgPath || typeof imgPath !== "string") return undefined;
+    const trimmed = imgPath.trim();
+    if (!trimmed) return undefined;
+    if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("data:") || trimmed.startsWith("/")) {
+      return trimmed;
+    }
+    if (trimmed.startsWith("Images/")) {
+      return `/${trimmed}`;
+    }
+    // Bare filename like "page_0005_BEMPK0003_fig_1.png" -> "/Images/page_0005_BEMPK0003_fig_1.png"
+    return `/Images/${trimmed}`;
+  };
+
+  // Normalizer: Converts raw AI OCR / QII Extractor questions into standard web Question objects
   const normalizeOcrQuestion = (
     raw: any,
     index: number,
     currentExamId: string,
     contextLookup?: Map<string, string>
   ): ExtendedImportQuestion => {
-    const isFillInTheBlank = !raw.options || !Array.isArray(raw.options) || raw.options.length === 0;
+    const rawType = String(raw.type || "").toLowerCase();
+    const isFillInTheBlank =
+      rawType.includes("điền") ||
+      rawType === "fill-in-the-blank" ||
+      rawType === "short_answer" ||
+      !raw.options ||
+      !Array.isArray(raw.options) ||
+      raw.options.length === 0;
 
     const options = isFillInTheBlank
       ? undefined
       : raw.options.map((opt: any, oIdx: number) => {
-          const key = opt.key || opt.id || String.fromCharCode(65 + oIdx);
-          let optImg = opt.imageUrl || opt.image || undefined;
-          if (optImg && optImg.includes("Images/") && !optImg.startsWith("/exams/")) {
-            optImg = optImg.replace(/^Images\//, `/exams/${currentExamId}/Images/`);
-          }
+          const key = opt.key || opt.label || opt.id || String.fromCharCode(65 + oIdx);
+          const optImg = resolveImportImagePath(opt.imageUrl || opt.image, currentExamId);
           return {
-            id: `opt-${key.trim()}`,
+            id: `opt-${String(key).replace(/^opt-/i, "").trim()}`,
             text: opt.text || opt.content || "",
             imageUrl: optImg,
           };
         });
 
     let rawCorrect = raw.correct_option || raw.correctAnswerId || raw.answer || "";
-    let correctAnswerId = rawCorrect;
-    if (!isFillInTheBlank && rawCorrect && !rawCorrect.startsWith("opt-")) {
-      correctAnswerId = `opt-${rawCorrect.trim()}`;
+    let correctAnswerId = String(rawCorrect).trim();
+    if (!isFillInTheBlank && correctAnswerId && !correctAnswerId.startsWith("opt-")) {
+      correctAnswerId = `opt-${correctAnswerId}`;
     }
 
-    // Replace relative Images/ path with public /exams/{examId}/Images/
-    let content = raw.content || raw.text || "";
-    if (content.includes("Images/")) {
-      content = content.replace(/\]\(Images\//g, `](/exams/${currentExamId}/Images/`);
+    // Support "question" (QII Extractor), "content", and "text"
+    let content = raw.question || raw.content || raw.text || "";
+    if (content.includes("](Images/")) {
+      content = content.replace(/\]\(Images\//g, `](/Images/`);
     }
 
-    let explanation = raw.explanation || "";
-    if (explanation.includes("Images/")) {
-      explanation = explanation.replace(/\]\(Images\//g, `](/exams/${currentExamId}/Images/`);
+    // Support "solution" (QII Extractor) and "explanation"
+    let explanation = raw.solution || raw.explanation || "";
+    if (explanation.includes("](Images/")) {
+      explanation = explanation.replace(/\]\(Images\//g, `](/Images/`);
     }
 
-    const hasImageMention = content.includes("Images/") || content.includes("Hình minh họa") || content.includes("hình vẽ");
-    const needsImage = raw.needs_manual_image ?? (hasImageMention && !raw.imageUrl && !content.includes("/exams/"));
+    // Resolve stem image (_images[0] or imageUrl) and solution image (_solution_images[0] or keyImageUrl)
+    const rawStemImage =
+      raw.imageUrl ||
+      (Array.isArray(raw._images) && raw._images.length > 0 ? raw._images[0] : undefined);
+    const rawSolutionImage =
+      raw.keyImageUrl ||
+      (Array.isArray(raw._solution_images) && raw._solution_images.length > 0
+        ? raw._solution_images[0]
+        : undefined);
+
+    const resolvedImageUrl = resolveImportImagePath(rawStemImage, currentExamId);
+    const resolvedKeyImageUrl = resolveImportImagePath(rawSolutionImage, currentExamId);
+
+    const hasImageMention =
+      content.includes("hình vẽ bên") ||
+      content.includes("như hình vẽ") ||
+      content.includes("đồ thị như hình");
+    const needsImage =
+      raw.needs_manual_image ??
+      (hasImageMention && !resolvedImageUrl && !content.includes("!["));
 
     const rawGroupId = raw.groupId || raw.group_id || undefined;
     const groupInstruction = raw.groupInstruction || raw.group_instruction || undefined;
@@ -139,8 +177,8 @@ export default function AdminImportPage() {
       (raw.contextId && contextLookup ? contextLookup.get(raw.contextId) : undefined) ||
       undefined;
 
-    if (sharedPassage && sharedPassage.includes("Images/")) {
-      sharedPassage = sharedPassage.replace(/\]\(Images\//g, `](/exams/${currentExamId}/Images/`);
+    if (sharedPassage && sharedPassage.includes("](Images/")) {
+      sharedPassage = sharedPassage.replace(/\]\(Images\//g, `](/Images/`);
     }
 
     // Tự động gán groupId nếu có contextId hoặc có sharedPassage
@@ -150,7 +188,7 @@ export default function AdminImportPage() {
     }
 
     return {
-      id: raw.id ? `q-${raw.id}` : `q-${raw.number || index + 1}`,
+      id: raw.id ? String(raw.id) : `q-${raw.number || index + 1}`,
       questionNumber: raw.number || raw.questionNumber || index + 1,
       text: content,
       options,
@@ -158,7 +196,8 @@ export default function AdminImportPage() {
       correctAnswerId,
       explanation,
       needs_manual_image: Boolean(needsImage),
-      imageUrl: raw.imageUrl || undefined,
+      imageUrl: resolvedImageUrl,
+      keyImageUrl: resolvedKeyImageUrl,
       contextId: raw.contextId || (groupId ? `ctx-${groupId}` : undefined),
       groupId,
       groupInstruction,
@@ -518,6 +557,7 @@ export default function AdminImportPage() {
             correctAnswerId: q.correctAnswerId,
             explanation: q.explanation,
             imageUrl: q.imageUrl,
+            keyImageUrl: q.keyImageUrl,
             contextId: q.groupId ? `ctx-${q.groupId}` : (q.contextId || undefined),
             subject: q.subject,
           })),
@@ -573,6 +613,7 @@ export default function AdminImportPage() {
         correctAnswerId: q.correctAnswerId || "",
         explanation: q.explanation,
         imageUrl: q.imageUrl,
+        keyImageUrl: q.keyImageUrl,
         groupId: q.groupId,
         groupInstruction: q.groupInstruction,
         groupRange: q.groupRange,
@@ -1123,15 +1164,39 @@ export default function AdminImportPage() {
                     </div>
                   )}
 
-                  {/* Lời giải chi tiết */}
-                  {singleQ.explanation && (
-                    <div className="p-4 bg-blue-50/60 border border-blue-100 rounded-2xl text-xs sm:text-sm font-sans">
-                      <span className="font-extrabold text-blue-700 block mb-1">💡 Lời giải chi tiết:</span>
-                      <div className="prose prose-slate prose-xs sm:prose-sm max-w-none text-slate-700 leading-relaxed font-sans">
-                        <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                          {singleQ.explanation}
-                        </ReactMarkdown>
-                      </div>
+                  {/* Đáp án câu điền khuyết */}
+                  {singleQ.type === "fill-in-the-blank" && singleQ.correctAnswerId && (
+                    <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 font-bold">
+                      <Check className="w-4 h-4 text-emerald-600" />
+                      <span>Đáp số điền khuyết:</span>
+                      <span className="px-2 py-0.5 rounded bg-white border border-emerald-300 font-mono text-emerald-800">
+                        {singleQ.correctAnswerId}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Lời giải chi tiết + Ảnh lời giải (_solution_images) */}
+                  {(singleQ.explanation || singleQ.keyImageUrl) && (
+                    <div className="p-4 bg-blue-50/60 border border-blue-100 rounded-2xl text-xs sm:text-sm font-sans space-y-2.5">
+                      <span className="font-extrabold text-blue-700 block">💡 Lời giải chi tiết:</span>
+                      {singleQ.explanation && (
+                        <div className="prose prose-slate prose-xs sm:prose-sm max-w-none text-slate-700 leading-relaxed font-sans">
+                          <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
+                            {singleQ.explanation}
+                          </ReactMarkdown>
+                        </div>
+                      )}
+                      {singleQ.keyImageUrl && (
+                        <div className="pt-1">
+                          <span className="text-[11px] font-bold text-slate-500 block mb-1">Hình vẽ lời giải (_solution_images):</span>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={singleQ.keyImageUrl}
+                            alt="Hình lời giải"
+                            className="max-h-56 w-auto rounded-lg border border-blue-200 bg-white p-1.5 object-contain"
+                          />
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
