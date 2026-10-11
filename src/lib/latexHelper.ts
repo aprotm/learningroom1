@@ -3,25 +3,51 @@ export { compileMathInText, compileRawMathToLatex };
 
 export function autoWrapBareLatex(str: string): string {
   if (!str || typeof str !== "string") return str;
-  const parts = str.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
+  const parts = str.split(/(\$\$[\s\S]*?\$\$|\$[^$]+\$)/g);
 
   for (let i = 0; i < parts.length; i += 2) {
     let segment = parts[i];
     if (!segment) continue;
 
+    // 1. Gom trọn khối \left ... \right (kèm tên điểm/hàm/vectơ đứng trước nếu có) vào chung 1 cặp placeholder
+    const leftRightBlocks: string[] = [];
+    segment = segment.replace(
+      /((?:\\(?:vec|overrightarrow|overline|hat|tilde)\{[^{}]+\}|\\(?:cos|sin|tan|cot|log|ln)|[A-Za-z0-9_]+)?\\left\s*(?:[\(\[\{|.]|\\\{)[\s\S]*?\\right\s*(?:[\)\]\}|.]|\\\}))/g,
+      (match) => {
+        const idx = leftRightBlocks.length;
+        leftRightBlocks.push(`$${match}$`);
+        return `\uE010${idx}\uE011`;
+      }
+    );
+
+    // 2. Bọc các lệnh LaTeX đơn lẻ còn lại
     segment = segment.replace(
       /(\\([a-zA-Z]+)(?:\{[^}]*\}|\[[^\]]*\])*(?:_\{?[^}\s\\]+\}?)?(?:\^\{?[^}\s\\]+\}?)?)/g,
       (match, expr, cmd) => {
         if (
-          ["begin", "end", "newline", "indent", "vspace", "hspace", "Images", "href"].includes(
-            cmd
-          )
+          [
+            "begin",
+            "end",
+            "left",
+            "right",
+            "newline",
+            "indent",
+            "vspace",
+            "hspace",
+            "Images",
+            "href",
+            "text",
+          ].includes(cmd)
         ) {
           return match;
         }
         return `$${expr}$`;
       }
     );
+
+    // 3. Khôi phục khối \left ... \right
+    segment = segment.replace(/\uE010(\d+)\uE011/g, (_m, idx) => leftRightBlocks[Number(idx)]);
+
     parts[i] = segment;
   }
 
@@ -199,6 +225,16 @@ export function preprocessLatex(content: string): string {
   if (!content) return "";
   let text = content;
 
+  // 0a. Khử lỗi double-escaped "\\n" thành xuống dòng thật "\n" (trừ các lệnh TeX hợp lệ bắt đầu bằng \n như \neq, \nu, \nabla, \notin...)
+  text = text.replace(
+    /\\n(?!(?:eq|e\b|u\b|abla|otin|ot\b|atural|eg\b|i\b|oindent|ewline|ewpage|mid|parallel|vdash|vDash|cong|sim|prec|succ|subset|supset|leq|geq|less|gtr|leftarrow|rightarrow|leftrightarrow|Leftarrow|Rightarrow|Leftrightarrow))/g,
+    "\n"
+  );
+
+  // 0b. Chuyển đổi chuẩn delimiter \[...\] -> $$...$$ và \(...\) -> $...$
+  text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_m, inner) => `\n$$\n${inner.trim()}\n$$\n`);
+  text = text.replace(/\\\(([\s\S]*?)\\\)/g, (_m, inner) => `$${inner.trim()}$`);
+
   // 1. Convert \begin{tabular} to \begin{array} and wrap in $$...$$
   // Strip inner $ delimiters and replace \textbf with \text for clean KaTeX rendering
   text = text.replace(
@@ -218,6 +254,31 @@ export function preprocessLatex(content: string): string {
 
   // 2. Chuẩn hóa ký tự xuống dòng
   text = text.replace(/\r\n/g, "\n");
+
+  // 2b. Xử lý môi trường \begin{cases} / \begin{bmatrix} / \begin{aligned} / \begin{matrix} TRƯỚC autoWrapBareLatex
+  // Hỗ trợ cả chuỗi hệ phương trình nối nhau bằng \Leftrightarrow hoặc \Rightarrow
+  {
+    const mathSplit = text.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
+    for (let i = 0; i < mathSplit.length; i++) {
+      if (i % 2 === 1) {
+        // Bên trong khối toán học đã có $...$ hoặc $$...$$: làm sạch dấu $ bị lọt vào bên trong \begin{cases}...\end{cases}
+        mathSplit[i] = mathSplit[i].replace(
+          /(\\begin\{(?:cases|bmatrix|aligned|matrix)\})([\s\S]*?)(\\end\{(?:cases|bmatrix|aligned|matrix)\})/g,
+          (_m, openTag, innerBody, closeTag) => `${openTag}${innerBody.replace(/\$/g, "")}${closeTag}`
+        );
+      } else if (mathSplit[i]) {
+        // Bên ngoài khối toán học: tự động gom chuỗi \begin{cases}...\end{cases} (kể cả nối qua \Leftrightarrow / \Rightarrow) vào $$...$$
+        mathSplit[i] = mathSplit[i].replace(
+          /((?:[a-zA-Z0-9_]+\s*=\s*)?\\begin\{(?:cases|bmatrix|aligned|matrix)\}[\s\S]*?\\end\{(?:cases|bmatrix|aligned|matrix)\}(?:\s*(?:\\Leftrightarrow|\\Rightarrow|\\Leftarrow|\\iff|<=>|=>)\s*\\begin\{(?:cases|bmatrix|aligned|matrix)\}[\s\S]*?\\end\{(?:cases|bmatrix|aligned|matrix)\})*(?:\s*\(\*\))?)/g,
+          (match) => {
+            const cleaned = match.replace(/\$/g, "").trim();
+            return `\n$$\n${cleaned}\n$$\n`;
+          }
+        );
+      }
+    }
+    text = mathSplit.join("");
+  }
 
   // 3. Auto-wrap bare LaTeX commands
   text = autoWrapBareLatex(text);
@@ -269,21 +330,6 @@ export function preprocessLatex(content: string): string {
         : `\\mathrm{${elem}}`;
     return `{\\substack{${a}\\\\${z}}}${cleanElem}`;
   });
-
-  // 6. Xử lý môi trường \begin{cases} / \begin{bmatrix}
-  text = text.replace(
-    /(\\begin\{(cases|bmatrix|aligned|matrix)\}[\s\S]*?\\end\{(cases|bmatrix|aligned|matrix)\})/g,
-    (match, envContent, _type1, _type2, offset) => {
-      const prefix = text.slice(0, offset);
-      const dollarCount = (prefix.match(/\$/g) || []).length;
-      const isInsideMath = dollarCount % 2 === 1;
-
-      if (isInsideMath) {
-        return match;
-      }
-      return `\n$$\n${envContent}\n$$\n`;
-    }
-  );
 
   // 7. Sửa các lỗi OCR LaTeX phổ biến
   text = text.replace(/\\(log|ln|sin|cos|tan|cot|lim|max|min)\s+_/g, "\\$1_");

@@ -28,6 +28,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { Exam, ExamCategory, Question, Context } from "@/types/exam";
 import { parseExamMarkdown } from "@/lib/markdownParser";
+import { preprocessLatex } from "@/lib/latexHelper";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
 import Link from "next/link";
 
@@ -120,7 +121,7 @@ export default function AdminImportPage() {
           const optImg = resolveImportImagePath(opt.imageUrl || opt.image, currentExamId);
           return {
             id: `opt-${String(key).replace(/^opt-/i, "").trim()}`,
-            text: opt.text || opt.content || "",
+            text: preprocessLatex(opt.text || opt.content || ""),
             imageUrl: optImg,
           };
         });
@@ -132,13 +133,13 @@ export default function AdminImportPage() {
     }
 
     // Support "question" (QII Extractor), "content", and "text"
-    let content = raw.question || raw.content || raw.text || "";
+    let content = preprocessLatex(raw.question || raw.content || raw.text || "");
     if (content.includes("](Images/")) {
       content = content.replace(/\]\(Images\//g, `](/Images/`);
     }
 
     // Support "solution" (QII Extractor) and "explanation"
-    let explanation = raw.solution || raw.explanation || "";
+    let explanation = preprocessLatex(raw.solution || raw.explanation || "");
     if (explanation.includes("](Images/")) {
       explanation = explanation.replace(/\]\(Images\//g, `](/Images/`);
     }
@@ -177,8 +178,11 @@ export default function AdminImportPage() {
       (raw.contextId && contextLookup ? contextLookup.get(raw.contextId) : undefined) ||
       undefined;
 
-    if (sharedPassage && sharedPassage.includes("](Images/")) {
-      sharedPassage = sharedPassage.replace(/\]\(Images\//g, `](/Images/`);
+    if (sharedPassage) {
+      sharedPassage = preprocessLatex(sharedPassage);
+      if (sharedPassage.includes("](Images/")) {
+        sharedPassage = sharedPassage.replace(/\]\(Images\//g, `](/Images/`);
+      }
     }
 
     // Tự động gán groupId nếu có contextId hoặc có sharedPassage
@@ -902,9 +906,9 @@ export default function AdminImportPage() {
                           <BookOpen className="w-4 h-4 text-purple-600" />
                           <span>{block.groupInstruction || "Dữ kiện / Bài đọc hiểu chung của chùm:"}</span>
                         </div>
-                        <div className="prose prose-purple prose-sm max-w-none text-slate-800 leading-relaxed font-sans font-normal">
+                        <div className="prose prose-purple prose-sm max-w-none text-slate-800 leading-relaxed font-sans font-normal whitespace-pre-line">
                           <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                            {block.sharedPassage}
+                            {preprocessLatex(block.sharedPassage)}
                           </ReactMarkdown>
                         </div>
                       </div>
@@ -956,9 +960,9 @@ export default function AdminImportPage() {
                             </div>
 
                             {/* Nội dung câu hỏi con */}
-                            <div className="prose prose-slate prose-sm max-w-none text-slate-900 font-medium leading-relaxed font-sans">
+                            <div className="prose prose-slate prose-sm max-w-none text-slate-900 font-medium leading-relaxed font-sans whitespace-pre-line">
                               <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                {q.text || "*(Nội dung câu hỏi rỗng)*"}
+                                {preprocessLatex(q.text || "*(Nội dung câu hỏi rỗng)*")}
                               </ReactMarkdown>
                             </div>
 
@@ -1009,7 +1013,7 @@ export default function AdminImportPage() {
                                       }`}>
                                         {opt.text && (
                                           <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                            {opt.text}
+                                            {preprocessLatex(opt.text)}
                                           </ReactMarkdown>
                                         )}
                                         {opt.imageUrl && (
@@ -1032,9 +1036,9 @@ export default function AdminImportPage() {
                             {q.explanation && (
                               <div className="p-3 bg-blue-50/60 border border-blue-100 rounded-xl text-xs font-sans">
                                 <span className="font-extrabold text-blue-700 block mb-1">💡 Lời giải chi tiết:</span>
-                                <div className="prose prose-slate prose-xs max-w-none text-slate-700 leading-relaxed font-sans">
+                                <div className="prose prose-slate prose-xs max-w-none text-slate-700 leading-relaxed font-sans whitespace-pre-line">
                                   <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                    {q.explanation}
+                                    {preprocessLatex(q.explanation)}
                                   </ReactMarkdown>
                                 </div>
                               </div>
@@ -1092,9 +1096,9 @@ export default function AdminImportPage() {
                   </div>
 
                   {/* Nội dung câu hỏi đơn */}
-                  <div className="prose prose-slate max-w-none text-slate-900 text-sm sm:text-base font-medium leading-relaxed">
+                  <div className="prose prose-slate max-w-none text-slate-900 text-sm sm:text-base font-medium leading-relaxed whitespace-pre-line">
                     <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                      {singleQ.text || "*(Nội dung câu hỏi rỗng)*"}
+                      {preprocessLatex(singleQ.text || "*(Nội dung câu hỏi rỗng)*")}
                     </ReactMarkdown>
                   </div>
 
@@ -1145,7 +1149,7 @@ export default function AdminImportPage() {
                             }`}>
                               {opt.text && (
                                 <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                                  {opt.text}
+                                  {preprocessLatex(opt.text)}
                                 </ReactMarkdown>
                               )}
                               {opt.imageUrl && (
@@ -1180,9 +1184,9 @@ export default function AdminImportPage() {
                     <div className="p-4 bg-blue-50/60 border border-blue-100 rounded-2xl text-xs sm:text-sm font-sans space-y-2.5">
                       <span className="font-extrabold text-blue-700 block">💡 Lời giải chi tiết:</span>
                       {singleQ.explanation && (
-                        <div className="prose prose-slate prose-xs sm:prose-sm max-w-none text-slate-700 leading-relaxed font-sans">
+                        <div className="prose prose-slate prose-xs sm:prose-sm max-w-none text-slate-700 leading-relaxed font-sans whitespace-pre-line">
                           <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}>
-                            {singleQ.explanation}
+                            {preprocessLatex(singleQ.explanation)}
                           </ReactMarkdown>
                         </div>
                       )}
