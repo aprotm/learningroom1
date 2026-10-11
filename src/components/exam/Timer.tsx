@@ -11,6 +11,7 @@ interface TimerProps {
   isPaused?: boolean;
   initialSeconds?: number;
   onTick?: (seconds: number) => void;
+  variant?: "default" | "hsa-minimal";
 }
 
 export function Timer({ 
@@ -19,7 +20,8 @@ export function Timer({
   onTimeUp, 
   isPaused = false, 
   initialSeconds, 
-  onTick 
+  onTick,
+  variant = "hsa-minimal"
 }: TimerProps) {
   const [timeLeft, setTimeLeft] = useState(initialSeconds ?? durationMinutes * 60);
   const onTickRef = useRef(onTick);
@@ -39,14 +41,12 @@ export function Timer({
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          // Trigger expire callback asynchronously outside rendering cycle
           setTimeout(() => {
             onExpireRef.current?.();
           }, 0);
           return 0;
         }
         const newTime = prev - 1;
-        // Trigger tick callback asynchronously
         setTimeout(() => {
           onTickRef.current?.(newTime);
         }, 0);
@@ -69,6 +69,19 @@ export function Timer({
   };
 
   const isLowTime = timeLeft < 300; // Under 5 minutes
+
+  if (variant === "hsa-minimal") {
+    return (
+      <span
+        className={clsx(
+          "font-mono font-bold text-sm sm:text-base tracking-tight select-none",
+          isLowTime ? "text-rose-600 animate-pulse" : "text-[#D84315]"
+        )}
+      >
+        {formatTime(timeLeft)}
+      </span>
+    );
+  }
 
   return (
     <div className={clsx(
