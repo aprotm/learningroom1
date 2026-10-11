@@ -259,7 +259,7 @@ export function MistakeNotebook() {
                   <Check className="w-3.5 h-3.5" /> {currentQ.isMastered ? "Đã thành thạo" : "Đánh dấu đã hiểu"}
                 </button>
               </div>
-              <div className="prose prose-blue max-w-none text-slate-800 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-blue max-w-none text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm, remarkMath]}
                   rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
@@ -550,7 +550,7 @@ export function MistakeNotebook() {
                 {isExpanded && (
                   <div className="px-5 pb-5 pt-1 space-y-4 border-t border-slate-100 animate-in fade-in duration-150">
                     {/* Question Text */}
-                    <div className="prose prose-slate max-w-none text-slate-900 text-sm sm:text-base font-medium leading-relaxed pt-2">
+                    <div className="prose prose-slate max-w-none text-slate-900 text-sm sm:text-base font-medium leading-relaxed pt-2 whitespace-pre-line">
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm, remarkMath]}
                         rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
@@ -654,7 +654,7 @@ export function MistakeNotebook() {
                         <Sparkles className="w-3.5 h-3.5 text-blue-600" />
                         <span>Lời giải chi tiết:</span>
                       </div>
-                      <div className="prose prose-slate max-w-none text-slate-700 text-xs sm:text-sm leading-relaxed">
+                      <div className="prose prose-slate max-w-none text-slate-700 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
                         <ReactMarkdown
                           remarkPlugins={[remarkGfm, remarkMath]}
                           rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}

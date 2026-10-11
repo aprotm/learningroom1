@@ -255,6 +255,19 @@ export function preprocessLatex(content: string): string {
   // 2. Chuẩn hóa ký tự xuống dòng
   text = text.replace(/\r\n/g, "\n");
 
+  // 2a. Anti-Cramped Pedagogy Rule: Tự động xuống dòng cho các bước suy luận bị viết dính liền nhau ngoài công thức toán
+  {
+    const textParts = text.split(/(\$\$[\s\S]*?\$\$|\$[^$]+\$)/g);
+    for (let i = 0; i < textParts.length; i += 2) {
+      if (!textParts[i]) continue;
+      textParts[i] = textParts[i].replace(
+        /([.:;])\s+(?=(?:Theo (?:giả thiết|đề bài|bài ra)|Từ (?:giả thiết|đề bài|đó)|Gọi\s+[\$a-zA-Z0-9]|Ta có\b|Do đó\b|Suy ra\b|Khi đó\b|Mặt khác\b|Bài toán trở thành\b|Ta đi tìm\b|Vẽ (?:miền nghiệm|các đường thẳng|đồ thị)|Miền nghiệm là\b|Tập phương án\b|Xét tại các đỉnh\b|Thay (?:lần lượt|tọa độ)\b|Vậy\b|Kết luận\b|Bước \d+:|Lời giải chi tiết:))/g,
+        "$1\n\n"
+      );
+    }
+    text = textParts.join("");
+  }
+
   // 2b. Xử lý môi trường \begin{cases} / \begin{bmatrix} / \begin{aligned} / \begin{matrix} TRƯỚC autoWrapBareLatex
   // Hỗ trợ cả chuỗi hệ phương trình nối nhau bằng \Leftrightarrow hoặc \Rightarrow
   {

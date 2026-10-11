@@ -465,4 +465,11 @@
   white-space: nowrap;
 }
 
+/* ========================================================================== */
+/* Anti-Cramped Pedagogy: Giữ nguyên ngắt dòng tường minh cho văn bản lời giải */
+/* ========================================================================== */
+.prose p {
+  white-space: pre-line;
+}
+
 

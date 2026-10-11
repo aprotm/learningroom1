@@ -762,7 +762,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                         Ngữ liệu đọc hiểu ({block.minQNum} – {block.maxQNum})
                       </div>
                       {block.passageText && (
-                        <div className="prose prose-slate max-w-none text-[14.5px] leading-[1.7] text-[#2D3748]">
+                        <div className="prose prose-slate max-w-none text-[14.5px] leading-[1.7] text-[#2D3748] whitespace-pre-line">
                           <ReactMarkdown
                             remarkPlugins={[remarkGfm, remarkMath]}
                             rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}

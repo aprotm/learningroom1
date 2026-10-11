@@ -233,7 +233,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       </div>
 
       {/* Question Stem */}
-      <div className={`prose prose-slate max-w-none text-[#2D3748] font-normal mb-3 ${fontClass.questionText}`}>
+      <div className={`prose prose-slate max-w-none text-[#2D3748] font-normal mb-3 whitespace-pre-line ${fontClass.questionText}`}>
         {renderedQuestionText}
       </div>
 
@@ -394,7 +394,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
               </span>
             )}
           </div>
-          <div className="prose prose-slate prose-sm max-w-none text-slate-700 leading-relaxed">
+          <div className="prose prose-slate prose-sm max-w-none text-slate-700 leading-relaxed whitespace-pre-line">
             {renderedExplanation}
           </div>
           {question.keyImageUrl && (
