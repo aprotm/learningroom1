@@ -301,10 +301,22 @@ export const questionBank = {
     const batch = firestore ? firestore.batch() : null;
 
     for (const raw of rawQuestions) {
+      const anyRaw = raw as any;
+      const resolvedImageUrl =
+        raw.imageUrl ||
+        (Array.isArray(anyRaw._images) && anyRaw._images.length > 0 ? anyRaw._images[0] : undefined);
+      const resolvedKeyImageUrl =
+        raw.keyImageUrl ||
+        (Array.isArray(anyRaw._solution_images) && anyRaw._solution_images.length > 0
+          ? anyRaw._solution_images[0]
+          : undefined);
+
       const id = raw.id || `bq-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
       const newQ: BankQuestion = {
         ...raw,
         id,
+        imageUrl: resolvedImageUrl,
+        keyImageUrl: resolvedKeyImageUrl,
         validationStatus: raw.validationStatus || "validated",
         version: raw.version || 1,
         createdAt: new Date().toISOString(),
@@ -611,6 +623,7 @@ export const questionBank = {
                 correctAnswerId: q.correctAnswerId,
                 explanation: q.explanation,
                 imageUrl: q.imageUrl,
+                keyImageUrl: q.keyImageUrl,
                 contextId: ctxId,
                 subject: q.subject,
               });
@@ -626,6 +639,7 @@ export const questionBank = {
               correctAnswerId: block.item.correctAnswerId,
               explanation: block.item.explanation,
               imageUrl: block.item.imageUrl,
+              keyImageUrl: block.item.keyImageUrl,
               contextId: block.item.contextId,
               subject: block.item.subject,
             });
