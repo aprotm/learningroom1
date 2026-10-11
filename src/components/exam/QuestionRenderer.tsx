@@ -8,7 +8,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { Question } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
-import { Flag, Check, X, HelpCircle, ZoomIn, Copy } from "lucide-react";
+import { Flag, Check, HelpCircle, Copy } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 interface QuestionRendererProps {
@@ -25,6 +25,7 @@ interface QuestionRendererProps {
   examTitle?: string;
   isAdmin?: boolean;
   displayQuestionText?: string;
+  inClusterCard?: boolean;
 }
 
 export const QuestionRenderer = React.memo(function QuestionRenderer({
@@ -38,6 +39,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   fontSize = "normal",
   isAdmin,
   displayQuestionText,
+  inClusterCard = false,
 }: QuestionRendererProps) {
   const [userIsAdmin, setUserIsAdmin] = useState(isAdmin ?? false);
   const [copiedId, setCopiedId] = useState(false);
@@ -76,24 +78,24 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
     onAnswerSelect(question.id, val);
   };
 
-  // Font size classes
+  // Font size classes tuned for HSA reading comfort (#2D3748 / #334155)
   const fontClass = useMemo(() => {
     switch (fontSize) {
       case "small":
         return {
-          questionText: "text-xs sm:text-[13px] leading-[1.65]",
-          optionText: "text-xs sm:text-[13px] leading-[1.55]",
+          questionText: "text-[13px] sm:text-[13.5px] leading-[1.6]",
+          optionText: "text-[13px] sm:text-[13.5px] leading-[1.5]",
         };
       case "large":
         return {
-          questionText: "text-base sm:text-lg leading-[1.8]",
-          optionText: "text-base sm:text-[17px] leading-[1.7]",
+          questionText: "text-base sm:text-[17px] leading-[1.75]",
+          optionText: "text-[15px] sm:text-base leading-[1.65]",
         };
       case "normal":
       default:
         return {
-          questionText: "text-[14px] sm:text-[15px] leading-[1.7]",
-          optionText: "text-[14px] sm:text-[15px] leading-[1.6]",
+          questionText: "text-[14.5px] sm:text-[15px] leading-[1.65]",
+          optionText: "text-[14px] sm:text-[14.5px] leading-[1.55]",
         };
     }
   }, [fontSize]);
@@ -165,12 +167,16 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   return (
     <div
       id={`question-item-${question.id}`}
-      className="py-5 border-b border-slate-200/90 last:border-b-0 bg-white"
+      className={
+        inClusterCard
+          ? "bg-white rounded-xl p-4 sm:p-5 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors"
+          : "py-4 sm:py-5 border-b border-slate-200/80 last:border-b-0 bg-white"
+      }
     >
-      {/* Question Header Row: Green Badge "Câu X." on Left, Report/Flag on Right */}
+      {/* Question Header Row: Teal Studio Badge "Câu X." on Left, Report/Flag on Right */}
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
-          <span className="inline-block px-2.5 py-0.5 bg-[#3B8A3E] text-white font-bold text-xs sm:text-[13px] rounded-xs">
+          <span className="inline-flex items-center px-2.5 py-0.5 bg-[#0F766E] text-white font-bold text-[12px] sm:text-[12.5px] rounded-md tracking-tight">
             Câu {question.questionNumber}.
           </span>
 
@@ -206,7 +212,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
               className={`inline-flex items-center gap-1 hover:text-amber-600 transition-colors cursor-pointer ${
                 isFlagged ? "text-amber-600 font-bold" : ""
               }`}
-              title="Đánh dấu câu hỏi (Phím tắt: F)"
+              title="Đánh dấu câu hỏi"
             >
               <Flag className={`w-3 h-3 ${isFlagged ? "fill-amber-500 text-amber-500" : ""}`} />
               <span>{isFlagged ? "Đã đánh dấu" : "Đánh dấu"}</span>
@@ -217,24 +223,23 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             <button
               type="button"
               onClick={() => onReportQuestion(question)}
-              className="inline-flex items-center gap-1 hover:text-slate-600 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 hover:text-rose-600 transition-colors cursor-pointer"
               title="Báo lỗi câu hỏi"
             >
               <span>Báo lỗi</span>
-              <Flag className="w-3 h-3" />
             </button>
           )}
         </div>
       </div>
 
       {/* Question Stem */}
-      <div className={`prose prose-slate max-w-none text-slate-900 font-normal mb-3.5 ${fontClass.questionText}`}>
+      <div className={`prose prose-slate max-w-none text-[#2D3748] font-normal mb-3 ${fontClass.questionText}`}>
         {renderedQuestionText}
       </div>
 
       {/* Question Standalone Image (if not embedded in markdown) */}
       {question.imageUrl && !effectiveText.includes(question.imageUrl) && (
-        <div className="mb-4 max-w-md">
+        <div className="mb-3.5 max-w-md">
           <button
             type="button"
             onClick={() => {
@@ -257,26 +262,33 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
       {/* Multiple Choice Options: (A) ○ Text */}
       {question.options && question.options.length > 0 && (
-        <div className="space-y-2 mt-2">
+        <div className="space-y-1.5 mt-2">
           {question.options.map((option, idx) => {
             const isSelected = selectedAnswerId === option.id;
             const isCorrectOption = option.id === question.correctAnswerId;
             const optionLabel = String.fromCharCode(65 + idx); // A, B, C, D
 
-            let radioCircleClass = "border-slate-400 bg-white group-hover:border-[#3B8A3E]";
-            let rowTextClass = "text-slate-800";
+            let labelClass = "text-slate-500";
+            let radioCircleClass = "border-slate-400 bg-white group-hover:border-slate-600";
+            let radioDotClass = "bg-[#0F766E]";
+            let rowTextClass = "text-[#334155]";
 
             if (isSelected) {
-              radioCircleClass = "border-[#3B8A3E] bg-[#3B8A3E]";
-              rowTextClass = "text-slate-950 font-medium";
+              labelClass = "font-bold text-[#0F766E]";
+              radioCircleClass = "border-[#0F766E] bg-white";
+              rowTextClass = "text-slate-900 font-medium";
             }
 
             if (isRevealed) {
               if (isCorrectOption) {
-                radioCircleClass = "border-emerald-600 bg-emerald-600";
+                labelClass = "font-bold text-emerald-700";
+                radioCircleClass = "border-emerald-600 bg-white";
+                radioDotClass = "bg-emerald-600";
                 rowTextClass = "text-emerald-800 font-semibold";
               } else if (isSelected && !isCorrectOption) {
-                radioCircleClass = "border-rose-600 bg-rose-600";
+                labelClass = "font-bold text-rose-600";
+                radioCircleClass = "border-rose-600 bg-white";
+                radioDotClass = "bg-rose-600";
                 rowTextClass = "text-rose-700 line-through";
               }
             }
@@ -293,24 +305,26 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                     onAnswerSelect(question.id, option.id);
                   }
                 }}
-                className={`flex items-start gap-2.5 py-1 cursor-pointer select-none group ${fontClass.optionText}`}
+                className={`flex items-start gap-2.5 py-0.5 cursor-pointer select-none group ${fontClass.optionText}`}
               >
-                {/* (A) Label */}
-                <span className="text-xs sm:text-[13px] font-medium text-slate-600 w-6 shrink-0 mt-0.5">
-                  ({optionLabel})
-                </span>
+                <div className="flex items-center gap-1.5 shrink-0 mt-[2px]">
+                  {/* (A) Label */}
+                  <span className={`text-[13px] w-[24px] text-right ${labelClass}`}>
+                    ({optionLabel})
+                  </span>
 
-                {/* Radio Circle */}
-                <span
-                  className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-1 transition-colors ${radioCircleClass}`}
-                >
-                  {(isSelected || (isRevealed && isCorrectOption)) && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                  )}
-                </span>
+                  {/* Radio Circle */}
+                  <span
+                    className={`w-[15px] h-[15px] rounded-full border flex items-center justify-center shrink-0 transition-colors ${radioCircleClass}`}
+                  >
+                    {(isSelected || (isRevealed && isCorrectOption)) && (
+                      <span className={`w-[8px] h-[8px] rounded-full ${radioDotClass}`} />
+                    )}
+                  </span>
+                </div>
 
                 {/* Option Text / Formula */}
-                <div className={`prose prose-slate max-w-none flex-1 leading-snug ${rowTextClass} ${fontClass.optionText}`}>
+                <div className={`prose prose-slate max-w-none flex-1 leading-[1.5] ${rowTextClass} ${fontClass.optionText}`}>
                   {option.text && (
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm, remarkMath]}
@@ -346,12 +360,12 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             value={localInput}
             onChange={handleInputChange}
             placeholder="Nhập đáp án..."
-            className={`w-full max-w-xs h-9 px-3 rounded-xs border text-sm bg-white focus:outline-none transition-colors ${
+            className={`w-full max-w-xs h-9 px-3 rounded-md border text-sm bg-white focus:outline-none transition-colors ${
               isRevealed
                 ? isCorrect
                   ? "border-emerald-600 text-emerald-800 bg-emerald-50 font-bold"
                   : "border-rose-500 text-rose-700 bg-rose-50 font-bold"
-                : "border-slate-300 text-slate-900 focus:border-[#3B8A3E]"
+                : "border-slate-300 text-slate-900 focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/15"
             }`}
           />
           <p className="text-[11px] text-slate-400 mt-1.5 leading-normal">
@@ -368,14 +382,14 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
       {/* Explanation Box (Only shown in Review mode after submitting) */}
       {isRevealed && question.explanation && (
-        <div className="mt-4 p-4 rounded-sm bg-[#F4F7FA] border border-slate-200 text-xs sm:text-sm">
+        <div className="mt-4 p-4 rounded-lg bg-[#F4F7FA] border border-slate-200 text-xs sm:text-sm">
           <div className="flex items-center justify-between gap-2 font-bold text-slate-800 mb-1.5">
             <div className="flex items-center gap-1.5">
-              <HelpCircle className="w-4 h-4 text-[#3B8A3E]" />
+              <HelpCircle className="w-4 h-4 text-[#0F766E]" />
               <span>Lời giải chi tiết:</span>
             </div>
             {question.correctAnswerId && (
-              <span className="text-xs font-bold px-2 py-0.5 rounded-xs bg-emerald-100 text-emerald-800">
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                 Đáp án: {question.correctAnswerId.replace(/^opt-\d+-/i, "").toUpperCase()}
               </span>
             )}
