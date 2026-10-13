@@ -350,29 +350,31 @@ export function StudentActivityStreakCard() {
 
       {/* Quick Action Button & Live Community Pulse */}
       <div className="pt-1 space-y-3 relative">
+        {/* Điểm danh tự động qua Quiz Ngày (Đã bỏ điểm danh thủ công) */}
         <div className="flex flex-col sm:flex-row gap-2">
-          <button
-            type="button"
-            disabled={isCheckedInToday}
-            onClick={handleCheckIn}
-            className={`flex-1 py-2.5 px-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all shadow-xs ${
-              isCheckedInToday
-                ? "bg-emerald-600 text-white cursor-default opacity-95 ring-2 ring-emerald-500/20 shadow-emerald-500/10"
-                : "bg-blue-600 hover:bg-blue-700 text-white active:scale-[0.98] cursor-pointer hover:shadow-md"
-            }`}
-          >
-            {isCheckedInToday ? (
-              <>
-                <CheckCircle2 className="w-4 h-4 text-emerald-100" />
-                <span>Đã Điểm Danh Hôm Nay (+15 XP)</span>
-              </>
-            ) : (
-              <>
-                <Sparkles className="w-4 h-4 animate-spin text-amber-200" style={{ animationDuration: '3s' }} />
-                <span>Điểm Danh & Nhận Nhiệm Vụ</span>
-              </>
-            )}
-          </button>
+          {isCheckedInToday ? (
+            <div className="flex-1 py-2.5 px-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-xs select-none">
+              <CheckCircle2 className="w-4 h-4 text-emerald-100" />
+              <span>Đã Điểm Danh Hôm Nay (+20 XP)</span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                const el = document.getElementById("hero-section");
+                if (el) {
+                  el.scrollIntoView({ behavior: "smooth" });
+                } else {
+                  window.location.href = "/#hero-section";
+                }
+              }}
+              className="flex-1 py-2.5 px-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all shadow-xs bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white active:scale-[0.98] cursor-pointer hover:shadow-md"
+              title="Giải đúng 1 câu Quiz ngày ở đầu trang để tự động điểm danh"
+            >
+              <Sparkles className="w-4 h-4 text-amber-300" />
+              <span>Giải Quiz Ngày Để Tự Động Điểm Danh</span>
+            </button>
+          )}
 
           <Link
             href="/exams"

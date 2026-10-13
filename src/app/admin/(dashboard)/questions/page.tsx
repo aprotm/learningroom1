@@ -5,8 +5,8 @@ import { BankQuestion, BankSection, BankStats, BankHealthReport, QuestionPsychom
 import { detectSubjectMismatch } from "@/lib/subjectDetector";
 import { detectBareLatex } from "@/lib/latexHelper";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
-
-
+import { ConfirmKeyChangeModal, KeyChangeTarget } from "@/components/admin/ConfirmKeyChangeModal";
+import { Option } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
@@ -49,7 +49,10 @@ import {
   Eye,
   EyeOff,
   Zap,
-  Tag
+  Tag,
+  Lock,
+  Unlock,
+  ShieldAlert
 } from "lucide-react";
 
 
@@ -170,6 +173,12 @@ export default function AdminQuestionsPage() {
   const [filterSubjectMismatch, setFilterSubjectMismatch] = useState(false);
   const [reassigningId, setReassigningId] = useState<string | null>(null);
 
+  // Protected Key Change states (khóa bảo vệ chống bấm nhầm)
+  const [pendingKeyChange, setPendingKeyChange] = useState<KeyChangeTarget | null>(null);
+  const [isChangingKey, setIsChangingKey] = useState(false);
+  const [isKeyLockActive, setIsKeyLockActive] = useState(true);
+  const [keyToast, setKeyToast] = useState<{ message: string; type: "success" | "info" } | null>(null);
+
 
   // Fetch Questions from API
   const fetchQuestions = async () => {
@@ -267,23 +276,80 @@ export default function AdminQuestionsPage() {
     fetchQuestions();
   };
 
-  // Quick 1-Click Answer Switch trực tiếp trên thẻ câu hỏi
-  const handleQuickSetCorrect = async (questionId: string, optionId: string) => {
+  // Yêu cầu đổi Key - Mở bảng cảnh báo cân nhắc để chống bấm nhầm
+  const handleRequestKeyChange = (q: BankQuestion, opt: Option, optIdx: number) => {
+    const isAlreadyCorrect = isOptionCorrect(opt, q);
+    if (isAlreadyCorrect) {
+      setKeyToast({
+        message: `Phương án ${String.fromCharCode(65 + optIdx)} hiện đã là đáp án đúng của câu ${q.id}.`,
+        type: "info",
+      });
+      setTimeout(() => setKeyToast(null), 3000);
+      return;
+    }
+
+    // Xác định thông tin đáp án đúng hiện tại
+    const currentOptIdx = q.options?.findIndex((o) => isOptionCorrect(o, q)) ?? -1;
+    const currentOpt = currentOptIdx >= 0 && q.options ? q.options[currentOptIdx] : null;
+
+    const currentOptionData = currentOpt
+      ? {
+          id: currentOpt.id,
+          label: String.fromCharCode(65 + currentOptIdx),
+          text: currentOpt.text || "",
+          imageUrl: currentOpt.imageUrl,
+        }
+      : null;
+
+    const newOptionData = {
+      id: opt.id,
+      label: String.fromCharCode(65 + optIdx),
+      text: opt.text || "",
+      imageUrl: opt.imageUrl,
+    };
+
+    // Kích hoạt bảng cảnh báo cân nhắc
+    setPendingKeyChange({
+      question: q,
+      currentOption: currentOptionData,
+      newOption: newOptionData,
+    });
+  };
+
+  // Xác nhận đổi Key sau khi người dùng đã cân nhắc kỹ trong Modal
+  const handleConfirmKeyChange = async (questionId: string, newOptionId: string) => {
     try {
+      setIsChangingKey(true);
+
       // Optimistic update
       setQuestions((prev) =>
         prev.map((q) =>
-          q.id === questionId ? { ...q, correctAnswerId: optionId } : q
+          q.id === questionId ? { ...q, correctAnswerId: newOptionId } : q
         )
       );
 
-      await fetch(`/api/questions/${questionId}`, {
+      const res = await fetch(`/api/questions/${questionId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ correctAnswerId: optionId }),
+        body: JSON.stringify({ correctAnswerId: newOptionId }),
       });
+
+      if (!res.ok) {
+        throw new Error("Lỗi máy chủ khi cập nhật đáp án");
+      }
+
+      setKeyToast({
+        message: `Đã cập nhật đáp án đúng thành công cho câu ${questionId}.`,
+        type: "success",
+      });
+      setTimeout(() => setKeyToast(null), 4000);
     } catch (err) {
       console.error("Lỗi cập nhật đáp án:", err);
+      alert("Có lỗi xảy ra khi cập nhật đáp án. Vui lòng tải lại trang.");
+      fetchQuestions();
+    } finally {
+      setIsChangingKey(false);
+      setPendingKeyChange(null);
     }
   };
 
@@ -818,6 +884,16 @@ export default function AdminQuestionsPage() {
             )}
           </div>
 
+          {/* Huy hiệu Chế độ Khóa Key bảo vệ chống bấm nhầm */}
+          <div
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50/90 text-emerald-800 text-xs font-bold transition-all shadow-2xs select-none"
+            title="Tính năng an toàn: Key trắc nghiệm được khóa bảo vệ. Khi muốn thay đổi đáp án, hệ thống sẽ mở bảng cảnh báo cân nhắc để tránh nhấn nhầm."
+          >
+            <Lock className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="hidden sm:inline">Khóa Key chống nhấn nhầm: Bật</span>
+            <span className="sm:hidden">Khóa Key: Bật</span>
+          </div>
+
           {/* Nút Tổng hợp dữ liệu khảo thí */}
           <button
             type="button"
@@ -1264,49 +1340,60 @@ export default function AdminQuestionsPage() {
 
                           {/* Options */}
                           {q.options && q.options.length > 0 && (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                              {q.options.map((opt, oIdx) => {
-                                const isCorrect = isOptionCorrect(opt, q);
-                                return (
-                                  <div
-                                    key={opt.id}
-                                    onClick={() => handleQuickSetCorrect(q.id, opt.id)}
-                                    className={`p-3 rounded-2xl border flex items-center gap-3 text-sm sm:text-base transition-all cursor-pointer ${
-                                      isCorrect
-                                        ? "border-emerald-500 bg-emerald-50/90 ring-1 ring-emerald-200 font-bold"
-                                        : "border-slate-200 bg-white hover:border-slate-300 text-slate-800"
-                                    }`}
-                                    title="Bấm để chọn làm đáp án đúng"
-                                  >
-                                    <span
-                                      className={`w-7 h-7 rounded-xl font-black flex items-center justify-center text-xs shrink-0 ${
-                                        isCorrect ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700"
+                            <div className="space-y-1.5">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                {q.options.map((opt, oIdx) => {
+                                  const isCorrect = isOptionCorrect(opt, q);
+                                  return (
+                                    <div
+                                      key={opt.id}
+                                      onClick={() => handleRequestKeyChange(q, opt, oIdx)}
+                                      className={`p-3 rounded-2xl border flex items-center gap-3 text-sm sm:text-base transition-all cursor-pointer ${
+                                        isCorrect
+                                          ? "border-emerald-500 bg-emerald-50/90 ring-1 ring-emerald-200 font-bold"
+                                          : "border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50/20 text-slate-800"
                                       }`}
+                                      title={isCorrect ? "Đáp án đúng hiện tại (đã khóa an toàn)" : "🔒 Key đã khóa chống nhấn nhầm. Bấm để mở bảng cảnh báo đổi đáp án"}
                                     >
-                                      {String.fromCharCode(65 + oIdx)}
-                                    </span>
-                                    <div className="prose prose-sm max-w-none flex-1">
-                                      {opt.text && (
-                                        <ReactMarkdown
-                                          remarkPlugins={[remarkGfm, remarkMath]}
-                                          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                                        >
-                                          {preprocessLatex(opt.text)}
-                                        </ReactMarkdown>
-                                      )}
-                                      {opt.imageUrl && (
-                                        <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
-                                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                                          <img src={opt.imageUrl} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
+                                      <span
+                                        className={`w-7 h-7 rounded-xl font-black flex items-center justify-center text-xs shrink-0 ${
+                                          isCorrect ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700"
+                                        }`}
+                                      >
+                                        {String.fromCharCode(65 + oIdx)}
+                                      </span>
+                                      <div className="prose prose-sm max-w-none flex-1">
+                                        {opt.text && (
+                                          <ReactMarkdown
+                                            remarkPlugins={[remarkGfm, remarkMath]}
+                                            rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                                          >
+                                            {preprocessLatex(opt.text)}
+                                          </ReactMarkdown>
+                                        )}
+                                        {opt.imageUrl && (
+                                          <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img src={opt.imageUrl} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
+                                          </div>
+                                        )}
+                                      </div>
+                                      {isCorrect && (
+                                        <div className="flex items-center gap-1 shrink-0 ml-auto text-emerald-700">
+                                          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                            <Lock className="w-3 h-3 text-emerald-700" /> Key đã khóa
+                                          </span>
+                                          <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                                         </div>
                                       )}
                                     </div>
-                                    {isCorrect && (
-                                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 ml-auto" />
-                                    )}
-                                  </div>
-                                );
-                              })}
+                                  );
+                                })}
+                              </div>
+                              <div className="flex items-center gap-1.5 pt-0.5 text-[11px] text-slate-500 font-medium">
+                                <Lock className="w-3 h-3 text-emerald-600 shrink-0" />
+                                <span>Key đã khóa bảo vệ chống bấm nhầm. Nhấp vào phương án để mở bảng cảnh báo cân nhắc thay đổi đáp án đúng.</span>
+                              </div>
                             </div>
                           )}
 
@@ -1489,13 +1576,13 @@ export default function AdminQuestionsPage() {
                         return (
                           <div
                             key={opt.id}
-                            onClick={() => handleQuickSetCorrect(q.id, opt.id)}
+                            onClick={() => handleRequestKeyChange(q, opt, oIdx)}
                             className={`p-3.5 rounded-2xl border flex items-center gap-3 text-sm sm:text-base transition-all cursor-pointer ${
                               isCorrect
                                 ? "border-emerald-500 bg-emerald-50/90 ring-1 ring-emerald-200 font-bold"
-                                : "border-slate-200 bg-slate-50/50 hover:border-slate-300 text-slate-800"
+                                : "border-slate-200 bg-slate-50/50 hover:border-amber-300 hover:bg-amber-50/20 text-slate-800"
                             }`}
-                            title="Bấm để đặt làm đáp án đúng"
+                            title={isCorrect ? "Đáp án đúng hiện tại (đã khóa an toàn)" : "🔒 Key đã khóa chống nhấn nhầm. Bấm để mở bảng cảnh báo đổi đáp án"}
                           >
                             <span
                               className={`w-7 h-7 rounded-xl font-black flex items-center justify-center text-xs shrink-0 ${
@@ -1521,15 +1608,23 @@ export default function AdminQuestionsPage() {
                               )}
                             </div>
                             {isCorrect && (
-                              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 ml-auto" />
+                              <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+                                <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                  <Lock className="w-3 h-3 text-emerald-700" /> Key đã khóa
+                                </span>
+                                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                              </div>
                             )}
                           </div>
                         );
                       })}
                     </div>
-                    <span className="text-xs text-slate-400 block pt-1">
-                      💡 Mẹo: Bấm trực tiếp vào phương án A/B/C/D để đổi đáp án đúng 1 chạm.
-                    </span>
+                    <div className="flex items-center gap-1.5 pt-1 text-xs text-slate-500 font-medium">
+                      <Lock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <span>
+                        <strong>Bảo vệ Key:</strong> Các đáp án được khóa an toàn để tránh nhấn nhầm. Nhấp vào phương án để mở bảng cảnh báo cân nhắc thay đổi key.
+                      </span>
+                    </div>
                   </div>
                 )}
 
@@ -1623,6 +1718,35 @@ export default function AdminQuestionsPage() {
             fetchHealthReport();
           }}
         />
+      )}
+
+      {/* 6. Bảng cảnh báo cân nhắc thay đổi Key (Chống bấm nhầm) */}
+      <ConfirmKeyChangeModal
+        isOpen={Boolean(pendingKeyChange)}
+        target={pendingKeyChange}
+        isSubmitting={isChangingKey}
+        onClose={() => setPendingKeyChange(null)}
+        onConfirm={handleConfirmKeyChange}
+      />
+
+      {/* 7. Thông báo nổi (Floating Toast) trạng thái Key */}
+      {keyToast && (
+        <div className="fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-5 duration-200 pointer-events-none">
+          <div
+            className={`px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-2.5 text-xs font-bold ${
+              keyToast.type === "success"
+                ? "bg-emerald-950 text-white border-emerald-700 shadow-emerald-950/20"
+                : "bg-slate-900 text-white border-slate-700 shadow-slate-950/20"
+            }`}
+          >
+            {keyToast.type === "success" ? (
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            ) : (
+              <Lock className="w-4 h-4 text-amber-400 shrink-0" />
+            )}
+            <span>{keyToast.message}</span>
+          </div>
+        </div>
       )}
     </div>
   );

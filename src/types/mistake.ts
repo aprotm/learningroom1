@@ -1,4 +1,4 @@
-import { Option } from "./exam";
+import { Option, FigureItem } from "./exam";
 
 export interface MistakeItem {
   questionId: string;
@@ -14,6 +14,7 @@ export interface MistakeItem {
   explanation?: string;
   imageUrl?: string;
   keyImageUrl?: string;
+  figures?: FigureItem[];
   failedCount: number;
   isMastered: boolean;
   createdAt: string;

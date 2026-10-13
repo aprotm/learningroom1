@@ -14,7 +14,18 @@ import {
   LayoutDashboard, 
   Settings, 
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  Menu,
+  X,
+  FileText,
+  HelpCircle,
+  Radio,
+  RefreshCw,
+  History,
+  Sigma,
+  Upload,
+  Shuffle,
+  ShieldAlert
 } from "lucide-react";
 import { ViewAsStudentModal } from "./ViewAsStudentModal";
 import { isViewAsStudentActive, getViewAsStudentData } from "@/components/layout/ViewAsStudentBanner";
@@ -30,6 +41,7 @@ export function AdminHeader({
 }: AdminHeaderProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [viewState, setViewState] = useState<any>(null);
   const accountRef = useRef<HTMLDivElement>(null);
 
@@ -63,8 +75,18 @@ export function AdminHeader({
   return (
     <>
       <header className="sticky top-0 z-30 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-3 flex items-center justify-between gap-4 transition-all">
-        {/* Left: System Status Pill */}
-        <div className="flex items-center gap-3">
+        {/* Left: Mobile Menu Drawer Toggle & System Status Pill */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => setIsMobileDrawerOpen(true)}
+            className="md:hidden p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer shadow-2xs"
+            title="Mở menu quản trị từ xa"
+            aria-label="Mở menu quản trị"
+          >
+            <Menu className="w-5 h-5 text-slate-700" />
+          </button>
+
           <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-extrabold text-emerald-700">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Control Plane Live</span>
@@ -219,6 +241,187 @@ export function AdminHeader({
 
         </div>
       </header>
+
+      {/* Mobile Navigation Drawer cho Quản Trị Viên (Hỗ trợ Remote trên Điện Thoại / Tablet) */}
+      {isMobileDrawerOpen && (
+        <div className="fixed inset-0 z-50 md:hidden flex animate-in fade-in duration-200">
+          {/* Backdrop */}
+          <div 
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+            onClick={() => setIsMobileDrawerOpen(false)}
+          />
+
+          {/* Drawer Panel */}
+          <div className="relative w-72 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
+            {/* Header Drawer */}
+            <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-purple-700 to-indigo-600 flex items-center justify-center text-white shadow-xs font-black text-xs">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="font-extrabold text-xs text-slate-900 block leading-tight">Admin Remote</span>
+                  <span className="text-[10px] text-slate-500 font-medium">HSA Control Plane</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsMobileDrawerOpen(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+                title="Đóng menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Menu Links Body */}
+            <div className="flex-1 overflow-y-auto p-3 space-y-4 text-xs font-sans">
+              {/* Nhóm 1: Tổng quan & Nội dung */}
+              <div className="space-y-1">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider px-2">
+                  Nội Dung & Kho Đề
+                </span>
+                <Link
+                  href="/admin"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors"
+                >
+                  <LayoutDashboard className="w-4 h-4 text-slate-500" />
+                  <span>Bảng điều khiển (Dashboard)</span>
+                </Link>
+
+                <Link
+                  href="/admin/questions"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors"
+                >
+                  <HelpCircle className="w-4 h-4 text-purple-600" />
+                  <span>Ngân hàng câu hỏi</span>
+                </Link>
+
+                <Link
+                  href="/admin/exams"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors"
+                >
+                  <FileText className="w-4 h-4 text-blue-600" />
+                  <span>Quản lý đề thi HSA</span>
+                </Link>
+
+                <Link
+                  href="/admin/reports"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors"
+                >
+                  <ShieldAlert className="w-4 h-4 text-amber-600" />
+                  <span>Báo cáo câu hỏi & Lỗi</span>
+                </Link>
+
+                <Link
+                  href="/admin/import"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors"
+                >
+                  <Upload className="w-4 h-4 text-emerald-600" />
+                  <span>Nạp đề OCR / Markdown</span>
+                </Link>
+
+                <Link
+                  href="/admin/latex-studio"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors"
+                >
+                  <Sigma className="w-4 h-4 text-indigo-600" />
+                  <span>LaTeX Studio & Công thức</span>
+                </Link>
+              </div>
+
+              {/* Nhóm 2: Học viên */}
+              <div className="space-y-1 pt-2 border-t border-slate-100">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider px-2">
+                  Học Viên & Năng Lực
+                </span>
+                <Link
+                  href="/admin/users"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors"
+                >
+                  <Users className="w-4 h-4 text-slate-500" />
+                  <span>Học sinh & Phân quyền</span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileDrawerOpen(false);
+                    setIsModalOpen(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors cursor-pointer text-left"
+                >
+                  <Eye className="w-4 h-4 text-amber-600" />
+                  <span>Góc nhìn học sinh (Read-Only)</span>
+                </button>
+              </div>
+
+              {/* Nhóm 3: Vận hành & Bảo mật */}
+              <div className="space-y-1 pt-2 border-t border-slate-100">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider px-2">
+                  Vận Hành & An Ninh
+                </span>
+                <Link
+                  href="/admin/regrading"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors"
+                >
+                  <RefreshCw className="w-4 h-4 text-emerald-600" />
+                  <span>Chấm lại điểm (Re-grade)</span>
+                </Link>
+
+                <Link
+                  href="/admin/audit"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-blue-600 font-bold transition-colors"
+                >
+                  <History className="w-4 h-4 text-slate-500" />
+                  <span>Nhật ký kiểm toán</span>
+                </Link>
+
+                <Link
+                  href="/admin/security"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-rose-600 font-bold transition-colors"
+                >
+                  <Radio className="w-4 h-4 text-rose-600" />
+                  <span>Cảnh báo & Anti-Cheat</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Footer Drawer */}
+            <div className="p-3 border-t border-slate-200 bg-slate-50 space-y-2">
+              <Link
+                href="/dashboard"
+                onClick={() => setIsMobileDrawerOpen(false)}
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 font-bold text-xs transition-colors"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5" />
+                <span>Trang Học Sinh</span>
+              </Link>
+
+              <form action={logout}>
+                <button
+                  type="submit"
+                  className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Đăng xuất Quản trị</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* View As Student Modal */}
       <ViewAsStudentModal 

@@ -4,6 +4,16 @@ export interface Option {
   imageUrl?: string;
 }
 
+export interface FigureItem {
+  key: string;
+  type: 'tikz' | 'crop' | 'svg' | 'image';
+  caption?: string;
+  latex_code?: string;
+  src_url?: string;
+  svg_code?: string;
+  alt_text?: string;
+}
+
 export interface Question {
   id: string;
   questionNumber: number;
@@ -17,7 +27,9 @@ export interface Question {
   topic?: string;
   imageUrl?: string;
   keyImageUrl?: string;
+  figures?: FigureItem[];
 }
+
 
 
 export interface Context {

@@ -10,6 +10,7 @@ import { Question } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
 import { Flag, Check, HelpCircle, Copy } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
+import { SolutionRenderer } from "./SolutionRenderer";
 
 interface QuestionRendererProps {
   question: Question;
@@ -148,19 +149,17 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
     </ReactMarkdown>
   ), [effectiveText, customMarkdownComponents]);
 
-  // Memoize Explanation Markdown parsing
+  // Memoize Explanation Markdown parsing with MathFigure support
   const renderedExplanation = useMemo(() => {
     if (!question.explanation) return null;
     return (
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-        components={customMarkdownComponents}
-      >
-        {preprocessLatex(question.explanation)}
-      </ReactMarkdown>
+      <SolutionRenderer
+        solutionText={question.explanation}
+        figures={question.figures}
+        customMarkdownComponents={customMarkdownComponents}
+      />
     );
-  }, [question.explanation, customMarkdownComponents]);
+  }, [question.explanation, question.figures, customMarkdownComponents]);
 
   const isRevealed = showResult;
 

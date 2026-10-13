@@ -357,6 +357,7 @@ export function ResultSummary({
           userAnswerId: wq.selectedAnswerId || "",
           explanation: wq.explanation,
           imageUrl: wq.imageUrl,
+          figures: (wq as any).figures,
         }))
       );
       return;
@@ -409,6 +410,7 @@ export function ResultSummary({
                   explanation: q.explanation,
                   imageUrl: q.imageUrl,
                   keyImageUrl: q.keyImageUrl,
+                  figures: q.figures,
                 });
               }
             });

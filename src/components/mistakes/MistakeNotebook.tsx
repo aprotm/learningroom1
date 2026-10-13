@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
+import { SolutionRenderer } from "@/components/exam/SolutionRenderer";
 
 export function MistakeNotebook() {
   const [mistakes, setMistakes] = useState<MistakeItem[]>([]);
@@ -260,12 +261,10 @@ export function MistakeNotebook() {
                 </button>
               </div>
               <div className="prose prose-blue max-w-none text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line">
-                <ReactMarkdown
-                  remarkPlugins={[remarkGfm, remarkMath]}
-                  rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                >
-                  {preprocessLatex(currentQ.explanation || "*Chưa có lời giải chi tiết cho câu này.*")}
-                </ReactMarkdown>
+                <SolutionRenderer
+                  solutionText={currentQ.explanation || "*Chưa có lời giải chi tiết cho câu này.*"}
+                  figures={currentQ.figures}
+                />
               </div>
               {currentQ.keyImageUrl && (
                 <div className="p-2 bg-white rounded-xl border border-blue-100 inline-block max-w-md group cursor-zoom-in">
@@ -655,12 +654,10 @@ export function MistakeNotebook() {
                         <span>Lời giải chi tiết:</span>
                       </div>
                       <div className="prose prose-slate max-w-none text-slate-700 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
-                        <ReactMarkdown
-                          remarkPlugins={[remarkGfm, remarkMath]}
-                          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                        >
-                          {preprocessLatex(item.explanation || "*Chưa có lời giải chi tiết cho câu hỏi này.*")}
-                        </ReactMarkdown>
+                        <SolutionRenderer
+                          solutionText={item.explanation || "*Chưa có lời giải chi tiết cho câu hỏi này.*"}
+                          figures={item.figures}
+                        />
                       </div>
                       {item.keyImageUrl && (
                         <div className="p-2 bg-white rounded-xl border border-slate-200 inline-block max-w-md group cursor-zoom-in">
