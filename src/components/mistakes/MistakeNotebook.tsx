@@ -36,6 +36,7 @@ export function MistakeNotebook() {
   
   // Practice Mode state
   const [practiceMode, setPracticeMode] = useState(false);
+  const [practiceQueue, setPracticeQueue] = useState<MistakeItem[]>([]);
   const [practiceIndex, setPracticeIndex] = useState(0);
   const [practiceAnswers, setPracticeAnswers] = useState<Record<string, string>>({});
   const [practiceSubmitted, setPracticeSubmitted] = useState(false);
@@ -75,13 +76,13 @@ export function MistakeNotebook() {
   };
 
   // Start Practice with up to 10 unmastered mistakes
-  const practiceQuestions = useMemo(() => {
-    const list = mistakes.filter(m => !m.isMastered);
-    return list.slice(0, 10);
+  const unmasteredList = useMemo(() => {
+    return mistakes.filter(m => !m.isMastered).slice(0, 10);
   }, [mistakes]);
 
   const handleStartPractice = () => {
-    if (practiceQuestions.length === 0) return;
+    if (unmasteredList.length === 0) return;
+    setPracticeQueue([...unmasteredList]);
     setPracticeIndex(0);
     setPracticeAnswers({});
     setPracticeSubmitted(false);
@@ -92,9 +93,16 @@ export function MistakeNotebook() {
     setPracticeSubmitted(true);
   };
 
-  if (practiceMode && practiceQuestions.length > 0) {
-    const currentQ = practiceQuestions[practiceIndex];
-    const isLast = practiceIndex === practiceQuestions.length - 1;
+  const handleTogglePracticeMastered = (questionId: string) => {
+    toggleMistakeMastered(questionId);
+    setPracticeQueue(prev =>
+      prev.map(q => (q.questionId === questionId ? { ...q, isMastered: !q.isMastered } : q))
+    );
+  };
+
+  if (practiceMode && practiceQueue.length > 0) {
+    const currentQ = practiceQueue[practiceIndex];
+    const isLast = practiceIndex === practiceQueue.length - 1;
     const answeredCount = Object.keys(practiceAnswers).length;
 
     return (
@@ -106,7 +114,7 @@ export function MistakeNotebook() {
               ⚡ Luyện Lại Câu Sai
             </span>
             <h2 className="text-xl sm:text-2xl font-black mt-2">
-              Câu hỏi {practiceIndex + 1} / {practiceQuestions.length}
+              Câu hỏi {practiceIndex + 1} / {practiceQueue.length}
             </h2>
           </div>
 
@@ -125,7 +133,7 @@ export function MistakeNotebook() {
                 onClick={handlePracticeSubmit}
                 className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm shadow-md transition-all cursor-pointer"
               >
-                Chấm điểm ({answeredCount}/{practiceQuestions.length})
+                Chấm điểm ({answeredCount}/{practiceQueue.length})
               </button>
             )}
           </div>
@@ -250,7 +258,7 @@ export function MistakeNotebook() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => toggleMistakeMastered(currentQ.questionId)}
+                  onClick={() => handleTogglePracticeMastered(currentQ.questionId)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-black transition-colors flex items-center gap-1 cursor-pointer ${
                     currentQ.isMastered
                       ? "bg-emerald-100 text-emerald-800"
@@ -295,14 +303,23 @@ export function MistakeNotebook() {
               &larr; Câu trước
             </button>
 
-            <button
-              type="button"
-              disabled={isLast}
-              onClick={() => setPracticeIndex(prev => prev + 1)}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm disabled:opacity-40 transition-colors flex items-center gap-1 cursor-pointer"
-            >
-              Câu tiếp theo &rarr;
-            </button>
+            {isLast ? (
+              <button
+                type="button"
+                onClick={() => setPracticeMode(false)}
+                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
+              >
+                <Check className="w-4 h-4" /> Hoàn tất luyện tập
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPracticeIndex(prev => prev + 1)}
+                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm transition-colors flex items-center gap-1 cursor-pointer shadow-sm"
+              >
+                Câu tiếp theo &rarr;
+              </button>
+            )}
           </div>
         </div>
       </div>

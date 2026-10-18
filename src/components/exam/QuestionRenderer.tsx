@@ -136,7 +136,15 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
     },
   }), [question.questionNumber]);
 
-  const effectiveText = displayQuestionText !== undefined ? displayQuestionText : question.text;
+  const effectiveText = useMemo(() => {
+    let t = displayQuestionText !== undefined ? displayQuestionText : question.text;
+    if (!t) return "";
+    // Loại bỏ mã định danh nội bộ phần mềm trích xuất OCR (ví dụ: "(id: 246428)")
+    t = t.replace(/\s*\(id:\s*\d+\)/gi, "");
+    // Loại bỏ tiền tố "Câu X:" bị dính từ OCR để tránh lặp với badge số câu hỏi
+    t = t.replace(/^\s*Câu\s+\d+\s*:\s*/i, "");
+    return t;
+  }, [displayQuestionText, question.text]);
 
   // Memoize Question Text Markdown parsing
   const renderedQuestionText = useMemo(() => (
@@ -272,10 +280,13 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             let radioDotClass = "bg-[#0F766E]";
             let rowTextClass = "text-[#334155]";
 
+            let mobileContainerClass = "border-slate-200 bg-slate-50/60";
+
             if (isSelected) {
               labelClass = "font-bold text-[#0F766E]";
               radioCircleClass = "border-[#0F766E] bg-white";
               rowTextClass = "text-slate-900 font-medium";
+              mobileContainerClass = "border-[#0F766E] bg-teal-50/40 ring-1 ring-[#0F766E]/20";
             }
 
             if (isRevealed) {
@@ -284,11 +295,13 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                 radioCircleClass = "border-emerald-600 bg-white";
                 radioDotClass = "bg-emerald-600";
                 rowTextClass = "text-emerald-800 font-semibold";
+                mobileContainerClass = "border-emerald-500 bg-emerald-50/40";
               } else if (isSelected && !isCorrectOption) {
                 labelClass = "font-bold text-rose-600";
                 radioCircleClass = "border-rose-600 bg-white";
                 radioDotClass = "bg-rose-600";
                 rowTextClass = "text-rose-700 line-through";
+                mobileContainerClass = "border-rose-400 bg-rose-50/40";
               }
             }
 
@@ -304,7 +317,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                     onAnswerSelect(question.id, option.id);
                   }
                 }}
-                className={`flex items-start gap-2.5 py-0.5 cursor-pointer select-none group ${fontClass.optionText}`}
+                className={`flex items-start gap-2.5 py-2.5 sm:py-0.5 px-3 sm:px-0 rounded-xl sm:rounded-none border sm:border-transparent min-h-[48px] sm:min-h-0 cursor-pointer select-none group active:scale-[0.99] sm:active:scale-100 transition-all ${mobileContainerClass} ${fontClass.optionText}`}
               >
                 <div className="flex items-center gap-1.5 shrink-0 mt-[2px]">
                   {/* (A) Label */}
@@ -329,7 +342,12 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                       remarkPlugins={[remarkGfm, remarkMath]}
                       rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                     >
-                      {preprocessLatex(option.text)}
+                      {preprocessLatex(
+                        option.text
+                          .trim()
+                          .replace(/^(\d+),\s+(\d+)\.?$/, "$1,$2")
+                          .replace(/^(\d+(?:[.,]\d+)?)\.$/, "$1")
+                      )}
                     </ReactMarkdown>
                   )}
                   {option.imageUrl && (
@@ -359,7 +377,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             value={localInput}
             onChange={handleInputChange}
             placeholder="Nhập đáp án..."
-            className={`w-full max-w-xs h-9 px-3 rounded-md border text-sm bg-white focus:outline-none transition-colors ${
+            className={`w-full max-w-xs h-11 sm:h-9 px-3.5 sm:px-3 rounded-lg sm:rounded-md border text-base sm:text-sm bg-white focus:outline-none transition-colors ${
               isRevealed
                 ? isCorrect
                   ? "border-emerald-600 text-emerald-800 bg-emerald-50 font-bold"

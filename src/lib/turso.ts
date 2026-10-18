@@ -315,6 +315,47 @@ export const tursoDb = {
     }
   },
 
+  async saveQuestionStatsBatch(statsList: QuestionPsychometrics[]): Promise<void> {
+    const client = getTursoClient();
+    if (!client || statsList.length === 0) return;
+    await initTursoSchema(client);
+
+    try {
+      const statements = statsList.map((stats) => ({
+        sql: `INSERT INTO question_stats (questionId, totalAttempts, correctCount, incorrectCount, skippedCount, difficultyIndex, discriminationIndex, avgTimeSeconds, lastCalculatedAt)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+              ON CONFLICT(questionId) DO UPDATE SET
+                totalAttempts = excluded.totalAttempts,
+                correctCount = excluded.correctCount,
+                incorrectCount = excluded.incorrectCount,
+                skippedCount = excluded.skippedCount,
+                difficultyIndex = excluded.difficultyIndex,
+                discriminationIndex = excluded.discriminationIndex,
+                avgTimeSeconds = excluded.avgTimeSeconds,
+                lastCalculatedAt = excluded.lastCalculatedAt`,
+        args: [
+          stats.questionId,
+          stats.totalAttempts,
+          stats.correctCount,
+          stats.incorrectCount,
+          stats.skippedCount,
+          stats.difficultyIndex,
+          stats.discriminationIndex ?? null,
+          stats.avgTimeSeconds ?? null,
+          stats.lastCalculatedAt || new Date().toISOString(),
+        ],
+      }));
+
+      // Execute in chunks of 50 via client.batch in single HTTP transactions
+      for (let i = 0; i < statements.length; i += 50) {
+        const chunk = statements.slice(i, i + 50);
+        await client.batch(chunk, "write");
+      }
+    } catch (err) {
+      console.error("❌ [TURSO] Error saving question stats batch:", err);
+    }
+  },
+
   async getAllQuestionStats(): Promise<Record<string, QuestionPsychometrics>> {
     const client = getTursoClient();
     if (!client) return {};

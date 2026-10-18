@@ -70,12 +70,7 @@
           "explanation": "Theo định nghĩa hai mặt phẳng song song.",
           "subject": "Toán học",
           "topic": "Tọa độ Oxyz",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q3",
@@ -84,19 +79,19 @@
           "options": [
             {
               "id": "opt-3-a",
-              "text": "159."
+              "text": "159"
             },
             {
               "id": "opt-3-b",
-              "text": "158."
+              "text": "158"
             },
             {
               "id": "opt-3-c",
-              "text": "160."
+              "text": "160"
             },
             {
               "id": "opt-3-d",
-              "text": "8."
+              "text": "8"
             }
           ],
           "type": "multiple-choice",
@@ -104,12 +99,7 @@
           "explanation": "Giá trị đại diện của nhóm [158;160] là 159.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q4",
@@ -138,12 +128,7 @@
           "explanation": "Cỡ mẫu $n = 40$. Gọi $x_1, x_2, \\dots, x_{40}$ là thời gian dùng điện thoại của 40 học sinh và giả sử dãy này đã được sắp xếp theo thứ tự không giảm. Khi đó trung vị là $\\frac{x_{20} + x_{21}}{2}$. Do hai giá trị $x_{20}, x_{21}$ thuộc nhóm $",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q5",
@@ -172,12 +157,7 @@
           "explanation": "$F(x) = \\int f(x) \\mathrm{d}x = \\int \\frac{x}{\\sin^2 x} \\mathrm{d}x$.\nĐặt $\\left\\{\\begin{aligned} u &= x \\\\ \\mathrm{d}v &= \\frac{1}{\\sin^2 x} \\mathrm{d}x \\end{aligned}\\right. \\Rightarrow \\left\\{\\begin{aligned} \\mathrm{d}u &= \\mathrm{d}x \\\\ v &= -\\cot x \\end{aligned}\\right.$.\nKhi đó,\n$F(x) = \\int \\frac{x}{\\sin^2 x} \\mathrm{d}x = -x.\\cot x + \\int \\cot x \\mathrm{d}x = -x.\\cot x + \\int \\frac{\\cos x}{\\sin x} \\mathrm{d}x = -x.\\cot x + \\int \\frac{\\mathrm{d}(\\sin x)}{\\sin x}$\n$= -x.\\cot x + \\ln |\\sin x| + C$. Vì $x \\in (0; \\pi) \\Rightarrow \\sin x > 0 \\Rightarrow \\ln |\\sin x| = \\ln (\\sin x)$.\nVậy $F(x) = -x \\cot x + \\ln (\\sin x) + C$.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q6",
@@ -206,12 +186,7 @@
           "explanation": "**Ta có:** $(SB,(ABCD)) = \\widehat{SBA} = 45^{\\circ}$.\nVì $B'D' \\perp SC$ và $BD \\perp SC$ và $SC$ không vuông góc với mặt phẳng $(SBD)$, suy ra $BD \\parallel B'D'$.\nGọi $I = SO \\cap AC'$ nên từ $I$ kẻ $B'D' \\parallel BD$ cắt $SB, SD$ lần lượt tại $B', D'$.\nVì $BD \\perp (SAC)$ nên $BD \\perp AC' \\Rightarrow B'D' \\perp AC'$.\nMà $\\begin{cases} AB' \\perp SC \\\\ AB' \\perp BC (Do BC \\perp (SAB)) \\end{cases} \\Rightarrow AB' \\perp SB$.\nKhi đó, $S_{AB'C'D'} = \\frac{1}{2} AC'. B'D'$.\n\n**Ta có:** $AC' = \\frac{a\\sqrt{6}}{3}$ và $\\frac{B'D'}{BD} = \\frac{SB'}{SB} = \\frac{a\\sqrt{2}}{2a\\sqrt{2}} = \\frac{1}{2} \\Rightarrow B'D' = \\frac{a\\sqrt{2}}{2}$.\nVậy $S_{AB'C'D'} = \\frac{1}{2} AC' \\cdot B'D' = \\frac{\\sqrt{3}}{6} a^2$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q7",
@@ -240,12 +215,7 @@
           "explanation": "Đáp án\n$S \\in (8; +\\infty)$.\n\nGiải thích\nTa có\n$(a - 2)^2 \\ge 0 \\Rightarrow a^2 + 4 \\ge 4a$\n$(b - 2)^2 \\ge 0 \\Rightarrow b^2 + 4 \\ge 4b$\n$(a - b)^2 \\ge 0 \\Rightarrow a^2 + b^2 \\ge 2ab \\Rightarrow 2a^2 + 2b^2 \\ge 4ab$\nCộng từng vế: $3\\left(a^2 + b^2\\right) + 8 \\ge 4(a + b + ab) = 32 \\Rightarrow a^2 + b^2 \\ge 8 \\quad (1)$\nDấu $=$ xảy ra khi $a = b = c$\nXét hàm số $y = \\frac{\\ln x}{x}$ với $x > 3$\nTa có $y' = \\frac{1 - \\ln x}{x^2} < 0$ nên hàm số nghịch biến trên $(3; +\\infty)$, do đó\n$\\frac{\\ln 473}{473} > \\frac{\\ln 474}{474} \\Rightarrow 474. \\ln 473 > 473. \\ln 474 \\Rightarrow 473^{474} > 474^{473} \\Rightarrow 473^{474} - 474^{473} > 0 \\quad (2)$.\nTừ\n- **(1)** và\n- **(2)** suy ra $S > 8$.",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q8",
@@ -274,12 +244,7 @@
           "explanation": "Dựa vào bảng biến thiên của hàm số ta có giá trị lớn nhất của hàm số đã cho trên đoạn $[-2; 4]$ là $10$, khi $x = -1$.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "Images/fig_cau_0008_stem_0_725f16.png",
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": "Images/fig_cau_0008_stem_0_725f16.png"
         },
         {
           "id": "dinh-luong-12-q9",
@@ -308,12 +273,7 @@
           "explanation": "![hình học phẳng minh họa đường tròn và hình thoi](Images/fig_cau_0009_expl_0_7649fd.png)\n\nLấy điểm $O$ bất kì, giả sử $O$ màu xanh. Dựng đường tròn tâm $O$, bán kính $\\sqrt{3}\\text{ cm}$.\n- Nếu trên đường tròn, các điểm đều màu xanh. Khi đó luôn tìm được hai điểm trên đường tròn cách nhau $1\\text{ cm}$ cùng màu xanh.\n- Nếu trên đường tròn tồn tại 1 điểm không là màu xanh. Chẳng hạn, $A$ màu đỏ. Dựng hình thoi $OBAC$ có độ dài cạnh $AB = 1\\text{ cm}$. Khi đó, $BC = 1\\text{ cm}$.\n\n+, Nếu $B$ màu xanh thì $OB = 1\\text{ cm}$ ta có $O, B$ cùng màu xanh.\n+, Nếu $B$ màu đỏ thì $AB = 1\\text{ cm}$ và $A, B$ cùng màu đỏ.\n+, Nếu $B$ màu trắng. Khi đó $(C, O), (C, A), (C, B)$ sẽ có 1 cặp cùng màu và cách nhau $1\\text{ cm}$.\nVậy 1) đúng. Tương tự 2), 3), 4) cũng đúng.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q10",
@@ -342,12 +302,7 @@
           "explanation": "Mỗi phần tử của không gian mẫu $\\Omega$ là một hoán vị của 6 phần tử.\nSố phần tử của không gian mẫu là $n(\\Omega) = 6!$.\nGọi A là biến cố: “Hai học sinh trường C thì một em ngồi giữa hai học sinh trường A và một em ngồi giữa hai học sinh trường B”.\n\n**Ta có:**\n- Sắp xếp 2 học sinh trường A có 2! cách.\n- Sắp xếp 2 học sinh trường B có 2! cách.\n- Sắp xếp 2 học sinh trường C (trong đó 1 học sinh ở giữa 2 học sinh trường A vừa xếp, 1 học sinh ở giữa 2 học sinh trường B vừa xếp) có 2! cách.\n- Xem 2 học sinh trường A và 1 học sinh trường C vừa xếp như một phần tử (ACA), 2 học sinh trường B và 1 học sinh trường C vừa xếp như một phần tử (BCB). Sắp xếp phần tử (ACA) và (BCB) có 2! cách.\n\nVậy $n(A) = 2!. 2!. 2!. 2!$.\nSuy ra xác suất của biến cố A là: $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{1}{45}$.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q11",
@@ -376,12 +331,7 @@
           "explanation": "Tìm Min\nTa có $\\begin{cases} 0 \\le \\sqrt{\\sin x + 1} \\le \\sqrt{2} \\\\ -1 \\le -\\cos \\left(3x + \\frac{3\\pi}{2}\\right) \\le 1 \\end{cases}$\nNhận thấy $\\begin{cases} 0 = \\sqrt{\\sin x + 1} \\iff \\sin x = -1 \\iff x = -\\frac{\\pi}{2} + k2\\pi \\\\ -\\cos \\left(3x + \\frac{3\\pi}{2}\\right) = -1 \\iff \\cos \\left(3x + \\frac{3\\pi}{2}\\right) = 1 \\iff 3x + \\frac{3\\pi}{2} = m2\\pi \\iff x = -\\frac{\\pi}{2} + \\frac{m2\\pi}{3} \\end{cases}$\nKhi đó tồn tại giá trị $x = -\\frac{\\pi}{2}$ để đồng thời \"dấu = xảy ra\" $\\implies \\min y = y\\left(-\\frac{\\pi}{2}\\right) = -1$\nTìm MAX\nNhận thấy $\\begin{cases} \\sqrt{\\sin x + 1} = \\sqrt{2} \\iff \\sin x = 1 \\iff x = \\frac{\\pi}{2} + k2\\pi \\\\ -\\cos \\left(3x + \\frac{3\\pi}{2}\\right) = 1 \\iff \\cos \\left(3x + \\frac{3\\pi}{2}\\right) = -1 \\iff 3x + \\frac{3\\pi}{2} = \\pi + m2\\pi \\iff x = -\\frac{\\pi}{6} + \\frac{m2\\pi}{3} \\end{cases}$\n$\\frac{\\pi}{2} + k2\\pi = -\\frac{\\pi}{6} + \\frac{m2\\pi}{3} \\iff \\frac{1}{2} + 2k = -\\frac{1}{6} + \\frac{2m}{3} \\iff 3 + 12k = -1 + 4m \\iff 1 = m - 3k$\nDễ dàng chọn được $k = 0, m = 1$ thỏa mãn\nVậy tồn tại $x = \\frac{\\pi}{2}$ để $\\begin{cases} \\sqrt{\\sin x + 1} = \\sqrt{2} \\\\ -\\cos \\left(3x + \\frac{3\\pi}{2}\\right) = 1 \\end{cases} \\implies \\max y = 1 + \\sqrt{2}$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q12",
@@ -410,12 +360,7 @@
           "explanation": "Đặt $t = |\\sin x + \\cos x| \\left(0 \\le t \\le \\sqrt{2}\\right) \\Rightarrow t^2 = 1 + 2 \\sin x \\cos x \\Rightarrow \\sin x \\cos x = \\frac{t^2 - 1}{2}$\n$PT \\Leftrightarrow t + \\frac{t^2 - 1}{2} = 1 \\Leftrightarrow t^2 + 2t - 3 = 0 \\Leftrightarrow \\begin{cases} t = 1 \\\\ t = -3 (L) \\end{cases}$\n$\\Rightarrow |\\sin x + \\cos x| = 1 \\Leftrightarrow x = \\frac{k\\pi}{2} (k \\in \\mathbb{Z})$\nVậy nghiệm âm lớn nhất là $x = -\\frac{\\pi}{2} \\Rightarrow \\begin{cases} a = -1, b = 2 \\\\ a = 1, b = -2 \\end{cases}$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q13",
@@ -444,12 +389,7 @@
           "explanation": "$PT \\Leftrightarrow 3\\tan^3 x - \\tan x + \\frac{3(1+\\sin x)}{\\cos^2 x} - 4 - 4\\cos\\left(\\frac{\\pi}{2} - x\\right) = 0$\n$\\Leftrightarrow 3\\tan^3 x - \\tan x + 3(1 + \\sin x) (1 + \\tan^2 x) - 4(1 + \\sin x) = 0$\n$\\Leftrightarrow \\tan x (3\\tan^2 x - 1) + (1 + \\sin x) (3\\tan^2 x - 1) = 0$\n$\\Leftrightarrow (3\\tan^2 x - 1) (\\tan x + 1 + \\sin x) = 0$\n$\\Leftrightarrow (3\\tan^2 x - 1) (\\sin x + \\cos x + \\cos x \\sin x) = 0$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q14",
@@ -478,12 +418,7 @@
           "explanation": "$2\\sin x \\sin 2x = 3 - \\sqrt{3}\\sin x$\n$\\Leftrightarrow \\cos x - \\cos 3x + \\sqrt{3}\\sin x = 3$\n$\\Leftrightarrow \\left( \\frac{1}{2}\\cos x + \\frac{\\sqrt{3}}{2}\\sin x \\right) - \\frac{1}{2}\\cos 3x = \\frac{3}{2}$\n$\\Leftrightarrow \\begin{cases} \\frac{1}{2}\\cos x + \\frac{\\sqrt{3}}{2}\\sin x = 1 \\Leftrightarrow \\cos \\left( x - \\frac{\\pi}{3} \\right) = 1 \\\\ \\cos 3x = -1 \\Leftrightarrow 3x = \\pi + k2\\pi \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{3} + k2\\pi \\\\ x = \\frac{\\pi}{3} + \\frac{k2\\pi}{3} \\end{cases} \\Leftrightarrow x = \\frac{\\pi}{3} + k2\\pi$\nVậy $a = 1, b = 3 \\Rightarrow a + b = 4$",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q15",
@@ -512,12 +447,7 @@
           "explanation": "Phương trình $AB: 5x - 2y + 6 = 0 \\Rightarrow \\vec{n_{AB}} = (5; -2)$.\nPhương trình $AC: 4x + 7y - 21 = 0 \\Rightarrow \\vec{n_{AC}} = (4; 7)$.\nTa có $BH \\perp AC \\Rightarrow \\vec{n_{BH}} \\cdot \\vec{n_{AC}} = 0 \\Rightarrow \\vec{n_{BH}} = (7; -4)$.\nSuy ra đường thẳng $BH$ đi qua điểm $H(1; 1)$ và nhận vecto $\\vec{n_{BH}} = (7; -4)$ làm một vecto pháp tuyến có phương trình $BH: 7(x - 1) - 4(y - 1) = 0 \\Leftrightarrow 7x - 4y - 3 = 0$.\nTa có điểm $B$ là giao điểm của hai đường thẳng $AB$ và $BH$, suy ra tọa độ điểm $B$ là nghiệm của hệ phương trình $\\begin{cases} 5x - 2y + 6 = 0 \\\\ 7x - 4y - 3 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = -5 \\\\ y = -\\frac{19}{2} \\end{cases} \\Rightarrow B\\left(-5; -\\frac{19}{2}\\right)$.\nTa lại có $CH \\perp AB \\Rightarrow \\vec{n_{CH}} \\cdot \\vec{n_{AB}} = 0 \\Rightarrow \\vec{n_{CH}} = (2; 5)$.\nSuy ra đường thẳng $CH$ đi qua điểm $H(1; 1)$ và nhận vecto $\\vec{n_{CH}} = (2; 5)$ làm một vecto pháp tuyến có phương trình $CH: 2(x - 1) + 5(y - 1) = 0 \\Leftrightarrow 2x + 5y - 7 = 0$.\nTa có điểm $C$ là giao điểm của hai đường thẳng $AC$ và $CH$, suy ra tọa độ điểm $C$ là nghiệm của hệ phương trình $\\begin{cases} 4x + 7y - 21 = 0 \\\\ 2x + 5y - 7 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{28}{3} \\\\ y = -\\frac{7}{3} \\end{cases} \\Rightarrow C\\left(\\frac{28}{3}; -\\frac{7}{3}\\right)$.\nTa có $\\vec{BC} = \\left(\\frac{43}{3}; \\frac{43}{6}\\right) \\Rightarrow \\vec{n_{BC}} = (1; -2)$.\nĐường thẳng $BC$ đi qua điểm $C\\left(\\frac{28}{3}; -\\frac{7}{3}\\right)$ và nhận vecto $\\vec{n_{BC}} = (1; -2)$ làm một vecto pháp tuyến có phương trình $BC: x - \\frac{28}{3} - 2\\left(y + \\frac{7}{3}\\right) = 0 \\Leftrightarrow x - 2y - 14 = 0$.\nVậy $BC: x - 2y - 14 = 0$.",
           "subject": "Toán học",
           "topic": "Tọa độ Oxyz",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q16",
@@ -546,12 +476,7 @@
           "explanation": "Gọi $M, N$ lần lượt là trung điểm của $AB$ và $CD$.\nKhi đó $NA = NB = \\frac{a\\sqrt{3}}{2}$ nên tam giác $ANB$ cân, suy ra $NM \\perp AB$. Chứng minh tương tự ta có $NM \\perp DC$, nên $d(AB;CD) = MN$.\n\n**Ta có:** $S_{ABN} = \\sqrt{p (p - AB) (p - BN) (p - AN)}$ ($p$ là nửa chu vi).\n$= \\sqrt{\\frac{a + a\\sqrt{3}}{2} \\cdot \\frac{a + a\\sqrt{3}}{2} \\cdot \\frac{a}{2} \\cdot \\frac{a}{2}} = \\frac{\\sqrt{2}a}{4}$.\nMặt khác, $S_{ABN} = \\frac{1}{2} AB . MN = \\frac{1}{2} a . MN \\Rightarrow MN = \\frac{\\sqrt{2}a}{2}$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q17",
@@ -580,12 +505,7 @@
           "explanation": "**Ta có:** $\\frac{d(D; (SBC))}{d(O; (SBC))} = \\frac{DB}{OB} = 2 \\Rightarrow d(D; (SBC)) = 2.d(O; (SBC)) = 2OH$.\nTrong đó $H$ là hình chiếu vuông góc của $O$ lên $(SBC)$.\nGọi $I$ là trung điểm của $BC$\n\n**ta có:** $\\begin{cases} SI \\perp BC \\\\ OI \\perp BC \\end{cases} \\Rightarrow ((SBC), (ABCD)) = (OI, SI) = \\widehat{SIO} = 60^\\circ$.\nXét tam giác $SOI$ vuông tại $O$\n\n**ta có:** $SO = OI. \\tan 60^0 = \\frac{a\\sqrt{3}}{2}$.\nDo $SOCB$ là tứ diện vuông tại $O$ nên $\\frac{1}{OH^2} = \\frac{1}{OC^2} + \\frac{1}{OB^2} + \\frac{1}{OS^2} = \\frac{2}{a^2} + \\frac{2}{a^2} + \\frac{4}{3a^2} = \\frac{16}{3a^2}$\n$\\Rightarrow OH = \\frac{a\\sqrt{3}}{4} \\Rightarrow d(D; (SBC)) = \\frac{a\\sqrt{3}}{2}$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q18",
@@ -598,15 +518,15 @@
             },
             {
               "id": "opt-18-b",
-              "text": "5."
+              "text": "5"
             },
             {
               "id": "opt-18-c",
-              "text": "2."
+              "text": "2"
             },
             {
               "id": "opt-18-d",
-              "text": "1."
+              "text": "1"
             }
           ],
           "type": "multiple-choice",
@@ -614,12 +534,7 @@
           "explanation": "**Ta có:**\n$3^{x^2+y^2} = 4^{x+y} \\Leftrightarrow x^2+y^2 = \\log_3 4^{x+y} \\Leftrightarrow x^2+y^2 = (x+y)\\log_3 4$\n$\\Leftrightarrow y^2 - y\\log_3 4 + x^2 - x\\log_3 4 = 0$, (*)\nTa xem phương trình (*) là phương trình ẩn $y$, tham số $x$.\nPhương trình (*) có nghiệm thực $y \\Leftrightarrow \\Delta \\ge 0 \\Leftrightarrow (-\\log_3 4)^2 - 4(x^2 - x\\log_3 4) \\ge 0$\n$\\Leftrightarrow \\frac{(1-\\sqrt{2})\\log_3 4}{2} \\le x \\le \\frac{(1+\\sqrt{2})\\log_3 4}{2}$.\nDo đó có hai số nguyên $x = 0$ và $x = 1$ thỏa mãn yêu cầu bài toán.",
           "subject": "Toán học",
           "topic": "Mũ & Logarit",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q19",
@@ -648,12 +563,7 @@
           "explanation": "**Ta có:** $\\sqrt{2x^2 - 6x + 1} - x + 2 < 0 \\Leftrightarrow \\sqrt{2x^2 - 6x + 1} < x - 2$\n$\\Leftrightarrow \\begin{cases} x - 2 > 0 \\\\ 2x^2 - 6x + 1 \\geq 0 \\\\ 2x^2 - 6x + 1 < (x - 2)^2 \\end{cases} \\Leftrightarrow \\begin{cases} x > 2 \\\\ \\left[ \\begin{aligned} x \\leq \\frac{3-\\sqrt{7}}{2} \\\\ x \\geq \\frac{3+\\sqrt{7}}{2} \\end{aligned} \\right. \\\\ -1 < x < 3 \\end{cases} \\Leftrightarrow \\frac{3+\\sqrt{7}}{2} \\leq x < 3$.\nVậy bất phương trình không có nghiệm nguyên.",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q20",
@@ -682,12 +592,7 @@
           "explanation": "Điều kiện: \\(\\begin{cases} y \\ge \\sqrt{x} \\\\ x \\ge \\sqrt{y} \\end{cases}\\).\n\n**Ta có:**\n\\(HPT \\Leftrightarrow \\begin{cases} x + \\sqrt{y} + x - \\sqrt{y} + 2\\sqrt{(x+\\sqrt{y})(x-\\sqrt{y})} = 4 \\\\ y + \\sqrt{x} + y - \\sqrt{x} - 2\\sqrt{(y+\\sqrt{x})(y-\\sqrt{x})} = 1 \\end{cases}\\)\n\\(\\Leftrightarrow \\begin{cases} 2x + 2\\sqrt{x^2 - y} = 4 \\\\ 2y - 2\\sqrt{(y+\\sqrt{x})(y-\\sqrt{x})} = 1 \\end{cases} \\Leftrightarrow \\begin{cases} \\sqrt{x^2-y} = 2 - x \\\\ 2y - 1 = 2\\sqrt{y^2-x} \\end{cases}\\)\n\\(\\Leftrightarrow \\begin{cases} x \\le 2 \\\\ 4x - y = 4 \\\\ y \\ge \\frac{1}{2} \\\\ 4x - 4y = -1 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{17}{12} \\\\ y = \\frac{5}{3} \\end{cases}\\)\nVậy hệ phương trình có nghiệm \\(\\left(\\frac{17}{12}; \\frac{5}{3}\\right)\\).",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q21",
@@ -700,15 +605,15 @@
             },
             {
               "id": "opt-21-b",
-              "text": "8."
+              "text": "8"
             },
             {
               "id": "opt-21-c",
-              "text": "5."
+              "text": "5"
             },
             {
               "id": "opt-21-d",
-              "text": "4."
+              "text": "4"
             }
           ],
           "type": "multiple-choice",
@@ -716,12 +621,7 @@
           "explanation": "Hệ $\\Leftrightarrow \\left\\{\\begin{matrix}(x + y) + xy = -1\\\\(x + y)^2 - 3xy = 7\\end{matrix}\\right.$\nĐặt $\\left\\{\\begin{matrix}x + y = S\\\\xy = P\\end{matrix}\\right.$ ($S^2 \\ge 4P$) ta được $\\left\\{\\begin{matrix}S + P = -1\\\\S^2 - 3P = 7\\end{matrix}\\right. \\Leftrightarrow \\left[\\begin{matrix}S = 1,\\ P = -2\\\\S = -4,\\ P = 3\\end{matrix}\\right.$\nTH 1. $\\left\\{\\begin{matrix}S = 1\\\\P = -2\\end{matrix}\\right. \\Rightarrow \\left\\{\\begin{matrix}x + y = 1\\\\xy = -2\\end{matrix}\\right. \\Leftrightarrow \\left[\\begin{matrix}x = -1,\\ y = 2\\\\x = 2,\\ y = -1\\end{matrix}\\right.$\nTH 2. $\\left\\{\\begin{matrix}S = -4\\\\P = 3\\end{matrix}\\right. \\Rightarrow \\left\\{\\begin{matrix}x + y = -4\\\\xy = 3\\end{matrix}\\right. \\Leftrightarrow \\left[\\begin{matrix}x = -1,\\ y = -3\\\\x = -3,\\ y = -1\\end{matrix}\\right.$\nVậy tập nghiệm của hệ phương trình là $S = \\{(-1; 2); (2; -1); (-1; -3); (-3; -1)\\}$.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q22",
@@ -730,19 +630,19 @@
           "options": [
             {
               "id": "opt-22-a",
-              "text": "2."
+              "text": "2"
             },
             {
               "id": "opt-22-b",
-              "text": "4."
+              "text": "4"
             },
             {
               "id": "opt-22-c",
-              "text": "1."
+              "text": "1"
             },
             {
               "id": "opt-22-d",
-              "text": "3."
+              "text": "3"
             }
           ],
           "type": "multiple-choice",
@@ -750,12 +650,7 @@
           "explanation": "Trừ vế với vế hai phương trình của hệ ta được:\n$x^2 - y^2 = x - y \\Leftrightarrow (x - y)(x + y - 1) = 0 \\Leftrightarrow \\left[ \\begin{aligned} &x = y \\\\ &x = 1 - y \\end{aligned} \\right.$\n- Với $x = y$\n\n**ta có:** $x^2 = 3x \\Leftrightarrow \\left[ \\begin{aligned} &x = 0 \\\\ &x = 3 \\end{aligned} \\right.$\n- Với $x = 1 - y \\Leftrightarrow y^2 = 3y + 2(1 - y) \\Leftrightarrow y^2 - y - 2 = 0 \\Leftrightarrow \\left[ \\begin{aligned} &y = -1 \\Rightarrow x = 2 \\\\ &y = 2 \\Rightarrow x = -1 \\end{aligned} \\right.$\n\nVậy hệ phương trình đã cho có tập nghiệm $S = \\{(0; 0); (3; 3); (-1; 2); (2; -1)\\}$.",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q23",
@@ -784,12 +679,7 @@
           "explanation": "![hình vẽ tam giác](Images/fig_cau_0023_expl_1_d8d6f0.png)\n\n**Ta có:** $\\widehat{ASB} = 13^\\circ - 11^\\circ = 2^\\circ$\nÁp dụng định lý sin cho tam giác $SAB$:\n$\\dfrac{SA}{\\sin 11^\\circ} = \\dfrac{AB}{\\sin 2^\\circ} \\Rightarrow SA = 40.\\dfrac{\\sin 11^\\circ}{\\sin 2^\\circ}$\nTrong tam giác $SAD$:\n$SD = SA. \\sin 13^\\circ = 40. \\dfrac{\\sin 11^\\circ}{\\sin 2^\\circ}.\\sin 13^\\circ \\Rightarrow SH = 40. \\dfrac{\\sin 11^\\circ}{\\sin 2^\\circ}.\\sin 13^\\circ + 1,3 \\approx 50m$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": "Images/fig_cau_0023_stem_0_638988.png",
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": "Images/fig_cau_0023_stem_0_638988.png"
         },
         {
           "id": "dinh-luong-12-q24",
@@ -818,12 +708,7 @@
           "explanation": "Thực hiện tính phương sai điểm thi đấu của 4 vận động viên ta có bảng sau:\n\n| Điểm trung bình | Phương sai |\n|---|---|---|\n| Vận động viên $A$ | 5,21 | 0,92 |\n| Vận động viên $B$ | 5,71 | 0,85 |\n| Vận động viên $C$ | 5,71 | 1,28 |\n| Vận động viên $D$ | 5,86 | 1,19 |\n\n(Chú ý có thể sử dụng máy tính CASIO để tính nhanh:\n+ Để đưa máy tính CASIO FX 580VNX về chế độ thống kê có tần số ta làm như sau: SHIFT + MENU + $\\downarrow$ + 3 + 1.\n+ Để nhập bảng số liệu thống kê ta nhập như sau: MENU + 6 + 1 (với X là giá trị đại diện, Freq là tần số tương ứng). Sau khi nhập xong nhấn AC. Nhấn OPTN + 2 để đọc các kết quả của bài toán thống kê và lựa chọn kết quả đúng.)\nDo phương sai của vận động viên $B$ nhỏ nhất nên vận động viên $B$ có phong độ ổn định nhất.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q25",
@@ -852,12 +737,7 @@
           "explanation": "Chọn ngẫu nhiên phương án trả lời cho 15 câu hỏi ta được không gian mẫu có số phần tử là $n(\\Omega) = 4^{15}$.\nGọi biến cố $A$: “Thí sinh làm bài được số điểm không nhỏ hơn 27”.\nThí sinh làm bài được số điểm không nhỏ hơn 27 thuộc một trong các trường hợp sau:\nTH1: Đúng 15 câu (được 30 điểm) có $1^{15} = 1$ cách chọn.\nTH2: Đúng 14 câu và sai 1 câu (được 27 điểm):\n- Làm đúng 14 trong 15 câu có: $C_{15}^{14}$ cách chọn.\n- Làm sai câu còn lại có: 3 cách chọn\n\n$\\Rightarrow n(A) = 1 + 3.C_{15}^{14} = 46$.\nVậy xác suất để thí sinh làm bài được số điểm không nhỏ hơn 27 là $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{46}{4^{15}}.$",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q26",
@@ -886,12 +766,7 @@
           "explanation": "Không gian mẫu là số cách chọn Chọn Bho 10 câu hỏi do đó số phần tử của không gian mẫu là $n (\\Omega) = 4^{10}$.\nGọi biến cố $A$: \"Làm đúng ít nhất 8 câu hỏi trong 10 câu\". Ta có các trường hợp sau:\nTH1: Trả lời đúng 8 câu hỏi:\n- Chọn 8 trong 10 câu hỏi có: $C_{10}^8$ cách.\n- Trả lời đúng 8 câu có: 1 cách.\n- Trả lời sai 2 câu có: $3^2$ cách.\n\nTH2: Trả lời đúng 9 câu hỏi:\n- Chọn 9 trong 10 câu hỏi có: $C_{10}^9$ cách.\n- Trả lời đúng 9 câu có: 1 cách.\n- Trả lời sai 1 câu có: 3 cách.\n\nTH2: Trả lời đúng 10 câu hỏi: 1 cách.\n$n(A) = C_{10}^8.1.3^2 + C_{10}^9.1.3 + 1 = 436$.\nXác suất cần tìm là $P(A) = \\frac{n(A)}{n (\\Omega)} = \\frac{436}{4^{10}}.$",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q27",
@@ -920,12 +795,7 @@
           "explanation": "Số phần tử của không gian mẫu: $n(\\Omega) = C_{13}^1 \\cdot C_7^2 + C_{13}^2 \\cdot C_7^1$.\nGọi $A$ là biến cố \"thu được tam giác có hai đỉnh màu đỏ\". Khi đó\n\n**ta có:** $n(A) = C_{13}^2 \\cdot C_7^1$.\nVậy $P(A) = \\frac{C_{13}^2 \\cdot C_7^1}{C_{13}^1 \\cdot C_7^2 + C_{13}^2 \\cdot C_7^1} = \\frac{2}{3}$.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q28",
@@ -954,12 +824,7 @@
           "explanation": "Do tam giác $DEF$ vuông cân tại $E$ nên ta có thể giả sử $DE = DF = 1 \\Rightarrow EF = \\sqrt{2}$.\n\nĐặt $MD = x \\Rightarrow ME = 2x$, $MF = 3x$ với $0 < x < \\sqrt{2} = EF$.\nÁp dụng định lí côsin cho $\\triangle DME$:\n$\\cos \\widehat{EDM} = \\frac{DM^2 + DE^2 - ME^2}{2DM.DE} = \\frac{x^2 + 1^2 - (2x)^2}{2x.1} = \\frac{1 - 3x^2}{2x}$.\nÁp dụng định lí côsin cho $\\triangle DMF$:\n$\\cos \\widehat{FDM} = \\frac{DM^2 + DF^2 - MF^2}{2DM.DF} = \\frac{x^2 + 1^2 - (3x)^2}{2x.1} = \\frac{1 - 8x^2}{2x}$.\nTa có $\\widehat{EDM} + \\widehat{FDM} = 90^\\circ \\Rightarrow \\cos^2 \\widehat{EDM} + \\cos^2 \\widehat{FDM} = \\cos^2 \\widehat{EDM} + \\sin^2 \\widehat{EDM} = 1$\n$\\Leftrightarrow \\left(\\frac{1 - 3x^2}{2x}\\right)^2 + \\left(\\frac{1 - 8x^2}{2x}\\right)^2 = 1$\n$\\Leftrightarrow (1 - 3x^2)^2 + (1 - 8x^2)^2 = 4x^2$\n$\\Leftrightarrow 73x^4 - 26x^2 + 2 = 0 \\Leftrightarrow \\begin{cases} x^2 = \\frac{13 + \\sqrt{23}}{73} (TM) \\\\ x^2 = \\frac{13 - \\sqrt{23}}{73} (TM) \\end{cases}$\nÁp dụng định lí côsin cho $\\triangle DME$:\n$\\cos \\widehat{DME} = \\frac{DM^2 + ME^2 - DE^2}{2DM.ME} = \\frac{x^2 + (2x)^2 - 1^2}{2x.2x} = \\frac{5x^2 - 1}{4x^2}$.\nTH1: $x^2 = \\frac{13 + \\sqrt{23}}{73} \\Rightarrow \\cos \\widehat{DME} \\approx 0,224 \\Rightarrow \\widehat{DME} \\approx 77^\\circ$.\nTH2: $x^2 = \\frac{13 - \\sqrt{23}}{73} \\Rightarrow \\cos \\widehat{DME} \\approx -0,972 \\Rightarrow \\widehat{DME} \\approx 167^\\circ$.\nVậy $\\begin{cases} \\widehat{DME} \\approx 77^\\circ \\\\ \\widehat{DME} \\approx 167^\\circ \\end{cases}$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q29",
@@ -988,12 +853,7 @@
           "explanation": "Ta có $u_1 = 2$; $u_2 = u_1 + 2.2$; $u_3 = u_2 + 2.3$; ...; $u_{n-1} = u_{n-2} + 2.(n-1)$; $u_n = u_{n-1} + 2.n$.\nCộng hai vế của tất cả các đẳng thức trên ta được\n$u_n = 2 + 2(2 + 3 + \\dots + n) = 2 + 2.\\frac{n-1}{2}(n+2) = 2 + n^2 + n - 2 = n^2 + n = n(n+1)$.\nVậy ta có $u_n = n(n+1) \\Rightarrow \\frac{1}{u_n} = \\frac{1}{n(n+1)} = \\frac{1}{n} - \\frac{1}{n+1}$ với mọi $n \\in \\mathbb{N}^*$.\nKhi đó ta có\n$S = \\frac{1}{u_1} + \\frac{1}{u_2} + \\frac{1}{u_3} + \\dots + \\frac{1}{u_{10}} = \\left(\\frac{1}{1} - \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\dots + \\left(\\frac{1}{10} - \\frac{1}{11}\\right) = 1 - \\frac{1}{11} = \\frac{10}{11}$.\nVậy $S = \\frac{10}{11}$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q30",
@@ -1022,12 +882,7 @@
           "explanation": "Tổng số tiền người đó còn nợ là $A_0 = 400$ triệu đồng.\nSố tiền người đó còn nợ hết tháng thứ nhất là: $A_1 = A_0 + 0,5\\% A_0 - 4 = 1,005 A_0 - 4$.\nSố tiền người đó còn nợ hết tháng thứ hai là: $A_2 = A_1 + 0,5\\% A_1 - 4 = 1,005 A_1 - 4$\n$= 1,005(1,005 A_0 - 4) - 4 = (1,005)^2 A_0 - 4(1,005 + 1)$.\nSố tiền người đó còn nợ hết tháng thứ ba là: $A_3 = A_2 + 0,5\\% A_2 - 4 = 1,005 A_2 - 4$\n$= 1,005\\Big[(1,005)^2 A_0 - 4(1,005 + 1)\\Big] - 4 = (1,005)^3 A_0 - 4\\Big[(1,005)^2 + 1,005 + 1\\Big]$.\n...\nSố tiền người đó còn nợ hết tháng thứ $n$ là:\n$A_n = (1,005)^n A_0 - 4\\Big[(1,005)^{n-1} + (1,005)^{n-2} + \\dots + 1\\Big]$.\n\n**Ta có:** $1 + 1,005 + (1,005)^2 + \\dots + (1,005)^{n-2} + (1,005)^{n-1}$ là tổng $n$ số hạng của một cấp số nhân có số hạng đầu $u_1 = 1$ và $q = 1,005$. Do đó: $S_n = \\frac{1[1-(1,005)^n]}{1-1,005} = 200\\Big[(1,005)^n - 1\\Big]$.\nNgười đó trả hết nợ khi $A_n = 0 \\Rightarrow (1,005)^n A_0 - 800 \\Big[(1,005)^n - 1\\Big] = 0$\n$\\Leftrightarrow 400.(1,005)^n = 800 \\Leftrightarrow (1,005)^n = 2 \\Leftrightarrow n = \\log_{1,005} 2 \\approx 138,98$ (tháng).\nVậy người đó trả hết nợ sau 139 tháng.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q31",
@@ -1056,12 +911,7 @@
           "explanation": "**Ta có:** $2^{\\sin^2 x} + 3^{\\cos^2 x} = m.3^{\\sin^2 x} \\Leftrightarrow 2^{\\sin^2 x} + 3^{1-\\sin^2 x} = m.3^{\\sin^2 x}$.\nĐặt $t = \\sin^2 x, t \\in [0; 1]$ . Phương trình đã cho trở thành : $2^t + 3^{1-t} = m.3^t \\Leftrightarrow \\left(\\frac{2}{3}\\right)^t + 3^{1-2t} = m$.\nXét hàm số $f(t) = \\left(\\frac{2}{3}\\right)^t + 3^{1-2t}$, với $t \\in [0; 1]$ .\n\n**Ta có:** $f'(t) = \\left(\\frac{2}{3}\\right)^t . \\ln \\frac{2}{3} - 2.3^{1-2t} . \\ln 3$\n$f''(t) = \\left(\\frac{2}{3}\\right)^t . \\left(\\ln \\frac{2}{3}\\right)^2 + 4.3^{1-2t} . (\\ln 3)^2 > 0 \\forall t \\in [0; 1]$ .\n$\\Rightarrow f'(t)$ liên tục và đồng biến trên $[0; 1]$ nên $f'(t) \\le f'(1) = \\frac{2}{3}\\ln \\frac{2}{9} < 0 \\forall t \\in [0; 1]$.\n$\\Rightarrow f(t)$ liên tục và nghịch biến trên $[0; 1]$ nên $f(1) \\le f(t) \\le f(0) \\forall t \\in [0; 1]$\nSuy ra $1 \\le m \\le 4$.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q32",
@@ -1090,12 +940,7 @@
           "explanation": "Phương trình $6^x - 2m = \\log_{\\sqrt[3]{6}} (18(x + 1) + 12m) \\Leftrightarrow 6^x = 2m + 3\\log_{6} [6(3x + 2m + 3)]\\\\\n\\Leftrightarrow 6^x = 2m + 3[1 + \\log_6(3x + 2m + 3)]\\\\\n\\Leftrightarrow 6^x = 3\\log_6(3x + 2m + 3) + 2m + 3, (*)\\\\\n\\text{Đặt } y = \\log_6(3x + 2m + 3) \\Leftrightarrow 6^y = 3x + 2m + 3, (1)\\\\\n\\text{Mặt khác, } (*) \\text{ trở thành: } 6^x = 3y + 2m + 3, (2)\\\\\n\\text{Lấy }\n- **(1)** \\text{ trừ vế với vế cho } (2), \\text{ ta được}\\\\\n\n6^y - 6^x = 3x - 3y \\Leftrightarrow 6^x + 3x = 6^y + 3y \\quad (3)\\\\\n\\text{Xét hàm số } f(t) = 6^t + 3t,\\ t \\in \\mathbb{R}.\\\\\n\\text{Ta có } f'(t) = 6^t \\ln 6 + 3 > 0, \\forall t \\in \\mathbb{R}. \\text{Suy ra hàm số } f(t) \\text{ đồng biến trên } \\mathbb{R}\\\\\n\\text{Mà PT }\n- **(3)** \\; f(x) = f(y) \\Leftrightarrow x = y.\\\\\n\n\\text{Thay } y = x \\text{ vào PT } (1), \\text{ ta được } 6^x = 3x + 2m + 3 \\Leftrightarrow 6^x - 3x = 2m + 3.\\\\\n\\text{Xét hàm số } g(x) = 6^x - 3x, \\text{ với } x \\in \\mathbb{R}. \\text{Ta có } g'(x) = 6^x \\ln 6 - 3 \\Leftrightarrow g'(x) = 0 \\Leftrightarrow x = \\log_6 \\left(\\frac{3}{\\ln 6}\\right)\\\\\n\\text{BBT:}\\\\\n\\text{Từ đó suy ra PT đã cho có nghiệm } \\Leftrightarrow 2m + 3 \\geq g\\left(\\log_6 \\left(\\frac{3}{\\ln 6}\\right)\\right) \\approx 0,81 \\Rightarrow m \\geq -1,095\\\\\n\\text{Vậy có } 2023 \\text{ số nguyên } m \\text{ thỏa mãn yêu cầu.}",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q33",
@@ -1107,12 +952,7 @@
           "explanation": "Gọi $C(x; y; z)$.\\nTa có $\\overrightarrow{AB} = (3; -6; 2)$, $\\overrightarrow{DC}(x + 4; y - 1; z + 2)$.\\nVì $ABCD$ là hình bình hành nên $\\begin{cases} x + 4 = 3 \\\\ y - 1 = -6 \\\\ z + 2 = 2 \\end{cases} \\Leftrightarrow \\begin{cases} x = -1 \\\\ y = -5 \\\\ z = 0 \\end{cases}$.\\nVậy hiệu giữa hoành độ với cao độ của điểm $C$ bằng $-1$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q34",
@@ -1124,12 +964,7 @@
           "explanation": "![minh họa tàu ngầm](Images/fig_cau_0034_expl_0_5fe461.png)\n\nBán kính của chiếc tàu ngầm là $R = \\sqrt{20^2 + 15^2 + 50^2 - 3100} = 5 \\, (m)$.\nVậy khoảng cách từ thiết bị do thám đến bề mặt nước biển là $50 + 5 = 55 \\, (m)$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q35",
@@ -1141,12 +976,7 @@
           "explanation": "Chọn hệ trục tọa độ $(Oxyz)$ như hình vẽ với $O \\equiv A_1$.\nKhông mất tính tổng quát, coi $AB = 2, AA_1 = 1$.\nĐặt $AM = x, 0 \\le x \\le 2$\n\n**Ta có:** $M(x; 0; 1), A_1(0; 0; 0), C_1(2; 2; 0)$\nNên $\\overrightarrow{MA_1} = (-x; 0; -1), \\overrightarrow{MC_1} = (2 - x; 2; -1)$\nĐặt $\\alpha = \\widehat{A_1MC_1}$ thì\n$\\cos\\alpha = \\cos\\left(\\overrightarrow{MA_1}, \\overrightarrow{MC_1}\\right) = \\frac{x^2 - 2x + 1}{\\sqrt{x^2 + 1} \\cdot \\sqrt{(2 - x)^2 + 5}} = \\frac{(x - 1)^2}{\\sqrt{x^2 + 1} \\cdot \\sqrt{(2 - x)^2 + 5}} \\ge 0$\nDo đó $\\alpha \\le 90^\\circ$. Vậy góc $\\alpha = \\widehat{A_1MC_1}$ lớn nhất bằng $90^\\circ$ khi $x = 1$ tức $M$ là trung điểm $AB$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": "Images/fig_cau_0035_stem_0_01177f.png",
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": "Images/fig_cau_0035_stem_0_01177f.png"
         },
         {
           "id": "dinh-luong-12-q36",
@@ -1158,12 +988,7 @@
           "explanation": "Số ghế của mỗi hàng lập thành một cấp số cộng có số hạng đầu $u_1 = 100$, công sai $d = 3$.\nCấp số cộng này có 20 số hạng.\nDo đó, tổng số ghế trong Cung thể thao là $S_{20} = \\frac{20 (2.100 + 19.3)}{2} = 2570$.\nNếu bán hết sạch vé thì doanh thu của buổi Liveshow là: $\\frac{2570}{2} . (2 + 0,8) = 3598$ (triệu đồng).",
           "subject": "Toán học",
           "topic": "Dãy số & Cấp số",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q37",
@@ -1175,12 +1000,7 @@
           "explanation": "Đặt $t = 4^{x}$, $(t > 0)$. Phương trình trở thành: $t^{2} - 4mt + 5m^{2} - 45 = 0$.\nPhương trình đã cho có hai nghiệm phân biệt khi và chỉ khi phương trình có hai nghiệm phân biệt $t > 0$.\n$\\Leftrightarrow \\begin{cases} \\Delta' > 0 \\\\ P > 0 \\\\ S > 0 \\end{cases} \\Leftrightarrow \\begin{cases} -m^{2} + 45 > 0 \\\\ 5m^{2} - 45 > 0 \\\\ 4m > 0 \\end{cases} \\Leftrightarrow \\begin{cases} -3\\sqrt{5} < m < 3\\sqrt{5} \\\\ m < -3 \\lor m > 3 \\\\ m > 0 \\end{cases} \\Leftrightarrow 3 < m < 3\\sqrt{5}$.\nVì $m$ nguyên nên $m \\in \\{4; 5; 6\\}$. Vậy $S$ có $3$ phần tử.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q38",
@@ -1192,12 +1012,7 @@
           "explanation": "Với $x > 0$, đặt $t = \\log_3 x$ do $x \\in [1; 9] \\Rightarrow t \\in [0; 2]$\nPhương trình đã cho trở thành $t^2 - 2t + 2 - m = 0$ (1)\nPhương trình\n- **(1)** $\\Leftrightarrow t^2 - 2t + 2 = m$, xét hàm số $f(t) = t^2 - 2t + 2$\n\nVậy để phương trình có nghiệm thì $m \\in [1; 2], m \\in \\mathbb{Z} \\Rightarrow m = \\{1; 2\\}$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q39",
@@ -1209,12 +1024,7 @@
           "explanation": "Chia hai vế của bất phương trình cho $3^{2x} (3^x > 0)$, ta được $\\left(\\frac{5}{3}\\right)^{2x} + (1 - m)\\left(\\frac{5}{3}\\right)^x + m - 2 \\le 0$\n\nĐặt $\\left(\\frac{5}{3}\\right)^x = t$.\n\nVới $x \\in [0; 1] \\Rightarrow t \\in \\left[1; \\frac{5}{3}\\right]$, ta có bất phương trình bậc hai $t^2 + (1 - m)t + m - 2 \\le 0$\n\nBài toán trở thành tìm $m$ để bất phương trình: $t^2 + (1 - m)t + m - 2 \\le 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right]$\n\nKhi đó $t^2 + (1 - m)t + m - 2 \\le 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right] \\Leftrightarrow (t - 1)(t + 2 - m) \\le 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right]$ (*)\n\nVì $t - 1 \\ge 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right]$, nên (*) $\\Leftrightarrow t + 2 - m \\le 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right] \\Leftrightarrow \\frac{5}{3} + 2 - m \\le 0 \\Leftrightarrow m \\ge \\frac{11}{3}$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q40",
@@ -1226,12 +1036,7 @@
           "explanation": "Gọi $M\\left(a; \\frac{2a+1}{a+2}\\right)$ là điểm thuộc đồ thị hàm số $y = \\frac{2x+1}{x+2}$ $(C)$, khoảng cách từ $M$ đến $d$ nhỏ nhất khi $M$ là tiếp điểm của tiếp tuyến của $(C)$ sao cho tiếp tuyến song song với đường thẳng $d: y = 3x+6$\n\n**Ta có:** $y'(x) = \\frac{3}{(x+2)^2}$.\nDo đó: $y'(a) = \\frac{3}{(a+2)^2} = 3 \\Leftrightarrow \\left[\\begin{aligned}&a = -1\\\\&a = -3\\end{aligned}\\right.$\n$\\Rightarrow M_1 = (-1;-1), \\; M_2 = (-3;5) \\Rightarrow \\left[\\begin{aligned}&d(M_1; d) = \\frac{4}{\\sqrt{10}}\\\\&d(M_1; d) = \\frac{8}{\\sqrt{10}}\\end{aligned}\\right.$\nVậy $\\min d(M;d) = \\frac{4}{\\sqrt{10}}$ khi $M(-1;-1) \\Rightarrow a = b = -1 \\Rightarrow T = 6a^2+7b^2 = 13$.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": null,
-          "groupId": "grp_De_0012_q02_q40",
-          "groupInstruction": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "groupRange": "2-40",
-          "sharedPassage": "Dựa vào dữ kiện sau để trả lời các câu hỏi từ 2 đến 40:",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-12-q41",
@@ -1358,19 +1163,19 @@
           "options": [
             {
               "id": "opt-49-a",
-              "text": "9."
+              "text": "9"
             },
             {
               "id": "opt-49-b",
-              "text": "8."
+              "text": "8"
             },
             {
               "id": "opt-49-c",
-              "text": "12."
+              "text": "12"
             },
             {
               "id": "opt-49-d",
-              "text": "13."
+              "text": "13"
             }
           ],
           "type": "multiple-choice",
@@ -1392,19 +1197,19 @@
           "options": [
             {
               "id": "opt-50-a",
-              "text": "20, 14"
+              "text": "20,14"
             },
             {
               "id": "opt-50-b",
-              "text": "18, 82"
+              "text": "18,82"
             },
             {
               "id": "opt-50-c",
-              "text": "19, 72"
+              "text": "19,72"
             },
             {
               "id": "opt-50-d",
-              "text": "20, 54"
+              "text": "20,54"
             }
           ],
           "type": "multiple-choice",

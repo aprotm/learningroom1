@@ -172,12 +172,12 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
       console.error("Error saving attempt in submitExamAction:", saveErr);
     }
 
-    // Atomically record psychometric statistics
-    try {
-      await db.questionStats.recordAttemptResults(questionPsychometricsResults);
-    } catch (statErr) {
-      console.error("Error updating question psychometrics:", statErr);
-    }
+    // Background psychometrics recording: does NOT block student score return
+    queueMicrotask(() => {
+      db.questionStats.recordAttemptResults(questionPsychometricsResults).catch((statErr) => {
+        console.error("Error updating question psychometrics in background:", statErr);
+      });
+    });
 
     return {
       success: true,

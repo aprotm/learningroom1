@@ -79,19 +79,19 @@
           "options": [
             {
               "id": "opt-3-a",
-              "text": "1."
+              "text": "1"
             },
             {
               "id": "opt-3-b",
-              "text": "2."
+              "text": "2"
             },
             {
               "id": "opt-3-c",
-              "text": "3."
+              "text": "3"
             },
             {
               "id": "opt-3-d",
-              "text": "4."
+              "text": "4"
             }
           ],
           "type": "multiple-choice",
@@ -775,19 +775,19 @@
           "options": [
             {
               "id": "opt-27-a",
-              "text": "16."
+              "text": "16"
             },
             {
               "id": "opt-27-b",
-              "text": "18."
+              "text": "18"
             },
             {
               "id": "opt-27-c",
-              "text": "15."
+              "text": "15"
             },
             {
               "id": "opt-27-d",
-              "text": "14."
+              "text": "14"
             }
           ],
           "type": "multiple-choice",
@@ -862,19 +862,19 @@
           "options": [
             {
               "id": "opt-30-a",
-              "text": "16."
+              "text": "16"
             },
             {
               "id": "opt-30-b",
-              "text": "13."
+              "text": "13"
             },
             {
               "id": "opt-30-c",
-              "text": "9."
+              "text": "9"
             },
             {
               "id": "opt-30-d",
-              "text": "11."
+              "text": "11"
             }
           ],
           "type": "multiple-choice",
@@ -976,18 +976,14 @@
         {
           "id": "dinh-luong-09-q38",
           "questionNumber": 38,
-          "text": "Một ứng dụng trên điện thoại thực hiện khảo sát ý kiến người dùng về tính năng mới cập nhật. Kết quả được ghi như bảng sau:\n\n| Thái độ Giới tính | Hài lòng | Không hài lòng |\n| --- | --- | --- |\n| Nam | 35 | 25 |\n| Nữ | 10 | 50 |\n\nCần chọn ngẫu nhiên một ý kiến người dùng để làm báo cáo. Xác suất để ý kiến đó đến từ người dùng nam, bằng rằng đó là ý kiến hài lòng bằng bao nhiêu? (Kết quả viết dưới dạng phân số tối giản)",
+          "text": "Thái độ Giới tính | Hài lòng | Không hài lòng\nNam | 35 | 25\nNữ | 10 | 50\n\nMột ứng dụng trên điện thoại thực hiện khảo sát ý kiến người dùng về tính năng mới cập nhật. Kết quả được ghi như bảng sau:\n\n| Thái độ Giới tính | Hài lòng | Không hài lòng |\n| --- | --- | --- |\n| Nam | 35 | 25 |\n| Nữ | 10 | 50 |\n\nCần chọn ngẫu nhiên một ý kiến người dùng để làm báo cáo. Xác suất để ý kiến đó đến từ người dùng nam, bằng rằng đó là ý kiến hài lòng bằng bao nhiêu? (Kết quả viết dưới dạng phân số tối giản)",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "7/9",
           "explanation": "![bảng số liệu](Images/fig_cau_0038_expl_0_544974.png)\n\nGọi $A$ là biến cố: “Ý kiến được chọn đến từ người dùng nam”.\nGọi $B$ là biến cố: “Ý kiến được chọn là hài lòng” .\nTổng số ý kiến của người dùng nam là $35 + 25 = 60$ (ý kiến).\nTổng số ý kiến hài lòng là $35 + 10 = 45$ (ý kiến).\nTổng số ý kiến là $35 + 10 + 25 + 50 = 120$ (ý kiến).\n\n**Ta có:** $P(A) = \\frac{60}{120} = \\frac{1}{2}$; $P(B|A) = \\frac{35}{60} = \\frac{7}{12}$; $P(B) = \\frac{45}{120} = \\frac{3}{8}$.\nÁp dụng công thức Bayes, xác suất cần tìm là:\n$P(A|B) = \\frac{P(A)P(B|A)}{P(B)} = \\frac{7}{9}$.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
-          "imageUrl": null,
-          "groupId": "grp_De_0009_q38",
-          "groupRange": "38",
-          "sharedPassage": "Thái độ Giới tính | Hài lòng | Không hài lòng\nNam | 35 | 25\nNữ | 10 | 50",
-          "isGroup": true
+          "imageUrl": null
         },
         {
           "id": "dinh-luong-09-q39",
@@ -1092,19 +1088,19 @@
           "options": [
             {
               "id": "opt-48-a",
-              "text": "15."
+              "text": "15"
             },
             {
               "id": "opt-48-b",
-              "text": "12."
+              "text": "12"
             },
             {
               "id": "opt-48-c",
-              "text": "4."
+              "text": "4"
             },
             {
               "id": "opt-48-d",
-              "text": "5."
+              "text": "5"
             }
           ],
           "type": "multiple-choice",

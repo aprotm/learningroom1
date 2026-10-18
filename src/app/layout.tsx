@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "katex/dist/katex.min.css";
 import "./globals.css";
@@ -7,10 +7,10 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { ViewAsStudentBanner } from "@/components/layout/ViewAsStudentBanner";
 
 
-const beVietnamPro = Be_Vietnam_Pro({
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -47,7 +47,7 @@ export default function RootLayout({
     <html
       lang="vi"
       translate="no"
-      className={`${beVietnamPro.variable} ${jetbrainsMono.variable} h-full antialiased notranslate`}
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased notranslate`}
       suppressHydrationWarning
     >
       <head>

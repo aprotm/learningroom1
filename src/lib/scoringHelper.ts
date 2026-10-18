@@ -19,10 +19,11 @@ export function isAnswerCorrect(
   const cleanKey = (s: string) => s.replace(/^opt-(?:\d+-)?/i, "").toUpperCase();
   if (cleanKey(u) === cleanKey(c)) return true;
 
-  // Fill in the blank: Numeric normalization (12.5 vs 12,5 or 120.0 vs 120)
-  if (type === "fill-in-the-blank" || (!u.startsWith("opt-") && !c.startsWith("opt-"))) {
-    const numU = parseFloat(u.replace(",", "."));
-    const numC = parseFloat(c.replace(",", "."));
+  // Fill in the blank: Numeric normalization (12.5 vs 12,5 or 120.0 vs 120, handling mobile spacing and trailing dots)
+  if (type === "fill-in-the-blank" || type === "short_answer" || (!u.startsWith("opt-") && !c.startsWith("opt-"))) {
+    const cleanNum = (str: string) => str.replace(/\s+/g, "").replace(/\.$/, "").replace(",", ".");
+    const numU = parseFloat(cleanNum(u));
+    const numC = parseFloat(cleanNum(c));
     if (!isNaN(numU) && !isNaN(numC) && Math.abs(numU - numC) < 1e-6) {
       return true;
     }

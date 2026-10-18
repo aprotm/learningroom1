@@ -125,13 +125,24 @@ export async function getExamById(id: string): Promise<Exam | null> {
   if (globalCache.has(sanitizedId)) {
     return globalCache.get(sanitizedId) || null;
   }
+  if (globalCache.has(id)) {
+    return globalCache.get(id) || null;
+  }
+
+  // Helper to register exam into cache under all key variations
+  const setCache = (e: Exam) => {
+    globalCache.set(sanitizedId, e);
+    globalCache.set(id, e);
+    globalCache.set(e.id, e);
+    globalCache.set(e.id.toLowerCase(), e);
+  };
 
   // 2. Check Static Exam Files in src/data/exams (Fast local disk)
   try {
     const filePath = path.join(EXAMS_DIR, `${sanitizedId}.json`);
     const fileContent = await fs.readFile(filePath, "utf-8");
     const exam: Exam = JSON.parse(fileContent);
-    globalCache.set(exam.id, exam);
+    setCache(exam);
     return exam;
   } catch {
     // Not found in static files, fallback to remote
@@ -143,7 +154,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
       const docSnap = await firestore.collection("exams").doc(sanitizedId).get();
       if (docSnap.exists) {
         const exam = docSnap.data() as Exam;
-        globalCache.set(exam.id, exam);
+        setCache(exam);
         return exam;
       }
     } catch (e) {
@@ -156,7 +167,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
     const tmpFilePath = path.join(TMP_EXAMS_DIR, `${sanitizedId}.json`);
     const tmpContent = await fs.readFile(tmpFilePath, "utf-8");
     const exam: Exam = JSON.parse(tmpContent);
-    globalCache.set(exam.id, exam);
+    setCache(exam);
     return exam;
   } catch {
     // Not found in tmp

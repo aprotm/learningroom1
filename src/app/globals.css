@@ -78,8 +78,9 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-slate-800 font-sans font-normal;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.011em;
   }
   html {
     @apply font-sans;
@@ -144,6 +145,27 @@
 /* Đảm bảo inline math không bị co nhỏ dưới ngưỡng dễ đọc (tối thiểu 13px) */
 .katex-inline {
   font-size: max(0.95em, 13px);
+}
+
+/* ==========================================================================
+   TỐI ƯU HIỂN THỊ SỐ MŨ (EXPONENTS) VÀ CHỈ SỐ DƯỚI (SUBSCRIPTS)
+   Khắc phục triệt để hiện tượng số mũ lồng nhau (nested exponents e.g. 3^{x^2+y^2})
+   bị co lại dưới 8px gây mờ nhạt, khó đọc (Donald Knuth / Anti-Blur Typography)
+   ========================================================================== */
+.katex .msupsub {
+  font-size: 0.82em;
+}
+.katex .msupsub .msupsub {
+  font-size: 0.88em !important; /* Không nhân dồn giảm cỡ chữ quá nhỏ dưới 10px */
+}
+.katex .msupsub,
+.katex .msupsub * {
+  -webkit-text-stroke: 0.22px currentColor;
+  text-rendering: geometricPrecision;
+}
+.dark .katex .msupsub,
+.dark .katex .msupsub * {
+  color: #f8fafc;
 }
 
 /* Khắc phục triệt để Tailwind v4 Preflight đè border-color: var(--border) */

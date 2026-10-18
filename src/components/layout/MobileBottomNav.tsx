@@ -9,7 +9,7 @@ export function MobileBottomNav() {
   const pathname = usePathname();
 
   // Hide bottom navigation in exam mode to eliminate distractions
-  if (pathname.startsWith("/exam/")) {
+  if (!pathname || pathname.startsWith("/exam/")) {
     return null;
   }
 

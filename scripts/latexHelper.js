@@ -8,8 +8,54 @@ exports.autoWrapBareLatex = autoWrapBareLatex;
 exports.enhanceKatexHtml = enhanceKatexHtml;
 exports.normalizeFractions = normalizeFractions;
 exports.preprocessLatex = preprocessLatex;
+exports.decodeHtmlEntities = decodeHtmlEntities;
 exports.compileMathInText = compileMathInText;
 exports.compileRawMathToLatex = compileRawMathToLatex;
+
+function decodeHtmlEntities(content) {
+    if (!content || typeof content !== "string")
+        return content;
+    return content
+        // TeX relation & mathematical operators
+        .replace(/&(?:le|leq);/g, "\\le ")
+        .replace(/&(?:ge|geq);/g, "\\ge ")
+        .replace(/&ne;/g, "\\ne ")
+        .replace(/&(?:pm|plusmn);/g, "\\pm ")
+        .replace(/&times;/g, "\\times ")
+        .replace(/&divide;/g, "\\div ")
+        .replace(/&infin;/g, "\\infty ")
+        .replace(/&radic;/g, "\\sqrt ")
+        .replace(/&prop;/g, "\\propto ")
+        .replace(/&sim;/g, "\\sim ")
+        .replace(/&cong;/g, "\\cong ")
+        .replace(/&equiv;/g, "\\equiv ")
+        .replace(/&approx;/g, "\\approx ")
+        // Greek letters commonly encoded
+        .replace(/&alpha;/g, "\\alpha ")
+        .replace(/&beta;/g, "\\beta ")
+        .replace(/&gamma;/g, "\\gamma ")
+        .replace(/&delta;/g, "\\delta ")
+        .replace(/&theta;/g, "\\theta ")
+        .replace(/&lambda;/g, "\\lambda ")
+        .replace(/&mu;/g, "\\mu ")
+        .replace(/&pi;/g, "\\pi ")
+        .replace(/&sigma;/g, "\\sigma ")
+        .replace(/&omega;/g, "\\omega ")
+        .replace(/&Delta;/g, "\\Delta ")
+        .replace(/&Omega;/g, "\\Omega ")
+        .replace(/&Sigma;/g, "\\Sigma ")
+        // General HTML entities & escaping
+        .replace(/&lt;=/g, "\\le ")
+        .replace(/&gt;=/g, "\\ge ")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&Backslash;/g, "\\")
+        .replace(/&amp;/g, "&")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&(?:quot|ldquo|rdquo);/g, '"')
+        .replace(/&(?:apos|#39|#x27|lsquo|rsquo);/g, "'");
+}
+
 function enhanceKatexHtml(html) {
     if (!html || typeof html !== "string")
         return html;
@@ -85,10 +131,47 @@ function normalizeFractions(text) {
     }
     return result;
 }
+function cleanMathAndProseSpacing(content) {
+    if (!content || typeof content !== "string")
+        return content;
+    var parts = content.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g);
+    for (var i = 0; i < parts.length; i++) {
+        if (i % 2 === 1) {
+            var seg = parts[i];
+            if (seg.startsWith("$$") && seg.endsWith("$$")) {
+                parts[i] = "\n$$\n" + seg.slice(2, -2).trim() + "\n$$\n";
+            } else if (seg.startsWith("$") && seg.endsWith("$")) {
+                parts[i] = "$" + seg.slice(1, -1).trim() + "$";
+            }
+        } else {
+            var text = parts[i];
+            if (!text)
+                continue;
+            if (i > 0 && !/^\s/.test(text)) {
+                if (/^[a-zA-Z0-9\u00C0-\u1EF9]/.test(text) || /^\([a-zA-Z0-9\u00C0-\u1EF9]/.test(text)) {
+                    text = " " + text;
+                }
+            }
+            if (i < parts.length - 1 && !/\s$/.test(text)) {
+                if (/[a-zA-Z0-9\u00C0-\u1EF9)]$/.test(text)) {
+                    text = text + " ";
+                }
+            }
+            parts[i] = text;
+        }
+    }
+    return parts.join("");
+}
 function preprocessLatex(content) {
     if (!content)
         return "";
     var text = content;
+    // 000. Giải mã các thực thể HTML tránh lỗi sập bộ phân tích KaTeX
+    text = decodeHtmlEntities(text);
+
+    // 0c. Chuẩn hóa khoảng trắng bên trong dấu $...$ và $$...$$ bằng tokenizer an toàn
+    text = cleanMathAndProseSpacing(text);
+
     // 1. Convert \begin{tabular} to \begin{array} and wrap in $$...$$
     // Strip inner $ delimiters and replace \textbf with \text for clean KaTeX rendering
     text = text.replace(/\\begin\{tabular\}\{([^}]+)\}([\s\S]*?)\\end\{tabular\}/g, function (_m, colSpec, body) {
@@ -144,6 +227,21 @@ function preprocessLatex(content) {
         }
         return "\n$$\n".concat(envContent, "\n$$\n");
     });
+    // 6b. Tự động bọc \begin{aligned} ... \end{aligned} cho khối display math có ký tự canh hàng &
+    text = text.replace(/\$\$([\s\S]*?)\$\$/g, function (match, inner) {
+        var trimmed = inner.trim();
+        if (
+            trimmed.includes("&") &&
+            !trimmed.includes("\\begin{aligned}") &&
+            !trimmed.includes("\\begin{cases}") &&
+            !trimmed.includes("\\begin{matrix}") &&
+            !trimmed.includes("\\begin{bmatrix}") &&
+            !trimmed.includes("\\begin{array}")
+        ) {
+            return "\n$$\n\\begin{aligned}\n" + trimmed + "\n\\end{aligned}\n$$\n";
+        }
+        return match;
+    });
     // 7. Sửa các lỗi OCR LaTeX phổ biến
     text = text.replace(/\\(log|ln|sin|cos|tan|cot|lim|max|min)\s+_/g, "\\$1_");
     text = text.replace(/\\sqrt\s+\[/g, "\\sqrt[");
@@ -157,9 +255,8 @@ function preprocessLatex(content) {
     text = text.replace(/√/g, "\\sqrt");
     text = text.replace(/(\s+|\(|\$)\/=(\s+|\)|\$)/g, "$1\\neq $2");
     text = text.replace(/(\s+|\(|\$)!=(\s+|\)|\$)/g, "$1\\neq $2");
-    // 8. Tách khoảng trắng tự nhiên
-    text = text.replace(/([a-zA-Z0-9à-ỹÀ-Ỹ])(\$[^$\n]+\$)/g, "$1 $2");
-    text = text.replace(/(\$[^$\n]+\$)([a-zA-Z0-9à-ỹÀ-Ỹ])/g, "$1 $2");
+    // 8. Tách khoảng trắng tự nhiên và chuẩn hóa ranh giới công thức toán
+    text = cleanMathAndProseSpacing(text);
     // 9. Tự động bọc $...$ cho đáp án hoặc biểu thức toán đơn lẻ chưa có delimiter
     var trimmed = text.trim();
     if (!trimmed.includes("$") &&

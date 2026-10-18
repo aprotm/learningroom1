@@ -1,0 +1,2635 @@
+{
+  "id": "hsa-full-en-9040",
+  "title": "Đề Thi ĐGNL Chuẩn HSA (Phần 3: Tiếng Anh)",
+  "description": "Đề thi được sinh tự động từ Ngân Hàng Câu Hỏi Tập Trung HSA (100 câu hỏi, tối đa 2-3 chùm câu hỏi/phần).",
+  "category": "full",
+  "durationMinutes": 195,
+  "totalQuestions": 100,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học)",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "dinh-luong-12-q10",
+          "questionNumber": 1,
+          "text": "Có 6 học sinh gồm 2 học sinh trường A, 2 học sinh trường B và 2 học sinh trường C sắp xếp ngồi theo một hàng dọc. Xác suất để được cách sắp xếp mà hai học sinh trường C thì một em ngồi giữa hai học sinh trường A và một em ngồi giữa hai học sinh trường B là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-10-a",
+              "text": "$\\frac{1}{90}$."
+            },
+            {
+              "id": "opt-10-b",
+              "text": "$\\frac{1}{45}$."
+            },
+            {
+              "id": "opt-10-c",
+              "text": "$\\frac{1}{180}$."
+            },
+            {
+              "id": "opt-10-d",
+              "text": "$\\frac{1}{30}$."
+            }
+          ],
+          "correctAnswerId": "opt-10-b",
+          "explanation": "Mỗi phần tử của không gian mẫu $\\Omega$ là một hoán vị của 6 phần tử.\nSố phần tử của không gian mẫu là $n(\\Omega) = 6!$.\nGọi A là biến cố: “Hai học sinh trường C thì một em ngồi giữa hai học sinh trường A và một em ngồi giữa hai học sinh trường B”.\n\n**Ta có:**\n- Sắp xếp 2 học sinh trường A có 2! cách.\n- Sắp xếp 2 học sinh trường B có 2! cách.\n- Sắp xếp 2 học sinh trường C (trong đó 1 học sinh ở giữa 2 học sinh trường A vừa xếp, 1 học sinh ở giữa 2 học sinh trường B vừa xếp) có 2! cách.\n- Xem 2 học sinh trường A và 1 học sinh trường C vừa xếp như một phần tử (ACA), 2 học sinh trường B và 1 học sinh trường C vừa xếp như một phần tử (BCB). Sắp xếp phần tử (ACA) và (BCB) có 2! cách.\n\nVậy $n(A) = 2!. 2!. 2!. 2!$.\nSuy ra xác suất của biến cố A là: $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{1}{45}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q34",
+          "questionNumber": 2,
+          "text": "Cho tứ diện $ABCD$ có $AB$ vuông góc với $CD, AB = CD = 6$. Gọi $M$ là điểm thuộc cạnh $BC$ sao cho $MC = x. BC (0 < x < 1)$. Biết $(P)$ song song với $AB$ và $CD$ lần lượt cắt $BC, DB, AD, AC$ tại $M, N, P, Q$. Diện tích lớn nhất của tứ giác $MNPQ$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "9",
+          "explanation": "![tứ diện ABCD](Images/fig_cau_0034_expl_0_8a6407.png)\n\nXét tứ giác $MNPQ$ có $\\left\\{\\begin{matrix} MQ//NP//AB\\\\ MN//PQ//CD\\end{matrix}\\right.$\n$\\Rightarrow MNPQ$ là hình bình hành.\nMặt khác, $AB\\perp CD \\Rightarrow MQ\\perp MN$.\nDo đó, $MNPQ$ là hình chữ nhật.\nVì $MQ//AB$ nên $\\frac{MQ}{AB} = \\frac{CM}{CB} = x \\Rightarrow MQ = x.AB = 6x$.\nTheo giả thiết $MC = x. BC \\Rightarrow BM = (1 - x)BC$.\nVì $MN//CD$ nên $\\frac{MN}{CD} = \\frac{BM}{BC} = 1 - x \\Rightarrow MN = (1 - x).CD = 6(1 - x)$.\nDiện tích hình chữ nhật $MNPQ$ là:\n$S_{MNPQ} = MN.MQ = 6(1-x).6x = 36x.(1-x) \\le 36\\left(\\frac{x + 1 - x}{2}\\right)^2 = 9$.\nDấu \"=\" xảy ra khi $x = 1 - x \\Leftrightarrow x = \\frac{1}{2}$.\nVậy diện tích tứ giác $MNPQ$ lớn nhất bằng $9$ khi $M$ là trung điểm của $BC$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-11-q10",
+          "questionNumber": 3,
+          "text": "Tập đoàn X có 6 công ty con A, B, C, D, E, F. Trong năm 2020, tỷ lệ doanh thu của các công ty này được biểu thị như biểu đồ sau:\\nNếu doanh thu của công ty E tăng 20% vào năm 2021 và doanh thu của các công ty khác không thay đổi thì doanh thu của tập đoàn X tăng bao nhiêu phần trăm?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-10-a",
+              "text": "2,8 ."
+            },
+            {
+              "id": "opt-10-b",
+              "text": "3,5 ."
+            },
+            {
+              "id": "opt-10-c",
+              "text": "1,8 ."
+            },
+            {
+              "id": "opt-10-d",
+              "text": "4,2 ."
+            }
+          ],
+          "correctAnswerId": "opt-10-.",
+          "explanation": "Gọi doanh thu của công ty E năm 2020 là $a$ .\\nTổng doanh thu của tập đoàn X năm 2020 là $\\frac{100a}{14} = \\frac{50a}{7}$ .\\nDoanh thu của công ty E năm 2021 tăng 20% .\\nSuy ra doanh thu của công ty E năm 2021 tăng $0,2a$ so với năm 2020.\\nTổng doanh thu của tập đoàn X năm 2021 là $\\frac{50a}{7} + 0,2a = \\frac{257a}{35}$ .\\nSuy ra tổng doanh thu của tập đoàn X tăng $\\frac{\\frac{257a}{35} - \\frac{50a}{7}}{\\frac{50a}{7}} \\cdot 100\\% = 2,8\\%$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-08-q16",
+          "questionNumber": 4,
+          "text": "Phương trình $\\sin^4 x + \\cos^4 \\left(x + \\frac{\\pi}{4}\\right) = 1$ có số điểm biểu diễn trên đường tròn lượng giác là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-16-a",
+              "text": "2"
+            },
+            {
+              "id": "opt-16-b",
+              "text": "4"
+            },
+            {
+              "id": "opt-16-c",
+              "text": "6"
+            },
+            {
+              "id": "opt-16-d",
+              "text": "8"
+            }
+          ],
+          "correctAnswerId": "opt-16-b",
+          "explanation": "$\\Leftrightarrow \\left(\\frac{1-\\cos 2x}{2}\\right)^2 + \\frac{1}{4}(\\cos x - \\sin x)^4 = 1$\n$\\Leftrightarrow 1 - 2\\cos 2x + \\cos^2 2x + (1 - \\sin 2x)^2 = 4$\n$\\Leftrightarrow 1 - 2\\cos 2x + \\cos^2 2x + 1 - 2\\sin 2x + \\sin^2 2x = 4$\n$\\Leftrightarrow -2\\cos 2x - 2\\sin 2x = 1$\n$\\Leftrightarrow \\cos 2x + \\sin 2x = -\\frac{1}{2}$\n$\\Leftrightarrow \\sin \\left(2x + \\frac{\\pi}{4}\\right) = -\\frac{1}{2\\sqrt{2}} = \\sin \\alpha$\n$\\Leftrightarrow \\begin{cases} 2x + \\frac{\\pi}{4} = \\alpha + k2\\pi \\\\ 2x + \\frac{\\pi}{4} = \\pi - \\alpha + k2\\pi \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{\\alpha}{2} - \\frac{\\pi}{8} + k\\pi \\\\ x = \\frac{\\pi}{8} - \\frac{\\alpha}{2} + k\\pi \\end{cases}$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-03-q13",
+          "questionNumber": 5,
+          "text": "Ban tổ chức của một buổi hòa nhạc lập danh sách 8 ca sĩ đang được cân nhắc lựa chọn tham gia biểu diễn là A, B, C, D, E, F, G và H. Biết rằng mỗi người biểu diễn 1 tiết mục, có 5 tiết mục tất cả, ca sĩ B hoặc D sẽ biểu diễn cuối, ba ca sĩ A, E và F chắc chắn được chọn và phải biểu diễn liền nhau. Số cách xếp thứ tự biểu diễn là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-13-a",
+              "text": "3450"
+            },
+            {
+              "id": "opt-13-b",
+              "text": "672"
+            },
+            {
+              "id": "opt-13-c",
+              "text": "6720"
+            },
+            {
+              "id": "opt-13-d",
+              "text": "1440"
+            }
+          ],
+          "correctAnswerId": "opt-13-d",
+          "explanation": "Do A, E và F biểu diễn liền nhau nên ta coi là 1, do đó ta cần chọn người biểu diễn từ A, E và F; B; C; D; G; H để sắp xếp vào 5 tiết mục như sau:\n+ Chọn người biểu diễn cho tiết mục thứ 5: có 2 cách (B hoặc D).\n+ Chọn người biểu diễn cho 4 tiết mục còn lại từ A, E và F; B; C; D; G; H trừ đi người đã biểu diễn tiết mục thứ 5: có $A_5^4 = 120$.\n+ Giữa ba ca sĩ A, E và F: có $3! = 6$ cách sắp xếp vị trí biểu diễn cho các tiết mục.\nVậy có $2.120.6 = 1440$ cách sắp xếp tiết mục biểu diễn.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-03-q26",
+          "questionNumber": 6,
+          "text": "Một công ty sản xuất tôn công bố chiều dài và chiều rộng của một tấm tôn lợp mái nhà hình chữ nhật lần lượt là $240 \\pm 0,3\\text{ cm}$ và $107 \\pm 0,1\\text{ cm}$. Khi đó diện tích của tấm tôn là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-26-a",
+              "text": "$25680 \\pm 56,13\\text{ (cm}^2\\text{).}$"
+            },
+            {
+              "id": "opt-26-b",
+              "text": "$34560 \\pm 63,43\\text{ (cm}^2\\text{).}$"
+            },
+            {
+              "id": "opt-26-c",
+              "text": "$26580 \\pm 42,38\\text{ (cm}^2\\text{).}$"
+            },
+            {
+              "id": "opt-26-d",
+              "text": "$30001 \\pm 41,23\\text{ (cm}^2\\text{).}$"
+            }
+          ],
+          "correctAnswerId": "opt-26-a",
+          "explanation": "Gọi $\\bar{a}$ và $\\bar{b}$ lần lượt là chiều dài và chiều rộng của tấm tôn.\nTa có $239,7 \\le \\bar{a} \\le 240,3$ và $106,9 \\le \\bar{b} \\le 107,1$.\nSuy ra $239,7.106,9 = 25623,93 \\le \\bar{a}.\\bar{b} \\le 240,3.107,1 = 25736,13$.\nDo đó $25623,93 - 25680 = -56,07 \\le \\bar{a}.\\bar{b} - 25680 \\le 56,13 = 25736,13 - 25680$.\nVậy diện tích tấm thép là $25680 \\pm 56,13\\text{ (cm}^2\\text{).}$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q37",
+          "questionNumber": 7,
+          "text": "Cho hai mặt phẳng $(P): x - 6y - 6 = 0$ và $(Q): 2x - z - 100 = 0$. Góc giữa hai mặt phẳng $(P)$ và $(Q)$ bằng bao nhiêu độ? (Làm tròn đến hàng đơn vị)",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "82",
+          "explanation": "$\\vec{n_{(P)}} = (1; -6; 0), \\vec{n_{(Q)}} = (2; 0; -1)$\n$\\cos ((P), (Q)) = \\left|\\cos \\left(\\vec{n_{(P)}}, \\vec{n_{(Q)}}\\right)\\right| = \\frac{|1.2 - 6.0 - 0.(-1)|}{\\sqrt{1^2 + 6^2}.\\sqrt{2^2 + 1^2}} = \\frac{2}{\\sqrt{185}} \\Rightarrow ((P), (Q)) \\approx 82^\\circ$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q40",
+          "questionNumber": 8,
+          "text": "Trong nông nghiệp bèo hoa dâu được dùng làm phân bón, nó rất tốt cho cây trồng. Mới đây, các nhà khoa học Việt Nam đã phát hiện ra bèo hoa dâu có thể dùng để chiết xuất ra chất có tác dụng kích thích hệ miễn dịch và hỗ trợ điều trị bệnh ung thư. Bèo hoa dâu được thả nuôi trên mặt nước. Một người đã thả một lượng bèo hoa dâu chiếm $4\\%$ diện tích mặt hồ. Biết rằng cứ sau đúng một tuần bèo phát triển thành $3$ lần số lượng đã có và giả sử tốc độ phát triển của bèo ở mọi thời điểm như nhau. Hỏi sau ít nhất bao nhiêu ngày bèo sẽ vừa phủ kín mặt hồ?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "21",
+          "explanation": "Số lượng bèo ban đầu chiếm $0,04$ diện tích mặt hồ.\\nSau $1$ tuần số lượng bèo là $0,04 \\times 3$ diện tích mặt hồ.\\nSau $2$ tuần số lượng bèo là $0,04 \\times 3^2$ diện tích mặt hồ.\\nSau $n$ tuần số lượng bèo là $0,04 \\times 3^n$ diện tích mặt hồ.\\nĐể bèo phủ kín mặt hồ thì: $0,04 \\times 3^n = 1 \\Rightarrow 3^n = 25 \\Rightarrow n = \\log_3 25$ (tuần).\\nSố ngày tương ứng là $7n = 7\\log_3 25 \\approx 20,51$ (ngày).\\nVậy sau ít nhất $21$ ngày thì bèo hoa dâu sẽ phủ kín mặt hồ.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q48",
+          "questionNumber": 9,
+          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](Images/fig_cau_0048_stem_0_005e0a.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "Điện áp từ 110 kV trở lên."
+            },
+            {
+              "id": "opt-48-b",
+              "text": "Điện áp từ 6 kV đến dưới 22 kV."
+            },
+            {
+              "id": "opt-48-c",
+              "text": "Điện áp từ 22 kV đến dưới 110 kV."
+            },
+            {
+              "id": "opt-48-d",
+              "text": "Điện áp dưới 6 kV."
+            }
+          ],
+          "correctAnswerId": "opt-48-a",
+          "explanation": "Bảng số liệu:\n\n| | Giờ bình thường | Giờ thấp điểm | Giờ cao điểm | Bình quân giá bán lẻ 1 kWh |\n|---|---|---|---|---|\n| Điện áp từ 110 kV trở lên | 1649 | 1044 | 2973 | 1888,67 |\n| Điện áp từ 22 kV đến dưới 110 kV | 1669 | 1084 | 3093 | 1948,67 |\n| Điện áp từ 6 kV đến dưới 22 kV | 1729 | 1124 | 3194 | 2015,67 |\n| Điện áp dưới 6 kV | 1809 | 1184 | 3314 | 2102,33 |\n\nVậy bình quân giá bán lẻ điện của 1 kWh của điện áp từ 110 kV trở lên là thấp nhất.",
+          "imageUrl": "Images/fig_cau_0048_stem_0_005e0a.png",
+          "contextId": "ctx_grp_De_0010_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q49",
+          "questionNumber": 10,
+          "text": "Trong tháng 2/2024, sản lượng tiêu thụ điện của một công ty thép X là 35 428 kWh với mức điện áp là 22kV. Trong đó, điện năng tiêu thụ trong giờ bình thường đạt 85% và trong giờ cao điểm đạt 15%. Tiền điện trong tháng 2/2024 công ty thép X cần trả là bao nhiêu triệu đồng? (Kết quả làm tròn đến hàng phần nghìn)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-49-a",
+              "text": "66,700"
+            },
+            {
+              "id": "opt-49-b",
+              "text": "50,260"
+            },
+            {
+              "id": "opt-49-c",
+              "text": "6670,000"
+            },
+            {
+              "id": "opt-49-d",
+              "text": "66,697"
+            }
+          ],
+          "correctAnswerId": "opt-49-d",
+          "explanation": "Số tiền điện tiêu thụ trong giờ bình thường của công ty thép là:\n85%.35428.1669 = 50 259 932, 2 (đồng)\nSố tiền điện tiêu thụ trong giờ cao điểm của công ty thép là:\n15%.35428.3093 = 16 436 820, 6 (đồng)\nTiền điện trong tháng 2/2024, công ty thép X cần trả là:\n50 259 932, 2 + 16 436 820, 6 = 66 696752, 8 (đồng) ≈ 66, 697 (triệu đồng)",
+          "imageUrl": null,
+          "contextId": "ctx_grp_De_0010_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q50",
+          "questionNumber": 11,
+          "text": "Trong tháng 2/2024, một khu công nghiệp Y tiêu thụ một lượng điện có mức điện áp 10kV. Biết rằng, khu công nghiệp chỉ sản xuất trong giờ bình thường và giờ cao điểm; trong khung giờ cao điểm, sản lượng tiêu thụ điện của khu công nghiệp đạt 15 324 kWh, chiếm 29,1% lượng điện tiêu thụ trong tháng. Để tiết kiệm khoảng 10% tiền điện trong tháng thì sản lượng tiêu thụ điện của khu công nghiệp trong giờ bình thường tăng bao nhiêu phần trăm so với lượng điện tiêu thụ ứng trước đó? Giả sử lượng điện năng tiêu thụ trong tháng của khu công nghiệp không đổi.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-50-a",
+              "text": "20, 69%."
+            },
+            {
+              "id": "opt-50-b",
+              "text": "9, 94%."
+            },
+            {
+              "id": "opt-50-c",
+              "text": "20, 75%."
+            },
+            {
+              "id": "opt-50-d",
+              "text": "17, 14%."
+            }
+          ],
+          "correctAnswerId": "opt-50-c",
+          "explanation": "Tổng sản lượng tiêu thụ điện của khu công nghiệp là:\n15324 : 29, 1% = 52659, 79381 (kWh)\nSản lượng tiêu thụ điện của khu công nghiệp trong giờ bình thường là:\n52659, 79381 - 15324 = 37335, 79381 (kWh)\n\n| | Giờ bình thường | Giờ cao điểm |\n|---|---|---|\n| Tiền điện cần trả (đồng) | 1729 . 37335, 79381 = 64553587, 51 | 3194 . 15324 = 48944856 |\n| TỔNG | 113 498 443, 5 | |\n\nKhi tiết kiệm khoảng 10% tiền điện trong tháng thì tiền điện cần trả là:\n113 498 443, 5 (100% - 10%) = 102 148 599, 2 (đồng)\nGọi sản lượng tiêu thụ điện trong tháng của khu công nghiệp trong giờ bình thường là x (kWh) (0 < x < 52659, 79381).\n⇒ Sản lượng tiêu thụ điện trong tháng của khu công nghiệp trong giờ cao điểm là 52659, 79381 - x.\nTheo bài ra\n\n**ta có:**\n1729x + 3194 (52659, 79381 - x) = 102 148 599, 2 ⇔ x = 45083, 1278\nVậy sản lượng tiêu thụ điện của khu công nghiệp trong giờ bình thường tăng $\\frac{45083, 1278 - 37335, 79381}{37335, 79381} . 100\\% \\approx 20, 75$ so với lượng điện tiêu thụ tương ứng trước đó.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_De_0010_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-12-q31",
+          "questionNumber": 12,
+          "text": "Có bao nhiêu giá trị nguyên của $m$ để phương trình $2^{\\sin^2 x} + 3^{\\cos^2 x} = m.3^{\\sin^2 x}$ có nghiệm?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-31-a",
+              "text": "$7$."
+            },
+            {
+              "id": "opt-31-b",
+              "text": "$4$."
+            },
+            {
+              "id": "opt-31-c",
+              "text": "$5$."
+            },
+            {
+              "id": "opt-31-d",
+              "text": "$6$."
+            }
+          ],
+          "correctAnswerId": "opt-31-4",
+          "explanation": "**Ta có:** $2^{\\sin^2 x} + 3^{\\cos^2 x} = m.3^{\\sin^2 x} \\Leftrightarrow 2^{\\sin^2 x} + 3^{1-\\sin^2 x} = m.3^{\\sin^2 x}$.\nĐặt $t = \\sin^2 x, t \\in [0; 1]$ . Phương trình đã cho trở thành : $2^t + 3^{1-t} = m.3^t \\Leftrightarrow \\left(\\frac{2}{3}\\right)^t + 3^{1-2t} = m$.\nXét hàm số $f(t) = \\left(\\frac{2}{3}\\right)^t + 3^{1-2t}$, với $t \\in [0; 1]$ .\n\n**Ta có:** $f'(t) = \\left(\\frac{2}{3}\\right)^t . \\ln \\frac{2}{3} - 2.3^{1-2t} . \\ln 3$\n$f''(t) = \\left(\\frac{2}{3}\\right)^t . \\left(\\ln \\frac{2}{3}\\right)^2 + 4.3^{1-2t} . (\\ln 3)^2 > 0 \\forall t \\in [0; 1]$ .\n$\\Rightarrow f'(t)$ liên tục và đồng biến trên $[0; 1]$ nên $f'(t) \\le f'(1) = \\frac{2}{3}\\ln \\frac{2}{9} < 0 \\forall t \\in [0; 1]$.\n$\\Rightarrow f(t)$ liên tục và nghịch biến trên $[0; 1]$ nên $f(1) \\le f(t) \\le f(0) \\forall t \\in [0; 1]$\nSuy ra $1 \\le m \\le 4$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-02-q5",
+          "questionNumber": 13,
+          "text": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, $SA \\perp (ABCD)$ . Cắt hình chóp bởi một mặt phẳng qua $A$ vuông góc với $SC$ ta được thiết diện là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-5-a",
+              "text": "một hình chữ nhật."
+            },
+            {
+              "id": "opt-5-b",
+              "text": "một hình vuông."
+            },
+            {
+              "id": "opt-5-c",
+              "text": "một tứ giác có hai đường chéo vuông góc với nhau."
+            },
+            {
+              "id": "opt-5-d",
+              "text": "một hình thoi."
+            }
+          ],
+          "correctAnswerId": "opt-5-c",
+          "explanation": "Gọi $K$ là hình chiếu của $A$ trên $SC$ . Trong $(SAC)$ gọi $I = SO \\cap AK$\nTa có $\\begin{cases} BD \\perp SA \\\\ BD \\perp AC \\end{cases} \\Rightarrow BD \\perp (SAC)$\n$\\Rightarrow BD \\perp SC$ mặt khác $(\\alpha) \\perp SC$ nên $BD // (alpha)$\nTa có $\\begin{cases} I \\in (\\alpha) \\cap (SBD) \\\\ BD \\subset (SBD) \\\\ BD // (\\alpha) \\end{cases}$\n$\\Rightarrow (\\alpha) \\cap (SBD) = HL // BD, H \\in SD, L \\in SB$\n$\\Rightarrow$ Thiết diện là tứ giác $AHKL$ .\nTa có $\\begin{cases} HL // BD \\\\ BD \\perp AK \\end{cases} \\Rightarrow HL \\perp AK \\Rightarrow$ Thiết diện là tứ giác $AHKL$ có hai đường chéo vuông góc với nhau.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-03-q15",
+          "questionNumber": 14,
+          "text": "Cho hàm số $y = ax^3 + bx^2 + cx + d (a, b, c, d \\in \\mathbb{R})$ có đồ thị là đường cong trong hình bên. Có bao nhiêu số dương trong các số $a, b, c, d$?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-15-a",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-15-b",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-15-c",
+              "text": "$2$."
+            },
+            {
+              "id": "opt-15-d",
+              "text": "$4$."
+            }
+          ],
+          "correctAnswerId": "opt-15-1",
+          "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$\nĐồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$\nTa có $y' = 3ax^2 + 2bx + c$\nĐồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$\nVậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q44",
+          "questionNumber": 15,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-2024; 2024]$ để hàm số $y = \\frac{\\sin x + m}{\\sin x - 1}$ nghịch biến trên khoảng $\\left(\\frac{\\pi}{2}; \\pi\\right)$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2023",
+          "explanation": "Ta có $y' = \\cos x \\cdot \\frac{-1 - m}{(\\sin x - 1)^2}$\nHàm số nghịch biến trên khoảng $\\left(\\frac{\\pi}{2}; \\pi\\right) \\Leftrightarrow y' < 0 \\; \\forall x \\in \\left(\\frac{\\pi}{2}; \\pi\\right)$\n$\\Leftrightarrow \\cos x \\cdot \\frac{-1 - m}{(\\sin x - 1)^2} < 0 \\quad (*)$\nTa thấy $\\forall x \\in \\left(\\frac{\\pi}{2}; \\pi\\right)$ thì $\\begin{cases} \\cos x < 0 \\\\ (\\sin x - 1)^2 > 0 \\end{cases}$\nDo đó $(*) \\Leftrightarrow -1 - m > 0 \\Leftrightarrow m < -1$\nMà $m$ thuộc đoạn $[-2024; 2024]$ nên $m \\in",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-08-q39",
+          "questionNumber": 16,
+          "text": "Đa giác đều có 44 đường chéo, thì số cạnh của đa giác là bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "11",
+          "explanation": "Cứ hai đỉnh của đa giác $n$ ($n \\in \\mathbb{N}, n \\ge 3$) đỉnh tạo thành một đoạn thẳng (bao gồm cả cạnh và đường chéo)\nKhi đó số đường chéo là: $C_n^2 - 12 = 44 \\Leftrightarrow \\frac{n!}{(n-2)!.2!} - n = 44$\n$\\Leftrightarrow n(n-1) - 2n = 88 \\Leftrightarrow \\begin{bmatrix} n = 11 \\\\ n = -8 \\end{bmatrix} \\Leftrightarrow n = 11$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-01-q14",
+          "questionNumber": 17,
+          "text": "Cho khối lăng trụ đứng $ABCD.A'B'C'D'$ có đáy là hình thôi cạnh $a$, $\\widehat{ABC} = 120^{\\circ}$. Biết góc giữa hai mặt phẳng $(A'BC)$ và $(A'CD)$ bằng $60^{\\circ}$. Tính thể tích $V$ của khối lăng trụ đã cho.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-14-a",
+              "text": "$V = \\frac{3}{8}a^3$."
+            },
+            {
+              "id": "opt-14-b",
+              "text": "$V = \\frac{3\\sqrt{6}}{8}a^3$."
+            },
+            {
+              "id": "opt-14-c",
+              "text": "$V = \\frac{3\\sqrt{2}}{8}a^3$."
+            },
+            {
+              "id": "opt-14-d",
+              "text": "$V = \\frac{3\\sqrt{3}}{8}a^3$."
+            }
+          ],
+          "correctAnswerId": "opt-14-.",
+          "explanation": "Ta có $ABCD$ là hình thoi cạnh $a$, $\\widehat{ABC} = 120^0$ nên $BD = a$, $AC = a\\sqrt{3}$ và $S_{ABCD} = \\frac{1}{2}AC.BD = \\frac{a^2\\sqrt{3}}{2}$.\nGọi $O = AC \\cap BD$. Ta có $BD \\perp (A'AC) \\Rightarrow BD \\perp A'C$.\nKẻ $OM \\perp A'C$ tại $M$ thì $A'C \\perp (BDM) \\Rightarrow A'C \\perp MD$, do đó góc giữa hai mặt phẳng $(A'BC)$ và $(A'CD)$ là góc giữa hai đường thẳng $MB$ và $MD$. Vậy $\\widehat{BMD} = 60^0$ hoặc $\\widehat{BMD} = 120^0$.\nTH1. $\\widehat{BMD} = 60^0$ thì do $MB = MD$ nên tam giác $BMD$ là tam giác đều, do đó $OM = a\\frac{\\sqrt{3}}{2} \\Rightarrow OM = OC$ (vô lý vì $\\Delta OMC$ vuông tại $M$).\nTH2. $\\widehat{BMD} = 120^0$ thì do tam giác $BMD$ cân tại $M$ nên $\\widehat{BMO} = 60^0 \\Rightarrow MO = BO.\\cot 60^0 = \\frac{a\\sqrt{3}}{6}$, do đó $MC = \\sqrt{OC^2 - MO^2} = \\frac{a\\sqrt{6}}{3}$.\nCó tam giác $AA'C$ đồng dạng với tam giác $MOC$ nên $\\frac{AA'}{AC} = \\frac{MO}{MC} \\Rightarrow AA' = \\frac{a\\sqrt{6}}{4}$.\nVậy $V = AA'.S_{ABCD} = \\frac{a\\sqrt{6}}{4}.\\frac{a^2\\sqrt{3}}{2} = \\frac{3\\sqrt{2}}{8}a^3$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q20",
+          "questionNumber": 18,
+          "text": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ và gọi $A; B$ là hai hình phẳng được gạch trong hình bên dưới lần lượt có diện tích bằng 14 và 5 .\nGiá trị của $I = \\int_{-1}^{0} f(3x+1)\\mathrm{d}x$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-20-a",
+              "text": "$9$."
+            },
+            {
+              "id": "opt-20-b",
+              "text": "$\\frac{19}{3}$."
+            },
+            {
+              "id": "opt-20-c",
+              "text": "$27$."
+            },
+            {
+              "id": "opt-20-d",
+              "text": "$3$."
+            }
+          ],
+          "correctAnswerId": "opt-20-.",
+          "explanation": "Xét $I = \\int_{-1}^{0} f(3x+1)\\mathrm{d}x$\nĐặt $3x+1 = t \\Rightarrow \\mathrm{d}x = \\frac{1}{3}\\mathrm{d}t$\nVới $x=-1 \\Rightarrow t=-2$\n$x=0 \\Rightarrow t=1$\n$\\Rightarrow I = \\int_{-2}^{1} f(t)\\frac{1}{3}\\mathrm{d}t = \\frac{1}{3}\\int_{-2}^{1} f(x)\\mathrm{d}x = \\frac{1}{3}\\left[ \\int_{-2}^{0} f(x)\\mathrm{d}x + \\int_{0}^{1} f(x)\\mathrm{d}x \\right] = \\frac{1}{3}(S_A - S_B) = 3$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q11",
+          "questionNumber": 19,
+          "text": "Trong một buổi giao lưu, có 7 học sinh trường A và 7 học sinh trường B ngồi vào 2 bàn dài đối diện nhau. Hỏi có bao nhiêu cách xếp sao cho 2 người ngồi đối diện và ngồi cạnh nhau thì không cùng trường?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "2.7!7!."
+            },
+            {
+              "id": "opt-11-b",
+              "text": "7!7!."
+            },
+            {
+              "id": "opt-11-c",
+              "text": "7!."
+            },
+            {
+              "id": "opt-11-d",
+              "text": "2.7!."
+            }
+          ],
+          "correctAnswerId": "opt-11-a",
+          "explanation": "Đánh số 14 vị trí ngồi từ 1 đến 14 trong đó 1 đến 7 là hàng 1 thuộc bàn 1, vị trí số 8 đến 14 là hàng 2 thuộc bàn 2.\nGiả sử 1 học sinh trường A ngồi vị trí số 1 thì các học sinh còn lại của trường A chỉ ngồi ở vị trí số lẻ (vì 2 người ngồi đối diện và cạnh nhau thì không cùng trường), còn 7 học sinh của trường B chỉ ngồi ở vị trí số chẵn. Số cách sắp xếp lúc này là 7!7!.\nTương tự với trường hợp học sinh trường A ngồi ở vị trí số chẵn, ta cũng có 7!7!.\nVậy số cách cần tìm là 2.7!7!.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q6",
+          "questionNumber": 20,
+          "text": "Cho tập hợp $A = \\{2; 4; 6; 9\\}$ và $B = \\{1; 2; 3; 4\\}$. Tập hợp $A \\setminus B$ bằng tập nào sau đây?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-6-a",
+              "text": "$\\{6; 9\\}."
+            },
+            {
+              "id": "opt-6-b",
+              "text": "$\\varnothing.$"
+            },
+            {
+              "id": "opt-6-c",
+              "text": "$\\{1; 2; 3; 5\\}."
+            },
+            {
+              "id": "opt-6-d",
+              "text": "$\\{1; 3; 6; 9\\}.$"
+            }
+          ],
+          "correctAnswerId": "opt-6-a",
+          "explanation": "Tập hợp $A \\setminus B$ gồm những phần tử thuộc $A$ nhưng không thuộc $B$.\n$\\Rightarrow A \\setminus B = \\{6; 9\\}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-05-q34",
+          "questionNumber": 21,
+          "text": "Cho khối lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác cân với $AB = AC = 2, \\widehat{BAC} = 120^\\circ$. Mặt phẳng $(AB'C')$ tạo với đáy một góc $60^\\circ$. Thể tích $V$ của khối lăng trụ đã cho bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "3",
+          "explanation": "![khối lăng trụ đứng](Images/fig_cau_0034_expl_0_86cd03.png)\n\nGọi $H$ là trung điểm của $B'C'$, khi đó góc giữa $(AB'C')$ và đáy là góc $\\widehat{AHA'} = 60^\\circ$.\nTa có $S_{\\Delta ABC} = \\frac{1}{2} AC.AB.\\sin 120^\\circ = \\sqrt{3}$.\n$B'C' = BC = \\sqrt{AB^2 + AC^2 - 2AB.AC.\\cos 120^\\circ} = \\sqrt{2^2 + 2^2 - 2.2.2.\\frac{-1}{2}} = 2\\sqrt{3}$\n$\\Rightarrow A'H = \\frac{2S_{\\Delta ABC}}{B'C'} = 1 \\Rightarrow AA' = A'H.\\tan 60^\\circ = \\sqrt{3}$.\nVậy $V = S_{\\Delta ACB}.AA' = 3$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-08-q33",
+          "questionNumber": 22,
+          "text": "Trong không gian $Oxyz$, cho hình chóp $S.ABC$ có tọa độ các điểm $A(1; 1; 3)$, $B(2; 3; 3)$, $C(0; 3; 4)$ và $S$ thuộc tia $Oy$. Khi chiều cao của hình chóp $S.ABC$ bằng $\\frac{14}{\\sqrt{21}}$ thì tung độ điểm $S$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "1",
+          "explanation": "$\\vec{AB} = (1; 2; 0)$, $\\vec{AC} = (-1; 2; 1)$.\nMặt phẳng $(ABC)$ nhận $\\left[\\vec{AB}, \\vec{AC}\\right] = (2; -1; 4)$ làm vectơ pháp tuyến và đi qua $A$.\n$\\Rightarrow (ABC): 2(x - 1) - (y - 1) + 4(z - 3) = 0 \\Leftrightarrow 2x - y + 4z - 13 = 0$.\nVì $S$ thuộc tia $Oy$ nên $S(0; s; 0)$ ($s \\ge 0$).\nChiều cao của hình chóp $S.ABC$ là:\n$d(S, (ABC)) = \\frac{|-s - 13|}{\\sqrt{2^2 + (-1)^2 + 4^2}} \\Leftrightarrow \\frac{14}{\\sqrt{21}} = \\frac{|-s - 13|}{\\sqrt{21}} \\Leftrightarrow |s + 13| = 14 \\Leftrightarrow s = 1$ (do $s \\ge 0$).\nVậy tung độ điểm $S$ bằng 1.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-05-q11",
+          "questionNumber": 23,
+          "text": "Biết nghiệm dương nhỏ nhất của phương trình $\\cot x - 1 = \\frac{\\cos 2x}{1 + \\tan x} + \\sin^2 x - \\frac{1}{2}\\sin 2x$ có dạng $x = \\frac{a\\pi}{b}$; $\\frac{a}{b}$ là phân số tối giản. Khi đó $a^2 + b^2$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "13"
+            },
+            {
+              "id": "opt-11-b",
+              "text": "10"
+            },
+            {
+              "id": "opt-11-c",
+              "text": "17"
+            },
+            {
+              "id": "opt-11-d",
+              "text": "29"
+            }
+          ],
+          "correctAnswerId": "opt-11-c",
+          "explanation": "Điều kiện. $\\begin{cases} \\sin 2x \\neq 0 \\\\ \\tan x \\neq -1 \\end{cases}$\n$(1) \\iff \\frac{\\cos x}{\\sin x} - 1 = \\frac{\\cos^2 x - \\sin^2 x}{1 + \\frac{\\sin x}{\\cos x}} + \\sin x(\\sin x - \\cos x)$\n$\\iff \\frac{\\cos x - \\sin x}{\\sin x} = \\frac{\\cos x(\\cos^2 x - \\sin^2 x)}{\\frac{\\sin x + \\cos x}{\\cos x}} + \\sin x(\\sin x - \\cos x)$\n$\\iff \\frac{\\cos x - \\sin x}{\\sin x} = \\cos x(\\cos x - \\sin x) + \\sin x(\\sin x - \\cos x)$\n$\\iff (^\\circ)(\\cos x - \\sin x)(\\sin^2 x - \\sin x \\cos x + 1) = 0$\n$\\iff \\left[\\begin{array}{l} \\cos x - \\sin x = 0 \\\\ \\sin^2 x - \\sin x \\cos x + 1 = 0 \\end{array}\\right.$\nXét $\\cos x - \\sin x = 0 \\iff \\tan x = 1 \\iff x = \\frac{\\pi}{4} + k\\pi; k \\in \\mathbb{Z}$\nXét $\\sin^2 x - \\sin x \\cos x + 1 = 0 \\iff \\frac{1 - \\cos 2x}{2} - \\frac{\\sin 2x}{2} + 1 = 0 \\iff \\sin 2x + \\cos 2x - 3 = 0$ (vô nghiệm)",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-03-q35",
+          "questionNumber": 24,
+          "text": "Diện tích hình phẳng tạo bởi trục hoành, đồ thị hàm số $y = 2$ và các đường tiệm cận của đồ thị hàm số $f(x) = \\frac{5x^2 - 8}{\\sqrt{x^2 - 3x}}$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "6",
+          "explanation": "Tập xác định $D = (-\\infty; 0) \\cup (3; +\\infty)$.\n\n**Ta có:**\n$\\lim_{x \\to +\\infty} \\frac{f(x)}{x} = \\lim_{x \\to +\\infty} \\frac{5x^2 - 8}{x\\sqrt{x^2 - 3x}} = \\lim_{x \\to +\\infty} \\frac{5 - \\frac{8}{x^2}}{\\sqrt{1 - \\frac{3}{x}}} = 5 = a$\n$\\lim_{x \\to +\\infty} [f(x) - ax] = \\lim_{x \\to +\\infty} \\left[ \\frac{5x^2 - 8}{\\sqrt{x^2 - 3x}} - 5x \\right] = \\lim_{x \\to +\\infty} \\frac{5x^2 - 5x\\sqrt{x^2 - 3x} - 8}{\\sqrt{x^2 - 3x}} = \\frac{15}{2} = b$\n$\\Rightarrow$ Đường thẳng $y = 5x + \\frac{15}{2}$ là tiệm cận xiên của đồ thị hàm số (khi $x \\to +\\infty$).\n$\\lim_{x \\to -\\infty} \\frac{f(x)}{x} = \\lim_{x \\to -\\infty} \\frac{5x^2 - 8}{x\\sqrt{x^2 - 3x}} = \\lim_{x \\to -\\infty} \\frac{5 - \\frac{8}{x^2}}{-\\sqrt{1 - \\frac{3}{x}}} = -5 = a'$\n$\\lim_{x \\to -\\infty} [f(x) - a'x] = \\lim_{x \\to -\\infty} \\left[ \\frac{5x^2 - 8}{\\sqrt{x^2 - 3x}} + 5x \\right] = \\lim_{x \\to -\\infty} \\frac{5x^2 + 5x\\sqrt{x^2 - 3x} - 8}{\\sqrt{x^2 - 3x}} = -\\frac{15}{2} = b'$\n$\\Rightarrow$ Đường thẳng $y = -5x - \\frac{15}{2}$ là tiệm cận xiên của đồ thị hàm số (khi $x \\to -\\infty$).\n$\\lim_{x \\to 0^-} f(x) = \\lim_{x \\to 0^-} \\frac{5x^2 - 8}{\\sqrt{x^2 - 3x}} = -\\infty$\n(Vì $\\lim_{x \\to 0^-} (5x^2 - 8) = -8 < 0$; $\\lim_{x \\to 0^-} \\sqrt{x^2 - 3x} = 0; \\sqrt{x^2 - 3x} > 0 \\ \\forall x \\to 0^-$)\n$\\Rightarrow$ Đường thẳng $x = 0$ là tiệm cận đứng của đồ thị hàm số.\n$\\lim_{x \\to 3^+} f(x) = \\lim_{x \\to 3^+} \\frac{5x^2 - 8}{\\sqrt{x^2 - 3x}} = +\\infty$\n(Vì $\\lim_{x \\to 3^+} (5x^2 - 8) = 37 > 0$; $\\lim_{x \\to 3^+} \\sqrt{x^2 - 3x} = 0; \\sqrt{x^2 - 3x} > 0 \\ \\forall x \\to 3^+$)\n$\\Rightarrow$ Đường thẳng $x = 3$ là tiệm cận đứng của đồ thị hàm số.\nVậy đồ thị hàm số có hai đường tiệm cận xiên là $y = 5x + \\frac{15}{2}$ và $y = -5x - \\frac{15}{2}$; hai đường tiệm cận đứng là $x = 0$ và $x = 3$.\nHình phẳng cần tìm có dạng hình chữ nhật với chiều rộng bằng $2$ và chiều dài bằng $3$.\nDiện tích hình phẳng cần tìm bằng $2.3 = 6$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-12-q12",
+          "questionNumber": 25,
+          "text": "Nghiệm âm lớn nhất của phương trình $|\\sin x + \\cos x| + \\sin x \\cos x = 1$ có dạng $\\frac{a\\pi}{b}$ ($a, b \\in \\mathbb{Z}$, $\\frac{a}{b}$ là phân số tối giản, khi đó",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-12-a",
+              "text": "$a = b - 2$"
+            },
+            {
+              "id": "opt-12-b",
+              "text": "$a + 2b + 1 = 0$"
+            },
+            {
+              "id": "opt-12-c",
+              "text": "$|b - a| = 1$"
+            },
+            {
+              "id": "opt-12-d",
+              "text": "$|a + 2b| = 3$"
+            }
+          ],
+          "correctAnswerId": "opt-12-3",
+          "explanation": "Đặt $t = |\\sin x + \\cos x| \\left(0 \\le t \\le \\sqrt{2}\\right) \\Rightarrow t^2 = 1 + 2 \\sin x \\cos x \\Rightarrow \\sin x \\cos x = \\frac{t^2 - 1}{2}$\n$PT \\Leftrightarrow t + \\frac{t^2 - 1}{2} = 1 \\Leftrightarrow t^2 + 2t - 3 = 0 \\Leftrightarrow \\begin{cases} t = 1 \\\\ t = -3 (L) \\end{cases}$\n$\\Rightarrow |\\sin x + \\cos x| = 1 \\Leftrightarrow x = \\frac{k\\pi}{2} (k \\in \\mathbb{Z})$\nVậy nghiệm âm lớn nhất là $x = -\\frac{\\pi}{2} \\Rightarrow \\begin{cases} a = -1, b = 2 \\\\ a = 1, b = -2 \\end{cases}$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-01-q17",
+          "questionNumber": 26,
+          "text": "Cho hàm số $f(x)$ xác định trên $\\mathbb{R} \\setminus \\left\\{ \\frac{1}{2} \\right\\}$ thỏa mãn $f'(x) = \\frac{2}{2x - 1}$, $f(0) = 1$, $f(1) = 2$. Giá trị của biểu thức $f(-1) + f(3)$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-17-a",
+              "text": "$2 + \\ln 15$."
+            },
+            {
+              "id": "opt-17-b",
+              "text": "$3 + \\ln 15$."
+            },
+            {
+              "id": "opt-17-c",
+              "text": "$\\ln 15$."
+            },
+            {
+              "id": "opt-17-d",
+              "text": "$4 + \\ln 15$."
+            }
+          ],
+          "correctAnswerId": "opt-17-b",
+          "explanation": "**Ta có:** $\\int \\frac{2}{2x - 1} dx = \\ln|2x - 1| + C = f(x)$\nVới $x < \\frac{1}{2}$, $f(0) = 1 \\Rightarrow C = 1$ nên $f(-1) = 1 + \\ln 3$\nVới $x > \\frac{1}{2}$, $f(1) = 2 \\Rightarrow C = 2$ nên $f(3) = 2 + \\ln 5$\nNên $f(-1) + f(3) = 3 + \\ln 15$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-09-q37",
+          "questionNumber": 27,
+          "text": "Trong không gian $Oxyz$, cho hai mặt phẳng $(\\alpha) : mx + y - mz + 1 = 0$ và $(\\beta) : 3x + m^2y = 0$. Có bao nhiêu giá trị thực của $m$ để $(\\alpha) \\perp (\\beta)$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2",
+          "explanation": "($\\alpha$) có vecto pháp tuyến là $\\overrightarrow{n_{(\\alpha)}} = (m; 1; -m)$, ($\\beta$) có vecto pháp tuyến là $\\overrightarrow{n_{(\\beta)}} = (3; m^2; 0)$.\nĐể $(\\alpha) \\perp (\\beta)$ thì $\\overrightarrow{n_{(\\alpha)}} \\cdot \\overrightarrow{n_{(\\beta)}} = 0 \\Leftrightarrow 3m + m^2 = 0 \\Leftrightarrow \\begin{cases} m = 0 \\\\ m = -3 \\end{cases}$.\nVậy có 2 giá trị thực của $m$ thỏa mãn.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-16-q48",
+          "questionNumber": 28,
+          "text": "Gọi G là trọng tâm của tam giác ABC. Khoảng cách OG là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "$\\sqrt{2}$."
+            },
+            {
+              "id": "opt-48-b",
+              "text": "$\\sqrt{3}$."
+            },
+            {
+              "id": "opt-48-c",
+              "text": "1"
+            },
+            {
+              "id": "opt-48-d",
+              "text": "2"
+            }
+          ],
+          "correctAnswerId": "opt-48-a",
+          "explanation": "Tọa độ trọng tâm G của tam giác ABC là\n$x_G = \\frac{x_A + x_B + x_C}{3} = \\frac{-5 + 1 + 7}{3} = 1$.\n$y_G = \\frac{y_A + y_B + y_C}{3} = \\frac{1 + 5 - 3}{3} = 1$.\n$\\Rightarrow G(1; 1) \\Rightarrow OG = \\sqrt{x_G^2 + y_G^2} = \\sqrt{1^2 + 1^2} = \\sqrt{2}$.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_De_0016_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-16-q49",
+          "questionNumber": 29,
+          "text": "Gọi M là trung điểm cạnh AC. Gọi N là điểm sao cho BMCN là hình bình hành. Tổng hoành độ và tung độ của N bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-49-a",
+              "text": "7"
+            },
+            {
+              "id": "opt-49-b",
+              "text": "8"
+            },
+            {
+              "id": "opt-49-c",
+              "text": "9"
+            },
+            {
+              "id": "opt-49-d",
+              "text": "10"
+            }
+          ],
+          "correctAnswerId": "opt-49-d",
+          "explanation": "Ta có M là trung điểm $AC \\Rightarrow M\\left(\\frac{-5+7}{2}; \\frac{1-3}{2}\\right) \\Rightarrow M(1; -1)$.\nVì BMCN là hình bình hành nên:\n$\\vec{BM} = \\vec{NC} \\Leftrightarrow \\begin{cases} x_N = 1 + 7 - 1 = 7 \\\\ y_N = 5 + (-3) - (-1) = 3 \\end{cases} \\Rightarrow N(7; 3)$\n$\\Rightarrow x_N + y_N = 7 + 3 = 10$.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_De_0016_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-16-q50",
+          "questionNumber": 30,
+          "text": "Gọi D là điểm nằm trên cạnh BC sao cho đường tròn đường kính DB tiếp xúc trục tung. Hiệu hoành độ và tung độ của D là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-50-a",
+              "text": "2"
+            },
+            {
+              "id": "opt-50-b",
+              "text": "2,5"
+            },
+            {
+              "id": "opt-50-c",
+              "text": "3"
+            },
+            {
+              "id": "opt-50-d",
+              "text": "3,5"
+            }
+          ],
+          "correctAnswerId": "opt-50-c",
+          "explanation": "Ta có $\\vec{BC} = (6; -8)$. Phương trình tham số của đường thẳng BC:\n$\\begin{cases} x = 1 + 6t \\\\ y = 5 - 8t \\end{cases}$\nVì D nằm trên cạnh BC nên $D(1 + 6t; 5 - 8t)$ với\n$1 \\le 1 + 6t \\le 7 \\Leftrightarrow 0 \\le t \\le 1$.\nGọi I là trung điểm $BD \\Rightarrow I$ là tâm đường tròn đường kính $DB$\n$\\Rightarrow I\\left(\\frac{x_B + x_D}{2}; \\frac{y_B + y_D}{2}\\right) = I(1 + 3t; 5 - 4t)$\nĐường tròn tiếp xúc với trục tung $Oy$ khi:\n$d(I, Oy) = IB \\Leftrightarrow |1 + 3t| = |5t| \\Leftrightarrow \\begin{cases} 1 + 3t = 5t \\Rightarrow t = 1/2 (t/m) \\\\ 1 + 3t = -5t \\Rightarrow t = -1/8 (l) \\end{cases}$\nVới $t = 1/2$, ta có $D(4; 1) \\Rightarrow x_D - y_D = 4 - 1 = 3$.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_De_0016_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-01-q43",
+          "questionNumber": 31,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc $(-2025; 2025)$ để hàm số $y = \\frac{m\\log_2 x - 2}{\\log_2 x - m - 1}$ nghịch biến trên $(4; +\\infty)$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2022",
+          "explanation": "Đặt $t = \\log_2 x$.\nTa có $x \\in (4; +\\infty) \\Leftrightarrow t \\in (2; +\\infty)$.\nHàm số được viết lại $y = \\frac{mt - 2}{t - m - 1}$ (1).\nVì $t = \\log_2 x$ đồng biến trên $(0; +\\infty)$ nên yêu cầu bài toán $\\Leftrightarrow$\n- **(1)** nghịch biến trên $(2; +\\infty)$\n\n$\\Leftrightarrow \\begin{cases} -m(m + 1) + 2 < 0 \\\\ m + 1 \\le 2 \\end{cases} \\Leftrightarrow \\begin{cases} \\left[\\begin{array}{l} m < -2 \\\\ m > 1 \\end{array}\\right. \\\\ m \\le 1 \\end{cases} \\Leftrightarrow m < -2$\nKết hợp điều kiện $m$ thuộc $(-2025; 2025)$ nên có $2022$ giá trị $m$ thỏa mãn",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-11-q9",
+          "questionNumber": 32,
+          "text": "Có bao nhiêu số nguyên $m \\in [-10; 10]$ để hàm số $y = \\left|mx^3 - 3mx^2 + (3m - 2)x + 2 - m\\right|$ có 5 điểm cực trị?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "7"
+            },
+            {
+              "id": "opt-9-b",
+              "text": "10"
+            },
+            {
+              "id": "opt-9-c",
+              "text": "9"
+            },
+            {
+              "id": "opt-9-d",
+              "text": "11"
+            }
+          ],
+          "correctAnswerId": "opt-9-b",
+          "explanation": "Xét $f(x) = mx^3 - 3mx^2 + (3m - 2)x + 2 - m = (x - 1)\\left(mx^2 - 2mx + m - 2\\right)$\n$\\Rightarrow f'(x) = 3mx^2 - 6mx + (3m - 2)$\nVì hàm số $y = f(x)$ có tối đa hai điểm cực trị và phương trình $f(x) = 0$ có tối đa 3 nghiệm thực phân biệt\nnên hàm số $y = |f(x)|$ có 5 điểm cực trị.\n$\\Leftrightarrow$ Hàm số $y = f(x)$ có hai điểm cực trị và phương trình $f(x) = 0$ có 3 nghiệm thực phân biệt.\n$\\Leftrightarrow$ Phương trình $f'(x) = 0$ có hai nghiệm phân biệt và phương trình $mx^2 - 2mx + m - 2 = 0$ (*) có 3 nghiệm thực phân biệt khác 1.\n$\\Leftrightarrow \\begin{cases} m \\neq 0 \\\\ \\Delta'_{f'(x)} = 9m^2 - 3m(3m - 2) > 0 \\\\ \\Delta'_{(*)} = m^2 - m(m - 2) > 0 \\\\ m - 2m + m - 2 \\neq 0 \\end{cases} \\Leftrightarrow m > 0$.\nMà $m \\in [-10; 10], m \\in \\mathbb{Z}$ nên $m \\in \\{1; 2; \\dots; 10\\}$.\nVậy có 10 giá trị $m$ thỏa mãn ycbt.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-05-q45",
+          "questionNumber": 33,
+          "text": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Góc giữa $(BA'C)$ và $(DA'C)$ bằng bao nhiêu độ?\n\n![hình lăng trụ đứng tam giác](Images/fig_cau_0045_stem_0_c841fa.png)",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "60",
+          "explanation": "- Kẻ $BH \\perp A'C, (H \\in A'C)$ (2).\n- Mặt khác,\n\n**ta có:** $BD \\perp AC, AA' \\perp (ABCD) \\Rightarrow AA' \\perp BD \\Rightarrow BD \\perp (ACA') \\Rightarrow BD \\perp A'C$ (2).\nTừ\n- **(1)** và\n- **(2)** suy ra: $A'C \\perp (BDH) \\Rightarrow A'C \\perp DH$.\n\nDo đó, $((BA'C), (DA'C)) = (HB, HD)$.\n- Xét tam giác vuông $BCA'$ có:\n\n$\\frac{1}{BH^2} = \\frac{1}{BC^2} + \\frac{1}{BA'^2} = \\frac{3}{2a^2}$\n$\\Rightarrow BH = a \\cdot \\sqrt{\\frac{2}{3}} \\Rightarrow DH = a \\cdot \\sqrt{\\frac{2}{3}}$\n+\n\n**Ta có:** $\\cos \\widehat{BHD} = \\frac{2 \\cdot BH^2 - BD^2}{2BH^2} = -\\frac{1}{2} \\Rightarrow \\widehat{BHD} = 120^\\circ$.\nVậy $((BA'C), (DA'C)) = 180^\\circ - 120^\\circ = 60^\\circ$.",
+          "imageUrl": "Images/fig_cau_0045_stem_0_c841fa.png",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-19-q3",
+          "questionNumber": 34,
+          "text": "Thống kê thời gian dùng điện thoại thông minh của 40 học sinh lớp 10B trong 1 ngày được cho trong bảng sau:\n| Thời gian (giờ) | [0;1) | [1;2) | [2;3) | [3;4) | [4;5) |\n| Số học sinh | 5 | 18 | 10 | 5 | 2 |\n\nNhóm chứa tứ phân vị thứ nhất là\n\n![bảng thống kê](Images/fig_cau_0003_stem_0_ce5a94.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-3-a",
+              "text": "[5;18)."
+            },
+            {
+              "id": "opt-3-b",
+              "text": "[2;3)."
+            },
+            {
+              "id": "opt-3-c",
+              "text": "[0;1)."
+            },
+            {
+              "id": "opt-3-d",
+              "text": "[1;2)."
+            }
+          ],
+          "correctAnswerId": "opt-3-.",
+          "explanation": "Cỡ mẫu $n = 40$. Gọi $x_1, x_2, \\dots, x_{40}$ là thời gian dùng điện thoại của 40 học sinh và giả sử dãy này đã được sắp xếp theo thứ tự không giảm. Khi đó tứ phân vị thứ nhất là $\\frac{x_{10} + x_{11}}{2}$. Do hai giá trị $x_{10}, x_{11}$ thuộc nhóm $",
+          "imageUrl": "Images/fig_cau_0003_stem_0_ce5a94.png",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-05-q27",
+          "questionNumber": 35,
+          "text": "Một thư viện có 9 quyển sách Văn học, 10 quyển sách Khoa học tự nhiên và 12 quyển sách Kinh tế học, các quyển sách đôi một khác nhau. Có 10 học sinh muốn mượn mỗi bạn 1 quyển sách. Hỏi nếu thư viện yêu cầu sau khi họ mượn xong mỗi thể loại còn ít nhất 1 quyển thì họ có bao nhiêu cách mượn sách?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-27-a",
+              "text": "$A_{31}^{10} - 9! - 22.10!$."
+            },
+            {
+              "id": "opt-27-b",
+              "text": "$A_{31}^{10} - 9! - 10! - 12!$."
+            },
+            {
+              "id": "opt-27-c",
+              "text": "$22.9! + 10! + A_{12}^{10}$."
+            },
+            {
+              "id": "opt-27-d",
+              "text": "$A_{31}^{10} - 22.9! - 10!$."
+            }
+          ],
+          "correctAnswerId": "opt-27-.",
+          "explanation": "Số cách mượn 10 quyển bất kì cho 10 học sinh là: $A_{9+10+12}^{10} = A_{31}^{10}$. Ta dùng phần bù để giải bài toán trên như sau:\n- Số cách để 10 học sinh mượn hết sách cả 9 sách Văn học và 1 quyển thuộc hai thể loại còn lại là:\n\n$A_{10+12}^{1} \\cdot 9! = 22.9!$.\n+ Số cách để 10 học sinh mượn hết sách 10 sách Khoa học tự nhiên là: $10!$.\n- 10 học sinh không thể mượn hết sách Kinh tế học (do $10 < 12$ và mỗi người chỉ mượn 1 quyển).\n\nSố cách mượn thỏa mãn yêu cầu bài toán là: $A_{31}^{10} - 22.9! - 10!$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-03-q31",
+          "questionNumber": 36,
+          "text": "$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x}$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-31-a",
+              "text": "$+\\infty$."
+            },
+            {
+              "id": "opt-31-b",
+              "text": "$0$."
+            },
+            {
+              "id": "opt-31-c",
+              "text": "$\\frac{5}{3}$."
+            },
+            {
+              "id": "opt-31-d",
+              "text": "$\\frac{5}{6}$. (K,BT,VDC)"
+            }
+          ],
+          "correctAnswerId": "opt-31-}",
+          "explanation": "Đáp án\n$\\frac{5}{6}$.\n(K,BT,VDC)\n\nGiải thích\n$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1 - \\sqrt{1-x} + 1}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} - \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = A - B$\n$A = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt[3]{1+x} - 1)\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\lim_{x \\to 0} \\frac{1+x-1}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}$\n$= \\lim_{x \\to 0} \\frac{1}{\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\frac{1}{3}$\n$B = \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt{1-x} - 1)(\\sqrt{1-x} + 1)}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{1-x-1}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{-x}{x(\\sqrt{1-x} + 1)}$\n$= \\lim_{x \\to 0} \\frac{-1}{(\\sqrt{1-x} + 1)} = -\\frac{1}{2}$\n$\\Rightarrow \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\frac{1}{3} + \\frac{1}{2} = \\frac{5}{6}$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-05-q25",
+          "questionNumber": 37,
+          "text": "Cho tam giác $ABC$ đều cạnh $a$. Một điểm $M$ thuộc miền trong tam giác $ABC$. Tính tổng khoảng cách từ điểm $M$ đến ba cạnh của tam giác.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-25-a",
+              "text": "$a\\sqrt{2}$"
+            },
+            {
+              "id": "opt-25-b",
+              "text": "$3a\\sqrt{2}$"
+            },
+            {
+              "id": "opt-25-c",
+              "text": "$\\frac{a\\sqrt{2}}{3}$"
+            },
+            {
+              "id": "opt-25-d",
+              "text": "$\\frac{a\\sqrt{3}}{2}$"
+            }
+          ],
+          "correctAnswerId": "opt-25-}",
+          "explanation": "Gọi $D, E, F$ lần lượt là hình chiếu của $M$ trên các cạnh $BC, AC, AB$. Gọi $H$ là trung điểm $BC$. Khi đó:\n$S_{ABC} = S_{ABM} + S_{ACM} + S_{BCM} \\Leftrightarrow \\frac{1}{2}AH.BC = \\frac{1}{2}ME.AB + \\frac{1}{2}MF.AC + \\frac{1}{2}MD.BC$\n$\\Leftrightarrow AH.BC = (MD + ME + MF).BC$\n$\\Leftrightarrow MD + ME + MF = AH = \\frac{a\\sqrt{3}}{2}$.\n\nVậy tổng khoảng cách từ điểm $M$ đến các cạnh bằng $\\frac{a\\sqrt{3}}{2}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-09-q38",
+          "questionNumber": 38,
+          "text": "Thái độ Giới tính | Hài lòng | Không hài lòng\nNam | 35 | 25\nNữ | 10 | 50\n\nMột ứng dụng trên điện thoại thực hiện khảo sát ý kiến người dùng về tính năng mới cập nhật. Kết quả được ghi như bảng sau:\n\n| Thái độ Giới tính | Hài lòng | Không hài lòng |\n| --- | --- | --- |\n| Nam | 35 | 25 |\n| Nữ | 10 | 50 |\n\nCần chọn ngẫu nhiên một ý kiến người dùng để làm báo cáo. Xác suất để ý kiến đó đến từ người dùng nam, bằng rằng đó là ý kiến hài lòng bằng bao nhiêu? (Kết quả viết dưới dạng phân số tối giản)",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "7/9",
+          "explanation": "![bảng số liệu](Images/fig_cau_0038_expl_0_544974.png)\n\nGọi $A$ là biến cố: “Ý kiến được chọn đến từ người dùng nam”.\nGọi $B$ là biến cố: “Ý kiến được chọn là hài lòng” .\nTổng số ý kiến của người dùng nam là $35 + 25 = 60$ (ý kiến).\nTổng số ý kiến hài lòng là $35 + 10 = 45$ (ý kiến).\nTổng số ý kiến là $35 + 10 + 25 + 50 = 120$ (ý kiến).\n\n**Ta có:** $P(A) = \\frac{60}{120} = \\frac{1}{2}$; $P(B|A) = \\frac{35}{60} = \\frac{7}{12}$; $P(B) = \\frac{45}{120} = \\frac{3}{8}$.\nÁp dụng công thức Bayes, xác suất cần tìm là:\n$P(A|B) = \\frac{P(A)P(B|A)}{P(B)} = \\frac{7}{9}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-12-q15",
+          "questionNumber": 39,
+          "text": "Cho tam giác $ABC$ biết trực tâm $H(1; 1)$ và phương trình cạnh $AB: 5x - 2y + 6 = 0$, phương trình cạnh $AC: 4x + 7y - 21 = 0$. Phương trình cạnh $BC$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-15-a",
+              "text": "$4x - 2y + 1 = 0$."
+            },
+            {
+              "id": "opt-15-b",
+              "text": "$x - 2y + 14 = 0$."
+            },
+            {
+              "id": "opt-15-c",
+              "text": "$x + 2y - 14 = 0$."
+            },
+            {
+              "id": "opt-15-d",
+              "text": "$x - 2y - 14 = 0$."
+            }
+          ],
+          "correctAnswerId": "opt-15-d",
+          "explanation": "Phương trình $AB: 5x - 2y + 6 = 0 \\Rightarrow \\vec{n_{AB}} = (5; -2)$.\nPhương trình $AC: 4x + 7y - 21 = 0 \\Rightarrow \\vec{n_{AC}} = (4; 7)$.\nTa có $BH \\perp AC \\Rightarrow \\vec{n_{BH}} \\cdot \\vec{n_{AC}} = 0 \\Rightarrow \\vec{n_{BH}} = (7; -4)$.\nSuy ra đường thẳng $BH$ đi qua điểm $H(1; 1)$ và nhận vecto $\\vec{n_{BH}} = (7; -4)$ làm một vecto pháp tuyến có phương trình $BH: 7(x - 1) - 4(y - 1) = 0 \\Leftrightarrow 7x - 4y - 3 = 0$.\nTa có điểm $B$ là giao điểm của hai đường thẳng $AB$ và $BH$, suy ra tọa độ điểm $B$ là nghiệm của hệ phương trình $\\begin{cases} 5x - 2y + 6 = 0 \\\\ 7x - 4y - 3 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = -5 \\\\ y = -\\frac{19}{2} \\end{cases} \\Rightarrow B\\left(-5; -\\frac{19}{2}\\right)$.\nTa lại có $CH \\perp AB \\Rightarrow \\vec{n_{CH}} \\cdot \\vec{n_{AB}} = 0 \\Rightarrow \\vec{n_{CH}} = (2; 5)$.\nSuy ra đường thẳng $CH$ đi qua điểm $H(1; 1)$ và nhận vecto $\\vec{n_{CH}} = (2; 5)$ làm một vecto pháp tuyến có phương trình $CH: 2(x - 1) + 5(y - 1) = 0 \\Leftrightarrow 2x + 5y - 7 = 0$.\nTa có điểm $C$ là giao điểm của hai đường thẳng $AC$ và $CH$, suy ra tọa độ điểm $C$ là nghiệm của hệ phương trình $\\begin{cases} 4x + 7y - 21 = 0 \\\\ 2x + 5y - 7 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{28}{3} \\\\ y = -\\frac{7}{3} \\end{cases} \\Rightarrow C\\left(\\frac{28}{3}; -\\frac{7}{3}\\right)$.\nTa có $\\vec{BC} = \\left(\\frac{43}{3}; \\frac{43}{6}\\right) \\Rightarrow \\vec{n_{BC}} = (1; -2)$.\nĐường thẳng $BC$ đi qua điểm $C\\left(\\frac{28}{3}; -\\frac{7}{3}\\right)$ và nhận vecto $\\vec{n_{BC}} = (1; -2)$ làm một vecto pháp tuyến có phương trình $BC: x - \\frac{28}{3} - 2\\left(y + \\frac{7}{3}\\right) = 0 \\Leftrightarrow x - 2y - 14 = 0$.\nVậy $BC: x - 2y - 14 = 0$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-12-q3",
+          "questionNumber": 40,
+          "text": "Điều tra về chiều cao của học sinh khối lớp 10, ta có kết quả sau:\nGiá trị đại diện của nhóm [158;160] là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-3-a",
+              "text": "159"
+            },
+            {
+              "id": "opt-3-b",
+              "text": "158"
+            },
+            {
+              "id": "opt-3-c",
+              "text": "160"
+            },
+            {
+              "id": "opt-3-d",
+              "text": "8"
+            }
+          ],
+          "correctAnswerId": "opt-3-.",
+          "explanation": "Giá trị đại diện của nhóm [158;160] là 159.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-02-q30",
+          "questionNumber": 41,
+          "text": "Tìm tất cả các giá trị của tham số $m$ để hàm số $y = \\frac{1}{m \\log_3^2 x - 4 \\log_3 x + m + 3}$ xác định trên khoảng $(0; +\\infty)$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-30-a",
+              "text": "$m \\in (-4; 1)$"
+            },
+            {
+              "id": "opt-30-b",
+              "text": "$m \\in [1; +\\infty)$"
+            },
+            {
+              "id": "opt-30-c",
+              "text": "$m \\in (-\\infty; -4) \\cup (1; +\\infty)$"
+            },
+            {
+              "id": "opt-30-d",
+              "text": "$m \\in (1; +\\infty)$"
+            }
+          ],
+          "correctAnswerId": "opt-30-c",
+          "explanation": "Đặt $t = \\log_3 x$, khi đó $x \\in (0; +\\infty) \\Leftrightarrow t \\in \\mathbb{R}$.\n$y = \\frac{1}{m \\log_3^2 x - 4 \\log_3 x + m + 3}$ trở thành $y = \\frac{1}{mt^2 - 4t + m + 3}$.\nHàm số $y = \\frac{1}{m \\log_3^2 x - 4 \\log_3 x + m + 3}$ xác định trên khoảng $(0; +\\infty)$ khi và chỉ khi hàm số $y = \\frac{1}{mt^2 - 4t + m + 3}$ xác định trên $\\mathbb{R}$\n$\\Leftrightarrow mt^2 - 4t + m + 3 = 0$ vô nghiệm\n$\\Leftrightarrow \\Delta' = 4 - m^2 - 3m < 0 \\Leftrightarrow m < -4 \\vee m > 1$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-14-q48",
+          "questionNumber": 42,
+          "text": "Để hàm số $f(x)$ đồng biến trên $\\mathbb{R}$ thì giá trị của tham số $m$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2",
+          "explanation": "$f'(x) = x^2 - 2x - (m^2 - 4m + 3)$.\n\n**Ta có:** $\\Delta' = 1 + m^2 - 4m + 3 = (m - 2)^2 \\ge 0$.\nHàm số đồng biến trên $\\mathbb{R}$ khi $f'(x) \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = 0 \\Leftrightarrow m = 2$.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_De_0014_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-14-q49",
+          "questionNumber": 43,
+          "text": "Để hàm số đạt cực trị tại $x_1, x_2$ thỏa mãn $x_1^2 + x_2^2 = 10$ thì tổng các giá trị của tham số $m$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-49-a",
+              "text": "3"
+            },
+            {
+              "id": "opt-49-b",
+              "text": "4"
+            },
+            {
+              "id": "opt-49-c",
+              "text": "5"
+            },
+            {
+              "id": "opt-49-d",
+              "text": "6"
+            }
+          ],
+          "correctAnswerId": "opt-49-b",
+          "explanation": "Hàm số đạt cực trị khi $\\Delta' > 0 \\Leftrightarrow m \\neq 2$.\nVì $x_1^2 + x_2^2 = 10 \\Rightarrow (x_1 + x_2)^2 - 2x_1x_2 = 10$\n$\\Leftrightarrow 4 - 2(-m^2 + 4m - 3) = 10 \\Leftrightarrow 2m^2 - 8m = 0$\n$\\Leftrightarrow \\begin{bmatrix} m = 0 \\\\ m = 4 \\end{bmatrix}$.\nKhi đó, tổng các giá trị của tham số $m$ là $0 + 4 = 4$.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_De_0014_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-14-q50",
+          "questionNumber": 44,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m \\in [-11; 11]$ để hàm số $f(|x - 2|)$ có đúng 3 điểm cực trị trong đó có điểm cực trị có hoành độ không nhỏ hơn 5?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "12",
+          "explanation": "Đặt $t = x - 2$. Khi $m \\neq 2$ thì $f(x)$ đạt cực trị tại $x_1 = m - 1, x_2 = 3 - m$.\n$\\Rightarrow t_1 = x_1 - 2 = m - 3, t_2 = x_2 - 2 = 1 - m$.\nĐể hàm số $f(|x - 2|)$ có đúng 3 điểm cực trị, trong đó có điểm cực trị hoành độ $\\ge 5$ thì\nTH1: $\\begin{cases} t_1 = m - 3 \\le 0 \\\\ t_2 = 1 - m \\ge 5 \\end{cases} \\Rightarrow m \\le -4$\nTH2: $\\begin{cases} t_2 = 1 - m \\le 0 \\\\ t_1 = m - 3 \\ge 5 \\end{cases} \\Rightarrow m \\ge 8$\nDo $m \\in [-11; 11]$ nên\n$m \\in \\{-11; -10; \\dots; -4; 8; 9; 10; 11\\}$.\nVậy có 12 giá trị nguyên của $m$ thỏa mãn bài toán.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_De_0014_q48_q50",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-08-q19",
+          "questionNumber": 45,
+          "text": "Cho hình hộp $ABCD.A'B'C'D'$ có $M, N, P$ lần lượt là trung điểm ba cạnh $A'B', BB'$ và $D'D$. Mặt phẳng $(MNP)$ cắt đường thẳng $A'A$ tại $I$. Biết thể tích khối tứ diện $IANP$ là $V$. Thể tích của khối hộp $ABCD.A'B'C'D'$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-19-a",
+              "text": "$4V$."
+            },
+            {
+              "id": "opt-19-b",
+              "text": "$6V$."
+            },
+            {
+              "id": "opt-19-c",
+              "text": "$12V$."
+            },
+            {
+              "id": "opt-19-d",
+              "text": "$2V$."
+            }
+          ],
+          "correctAnswerId": "opt-19-a",
+          "explanation": "Trong $(AA'B'B)$ kéo dài $MN$ cắt $AA'$ tại $I$.\nVì $M$ là trung điểm của $A'B'$ nên $A'I = B'N = \\frac{1}{2}AA' \\Rightarrow AI = \\frac{3}{2}AA'$\n$\\Rightarrow S_{\\Delta ANI} = \\frac{1}{2}AI.d(N, AA') = \\frac{1}{2}\\cdot\\frac{3}{2}AA'.d(N, AA') = \\frac{3}{4}S_{ABB'A'}$\n\n**Ta có:**\n$V_{AINP} = V_{P.AIN} = \\frac{1}{3}S_{\\Delta ANI}.d(P, (AIN))$\n$= \\frac{1}{3}\\cdot\\frac{3}{4}S_{ABB'A'}.d(P, (AIN)) = \\frac{1}{4}V_{ABCD.A'B'C'D'}$\nVậy $V_{ABCD.A'B'C'D'} = 4V_{AINP} = 4V$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-09-q5",
+          "questionNumber": 46,
+          "text": "Cho tam giác $MNG$ có $\\widehat{M} = 45^{\\circ}$; $MG = 20$; $\\widehat{N} = 30^{\\circ}$. Điều nào sau đây là đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-5-a",
+              "text": "$\\widehat{G} = 115^{\\circ}$."
+            },
+            {
+              "id": "opt-5-b",
+              "text": "$MN = 10\\sqrt{6} + 10\\sqrt{2}$."
+            },
+            {
+              "id": "opt-5-c",
+              "text": "$NG = 12\\sqrt{2}$."
+            },
+            {
+              "id": "opt-5-d",
+              "text": "$MNG$ là tam giác nhọn."
+            }
+          ],
+          "correctAnswerId": "opt-5-b",
+          "explanation": "Tam giác $MNG$ có $\\widehat{G} = 180^{\\circ} - \\widehat{M} - \\widehat{N} = 180^{\\circ} - 45^{\\circ} - 30^{\\circ} = 105^{\\circ} \\Rightarrow MNG$ là tam giác tù.\\nÁp dụng lí sin cho $\\Delta MNG$,\n\n**ta có:** \\n$\\frac{MN}{\\sin G} = \\frac{MG}{\\sin N} = \\frac{NG}{\\sin M}$\\n$\\Rightarrow NG = \\frac{MG \\sin M}{\\sin N} = \\frac{20 \\sin 45^{\\circ}}{\\sin 30^{\\circ}} = 20\\sqrt{2}$;\\n$MN = \\frac{MG \\sin G}{\\sin N} = \\frac{20 \\sin 105^{\\circ}}{\\sin 30^{\\circ}} = 10\\sqrt{6} + 10\\sqrt{2}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q5",
+          "questionNumber": 47,
+          "text": "Thống kê nhiệt độ tại một địa điểm trong 30 ngày, ta có bảng số liệu sau:\n\nTính mốt của mẫu số liệu ghép nhóm trên.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-5-a",
+              "text": "$12(^\\circ\\text{C})$."
+            },
+            {
+              "id": "opt-5-b",
+              "text": "$26,5(^\\circ\\text{C})$."
+            },
+            {
+              "id": "opt-5-c",
+              "text": "$26(^\\circ\\text{C})$."
+            },
+            {
+              "id": "opt-5-d",
+              "text": "$27,33(^\\circ\\text{C})$."
+            }
+          ],
+          "correctAnswerId": "opt-5-d",
+          "explanation": "Tần số lớn nhất là $12$ nên nhóm chứa mốt là nhóm $",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q9",
+          "questionNumber": 48,
+          "text": "Trong không gian $Oxyz$, cho hai điểm $A(2;1;3)$, $B(1;-1;5)$. Độ dài đoạn thẳng $AB$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "$5$."
+            },
+            {
+              "id": "opt-9-b",
+              "text": "$4$."
+            },
+            {
+              "id": "opt-9-c",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-9-d",
+              "text": "$6$."
+            }
+          ],
+          "correctAnswerId": "opt-9-c",
+          "explanation": "**Ta có:** $AB = \\sqrt{(1 - 2)^2 + (-1 - 1)^2 + (5 - 3)^2} = \\sqrt{1 + 4 + 4} = 3$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q6",
+          "questionNumber": 49,
+          "text": "Trong không gian $Oxyz$, cho mặt cầu $(S) : x^2 + y^2 + z^2 - 2x + 6y + 2z - 14 = 0$. Mặt phẳng $(P)$ đi qua $N(0; 0; 4)$, $M(3; -1; 2)$ cắt $(S)$ theo giao tuyến là đường tròn có bán kính lớn nhất. Phương trình mặt phẳng $(P)$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-6-a",
+              "text": "$x - 13y + 8z - 32 = 0$."
+            },
+            {
+              "id": "opt-6-b",
+              "text": "$x + 13y + 8z - 31 = 0$."
+            },
+            {
+              "id": "opt-6-c",
+              "text": "$x - 12y + 8z - 32 = 0$."
+            },
+            {
+              "id": "opt-6-d",
+              "text": "$x + 13y - 8z - 32 = 0$."
+            }
+          ],
+          "correctAnswerId": "opt-6-a",
+          "explanation": "$(S) : (x-1)^2 + (y+3)^2 + (z+1)^2 = 25$\n$(S)$ có tâm $I(1; -3; -1)$, bán kính $R = 5$.\nMặt phẳng $(P)$ cắt $(S)$ theo đường tròn có bán kính lớn nhất thì $(P)$ đi qua $I$.\nVậy $M, N, I \\in (P)$.\n\n**Ta có:** $\\overrightarrow{NM} = (3; -1; -2)$, $\\overrightarrow{NI} = (1; -3; -5) \\Rightarrow [\\overrightarrow{NM}, \\overrightarrow{NI}] = (-1; 13; -8)$.\n$\\Rightarrow (P) : x - 13y + 8z - 32 = 0$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-08-q44",
+          "questionNumber": 50,
+          "text": "Cho hình chóp tam giác $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$, cạnh bên $SA$ vuông góc với mặt phẳng đáy. Biết $AB = 1$, $BC = \\sqrt{2}$ và $[S, BC, A] = 45^\\circ$. Góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$ bằng bao nhiêu độ?\n\n![hình chóp tam giác](Images/fig_cau_0044_stem_0_3b2557.png)",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "30",
+          "explanation": "**Ta có:**\n$\\begin{cases} BC \\perp AB \\\\ BC \\perp SA \\end{cases} \\Rightarrow BC \\perp (SAB) \\Rightarrow BC \\perp SB$\n$\\begin{cases} AB \\perp BC \\\\ SB \\perp BC \\end{cases} \\Rightarrow [S, BC, A] = \\widehat{SBA} = 45^\\circ$\n$\\Rightarrow \\Delta SAB$ vuông cân tại $A \\Rightarrow SA = AB = 1$\nXét $\\Delta ABC$ vuông tại $B$: $AC = \\sqrt{AB^2 + BC^2} = \\sqrt{3}$\n\n**Ta có:** $(SC, (ABC)) = (SC, AC) = \\widehat{SCA}$\nXét $\\Delta SAC$ vuông tại $A: \\tan\\widehat{SCA} = \\frac{SA}{AC} = \\frac{1}{\\sqrt{3}} \\Rightarrow \\widehat{SCA} = 30^\\circ$\n$\\Rightarrow (SC, (ABC)) = 30^\\circ$",
+          "imageUrl": "Images/fig_cau_0044_stem_0_3b2557.png",
+          "subject": "Toán học"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_De_0010_q48_q50",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50\nBiểu đồ dưới đây cho biết biểu giá bán lẻ điện cho các ngành sản xuất (theo QĐ 2941-BCT ngày 8/11/2023)**\n\nĐơn vị: đồng/kWh\n\n(Nguồn số liệu: https://www.evn.com.vn)",
+          "imageUrl": "Images/fig_cau_0048_stem_0_005e0a.png"
+        },
+        {
+          "id": "ctx_grp_De_0016_q48_q50",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50**\n\nTrong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là A(-5; 1), B(1; 5), C(7; -3).",
+          "imageUrl": null
+        },
+        {
+          "id": "ctx_grp_De_0014_q48_q50",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50**\n\nCho hàm số $f(x) = \\frac{1}{3}x^3 - x^2 - (m^2 - 4m + 3)x + 2m - 6$.",
+          "imageUrl": null
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "Phần 2: Tư duy định tính (Ngữ văn - Ngôn ngữ)",
+      "durationMinutes": 60,
+      "questions": []
+    },
+    {
+      "id": "sec-3",
+      "title": "Phần 3 (Tự chọn): Tiếng Anh",
+      "durationMinutes": 60,
+      "questions": [
+        {
+          "id": "bq-tieng-anh-01-q46",
+          "questionNumber": 51,
+          "text": "Which of the following situations best exemplifies being \"reimbursed\" where someone is paid back what they have spent or lost?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-46-a",
+              "text": "Alex is upgraded to a better seat after his original reservation was overbooked."
+            },
+            {
+              "id": "opt-46-b",
+              "text": "Alex's travel expenses are covered by the company after he submits the receipts."
+            },
+            {
+              "id": "opt-46-c",
+              "text": "Alex receives his money back for a movie ticket he bought but didn't use."
+            },
+            {
+              "id": "opt-46-d",
+              "text": "Alex is given a voucher for future purchases after returning a defective product."
+            }
+          ],
+          "correctAnswerId": "opt-46-b",
+          "explanation": "Tình huống nào sau đây thể hiện rõ nhất việc “reimbursed,” tức là khi ai đó được hoàn trả lại số tiền họ đã chi tiêu hoặc mất đi?\n\nA. Alex được nâng cấp lên chỗ ngồi tốt hơn sau khi đặt chỗ ban đầu bị hết chỗ.\nB. Công ty chi trả chi phí đi lại cho Alex sau khi anh nộp hóa đơn.\nC. Alex nhận lại tiền cho vé xem phim mà anh đã mua nhưng không sử dụng.\nD. Alex được tặng phiếu mua hàng cho lần mua sau khi trả lại sản phẩm bị lỗi.\n\n‘reimbursed’ mang nghĩa trả lại tiền cho người đã chi cho bạn hoặc đã mất tiền vì bạn. Do vậy, B là đáp án phù hợp nhất vì Alex tự bỏ tiền túi ra trong chuyến công tác, nên giờ công ty trả lại cho anh ấy số tiền đó.\n→ Chọn đáp án B",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-03-q49",
+          "questionNumber": 52,
+          "text": "Logical thinking and problem solving: Choose A, B, C or D to answer each question.\nTo ensure food safety for students, a school board establishes a protocol for inspecting fresh ingredients delivered every morning. Which of the following shows the most logical sequence for this process?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-49-a",
+              "text": "Verification => Inspection => Storage => Processing => Sample retention"
+            },
+            {
+              "id": "opt-49-b",
+              "text": "Inspection => Verification => Processing => Storage => Sample retention"
+            },
+            {
+              "id": "opt-49-c",
+              "text": "Verification => Inspection => Sample retention => Storage => Processing"
+            },
+            {
+              "id": "opt-49-d",
+              "text": "Inspection => Processing => Verification => Sample retention => Storage"
+            }
+          ],
+          "correctAnswerId": "opt-49-a",
+          "explanation": "Để đảm bảo an toàn thực phẩm cho học sinh, ban giám hiệu nhà trường thiết lập quy trình kiểm tra thực phẩm tươi sống đầu vào mỗi buổi sáng. Hãy sắp xếp các bước sau theo thứ tự logic nhất:\n- **1.\n- **Storage:** ** ** Lưu trữ thực phẩm vào kho hoặc tủ lạnh theo đúng nhiệt độ quy định.\n- **2.\n- **Inspection:** ** ** Kiểm tra độ tươi ngon, màu sắc và mùi của thực phẩm bằng cảm quan.\n- **3.\n- **Verification:** ** ** Đối chiếu số lượng và nguồn gốc thực phẩm với hóa đơn, chứng từ.\n- **4.\n- **Processing:** ** ** Sơ chế thực phẩm chuẩn bị cho việc nấu nướng.\n- **5.\n- **Sample retention:** ** ** Lưu mẫu thức ăn (mẫu nguyên liệu) trong 24 giờ để phục vụ kiểm nghiệm khi cần.\n\nĐể quy trình này chặt chẽ và an toàn, các bước phải được thực hiện như sau:\n- **1. Verification (Đối chiếu - Bước 3):** ** ** Đây là bước đầu tiên ngay khi xe giao hàng đến. Phải kiểm tra xem thực phẩm có đúng nguồn gốc từ nhà cung cấp đã ký kết và đúng số lượng đặt hàng hay không.\n- **2. Inspection (Kiểm tra cảm quan - Bước 2):** ** ** Ngay sau khi xác nhận nguồn gốc, nhân viên y tế/bếp trưởng phải kiểm tra chất lượng (thịt có tươi không, rau có héo không). Nếu không đạt, phải trả lại ngay trước khi nhập kho.\n- **3. Storage (Lưu trữ - Bước 1):** ** ** Sau khi đạt yêu cầu, thực phẩm cần được đưa vào môi trường bảo quản phù hợp (ngăn mát/ngăn đá) để tránh nhiễm khuẩn từ môi trường bên ngoài.\n- **4. Processing (Sơ chế - Bước 4):** ** ** Lấy thực phẩm từ kho ra để làm sạch, thái gọt trước khi nấu.\n- **5. Sample retention (Lưu mẫu - Bước 5):** ** ** Theo quy định của Bộ Y tế, việc lưu mẫu (nguyên liệu hoặc thức ăn chín) là bước sau cùng nhưng cực kỳ quan trọng để truy xuất nguồn gốc nếu có sự cố xảy ra.\n\n- **Thứ tự logic:** ** ** 3 (Verification) => 2 (Inspection) => 1 (Storage) => 4 (Processing) => 5 (Sample retention).",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q50",
+          "questionNumber": 53,
+          "text": "A water tank can be filled by Pipe A in 4 hours and by Pipe B in 6 hours. A drain pipe can empty the full tank in 12 hours. If all three pipes are opened at the same time, how long will it take to fill the tank?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-50-a",
+              "text": "2 hours"
+            },
+            {
+              "id": "opt-50-b",
+              "text": "3 hours"
+            },
+            {
+              "id": "opt-50-c",
+              "text": "4 hours"
+            },
+            {
+              "id": "opt-50-d",
+              "text": "5 hours"
+            }
+          ],
+          "correctAnswerId": "opt-50-b",
+          "explanation": "Một bể nước có thể chảy bằng ống A trong 4 giờ và bằng ống B trong 6 giờ. Một ống xả có thể làm cạn toàn bộ bể trong 12 giờ. Nếu mở cả 3 vòi cùng một lúc thì sau bao lâu bể sẽ đầy?\n- **Vòi A:** ** ** 1 giờ chảy được 1/4 bể.\n- **Vòi B:** ** ** 1 giờ chảy được 1/6 bể.\n- **Vòi thoát nước:** ** ** 1 giờ tháo được 1/12 bể.\n- **Cả ba vòi cùng mở trong 1 giờ:** ** ** 1/4 + 1/6 - 1/12 = (3/12 + 2/12 - 1/12) = 4/12 = 1/3 bể.\n- **Thời gian để đầy bể:** ** ** 1 : (1/3) = 3 giờ.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q29",
+          "questionNumber": 54,
+          "text": "Visitors come to the museum to admire the relics. They were excavated from the ancient tombs.\n\nMark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-29-a",
+              "text": "Visitors come to the museum to be admired with the relics that were excavated from the ancient tombs. (1)"
+            },
+            {
+              "id": "opt-29-b",
+              "text": "Having been excavated from the ancient tombs, the relics attract attention from the public a lot. (2)"
+            },
+            {
+              "id": "opt-29-c",
+              "text": "Visitors come to the museum to admire the relics excavated from the ancient tombs. (3)"
+            },
+            {
+              "id": "opt-29-d",
+              "text": "Excavated from the ancient tombs, visitors come to the museum to admire the relics. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-29-c",
+          "explanation": "**Tạm dịch:** Du khách đến bảo tàng để chiêm ngưỡng các di tích. Chúng được khai quật từ những ngôi mộ cổ.\n\n**Xét các phương án:**\n- **(1)** Du khách đến bảo tàng để được chiêm ngưỡng với những di tích cái mà được khai quật từ những lặng mộ thời cổ đại. (Sai vì chủ ngữ “visitors” nên động từ phải ở dạng chủ động .)\n- **(2)** Được khai quật từ những ngôi mộ cổ, các di tích thu hút được nhiều sự chú ý từ công chúng. (sai nghĩa)\n- **(3)** Du khách đến bảo tàng để chiêm ngưỡng các di tích được khai quật từ những ngôi mộ cổ. (đúng)\n- **(4)** Sau dấu phẩy phải là “relics” vì “relics” là chủ ngữ chung. (Nếu chủ ngữ là “visitors” thì động từ không thể chia ở bị động “excavated”)",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-02-q48",
+          "questionNumber": 55,
+          "text": "In an entrance exam, a student has to attempt 250 Câuo in 4 hours. Out of these 250 Câuo, 50 Câuo are on Quantitative Ability (QA). How many minutes should be spent on the QA section if his mentor suggested that he must spend twice as much time on each maths problem as spent for every other question?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "60 minutes"
+            },
+            {
+              "id": "opt-48-b",
+              "text": "72 minutes"
+            },
+            {
+              "id": "opt-48-c",
+              "text": "80 minutes"
+            },
+            {
+              "id": "opt-48-d",
+              "text": "90 minutes"
+            }
+          ],
+          "correctAnswerId": "opt-48-c",
+          "explanation": "Trong một kỳ thi đầu vào, một học sinh phải hoàn thành 250 câu hỏi trong vòng 4 giờ. Trong số 250 câu này, có 50 câu thuộc phần Năng lực Định lượng (Toán - QA). Hỏi học sinh đó nên dành bao nhiêu phút cho phần QA, nếu người hướng dẫn khuyên rằng em phải dành thời gian cho mỗi câu hỏi Toán gấp đôi thời gian dành cho mỗi câu hỏi ở các phần khác?\n\n1. Phân loại số lượng câu hỏi:\n- **Tổng số câu:** ** ** 250 câu.\n- **Số câu Toán (QA):** ** ** 50 câu.\n- **Số câu các môn khác (Other):** ** ** 250 - 50 = 200 câu.\n\n2. Thiết lập thời gian theo tỉ lệ:\n- Gọi thời gian dành cho mỗi câu hỏi ở các môn khác là x (phút).\n- Theo đề bài, thời gian dành cho mỗi câu Toán là 2x (phút).\n\n3. Lập phương trình tổng thời gian:\nTổng thời gian làm bài là 4 giờ, tương đương với 4 x 60 = 240 phút.\nTa có phương trình:\n(50 câu Toán nhân 2x) + (200 câu khác nhân x) = 240 phút\n100x + 200x = 240\n300x = 240\nx = 0.8 phút\n\n4. Tính thời gian cho phần QA:\n- **Thời gian dành cho mỗi câu Toán là:** ** ** 2x = 2 x 0.8 = 1.6 phút\n- **Tổng thời gian cho 50 câu Toán (QA) là:** ** ** Total = 50 x 1.6 = 80 phút\n\n**Đáp án:** 80 minutes",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-01-q21",
+          "questionNumber": 56,
+          "text": "Dialouge arrangement: Choose A, B, C or D to make a complete dialogue for each question.\na. I watched a documentary called An Inconvenient Truth. It's about the planet and the environment.\nb. Hi, Amy, this is Jon. We met at the video store last week.\nc. I did! You have good taste in films. What did you end up watching?\nd. Hi, Jon. I remember. Did you enjoy my movie picks for you?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-21-a",
+              "text": "c-b-d-a"
+            },
+            {
+              "id": "opt-21-b",
+              "text": "c-a-b-d"
+            },
+            {
+              "id": "opt-21-c",
+              "text": "a-b-c-d"
+            },
+            {
+              "id": "opt-21-d",
+              "text": "b-d-c-a"
+            }
+          ],
+          "correctAnswerId": "opt-21-d",
+          "explanation": "- **Thứ tự đúng:** ** ** ** D, b - d - c - a\nb. Chào Amy, mình là Jon đây. Chúng ta đã gặp nhau ở cửa hàng cho thuê băng đĩa tuần trước.\nd. Chào Jon. Mình nhớ rồi. Bạn có thích những bộ phim mình chọn cho bạn không?\nc. Có chứ! Bạn có gu xem phim rất đấy. Cuối cùng bạn đã xem phim gì vậy?\na. Mình xem một bộ phim tài liệu tên là \"An Inconvenient Truth\". Phim nói về Trái Đất và môi trường.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-06-q49",
+          "questionNumber": 57,
+          "text": "An elephant and a tiger were carrying full sacks on their backs. The elephant started complaining that his load was too heavy. The tiger said to him: \"Why are you complaining? If you gave me one of your sacks, I'd have double what you have; and if I give you one of my sacks, we'd have an even amount.\" How many sacks were each of them carrying?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-49-a",
+              "text": "Elephant: 3, Tiger: 5"
+            },
+            {
+              "id": "opt-49-b",
+              "text": "Elephant: 5, Tiger: 7"
+            },
+            {
+              "id": "opt-49-c",
+              "text": "Elephant: 7, Tiger: 9"
+            },
+            {
+              "id": "opt-49-d",
+              "text": "Elephant: 2, Tiger: 4"
+            }
+          ],
+          "correctAnswerId": "opt-49-b",
+          "explanation": "Gọi số bao hàng của Voi là E và số bao hàng của Hổ là T. Chúng ta có hai giả thiết dựa trên lời nói của Hổ:\n\n- **1. Giả thiết thứ nhất:** ** ** \"If you gave me one of your sacks, I'd have double what you have.\"\n- Nếu Voi đưa 1 bao cho Hổ, Voi còn (E - 1) bao và Hổ có (T + 1) bao.\n- Lúc này số bao của Hổ gấp đôi Voi:\n\nT + 1 = 2(E - 1)\nT + 1 = 2E - 2\nT = 2E - 3 (Phương trình 1)\n\n- **2. Giả thiết thứ hai:** ** ** \"If I give you one of my sacks, we'd have an even amount.\"\n- Nếu Hổ đưa 1 bao cho Voi, Hổ còn (T - 1) bao và Voi có (E + 1) bao.\n- Lúc này hai bên bằng nhau:\n\nT - 1 = E + 1\nT = E + 2 (Phương trình 2)\n\n3. Kết hợp hai phương trình:\nThay giá trị T từ phương trình 2 vào phương trình 1:\nE + 2 = 2E - 3\n2 = E - 3\n- **Bây giờ tìm T:** ** ** T = E + 2 = 5 + 2 = 7\n\n- **Kết quả:** ** ** Voi mang 5 bao và Hổ mang 7 bao.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-06-q25",
+          "questionNumber": 58,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\nHe said. “I haven’t met her since she left school. \"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-25-a",
+              "text": "He said that he hadn’t met her since he had left school. (1)"
+            },
+            {
+              "id": "opt-25-b",
+              "text": "He said that he hadn’t met her since he left school. (2)"
+            },
+            {
+              "id": "opt-25-c",
+              "text": "He said that he hadn’t met her since she left school. (3)"
+            },
+            {
+              "id": "opt-25-d",
+              "text": "He said that he hadn’t met her since she had left school. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-25-c",
+          "explanation": "- **Câu gốc:** ** ** Anh ấy nói. “Tôi không gặp cô ấy kể từ khi cô ấy ra trường. \"\n- **(1)** Anh ấy nói rằng anh ấy đã không gặp cô ấy kể từ khi anh ấy ra trường. (Không giống câu trên về nghĩa)\n- **(2)** Anh ấy nói rằng anh ấy đã không gặp cô ấy kể từ khi anh ấy ra trường. (Không giống câu trên về nghĩa)\n- **(3)** Anh ấy nói rằng anh ấy đã không gặp cô ấy kể từ khi cô ấy ra trường. (Đúng, theo quy tắc chuyển câu trực tiếp sang câu gián tiếp thì khi có mệnh đề chỉ thời gian thì không cần lùi, do đó chỉ lùi về trước của câu, vế từ “since” trở đi không cần lùi)\n- **(4)** Anh ấy nói rằng anh ấy đã không gặp cô ấy kể từ khi anh ấy ra trường. (Sai vì ở mệnh đề với “since”, thì quá khứ ở câu trực tiếp vẫn giữ nguyên khi chuyển sang câu gián tiếp).",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-07-q12",
+          "questionNumber": 59,
+          "text": "The International Union for Conservation of Nature Red List is a <u>comprehensive</u> catalogue of the conservation status of species.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-12-a",
+              "text": "complete"
+            },
+            {
+              "id": "opt-12-b",
+              "text": "rational"
+            },
+            {
+              "id": "opt-12-c",
+              "text": "understandable"
+            },
+            {
+              "id": "opt-12-d",
+              "text": "valuable"
+            }
+          ],
+          "correctAnswerId": "opt-12-a",
+          "explanation": "- **v/ (a):** ** ** toàn diện = complete /kəmˈpliːt/\n- **(a):** ** ** hoàn toàn\n- **rational /ˈræʃnəl/ (a):** ** ** có lý\n- **understandable /ˌʌndəˈstændəbl/ (a):** ** ** dễ hiểu\n- **valuable /ˈvæljuəbl/ (a):** ** ** quý giá\n\n**Tạm dịch:** Liên minh quốc tế về bảo tồn Sách đỏ là một danh mục toàn diện về tình trạng bảo tồn các loài động thực vật.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-06-q16",
+          "questionNumber": 60,
+          "text": "Mark: \"Why did you bring up this subject all of a sudden?\"\nHoa: \"__________\"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-16-a",
+              "text": "It just occurred to me. (1)"
+            },
+            {
+              "id": "opt-16-b",
+              "text": "I had a hunch about it. (2)"
+            },
+            {
+              "id": "opt-16-c",
+              "text": "It was just a simple thought. (3)"
+            },
+            {
+              "id": "opt-16-d",
+              "text": "I just dawned on it. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-16-a",
+          "explanation": "- **Dịch đề:** ** ** Mark. \"Sao bạn lại đề cập về vấn đề này đột ngột như vậy?\"\n- **Hoa:** ** ** \"__________\"\n- **(1)** Nó vừa xảy ra với mình.\n- **(2)** Mình có linh cảm về nó.\n- **(3)** Nó chỉ là một suy nghĩ đơn giản.\n- **(4)** Mình cuối cùng cũng hiểu ra rồi.\n\nCăn cứ vào ngữ cảnh chọn (1).",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-05-q2",
+          "questionNumber": 61,
+          "text": "Not only Linda but also John ______ down the names for the course in French.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "has put"
+            },
+            {
+              "id": "opt-2-b",
+              "text": "have put"
+            },
+            {
+              "id": "opt-2-c",
+              "text": "they put"
+            },
+            {
+              "id": "opt-2-d",
+              "text": "are putting"
+            }
+          ],
+          "correctAnswerId": "opt-2-a",
+          "explanation": "•\n\n**Cấu trúc:** Not only + S1 + but also + S2 + V: Không những .... mà còn... : động từ đi với cấu trúc này sẽ chia theo chủ ngữ thứ hai (S2) -> Loại được have put, they put, are putting.\n\n•\n\n**Tạm dịch:** Không những Linda mà John cũng ghi tên khóa học bằng tiếng Pháp.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-01-q48",
+          "questionNumber": 62,
+          "text": "In a group assignment, you discover that one of your teammates has copied parts of a published article without crediting the source. The group is about to submit the final version, and there's limited time left. What is the most ethical way to respond to this situation?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "Quietly fix the issue yourself so the group doesn't get into trouble."
+            },
+            {
+              "id": "opt-48-b",
+              "text": "Ignore the problem and submit the assignment as planned."
+            },
+            {
+              "id": "opt-48-c",
+              "text": "Inform the teacher right away without speaking to your teammate."
+            },
+            {
+              "id": "opt-48-d",
+              "text": "Speak to your teammate about the issue and suggest revising the section."
+            }
+          ],
+          "correctAnswerId": "opt-48-d",
+          "explanation": "Trong một bài tập nhóm, bạn phát hiện ra một trong những người đồng đội của mình đã sao chép các phần của một bài báo đã xuất bản mà không trích dẫn nguồn. Nhóm chuẩn bị nộp bản cuối cùng và thời gian còn lại rất ít. Cách ứng xử nào là đạo đức nhất trong tình huống này?\n\nA. Âm thầm tự sửa lỗi để nhóm không gặp rắc rối.\nB. Lờ vấn đề đi và nộp bài tập theo kế hoạch.\nC. Báo ngay cho giáo viên mà không nói chuyện với người đồng đội đó.\nD. Nói chuyện với người đồng đội về vấn đề này và đề nghị chỉnh sửa lại phần đó.\n\nPhân tích các\n\n**đáp án:**\nTrong môi trường học thuật, việc sao chép không trích dẫn nguồn (plagiarism) là một vi phạm nghiêm trọng. Cách giải quyết cần đảm bảo tính trung thực nhưng cũng cần giữ vững tinh thần đồng đội.\n\n- **A:** ** ** ** Sai. Mặc dù giúp nhóm tránh rắc rối, nhưng hành động này không giúp người đồng đội nhận ra sai lầm và có thể khiến bạn phải gánh vác trách nhiệm quá mức một mình một cách không công bằng.\n- **B:** ** ** ** Sai. Đây là hành vi đồng lõa với sự thiếu trung thực. Nếu bị giáo viên phát hiện, cả nhóm sẽ phải chịu kỷ luật nặng nề.\n- **C:** ** ** ** Sai. Việc \"mách\" giáo viên ngay lập tức mà chưa thảo luận nội bộ là hành động phá vỡ lòng tin trong nhóm. Đây nên là bước cuối cùng nếu người đồng đội kia từ chối sửa đổi.\n- **D:** ** ** ** Đúng. Đây là cách giải quyết chuyên nghiệp và đạo đức nhất. Nó cho người đồng đội cơ hội để sửa sai và học hỏi, đồng thời bảo vệ uy tín và điểm số của cả nhóm một cách minh bạch. Dù thời gian gấp rút, việc sửa lỗi trích dẫn quan trọng hơn là nộp một bài viết vi phạm bản quyền.\n\n- **Đáp án chính xác là:** ** ** ** D",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-02-q4",
+          "questionNumber": 63,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.\nLiving in a big city isn't _______ interesting as I thought it would be.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-4-a",
+              "text": "less"
+            },
+            {
+              "id": "opt-4-b",
+              "text": "so"
+            },
+            {
+              "id": "opt-4-c",
+              "text": "most"
+            },
+            {
+              "id": "opt-4-d",
+              "text": "more"
+            }
+          ],
+          "correctAnswerId": "opt-4-b",
+          "explanation": "- **• Cấu trúc câu so sánh bằng với tính từ:** ** ** S + V + as + adj + as + N/pronoun + (V). (Nếu là câu phủ định từ as thứ nhất có thể thay bằng so).\n\n•\n\n**Tạm dịch:** Sống ở một thành phố lớn không thú vị như tôi nghĩ.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-03-q12",
+          "questionNumber": 64,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) CLOSEST in meaning to the underlined bold word(s) in each of the following questions.\nIn addition to exploring the caves and grottos, and seeing its **flora and fauna**, visitors can also enjoy mountain climbing.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-12-a",
+              "text": "flowers and plants"
+            },
+            {
+              "id": "opt-12-b",
+              "text": "plants and animals"
+            },
+            {
+              "id": "opt-12-c",
+              "text": "plants and vegetation"
+            },
+            {
+              "id": "opt-12-d",
+              "text": "flowers and grass"
+            }
+          ],
+          "correctAnswerId": "opt-12-b",
+          "explanation": "- **flora and fauna:** ** ** động vật và thực vật =\n- **plants and animals:** ** ** thực vật và động vật\n\n-\n- **Phương án A:** ** ** ** flowers and plants (hoa và thực vật) không chính xác.\n-\n- **Phương án B:** ** ** ** plants and animals (thực vật và động vật) đồng nghĩa với flora and fauna.\n-\n- **Phương án C:** ** ** ** plants and vegetation (thực vật và rau củ/thảm thực vật) không chính xác.\n-\n- **Phương án D:** ** ** ** flowers and grass (hoa và cỏ) không chính xác.\n\n**Tạm dịch:** Cùng với việc khám phá những hang động, và quan sát những loài động thực vật ở đó, du khách có thể trải nghiệm leo núi.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-07-q31",
+          "questionNumber": 65,
+          "text": "compulsory education is (31) ______",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-31-a",
+              "text": "in low budget"
+            },
+            {
+              "id": "opt-31-b",
+              "text": "in underpayment"
+            },
+            {
+              "id": "opt-31-c",
+              "text": "exempt from tax"
+            },
+            {
+              "id": "opt-31-d",
+              "text": "free of charge"
+            }
+          ],
+          "correctAnswerId": "opt-31-d",
+          "explanation": "Đáp án đúng là D.\n\nA. với ngân sách thấp\nB. bị trả lương thấp\nC. được miễn thuế\nD. miễn phí\n\nThông tin trong bài đang đề cập đến việc giáo dục bắt buộc được miễn phí nên D là phù hợp nhất.\n- **i:** ** ** The\n- **basic features of the British educational system are the same as they are anywhere else in Europe:** ** ** full-time education is compulsory up to the middle teenage years; the academic year begins at the end of summer; compulsory education is free of charge, but parents may spend money in educating their children privately if they want to.\n\n**Tạm dịch:** Những đặc điểm cơ bản của hệ thống giáo dục Anh giống như ở bất kỳ nơi nào khác tại châu Âu: giáo dục toàn thời gian là bắt buộc cho đến giữa độ tuổi thiếu niên; năm học bắt đầu vào cuối mùa hè; giáo dục bắt buộc là miễn phí, nhưng cha mẹ có thể chi tiền cho việc giáo dục con cái theo hình thức tư thực nếu họ muốn.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-07_grp_De_0007_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-07-q32",
+          "questionNumber": 66,
+          "text": "(32) ______,with children moving from the first stage (primary) to the second stage (secondary) at around the age of eleven or twelve.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-32-a",
+              "text": "There are three recognized stages"
+            },
+            {
+              "id": "opt-32-b",
+              "text": "Children have to learn three stages"
+            },
+            {
+              "id": "opt-32-c",
+              "text": "Educational system have three stages"
+            },
+            {
+              "id": "opt-32-d",
+              "text": "These three recognized stages"
+            }
+          ],
+          "correctAnswerId": "opt-32-a",
+          "explanation": "Đáp án đúng là A\n\nA. Có ba giai đoạn được công nhận\nB. Trẻ em phải học ba giai đoạn\nC. Viết đúng phải là Educational system has three stages. Loại\nD. Ba giai đoạn được công nhận này\n\nChỗ trống cần một mệnh đề có S+V nên Loại D. Loại B do bị lặp từ \"children\". Chọn A.\n- **Trích bài:** ** ** There are three recognized stages, with children moving from the first stage (primary) to the second stage (secondary) at around the age of eleven or twelve.\n\n**Tạm dịch:** Có ba giai đoạn được công nhận, trong đó trẻ em chuyển từ giai đoạn thứ nhất (tiểu học) sang giai đoạn thứ hai (trung học) vào khoảng mười một hoặc mười hai tuổi.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-07_grp_De_0007_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-07-q33",
+          "questionNumber": 67,
+          "text": "However, there is quite a lot which (33) ______ education in Britain from the way it works in other countries.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-33-a",
+              "text": "distinguishes"
+            },
+            {
+              "id": "opt-33-b",
+              "text": "divides"
+            },
+            {
+              "id": "opt-33-c",
+              "text": "identifies"
+            },
+            {
+              "id": "opt-33-d",
+              "text": "differs"
+            }
+          ],
+          "correctAnswerId": "opt-33-a",
+          "explanation": "Đáp án đúng là A\n\nA. phân biệt\nB. chia, phân chia\nC. nhận diện, xác định\nD. khác, khác biệt\n\nCâu hỏi từ vựng, phù hợp nghĩa nhất là A, có nhiều thứ giúp phân biệt giáo dục ở Anh với các nền giáo dục khác.\n- **Trích bài:** ** ** However, there is quite a lot which distinguishes education in Britain from the way it works in other countries.\n\n**Tạm dịch:** Tuy nhiên, có khá nhiều điểm phân biệt nền giáo dục ở Anh với cách thức hoạt động của giáo dục ở các quốc gia khác.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-07_grp_De_0007_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-07-q34",
+          "questionNumber": 68,
+          "text": "The British government (34) ______ little importance to education until the end of the nineteenth century.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-34-a",
+              "text": "attached"
+            },
+            {
+              "id": "opt-34-b",
+              "text": "played"
+            },
+            {
+              "id": "opt-34-c",
+              "text": "gave"
+            },
+            {
+              "id": "opt-34-d",
+              "text": "took"
+            }
+          ],
+          "correctAnswerId": "opt-34-a",
+          "explanation": "Đáp án đúng là A\nCâu hỏi về\n\n**từ vựng:**\n- **Ta có cụm từ:** ** ** attach sth to sth: gắn/ đính/ coi cái gì có phẩm chất nào đó.\n- **Trích bài:** ** ** The British government attached little importance to education until the end of the nineteenth century.\n\n**Tạm dịch:** Chính phủ Anh đã không coi trọng giáo dục cho đến cuối thế kỷ mười chín.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-07_grp_De_0007_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-07-q35",
+          "questionNumber": 69,
+          "text": "It was one of the last governments in Europe (35) ______ education for everybody.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-35-a",
+              "text": "organizing"
+            },
+            {
+              "id": "opt-35-b",
+              "text": "to organize"
+            },
+            {
+              "id": "opt-35-c",
+              "text": "to be organized"
+            },
+            {
+              "id": "opt-35-d",
+              "text": "organized"
+            }
+          ],
+          "correctAnswerId": "opt-35-b",
+          "explanation": "Đáp án đúng là B\n- **Cấu trúc giản lược mệnh đề quan hệ với so sánh nhất:** ** ** the+ so sánh nhất+ To V nên chọn được B.\n- **Trích bài:** ** ** It was one of the last governments in Europe to organize education for everybody.\n\n**Tạm dịch:** Đó là một trong những chính phủ cuối cùng ở châu Âu tổ chức giáo dục cho tất cả mọi người.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-07_grp_De_0007_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-02-q13",
+          "questionNumber": 70,
+          "text": "In the 1980s TV viewers began to <u>hook up</u> videocassette players to their TVs.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-13-a",
+              "text": "combine"
+            },
+            {
+              "id": "opt-13-b",
+              "text": "connect"
+            },
+            {
+              "id": "opt-13-c",
+              "text": "disconnect"
+            },
+            {
+              "id": "opt-13-d",
+              "text": "blend"
+            }
+          ],
+          "correctAnswerId": "opt-13-c",
+          "explanation": "Hướng dẫn\n\n- **combine:** ** ** kết hợp\n\n- **connect:** ** ** kết nối\n\n- **disconnect:** ** ** mất kết nối ><\n- **hook up:** ** ** kết nối, lắp đặt\n\n- **blend:** ** ** hòa vào\n\n**Tạm dịch:** Vào những năm 1980, người xem TV bắt đầu kết nối máy chơi băng hình với TV của họ.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-05-q30",
+          "questionNumber": 71,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nBoth of them worked hard. They could pass the entrance examination.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-30-a",
+              "text": "Both of them worked hard so that they could pass the entrance examination. (1)"
+            },
+            {
+              "id": "opt-30-b",
+              "text": "They could pass the entrance examination in order that both of them worked hard. (2)"
+            },
+            {
+              "id": "opt-30-c",
+              "text": "Both of them worked hard since they could pass the entrance examination. (3)"
+            },
+            {
+              "id": "opt-30-d",
+              "text": "They could pass the entrance examination even though both of them worked hard. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-30-a",
+          "explanation": "**Tạm dịch:** Cả hai đều làm việc chăm chỉ. Họ có thể vượt qua kỳ thi tuyển sinh.\n\n**Xét các phương án:**\n- **(1)** Cả hai đều làm việc chăm chỉ để có thể vượt qua kỳ thi tuyển sinh. (đúng)\n- **(2)** Họ có thể vượt qua kỳ thi tuyển sinh để cả hai cùng làm việc chăm chỉ. (Sai nghĩa)\n- **(3)** Cả hai đều làm việc chăm chỉ vì họ có thể vượt qua kỳ thi tuyển sinh. (Sai nghĩa)\n- **(4)** Họ có thể vượt qua kỳ thi tuyển sinh mặc dù cả hai đều làm việc chăm chỉ. (Sai nghĩa)",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-02-q23",
+          "questionNumber": 72,
+          "text": "Ben doesn't talk to people as politely as Lee.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-23-a",
+              "text": "Lee talks to people more politely than Ben."
+            },
+            {
+              "id": "opt-23-b",
+              "text": "Ben talks to people more politely as Lee."
+            },
+            {
+              "id": "opt-23-c",
+              "text": "Ben doesn't talk to people more politely than Lee."
+            },
+            {
+              "id": "opt-23-d",
+              "text": "Ben doesn't talk to people less politely than Lee."
+            }
+          ],
+          "correctAnswerId": "opt-23-a",
+          "explanation": "- **Cấu trúc câu so sánh hơn với trạng từ:** ** ** S + V + more + adv + than + N/pronoun + (V).\n\nLoại (2),\n- **(3)** và\n- **(4)** vì không giữ nguyên nghĩa so với câu đề.\n\n- **Dịch đề:** ** ** Ben không nói chuyện với mọi người một cách lịch sự như Lee.\n- **(1)** Lee nói chuyện với mọi người một cách lịch sự hơn Ben.\n- **(2)** Ben nói chuyện với mọi người lịch sự hơn Lee.\n- **(3)** Ben không nói chuyện với mọi người lịch sự hơn Lee.\n- **(4)** Ben không nói chuyện với mọi người ít lịch sự hơn Lee.\n\nĐáp án là (1).",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q11",
+          "questionNumber": 73,
+          "text": "Many women complain about the <u>glass ceiling</u> that bars them from upper management in large corporations.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "invisible barrier"
+            },
+            {
+              "id": "opt-11-b",
+              "text": "glass roof"
+            },
+            {
+              "id": "opt-11-c",
+              "text": "domestic violence"
+            },
+            {
+              "id": "opt-11-d",
+              "text": "low income"
+            }
+          ],
+          "correctAnswerId": "opt-11-a",
+          "explanation": "**Giải thích:**\n- **glass ceiling (n):** ** ** rào cản vô hình = invisible barrier\n- **glass roof (n):** ** ** mái nhà bằng kính\n- **domestic violence (n):** ** ** bạo lực gia đình\n- **low income (n):** ** ** thu nhập thấp\n\n**Tạm dịch:** Nhiều phụ nữ phàn nàn về các rào cản vô hình mà ngăn cản họ trở thành quản lý cấp cao trong các tập đoàn lớn.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-02-q30",
+          "questionNumber": 74,
+          "text": "They finished one project. They started working on the next.\n\nMark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-30-a",
+              "text": "Not until did they start working on the next project then they finished one. (1)"
+            },
+            {
+              "id": "opt-30-b",
+              "text": "Hardly had they finished one project when they started working on the next. (2)"
+            },
+            {
+              "id": "opt-30-c",
+              "text": "Only if they had finished one project did they start working on the next. (3)"
+            },
+            {
+              "id": "opt-30-d",
+              "text": "Had they finished one project, they would have started working on the next. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-30-b",
+          "explanation": "**Tạm dịch:** Họ đã hoàn thành một dự án. Họ bắt đầu làm việc tiếp theo.\n\n**Xét các phương án:**\n- **(1)** Không cho đến khi họ bắt đầu dự án kế tiếp thì họ mới hoàn thành nó sau đó. (Sai vì khác câu gốc về nghĩa)\n- **(2)** Họ vừa hoàn thành một dự án thì họ bắt đầu làm việc tiếp theo. (đúng)\n- **(3)** Chỉ khi họ đã hoàn thành một dự án, họ mới bắt đầu làm việc tiếp theo. (Sai vì khác câu gốc về nghĩa)\n- **(4)** Nếu họ đã hoàn thành một dự án, họ sẽ bắt đầu làm việc tiếp theo. (Sai vì khác câu gốc về nghĩa)\n\n-\n\n**Cấu trúc:** Not until/ Only when + mốc thời gian / S2 + V2 + O2, trợ động từ + S1 + V1 (nguyên thể) + O1. Không mãi cho đến khi... thì...\n- **Cấu trúc đảo ngữ của câu điều kiện loại 3:** ** ** Had + S + (not) P2/Ved, S + Would have + P2/Ved.\n- **Only if:** ** ** chỉ khi.\n- **Hardly + had + S + Ved when + S + S + V + O:** ** ** ngay sau khi... thì...",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q6",
+          "questionNumber": 75,
+          "text": "When the company was out of business, we had to ___________ our savings.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-6-a",
+              "text": "feel up to"
+            },
+            {
+              "id": "opt-6-b",
+              "text": "keep up with"
+            },
+            {
+              "id": "opt-6-c",
+              "text": "run out of"
+            },
+            {
+              "id": "opt-6-d",
+              "text": "fall back on"
+            }
+          ],
+          "correctAnswerId": "opt-6-d",
+          "explanation": "Hướng dẫn\n- **feel up to:** ** ** có đủ sức để làm\n- **keep up with:** ** ** bắt kịp\n- **run out of:** ** ** hết sạch\n- **fall back on:** ** ** phải dùng đến (trong trường hợp khẩn)\n\nCăn cứ vào ngữ cảnh chọn fall back on.\n\n**Tạm dịch:** Khi công ty phá sản, chúng tôi đã phải dùng đến tiền tiết kiệm của chính mình.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-05-q31",
+          "questionNumber": 76,
+          "text": "Madagascar has two seasons, a warm, wet season from November to April, and a cooler dry season between May and October. However, different parts of the country ______ very different weather.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-31-a",
+              "text": "have"
+            },
+            {
+              "id": "opt-31-b",
+              "text": "has"
+            },
+            {
+              "id": "opt-31-c",
+              "text": "is having"
+            },
+            {
+              "id": "opt-31-d",
+              "text": "have had"
+            }
+          ],
+          "correctAnswerId": "opt-31-a",
+          "explanation": "Cần chọn một dạng thức phù hợp của động từ\n- **have:** ** ** dạng nguyên thể/hiện tại đơn với chủ ngữ số nhiều\n- **has:** ** ** dạng hiện tại đơn với chủ ngữ số ít\n- **is having:** ** ** dạng hiện tại tiếp diễn với chủ ngữ số ít\n- **have had:** ** ** dạng hiện tại hoàn thành với chủ ngữ số nhiều\n- **Trích đoạn chứa thông tin:** ** ** Madagascar has two seasons, a warm, wet season from November to April, and a cooler dry season between May and October. However, different parts of the country have very different weather.\n\nĐể bài đang diễn tả một điều lặp đi lặp lại, luôn luôn đúng ở Madagascar, nên thì hiện tại đơn được sử dụng là phù hợp nhất.\n\n**Tạm dịch:** Madagascar có hai mùa, mùa ấm và ẩm từ tháng 11 đến tháng 4, và mùa khô mát hơn từ tháng 5 đến tháng 10. Tuy nhiên, các khu vực khác nhau của đất nước có thời tiết rất khác nhau",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-05_grp_De_0005_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-05-q32",
+          "questionNumber": 77,
+          "text": "In the rainy season, there are strong winds, and these can ______ a lot of damage.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-32-a",
+              "text": "avoid"
+            },
+            {
+              "id": "opt-32-b",
+              "text": "make"
+            },
+            {
+              "id": "opt-32-c",
+              "text": "cause"
+            },
+            {
+              "id": "opt-32-d",
+              "text": "prevent"
+            }
+          ],
+          "correctAnswerId": "opt-32-c",
+          "explanation": "Cần chọn một từ phù hợp nghĩa\n- **avoid:** ** ** tránh\n- **make:** ** ** làm\n- **cause:** ** ** gây ra\n- **prevent:** ** ** ngăn cản/ngăn chặn\n- **Trích đoạn chứa thông tin:** ** ** In the rainy season, there are strong winds, and these can cause a lot of damage.\n\n**Tạm dịch:** Trong mùa mưa, có những cơn gió mạnh, và chúng có thể gây ra rất nhiều thiệt hại.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-05_grp_De_0005_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-05-q33",
+          "questionNumber": 78,
+          "text": "Avoid visiting eastern Madagascar between January and March because the weather can make ______ very difficult.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-33-a",
+              "text": "road travel"
+            },
+            {
+              "id": "opt-33-b",
+              "text": "food search"
+            },
+            {
+              "id": "opt-33-c",
+              "text": "ocean exploration"
+            },
+            {
+              "id": "opt-33-d",
+              "text": "animal hunt"
+            }
+          ],
+          "correctAnswerId": "opt-33-a",
+          "explanation": "Cần chọn một cụm từ phù hợp nghĩa\n- **road travel:** ** ** việc đi lại trên đường\n- **food search:** ** ** việc tìm kiếm thức ăn\n- **ocean exploration:** ** ** khám phá đại dương\n- **animal hunt:** ** ** săn bắn động vật\n- **Trích đoạn chứa thông tin:** ** ** Avoid visiting eastern Madagascar between January and March because the weather can make road travel very difficult.\n\n**Tạm dịch:** Nên tránh việc thăm miền đông Madagascar từ tháng 1 đến tháng 3 vì thời tiết có thể làm cho việc đi lại trên đường trở nên rất khó khăn.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-05_grp_De_0005_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-05-q34",
+          "questionNumber": 79,
+          "text": "About 1,400 mm of rain falls in the rainy ______, with some thunderstorms, but the summer is usually sunny and dry...",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-34-a",
+              "text": "coat"
+            },
+            {
+              "id": "opt-34-b",
+              "text": "day"
+            },
+            {
+              "id": "opt-34-c",
+              "text": "season"
+            },
+            {
+              "id": "opt-34-d",
+              "text": "situation"
+            }
+          ],
+          "correctAnswerId": "opt-34-c",
+          "explanation": "Cần chọn một từ phù hợp nghĩa\n- **coat:** ** ** áo khoác\n- **day:** ** ** ngày\n- **season:** ** ** mùa\n- **situation:** ** ** tình huống\n- **Trích đoạn chứa thông tin:** ** ** About 1,400 mm of rain falls in the rainy season, with some thunderstorms, but the summer is usually sunny and dry...\n\n**Tạm dịch:** Khoảng 1.400 mm mưa trút xuống trong mùa mưa, có một vài cơn giông, nhưng mùa hè thường nắng và khô ráo...",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-05_grp_De_0005_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-05-q35",
+          "questionNumber": 80,
+          "text": "This part of the country is semi-desert, ______.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-35-a",
+              "text": "but still get so much rain each month"
+            },
+            {
+              "id": "opt-35-b",
+              "text": "and only gets around 300mm of rain per year"
+            },
+            {
+              "id": "opt-35-c",
+              "text": "though receiving so little rain every year"
+            },
+            {
+              "id": "opt-35-d",
+              "text": "and gets a lot of rain all year round"
+            }
+          ],
+          "correctAnswerId": "opt-35-b",
+          "explanation": "Cần chọn một mệnh đề để phù hợp nghĩa\n- **but still get so much rain each month:** ** ** nhưng vẫn có rất nhiều mưa cho mỗi tháng\n- **and only gets around 300mm of rain per year:** ** ** và chỉ có khoảng 300 mm mưa mỗi năm\n- **though receiving so little rain every year:** ** ** mặc dù nhận được rất ít mưa mỗi năm\n- **and gets a lot of rain all year round:** ** ** và có rất nhiều mưa trong suốt cả năm\n- **Trích đoạn chứa thông tin:** ** ** This part of the country is semi-desert, and only gets around 300mm of rain per year.\n\n**Tạm dịch:** Đây là khu vực bán hoang mạc của quốc gia này, và chỉ có khoảng 300 mm mưa mỗi năm.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-05_grp_De_0005_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-07-q11",
+          "questionNumber": 81,
+          "text": "You'll have to <u>cut down</u> your living expenses a little.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "increase"
+            },
+            {
+              "id": "opt-11-b",
+              "text": "reduce"
+            },
+            {
+              "id": "opt-11-c",
+              "text": "reuse"
+            },
+            {
+              "id": "opt-11-d",
+              "text": "recycle"
+            }
+          ],
+          "correctAnswerId": "opt-11-b",
+          "explanation": "Hướng dẫn\n- **increase (v, n):** ** ** tăng, sự tăng lên\n- **reduce (v) = cut down:** ** ** giảm bớt, cắt giảm\n- **reuse (v):** ** ** tái sử dụng\n- **recycle (v):** ** ** tái chế\n\n**Tạm dịch:** Bạn sẽ phải cắt giảm chi phí sinh hoạt một chút.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-07-q9",
+          "questionNumber": 82,
+          "text": "We received a call from the teacher ________ charge of the course.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "at"
+            },
+            {
+              "id": "opt-9-b",
+              "text": "in"
+            },
+            {
+              "id": "opt-9-c",
+              "text": "on"
+            },
+            {
+              "id": "opt-9-d",
+              "text": "to"
+            }
+          ],
+          "correctAnswerId": "opt-9-b",
+          "explanation": "- **be in charge of = be responsible for:** ** ** phụ trách, chịu trách nhiệm về\n\n**Tạm dịch:** Chúng tôi đã nhận được cuộc gọi từ giáo viên phụ trách khóa học.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q31",
+          "questionNumber": 83,
+          "text": "The Red Cross is a global humanitarian organization committed to _____ (31) emergency assistance, disaster relief, and education worldwide.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-31-a",
+              "text": "providing"
+            },
+            {
+              "id": "opt-31-b",
+              "text": "provide"
+            },
+            {
+              "id": "opt-31-c",
+              "text": "provided"
+            },
+            {
+              "id": "opt-31-d",
+              "text": "provides"
+            }
+          ],
+          "correctAnswerId": "opt-31-a",
+          "explanation": "- **commit to V-ing:** ** ** cam kết làm việc gì",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-04_grp_De_0004_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q32",
+          "questionNumber": 84,
+          "text": "_____ (32), the organization began as a movement to care for wounded soldiers on the battlefield.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-32-a",
+              "text": "Founded in 1863 by Swiss businessman Henry Dunant"
+            },
+            {
+              "id": "opt-32-b",
+              "text": "It was established in 1863 by Henry Dunant, a Swiss businessman"
+            },
+            {
+              "id": "opt-32-c",
+              "text": "Which was founded in 1863 by Swiss business Henry Dunant"
+            },
+            {
+              "id": "opt-32-d",
+              "text": "Having founded in 1863 by Swiss businessman Henry Dunant"
+            }
+          ],
+          "correctAnswerId": "opt-32-a",
+          "explanation": "- **Đáp án đúng:** ** ** A. Founded in 1863 by Swiss businessman Henry Dunant\n\nCâu sử dụng quá khứ phân từ để nối hai câu mang nghĩa bị động, cùng chung chủ ngữ\n\n- **Trích bài:** ** ** Founded in 1863 by Swiss businessman Henry Dunant, the organization began as a movement to care for wounded soldiers on the battlefield.\n\n**Tạm dịch:** Được thành lập vào năm 1863 bởi một doanh nhân người Thụy Sĩ có tên Henry Dunant, tổ chức này bắt đầu như một phong cách để chăm sóc những người lính bị thương trên chiến trường.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-04_grp_De_0004_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q33",
+          "questionNumber": 85,
+          "text": "Over time, it has grown into a vast network that _____ (33) a wide range of human needs, supporting people during crises across the globe.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-33-a",
+              "text": "transforms"
+            },
+            {
+              "id": "opt-33-b",
+              "text": "suggests"
+            },
+            {
+              "id": "opt-33-c",
+              "text": "determines"
+            },
+            {
+              "id": "opt-33-d",
+              "text": "addresses"
+            }
+          ],
+          "correctAnswerId": "opt-33-d",
+          "explanation": "\"Addresses\" phù hợp vì nó có nghĩa là \"đáp ứng\" hoặc \"giải quyết,\" phù hợp với việc tổ chức này giúp đỡ những nhu cầu nhân đạo.\n\n- **Trích bài:** ** ** Theo thời gian, tổ chức đã phát triển thành một mạng lưới rộng lớn, giải quyết một loạt các nhu cầu nhân đạo, hỗ trợ mọi người trong những cuộc khủng hoảng trên khắp thế giới.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-04_grp_De_0004_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q34",
+          "questionNumber": 86,
+          "text": "This commitment ensures that their aid reaches _____ (34).",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-34-a",
+              "text": "people need it most"
+            },
+            {
+              "id": "opt-34-b",
+              "text": "those who need it most"
+            },
+            {
+              "id": "opt-34-c",
+              "text": "someone living in poor conditions."
+            },
+            {
+              "id": "opt-34-d",
+              "text": "individuals who are injured."
+            }
+          ],
+          "correctAnswerId": "opt-34-b",
+          "explanation": "Chỗ trống còn thiếu một tân ngữ sau động từ \"reaches\". Xét 4 phương án thì chỉ có \"those who need it most\" là một tân ngữ và phía sau là mệnh đề quan hệ bổ nghĩa cho \"those\" là phù hợp nhất cả về nghĩa.\n\nCâu này nói về đối tượng mà tổ chức giúp đỡ. \"those who need it most\" là cách nói chính xác để chỉ những người cần sự giúp đỡ nhiều nhất.\n\n- **Trích bài:** ** ** This commitment ensures that their aid reaches those who need it most.\n\n**Tạm dịch:** Cam kết này đảm bảo rằng sự trợ giúp của họ đến với những người cần nó nhất.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-04_grp_De_0004_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q35",
+          "questionNumber": 87,
+          "text": "Besides, it focuses on long-term health initiatives, blood donation drives, and training in first aid and disaster response, fostering _____ (35) within communities.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-35-a",
+              "text": "collaboration"
+            },
+            {
+              "id": "opt-35-b",
+              "text": "assistance"
+            },
+            {
+              "id": "opt-35-c",
+              "text": "resilience"
+            },
+            {
+              "id": "opt-35-d",
+              "text": "exchange"
+            }
+          ],
+          "correctAnswerId": "opt-35-a",
+          "explanation": "Căn cứ vào nghĩa chọn \"collaboration\" - sự phối hợp\n\n- **Trích bài:** ** ** Besides, it focuses on long-term health initiatives, blood donation drives, and training in first aid and disaster response, fostering collaboration within communities.\n\n**Tạm dịch:** Bên cạnh đó, tổ chức còn tập trung vào các sáng kiến sức khỏe lâu dài, các chiến dịch hiến máu và đào tạo sơ cứu ứng phó với thảm họa, xây dựng sự phối hợp trong cộng đồng.",
+          "imageUrl": null,
+          "contextId": "ctx_grp_tieng-anh-04_grp_De_0004_q31_q35",
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q16",
+          "questionNumber": 88,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nX: \"Well, Brad Pitt and Angelina Jolie have just decided to divorce! Don't you know?\"\nY: \"____\"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-16-a",
+              "text": "I couldn't agree more. (1)"
+            },
+            {
+              "id": "opt-16-b",
+              "text": "Oh, thanks! (2)"
+            },
+            {
+              "id": "opt-16-c",
+              "text": "Really? Are you kidding? (3)"
+            },
+            {
+              "id": "opt-16-d",
+              "text": "No, not right now. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-16-c",
+          "explanation": "- **X:** ** ** \"Chà, Brad Pitt và Angelina Jolie vừa quyết định ly hôn! Bạn không biết à?\"\n- **Y:** ** ** \"____\"\n- **(1)** Tôi không thể đồng ý hơn\n- **(2)** Ồ, cảm ơn!\n- **(3)** Thật không? Bạn đang giỡn hả?\n- **(4)** Không, không phải ngay bây giờ.\n\nCăn cứ vào ngữ cảnh chọn (3).",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-05-q8",
+          "questionNumber": 89,
+          "text": "I had booked three nights at a________hotel in the________district where I was stuck sleeping on an uncomfortable mattress in a________room.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-8-a",
+              "text": "luxurious/ yellow-light/ wet"
+            },
+            {
+              "id": "opt-8-b",
+              "text": "common/ dimmer/ cozy"
+            },
+            {
+              "id": "opt-8-c",
+              "text": "seedy/ red-light/ dingy"
+            },
+            {
+              "id": "opt-8-d",
+              "text": "five-star/ busy/ damp"
+            }
+          ],
+          "correctAnswerId": "opt-8-c",
+          "explanation": "- **A seedy hotel:** ** ** khách sạn nằm ở nơi không an toàn, có nhiều tệ nạn hoặc không thoải mái\n- **The red-light district:** ** ** phố đèn đỏ\n- **A dingy room:** ** ** phòng tối và bẩn\n\n**Tạm dịch:** Tôi đã đặt ba đêm tại một khách sạn không an toàn trong khu đèn đỏ nơi tôi bị mắc kẹt khi ngủ trên một tấm nệm không thoải mái ở một căn phòng tồi tàn.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-01-q14",
+          "questionNumber": 90,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined bold word(s) in each of the following questions.\nThe second summit between US President Donald Trump and North Korean leader Kim Jong Un ended **abruptly** on Thursday, with a working lunch and a scheduled signing ceremony being called off.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-14-a",
+              "text": "unexpectedly"
+            },
+            {
+              "id": "opt-14-b",
+              "text": "gradually"
+            },
+            {
+              "id": "opt-14-c",
+              "text": "suddenly"
+            },
+            {
+              "id": "opt-14-d",
+              "text": "courteously"
+            }
+          ],
+          "correctAnswerId": "opt-14-b",
+          "explanation": "- **ptli/ (adv):** ** ** ** đột nhiên, đột ngột >< gradually /ˈɡrædʒuəli/\n- **(adv):** ** ** ** dần dần\n- **unexpectedly /ˌʌnɪkˈspektɪdli/ (adv):** ** ** ** bất ngờ\n- **suddenly /ˈsʌdənli/ (adv):** ** ** ** đột nhiên\n- **courteously /ˈkɜːtɪəsli/ (adv):** ** ** ** lịch sự, nhã nhặn\n\n**Tạm dịch:** Hội nghị thượng đỉnh lần thứ hai giữa Tổng thống Mỹ Donald Trump và nhà lãnh đạo Triều Tiên Kim Jong Un đã kết thúc đột ngột vào thứ Năm, với một buổi làm việc vào ăn trưa và một buổi lễ ký kết theo lịch trình đã bị hủy bỏ.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-06-q4",
+          "questionNumber": 91,
+          "text": "\"Did you do all the tasks yesterday?\" - \"No, I ________ it, but I spent too much time doing the first task.\"",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-4-a",
+              "text": "must have done"
+            },
+            {
+              "id": "opt-4-b",
+              "text": "could have done"
+            },
+            {
+              "id": "opt-4-c",
+              "text": "shouldn't have done"
+            },
+            {
+              "id": "opt-4-d",
+              "text": "needn't do"
+            }
+          ],
+          "correctAnswerId": "opt-4-b",
+          "explanation": "**Tạm dịch:** “Bạn đã làm hết tất cả bài tập tối qua chưa?”\n“Chưa, tôi có lẽ đã làm hết được, nhưng tôi lại dành quá nhiều thời gian làm bài tập đầu.”\n\n- **must have done:** ** ** chắc hẳn đã làm\n- **could have done:** ** ** có thể đã làm (những trên thực tế là không)\n- **shouldn't have done:** ** ** lẽ ra đã không nên làm (nhưng đã làm rồi)\n- **needn't do:** ** ** không cần làm\n\nVậy đáp án là could have done.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-05-q29",
+          "questionNumber": 92,
+          "text": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.\nGreenpeace has realized the seriousness of environmental pollution. It urges the government worldwide to take action soon.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-29-a",
+              "text": "Having realized the seriousness of environmental pollution, Greenpeace urges the government worldwide to take action soon. (1)"
+            },
+            {
+              "id": "opt-29-b",
+              "text": "Greenpeace has realized the seriousness of environmental pollution so that it urges the government worldwide to take action soon. (2)"
+            },
+            {
+              "id": "opt-29-c",
+              "text": "Greenpeace has realized the seriousness of environmental pollution whereas it urges the government worldwide to take action soon. (3)"
+            },
+            {
+              "id": "opt-29-d",
+              "text": "Realized the seriousness of environmental pollution, or else Greenpeace urges the government worldwide to take action soon. (4)"
+            }
+          ],
+          "correctAnswerId": "opt-29-a",
+          "explanation": "**Tạm dịch:** Hòa bình xanh đã nhận ra sự nghiêm trọng của ô nhiễm môi trường. Nó kêu gọi chính phủ trên toàn thế giới sớm hành động.\n\n**Xét các phương án:**\n- **(1)** Nhận thấy sự nghiêm trọng của ô nhiễm môi trường, Hòa bình xanh kêu gọi chính phủ trên toàn thế giới sớm hành động. (đúng)\n- **(2)** Hòa bình xanh đã nhận ra sự nghiêm trọng của ô nhiễm môi trường để thúc giục chính phủ trên toàn thế giới sớm hành động. (Sai vì khác câu gốc về nghĩa)\n- **(3)** Hòa bình xanh đã nhận ra sự nghiêm trọng của ô nhiễm môi trường trong khi nó thúc giục chính phủ trên toàn thế giới sớm hành động. (Sai vì khác câu gốc về nghĩa)\n- **(4)** Đã nhận ra mức độ nghiêm trọng của ô nhiễm môi trường, nếu không Hòa bình xanh sẽ kêu gọi chính phủ trên toàn thế giới sớm hành động. (Sai vì khác câu gốc về nghĩa)\n- **Urge sb to do sth:** ** ** thúc giục ai làm gì.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q2",
+          "questionNumber": 93,
+          "text": "One of the sad moments of the cruise _______ saying goodbye to Maclina, who had sailed with us since we set sail but whose health problems forced her to leave us at Chicago.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "were"
+            },
+            {
+              "id": "opt-2-b",
+              "text": "was"
+            },
+            {
+              "id": "opt-2-c",
+              "text": "has been"
+            },
+            {
+              "id": "opt-2-d",
+              "text": "have been"
+            }
+          ],
+          "correctAnswerId": "opt-2-b",
+          "explanation": "- **Chủ ngữ:** ** ** “One of the sad moments of the cruise” (Một trong những khoảnh khắc buồn của chuyến du lịch bằng thuyền) là một danh từ số ít (xác định dựa vào từ “one”) -> động từ phải chia dạng số ít. Loại được were, have been.\n- **Dấu hiệu:** ** ** “since” (kể từ khi), căn cứ vào ngữ cảnh của câu, ta thấy đáp án cần chọn phải chia thì quá khứ đơn vì là hành động xảy ra sau hành động khác trong quá khứ (had sailed).\n\n**Tạm dịch:** Một trong những khoảnh khắc đáng buồn của chuyến du lịch trên du thuyền là lời tạm biệt với Maclina, người đã đi cùng chúng tôi kể từ khi chúng tôi ra khơi nhưng vấn đề sức khỏe buộc cô ấy phải rời chúng tôi ở Chicago.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-03-q46",
+          "questionNumber": 94,
+          "text": "Which of the following is an order?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-46-a",
+              "text": "Can Peter help us with this task?"
+            },
+            {
+              "id": "opt-46-b",
+              "text": "Peter, if you will help us with this task?"
+            },
+            {
+              "id": "opt-46-c",
+              "text": "Peter, would you like to help us with this task?"
+            },
+            {
+              "id": "opt-46-d",
+              "text": "Should Peter help us with this task?"
+            }
+          ],
+          "correctAnswerId": "opt-46-b",
+          "explanation": "• Cần chọn một đáp án phù hợp\n\n- **• Dịch đề bài:** ** ** Đáp án nào dưới đây là một mệnh lệnh?\n\n- **• Can Peter help us with this task?:** ** ** Peter có thể giúp chúng tớ làm nhiệm vụ này không?\n\n- **• Peter, if you will help us with this task?:** ** ** Peter, cậu có giúp chúng tớ làm nhiệm vụ này không?\n\n- **• Peter, would you like to help us with this task?:** ** ** Peter, cậu có thích giúp chúng tớ làm nhiệm vụ này không?\n\n- **• Should Peter help us with this task?:** ** ** Peter có nên giúp chúng ta làm nhiệm vụ này không nhỉ?\n\n• Trong các đáp án, chỉ có đáp án \"Peter, if you will help us with this task?\" là một cấu trúc ra lệnh.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q19",
+          "questionNumber": 95,
+          "text": "Dialogue arrangement: Choose A, B, C or D to make a complete dialogue for each question.\na. Is it easy to spot?\nb. Yes, you can't miss it. There's a big clock tower right next to the station.\nc. Could you tell me how to get to the train station?\nd. Sure! It's about a 10-minute walk from here. Just go straight and take the second left.\n\nChoose the correct order of the dialogue sentences:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-19-a",
+              "text": "c - b - d - a"
+            },
+            {
+              "id": "opt-19-b",
+              "text": "c - d - a - b"
+            },
+            {
+              "id": "opt-19-c",
+              "text": "a - b - c - d"
+            },
+            {
+              "id": "opt-19-d",
+              "text": "a - d - c - b"
+            }
+          ],
+          "correctAnswerId": "opt-19-b",
+          "explanation": "DỊCH BÀI:\nCould you tell me how to get to the train station?\nSure! It's about a 10-minute walk from here. Just go straight and take the second left.\nIs it easy to spot?\nYes, you can't miss it. There's a big clock tower right next to the station.\n\nBạn có thể chỉ cho tôi cách đến ga tàu không?\nChắc chắn rồi! Đi bộ khoảng 10 phút từ đây. Bạn cứ đi thẳng rồi rẽ trái ở ngã rẽ thứ hai.\nCó dễ tìm đường không bạn?\nDễ tìm lắm. Có một tháp đồng hồ lớn ngay cạnh ga.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-03-q15",
+          "questionNumber": 96,
+          "text": "Mark the letter A, B, C or D on your answer sheet to indicate the most suitable response to complete each of the following exchanges.\nLora: “__________.”\nMaria: “ Never mind, better luck next time. ”",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-15-a",
+              "text": "I’ve broken your precious vase. (1)"
+            },
+            {
+              "id": "opt-15-b",
+              "text": "I have a lot on my mind (2)"
+            },
+            {
+              "id": "opt-15-c",
+              "text": "I couldn’t keep my mind on work (3)"
+            },
+            {
+              "id": "opt-15-d",
+              "text": "I didn’t get the vacant position (4)"
+            }
+          ],
+          "correctAnswerId": "opt-15-d",
+          "explanation": "Mandy có một tin xấu. Cô ấy nói với Mano về nó.\n- **Mandy:** ** ** “__________”\n- **Mano:** ** ** “Không sao cả, điều may mắn hơn sẽ đến vào lần tới. ”\n- **(1)** Tôi đã làm vỡ bình hoa quý giá của anh rồi.\n- **(2)** Tôi đang có nhiều chuyện phiền não quá.\n- **(3)** Tôi không thể tập trung vào công việc được.\n- **(4)** Tôi đã không nhận được việc ở vị trí còn trống đó.\n\nCăn cứ vào ngữ cảnh chọn (4).",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-03-q4",
+          "questionNumber": 97,
+          "text": "He listened so attentively that not a word _________.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-4-a",
+              "text": "he had missed"
+            },
+            {
+              "id": "opt-4-b",
+              "text": "he missed"
+            },
+            {
+              "id": "opt-4-c",
+              "text": "he didn't miss"
+            },
+            {
+              "id": "opt-4-d",
+              "text": "did he miss"
+            }
+          ],
+          "correctAnswerId": "opt-4-d",
+          "explanation": "Đảo ngữ với \"not\":\nNot + a/an + N + trợ động từ + S + V\n\n**Tạm dịch:** Anh ấy lắng nghe chăm chú đến nỗi mà anh ấy đã không bỏ sót từ nào cả.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-04-q48",
+          "questionNumber": 98,
+          "text": "<u>Logical thinking and problem-solving</u>: Choose A, B C or D to answer each question.\nYou are part of a team tasked with solving a technical issue during a critical project deadline. While others are debating possible solutions, you realize they are missing an important aspect of the problem. What should you start to say to contribute constructively?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "I think there’s a missing piece we haven’t considered yet."
+            },
+            {
+              "id": "opt-48-b",
+              "text": "In my opinion, everyone seems to be focused on many problems."
+            },
+            {
+              "id": "opt-48-c",
+              "text": "Let’s stop and reevaluate everything because none of this is working."
+            },
+            {
+              "id": "opt-48-d",
+              "text": "I’d rather not interfere, but I think we’re going in circles."
+            }
+          ],
+          "correctAnswerId": "opt-48-a",
+          "explanation": "Đáp án đúng là A\n- **Dịch đề bài:** ** ** Bạn là thành viên của một nhóm được giao nhiệm vụ giải quyết một vấn đề kỹ thuật trong thời hạn dự án rất quan trọng. Trong khi những người khác đang tranh luận về các giải pháp có thể, bạn nhận ra rằng họ đang bỏ sót một khía cạnh quan trọng của vấn đề. Bạn nên bắt đầu nói như thế nào để đóng góp một cách mang tính xây dựng?\n\nA. Tôi nghĩ có một mảnh ghép quan trọng mà chúng ta vẫn chưa xem xét.\nB. Theo ý kiến của tôi, mọi người dường như đang tập trung vào quá nhiều vấn đề.\nC. Hãy dừng lại và đánh giá lại mọi thứ vì không có cách nào trong số này đang hiệu quả.\nD. Tôi không muốn can thiệp, nhưng tôi nghĩ chúng ta đang đi vào bế tắc.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-06-q5",
+          "questionNumber": 99,
+          "text": "He was very busy yesterday, otherwise, he ________to your birthday party.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-5-a",
+              "text": "would come"
+            },
+            {
+              "id": "opt-5-b",
+              "text": "came"
+            },
+            {
+              "id": "opt-5-c",
+              "text": "would have come"
+            },
+            {
+              "id": "opt-5-d",
+              "text": "should come"
+            }
+          ],
+          "correctAnswerId": "opt-5-c",
+          "explanation": "**Cấu trúc:**\nS + V (quá khứ đơn) + Otherwise + S + would/could + have + Vp2\n\n**Tạm dịch:** Hôm qua anh ấy rất bận, nếu không thì anh ấy đã đến buổi tiệc sinh nhật.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        },
+        {
+          "id": "bq-tieng-anh-03-q8",
+          "questionNumber": 100,
+          "text": "The police officer, __________ the thief, was pushing him into a police vehicle to be taken to the station.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-8-a",
+              "text": "to catch"
+            },
+            {
+              "id": "opt-8-b",
+              "text": "to have caught"
+            },
+            {
+              "id": "opt-8-c",
+              "text": "having caught"
+            },
+            {
+              "id": "opt-8-d",
+              "text": "caught"
+            }
+          ],
+          "correctAnswerId": "opt-8-c",
+          "explanation": "**Tạm dịch:** Viên cảnh sát, bắt được tên trộm, đang đẩy hắn vào xe cảnh sát để đưa về đồn.\n\nRút gọn mệnh đề trạng ngữ (thể chủ động) => chỗ trống cần một V-ing.\n\nChọn “having caught” – dạng “having + Ved/p2” nhấn mạnh hành động xảy ra trước hành động khác trong quá khứ.",
+          "imageUrl": null,
+          "subject": "Tiếng Anh"
+        }
+      ],
+      "contexts": [
+        {
+          "id": "ctx_grp_tieng-anh-07_grp_De_0007_q31_q35",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu trả lời từ 31-35**\n\nThe basic features of the British educational system are the same as they are anywhere else in Europe: full-time education is compulsory up to the middle teenage years; the academic year begins at the end of summer; compulsory education is (31) ______, but parents may spend money in educating their children privately if they want to. (32) ______,with children moving from the first stage (primary) to the second stage (secondary) at around the age of eleven or twelve. The third (tertiary) stage is \"further\" education at university or college. However, there is quite a lot which (33) ______ education in Britain from the way it works in other countries.\nThe British government (34) ______ little importance to education until the end of the nineteenth century. It was one of the last governments in Europe (35) ______ education for everybody. Britain was leading the world in industry and commerce, so, it was felt, education must somehow be taking care of itself. Today, however, education is one of the most frequent subjects for public debate in the country.",
+          "imageUrl": null
+        },
+        {
+          "id": "ctx_grp_tieng-anh-05_grp_De_0005_q31_q35",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 31-35**\n\nMadagascar has two seasons, a warm, wet season from November to April, and a cooler dry season between May and October. However, different parts of the country ______ very different weather.",
+          "imageUrl": null
+        },
+        {
+          "id": "ctx_grp_tieng-anh-04_grp_De_0004_q31_q35",
+          "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 31-35**\n\nThe Red Cross is a global humanitarian organization committed to _____ (31) emergency assistance, disaster relief, and education worldwide. _____ (32), the organization began as a movement to care for wounded soldiers on the battlefield. Over time, it has grown into a vast network that _____ (33) a wide range of human needs, supporting people during crises across the globe.\nGuided by the principles of impartiality, neutrality, independence, voluntary service, unity, and universality, the Red Cross strives to assist people without discrimination regardless of their nationality, race, religious beliefs, or political opinions. This commitment ensures that their aid reaches _____ (34).\nThe Red Cross provides essential services such as medical aid, food, shelter, and psychological support in times of need, including during global health emergencies like COVID-19. Besides, it focuses on long-term health initiatives, blood donation drives, and training in first aid and disaster response, fostering _____ (35) within communities.\nNow, the organization has millions of members in nearly every country. Together with the Red Crescent Societies, the Red Cross has become one of the world's largest and most respected humanitarian networks.",
+          "imageUrl": null
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-10-18T13:18:01.681Z"
+}

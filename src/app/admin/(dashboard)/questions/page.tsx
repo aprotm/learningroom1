@@ -1320,7 +1320,7 @@ export default function AdminQuestionsPage() {
                           })()}
 
                           {/* Sub Question Text */}
-                          <div className="prose prose-slate max-w-none text-slate-900 text-base font-medium leading-relaxed font-sans">
+                          <div className="prose prose-slate max-w-none text-slate-800 text-base font-normal leading-relaxed font-sans">
 
                             <ReactMarkdown
                               remarkPlugins={[remarkGfm, remarkMath]}
@@ -1362,13 +1362,13 @@ export default function AdminQuestionsPage() {
                                       >
                                         {String.fromCharCode(65 + oIdx)}
                                       </span>
-                                      <div className="prose prose-sm max-w-none flex-1">
+                                      <div className="prose prose-sm max-w-none flex-1 font-normal text-slate-800">
                                         {opt.text && (
                                           <ReactMarkdown
                                             remarkPlugins={[remarkGfm, remarkMath]}
                                             rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                                           >
-                                            {preprocessLatex(opt.text)}
+                                            {preprocessLatex(opt.text.trim().replace(/^(\d+(?:[.,]\d+)?)\.$/, "$1"))}
                                           </ReactMarkdown>
                                         )}
                                         {opt.imageUrl && (
@@ -1549,7 +1549,7 @@ export default function AdminQuestionsPage() {
                 })()}
 
                 {/* Question Text */}
-                <div className="prose prose-slate max-w-none text-slate-900 text-base sm:text-[17px] font-medium leading-relaxed font-sans">
+                <div className="prose prose-slate max-w-none text-slate-800 text-base sm:text-[17px] font-normal leading-relaxed font-sans">
 
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm, remarkMath]}
@@ -1591,13 +1591,13 @@ export default function AdminQuestionsPage() {
                             >
                               {String.fromCharCode(65 + oIdx)}
                             </span>
-                            <div className="prose prose-sm max-w-none flex-1 font-sans">
+                            <div className="prose prose-sm max-w-none flex-1 font-normal text-slate-800 font-sans">
                               {opt.text && (
                                 <ReactMarkdown
                                   remarkPlugins={[remarkGfm, remarkMath]}
                                   rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                                 >
-                                  {preprocessLatex(opt.text)}
+                                  {preprocessLatex(opt.text.trim().replace(/^(\d+(?:[.,]\d+)?)\.$/, "$1"))}
                                 </ReactMarkdown>
                               )}
                               {opt.imageUrl && (

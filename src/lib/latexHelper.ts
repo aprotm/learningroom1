@@ -55,6 +55,53 @@ export function autoWrapBareLatex(str: string): string {
 }
 
 /**
+ * Giải mã các thực thể HTML (HTML Entities) thành ký tự toán học hoặc lệnh TeX tương ứng
+ * Ngăn chặn lỗi KaTeX crash khi gặp '&' ngoài môi trường canh hàng matrix/aligned
+ */
+export function decodeHtmlEntities(content: string): string {
+  if (!content || typeof content !== "string") return content;
+  return content
+    // TeX relation & mathematical operators
+    .replace(/&(?:le|leq);/g, "\\le ")
+    .replace(/&(?:ge|geq);/g, "\\ge ")
+    .replace(/&ne;/g, "\\ne ")
+    .replace(/&(?:pm|plusmn);/g, "\\pm ")
+    .replace(/&times;/g, "\\times ")
+    .replace(/&divide;/g, "\\div ")
+    .replace(/&infin;/g, "\\infty ")
+    .replace(/&radic;/g, "\\sqrt ")
+    .replace(/&prop;/g, "\\propto ")
+    .replace(/&sim;/g, "\\sim ")
+    .replace(/&cong;/g, "\\cong ")
+    .replace(/&equiv;/g, "\\equiv ")
+    .replace(/&approx;/g, "\\approx ")
+    // Greek letters commonly encoded
+    .replace(/&alpha;/g, "\\alpha ")
+    .replace(/&beta;/g, "\\beta ")
+    .replace(/&gamma;/g, "\\gamma ")
+    .replace(/&delta;/g, "\\delta ")
+    .replace(/&theta;/g, "\\theta ")
+    .replace(/&lambda;/g, "\\lambda ")
+    .replace(/&mu;/g, "\\mu ")
+    .replace(/&pi;/g, "\\pi ")
+    .replace(/&sigma;/g, "\\sigma ")
+    .replace(/&omega;/g, "\\omega ")
+    .replace(/&Delta;/g, "\\Delta ")
+    .replace(/&Omega;/g, "\\Omega ")
+    .replace(/&Sigma;/g, "\\Sigma ")
+    // General HTML entities & escaping
+    .replace(/&lt;=/g, "\\le ")
+    .replace(/&gt;=/g, "\\ge ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&Backslash;/g, "\\")
+    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&(?:quot|ldquo|rdquo);/g, '"')
+    .replace(/&(?:apos|#39|#x27|lsquo|rsquo);/g, "'");
+}
+
+/**
  * Gia cố đầu ra HTML của KaTeX để đảm bảo các toán tử mỏng nét (như dấu trừ đơn unary minus '-')
  * mang class rõ ràng (.math-minus), đồng bộ hoàn hảo với các toán tử .mrel (=) và .mbin (+, -).
  */
@@ -221,9 +268,60 @@ export function normalizeFractions(text: string): string {
   return result;
 }
 
+/**
+ * Chuẩn hóa khoảng trắng an toàn giữa các khối toán ($...$ và $$...$$) và văn bản tiếng Việt.
+ * Sử dụng cơ chế tokenization thay vì regex bắt chéo delimiter gây nuốt mất từ nối.
+ */
+export function cleanMathAndProseSpacing(content: string): string {
+  if (!content || typeof content !== "string") return content;
+
+  const parts = content.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g);
+
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 2 === 1) {
+      // Khối công thức toán: Chuẩn hóa khoảng trắng bên trong delimiter
+      const seg = parts[i];
+      if (seg.startsWith("$$") && seg.endsWith("$$")) {
+        parts[i] = "\n$$\n" + seg.slice(2, -2).trim() + "\n$$\n";
+      } else if (seg.startsWith("$") && seg.endsWith("$")) {
+        parts[i] = "$" + seg.slice(1, -1).trim() + "$";
+      }
+    } else {
+      // Đoạn văn bản xuôi: Đảm bảo có khoảng cách tự nhiên tại ranh giới với công thức
+      let text = parts[i];
+      if (!text) continue;
+
+      // Nếu đứng ngay sau công thức toán (i > 0)
+      if (i > 0 && !/^\s/.test(text)) {
+        if (/^[a-zA-Z0-9\u00C0-\u1EF9]/.test(text) || /^\([a-zA-Z0-9\u00C0-\u1EF9]/.test(text)) {
+          text = " " + text;
+        }
+      }
+
+      // Nếu đứng ngay trước công thức toán (i < parts.length - 1)
+      if (i < parts.length - 1 && !/\s$/.test(text)) {
+        if (/[a-zA-Z0-9\u00C0-\u1EF9)]$/.test(text)) {
+          text = text + " ";
+        }
+      }
+
+      parts[i] = text;
+    }
+  }
+
+  return parts.join("");
+}
+
 export function preprocessLatex(content: string): string {
   if (!content) return "";
   let text = content;
+
+  // 000. Giải mã các thực thể HTML tránh lỗi sập bộ phân tích KaTeX
+  text = decodeHtmlEntities(text);
+
+  // 00. Khử lỗi Markdown Ordered List hijacking khi đáp án hoặc dòng chỉ chứa số kèm dấu chấm (e.g. "2.", "77.")
+  // Trong CommonMark, một số kèm dấu chấm ở đầu dòng (e.g. "77.") bị parse thành <ol><li></li></ol> rỗng
+  text = text.replace(/^(\s*\d+(?:[.,]\d+)?)\.\s*$/gm, "$1");
 
   // 0a. Khử lỗi double-escaped "\\n" thành xuống dòng thật "\n" (trừ các lệnh TeX hợp lệ bắt đầu bằng \n như \neq, \nu, \nabla, \notin...)
   text = text.replace(
@@ -234,6 +332,9 @@ export function preprocessLatex(content: string): string {
   // 0b. Chuyển đổi chuẩn delimiter \[...\] -> $$...$$ và \(...\) -> $...$
   text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_m, inner) => `\n$$\n${inner.trim()}\n$$\n`);
   text = text.replace(/\\\(([\s\S]*?)\\\)/g, (_m, inner) => `$${inner.trim()}$`);
+
+  // 0c. Chuẩn hóa khoảng trắng bên trong dấu $...$ và $$...$$ bằng tokenizer an toàn
+  text = cleanMathAndProseSpacing(text);
 
   // 1. Convert \begin{tabular} to \begin{array} and wrap in $$...$$
   // Strip inner $ delimiters and replace \textbf with \text for clean KaTeX rendering
@@ -292,6 +393,22 @@ export function preprocessLatex(content: string): string {
     }
     text = mathSplit.join("");
   }
+
+  // 2c. Tự động bọc \begin{aligned} ... \end{aligned} cho khối display math có ký tự canh hàng &
+  text = text.replace(/\$\$([\s\S]*?)\$\$/g, (match, inner) => {
+    const trimmed = inner.trim();
+    if (
+      trimmed.includes("&") &&
+      !trimmed.includes("\\begin{aligned}") &&
+      !trimmed.includes("\\begin{cases}") &&
+      !trimmed.includes("\\begin{matrix}") &&
+      !trimmed.includes("\\begin{bmatrix}") &&
+      !trimmed.includes("\\begin{array}")
+    ) {
+      return `\n$$\n\\begin{aligned}\n${trimmed}\n\\end{aligned}\n$$\n`;
+    }
+    return match;
+  });
 
   // 3. Auto-wrap bare LaTeX commands
   text = autoWrapBareLatex(text);
@@ -359,9 +476,8 @@ export function preprocessLatex(content: string): string {
   text = text.replace(/(\s+|\(|\$)\/=(\s+|\)|\$)/g, "$1\\neq $2");
   text = text.replace(/(\s+|\(|\$)!=(\s+|\)|\$)/g, "$1\\neq $2");
 
-  // 8. Tách khoảng trắng tự nhiên
-  text = text.replace(/([a-zA-Z0-9à-ỹÀ-Ỹ])(\$[^$\n]+\$)/g, "$1 $2");
-  text = text.replace(/(\$[^$\n]+\$)([a-zA-Z0-9à-ỹÀ-Ỹ])/g, "$1 $2");
+  // 8. Tách khoảng trắng tự nhiên và chuẩn hóa ranh giới công thức toán
+  text = cleanMathAndProseSpacing(text);
 
   // 9. Tự động bọc $...$ cho đáp án hoặc biểu thức toán đơn lẻ chưa có delimiter
   const trimmed = text.trim();

@@ -77,26 +77,22 @@ async function saveAttempt(attempt: ExamAttempt) {
 
   // If Turso Cloud (9GB Free Tier) is active
   if (isTursoActive()) {
-    try {
-      await tursoDb.saveAttempt(attempt);
-    } catch (err) {
+    tursoDb.saveAttempt(attempt).catch((err) => {
       console.error("Turso attempt save error:", err);
-    }
+    });
   }
 
   // If Firebase Firestore is active
   if (firestore) {
-    try {
-      await firestore.collection("attempts").doc(attempt.id).set(attempt);
-    } catch (err) {
+    firestore.collection("attempts").doc(attempt.id).set(attempt).catch((err: any) => {
       console.error("Firestore attempt save error:", err);
-    }
+    });
   }
 
-  // Local fallback
+  // Local fallback - non-blocking async file write
   try {
     ensureDbDirectory();
-    fs.writeFileSync(ATTEMPTS_FILE, JSON.stringify(attemptsCache, null, 2), "utf-8");
+    fs.promises.writeFile(ATTEMPTS_FILE, JSON.stringify(attemptsCache, null, 2), "utf-8").catch(() => {});
   } catch (err) {}
 }
 
@@ -124,7 +120,7 @@ async function saveAuditLog(log: AuditLog) {
   // Local fallback
   try {
     ensureDbDirectory();
-    fs.writeFileSync(AUDIT_LOGS_FILE, JSON.stringify(auditLogsCache.slice(0, 1000), null, 2), "utf-8");
+    fs.promises.writeFile(AUDIT_LOGS_FILE, JSON.stringify(auditLogsCache.slice(0, 1000), null, 2), "utf-8").catch(() => {});
   } catch (err) {}
 }
 
@@ -132,18 +128,31 @@ async function saveQuestionStats(stats: QuestionPsychometrics) {
   questionStatsCache.set(stats.questionId, stats);
 
   if (isTursoActive()) {
-    try {
-      await tursoDb.saveQuestionStats(stats);
-    } catch (err) {
+    tursoDb.saveQuestionStats(stats).catch((err) => {
       console.error("Turso question stats save error:", err);
-    }
+    });
   }
 
   // Local fallback
   try {
     ensureDbDirectory();
     const data = Object.fromEntries(questionStatsCache.entries());
-    fs.writeFileSync(QUESTION_STATS_FILE, JSON.stringify(data, null, 2), "utf-8");
+    fs.promises.writeFile(QUESTION_STATS_FILE, JSON.stringify(data, null, 2), "utf-8").catch(() => {});
+  } catch (err) {}
+}
+
+async function saveQuestionStatsBatch(statsList: QuestionPsychometrics[]) {
+  if (isTursoActive()) {
+    tursoDb.saveQuestionStatsBatch(statsList).catch((err) => {
+      console.error("Turso question stats batch save error:", err);
+    });
+  }
+
+  // Local fallback - batch write ONCE to disk asynchronously
+  try {
+    ensureDbDirectory();
+    const data = Object.fromEntries(questionStatsCache.entries());
+    fs.promises.writeFile(QUESTION_STATS_FILE, JSON.stringify(data, null, 2), "utf-8").catch(() => {});
   } catch (err) {}
 }
 
@@ -621,6 +630,8 @@ export const db = {
       results: Array<{ questionId: string; isCorrect: boolean; isSkipped: boolean; timeSeconds?: number }>
     ): Promise<void> {
       await initDatabase();
+      const updatedList: QuestionPsychometrics[] = [];
+
       for (const res of results) {
         const current = questionStatsCache.get(res.questionId) || {
           questionId: res.questionId,
@@ -654,8 +665,11 @@ export const db = {
         }
 
         current.lastCalculatedAt = new Date().toISOString();
-        await saveQuestionStats(current);
+        questionStatsCache.set(res.questionId, current);
+        updatedList.push(current);
       }
+
+      await saveQuestionStatsBatch(updatedList);
     },
   },
 

@@ -15,24 +15,14 @@ import { QuestionReportModal } from "./QuestionReportModal";
 import { Timer } from "./Timer";
 import { useAutoSave } from "@/hooks/useAutoSave";
 import { AntiCheatWrapper } from "./AntiCheatWrapper";
-import { History, Play, Trash2, ArrowLeft } from "lucide-react";
+import { History, Play, Trash2, ArrowLeft, BookOpen, LayoutGrid } from "lucide-react";
 import Link from "next/link";
-import { SubmitExamResult } from "@/actions/exam";
-
-const ResultSummary = dynamic(
-  () => import("./ResultSummary").then((mod) => mod.ResultSummary),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="min-h-screen bg-white flex items-center justify-center p-6">
-        <div className="text-center space-y-3">
-          <div className="w-9 h-9 border-3 border-[#0F766E] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-bold text-slate-700">Đang chấm điểm & tổng hợp kết quả bài thi...</p>
-        </div>
-      </div>
-    ),
-  }
-);
+import { submitExamAction, SubmitExamResult } from "@/actions/exam";
+import { recordExamMistakes } from "@/lib/mistakeStorage";
+import { ResultSummary } from "./ResultSummary";
+import { MobilePassageDrawer } from "./MobilePassageDrawer";
+import { MobileQuestionGridSheet } from "./MobileQuestionGridSheet";
+import { MobileSingleQuestionView } from "./MobileSingleQuestionView";
 
 interface ExamEngineProps {
   exam: Exam;
@@ -102,6 +92,36 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
   const [timeUsedSeconds, setTimeUsedSeconds] = useState(0);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [modalAction, setModalAction] = useState<"next-section" | "submit-exam">("submit-exam");
+
+  // Mobile Dual-Mode UX State ("single" card vs "list" scroll)
+  const [mobileViewMode, setMobileViewMode] = useState<"single" | "list">("single");
+  const [isPassageDrawerOpen, setIsPassageDrawerOpen] = useState(false);
+  const [activePassageData, setActivePassageData] = useState<{
+    passageText?: string;
+    passageImageUrl?: string;
+    instructionText?: string;
+    minQNum: number;
+    maxQNum: number;
+    answeredCount?: number;
+    totalCount?: number;
+  } | null>(null);
+  const [isGridSheetOpen, setIsGridSheetOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("hsa_mobile_exam_view");
+      if (saved === "list" || saved === "single") {
+        setMobileViewMode(saved);
+      }
+    }
+  }, []);
+
+  const handleToggleMobileViewMode = (mode: "single" | "list") => {
+    setMobileViewMode(mode);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("hsa_mobile_exam_view", mode);
+    }
+  };
 
   // Server Scoring State
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -176,6 +196,15 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
   }, [activeExam]);
 
   const timeRemainingRef = useRef<number>(sectionTimeRemaining || currentSection.durationMinutes * 60);
+
+  // Synchronize timeRemainingRef whenever active section changes
+  useEffect(() => {
+    if (sectionTimeRemaining !== undefined) {
+      timeRemainingRef.current = sectionTimeRemaining;
+    } else if (currentSection) {
+      timeRemainingRef.current = currentSection.durationMinutes * 60;
+    }
+  }, [currentSectionIndex, sectionTimeRemaining, currentSection]);
 
   // Auto-save effect
   useEffect(() => {
@@ -267,6 +296,85 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
     }
   }, []);
 
+  const activeQuestionIndex = useMemo(() => {
+    const idx = currentSection.questions.findIndex((q) => q.id === activeQuestionId);
+    return idx >= 0 ? idx : 0;
+  }, [currentSection.questions, activeQuestionId]);
+
+  const activeQuestion = currentSection.questions[activeQuestionIndex] || currentSection.questions[0];
+
+  const handlePrevQuestion = useCallback(() => {
+    if (activeQuestionIndex > 0) {
+      const prevQ = currentSection.questions[activeQuestionIndex - 1];
+      setActiveQuestionId(prevQ.id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [activeQuestionIndex, currentSection.questions]);
+
+  const handleNextQuestion = useCallback(() => {
+    if (activeQuestionIndex < currentSection.questions.length - 1) {
+      const nextQ = currentSection.questions[activeQuestionIndex + 1];
+      setActiveQuestionId(nextQ.id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [activeQuestionIndex, currentSection.questions]);
+
+  const handleSelectQuestionFromGrid = useCallback((qId: string) => {
+    setActiveQuestionId(qId);
+    if (mobileViewMode === "list") {
+      setTimeout(() => {
+        const el = document.getElementById(`question-item-${qId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 100);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [mobileViewMode]);
+
+  const activeQuestionClusterInfo = useMemo(() => {
+    if (!activeQuestion?.contextId || !contextMap.has(activeQuestion.contextId)) {
+      return null;
+    }
+    const ctx = contextMap.get(activeQuestion.contextId)!;
+    const clusterQs = currentSection.questions.filter((q) => q.contextId === activeQuestion.contextId);
+    const minQNum = Math.min(...clusterQs.map((q) => q.questionNumber));
+    const maxQNum = Math.max(...clusterQs.map((q) => q.questionNumber));
+    const answeredCount = clusterQs.filter((q) => Boolean(answers[q.id] && answers[q.id].trim() !== "")).length;
+    const splitCtx = splitQuestionInstruction(ctx.text || "");
+
+    return {
+      minQNum,
+      maxQNum,
+      answeredCount,
+      totalCount: clusterQs.length,
+      instructionText: splitCtx.instruction || "Đọc ngữ liệu dưới đây và trả lời các câu hỏi:",
+      passageText: splitCtx.body || ctx.text,
+      passageImageUrl: ctx.imageUrl,
+    };
+  }, [activeQuestion, contextMap, currentSection.questions, answers]);
+
+  const handleOpenPassageDrawer = useCallback(
+    (data: {
+      passageText?: string;
+      passageImageUrl?: string;
+      instructionText?: string;
+      minQNum: number;
+      maxQNum: number;
+      answeredCount?: number;
+      totalCount?: number;
+    }) => {
+      setActivePassageData(data);
+      setIsPassageDrawerOpen(true);
+    },
+    []
+  );
+
+  const handleOpenClusterPassage = useCallback(() => {
+    if (activeQuestionClusterInfo) {
+      handleOpenPassageDrawer(activeQuestionClusterInfo);
+    }
+  }, [activeQuestionClusterInfo, handleOpenPassageDrawer]);
+
   // ScrollSpy to highlight active question in top strip
   useEffect(() => {
     if (examState !== "taking" && examState !== "review") return;
@@ -296,8 +404,12 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
 
   const handleNextSection = () => {
     if (!isLastSection) {
-      setCurrentSectionIndex((prev) => prev + 1);
+      const nextIdx = currentSectionIndex + 1;
+      const nextSec = activeExam.sections[nextIdx];
+      const newDurationSeconds = nextSec ? nextSec.durationMinutes * 60 : 60 * 60;
+      timeRemainingRef.current = newDurationSeconds;
       setSectionTimeRemaining(undefined);
+      setCurrentSectionIndex(nextIdx);
       setShowConfirmModal(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
@@ -309,7 +421,6 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
     if (isSubmitting) return;
     setIsSubmitting(true);
     try {
-      const { submitExamAction } = await import("@/actions/exam");
       const res = await submitExamAction({
         examId: exam.id,
         answers,
@@ -320,6 +431,27 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
       if (res.success) {
         setSubmitResult(res);
         clearSavedState();
+
+        // Tự động đồng bộ các câu trả lời sai vào Sổ tay câu sai (Mistake Notebook)
+        if (res.wrongQuestions && res.wrongQuestions.length > 0) {
+          recordExamMistakes(
+            res.wrongQuestions.map((wq) => ({
+              questionId: wq.questionId,
+              examId: exam.id,
+              examTitle: exam.title,
+              subject: wq.subject || "Toán học",
+              section: wq.section || "Chung",
+              text: wq.text,
+              options: wq.options,
+              type: (wq.options && wq.options.length > 0 ? "multiple-choice" : "fill-in-the-blank") as any,
+              correctAnswerId: wq.correctAnswerId,
+              userAnswerId: wq.selectedAnswerId || "",
+              explanation: wq.explanation,
+              imageUrl: wq.imageUrl,
+            }))
+          );
+        }
+
         setExamState("submitted");
         setShowConfirmModal(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -674,8 +806,8 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
               </div>
             </div>
 
-            {/* Second Row: 50-Question Squircle Navigator Strip */}
-            <div className="flex flex-wrap items-center gap-1 py-1 border-t border-slate-200/80 pt-2">
+            {/* Second Row: Desktop 50-Question Squircle Navigator Strip */}
+            <div className="hidden md:flex flex-wrap items-center gap-1 py-1 border-t border-slate-200/80 pt-2">
               {currentSection.questions.map((q) => {
                 const isAnswered = Boolean(answers[q.id] && answers[q.id].trim() !== "");
                 const isFlagged = Boolean(flagged[q.id]);
@@ -713,11 +845,99 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                 );
               })}
             </div>
+
+            {/* Mobile Navigation Strip: Quick Jump Pill + View Mode Switcher */}
+            <div className="flex md:hidden items-center justify-between py-1 border-t border-slate-200/80 pt-1.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setIsGridSheetOpen(true)}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold active:scale-95 transition-all shadow-2xs cursor-pointer"
+                title="Mở bảng câu hỏi"
+              >
+                <LayoutGrid className="w-3.5 h-3.5 text-[#0F766E]" />
+                <span>Câu {activeQuestion?.questionNumber || 1}/{currentSection.questions.length}</span>
+                <span className="text-[10px] text-slate-500 font-normal">
+                  ({currentSection.questions.filter((q) => Boolean(answers[q.id] && answers[q.id].trim() !== "")).length} đã làm)
+                </span>
+              </button>
+
+              <div className="inline-flex bg-slate-200/90 p-0.5 rounded-lg text-[10.5px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => handleToggleMobileViewMode("single")}
+                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
+                    mobileViewMode === "single"
+                      ? "bg-white text-[#0F766E] shadow-2xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                  title="Chế độ làm từng câu (Thẻ tập trung)"
+                >
+                  Từng câu
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleToggleMobileViewMode("list")}
+                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
+                    mobileViewMode === "list"
+                      ? "bg-white text-[#0F766E] shadow-2xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                  title="Chế độ cuộn liên tục (Xem toàn bộ)"
+                >
+                  Cuộn
+                </button>
+              </div>
+            </div>
           </div>
         </header>
 
+        {/* Mobile Single Question View (When single mode active) */}
+        {mobileViewMode === "single" && (
+          <div className="block md:hidden px-3 pt-3">
+            {activeQuestion && (
+              <MobileSingleQuestionView
+                key={`mobile-single-${activeQuestion.id}`}
+                question={activeQuestion}
+                questionIndex={activeQuestionIndex}
+                totalQuestions={currentSection.questions.length}
+                selectedAnswerId={answers[activeQuestion.id]}
+                onAnswerSelect={handleAnswer}
+                isFlagged={Boolean(flagged[activeQuestion.id])}
+                onToggleFlag={handleToggleFlag}
+                onReportQuestion={setReportingQuestion}
+                onPrev={handlePrevQuestion}
+                onNext={handleNextQuestion}
+                onOpenGrid={() => setIsGridSheetOpen(true)}
+                onOpenPassage={handleOpenClusterPassage}
+                hasPassage={Boolean(activeQuestionClusterInfo)}
+                clusterInfo={
+                  activeQuestionClusterInfo
+                    ? {
+                        minQNum: activeQuestionClusterInfo.minQNum,
+                        maxQNum: activeQuestionClusterInfo.maxQNum,
+                        answeredCount: activeQuestionClusterInfo.answeredCount,
+                        totalCount: activeQuestionClusterInfo.totalCount,
+                      }
+                    : undefined
+                }
+                instructionText={
+                  splitQuestionInstruction(activeQuestion.text).instruction
+                }
+                examState={examState === "review" ? "review" : "taking"}
+                isLastQuestion={activeQuestionIndex === currentSection.questions.length - 1}
+                onSubmitOrNextSection={() => {
+                  setModalAction(isLastSection ? "submit-exam" : "next-section");
+                  setShowConfirmModal(true);
+                }}
+                fontSize={fontSize}
+                isAdmin={isAdmin}
+              />
+            )}
+          </div>
+        )}
+
         {/* Main Content: Single Questions (Centered) + Cluster Questions (Unified Gray Split Container) */}
-        <main className="max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-6 flex-1 space-y-10">
+        <main className={`${mobileViewMode === "single" ? "hidden md:block" : "block"} max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-6 flex-1 space-y-10`}>
           {renderBlocks.map((block) => {
             const rangeLabel =
               block.minQNum === block.maxQNum
@@ -743,23 +963,62 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E] block mb-0.5">
                         CHÙM CÂU HỎI NGỮ CẢNH · CÂU {block.minQNum} – {block.maxQNum}
                       </span>
-                      {block.instructionText && (
+                      {block.instructionText &&
+                        block.instructionText.length <= 120 &&
+                        block.instructionText !== block.passageText && (
                         <h3 className="text-[13.5px] sm:text-[14px] font-bold text-slate-800">
                           {block.instructionText}
                         </h3>
                       )}
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-white border border-slate-300 text-xs font-semibold text-slate-700 shrink-0">
-                      Đã trả lời {answeredCount}/{block.questions.length} câu
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleOpenPassageDrawer({
+                            passageText: block.passageText,
+                            passageImageUrl: block.passageImageUrl,
+                            instructionText: block.instructionText,
+                            minQNum: block.minQNum,
+                            maxQNum: block.maxQNum,
+                            answeredCount,
+                            totalCount: block.questions.length,
+                          })
+                        }
+                        className="inline-flex lg:hidden items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-teal-300 text-[#0F766E] text-xs font-bold shadow-2xs active:scale-95 transition-all cursor-pointer"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>Xem bài đọc</span>
+                      </button>
+                      <span className="px-3 py-1 rounded-full bg-white border border-slate-300 text-xs font-semibold text-slate-700 shrink-0">
+                        Đã trả lời {answeredCount}/{block.questions.length} câu
+                      </span>
+                    </div>
                   </div>
 
                   {/* Horizontal 2-Column Split inside the Gray Box */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
-                    {/* Left Column inside Gray Box: Sticky Reading Passage */}
-                    <div className="lg:col-span-5 lg:sticky lg:top-32 bg-white rounded-xl p-5 border border-slate-200/90 shadow-2xs max-h-[78vh] overflow-y-auto">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                        Ngữ liệu đọc hiểu ({block.minQNum} – {block.maxQNum})
+                    {/* Left Column inside Gray Box: Sticky Reading Passage (Desktop) + Preview Box (Mobile) */}
+                    <div className="lg:col-span-5 lg:sticky lg:top-32 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs max-h-[240px] lg:max-h-[78vh] overflow-y-auto">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                        <span>Ngữ liệu đọc hiểu ({block.minQNum} – {block.maxQNum})</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleOpenPassageDrawer({
+                              passageText: block.passageText,
+                              passageImageUrl: block.passageImageUrl,
+                              instructionText: block.instructionText,
+                              minQNum: block.minQNum,
+                              maxQNum: block.maxQNum,
+                              answeredCount,
+                              totalCount: block.questions.length,
+                            })
+                          }
+                          className="lg:hidden text-[#0F766E] font-bold lowercase first-letter:uppercase hover:underline cursor-pointer"
+                        >
+                          Mở toàn màn hình ↗
+                        </button>
                       </div>
                       {block.passageText && (
                         <div className="prose prose-slate max-w-none text-[14.5px] leading-[1.7] text-[#2D3748] whitespace-pre-line">
@@ -925,6 +1184,32 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
           question={reportingQuestion}
           examId={exam.id}
           examTitle={exam.title}
+        />
+
+        {/* Mobile 50-Question Quick Jump Sheet */}
+        <MobileQuestionGridSheet
+          isOpen={isGridSheetOpen}
+          onClose={() => setIsGridSheetOpen(false)}
+          questions={currentSection.questions}
+          activeQuestionId={activeQuestionId}
+          answers={answers}
+          flagged={flagged}
+          onSelectQuestion={handleSelectQuestionFromGrid}
+          examState={examState === "review" ? "review" : "taking"}
+          sectionTitle={sectionDisplayName}
+        />
+
+        {/* Mobile Cluster Reading Passage Drawer */}
+        <MobilePassageDrawer
+          isOpen={isPassageDrawerOpen}
+          onClose={() => setIsPassageDrawerOpen(false)}
+          passageText={activePassageData?.passageText}
+          passageImageUrl={activePassageData?.passageImageUrl}
+          instructionText={activePassageData?.instructionText}
+          minQNum={activePassageData?.minQNum || 1}
+          maxQNum={activePassageData?.maxQNum || 1}
+          answeredCount={activePassageData?.answeredCount}
+          totalCount={activePassageData?.totalCount}
         />
       </div>
     </AntiCheatWrapper>

@@ -549,7 +549,31 @@ export const questionBank = {
           }
         }
 
-        const availableGroups = Array.from(groupBuckets.values());
+        // Quy chuẩn HSA: Chùm câu hỏi hợp lệ phải có từ 2 đến 3 câu (Toán/KHTN) hoặc tối đa 5 câu (Văn/Anh)
+        // Giải tán triệt để các nhóm lỗi OCR: nhóm chỉ có 1 câu (singleton) hoặc nhóm phình to 20-44 câu
+        const maxGroupSizeForSection = secConfig.id === "section-1" ? 3 : 5;
+        const availableGroups: BankQuestion[][] = [];
+
+        for (const [, list] of groupBuckets.entries()) {
+          if (list.length >= 2 && list.length <= maxGroupSizeForSection) {
+            availableGroups.push(list);
+          } else {
+            for (const item of list) {
+              const cleanedItem = { ...item };
+              delete (cleanedItem as any).groupId;
+              delete (cleanedItem as any).isGroup;
+              delete (cleanedItem as any).contextId;
+              // Nếu nhóm đơn lẻ (1 câu) có sharedPassage (bảng biểu/số liệu), gộp trực tiếp vào đề câu hỏi
+              if (list.length === 1 && item.sharedPassage && !item.text.includes(item.sharedPassage.trim())) {
+                cleanedItem.text = `${item.sharedPassage.trim()}\n\n${item.text.trim()}`;
+              }
+              delete (cleanedItem as any).sharedPassage;
+              delete (cleanedItem as any).groupInstruction;
+              singleQuestions.push(cleanedItem);
+            }
+          }
+        }
+
         const shuffledGroups = shuffleArray(availableGroups);
         const shuffledSingles = shuffleArray(singleQuestions);
 
@@ -602,11 +626,16 @@ export const questionBank = {
               contextCreatedMap.set(grpId, ctxId);
 
               if (firstQ.sharedPassage) {
+                const passage = firstQ.sharedPassage.trim();
+                const instruction = firstQ.groupInstruction?.trim();
+                let contextText = passage;
+                if (instruction && instruction !== passage && !passage.startsWith(instruction)) {
+                  contextText = `**${instruction}**\n\n${passage}`;
+                }
+
                 sectionContexts.push({
                   id: ctxId,
-                  text: firstQ.groupInstruction
-                    ? `**${firstQ.groupInstruction}**\n\n${firstQ.sharedPassage}`
-                    : firstQ.sharedPassage,
+                  text: contextText,
                   imageUrl: firstQ.imageUrl,
                 });
               }

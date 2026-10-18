@@ -215,7 +215,7 @@ export async function POST(req: NextRequest) {
           },
         ],
       };
-    } else if (mode === "group-passage") {
+    } else if (mode === "group-passage" || mode === "reading-30") {
       config = {
         id: `hsa-passage-${randomSuffix}`,
         title: "Chuyên Đề Chùm Ngữ Liệu & Đọc Hiểu HSA",

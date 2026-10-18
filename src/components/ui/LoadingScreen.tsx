@@ -53,6 +53,12 @@ const DASHBOARD_STEPS = [
   { label: "Hoàn tất! Đang mở bảng tổng quan...", progress: 100 },
 ];
 
+const GENERAL_STEPS = [
+  { label: "Đang kết nối hệ thống dữ liệu...", progress: 35 },
+  { label: "Đồng bộ hóa tài nguyên học tập & giao diện...", progress: 75 },
+  { label: "Hoàn tất! Đang mở trang...", progress: 100 },
+];
+
 export function KnowledgeGyroscope() {
   return (
     <div className="relative flex flex-col items-center justify-center my-2 mb-6 select-none">
@@ -196,8 +202,15 @@ export function LoadingScreen({
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [progress, setProgress] = useState(15);
   const [tipIndex, setTipIndex] = useState(0);
+  const [isDismissed, setIsDismissed] = useState(false);
+  const [canSkip, setCanSkip] = useState(false);
 
-  const steps = mode === "dashboard" ? DASHBOARD_STEPS : EXAM_STEPS;
+  const steps =
+    mode === "dashboard"
+      ? DASHBOARD_STEPS
+      : mode === "general"
+      ? GENERAL_STEPS
+      : EXAM_STEPS;
 
   // Step progression animation
   useEffect(() => {
@@ -212,10 +225,32 @@ export function LoadingScreen({
         if (onComplete) onComplete();
         return prev;
       });
-    }, 1100);
+    }, 900);
 
     return () => clearInterval(stepInterval);
   }, [steps, onComplete]);
+
+  // Safety auto-dismiss on 100% completion so user is never trapped
+  useEffect(() => {
+    if (progress >= 100) {
+      const dismissTimer = setTimeout(() => {
+        if (onComplete) {
+          onComplete();
+        } else {
+          setIsDismissed(true);
+        }
+      }, 700);
+      return () => clearTimeout(dismissTimer);
+    }
+  }, [progress, onComplete]);
+
+  // Allow manual skip after 2.5s if network or hydration stalls
+  useEffect(() => {
+    const skipTimer = setTimeout(() => {
+      setCanSkip(true);
+    }, 2500);
+    return () => clearTimeout(skipTimer);
+  }, []);
 
   // Rotate tips every 3.5 seconds
   useEffect(() => {
@@ -227,6 +262,8 @@ export function LoadingScreen({
 
   const activeTip = HSA_TIPS[tipIndex];
   const TipIcon = activeTip.icon;
+
+  if (isDismissed) return null;
 
   const containerClasses = fullScreen
     ? "fixed inset-0 z-[9999] flex items-center justify-center bg-white/95 backdrop-blur-2xl p-4 sm:p-6 overflow-y-auto"
@@ -328,12 +365,21 @@ export function LoadingScreen({
           </div>
         </div>
 
-        {/* Subtle Footer Note */}
-        <div className="mt-4 text-center">
-          <p className="text-[10px] text-slate-400">
-            Hệ thống Khảo thí ĐGNL HSA • Chuẩn cấu trúc 2025–2026
-          </p>
-        </div>
+        {/* Skip button if loading takes longer than 2.5s */}
+        {canSkip && (
+          <div className="mt-4 text-center">
+            <button
+              type="button"
+              onClick={() => {
+                if (onComplete) onComplete();
+                setIsDismissed(true);
+              }}
+              className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+            >
+              Bỏ qua chờ đợi &rarr;
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
