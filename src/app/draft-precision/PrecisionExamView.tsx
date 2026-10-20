@@ -41,7 +41,7 @@ export function PrecisionExamView({
   const router = useRouter();
   const [loadingMode, setLoadingMode] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeFilter, setActiveFilter] = useState<"all" | "quantitative" | "english" | "full">("all");
+  const [activeFilter, setActiveFilter] = useState<"all" | "quantitative" | "qualitative" | "english" | "full">("all");
   const [visibleCount, setVisibleCount] = useState<number>(18);
 
   const handleStartPractice = async (mode: string) => {
@@ -76,15 +76,18 @@ export function PrecisionExamView({
   // Filter exams dynamically from props
   const { filteredExams, counts } = useMemo(() => {
     let quant = 0;
+    let qual = 0;
     let eng = 0;
     let full = 0;
 
     initialExams.forEach((e) => {
       const isQuant = e.category === "quantitative" || e.title.toLowerCase().includes("định lượng");
+      const isQual = e.category === "qualitative" || e.title.toLowerCase().includes("định tính");
       const isEng = e.category === "english" || e.title.toLowerCase().includes("tiếng anh");
-      const isFull = e.category === "full" || e.durationMinutes > 60 && !isQuant && !isEng;
+      const isFull = e.category === "full" || (e.durationMinutes > 60 && !isQuant && !isQual && !isEng);
 
       if (isQuant) quant++;
+      if (isQual) qual++;
       if (isEng) eng++;
       if (isFull) full++;
     });
@@ -100,6 +103,9 @@ export function PrecisionExamView({
       if (activeFilter === "quantitative") {
         return exam.category === "quantitative" || exam.title.toLowerCase().includes("định lượng");
       }
+      if (activeFilter === "qualitative") {
+        return exam.category === "qualitative" || exam.title.toLowerCase().includes("định tính");
+      }
       if (activeFilter === "english") {
         return exam.category === "english" || exam.title.toLowerCase().includes("tiếng anh");
       }
@@ -114,6 +120,7 @@ export function PrecisionExamView({
       counts: {
         all: initialExams.length,
         quantitative: quant,
+        qualitative: qual,
         english: eng,
         full: full,
       }
@@ -188,12 +195,17 @@ export function PrecisionExamView({
               <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-medium text-slate-500">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  {counts.quantitative || 125} Đề Tư duy Định lượng
+                  {counts.quantitative || 12} Đề Tư duy Định lượng
+                </span>
+                <span className="text-slate-300">·</span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                  {counts.qualitative || 69} Đề Tư duy Định tính
                 </span>
                 <span className="text-slate-300">·</span>
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-                  {counts.english || 80} Đề Tiếng Anh (Đọc hiểu)
+                  {counts.english || 8} Đề Tiếng Anh (Đọc hiểu)
                 </span>
                 <span className="text-slate-300">·</span>
                 <span>10.200+ Câu hỏi chuẩn hóa</span>
@@ -438,6 +450,18 @@ export function PrecisionExamView({
 
             <button
               type="button"
+              onClick={() => { setActiveFilter("qualitative"); setVisibleCount(18); }}
+              className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+                activeFilter === "qualitative"
+                  ? "bg-slate-900 text-white font-bold"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              }`}
+            >
+              Tư duy Định tính ({counts.qualitative})
+            </button>
+
+            <button
+              type="button"
               onClick={() => { setActiveFilter("english"); setVisibleCount(18); }}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
                 activeFilter === "english"
@@ -472,11 +496,20 @@ export function PrecisionExamView({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {displayedExams.map((exam) => {
                 const isQuant = exam.category === "quantitative" || exam.title.toLowerCase().includes("định lượng");
+                const isQual = exam.category === "qualitative" || exam.title.toLowerCase().includes("định tính");
                 const isEng = exam.category === "english" || exam.title.toLowerCase().includes("tiếng anh");
 
-                const badgeLabel = isQuant ? "Tư Duy Định Lượng" : isEng ? "Tiếng Anh" : "Toàn Diện HSA";
+                const badgeLabel = isQuant 
+                  ? "Tư Duy Định Lượng" 
+                  : isQual 
+                  ? "Tư Duy Định Tính" 
+                  : isEng 
+                  ? "Tiếng Anh" 
+                  : "Toàn Diện HSA";
                 const badgeColor = isQuant 
                   ? "bg-blue-50 text-blue-700 border-blue-100" 
+                  : isQual
+                  ? "bg-amber-50 text-amber-700 border-amber-100"
                   : isEng 
                   ? "bg-indigo-50 text-indigo-700 border-indigo-100" 
                   : "bg-purple-50 text-purple-700 border-purple-100";

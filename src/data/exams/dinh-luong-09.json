@@ -215,7 +215,7 @@
           "explanation": "Hàm số đã cho đồng biến trên khoảng $(-\\infty; 0)$ và $(2; +\\infty)$.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "Images/fig_cau_0007_stem_0_4230e3.png"
+          "imageUrl": "/Images/fig_cau_0007_stem_0_4230e3.png"
         },
         {
           "id": "dinh-luong-09-q8",
@@ -240,7 +240,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-8-.",
+          "correctAnswerId": "opt-8-c",
           "explanation": "**Ta có:** \\n$\\lim_{x \\to 0^+} f(x) = \\lim_{x \\to 0^+} \\frac{\\sqrt{x + 4} - 2}{x} = \\lim_{x \\to 0^+} \\frac{(x + 4) - 2^2}{x(\\sqrt{x + 4} + 2)} = \\lim_{x \\to 0^+} \\frac{(x + 4) - 2^2}{x(\\sqrt{x + 4} + 2)}\\n= \\lim_{x \\to 0^+} \\frac{1}{\\sqrt{x + 4} + 2} = \\frac{1}{4}$.\\n$\\lim_{x \\to 0^-} f(x) = \\lim_{x \\to 0^-} \\left(mx + m + \\frac{1}{4}\\right) = m + \\frac{1}{4}$.\\nHàm số đã cho có giới hạn tại $x = 0$ khi và chỉ khi $\\lim_{x \\to 0^+} f(x) = \\lim_{x \\to 0^-} f(x) \\Leftrightarrow m + \\frac{1}{4} = \\frac{1}{4} \\Leftrightarrow m = 0$.",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -327,7 +327,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-11-3",
+          "correctAnswerId": "opt-11-b",
           "explanation": "Đặt $t = \\sin x (-1 \\le t \\le 1)$\n$\\Rightarrow t^2 + 2t - m = 0 \\Rightarrow t^2 + 2t = m$\nTa có $-1 \\le t \\le 1 \\Rightarrow -1 \\le t^2 + 2t \\le 3 \\Rightarrow -1 \\le m \\le 3$",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
@@ -414,7 +414,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-14-.",
+          "correctAnswerId": "opt-14-c",
           "explanation": "Ta có $f'(x) = x^3 f^2(x) \\Leftrightarrow \\frac{f'(x)}{f^2(x)} = x^3 \\Leftrightarrow \\int \\frac{f'(x)}{f^2(x)} dx = \\int x^3 dx \\Leftrightarrow -\\frac{1}{f(x)} = \\frac{x^4}{4} + C$.\nMà $f(2) = -\\frac{4}{19} \\Rightarrow \\frac{19}{4} = \\frac{16}{4} + C \\Rightarrow C = \\frac{3}{4}$. Suy ra $f(x) = -\\frac{4}{x^4 + 3}$.\nVậy $f(1) = -1$.",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -530,7 +530,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-18-}",
+          "correctAnswerId": "opt-18-d",
           "explanation": "Cách 1.\\nTa có: $\\lim n \\left(\\sqrt{4n^2 + 3} - \\sqrt[3]{8n^3 + n}\\right) = \\lim n \\left[\\left(\\sqrt{4n^2 + 3} - 2n\\right) + \\left(2n - \\sqrt[3]{8n^3 + n}\\right)\\right]$\\n$= \\lim \\left[n \\left(\\sqrt{4n^2 + 3} - 2n\\right) + n \\left(2n - \\sqrt[3]{8n^3 + n}\\right)\\right]$.\\nTa có: $\\lim n \\left(\\sqrt{4n^2 + 3} - 2n\\right) = \\lim \\frac{3n}{\\left(\\sqrt{4n^2 + 3} + 2n\\right)} = \\lim \\frac{3}{\\left(\\sqrt{4 + \\frac{3}{n^2}} + 2\\right)} = \\frac{3}{4}$.\\nTa có: $\\lim n \\left(2n - \\sqrt[3]{8n^3 + n}\\right) = \\lim \\frac{-n^2}{\\left(4n^2 + 2n\\sqrt[3]{8n^3 + n} + \\sqrt[3]{(8n^3 + n)^2}\\right)}$\\n$= \\lim \\frac{-1}{\\left(4 + 2\\sqrt[3]{8 + \\frac{1}{n^2}} + \\sqrt[3]{\\left(8 + \\frac{1}{n^2}\\right)^2}\\right)} = -\\frac{1}{12}$.\\nVậy $\\lim n \\left(\\sqrt{4n^2 + 3} - \\sqrt[3]{8n^3 + n}\\right) = \\frac{3}{4} - \\frac{1}{12} = \\frac{2}{3}$.\\nCách 2. Sử dụng chức năng CALC của máy tính Casio.",
           "subject": "Toán học",
           "topic": "Dãy số & Cấp số",
@@ -588,7 +588,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-20-$",
+          "correctAnswerId": "opt-20-d",
           "explanation": "Điều kiện: $x > 0$ .\nBất phương trình tương đương:\n$2x^2 - 4x + 5 \\ge \\sqrt{x^2 - 2x + 10}$\n$\\Leftrightarrow 2\\left(x^2 - 2x + 10\\right) - \\sqrt{x^2 - 2x + 10} - 15 \\ge 0$\n$\\xrightarrow[t \\ge 0]{t = \\sqrt{x^2 - 2x + 10}} 2t^2 - t - 15 \\ge 0 \\Leftrightarrow t \\ge 3$\nKhi đó $\\sqrt{x^2 - 2x + 10} \\ge 3 \\Leftrightarrow x^2 - 2x + 10 \\ge 9 \\Leftrightarrow (x - 1)^2 \\ge 0$ (luôn đúng)\nVậy tập nghiệm của bất phương trình là $(0; +\\infty)$ .",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT",
@@ -617,7 +617,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-21-7",
+          "correctAnswerId": "opt-21-a",
           "explanation": "Ta có $(\\log_3 x - y)\\sqrt{3^x - 9} \\le 0 \\Leftrightarrow \\begin{cases} x > 0 \\\\ 3^x \\ge 9 \\\\ \\log_3 x \\le y \\end{cases} \\Leftrightarrow \\begin{cases} x \\ge 2 \\\\ x \\le 3^y \\end{cases}$\nNếu $3^y < 2$ thì bất phương trình vô nghiệm (không thỏa mãn).\nNếu $3^y = 2 \\Leftrightarrow y = \\log_3 2 \\approx 0,631$ thì bất phương trình có tập nghiệm $T = \\{2\\}$ (không thỏa mãn vì $y$ nguyên dương).\nNếu $3^y > 2 \\Leftrightarrow y > \\log_3 2 \\approx 0,631$, khi đó bất phương trình có tập nghiệm $T = [2; 3^y]$\nĐể mỗi giá trị $y$, bất phương trình có không quá $2021$ nghiệm nguyên $x$ thì $3^y \\le 2187 \\Leftrightarrow y \\le \\log_3 2187 = 7$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
@@ -650,7 +650,7 @@
           "explanation": "![hình vẽ giải thích hình học](Images/fig_cau_0022_expl_1_bc6ef5.png)\n\nVì $\\widehat{ACB} + \\widehat{ACx} = 180^{\\circ}$ (hai góc kề bù)\n$\\Rightarrow \\widehat{ACB} = 180^{\\circ} - 75^{\\circ} = 105^{\\circ}$\nTrong $\\triangle ABC$\n\n**ta có:**\n$\\widehat{ACB} + \\widehat{B} + \\widehat{A} = 180^{\\circ}$ (tổng ba góc trong một tam giác)\n$\\Rightarrow \\widehat{A} = 180^{\\circ} - \\widehat{ACB} - \\widehat{B} = 180^{\\circ} - 105^{\\circ} - 30^{\\circ} = 45^{\\circ}$.\nÁp dụng định lí sin vào $\\triangle ABC$,\n\n**ta có:**\n$$\\frac{AB}{\\sin \\widehat{ACB}} = \\frac{AC}{\\sin B} = \\frac{BC}{\\sin A}$$\nChiều dài của cây tre là:\n$d = AB + AC \\approx 11,61 + 6,01 = 17,62\\text{ (m)}$.\nVậy chiều dài của cây tre xấp xỉ $17,62\\text{ m}$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
-          "imageUrl": "Images/fig_cau_0022_stem_0_e6034f.png"
+          "imageUrl": "/Images/fig_cau_0022_stem_0_e6034f.png"
         },
         {
           "id": "dinh-luong-09-q23",
@@ -762,7 +762,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-26-.",
+          "correctAnswerId": "opt-26-a",
           "explanation": "Đánh số 14 vị trí ngồi từ 1 đến 14 trong đó 1 đến 7 là hàng 1 thuộc bàn 1, vị trí số 8 đến 14 là hàng 2 thuộc bàn 2.\nGiả sử 1 học sinh trường A ngồi vị trí số 1 thì các học sinh còn lại của trường A chỉ ngồi ở vị trí số lẻ (vì 2 người ngồi đối diện và cạnh nhau thì không cùng trường), còn 7 học sinh của trường B chỉ ngồi ở vị trí số chẵn. Số cách sắp xếp lúc này là 7!7!.\nTương tự với trường hợp học sinh trường A ngồi ở vị trí số chẵn, ta cũng có 7!7!.\nVậy số cách cần tìm là 2.7!7!.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
@@ -907,7 +907,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-31-4",
+          "correctAnswerId": "opt-31-c",
           "explanation": "Số cách chọn 6 cây giống từ 12 cây là $C_{12}^6$ cách.\nSố cách chọn 6 cây giống trong đó chỉ có cam và chanh là $C_{10}^6$.\nSố cách chọn 6 cây giống trong đó chỉ có cam và quýt là $C_8^6$.\nSố cách chọn 6 cây giống trong chỉ có quýt và chanh là $C_6^6$.\nSố cách chọn 6 cây giống trong đó chỉ có cam là $C_6^6$.\nVậy số cách chọn để thỏa mãn yêu cầu là: $C_{12}^6 - C_{10}^6 - C_8^6 - C_6^6 - C_6^6 = 684$ (cách).",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
@@ -1007,7 +1007,7 @@
           "explanation": "Dựa vào đồ thị ta có tiệm cận đứng $x = -1$ suy ra $d = 1$.\nĐồ thị hàm số đi qua gốc tọa độ $O(0;0)$ suy ra $c = 0$.\nHàm số có dạng $y = \\frac{ax^2 + bx}{x + 1}$ có đồ thị đi qua điểm $(-2; 4)$ suy ra $4a - 2b = -4$ (1)\n$y' = \\frac{(2ax + b)(x + 1) - (ax^2 + bx)}{(x + 1)^2} = \\frac{ax^2 + 2ax + b}{(x + 1)^2}$ đồ thị hàm số có điểm cực đại $O(0; 0)$\nSuy ra phương trình $y' = 0$ có nghiệm $x = 0$ suy ra $b = 0$ (2)\nThay\n- **(2)** vào\n- **(1)** ta được $a = -1$. Hàm số $y = \\frac{-x^2}{x + 1}$.\n\nDo đó $a + b + c + d = -1 + 0 + 0 + 1 = 0$.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "Images/fig_cau_0040_stem_0_f773e0.png"
+          "imageUrl": "/Images/fig_cau_0040_stem_0_f773e0.png"
         },
         {
           "id": "dinh-luong-09-q41",
@@ -1104,11 +1104,11 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-48-.",
+          "correctAnswerId": "opt-48-d",
           "explanation": "![biểu đồ](Images/fig_cau_0048_expl_1_d0fe89.png)\n\nSố quốc gia ghi nhận số ca mắc Covid-19 trên 2 triệu người tính đến thời điểm 16/12/2020 là: 5. Bao gồm: Mỹ, Ấn Độ, Brazil, Nga, Pháp.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
-          "imageUrl": "Images/fig_cau_0048_stem_0_c44ef4.png",
+          "imageUrl": "/Images/fig_cau_0048_stem_0_c44ef4.png",
           "groupId": "grp_De_0009_q48_q50",
           "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu từ 48-50\nTính đến 10 giờ 45 (giờ VN) ngày 16/12/2020 đã có 15 quốc gia ghi nhận số ca mắc COVID-19 trên 1 triệu.",
           "groupRange": "48-50",
@@ -1138,7 +1138,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-49-.",
+          "correctAnswerId": "opt-49-d",
           "explanation": "Tính đến ngày 16/12/2020, Mỹ có số ca mắc Covid-19 nhiều nhất thế giới là: hơn 17 triệu người.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
@@ -1172,7 +1172,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-50-.",
+          "correctAnswerId": "opt-50-b",
           "explanation": "Số người mắc Covid-19 tính đến 16/12/2020 ở:\nMỹ: 17 143 779 ca.\nẤn Độ: 9 932 908 ca.\nSố ca mắc Covid-19 ở Mỹ nhiều hơn Ấn Độ số phần trăm là:\n$\\frac{17143779 - 9932908}{9932908} \\times 100\\% \\approx 72,6\\%$.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",

@@ -10,6 +10,7 @@ import { Context } from "@/types/exam";
 import { BookOpen } from "lucide-react";
 
 import { preprocessLatex } from "@/lib/latexHelper";
+import { normalizeImageSrc } from "@/lib/utils";
 
 interface SharedContextProps {
   context: Context;
@@ -36,7 +37,7 @@ export function SharedContext({ context }: SharedContextProps) {
       {context.imageUrl && (
         <div className="mt-4 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 p-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={context.imageUrl} alt="Hình ảnh ngữ cảnh" className="rounded-lg max-w-full h-auto" />
+          <img src={normalizeImageSrc(context.imageUrl)} alt="Hình ảnh ngữ cảnh" className="rounded-lg max-w-full h-auto" />
         </div>
       )}
     </div>

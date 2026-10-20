@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { BankQuestion } from "@/types/questionBank";
 import { preprocessLatex } from "@/lib/latexHelper";
+import { normalizeImageSrc } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
@@ -175,7 +176,7 @@ export function ConfirmKeyChangeModal({
                     {currentOption?.imageUrl && (
                       <div className="mt-1">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={currentOption.imageUrl} alt="Ảnh đáp án cũ" className="max-h-20 rounded object-contain border" />
+                        <img src={normalizeImageSrc(currentOption.imageUrl)} alt="Ảnh đáp án cũ" className="max-h-20 rounded object-contain border" />
                       </div>
                     )}
                   </div>
@@ -219,7 +220,7 @@ export function ConfirmKeyChangeModal({
                     {newOption.imageUrl && (
                       <div className="mt-1">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={newOption.imageUrl} alt="Ảnh đáp án mới" className="max-h-20 rounded object-contain border" />
+                        <img src={normalizeImageSrc(newOption.imageUrl)} alt="Ảnh đáp án mới" className="max-h-20 rounded object-contain border" />
                       </div>
                     )}
                   </div>

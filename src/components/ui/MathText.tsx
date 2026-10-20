@@ -18,7 +18,7 @@ interface MathTextProps {
  * Tự động phát hiện và chuyển đổi các ký tự toán học thô (f(x), u'(x) = 0, u(x) = t_i, f(ax+b), |f(u)|, u >= 0, N = A + B)
  * cũng như các khối LaTeX $...$ và $$...$$ thành công thức toán học KaTeX chuẩn font, nét rõ, tương phản cao.
  */
-export const MathText = React.memo(function MathText({
+function MathTextComponent({
   text,
   children,
   className = "",
@@ -46,17 +46,25 @@ export const MathText = React.memo(function MathText({
 
       // Display math $$...$$
       if (seg.startsWith("$$") && seg.endsWith("$$")) {
-        const mathContent = seg.slice(2, -2).trim();
+        let mathContent = seg.slice(2, -2).trim();
+        // Tự động bọc \begin{aligned}...\end{aligned} nếu chứa xuống dòng (\\ hoặc \newline) mà chưa nằm trong môi trường
+        if (
+          (mathContent.includes("\\\\") || mathContent.includes("\\newline")) &&
+          !mathContent.includes("\\begin{")
+        ) {
+          mathContent = `\\begin{aligned} ${mathContent} \\end{aligned}`;
+        }
         try {
           const rawHtml = katex.renderToString(mathContent, {
             displayMode: true,
             throwOnError: false,
+            strict: false,
           });
           const html = enhanceKatexHtml(rawHtml);
           return (
             <span
               key={idx}
-              className="katex-display my-1 block text-center overflow-x-auto"
+              className="katex-display my-2 block text-center overflow-x-auto"
               dangerouslySetInnerHTML={{ __html: html }}
               suppressHydrationWarning
             />
@@ -77,6 +85,7 @@ export const MathText = React.memo(function MathText({
           const rawHtml = katex.renderToString(mathContent, {
             displayMode: false,
             throwOnError: false,
+            strict: false,
           });
           const html = enhanceKatexHtml(rawHtml);
           return (
@@ -96,10 +105,21 @@ export const MathText = React.memo(function MathText({
         }
       }
 
-      // Plain text segment
+      // Plain text segment (hỗ trợ phân tách xuống dòng \n và chữ in đậm **...**)
+      const textParts = seg.split(/(\*\*[^*]+\*\*|\n)/g);
       return (
         <span key={idx} suppressHydrationWarning>
-          {seg}
+          {textParts.map((sub, sIdx) => {
+            if (sub === "\n") return <br key={sIdx} />;
+            if (sub.startsWith("**") && sub.endsWith("**")) {
+              return (
+                <strong key={sIdx} className="font-bold text-slate-900">
+                  {sub.slice(2, -2)}
+                </strong>
+              );
+            }
+            return sub;
+          })}
         </span>
       );
     });
@@ -118,4 +138,7 @@ export const MathText = React.memo(function MathText({
       {renderedContent}
     </Component>
   );
-});
+}
+
+export const MathText = React.memo(MathTextComponent);
+export default MathText;

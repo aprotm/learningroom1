@@ -182,7 +182,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-6-.",
+          "correctAnswerId": "opt-6-a",
           "explanation": "Gọi $u_n$ là giá của mét khoan thứ $n$, trong đó $1 \\le n \\le 20$.\nTheo giả thiết, ta có $u_1 = 100.000$ và $u_{n+1} - u_n = 30.000$ với $1 \\le n \\le 19$.\nTa có $(u_n)$ là cấp số cộng có số hạng đầu $u_1 = 100000$ và công sai $d = 30000$.\nTổng số tiền gia đình thanh toán cho cơ sở khoan giếng chính là tổng các số hạng của cấp số cộng $d$. Suy ra số tiền mà gia đình phải thanh toán cho cơ sở khoan giếng là\n$S_{20} = u_1 + u_2 + \\dots + u_{20} = \\frac{20[2u_1 + (20-1)d]}{2} = 7\\,700\\,000 \\text{ (đồng)}$.",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất",
@@ -211,7 +211,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-7-.",
+          "correctAnswerId": "opt-7-b",
           "explanation": "Sắp xếp các kết quả theo thứ tự không giảm ta được như sau:\n2 5 10 11 12 13 14 15 15 23\nMẫu có 10 số liệu do đó $Q_2 = \\frac{12 + 13}{2} = 12, 5; Q_1 = 10; Q_3 = 15$\n$\\Rightarrow \\Delta_Q = 15 - 10 = 5$\n\n**Ta có:** $\\left[Q_1 - \\frac{3}{2}\\Delta_Q; Q_3 + \\frac{3}{2}\\Delta_Q\\right] = [2, 5; 22, 5]$\nVì 2 và 23 không thuộc đoạn $[2, 5; 22, 5]$ nên 2 và 23 là các giá trị bất thường hay chính là 2 kết quả bị viết sai.",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất",
@@ -327,7 +327,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-11-3",
+          "correctAnswerId": "opt-11-a",
           "explanation": "Ta có $\\sin x - 2\\cos x + 3 = 0$ vô nghiệm nên\n$PT \\Leftrightarrow 2\\sin x + \\cos x + 1 = m(\\sin x - 2\\cos x + 3)$\n$\\Leftrightarrow (2-m)\\sin x + (1+2m)\\cos x = 3m-1$\nVậy để phương trình có nghiệm thì $(2-m)^2 + (1+2m)^2 \\ge (3m-1)^2 \\Leftrightarrow -\\frac{1}{2} \\le m \\le 2$",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất",
@@ -356,7 +356,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-12-.",
+          "correctAnswerId": "opt-12-a",
           "explanation": "TXĐ: $D = \\mathbb{R}$.\n\n**Ta có:** $y' = \\frac{\\sqrt{x^2+6} - (x+m)\\frac{x}{\\sqrt{x^2+6}}}{x^2+6} = \\frac{x^2+6-x^2-mx}{(x^2+6)\\sqrt{x^2+6}} = \\frac{6-mx}{(x^2+6)\\sqrt{x^2+6}}$.\nĐể hàm số đồng biến trên khoảng $(1; 2)$ thì $y' \\ge 0, \\forall x \\in (1; 2)$\nhay $6 - mx \\ge 0 \\Rightarrow m \\le \\frac{6}{x}, \\forall x \\in (1; 2) \\Leftrightarrow m \\le \\min_{[1; 2]} \\frac{6}{x} = 3$.\nVậy $S = \\{1; 2; 3\\}$, suy ra tổng các phần tử của $S$ là $6$.",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất",
@@ -385,7 +385,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-13-.",
+          "correctAnswerId": "opt-13-a",
           "explanation": "Tập xác định: $D = \\mathbb{R} \\setminus \\{-m\\}$.\n\n**Ta có:** $y' = \\frac{m^2 - 4}{(x + m)^2}$.\nHàm số nghịch biến biến trên khoảng $(-1; 1) \\Leftrightarrow \\begin{cases} m^2 - 4 < 0 \\\\ -m \\ge 1 \\\\ -m \\le -1 \\end{cases} \\Leftrightarrow \\begin{cases} -2 < m < 2 \\\\ m \\le -1 \\\\ m \\ge 1 \\end{cases} \\Leftrightarrow \\begin{bmatrix} -2 < m \\le -1 \\\\ 1 \\le m < 2 \\end{bmatrix}$.\nVì $m$ nguyên nên $m \\in \\{-1; 1\\}$.",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -414,7 +414,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-14-.",
+          "correctAnswerId": "opt-14-c",
           "explanation": "Ta có $ABCD$ là hình thoi cạnh $a$, $\\widehat{ABC} = 120^0$ nên $BD = a$, $AC = a\\sqrt{3}$ và $S_{ABCD} = \\frac{1}{2}AC.BD = \\frac{a^2\\sqrt{3}}{2}$.\nGọi $O = AC \\cap BD$. Ta có $BD \\perp (A'AC) \\Rightarrow BD \\perp A'C$.\nKẻ $OM \\perp A'C$ tại $M$ thì $A'C \\perp (BDM) \\Rightarrow A'C \\perp MD$, do đó góc giữa hai mặt phẳng $(A'BC)$ và $(A'CD)$ là góc giữa hai đường thẳng $MB$ và $MD$. Vậy $\\widehat{BMD} = 60^0$ hoặc $\\widehat{BMD} = 120^0$.\nTH1. $\\widehat{BMD} = 60^0$ thì do $MB = MD$ nên tam giác $BMD$ là tam giác đều, do đó $OM = a\\frac{\\sqrt{3}}{2} \\Rightarrow OM = OC$ (vô lý vì $\\Delta OMC$ vuông tại $M$).\nTH2. $\\widehat{BMD} = 120^0$ thì do tam giác $BMD$ cân tại $M$ nên $\\widehat{BMO} = 60^0 \\Rightarrow MO = BO.\\cot 60^0 = \\frac{a\\sqrt{3}}{6}$, do đó $MC = \\sqrt{OC^2 - MO^2} = \\frac{a\\sqrt{6}}{3}$.\nCó tam giác $AA'C$ đồng dạng với tam giác $MOC$ nên $\\frac{AA'}{AC} = \\frac{MO}{MC} \\Rightarrow AA' = \\frac{a\\sqrt{6}}{4}$.\nVậy $V = AA'.S_{ABCD} = \\frac{a\\sqrt{6}}{4}.\\frac{a^2\\sqrt{3}}{2} = \\frac{3\\sqrt{2}}{8}a^3$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
@@ -472,7 +472,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-16-}",
+          "correctAnswerId": "opt-16-a",
           "explanation": "Số các số tự nhiên có 5 chữ số đôi một khác nhau là $9.9.8.7.6 = 27216$, nên số phần tử của không gian mẫu bằng $n(\\Omega) = C_{27216}^1 = 27216$.\nGọi $B$ là biến cố chọn được số tự nhiên có 5 chữ số đôi một khác nhau là hai chữ số tận cùng có cùng tính chẵn lẻ, thì $\\overline{B}$ gồm các trường hợp sau.\nTH1. Trong hai chữ số tận cùng có chữ số $0$, có $C_5^1.P_2.A_8^3 = 3360$ số.\nTH2. Trong hai chữ số tận cùng không có chữ số $0$, có $C_5^1.C_4^1.P_2.7.7.6 = 11760$ số.\nVậy xác suất của biến cố cần tìm là $P(B) = 1 - P(\\overline{B}) = 1 - \\frac{3360 + 11760}{27216} = \\frac{4}{9}$.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
@@ -559,8 +559,8 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-19-.",
-          "explanation": "Gọi số cây ở hàng thứ $n$ là $u_n$.\n\n**Ta có:** $u_1 = 1, u_2 = 2, u_3 = 3, ...$ và $S = u_1 + u_2 + u_3 + ... + u_n = 3003$.\nNhận xét dãy số $(u_n)$ là cấp số cộng có $u_1 = 1$, công sai $d = 1$.\nKhi đó $S = \\frac{n[2u_1 + (n - 1)d]}{2} = 3003$.\nSuy ra $\\frac{n[2.1 + (n - 1)1]}{2} = 3003 \\Leftrightarrow n(n + 1) = 6006 \\Leftrightarrow n^2 + n - 6006 = 0 \\Leftrightarrow \\left",
+          "correctAnswerId": "opt-19-a",
+          "explanation": "Gọi số cây ở hàng thứ $n$ là $u_n$.\n\n**Ta có:** $u_1 = 1, u_2 = 2, u_3 = 3, ...$ và $S = u_1 + u_2 + u_3 + ... + u_n = 3003$.\nNhận xét dãy số $(u_n)$ là cấp số cộng có $u_1 = 1$, công sai $d = 1$.\nKhi đó $S = \\frac{n[2u_1 + (n - 1)d]}{2} = 3003$.\nSuy ra $\\frac{n[2.1 + (n - 1)1]}{2} = 3003 \\Leftrightarrow n(n + 1) = 6006 \\Leftrightarrow n^2 + n - 6006 = 0 $$\\Leftrightarrow \\left[\\begin{array}{l} n = 77 \\text{ (thỏa mãn)} \\\\ n = -78 \\text{ (loại vì } n > 0) \\end{array}\\right.$$\nVậy số hàng cây được trồng là 77.\n\n**Kết luận:** Chọn đáp án A.",
           "subject": "Toán học",
           "topic": "Dãy số & Cấp số",
           "imageUrl": null
@@ -589,7 +589,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-20-b",
-          "explanation": "Điều kiện: $xy \\neq 0$.\n\n**Ta có:** $x - \\frac{1}{x} = y - \\frac{1}{y} \\Leftrightarrow x - y - \\frac{1}{x} + \\frac{1}{y} = 0 \\Leftrightarrow x - y + \\frac{x - y}{xy} = 0 \\Leftrightarrow (x - y)\\left(1 + \\frac{1}{xy}\\right) = 0$\nTH 1. $x = y$ thế vào $2y = x^3 + 1$ ta được $x^3 - 2x + 1 = 0 \\Leftrightarrow \\begin{} x = 1 \\\\ x = \\frac{-1 \\pm \\sqrt{5}}{2} (t/m). \\end{}$\nTH 2. $1 + \\frac{1}{xy} = 0 \\Leftrightarrow y = -\\frac{1}{x}$ thế vào $2y = x^3 + 1$ ta được\n$x^4 + x + 2 = 0 \\Leftrightarrow \\left(x^2 - \\frac{1}{2}\\right)^2 + \\left(x + \\frac{1}{2}\\right)^2 + \\frac{3}{2} = 0 (VN)$.\nVậy tập nghiệm của hệ phương trình là $S = \\left\\{(1; 1); \\left(\\frac{-1 + \\sqrt{5}}{2}; \\frac{-1 + \\sqrt{5}}{2}\\right); \\left(\\frac{-1 - \\sqrt{5}}{2}; \\frac{-1 - \\sqrt{5}}{2}\\right)\\right\\}$",
+          "explanation": "Điều kiện: $xy \\neq 0$.\n\n**Ta có:** $x - \\frac{1}{x} = y - \\frac{1}{y} \\Leftrightarrow x - y - \\frac{1}{x} + \\frac{1}{y} = 0 \\Leftrightarrow x - y + \\frac{x - y}{xy} = 0 \\Leftrightarrow (x - y)\\left(1 + \\frac{1}{xy}\\right) = 0$\n\nTH 1. $x = y$ thế vào $2y = x^3 + 1$ ta được:\n$$x^3 - 2x + 1 = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 1 \\\\ x = \\dfrac{-1 \\pm \\sqrt{5}}{2} \\text{ (thỏa mãn)} \\end{array}\\right.$$\n\nTH 2. $1 + \\frac{1}{xy} = 0 \\Leftrightarrow y = -\\frac{1}{x}$ thế vào $2y = x^3 + 1$ ta được:\n$$x^4 + x + 2 = 0 \\Leftrightarrow \\left(x^2 - \\frac{1}{2}\\right)^2 + \\left(x + \\frac{1}{2}\\right)^2 + \\frac{3}{2} = 0 \\text{ (vô nghiệm)}$$\n\nVậy tập nghiệm của hệ phương trình là $S = \\left\\{(1; 1); \\left(\\frac{-1 + \\sqrt{5}}{2}; \\frac{-1 + \\sqrt{5}}{2}\\right); \\left(\\frac{-1 - \\sqrt{5}}{2}; \\frac{-1 - \\sqrt{5}}{2}\\right)\\right\\}$.\nTrong đó chỉ có $1$ nghiệm nguyên là $(1; 1)$.\n\n**Kết luận:** Hệ có 1 nghiệm nguyên. Chọn đáp án B.",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT",
           "imageUrl": null
@@ -617,11 +617,11 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-21-.",
+          "correctAnswerId": "opt-21-b",
           "explanation": "+) Giả sử đường thẳng $m$ có phương trình là $ax + by = c \\ (a^2 + b^2 > 0)$.\nĐường thẳng $m$ trong hình đi qua hai điểm $(0; 1), (1; 0)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $m$ ta được:\n$\\left\\{\\begin{array}{l}a.0 + b.1 = c\\\\a.1 + b.0 = c\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}b = c\\\\a = c\\end{array}\\right.$\nChọn $c = 1 \\Rightarrow b = 1; a = 1$.\nPhương trình đường thẳng $m: x + y = 1$.\nĐiểm $O (0; 0) \\notin m$ và $0 + 0 < 1$ nên nửa mặt phẳng bờ $m$ không chứa điểm $O (0; 0)$ là miền nghiệm của bất phương trình $x + y > 1$.\n+) Giả sử đường thẳng $n$ có phương trình là $px + qy = l \\ (p^2 + q^2 > 0)$.\nĐường thẳng $n$ trong hình đi qua hai điểm $(0; 0), (2; 0)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $n$ ta được:\n$\\left\\{\\begin{array}{l}p.0 + q.0 = l\\\\p.2 + q.1 = l\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}l = 0\\\\q = -2p\\end{array}\\right.$\nChọn $p = 1 \\Rightarrow q = -2$.\nPhương trình đường thẳng $n: x - 2y = 0$.\nĐiểm $(1; 0) \\notin n$ và $1 - 2.0 > 0$ nên nửa mặt phẳng bờ $n$ không chứa điểm $(1; 0)$ là miền nghiệm của bất phương trình $x - 2y < 0$.\nVậy miền không tô màu (không kể đường thẳng $m, n$) là miền nghiệm của hệ bất phương trình $\\left\\{\\begin{array}{l}x + y > 1\\\\x - 2y < 0\\end{array}\\right.$.",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT",
-          "imageUrl": "Images/fig_cau_0021_stem_0_01d77c.png"
+          "imageUrl": "/Images/fig_cau_0021_stem_0_01d77c.png"
         },
         {
           "id": "dinh-luong-01-q22",
@@ -733,7 +733,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-25-}",
+          "correctAnswerId": "opt-25-c",
           "explanation": "Số phần tử của không gian mẫu là: $n (\\Omega) = C_{30}^7$.\nGọi $A$ là biến cố để trong số 7 viên bi được lấy ra có ít nhất 2 viên bi màu đỏ.\n$\\overline{A}$ là biến cố để trong số 7 viên bi được lấy ra có 1 viên bi màu đỏ và không có viên bi màu đỏ nào. Khi đó:\n$n (\\overline{A}) = C_{15}^1 \\cdot C_{15}^6 + C_{15}^7 = 81510$\nVậy xác suất để trong số 7 viên bi được lấy ra có ít nhất 2 viên bi màu đỏ là:\n$1 - \\frac{n (\\overline{A})}{n (\\Omega)} = 1 - \\frac{81510}{C_{30}^7} = \\frac{5011}{5220}$",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất",
@@ -1024,7 +1024,7 @@
           "explanation": "$(P_1)$ có vectơ pháp tuyến $\\vec{n_1} = (1; -1; -1)$, $(P_2)$ có vectơ pháp tuyến $\\vec{n_2} = (2; 1; 1)$, $(P_3)$ có vectơ pháp tuyến $\\vec{n_3} = (a; b; 1)$.\n\n**Ta có:** $\\vec{n_1}.\\vec{n_2} = 1.2 - 1.1 - 1.1 = 0 \\Rightarrow \\vec{n_1} \\perp \\vec{n_2} \\Leftrightarrow (P_1) \\perp (P_2)$ do đó mặt trên và mặt bên của bức tường đã đảm bảo vuông góc với nhau.\nBài toán quy về tìm điều kiện để $(P_3) \\perp (P_1)$ đồng thời $(P_3) \\perp (P_2)$\n$\\Leftrightarrow \\begin{cases} \\vec{n_3}.\\vec{n_1} = 0 \\\\ \\vec{n_3}.\\vec{n_2} = 0 \\end{cases} \\Leftrightarrow \\begin{cases} a - b - 1 = 0 \\\\ 2a + b + 1 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} a = 0 \\\\ b = -1 \\end{cases} \\Rightarrow S = a + b = -1$.",
           "subject": "Toán học",
           "topic": "Tọa độ Oxyz",
-          "imageUrl": "Images/fig_cau_0039_stem_0_5d911d.png"
+          "imageUrl": "/Images/fig_cau_0039_stem_0_5d911d.png"
         },
         {
           "id": "dinh-luong-01-q40",
@@ -1084,7 +1084,7 @@
           "explanation": "Ta có $g'(x) = 2f'(2x) - 1 = 0 \\Rightarrow f'(2x) = \\frac{1}{2}$\nĐặt $2x = t \\Rightarrow f'(t) = \\frac{1}{2}$, quan sát bảng biến thiên ta thấy\n$f'(t) = \\frac{1}{2} \\Rightarrow \\left[ \\begin{array}{l} t = a \\, (a < -1) \\\\ t = b \\, (-1 < b < 1) \\\\ t = c \\, (c > 1) \\end{array} \\right.$\nSuy ra phương trình $g'(x) = 0$ có ba nghiệm phân biệt $\\Rightarrow$ Số điểm cực trị của hàm số $g(x) = f(2x) - x$ là $3$.",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất",
-          "imageUrl": "Images/fig_cau_0044_stem_0_ddb84f.png"
+          "imageUrl": "/Images/fig_cau_0044_stem_0_ddb84f.png"
         },
         {
           "id": "dinh-luong-01-q45",
@@ -1120,7 +1120,7 @@
           "explanation": "![bảng biến thiên](Images/fig_cau_0047_expl_1_2f320a.png)\n\nGọi $C, D$ lần lượt là hình chiếu vuông góc của $A, B$ trên mặt phẳng $(Oxy)$. Suy ra tọa độ $C(1;2;0)$, $D(7;10;0)$. Khi đó $CD = \\sqrt{(7 - 1)^2 + (10 - 2)^2 + 0^2} = 10$.\n\n**Ta có:** $AM + BN = \\sqrt{AC^2 + CM^2} + \\sqrt{BD^2 + DN^2} = \\sqrt{9 + CM^2} + \\sqrt{36 + DN^2}$. Khi đó $AM + BN$ nhỏ nhất khi $C, M, N, D$ thẳng hàng. Đặt $CM = x$ với $0 < x < 6$. Suy ra $ND = 6 - x$.\n\n**Ta có:** $AM + BN = \\sqrt{9 + x^2} + \\sqrt{36 + (6 - x)^2} = \\sqrt{9 + x^2} + \\sqrt{x^2 - 12x + 72}$. Xét hàm số $f(x) = \\sqrt{9 + x^2} + \\sqrt{x^2 - 12x + 72}$ với $0 < x < 6$.\n\n**Ta có:** $f'(x) = \\frac{x}{\\sqrt{9 + x^2}} + \\frac{x - 6}{\\sqrt{x^2 - 12x + 72}}$. Khi đó $f'(x) = 0 \\Leftrightarrow \\frac{x}{\\sqrt{9 + x^2}} + \\frac{x - 6}{\\sqrt{x^2 - 12x + 72}} = 0 \\Leftrightarrow x = 2$. Bảng biến thiên: (x từ 0 đến 6, f'(x) âm từ 0 đến 2, dương từ 2 đến 6, f(x) giảm rồi tăng, đạt cực tiểu $3\\sqrt{13}$ tại $x = 2$). Vậy $\\min(AM + BN) = 3\\sqrt{13}$ khi $CM = x = 2$. Khi đó $\\vec{CM} = \\frac{1}{5}\\vec{CD}$. Suy ra $x_M = x_C + \\frac{1}{5}(x_D - x_C) = \\frac{11}{5}$. Mặt khác $\\vec{CN} = \\frac{3}{5}\\vec{CD}$. Suy ra $y_N = y_C + \\frac{3}{5}(y_D - y_C) = \\frac{34}{5}$. Vậy tổng hoành độ của $M$ và tung độ của $N$ là $x_M + y_N = \\frac{11}{5} + \\frac{34}{5} = 9$.",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất",
-          "imageUrl": "Images/fig_cau_0047_stem_0_68fb7d.png"
+          "imageUrl": "/Images/fig_cau_0047_stem_0_68fb7d.png"
         },
         {
           "id": "dinh-luong-01-q48",
@@ -1149,7 +1149,7 @@
           "explanation": "Tổng chi phí của 5 công ty con là:\n45 + 40 + 45 + 30 + 45 = 205 (triệu USD)\nTổng doanh thu của 5 công ty con là:\n35 + 50 + 40 + 40 + 50 = 215 (triệu USD)\nVậy tập đoàn lãi 215 - 205 = 10 (triệu USD).",
           "subject": "Toán học",
           "topic": "Toán thực tế",
-          "imageUrl": "Images/fig_cau_0048_stem_0_7ab66b.png",
+          "imageUrl": "/Images/fig_cau_0048_stem_0_7ab66b.png",
           "groupId": "grp_De_0001_q48_q50",
           "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu từ 48-50\nBiểu đồ dưới đây cho biết chi phí và doanh thu của 5 công ty con của một tập đoàn đa quốc gia vào năm 2023.\nĐơn vị: Triệu USD",
           "groupRange": "48-50",

@@ -329,6 +329,9 @@ export function preprocessLatex(content: string): string {
     "\n"
   );
 
+  // 0a2. Chuẩn hóa môi trường rỗng \begin{} / \end{} do lỗi OCR
+  text = text.replace(/\\begin\{\s*\}/g, "\\begin{cases}").replace(/\\end\{\s*\}/g, "\\end{cases}");
+
   // 0b. Chuyển đổi chuẩn delimiter \[...\] -> $$...$$ và \(...\) -> $...$
   text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_m, inner) => `\n$$\n${inner.trim()}\n$$\n`);
   text = text.replace(/\\\(([\s\S]*?)\\\)/g, (_m, inner) => `$${inner.trim()}$`);
@@ -344,14 +347,26 @@ export function preprocessLatex(content: string): string {
       const cleanCols = colSpec.replace(/[lr]/g, "c");
       let cleanBody = body.replace(/\$/g, "").trim();
       cleanBody = cleanBody.replace(/\\textbf\{/g, "\\text{");
-      // Add proper spacing around \hline so rows don't collide with the divider line
-      cleanBody = cleanBody.replace(/\\\\(?:\s*\\hline|\\hline)/g, "\\\\[4pt] \\hline \\rule{0pt}{14pt}");
+      // Add proper spacing around intermediate \hline so rows don't collide with the divider line
+      // Do not append \rule{0pt}{14pt} on the final trailing \hline before \end{array}
+      cleanBody = cleanBody.replace(/\\\\(?:\s*\\hline|\\hline)(?!\s*$)/g, "\\\\[4pt] \\hline \\rule{0pt}{14pt}");
+      cleanBody = cleanBody.replace(/\\\\(?:\s*\\hline|\\hline)\s*$/g, "\\\\[4pt] \\hline");
       return `\n$$\n\\begin{array}{${cleanCols}}\n${cleanBody}\n\\end{array}\n$$\n`;
     }
   );
 
   // 1b. Thêm khoảng cách đệm cho đường kẻ ngang \hline trong bảng array để tránh chạm ký tự dòng dưới
-  text = text.replace(/\\\\(?:\s*\\hline|\\hline)\s*/g, "\\\\[4pt] \\hline \\rule{0pt}{14pt} ");
+  // Tuyệt đối không chèn \rule{0pt}{14pt} vào đường kẻ đáy ngay trước \end{array} / \end{tabular}
+  text = text.replace(
+    /\\\\(?:\s*\\hline|\\hline)(?!\s*\\end\{(?:array|tabular)\})\s*/g,
+    "\\\\[4pt] \\hline \\rule{0pt}{14pt} "
+  );
+  text = text.replace(
+    /\\\\(?:\s*\\hline|\\hline)\s*(?=\\end\{(?:array|tabular)\})/g,
+    "\\\\[4pt] \\hline "
+  );
+  // Dọn dẹp an toàn: xóa \rule{0pt}{14pt} nếu còn sót ngay trước \end{array} hoặc \end{tabular}
+  text = text.replace(/\\rule\{0pt\}\{14pt\}\s*(?=\\end\{(?:array|tabular)\})/g, "");
 
   // 2. Chuẩn hóa ký tự xuống dòng
   text = text.replace(/\r\n/g, "\n");

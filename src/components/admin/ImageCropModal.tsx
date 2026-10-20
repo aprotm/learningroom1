@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { normalizeImageSrc } from "@/lib/utils";
 import { 
   Scissors, 
   RotateCw, 
@@ -12,7 +13,8 @@ import {
   Sparkles,
   ZoomIn,
   ZoomOut,
-  ChevronDown
+  ChevronDown,
+  AlertTriangle
 } from "lucide-react";
 
 interface ImageCropModalProps {
@@ -62,9 +64,14 @@ export function ImageCropModal({
   const imageRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
+  const [loadError, setLoadError] = useState(false);
+
+  const resolvedSrc = useMemo(() => normalizeImageSrc(imageSrc), [imageSrc]);
+
   // Reset when opening with new image
   useEffect(() => {
     if (isOpen && imageSrc) {
+      setLoadError(false);
       setRotation(0);
       setTrimTop(0);
       setTrimBottom(0);
@@ -292,21 +299,32 @@ export function ImageCropModal({
             </div>
 
             <div className="relative inline-block max-h-[50vh] max-w-full overflow-hidden" ref={containerRef}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                ref={imageRef}
-                src={imageSrc}
-                alt="Source to crop"
-                onLoad={handleImageLoad}
-                style={{
-                  transform: `rotate(${rotation}deg)`,
-                  maxHeight: "48vh",
-                  maxWidth: "100%",
-                  objectFit: "contain",
-                  display: "block",
-                }}
-                className="pointer-events-none rounded-lg"
-              />
+              {loadError ? (
+                <div className="flex flex-col items-center justify-center p-8 text-center bg-slate-900/90 rounded-xl border border-rose-800/60 max-w-md my-8">
+                  <AlertTriangle className="w-8 h-8 text-rose-400 mb-2" />
+                  <p className="font-bold text-sm text-rose-200">Không thể tải ảnh minh họa đề bài</p>
+                  <p className="text-xs font-mono text-slate-400 mt-1 max-w-xs break-all">{resolvedSrc}</p>
+                  <p className="text-[11px] text-slate-500 mt-2">Vui lòng kiểm tra lại đường dẫn ảnh hoặc dán ảnh mới từ clipboard.</p>
+                </div>
+              ) : (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  ref={imageRef}
+                  src={resolvedSrc}
+                  alt="Source to crop"
+                  crossOrigin="anonymous"
+                  onLoad={handleImageLoad}
+                  onError={() => setLoadError(true)}
+                  style={{
+                    transform: `rotate(${rotation}deg)`,
+                    maxHeight: "48vh",
+                    maxWidth: "100%",
+                    objectFit: "contain",
+                    display: "block",
+                  }}
+                  className="pointer-events-none rounded-lg"
+                />
+              )}
 
               {/* Dark Overlay Outside Crop Box */}
               {/* Top mask */}

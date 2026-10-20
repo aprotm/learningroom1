@@ -6,13 +6,15 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeRaw from "rehype-raw";
 import rehypeKatex from "rehype-katex";
-import { FigureItem } from "@/types/exam";
+import { FigureItem, DiagramPayload } from "@/types/exam";
 import { MathFigure } from "./MathFigure";
+import { DiagramRenderer } from "./DiagramRenderer";
 import { preprocessLatex } from "@/lib/latexHelper";
 
 interface SolutionRendererProps {
   solutionText?: string;
   figures?: FigureItem[];
+  diagram?: DiagramPayload;
   customMarkdownComponents?: any;
   className?: string;
 }
@@ -20,6 +22,7 @@ interface SolutionRendererProps {
 export function SolutionRenderer({
   solutionText,
   figures,
+  diagram,
   customMarkdownComponents,
   className = "",
 }: SolutionRendererProps) {
@@ -42,10 +45,11 @@ export function SolutionRenderer({
     return parts.filter(Boolean);
   }, [solutionText]);
 
-  if (!solutionText) return null;
+  if (!solutionText && !diagram) return null;
 
   return (
     <div className={`solution-content space-y-1.5 ${className}`}>
+      {diagram && <DiagramRenderer diagram={diagram} />}
       {segments.map((segment, index) => {
         const match = segment.match(/^\[([A-Z0-9_]+)\]$/);
         if (match) {

@@ -60,8 +60,8 @@ export function ExamCard({ exam }: ExamCardProps) {
         science: "Khoa học",
       }[exam.category || "full"] || "Chuẩn HSA";
 
-  // Clean up title: remove hash tags like #1743, #3231
-  const cleanTitle = exam.title.replace(/\s*#\d+/g, "").trim();
+  // Clean up title: remove hash tags with 4+ digits like #1743, #3231, while preserving #01, #02
+  const cleanTitle = exam.title.replace(/\s*#\d{4,}/g, "").trim();
 
   // Clean up description: eliminate robotic boilerplate
   const isBoilerplate = 

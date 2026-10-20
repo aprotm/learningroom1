@@ -71,7 +71,7 @@
               "text": "5151214 đồng."
             }
           ],
-          "correctAnswerId": "6490123 đồng.",
+          "correctAnswerId": "a",
           "explanation": "Gọi $x$ ($x > 0$) là chiều rộng của đáy bể, suy ra chiều dài của đáy bể là $2x$ và gọi $h$ là chiều cao của bể.\nDiện tích xây dựng là diện tích toàn phần của bể $S = 2.2xh + 2.xh + 2.2x.x = 4x^2 + 6xh \\quad (1)$\nTa có $V = 3 = 2x.x.h \\Rightarrow h = \\frac{3}{2x^2} \\quad (2)$.\nThay (2) vào (1), ta được hàm $S(x) = 4x^2 + \\frac{9}{x}$, với $x > 0$\nTa có $S(x) = 4x^2 + \\frac{9}{x} = 4x^2 + \\frac{9}{2x} + \\frac{9}{2x} \\ge 3\\sqrt[3]{4x^2. \\frac{9}{2x} \\cdot \\frac{9}{2x}} = 3\\sqrt[3]{81}$.\nDấu “=” xảy ra khi và chỉ khi $4x^2 = \\frac{9}{2x} \\Leftrightarrow x = \\frac{\\sqrt[3]{9}}{2}$.\nKhi đó chi phí thấp nhất là $3\\sqrt[3]{81} \\times 500000 \\approx 6490123$ (đồng).",
           "subject": "Toán học"
         },
@@ -272,7 +272,7 @@
               "text": "8"
             }
           ],
-          "correctAnswerId": "6",
+          "correctAnswerId": "c",
           "explanation": "Điều kiện $x \\neq \\frac{\\pi}{4} + k\\frac{\\pi}{2}$\n$\\frac{\\sin^4 2x + \\cos^4 2x}{\\tan\\left(\\frac{\\pi}{4}-x\\right)\\tan\\left(\\frac{\\pi}{4}+x\\right)} = \\cos^4 x$\n$\\Leftrightarrow \\sin^4 2x + \\cos^4 2x = \\cos^4 x \\tan\\left(\\frac{\\pi}{4}-x\\right)\\tan\\left(\\frac{\\pi}{4}+x\\right)$\n$\\Leftrightarrow \\sin^4 2x + \\cos^4 2x = \\cos^4 x$\n$\\Leftrightarrow \\left(1 - \\cos^2 2x\\right)^2 + \\cos^4 2x = \\left(\\frac{\\cos 2x+1}{2}\\right)^2$\nĐặt $t = \\cos 2x \\left(t \\neq \\pm \\frac{1}{\\sqrt{2}}; -1 \\le t \\le 1\\right)$. Phương trình trở thành:\n$\\left(1 - t^2\\right)^2 + t^4 = \\left(\\frac{t+1}{2}\\right)^2 \\Leftrightarrow 8t^4 - 9t^2 - 2t + 3 = 0$\n$\\Leftrightarrow \\begin{cases} t = 1 \\\\ 8t^3 + 8t^2 - t - 3 = 0 \\, (*) \\end{cases}$\nVới $t = 1 \\Rightarrow \\cos 2x = 1 \\Leftrightarrow x = k\\pi$\nPT $(*)$ có nghiệm duy nhất $t = t_0$ thỏa mãn điều kiện\n$\\Rightarrow \\cos 2x = t_0 \\Leftrightarrow \\cos 2x = \\cos \\alpha \\Leftrightarrow x = \\pm \\frac{\\alpha}{2} + k\\pi$\nVậy có 6 điểm biểu diễn nghiệm trên đường tròn lượng giác",
           "subject": "Toán học"
         },

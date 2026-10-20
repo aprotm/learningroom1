@@ -27,6 +27,7 @@ import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { preprocessLatex } from "@/lib/latexHelper";
+import { normalizeImageSrc } from "@/lib/utils";
 
 interface ExamPreviewModalProps {
   exam: ExamSummary;
@@ -257,7 +258,7 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
                       {q.imageUrl && (
                         <div className="p-2 bg-slate-50 rounded-xl border border-slate-200 inline-block max-w-md">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={q.imageUrl} alt="Hình minh họa câu hỏi" className="max-h-56 rounded-lg object-contain" />
+                          <img src={normalizeImageSrc(q.imageUrl)} alt="Hình minh họa câu hỏi" className="max-h-56 rounded-lg object-contain" />
                         </div>
                       )}
 
@@ -296,7 +297,7 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
                                   {opt.imageUrl && (
                                     <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
                                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                                      <img src={opt.imageUrl} alt={`Ảnh ${optionLabel}`} className="max-h-28 rounded object-contain" />
+                                      <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${optionLabel}`} className="max-h-28 rounded object-contain" />
                                     </div>
                                   )}
                                 </div>

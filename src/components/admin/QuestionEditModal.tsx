@@ -29,6 +29,7 @@ import {
   Scissors,
 } from "lucide-react";
 import { ImageCropModal } from "./ImageCropModal";
+import { normalizeImageSrc } from "@/lib/utils";
 
 
 interface QuestionEditModalProps {
@@ -488,7 +489,7 @@ export function QuestionEditModal({
                   <div className="p-4 bg-white rounded-2xl border border-blue-200 flex items-center gap-5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={imageUrl}
+                      src={normalizeImageSrc(imageUrl)}
                       alt="Ảnh đề bài"
                       className="max-h-48 max-w-[240px] rounded-xl object-contain border border-slate-100"
                     />
@@ -612,7 +613,7 @@ export function QuestionEditModal({
                             {opt.imageUrl && (
                               <div className="mt-1 flex items-center gap-2 p-1 bg-white border border-slate-200 rounded-lg">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={opt.imageUrl} alt="" className="h-10 w-auto rounded object-contain" />
+                                <img src={normalizeImageSrc(opt.imageUrl)} alt="" className="h-10 w-auto rounded object-contain" />
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -708,7 +709,7 @@ export function QuestionEditModal({
                   <div className="p-4 bg-white rounded-2xl border border-amber-200 flex items-center gap-5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={keyImageUrl}
+                      src={normalizeImageSrc(keyImageUrl)}
                       alt="Ảnh lời giải key"
                       className="max-h-48 max-w-[240px] rounded-xl object-contain border border-slate-100"
                     />
@@ -789,7 +790,7 @@ export function QuestionEditModal({
                 {imageUrl && (
                   <div className="p-3 bg-white rounded-2xl border border-slate-200 inline-block max-w-md">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={imageUrl} alt="Preview đề" className="max-h-56 rounded-xl object-contain" />
+                    <img src={normalizeImageSrc(imageUrl)} alt="Preview đề" className="max-h-56 rounded-xl object-contain" />
                   </div>
                 )}
 
@@ -848,7 +849,7 @@ export function QuestionEditModal({
                     {keyImageUrl && (
                       <div className="p-3 bg-white rounded-xl border border-blue-100 inline-block max-w-md mt-2">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={keyImageUrl} alt="Preview key" className="max-h-44 rounded-lg object-contain" />
+                        <img src={normalizeImageSrc(keyImageUrl)} alt="Preview key" className="max-h-44 rounded-lg object-contain" />
                       </div>
                     )}
                   </div>
@@ -912,7 +913,7 @@ export function QuestionEditModal({
       {croppingTarget && (
         <ImageCropModal
           isOpen={true}
-          imageSrc={croppingTarget === "question" ? imageUrl : keyImageUrl}
+          imageSrc={normalizeImageSrc(croppingTarget === "question" ? imageUrl : keyImageUrl)}
           title={
             croppingTarget === "question"
               ? "✂️ Cắt Cúp Ảnh Minh Họa Đề Bài"

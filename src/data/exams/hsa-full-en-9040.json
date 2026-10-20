@@ -74,7 +74,7 @@
               "text": "4,2 ."
             }
           ],
-          "correctAnswerId": "opt-10-.",
+          "correctAnswerId": "opt-10-a",
           "explanation": "Gọi doanh thu của công ty E năm 2020 là $a$ .\\nTổng doanh thu của tập đoàn X năm 2020 là $\\frac{100a}{14} = \\frac{50a}{7}$ .\\nDoanh thu của công ty E năm 2021 tăng 20% .\\nSuy ra doanh thu của công ty E năm 2021 tăng $0,2a$ so với năm 2020.\\nTổng doanh thu của tập đoàn X năm 2021 là $\\frac{50a}{7} + 0,2a = \\frac{257a}{35}$ .\\nSuy ra tổng doanh thu của tập đoàn X tăng $\\frac{\\frac{257a}{35} - \\frac{50a}{7}}{\\frac{50a}{7}} \\cdot 100\\% = 2,8\\%$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -210,7 +210,7 @@
           ],
           "correctAnswerId": "opt-48-a",
           "explanation": "Bảng số liệu:\n\n| | Giờ bình thường | Giờ thấp điểm | Giờ cao điểm | Bình quân giá bán lẻ 1 kWh |\n|---|---|---|---|---|\n| Điện áp từ 110 kV trở lên | 1649 | 1044 | 2973 | 1888,67 |\n| Điện áp từ 22 kV đến dưới 110 kV | 1669 | 1084 | 3093 | 1948,67 |\n| Điện áp từ 6 kV đến dưới 22 kV | 1729 | 1124 | 3194 | 2015,67 |\n| Điện áp dưới 6 kV | 1809 | 1184 | 3314 | 2102,33 |\n\nVậy bình quân giá bán lẻ điện của 1 kWh của điện áp từ 110 kV trở lên là thấp nhất.",
-          "imageUrl": "Images/fig_cau_0048_stem_0_005e0a.png",
+          "imageUrl": "/Images/fig_cau_0048_stem_0_005e0a.png",
           "contextId": "ctx_grp_De_0010_q48_q50",
           "subject": "Toán học"
         },
@@ -295,7 +295,7 @@
               "text": "$6$."
             }
           ],
-          "correctAnswerId": "opt-31-4",
+          "correctAnswerId": "opt-31-b",
           "explanation": "**Ta có:** $2^{\\sin^2 x} + 3^{\\cos^2 x} = m.3^{\\sin^2 x} \\Leftrightarrow 2^{\\sin^2 x} + 3^{1-\\sin^2 x} = m.3^{\\sin^2 x}$.\nĐặt $t = \\sin^2 x, t \\in [0; 1]$ . Phương trình đã cho trở thành : $2^t + 3^{1-t} = m.3^t \\Leftrightarrow \\left(\\frac{2}{3}\\right)^t + 3^{1-2t} = m$.\nXét hàm số $f(t) = \\left(\\frac{2}{3}\\right)^t + 3^{1-2t}$, với $t \\in [0; 1]$ .\n\n**Ta có:** $f'(t) = \\left(\\frac{2}{3}\\right)^t . \\ln \\frac{2}{3} - 2.3^{1-2t} . \\ln 3$\n$f''(t) = \\left(\\frac{2}{3}\\right)^t . \\left(\\ln \\frac{2}{3}\\right)^2 + 4.3^{1-2t} . (\\ln 3)^2 > 0 \\forall t \\in [0; 1]$ .\n$\\Rightarrow f'(t)$ liên tục và đồng biến trên $[0; 1]$ nên $f'(t) \\le f'(1) = \\frac{2}{3}\\ln \\frac{2}{9} < 0 \\forall t \\in [0; 1]$.\n$\\Rightarrow f(t)$ liên tục và nghịch biến trên $[0; 1]$ nên $f(1) \\le f(t) \\le f(0) \\forall t \\in [0; 1]$\nSuy ra $1 \\le m \\le 4$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -351,7 +351,7 @@
               "text": "$4$."
             }
           ],
-          "correctAnswerId": "opt-15-1",
+          "correctAnswerId": "opt-15-a",
           "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$\nĐồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$\nTa có $y' = 3ax^2 + 2bx + c$\nĐồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$\nVậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -401,7 +401,7 @@
               "text": "$V = \\frac{3\\sqrt{3}}{8}a^3$."
             }
           ],
-          "correctAnswerId": "opt-14-.",
+          "correctAnswerId": "opt-14-c",
           "explanation": "Ta có $ABCD$ là hình thoi cạnh $a$, $\\widehat{ABC} = 120^0$ nên $BD = a$, $AC = a\\sqrt{3}$ và $S_{ABCD} = \\frac{1}{2}AC.BD = \\frac{a^2\\sqrt{3}}{2}$.\nGọi $O = AC \\cap BD$. Ta có $BD \\perp (A'AC) \\Rightarrow BD \\perp A'C$.\nKẻ $OM \\perp A'C$ tại $M$ thì $A'C \\perp (BDM) \\Rightarrow A'C \\perp MD$, do đó góc giữa hai mặt phẳng $(A'BC)$ và $(A'CD)$ là góc giữa hai đường thẳng $MB$ và $MD$. Vậy $\\widehat{BMD} = 60^0$ hoặc $\\widehat{BMD} = 120^0$.\nTH1. $\\widehat{BMD} = 60^0$ thì do $MB = MD$ nên tam giác $BMD$ là tam giác đều, do đó $OM = a\\frac{\\sqrt{3}}{2} \\Rightarrow OM = OC$ (vô lý vì $\\Delta OMC$ vuông tại $M$).\nTH2. $\\widehat{BMD} = 120^0$ thì do tam giác $BMD$ cân tại $M$ nên $\\widehat{BMO} = 60^0 \\Rightarrow MO = BO.\\cot 60^0 = \\frac{a\\sqrt{3}}{6}$, do đó $MC = \\sqrt{OC^2 - MO^2} = \\frac{a\\sqrt{6}}{3}$.\nCó tam giác $AA'C$ đồng dạng với tam giác $MOC$ nên $\\frac{AA'}{AC} = \\frac{MO}{MC} \\Rightarrow AA' = \\frac{a\\sqrt{6}}{4}$.\nVậy $V = AA'.S_{ABCD} = \\frac{a\\sqrt{6}}{4}.\\frac{a^2\\sqrt{3}}{2} = \\frac{3\\sqrt{2}}{8}a^3$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -429,7 +429,7 @@
               "text": "$3$."
             }
           ],
-          "correctAnswerId": "opt-20-.",
+          "correctAnswerId": "opt-20-d",
           "explanation": "Xét $I = \\int_{-1}^{0} f(3x+1)\\mathrm{d}x$\nĐặt $3x+1 = t \\Rightarrow \\mathrm{d}x = \\frac{1}{3}\\mathrm{d}t$\nVới $x=-1 \\Rightarrow t=-2$\n$x=0 \\Rightarrow t=1$\n$\\Rightarrow I = \\int_{-2}^{1} f(t)\\frac{1}{3}\\mathrm{d}t = \\frac{1}{3}\\int_{-2}^{1} f(x)\\mathrm{d}x = \\frac{1}{3}\\left[ \\int_{-2}^{0} f(x)\\mathrm{d}x + \\int_{0}^{1} f(x)\\mathrm{d}x \\right] = \\frac{1}{3}(S_A - S_B) = 3$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -574,7 +574,7 @@
               "text": "$|a + 2b| = 3$"
             }
           ],
-          "correctAnswerId": "opt-12-3",
+          "correctAnswerId": "opt-12-d",
           "explanation": "Đặt $t = |\\sin x + \\cos x| \\left(0 \\le t \\le \\sqrt{2}\\right) \\Rightarrow t^2 = 1 + 2 \\sin x \\cos x \\Rightarrow \\sin x \\cos x = \\frac{t^2 - 1}{2}$\n$PT \\Leftrightarrow t + \\frac{t^2 - 1}{2} = 1 \\Leftrightarrow t^2 + 2t - 3 = 0 \\Leftrightarrow \\begin{cases} t = 1 \\\\ t = -3 (L) \\end{cases}$\n$\\Rightarrow |\\sin x + \\cos x| = 1 \\Leftrightarrow x = \\frac{k\\pi}{2} (k \\in \\mathbb{Z})$\nVậy nghiệm âm lớn nhất là $x = -\\frac{\\pi}{2} \\Rightarrow \\begin{cases} a = -1, b = 2 \\\\ a = 1, b = -2 \\end{cases}$",
           "imageUrl": null,
           "subject": "Toán học"
@@ -752,7 +752,7 @@
           "options": [],
           "correctAnswerId": "60",
           "explanation": "- Kẻ $BH \\perp A'C, (H \\in A'C)$ (2).\n- Mặt khác,\n\n**ta có:** $BD \\perp AC, AA' \\perp (ABCD) \\Rightarrow AA' \\perp BD \\Rightarrow BD \\perp (ACA') \\Rightarrow BD \\perp A'C$ (2).\nTừ\n- **(1)** và\n- **(2)** suy ra: $A'C \\perp (BDH) \\Rightarrow A'C \\perp DH$.\n\nDo đó, $((BA'C), (DA'C)) = (HB, HD)$.\n- Xét tam giác vuông $BCA'$ có:\n\n$\\frac{1}{BH^2} = \\frac{1}{BC^2} + \\frac{1}{BA'^2} = \\frac{3}{2a^2}$\n$\\Rightarrow BH = a \\cdot \\sqrt{\\frac{2}{3}} \\Rightarrow DH = a \\cdot \\sqrt{\\frac{2}{3}}$\n+\n\n**Ta có:** $\\cos \\widehat{BHD} = \\frac{2 \\cdot BH^2 - BD^2}{2BH^2} = -\\frac{1}{2} \\Rightarrow \\widehat{BHD} = 120^\\circ$.\nVậy $((BA'C), (DA'C)) = 180^\\circ - 120^\\circ = 60^\\circ$.",
-          "imageUrl": "Images/fig_cau_0045_stem_0_c841fa.png",
+          "imageUrl": "/Images/fig_cau_0045_stem_0_c841fa.png",
           "subject": "Toán học"
         },
         {
@@ -778,9 +778,9 @@
               "text": "[1;2)."
             }
           ],
-          "correctAnswerId": "opt-3-.",
+          "correctAnswerId": "opt-3-d",
           "explanation": "Cỡ mẫu $n = 40$. Gọi $x_1, x_2, \\dots, x_{40}$ là thời gian dùng điện thoại của 40 học sinh và giả sử dãy này đã được sắp xếp theo thứ tự không giảm. Khi đó tứ phân vị thứ nhất là $\\frac{x_{10} + x_{11}}{2}$. Do hai giá trị $x_{10}, x_{11}$ thuộc nhóm $",
-          "imageUrl": "Images/fig_cau_0003_stem_0_ce5a94.png",
+          "imageUrl": "/Images/fig_cau_0003_stem_0_ce5a94.png",
           "subject": "Toán học"
         },
         {
@@ -806,7 +806,7 @@
               "text": "$A_{31}^{10} - 22.9! - 10!$."
             }
           ],
-          "correctAnswerId": "opt-27-.",
+          "correctAnswerId": "opt-27-d",
           "explanation": "Số cách mượn 10 quyển bất kì cho 10 học sinh là: $A_{9+10+12}^{10} = A_{31}^{10}$. Ta dùng phần bù để giải bài toán trên như sau:\n- Số cách để 10 học sinh mượn hết sách cả 9 sách Văn học và 1 quyển thuộc hai thể loại còn lại là:\n\n$A_{10+12}^{1} \\cdot 9! = 22.9!$.\n+ Số cách để 10 học sinh mượn hết sách 10 sách Khoa học tự nhiên là: $10!$.\n- 10 học sinh không thể mượn hết sách Kinh tế học (do $10 < 12$ và mỗi người chỉ mượn 1 quyển).\n\nSố cách mượn thỏa mãn yêu cầu bài toán là: $A_{31}^{10} - 22.9! - 10!$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -834,7 +834,7 @@
               "text": "$\\frac{5}{6}$. (K,BT,VDC)"
             }
           ],
-          "correctAnswerId": "opt-31-}",
+          "correctAnswerId": "opt-31-d",
           "explanation": "Đáp án\n$\\frac{5}{6}$.\n(K,BT,VDC)\n\nGiải thích\n$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1 - \\sqrt{1-x} + 1}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} - \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = A - B$\n$A = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt[3]{1+x} - 1)\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\lim_{x \\to 0} \\frac{1+x-1}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}$\n$= \\lim_{x \\to 0} \\frac{1}{\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\frac{1}{3}$\n$B = \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt{1-x} - 1)(\\sqrt{1-x} + 1)}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{1-x-1}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{-x}{x(\\sqrt{1-x} + 1)}$\n$= \\lim_{x \\to 0} \\frac{-1}{(\\sqrt{1-x} + 1)} = -\\frac{1}{2}$\n$\\Rightarrow \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\frac{1}{3} + \\frac{1}{2} = \\frac{5}{6}$",
           "imageUrl": null,
           "subject": "Toán học"
@@ -862,7 +862,7 @@
               "text": "$\\frac{a\\sqrt{3}}{2}$"
             }
           ],
-          "correctAnswerId": "opt-25-}",
+          "correctAnswerId": "opt-25-d",
           "explanation": "Gọi $D, E, F$ lần lượt là hình chiếu của $M$ trên các cạnh $BC, AC, AB$. Gọi $H$ là trung điểm $BC$. Khi đó:\n$S_{ABC} = S_{ABM} + S_{ACM} + S_{BCM} \\Leftrightarrow \\frac{1}{2}AH.BC = \\frac{1}{2}ME.AB + \\frac{1}{2}MF.AC + \\frac{1}{2}MD.BC$\n$\\Leftrightarrow AH.BC = (MD + ME + MF).BC$\n$\\Leftrightarrow MD + ME + MF = AH = \\frac{a\\sqrt{3}}{2}$.\n\nVậy tổng khoảng cách từ điểm $M$ đến các cạnh bằng $\\frac{a\\sqrt{3}}{2}$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -929,7 +929,7 @@
               "text": "8"
             }
           ],
-          "correctAnswerId": "opt-3-.",
+          "correctAnswerId": "opt-3-a",
           "explanation": "Giá trị đại diện của nhóm [158;160] là 159.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -1163,7 +1163,7 @@
           "options": [],
           "correctAnswerId": "30",
           "explanation": "**Ta có:**\n$\\begin{cases} BC \\perp AB \\\\ BC \\perp SA \\end{cases} \\Rightarrow BC \\perp (SAB) \\Rightarrow BC \\perp SB$\n$\\begin{cases} AB \\perp BC \\\\ SB \\perp BC \\end{cases} \\Rightarrow [S, BC, A] = \\widehat{SBA} = 45^\\circ$\n$\\Rightarrow \\Delta SAB$ vuông cân tại $A \\Rightarrow SA = AB = 1$\nXét $\\Delta ABC$ vuông tại $B$: $AC = \\sqrt{AB^2 + BC^2} = \\sqrt{3}$\n\n**Ta có:** $(SC, (ABC)) = (SC, AC) = \\widehat{SCA}$\nXét $\\Delta SAC$ vuông tại $A: \\tan\\widehat{SCA} = \\frac{SA}{AC} = \\frac{1}{\\sqrt{3}} \\Rightarrow \\widehat{SCA} = 30^\\circ$\n$\\Rightarrow (SC, (ABC)) = 30^\\circ$",
-          "imageUrl": "Images/fig_cau_0044_stem_0_3b2557.png",
+          "imageUrl": "/Images/fig_cau_0044_stem_0_3b2557.png",
           "subject": "Toán học"
         }
       ],
@@ -1171,7 +1171,7 @@
         {
           "id": "ctx_grp_De_0010_q48_q50",
           "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50\nBiểu đồ dưới đây cho biết biểu giá bán lẻ điện cho các ngành sản xuất (theo QĐ 2941-BCT ngày 8/11/2023)**\n\nĐơn vị: đồng/kWh\n\n(Nguồn số liệu: https://www.evn.com.vn)",
-          "imageUrl": "Images/fig_cau_0048_stem_0_005e0a.png"
+          "imageUrl": "/Images/fig_cau_0048_stem_0_005e0a.png"
         },
         {
           "id": "ctx_grp_De_0016_q48_q50",

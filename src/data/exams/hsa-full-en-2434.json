@@ -232,7 +232,7 @@
               "text": "$49, 5$."
             }
           ],
-          "correctAnswerId": "opt-49-5",
+          "correctAnswerId": "opt-49-d",
           "explanation": "Ta có $f(1 - x) = \\frac{4^{1-x}}{4^{1-x} + 2} = \\frac{\\frac{4}{4^x}}{\\frac{4}{4^x} + 2} = \\frac{4}{4 + 2.4^x} = \\frac{2}{2 + 4^x}$\nDo đó $f(x) + f(1 - x) = \\frac{4^x}{4^x + 2} + \\frac{2}{2 + 4^x} = 1$\nDo đó\n$P = \\left[f\\left(\\frac{1}{100}\\right) + f\\left(\\frac{99}{100}\\right)\\right] + \\left[f\\left(\\frac{2}{100}\\right) + f\\left(\\frac{98}{100}\\right)\\right] + \\ldots + \\left[f\\left(\\frac{49}{100}\\right) + f\\left(\\frac{51}{100}\\right)\\right] + f\\left(\\frac{50}{100}\\right) = 49 + \\frac{1}{2} = 49, 5$",
           "imageUrl": null,
           "contextId": "ctx_grp_De_0013_q48_q50",
@@ -261,7 +261,7 @@
               "text": "5"
             }
           ],
-          "correctAnswerId": "opt-50-.",
+          "correctAnswerId": "opt-50-a",
           "explanation": "Đặt $t = f(x) - m^2 - 3m$, ta được:\n$h(t) = \\sqrt{7}^t + \\left(\\sqrt{5} + \\sqrt{3}\\right)^t - \\left(\\sqrt{10}\\right)^t = 0 \\Leftrightarrow \\left(\\sqrt{\\frac{7}{10}}\\right)^t + \\left(\\frac{\\sqrt{5} + \\sqrt{3}}{\\sqrt{10}}\\right)^t - 1 = 0$\nĐặt $a = \\sqrt{\\frac{7}{10}}, b = \\frac{\\sqrt{5} + \\sqrt{3}}{\\sqrt{10}} \\Rightarrow 0 < a < 1 < b$\nKhi đó ta có $a^t + b^t - 1 = 0$\nNếu $t \\le 0$ thì $a^t \\ge 1, b^t > 0 \\Rightarrow VT > 0$\nNếu $t > 0$ thì $a^t > 0, b^t > 1 \\Rightarrow VT > 0$\nVậy với $\\forall t \\in \\mathbb{R}$, $h(t) > 0$. Từ đó suy ra đồ thị hàm số $g(x)$ không cắt trục $Ox$.",
           "imageUrl": null,
           "contextId": "ctx_grp_De_0013_q48_q50",
@@ -441,7 +441,7 @@
               "text": "$4$."
             }
           ],
-          "correctAnswerId": "opt-15-1",
+          "correctAnswerId": "opt-15-a",
           "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$\nĐồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$\nTa có $y' = 3ax^2 + 2bx + c$\nĐồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$\nVậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -508,7 +508,7 @@
               "text": "5 và 23."
             }
           ],
-          "correctAnswerId": "opt-7-.",
+          "correctAnswerId": "opt-7-b",
           "explanation": "Sắp xếp các kết quả theo thứ tự không giảm ta được như sau:\n2 5 10 11 12 13 14 15 15 23\nMẫu có 10 số liệu do đó $Q_2 = \\frac{12 + 13}{2} = 12, 5; Q_1 = 10; Q_3 = 15$\n$\\Rightarrow \\Delta_Q = 15 - 10 = 5$\n\n**Ta có:** $\\left[Q_1 - \\frac{3}{2}\\Delta_Q; Q_3 + \\frac{3}{2}\\Delta_Q\\right] = [2, 5; 22, 5]$\nVì 2 và 23 không thuộc đoạn $[2, 5; 22, 5]$ nên 2 và 23 là các giá trị bất thường hay chính là 2 kết quả bị viết sai.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -614,7 +614,7 @@
               "text": "$\\frac{MA}{MB} = 1$."
             }
           ],
-          "correctAnswerId": "opt-13-1",
+          "correctAnswerId": "opt-13-d",
           "explanation": "Qua M dựng $MN // AC, (N \\in BC)$. Mặt phẳng $(ABD)$ chứa M và BD, qua M dựng $MQ // BD, (Q \\in AD)$. Tiếp tục quá trình được 2 giao tuyến $NP, QP$. Vậy thiết diện là hình bình hành $MNPQ$.\nDo $MN // AC, MQ // BD$ nên góc giữa $MN, MQ$ không đổi, giả sử là $\\alpha$\nTa có $S_{MNPQ} = MN . MQ . \\sin\\alpha = \\frac{BD.AC}{AB^2} MA . MB . \\sin\\alpha$.\nĐể diện tích thiết diện lớn nhất thì tích $MA . MB$ lớn nhất.\nMà $MA + MB = AB$ không đổi nên tích đó lớn nhất khi $MA = MB$ hay M là trung điểm $AB$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -891,7 +891,7 @@
               "text": "$m = 5$."
             }
           ],
-          "correctAnswerId": "opt-10-$",
+          "correctAnswerId": "opt-10-c",
           "explanation": "Hướng dẫn giải:\n\n**Ta có:** $M = (-\\infty; 4]; N = [m + 1; 10)$.\n$N$ là tập hợp khác rỗng khi $m + 1 < 10 \\Rightarrow m < 9$.\nĐiều kiện để $M \\cap N \\neq \\emptyset$ là $m + 1 \\le 4 \\Rightarrow m \\le 3$.\nTa có $M \\cap N = [m + 1; 4]$. Để $M \\cap N$ là một đoạn có độ dài bằng 10 thì $4 - (m + 1) = 10$.\n$\\Rightarrow m = -7$.",
           "imageUrl": null,
           "subject": "Toán học"

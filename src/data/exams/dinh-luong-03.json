@@ -124,7 +124,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-4-.",
+          "correctAnswerId": "opt-4-b",
           "explanation": "Gọi $O$ là tâm của hình vuông ta có $OA = OB = OC = OD$ mà $SA = SB = SC = SD$ nên $SO \\perp (ABCD)$.\nKhi đó\n\n**ta có:** $\\left\\{\\begin{matrix} AC \\perp BD \\\\ AC \\perp SO \\end{matrix}\\right. \\Rightarrow AC \\perp (SBD)$ mà $SB \\subset (SBD)$ nên $AC \\perp SB$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
@@ -298,7 +298,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-10-$",
+          "correctAnswerId": "opt-10-c",
           "explanation": "Hướng dẫn giải:\n\n**Ta có:** $M = (-\\infty; 4]; N = [m + 1; 10)$.\n$N$ là tập hợp khác rỗng khi $m + 1 < 10 \\Rightarrow m < 9$.\nĐiều kiện để $M \\cap N \\neq \\emptyset$ là $m + 1 \\le 4 \\Rightarrow m \\le 3$.\nTa có $M \\cap N = [m + 1; 4]$. Để $M \\cap N$ là một đoạn có độ dài bằng 10 thì $4 - (m + 1) = 10$.\n$\\Rightarrow m = -7$.",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT",
@@ -414,7 +414,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-14-1",
+          "correctAnswerId": "opt-14-b",
           "explanation": "ĐK. $\\cos x \\neq 0 \\Leftrightarrow x \\neq \\frac{\\pi}{2} + k\\pi$\n$PT \\Leftrightarrow 2\\sin x \\cos x + m \\frac{\\sin x}{\\cos x} = (m + 1)$\n$\\Leftrightarrow 2\\sin x \\cos^2 x + m \\sin x = (m + 1)\\cos x$\n$\\Leftrightarrow m(\\sin x - \\cos x) = \\cos x(1 - 2\\sin x \\cos x) = \\cos x(\\sin x - \\cos x)^2$\n$\\Leftrightarrow (-\\sin x - \\cos x)(m - \\cos x(\\sin x - \\cos x)) = 0$\n$\\Leftrightarrow \\begin{cases} \\sin x - \\cos x = 0 \\\\ m - \\cos x \\sin x + \\cos^2 x = 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\tan x = 1 \\\\ \\frac{m}{\\cos^2 x} - \\tan x + 1 = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi \\\\ m(1 + \\tan^2 x) - \\tan x + 1 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi \\\n- **(1)** \\\\ m\\tan^2 x - \\tan x + m + 1 = 0 \\ (*) \\end{cases}$\n\nĐặt $t = \\tan x \\Rightarrow (*) \\Leftrightarrow mt^2 - t + m + 1 = 0 \\ (**)$\nNhư vậy để thỏa mãn YCBT thì $(**) $ chỉ có duy nhất nghiệm khác $1$ hoặc $(*)$ có $2$ nghiệm phân biệt trong đó có $1$ nghiệm $t = 1$\nNhận thấy $m = 0 \\Rightarrow t = 1$ không thỏa mãn\nKhi đó ta có $YCBT \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} \\Delta = 0 \\\\ -\\frac{b}{2a} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m - 1 + m + 1 = 0 \\end{cases} \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} 1 - 4m(m + 1) = 0 \\\\ \\frac{1}{m} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m = 0 \\text{ (Loại)} \\end{cases} \\end{array} \\right. \\Leftrightarrow m = \\frac{-1 \\pm \\sqrt{2}}{2}",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
@@ -443,7 +443,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-15-1",
+          "correctAnswerId": "opt-15-a",
           "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$\nĐồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$\nTa có $y' = 3ax^2 + 2bx + c$\nĐồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$\nVậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -501,7 +501,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-17-.",
+          "correctAnswerId": "opt-17-d",
           "explanation": "Ta có $x^6\\left[f'(x)\\right]^3 + 27[f(x) - 1]^4 = 0 \\Leftrightarrow \\frac{f'(x)}{-3(f(x) - 1)\\sqrt[3]{f(x) - 1}} = \\frac{1}{x^2} \\Leftrightarrow \\left[\\frac{1}{\\sqrt[3]{f(x) - 1}}\\right]' = \\frac{1}{x^2}$.\nDo đó $\\int \\left[\\frac{1}{\\sqrt[3]{f(x) - 1}}\\right]' \\text{d}x = \\int \\frac{1}{x^2} \\text{d}x = -\\frac{1}{x} + C$. Suy ra $\\frac{1}{\\sqrt[3]{f(x) - 1}} = -\\frac{1}{x} + C$.\nCó $f(1) = 0 \\Rightarrow C = 0$. Do đó $f(x) = 1 - x^3$.\nKhi đó $f(2) = -7$.",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -530,7 +530,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-18-.",
+          "correctAnswerId": "opt-18-a",
           "explanation": "**Ta có:**\n$4^{x+3} - m.2^{x+2} + 1 = 0 \\Leftrightarrow \\frac{4^{x+3}+1}{2^{x+2}} = m$\n$\\Leftrightarrow \\frac{2^{2x+6}}{2^{x+2}} + \\frac{1}{2^{x+2}} = m \\Leftrightarrow 2^{x+4} + \\frac{1}{2^{x+2}} = m \\quad (1)$\n\n**Ta có:** $2^{x+4} + \\frac{1}{2^{x+2}} = 2^2.2^{x+2} + \\frac{1}{2^{x+2}} \\ge 2\\sqrt{2^2.2^{x+2}.\\frac{1}{2^{x+2}}} = 2\\sqrt{2^2} = 4$\nĐể phương trình $4^{x+3} - m.2^{x-2} + 1 = 0$ có nghiệm\n$\\Leftrightarrow$ phương trình\n- **(1)** có nghiệm $\\Leftrightarrow m \\ge 4$\n\nVì $m$ không vượt quá $100$ nên $m \\in [4; 100] \\Rightarrow$ Có $97$ số $m$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
@@ -559,7 +559,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-19-.",
+          "correctAnswerId": "opt-19-d",
           "explanation": "$\\lim_{x \\to 3^+} f(x) = \\lim_{x \\to 3^+} \\sqrt{\\frac{x^2 + 1}{x^3 - x + 6}} = \\sqrt{\\frac{1}{3}}$.\n$\\lim_{x \\to 3^-} f(x) = b + \\sqrt{3}$.\nHàm số có giới hạn tại $x = 3 \\Leftrightarrow b + \\sqrt{3} = \\sqrt{\\frac{1}{3}} \\Leftrightarrow b = -\\sqrt{3} + \\frac{1}{\\sqrt{3}} = \\frac{-2}{\\sqrt{3}}$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
@@ -849,7 +849,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-29-}",
+          "correctAnswerId": "opt-29-a",
           "explanation": "Để di chuyển đến đích, mỗi con kiến phải có hành trình $6\\ m$ . Vì hai con kiến xuất phát cùng thời điểm và cùng vận tốc di chuyển nên chúng chỉ có thể gặp nhau khi mỗi con kiến đều di chuyển được $3\\ m$ sau $3$ phút. Do vậy chúng chỉ có thể gặp nhau tại các giao điểm trên đường chéo chính $A_1A_2A_3A_4$ như hình vẽ.\n\nCoi đường đi hết $1$ cạnh hình vuông nhỏ là $1$ bước.\nHai con kiến đi $3$ bước bất kì có $\\left(2^3\\right)^2$ cách.\n- Con kiến thứ nhất đi đến vị trí $A_1$ :\n- Đi sang phải có: $C_3^0$ cách (do chỉ cần đi thẳng lên trên là đến $A_1$ ).\n- Đi lên trên có: $1^3 = 1$ cách.\n\n$\\Rightarrow$ Con kiến thứ nhất đi đến vị trí $A_1$ có $C_3^0$ cách.\n- Con kiến thứ hai đi đến vị trí $A_1$ :\n- Đi sang trái có: $C_3^0$ cách (do chỉ cần đi thẳng sang trái là đến $A_1$ ).\n- Đi lên trên có: $1^3 = 1$ cách.\n\n$\\Rightarrow$ Con kiến thứ hai đi đến vị trí $A_1$ có $C_3^0$ cách.\nVậy để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_1$ có $\\left(C_3^0\\right)^2$ cách\nTương tự\n\n**ta có:**\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_2$ có $\\left(C_3^1\\right)^2$ cách .\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_3$ có $\\left(C_3^2\\right)^2$ cách .\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_4$ có $\\left(C_3^3\\right)^2$ cách .\n\nVậy xác suất để hai con kiến gặp nhau trên đường đi là $\\frac{\\left(C_3^0\\right)^2 + \\left(C_3^1\\right)^2 + \\left(C_3^2\\right)^2 + \\left(C_3^3\\right)^2}{\\left(2^3\\right)^2} = \\frac{5}{16}$.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
@@ -907,7 +907,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-31-}",
+          "correctAnswerId": "opt-31-d",
           "explanation": "Đáp án\n$\\frac{5}{6}$.\n(K,BT,VDC)\n\nGiải thích\n$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1 - \\sqrt{1-x} + 1}{x} = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} - \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = A - B$\n$A = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt[3]{1+x} - 1)\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\lim_{x \\to 0} \\frac{1+x-1}{x\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]}$\n$= \\lim_{x \\to 0} \\frac{1}{\\left[\\sqrt[3]{(1+x)^2} + \\sqrt[3]{1+x} + 1\\right]} = \\frac{1}{3}$\n$B = \\lim_{x \\to 0} \\frac{\\sqrt{1-x} - 1}{x} = \\lim_{x \\to 0} \\frac{(\\sqrt{1-x} - 1)(\\sqrt{1-x} + 1)}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{1-x-1}{x(\\sqrt{1-x} + 1)} = \\lim_{x \\to 0} \\frac{-x}{x(\\sqrt{1-x} + 1)}$\n$= \\lim_{x \\to 0} \\frac{-1}{(\\sqrt{1-x} + 1)} = -\\frac{1}{2}$\n$\\Rightarrow \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt{1-x}}{x} = \\frac{1}{3} + \\frac{1}{2} = \\frac{5}{6}$",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -936,7 +936,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-32-6",
+          "correctAnswerId": "opt-32-a",
           "explanation": "**Ta có:** $\\left\\{\\begin{array}{l}x^{2}+y^{2}+xy+1=4y \\\\ y(x+y)^{2}=2x^{2}+7y+2\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}x^{2}+1=4y-y^{2}-xy \\\\ y\\left(x^{2}+2xy+y^{2}\\right)=2\\left(x^{2}+1\\right)+7y\\end{array}\\right.$\n$\\Leftrightarrow \\left\\{\\begin{array}{l}x^{2}+1=4y-y^{2}-xy \\\\ y\\left(x^{2}+2xy+y^{2}\\right)=2\\left(4y-y^{2}-xy\\right)+7y\\end{array}\\right. \\quad(*)$\nXét $(*) \\Leftrightarrow y\\left(x^{2}+2xy+y^{2}\\right)=2y(4-y-x)+7y$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ x^{2}+2xy+y^{2}=2(4-y-x)+7\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ x^{2}+2xy+2x+y^{2}+2y-15=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ \\left(x^{2}+xy+5x\\right)+\\left(xy+y^{2}+3y\\right)-(3x+3y+15)=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ x(x+y+5)+y(x+y+5)-3(x+y+5)=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ (x+y+5)(x+y-3)=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ y=-x-5 \\\\ y=3-x\\end{array}\\right.$\n+, Với $y=0 \\Rightarrow x^{2}+1=0$ (vô nghiệm)\n+, Với $y=-x-5 \\Rightarrow x^{2}+1=4(-x-5)-(-x-5)^{2}-x(-x-5) \\Leftrightarrow x^{2}+9x+46=0$ (vô nghiệm)\n+, Với $y=3-x \\Rightarrow x^{2}+1=4(3-x)-(3-x)^{2}-x(3-x) \\Leftrightarrow x^{2}+x-2=0 \\Leftrightarrow \\left",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -1084,7 +1084,7 @@
           "explanation": "**Ta có:** $(SAD) \\cap (SBC) = Sx // AD // BC$.\nGọi $I$ là trung điểm của $SB \\Rightarrow \\begin{cases} MI // NP // AB \\\\ MI = \\frac{NP}{2} \\end{cases}$.\nDễ dàng chứng minh được $IP, MN, Sx$ đồng quy tại $J$. Như vậy $I$ là trung điểm của $JP$, $M$ là trung điểm của $JN$.\nGọi $\\varphi$ là góc giữa hai mặt phẳng $(SBC)$ and $(MNP) \\Rightarrow \\sin \\varphi = \\frac{d(M, (SBC))}{d(M, IP)}$.\n$d(M, (SBC)) = \\frac{1}{2}d(A, (SBC))$\nHạ $AK \\perp BC, AE \\perp SK \\Rightarrow AE \\perp (SBC) \\Rightarrow d(A, (SBC)) = AE$.\n$AK = AB \\cdot \\sin \\widehat{ABK} = 3 \\cdot \\sin 60^{\\circ} = \\frac{3\\sqrt{3}}{2}$.\n$\\Delta SAK: \\frac{1}{AE^{2}} = \\frac{1}{AS^{2}} + \\frac{1}{AK^{2}} = \\frac{1}{12} + \\frac{4}{27} = \\frac{75}{324} \\Rightarrow AE = \\frac{6\\sqrt{3}}{5} \\Rightarrow d(M, (SBC)) = \\frac{3\\sqrt{3}}{5}$.\nTa có $d(M, IP) = \\frac{1}{2}d(N, IP)$.\n$\\Delta ABC: AC^{2} = AB^{2} + CB^{2} - 2AB \\cdot CB \\cdot \\cos 60^{\\circ} = 13 \\Rightarrow AC = \\sqrt{13}$.\n$JP = 2IP = SC = \\sqrt{SA^{2} + AC^{2}} = \\sqrt{13 + 12} = 5, JN = 2MN = SD = 2\\sqrt{7}, PN = AB = 3$.\n$\\Rightarrow S_{JPN} = 3\\sqrt{6}$.\nMặt khác $S_{JPN} = \\frac{1}{2}d(N, JP) \\cdot JP \\Rightarrow d(N, JP) = \\frac{6\\sqrt{6}}{5} \\Rightarrow d(M, IP) = \\frac{3\\sqrt{6}}{5}$.\nVậy $\\sin \\varphi = \\frac{\\sqrt{2}}{2} \\Rightarrow \\varphi = 45^{\\circ}$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": "Images/fig_cau_0044_stem_0_25a551.png"
+          "imageUrl": "/Images/fig_cau_0044_stem_0_25a551.png"
         },
         {
           "id": "dinh-luong-03-q45",

@@ -124,7 +124,7 @@
               "text": "$-\\frac{3}{4}."
             }
           ],
-          "correctAnswerId": "opt-14-.",
+          "correctAnswerId": "opt-14-c",
           "explanation": "Ta có $f'(x) = x^3 f^2(x) \\Leftrightarrow \\frac{f'(x)}{f^2(x)} = x^3 \\Leftrightarrow \\int \\frac{f'(x)}{f^2(x)} dx = \\int x^3 dx \\Leftrightarrow -\\frac{1}{f(x)} = \\frac{x^4}{4} + C$.\nMà $f(2) = -\\frac{4}{19} \\Rightarrow \\frac{19}{4} = \\frac{16}{4} + C \\Rightarrow C = \\frac{3}{4}$. Suy ra $f(x) = -\\frac{4}{x^4 + 3}$.\nVậy $f(1) = -1$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -289,7 +289,7 @@
               "text": "8"
             }
           ],
-          "correctAnswerId": "opt-3-.",
+          "correctAnswerId": "opt-3-a",
           "explanation": "Giá trị đại diện của nhóm [158;160] là 159.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -345,7 +345,7 @@
               "text": "$-x \\cot x - \\ln (\\sin x) + C$."
             }
           ],
-          "correctAnswerId": "opt-5-.",
+          "correctAnswerId": "opt-5-a",
           "explanation": "$F(x) = \\int f(x) \\mathrm{d}x = \\int \\frac{x}{\\sin^2 x} \\mathrm{d}x$.\nĐặt $\\left\\{\\begin{aligned} u &= x \\\\ \\mathrm{d}v &= \\frac{1}{\\sin^2 x} \\mathrm{d}x \\end{aligned}\\right. \\Rightarrow \\left\\{\\begin{aligned} \\mathrm{d}u &= \\mathrm{d}x \\\\ v &= -\\cot x \\end{aligned}\\right.$.\nKhi đó,\n$F(x) = \\int \\frac{x}{\\sin^2 x} \\mathrm{d}x = -x.\\cot x + \\int \\cot x \\mathrm{d}x = -x.\\cot x + \\int \\frac{\\cos x}{\\sin x} \\mathrm{d}x = -x.\\cot x + \\int \\frac{\\mathrm{d}(\\sin x)}{\\sin x}$\n$= -x.\\cot x + \\ln |\\sin x| + C$. Vì $x \\in (0; \\pi) \\Rightarrow \\sin x > 0 \\Rightarrow \\ln |\\sin x| = \\ln (\\sin x)$.\nVậy $F(x) = -x \\cot x + \\ln (\\sin x) + C$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -431,7 +431,7 @@
           ],
           "correctAnswerId": "opt-8-b",
           "explanation": "Dựa vào bảng biến thiên của hàm số ta có giá trị lớn nhất của hàm số đã cho trên đoạn $[-2; 4]$ là $10$, khi $x = -1$.",
-          "imageUrl": "Images/fig_cau_0008_stem_0_725f16.png",
+          "imageUrl": "/Images/fig_cau_0008_stem_0_725f16.png",
           "subject": "Toán học"
         },
         {
@@ -457,7 +457,7 @@
               "text": "$4$."
             }
           ],
-          "correctAnswerId": "opt-9-.",
+          "correctAnswerId": "opt-9-d",
           "explanation": "![hình học phẳng minh họa đường tròn và hình thoi](Images/fig_cau_0009_expl_0_7649fd.png)\n\nLấy điểm $O$ bất kì, giả sử $O$ màu xanh. Dựng đường tròn tâm $O$, bán kính $\\sqrt{3}\\text{ cm}$.\n- Nếu trên đường tròn, các điểm đều màu xanh. Khi đó luôn tìm được hai điểm trên đường tròn cách nhau $1\\text{ cm}$ cùng màu xanh.\n- Nếu trên đường tròn tồn tại 1 điểm không là màu xanh. Chẳng hạn, $A$ màu đỏ. Dựng hình thoi $OBAC$ có độ dài cạnh $AB = 1\\text{ cm}$. Khi đó, $BC = 1\\text{ cm}$.\n\n+, Nếu $B$ màu xanh thì $OB = 1\\text{ cm}$ ta có $O, B$ cùng màu xanh.\n+, Nếu $B$ màu đỏ thì $AB = 1\\text{ cm}$ và $A, B$ cùng màu đỏ.\n+, Nếu $B$ màu trắng. Khi đó $(C, O), (C, A), (C, B)$ sẽ có 1 cặp cùng màu và cách nhau $1\\text{ cm}$.\nVậy 1) đúng. Tương tự 2), 3), 4) cũng đúng.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -541,7 +541,7 @@
               "text": "$|a + 2b| = 3$"
             }
           ],
-          "correctAnswerId": "opt-12-3",
+          "correctAnswerId": "opt-12-d",
           "explanation": "Đặt $t = |\\sin x + \\cos x| \\left(0 \\le t \\le \\sqrt{2}\\right) \\Rightarrow t^2 = 1 + 2 \\sin x \\cos x \\Rightarrow \\sin x \\cos x = \\frac{t^2 - 1}{2}$\n$PT \\Leftrightarrow t + \\frac{t^2 - 1}{2} = 1 \\Leftrightarrow t^2 + 2t - 3 = 0 \\Leftrightarrow \\begin{cases} t = 1 \\\\ t = -3 (L) \\end{cases}$\n$\\Rightarrow |\\sin x + \\cos x| = 1 \\Leftrightarrow x = \\frac{k\\pi}{2} (k \\in \\mathbb{Z})$\nVậy nghiệm âm lớn nhất là $x = -\\frac{\\pi}{2} \\Rightarrow \\begin{cases} a = -1, b = 2 \\\\ a = 1, b = -2 \\end{cases}$",
           "imageUrl": null,
           "subject": "Toán học"
@@ -681,7 +681,7 @@
               "text": "$\\frac{a}{2}$."
             }
           ],
-          "correctAnswerId": "opt-17-}",
+          "correctAnswerId": "opt-17-c",
           "explanation": "**Ta có:** $\\frac{d(D; (SBC))}{d(O; (SBC))} = \\frac{DB}{OB} = 2 \\Rightarrow d(D; (SBC)) = 2.d(O; (SBC)) = 2OH$.\nTrong đó $H$ là hình chiếu vuông góc của $O$ lên $(SBC)$.\nGọi $I$ là trung điểm của $BC$\n\n**ta có:** $\\begin{cases} SI \\perp BC \\\\ OI \\perp BC \\end{cases} \\Rightarrow ((SBC), (ABCD)) = (OI, SI) = \\widehat{SIO} = 60^\\circ$.\nXét tam giác $SOI$ vuông tại $O$\n\n**ta có:** $SO = OI. \\tan 60^0 = \\frac{a\\sqrt{3}}{2}$.\nDo $SOCB$ là tứ diện vuông tại $O$ nên $\\frac{1}{OH^2} = \\frac{1}{OC^2} + \\frac{1}{OB^2} + \\frac{1}{OS^2} = \\frac{2}{a^2} + \\frac{2}{a^2} + \\frac{4}{3a^2} = \\frac{16}{3a^2}$\n$\\Rightarrow OH = \\frac{a\\sqrt{3}}{4} \\Rightarrow d(D; (SBC)) = \\frac{a\\sqrt{3}}{2}$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -849,9 +849,9 @@
               "text": "$55m$."
             }
           ],
-          "correctAnswerId": "opt-23-.",
+          "correctAnswerId": "opt-23-a",
           "explanation": "![hình vẽ tam giác](Images/fig_cau_0023_expl_1_d8d6f0.png)\n\n**Ta có:** $\\widehat{ASB} = 13^\\circ - 11^\\circ = 2^\\circ$\nÁp dụng định lý sin cho tam giác $SAB$:\n$\\dfrac{SA}{\\sin 11^\\circ} = \\dfrac{AB}{\\sin 2^\\circ} \\Rightarrow SA = 40.\\dfrac{\\sin 11^\\circ}{\\sin 2^\\circ}$\nTrong tam giác $SAD$:\n$SD = SA. \\sin 13^\\circ = 40. \\dfrac{\\sin 11^\\circ}{\\sin 2^\\circ}.\\sin 13^\\circ \\Rightarrow SH = 40. \\dfrac{\\sin 11^\\circ}{\\sin 2^\\circ}.\\sin 13^\\circ + 1,3 \\approx 50m$.",
-          "imageUrl": "Images/fig_cau_0023_stem_0_638988.png",
+          "imageUrl": "/Images/fig_cau_0023_stem_0_638988.png",
           "subject": "Toán học"
         },
         {
@@ -1073,7 +1073,7 @@
               "text": "$6$."
             }
           ],
-          "correctAnswerId": "opt-31-4",
+          "correctAnswerId": "opt-31-b",
           "explanation": "**Ta có:** $2^{\\sin^2 x} + 3^{\\cos^2 x} = m.3^{\\sin^2 x} \\Leftrightarrow 2^{\\sin^2 x} + 3^{1-\\sin^2 x} = m.3^{\\sin^2 x}$.\nĐặt $t = \\sin^2 x, t \\in [0; 1]$ . Phương trình đã cho trở thành : $2^t + 3^{1-t} = m.3^t \\Leftrightarrow \\left(\\frac{2}{3}\\right)^t + 3^{1-2t} = m$.\nXét hàm số $f(t) = \\left(\\frac{2}{3}\\right)^t + 3^{1-2t}$, với $t \\in [0; 1]$ .\n\n**Ta có:** $f'(t) = \\left(\\frac{2}{3}\\right)^t . \\ln \\frac{2}{3} - 2.3^{1-2t} . \\ln 3$\n$f''(t) = \\left(\\frac{2}{3}\\right)^t . \\left(\\ln \\frac{2}{3}\\right)^2 + 4.3^{1-2t} . (\\ln 3)^2 > 0 \\forall t \\in [0; 1]$ .\n$\\Rightarrow f'(t)$ liên tục và đồng biến trên $[0; 1]$ nên $f'(t) \\le f'(1) = \\frac{2}{3}\\ln \\frac{2}{9} < 0 \\forall t \\in [0; 1]$.\n$\\Rightarrow f(t)$ liên tục và nghịch biến trên $[0; 1]$ nên $f(1) \\le f(t) \\le f(0) \\forall t \\in [0; 1]$\nSuy ra $1 \\le m \\le 4$.",
           "imageUrl": null,
           "subject": "Toán học"
@@ -1136,7 +1136,7 @@
           "options": [],
           "correctAnswerId": "90",
           "explanation": "Chọn hệ trục tọa độ $(Oxyz)$ như hình vẽ với $O \\equiv A_1$.\nKhông mất tính tổng quát, coi $AB = 2, AA_1 = 1$.\nĐặt $AM = x, 0 \\le x \\le 2$\n\n**Ta có:** $M(x; 0; 1), A_1(0; 0; 0), C_1(2; 2; 0)$\nNên $\\overrightarrow{MA_1} = (-x; 0; -1), \\overrightarrow{MC_1} = (2 - x; 2; -1)$\nĐặt $\\alpha = \\widehat{A_1MC_1}$ thì\n$\\cos\\alpha = \\cos\\left(\\overrightarrow{MA_1}, \\overrightarrow{MC_1}\\right) = \\frac{x^2 - 2x + 1}{\\sqrt{x^2 + 1} \\cdot \\sqrt{(2 - x)^2 + 5}} = \\frac{(x - 1)^2}{\\sqrt{x^2 + 1} \\cdot \\sqrt{(2 - x)^2 + 5}} \\ge 0$\nDo đó $\\alpha \\le 90^\\circ$. Vậy góc $\\alpha = \\widehat{A_1MC_1}$ lớn nhất bằng $90^\\circ$ khi $x = 1$ tức $M$ là trung điểm $AB$.",
-          "imageUrl": "Images/fig_cau_0035_stem_0_01177f.png",
+          "imageUrl": "/Images/fig_cau_0035_stem_0_01177f.png",
           "subject": "Toán học"
         },
         {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Sparkles,
@@ -25,9 +25,90 @@ export const CURRICULUM_DATA = [
     name: "Tư duy Định lượng",
     shortName: "Toán học",
     icon: Sigma,
-    badge: "5 Chuyên đề",
+    badge: "7 Chuyên đề",
     description: "Các phương pháp đếm nhanh, tối ưu hóa thời gian và tư duy hình học giải quyết 50 câu toán HSA trong 75 phút.",
     topics: [
+      {
+        id: "chuyen-de-01-bat-phuong-trinh",
+        title: "Bất phương trình & Hệ BPT bậc nhất hai ẩn",
+        category: "Đại số & Quy hoạch tuyến tính",
+        intro:
+          "Xác định miền nghiệm nửa mặt phẳng, định lí cực biên và kỹ thuật giải bài toán tối ưu quy hoạch tuyến tính thực tế trong đề thi HSA.",
+        status: "active",
+        badge: "Trọng tâm ĐGNL",
+        totalLessons: 1,
+        liveLessons: 1,
+        practiceQuestions: 9,
+        lessons: [
+          {
+            id: "cd-01-full",
+            displayNumber: "Chuyên đề 1",
+            title: "Bất phương trình bậc nhất hai ẩn",
+            subtitle: "Quy hoạch tuyến tính & Đồ thị miền nghiệm",
+            desc: "Nắm vững quy tắc vẽ miền nghiệm đa giác, 3 bước tối ưu hóa hàm mục tiêu F(x; y) và giải trọn vẹn 9 ví dụ thực tế.",
+            time: "15 phút đọc & luyện",
+            level: "Cơ bản đến Vận dụng",
+            practiceCount: "9 ví dụ tương tác",
+            href: "/courses/chuyen-de-01",
+            status: "live",
+            badge: "Học ngay",
+          },
+        ],
+      },
+      {
+        id: "chuyen-de-02-ham-so-va-do-thi",
+        title: "Hàm số bậc nhất & bậc hai (Hàm số và đồ thị)",
+        category: "Đại số & Khảo sát hàm số",
+        intro:
+          "Khảo sát parabol, đỉnh I, trục đối xứng, dấu tam thức bậc hai và kỹ thuật giải bài toán ứng dụng thực tế (cổng vòm, quỹ đạo) trong đề thi HSA.",
+        status: "active",
+        badge: "Trọng tâm ĐGNL",
+        totalLessons: 1,
+        liveLessons: 1,
+        practiceQuestions: 13,
+        lessons: [
+          {
+            id: "cd-02-full",
+            displayNumber: "Chuyên đề 2",
+            title: "Hàm số bậc nhất & bậc hai",
+            subtitle: "Khảo sát parabol & Mô hình thực tế",
+            desc: "Nắm vững lý thuyết tam thức bậc hai, 4 công thức tham số m toàn cục và 13 ví dụ thực chiến kèm đồ họa TikZ chuẩn mực.",
+            time: "20 phút đọc & luyện",
+            level: "Cơ bản đến Vận dụng cao",
+            practiceCount: "13 ví dụ tương tác",
+            href: "/courses/chuyen-de-02",
+            status: "live",
+            badge: "Học ngay",
+          },
+        ],
+      },
+      {
+        id: "chuyen-de-03-he-thuc-luong",
+        title: "Hệ thức lượng trong tam giác & Vectơ",
+        category: "Hình học phẳng & Vectơ",
+        intro:
+          "Hệ thức lượng Định lí Cosin, Sin, 5 công thức diện tích, công thức trung tuyến, tích vô hướng và các bài toán trắc địa, cơ học thực tế.",
+        status: "active",
+        badge: "Trọng tâm ĐGNL",
+        totalLessons: 1,
+        liveLessons: 1,
+        practiceQuestions: 13,
+        lessons: [
+          {
+            id: "cd-03-full",
+            displayNumber: "Chuyên đề 3",
+            title: "Hệ thức lượng trong tam giác & Vectơ",
+            subtitle: "Định lí Cosin, Sin & Tích vô hướng",
+            desc: "Nắm trọn 9 mục lý thuyết nền tảng, 5 công thức diện tích và 13 ví dụ mẫu thực chiến HSA kèm hình vẽ LaTeX TikZ chuẩn mực.",
+            time: "35 phút đọc & luyện",
+            level: "Cơ bản đến Vận dụng cao",
+            practiceCount: "13 ví dụ tương tác",
+            href: "/courses/chuyen-de-03",
+            status: "live",
+            badge: "Học ngay",
+          },
+        ],
+      },
       {
         id: "ham-hop-so-do-v-ghep-truc",
         title: "Hàm hợp: Sơ đồ V & Ghép trục",
@@ -282,7 +363,21 @@ export const CURRICULUM_DATA = [
 
 export function CoursesCatalogClient() {
   const [selectedSubjectId, setSelectedSubjectId] = useState("dinh-luong");
-  const [selectedTopicId, setSelectedTopicId] = useState("ham-hop-so-do-v-ghep-truc");
+  const [selectedTopicId, setSelectedTopicId] = useState("chuyen-de-02-ham-so-va-do-thi");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const topicParam = params.get("topic");
+      const subjectParam = params.get("subject");
+      if (subjectParam && CURRICULUM_DATA.some((s) => s.id === subjectParam)) {
+        setSelectedSubjectId(subjectParam);
+      }
+      if (topicParam) {
+        setSelectedTopicId(topicParam);
+      }
+    }
+  }, []);
 
   const currentSubject =
     CURRICULUM_DATA.find((s) => s.id === selectedSubjectId) || CURRICULUM_DATA[0];

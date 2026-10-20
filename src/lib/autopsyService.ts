@@ -25,6 +25,8 @@ export const BENCHMARK_TIME_PER_SUBJECT: Record<string, number> = {
   "toán": 90,
   "định lượng": 90,
   "văn học": 72,
+  "van-hoc": 72,
+  "ngữ văn": 72,
   "tiếng việt": 72,
   "định tính": 72,
   "vật lý": 72,

@@ -124,7 +124,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-4-}",
+          "correctAnswerId": "opt-4-d",
           "explanation": "Ta có $AB \\perp SA$ và $AB \\perp AC \\Rightarrow AB \\perp (SAC) \\Rightarrow AB \\perp SC$",
           "subject": "Toán học",
           "topic": "Hình học không gian",
@@ -472,7 +472,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-16-}",
+          "correctAnswerId": "opt-16-c",
           "explanation": "Gọi $G$ là trọng tâm tam giác $ABC$ , khi đó $SG \\perp (ABC)$ .\\nTa có: $\\left\\{\\begin{matrix} BC \\perp AM \\\\ BC \\perp SG \\end{matrix}\\right. \\Rightarrow BC \\perp (SAM) \\Rightarrow BC \\perp SM$.\\nTa có: $\\left\\{\\begin{matrix} (SBC) \\cap (ABC) = BC \\\\ AM \\subset (ABC), AM \\perp BC \\\\ SM \\subset (SBC), SM \\perp BC \\end{matrix}\\right. \\Rightarrow (\\widehat{(SBC),(ABC)}) = \\widehat{SMG} = 60^{\\circ}$.\\nTa có: $GM = \\frac{1}{3}AM = \\frac{1}{3}\\cdot \\frac{a\\sqrt{3}}{2} = \\frac{a\\sqrt{3}}{6}$ nên suy ra $SG = GM \\cdot \\tan \\widehat{SMG} = \\frac{a\\sqrt{3}}{6} \\cdot \\tan 60^{\\circ} = \\frac{a}{2}$.\\nGọi $K$ là giao điểm của $BG$ với $MN$ , khi đó $BG \\perp MN$ , nên suy ra $MN \\perp (SGK)$.\\nKể $GH \\perp SK$ , với $H \\in SK$ . Từ $MN \\perp (SGK) \\Rightarrow MN \\perp GH$.\\nTừ $\\left\\{\\begin{matrix} GH \\perp SK \\\\ GH \\perp MN \\end{matrix}\\right. \\Rightarrow GH \\perp (SMN)$, do đó $GH = d(G;(SMN))$.\\nVì $\\frac{CN}{GN} = 3$ nên $d(C;(SMN)) = 3d(G;(SMN)) = 3GH$.\\nTa có $GN = \\frac{1}{3}CN = \\frac{1}{3} \\cdot \\frac{a\\sqrt{3}}{2} = \\frac{a\\sqrt{3}}{6}$ , $GK = \\sqrt{GN^2 - NK^2} = \\sqrt{\\left(\\frac{a\\sqrt{3}}{6}\\right)^2 - \\left(\\frac{a}{4}\\right)^2} = \\frac{a}{4\\sqrt{3}}$ .\\n$\\frac{1}{GH^2} = \\frac{1}{GK^2} + \\frac{1}{SG^2} = \\frac{1}{\\left(\\frac{a}{4\\sqrt{3}}\\right)^2} + \\frac{1}{\\left(\\frac{a}{2}\\right)^2} = \\frac{48}{a^2} + \\frac{4}{a^2} = \\frac{52}{a^2} \\Rightarrow GH = \\frac{a}{2\\sqrt{13}} = \\frac{a\\sqrt{13}}{26}$ .\\nVậy $d(C;(SMN)) = 3GH = \\frac{3a\\sqrt{13}}{26}$ .",
           "subject": "Toán học",
           "topic": "Hình học không gian",
@@ -530,7 +530,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-18-1",
+          "correctAnswerId": "opt-18-b",
           "explanation": "Điều kiện: $\\begin{cases} x \\ge 0 \\\\ y - 2^{\\sqrt{x}} \\neq 0 \\\\ y \\ge 1 \\end{cases}$\n\n- Trường hợp 1. $\\begin{cases} 2^{x+1} - \\frac{1}{4} \\le 0 \\\\ y - 2^{\\sqrt{x}} < 0 \\end{cases} \\Leftrightarrow \\begin{cases} x \\le -3 \\\\ x > (\\log_2 y)^2 \\ge 0 \\end{cases} \\Leftrightarrow x \\in \\varnothing$\n\n- Trường hợp 2. $\\begin{cases} 2^{x+1} - \\frac{1}{4} \\ge 0 \\\\ y - 2^{\\sqrt{x}} > 0 \\end{cases} \\Leftrightarrow \\begin{cases} x \\ge -3 \\\\ x < (\\log_2 y)^2 \\end{cases}$\n\nKết hợp điều kiện. $x \\ge 0; \\log_2 y \\ge \\log_2 1 = 0$.\n\n**Ta có:** $0 \\le x < (\\log_2 y)^2$\nĐể có không quá 25 số nguyên $x$ thì $1 \\le (\\log_2 y)^2 \\le 25 \\Leftrightarrow 1 \\le \\log_2 y \\le 5 \\Leftrightarrow 2 \\le y \\le 32$\n$\\Rightarrow y \\in \\{2; 3; \\dots; 32\\}$. Vậy có 31 số nguyên $y$ thỏa mãn.",
           "subject": "Toán học",
           "topic": "Mũ & Logarit",
@@ -617,7 +617,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-21-.",
+          "correctAnswerId": "opt-21-a",
           "explanation": "Điều kiện: $\\begin{cases} x^2+2x+m>0 \\\\ 2x-1>0 \\end{cases} \\Leftrightarrow \\begin{cases} x>\\frac{1}{2} \\\\ m>-\\frac{5}{4} \\end{cases}$.\n\n**Ta có:** $\\left(\\frac{1}{7}\\right)^{\\ln(x^2+2x+m)} - \\left(\\frac{1}{7}\\right)^{2\\ln(2x-1)} < 0$\n$\\Leftrightarrow \\left(\\frac{1}{7}\\right)^{\\ln(x^2+2x+m)} < \\left(\\frac{1}{7}\\right)^{2\\ln(2x-1)}$\n$\\Leftrightarrow \\ln(x^2+2x+m) > 2\\ln(2x-1)$\n$\\Leftrightarrow x^2+2x+m > (2x-1)^2 \\Leftrightarrow m > 3x^2-6x+1 \\left(\\forall x \\in \\left(\\frac{1}{2};+\\infty\\right)\\right)$.\nXét $f(x) = 3x^2-6x+1$ có: $f'(x) = 6x-6$.\n$f'(x) = 0 \\Leftrightarrow x=1$.\nTa có đồ thị hàm số:\nTừ đồ thị ta thấy, để tập nghiệm của bất phương trình chứa đúng ba số nguyên thì tập nghiệm của bất phương trình là $\\left(\\frac{1}{2}; b\\right)$ với $3 < b \\le 4$.\n$\\Leftrightarrow$ Đường thẳng $y=m$ phải cắt đồ thị hàm số $y=f(x)$ tại duy nhất 1 điểm có hoành độ thỏa mãn $3 < b \\le 4$.\n$\\Leftrightarrow f(3) < m \\le f(4) \\Leftrightarrow 10 < m \\le 25$.\nVậy có 15 giá trị nguyên của $m$ thỏa mãn bài toán.",
           "subject": "Toán học",
           "topic": "Mũ & Logarit",
@@ -646,11 +646,11 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-22-$",
+          "correctAnswerId": "opt-22-b",
           "explanation": "Viết phương trình đường thẳng $d: ax + by = c \\ (a^2 + b^2 > 0)$.\nĐường thẳng $d$ đi qua hai điểm là $(0; 2)$, $(3; 0)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $d$ ta được:\n$\\begin{cases} a.0 + b.2 = c \\\\ a.3 + b.0 = c \\end{cases} \\Leftrightarrow \\begin{cases} 2b = c \\\\ 3a = c \\end{cases}$\nChọn $c = 6 \\Rightarrow b = 3, a = 2$.\nPhương trình đường thẳng $d: 2x + 3y = 6$.\nLấy điểm $O(0; 0) \\notin d$. Ta có $2.0 + 3.0 < 6$ nên phần tô đậm (không kể đường thẳng $d$) là miền nghiệm của bất phương trình $2x + 3y > 6$.",
           "subject": "Toán học",
           "topic": "Tọa độ Oxyz",
-          "imageUrl": "Images/fig_cau_0022_stem_0_fec283.png"
+          "imageUrl": "/Images/fig_cau_0022_stem_0_fec283.png"
         },
         {
           "id": "dinh-luong-06-q23",
@@ -708,7 +708,7 @@
           "explanation": "+) Giá trị 48,1 nhỏ nhất trong mẫu dữ liệu, tương ứng với quý II năm 2020\n⇒ \"Thời điểm có ít người lao động nhất trong giai đoạn này là quý II năm 2020\" là mệnh đề đúng.\n+) Trung bình mỗi quý có: $\\frac{50,5+50,3+50,6+51,0+50,1+48,1+50,0+50,9+49,9}{9} \\approx 50,16$ (triệu người)\n⇒ \"Trung bình mỗi quý có 50,16 triệu người lao động\" là mệnh đề đúng.\n+) Khoảng biến thiên của mẫu dữ liệu là: $51,0-48,1=2,9$ (triệu người).\n⇒ \"Khoảng biến thiên là 0,6 triệu người\" là mệnh đề sai.\n+) Số người lao động quý IV năm 2020 giảm $\\frac{51,0-50,9}{51,0}.100$\n⇒ \"Quý IV năm 2020 có 50,9 triệu người lao động, giảm 0,2 so với cùng kì năm trước\" là mệnh đề đúng.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "Images/fig_cau_0024_stem_0_d61d46.png"
+          "imageUrl": "/Images/fig_cau_0024_stem_0_d61d46.png"
         },
         {
           "id": "dinh-luong-06-q25",
@@ -791,7 +791,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-27-.",
+          "correctAnswerId": "opt-27-d",
           "explanation": "Số cách chọn nhóm ra 5 người để lập thành một đội cờ đỏ sao cho phải có 1 đội trưởng nam, 1 đội phó nam và 3 người bất kỳ trong 16 người còn lại là $A_{12}^{2}. C_{16}^{3}$ (cách)\nSố cách chọn nhóm ra 5 người để lập thành một đội cờ đỏ sao cho phải có 1 đội trưởng nam, 1 đội phó nam và 3 người còn lại không có nữ là $A_{12}^{2}. C_{10}^{3}$ (cách)\nSố cách chọn thỏa mãn yêu cầu đầu bài là $A_{12}^{2}. C_{16}^{3} - A_{12}^{2}. C_{10}^{3} = 58080$ (cách).",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
@@ -1000,7 +1000,7 @@
           "explanation": "![hình chóp tứ giác đều E.A'B'C'D'](Images/fig_cau_0037_expl_1_9b6d48.png)\n\nGọi $A', B', C', D'$ là các điểm thỏa mãn $\\overrightarrow{EA'} = \\vec{F}_1, \\overrightarrow{EB'} = \\vec{F}_2, \\overrightarrow{EC'} = \\vec{F}_3, \\overrightarrow{ED'} = \\vec{F}_4$.\\nVì $|\\vec{F}_1| = |\\vec{F}_2| = |\\vec{F}_3| = |\\vec{F}_4| = 4000\\text{ }(N)$ nên $E.A'B'C'D'$ là hình chóp tứ giác có đáy $A'B'C'D'$ là hình chữ nhật, $(A'B'C'D') \\parallel (ABCD)$ và hay hình chữ nhật $A'B'C'D'$ và $ABCD$ bằng nhau.\\nGọi $O$ là tâm hình chữ nhật $A'B'C'D'$. Khi đó $EO \\perp (A'B'C'D')$ nên $\\widehat{EA'C'} = \\widehat{EC'A'} = 60^\\circ \\Rightarrow \\Delta A'EC'$ đều.\\nTa có $\\vec{F}_1 + \\vec{F}_3 = \\overrightarrow{EA'} + \\overrightarrow{EC'} = 2\\overrightarrow{EO} \\Rightarrow |\\vec{F}_1 + \\vec{F}_3| = 2|\\overrightarrow{EO}| = 2\\left|\\vec{F}_1\\right|\\sqrt{3} = 4000\\sqrt{3}\\text{ }(N)$.\\nTương tự ta cũng có $|\\vec{F}_2 + \\vec{F}_4| = 2\\left|\\overrightarrow{EO}\\right| = 4000\\sqrt{3}\\text{ }(N)$.\\nTrọng lượng của cả khung sắt và ô tô là $|\\vec{F}_1 + \\vec{F}_3 + \\vec{F}_2 + \\vec{F}_4| = 4|\\overrightarrow{EO}| = 8000\\sqrt{3}\\text{ }(N)$.\\nVậy trọng lượng ô tô là: $8000\\sqrt{3} - 2500 \\approx 11356\\text{ }(N)$.",
           "subject": "Toán học",
           "topic": "Tọa độ Oxyz",
-          "imageUrl": "Images/fig_cau_0037_stem_0_fcf034.png"
+          "imageUrl": "/Images/fig_cau_0037_stem_0_fcf034.png"
         },
         {
           "id": "dinh-luong-06-q38",
@@ -1072,7 +1072,7 @@
           "explanation": "Để tính góc phẳng nhị diện $[S; BD; C]$, ta đi tính góc phẳng của góc nhị diện $[S; BD; A]$.\nTrong $(ABCD)$ kẻ $AH$ vuông góc với $BD$ tại $H$. Ta có $\\begin{cases} BD \\perp AH \\\\ BD \\perp AS \\end{cases} \\Rightarrow BD \\perp (SAH) \\Rightarrow BD \\perp SH$\nDo vậy góc phẳng của góc nhị diện $[S; BD; A]$ là góc $\\widehat{SHA}$.\nXét tam giác $SHA$ vuông tại A và có $SA = \\frac{\\sqrt{3}}{2}; AH = \\frac{AB.AD}{BD} = \\frac{1.\\sqrt{3}}{\\sqrt{1^2 + (\\sqrt{3})^2}} = \\frac{\\sqrt{3}}{2}$ nên tam giác $SHA$ vuông cân tại A, suy ra $\\widehat{SHA} = 45^{\\circ}$.\nKhi đó, số đo của góc phẳng của góc nhị diện $[S; BD; C]$ là: $180^{\\circ} - 45^{\\circ} = 135^{\\circ}$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": "Images/fig_cau_0043_stem_0_3579c5.png"
+          "imageUrl": "/Images/fig_cau_0043_stem_0_3579c5.png"
         },
         {
           "id": "dinh-luong-06-q44",
@@ -1145,7 +1145,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-48-.",
+          "correctAnswerId": "opt-48-a",
           "explanation": "Với $a_3 = 14$,\n\n**ta có:** $a_1 + 2d = 14$, mà $a_1 = 6$ nên $d = 4$.",
           "subject": "Toán học",
           "topic": "Dãy số & Cấp số",
@@ -1179,7 +1179,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-49-.",
+          "correctAnswerId": "opt-49-a",
           "explanation": "Các số hạng có dạng $a_{2k}$ với $k \\in \\{1; 2; \\dots; 10\\}$ lập thành một cấp số cộng với số hạng đầu $a_2$ và công sai là $2d = 8$.\\nSố các số hạng của cấp số cộng trên là: $\\dfrac{20 - 2}{2} + 1 = 10$.\\nTa có: $a_2 = 6 + 1 \\cdot 4 = 10$; $a_{20} = 6 + 19 \\cdot 4 = 6 + 76 = 82$.\\nTổng của các số hạng của cấp số cộng trên là:\\n$S = \\dfrac{10}{2} \\cdot (a_2 + a_{20}) = 5(10 + 82) = 460$.",
           "subject": "Toán học",
           "topic": "Dãy số & Cấp số",
@@ -1213,7 +1213,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-50-.",
+          "correctAnswerId": "opt-50-d",
           "explanation": "Ta có $(a_n)$ là cấp số cộng và $d = 4 \\Rightarrow a_n = a_1 + (n - 1)d = 4n + 2$.\\nTổng $n$ số hạng đầu:\\n$S_n = \\dfrac{n(a_1 + a_n)}{2} = \\dfrac{n(6 + 4n + 2)}{2} = \\dfrac{n(4n + 8)}{2} = 2n(n + 2)$.\\nDo đó: $b_n = \\dfrac{S_n}{n} = \\dfrac{2n(n + 2)}{n} = 2(n + 2)$.\\nSuy ra:\\n$S = \\sum_{n=1}^{2026} b_n = 2 \\sum_{n=1}^{2026} (n + 2) = 2 \\cdot \\dfrac{2026.(3 + 2028)}{2} = 4114806$.",
           "subject": "Toán học",
           "topic": "Dãy số & Cấp số",

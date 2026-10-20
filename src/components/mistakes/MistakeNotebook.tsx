@@ -28,6 +28,7 @@ import {
 import Link from "next/link";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { SolutionRenderer } from "@/components/exam/SolutionRenderer";
+import { normalizeImageSrc } from "@/lib/utils";
 
 export function MistakeNotebook() {
   const [mistakes, setMistakes] = useState<MistakeItem[]>([]);
@@ -172,7 +173,7 @@ export function MistakeNotebook() {
                 className="w-full text-left"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={currentQ.imageUrl} alt="Hình minh họa" className="max-h-56 rounded-xl object-contain" />
+                <img src={normalizeImageSrc(currentQ.imageUrl)} alt="Hình minh họa" className="max-h-56 rounded-xl object-contain" />
               </button>
             </div>
           )}
@@ -587,7 +588,7 @@ export function MistakeNotebook() {
                           className="w-full text-left"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={item.imageUrl} alt="Hình ảnh đề bài" className="max-h-56 rounded-xl object-contain" />
+                          <img src={normalizeImageSrc(item.imageUrl)} alt="Hình ảnh đề bài" className="max-h-56 rounded-xl object-contain" />
                         </button>
                       </div>
                     )}

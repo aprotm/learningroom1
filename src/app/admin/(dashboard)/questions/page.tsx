@@ -6,6 +6,7 @@ import { detectSubjectMismatch } from "@/lib/subjectDetector";
 import { detectBareLatex } from "@/lib/latexHelper";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
 import { ConfirmKeyChangeModal, KeyChangeTarget } from "@/components/admin/ConfirmKeyChangeModal";
+import { normalizeImageSrc } from "@/lib/utils";
 import { Option } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
 import Link from "next/link";
@@ -424,12 +425,24 @@ export default function AdminQuestionsPage() {
     }
   };
 
-  // Check correct option matching (Strict Exact Match)
+  // Check correct option matching (Resilient Exact & Semantic Match)
   const isOptionCorrect = (opt: { id: string; text: string }, q: BankQuestion): boolean => {
-    if (!q.correctAnswerId) return false;
-    const cId = q.correctAnswerId.trim();
-    if (opt.id === cId) return true;
-    if (opt.id.toLowerCase() === cId.toLowerCase()) return true;
+    const cId = (q.correctAnswerId || "").trim();
+    if (cId && (opt.id === cId || opt.id.toLowerCase() === cId.toLowerCase())) {
+      return true;
+    }
+
+    const getLetter = (str: string) => {
+      if (!str) return null;
+      const m = str.trim().match(/([a-dA-D])$/);
+      return m ? m[1].toUpperCase() : null;
+    };
+
+    const optLetter = getLetter(opt.id);
+    const ansLetter = getLetter(cId);
+    if (optLetter && ansLetter && optLetter === ansLetter) {
+      return true;
+    }
 
     const optKey = opt.id.replace(/^opt-/, "").trim().toUpperCase();
     const cKey = cId.replace(/^opt-/, "").trim().toUpperCase();
@@ -447,6 +460,14 @@ export default function AdminQuestionsPage() {
     const normAns = cleanStr(cId);
     if (normOpt && normAns && normOpt === normAns) {
       return true;
+    }
+
+    // Explanation fallback for legacy OCR cases where cId had scanning noise
+    if (q.explanation && optLetter) {
+      const explMatch = q.explanation.match(/(?:chọn|đáp án|phương án)\s*(?:đáp án\s*)?([A-D])(?:\.|\s|$|\\)/i);
+      if (explMatch && explMatch[1].toUpperCase() === optLetter) {
+        return true;
+      }
     }
 
     return false;
@@ -1334,7 +1355,7 @@ export default function AdminQuestionsPage() {
                           {q.imageUrl && (
                             <div className="p-2 bg-white border border-slate-200 rounded-xl inline-block max-w-xs">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={q.imageUrl} alt="Ảnh đề bài" className="max-h-48 rounded-lg object-contain" />
+                              <img src={normalizeImageSrc(q.imageUrl)} alt="Ảnh đề bài" className="max-h-48 rounded-lg object-contain" />
                             </div>
                           )}
 
@@ -1374,7 +1395,7 @@ export default function AdminQuestionsPage() {
                                         {opt.imageUrl && (
                                           <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
                                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img src={opt.imageUrl} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
+                                            <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
                                           </div>
                                         )}
                                       </div>
@@ -1563,7 +1584,7 @@ export default function AdminQuestionsPage() {
                 {q.imageUrl && (
                   <div className="p-2 bg-slate-50 border border-slate-200 rounded-2xl inline-block max-w-sm">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={q.imageUrl} alt="Minh họa đề bài" className="max-h-56 rounded-xl object-contain" />
+                    <img src={normalizeImageSrc(q.imageUrl)} alt="Minh họa đề bài" className="max-h-56 rounded-xl object-contain" />
                   </div>
                 )}
 
@@ -1603,7 +1624,7 @@ export default function AdminQuestionsPage() {
                               {opt.imageUrl && (
                                 <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img src={opt.imageUrl} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
+                                  <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
                                 </div>
                               )}
                             </div>

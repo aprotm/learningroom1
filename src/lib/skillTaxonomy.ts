@@ -438,7 +438,7 @@ export function inferSkillForQuestion(q: { text: string; subject?: string }): st
   const sub = (q.subject || "").toLowerCase();
 
   // 1. Phân loại theo Môn học trước (Subject-first dispatch)
-  if (sub.includes("văn") || sub.includes("tiếng việt") || sub.includes("định tính")) {
+  if (sub.includes("văn") || sub.includes("tiếng việt") || sub.includes("định tính") || sub.includes("van-hoc") || sub.includes("van")) {
     if (text.includes("tu từ") || text.includes("hoán dụ") || text.includes("ẩn dụ") || text.includes("so sánh") || text.includes("nhân hóa")) {
       return "QUAL_RHETORIC_DEVICES";
     }

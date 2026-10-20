@@ -37,7 +37,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-1-.",
+          "correctAnswerId": "opt-1-b",
           "explanation": "Vị trí tương đối của 2 đường thẳng trong không gian.",
           "subject": "Toán học",
           "topic": "Tọa độ Oxyz",
@@ -153,7 +153,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-5-}",
+          "correctAnswerId": "opt-5-a",
           "explanation": "**Ta có:**\n$\\lim_{x \\to 1^+} f(x) = \\lim_{x \\to 1^+} \\frac{\\sqrt{3x+1}-2}{x^2-1} = \\lim_{x \\to 1^+} \\frac{3x-3}{(x-1)(x+1)(\\sqrt{3x+1}+2)} = \\lim_{x \\to 1^+} \\frac{3}{(x+1)(\\sqrt{3x+1}+2)} = \\frac{3}{8}$\n$\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^-} \\frac{a(x^2-2)}{x-3} = \\frac{a}{2}$\nSuy ra hàm số liên tục tại $x = 1 \\iff \\frac{a}{2} = \\frac{3}{8} \\Rightarrow a = \\frac{3}{4}.$",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -244,7 +244,7 @@
           "explanation": "Xét tam giác $ABC$ có $AB = 23,8; AC = 31,9; \\widehat{BAC} = 83,6^{\\circ}$.\\nÁp dụng định lý côsin ta có\\n$BC^{2} = AB^{2} + AC^{2} - 2AB.AC.\\cos\\widehat{BAC} = 23,8^{2} + 31,9^{2} - 2.23,8.31,9.\\cos 83,6^{\\circ} \\approx 1414,79$\\n$\\Rightarrow BC \\approx 37,61\\text{ km}$.\\nVậy hai chiếc tàu cách nhau một khoảng xấp xỉ $37,61\\text{ km}$.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
-          "imageUrl": "Images/fig_cau_0008_stem_0_21b94e.png"
+          "imageUrl": "/Images/fig_cau_0008_stem_0_21b94e.png"
         },
         {
           "id": "dinh-luong-04-q9",
@@ -385,7 +385,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-13-2",
+          "correctAnswerId": "opt-13-b",
           "explanation": "Hàm số $y = \\sqrt{1 - m^2 + 2m \\sin x}$ xác định\n$\\Leftrightarrow 1 - m^2 + 2m \\sin x \\ge 0, \\forall x \\in \\left[0; \\frac{\\pi}{2}\\right]$\n$\\Leftrightarrow 2m \\sin x \\ge m^2 - 1, \\forall x \\in \\left[0; \\frac{\\pi}{2}\\right]$ (*)\n- với $m > 0 \\Rightarrow (*) \\Leftrightarrow \\sin x \\ge \\frac{m^2 - 1}{2m}, \\forall x \\in \\left[0; \\frac{\\pi}{2}\\right]$\n\n$\\Leftrightarrow \\frac{m^2 - 1}{2m} \\le 0 \\Leftrightarrow m^2 - 1 \\le 0 \\Leftrightarrow 0 < m \\le 1$\n- Với $m < 0 \\Rightarrow (*) \\Leftrightarrow \\sin x \\le \\frac{m^2 - 1}{2m}, \\forall x \\in \\left[0; \\frac{\\pi}{2}\\right]$\n\n$\\Leftrightarrow \\frac{m^2 - 1}{2m} \\ge 1 \\Leftrightarrow \\frac{m^2 - 1 - 2m}{2m} \\ge 0 \\Leftrightarrow m^2 - 1 - 2m \\le 0 \\Leftrightarrow 1 - \\sqrt{2} \\le m < 0$\n- Với $m = 0 \\Rightarrow y = 1$ luôn xác định trên $\\mathbb{R}$\n\nVậy $1 - \\sqrt{2} \\le m \\le 1 \\Rightarrow m = 0, m = 1$ là 2 giá trị nguyên.",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -472,7 +472,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-16-.",
+          "correctAnswerId": "opt-16-a",
           "explanation": "Tập xác định: $D = \\mathbb{R} \\setminus \\{-3m\\}$.\nTa có $y' = \\frac{3m^2 - 2}{(x + 3m)^2}$\nHàm số đồng biến trên khoảng $(-\\infty; -6) \\Leftrightarrow \\left\\{\\begin{matrix} 3m^2 - 2 > 0 \\\\ -6 \\le -3m \\end{matrix}\\right. \\Leftrightarrow \\left\\{\\begin{matrix} \\left[\\begin{matrix} m > \\frac{\\sqrt{6}}{3} \\\\ m < -\\frac{\\sqrt{6}}{3} \\end{matrix}\\right. \\\\ m \\le 2 \\end{matrix}\\right. \\Leftrightarrow \\left",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -588,7 +588,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-20-.",
+          "correctAnswerId": "opt-20-d",
           "explanation": "Xét $I = \\int_{-1}^{0} f(3x+1)\\mathrm{d}x$\nĐặt $3x+1 = t \\Rightarrow \\mathrm{d}x = \\frac{1}{3}\\mathrm{d}t$\nVới $x=-1 \\Rightarrow t=-2$\n$x=0 \\Rightarrow t=1$\n$\\Rightarrow I = \\int_{-2}^{1} f(t)\\frac{1}{3}\\mathrm{d}t = \\frac{1}{3}\\int_{-2}^{1} f(x)\\mathrm{d}x = \\frac{1}{3}\\left[ \\int_{-2}^{0} f(x)\\mathrm{d}x + \\int_{0}^{1} f(x)\\mathrm{d}x \\right] = \\frac{1}{3}(S_A - S_B) = 3$.",
           "subject": "Toán học",
           "topic": "Hàm số",
@@ -617,7 +617,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-21-.",
+          "correctAnswerId": "opt-21-a",
           "explanation": "Gọi $u_n$ là giá của mét khoan thứ $n$ , trong đó $1 \\le n \\le 20$.\nTheo giả thiết, ta có $u_1 = 100.000$ và $u_{n+1} - u_n = 30.000$ với $1 \\le n \\le 19$ .\nTa có $(u_n)$ là cấp số cộng có số hạng đầu $u_1 = 100000$ và công sai $d = 30000$ .\nTổng số tiền gia đình thanh toán cho cơ sở khoan giếng chính là tổng các số hạng của cấp số cộng $d$ . Suy ra số tiền mà gia đình phải thanh toán cho cơ sở khoan giếng là\n$S_{20} = u_1 + u_2 + \\ldots + u_{20} = \\frac{20[2u_1 + (20-1)d]}{2} = 7700000 \\text{ (đồng)}$.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
@@ -820,7 +820,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-28-}",
+          "correctAnswerId": "opt-28-b",
           "explanation": "Mỗi cách lấy 3 đỉnh từ 30 đỉnh của đa giác là một tổ hợp chập 3 của 30 phần tử.\\nVậy số phần tử của không gian mẫu là $n(\\Omega) = C_{30}^3 = 4060$.\\nGọi $A$ là biến cố: \"3 đỉnh lấy được tạo thành một tam giác tù\".\\nGọi $(C)$ là đường tròn ngoại tiếp đa giác đều $(H)$ có các đỉnh $A_1, A_2, ..., A_{30}$.\\nTam giác tạo thành là tam giác tù khi có 3 đỉnh cùng thuộc nửa đường tròn.\\nTa có đoạn thẳng $A_1A_{16}$ chia đường tròn thành hai nửa. Tam giác tù có đỉnh là $A_1$ thì hai đỉnh còn lại nằm cùng một phía so với $A_1A_{16}$.\\nCó $C_{14}^2$ cách chọn 2 đỉnh còn lại trong một nửa đường tròn (trừ điểm $A_1, A_{16}$).\\nTa có 2 nửa đường tròn nên có $2.C_{14}^2$ cách chọn tam giác tù có đỉnh là $A_1$.\\nLàm tương tự với các đỉnh còn lại $A_2; A_3; ...; A_{30}$ tuy nhiên số tam giác bị tính hai lần.\\nVì vậy, số tam giác tù của đa giác đều là: $\\frac{30.2.C_{14}^2}{2} = 30.C_{14}^2 = 2730$.\\nHay số phần tử của biến cố là $n(A) = 2730$.\\nXác suất cần tìm là $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{2730}{4060} = \\frac{39}{58}$.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
@@ -947,7 +947,7 @@
           "explanation": "**Ta có:** $Ox \\perp Oy$ mà $A \\in Oy \\Rightarrow O$ là trung điểm $BC$ (do $ABC$ là tam giác đều).\nVì $N\\left(0; 2\\sqrt{3}; 1\\right) \\Rightarrow OA = 2\\sqrt{3}; NA = 1$\n\n**Ta có:** $OA = \\frac{BC\\sqrt{3}}{2} \\Leftrightarrow 2\\sqrt{3} = \\frac{BC\\sqrt{3}}{2} \\Leftrightarrow BC = 4 \\Rightarrow B(-2; 0; 0)$.\nVì $SA = 3NA = 3$ và $SA \\perp (Oxy)$ nên $S\\left(0; 2\\sqrt{3}; 3\\right)$.\nVậy $\\overrightarrow{SB} = \\left(-2; -2\\sqrt{3}; -3\\right) \\Rightarrow T = -2 - (-2) + 2.(-3) = -6$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": "Images/fig_cau_0035_stem_0_133247.png"
+          "imageUrl": "/Images/fig_cau_0035_stem_0_133247.png"
         },
         {
           "id": "dinh-luong-04-q36",
@@ -1055,7 +1055,7 @@
           "explanation": "Ta thấy một bàn cờ vua gồm $8 \\times 8$ ô vuông gồm có $9$ đoạn thẳng nằm dọc và $9$ đoạn thẳng nằm ngang. Một hình chữ nhật được tạo bởi $2$ đoạn thẳng nằm dọc và $2$ đoạn thẳng nằm ngang. Vậy số hình chữ nhật là $C_9^2 . C_9^2 = 1296$.\nSuy ra số phần tử của không gian mẫu là: $n (\\Omega) = 1296$.\nGọi $A$ là biến cố: “Hình được chọn là một hình vuông có cạnh lớn hơn $4$ đơn vị”.\n+, Trường hợp 1: $a = 5$, suy ra mỗi hình vuông tạo thành từ $2$ đoạn thẳng nằm dọc cách nhau $5$ đơn vị và $2$ đoạn thẳng nằm ngang cách nhau $5$ đơn vị, có: $4.4 = 16$ (hình vuông).\n+, Trường hợp 2: $a = 6$, suy ra mỗi hình vuông tạo thành từ $2$ đoạn thẳng nằm dọc cách nhau $6$ đơn vị và $2$ đoạn thẳng nằm ngang cách nhau $6$ đơn vị, có: $3.3 = 9$ (hình vuông).\n+, Trường hợp 3: $a = 7$, suy ra mỗi hình vuông tạo thành từ $2$ đoạn thẳng nằm dọc cách nhau $7$ đơn vị và $2$ đoạn thẳng nằm ngang cách nhau $7$ đơn vị, có: $2.2 = 4$ (hình vuông).\n+, Trường hợp 4: $a = 8$, suy ra mỗi hình vuông tạo thành từ $2$ đoạn thẳng nằm dọc cách nhau $8$ đơn vị và $2$ đoạn thẳng nằm ngang cách nhau $8$ đơn vị, có: $1.1 = 1$ (hình vuông).\nSuy ra $n\n- **(A)** = 16 + 9 + 4 + 1 = 30$.\n\nXác suất của biến cố $A$ là $P\n- **(A)** = \\frac{30}{1296} = \\frac{5}{216} = \\frac{a}{b}$. Suy ra: $a = 5, b = 216$.\n\nVậy $T = 3a + b = 3.5 + 216 = 231$.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
-          "imageUrl": "Images/fig_cau_0045_stem_0_b354ff.png"
+          "imageUrl": "/Images/fig_cau_0045_stem_0_b354ff.png"
         },
         {
           "id": "dinh-luong-04-q46",
@@ -1067,7 +1067,7 @@
           "explanation": "**Ta có:**\n- Diện tích của tam giác bỏ đi ở bước 1 là $\\frac{1}{4}$.\n- Tổng diện tích của 3 tam giác bỏ đi ở bước 2 là $3 \\cdot \\frac{1}{4^2}$.\n- Tổng diện tích của $3^2$ tam giác bỏ đi ở bước 3 là $3^2 \\cdot \\frac{1}{4^3}$.\n\n...........................................................................\n- Tổng diện tích của $3^{n-1}$ tam giác bỏ đi ở bước $n$ là $3^{n-1} \\cdot \\frac{1}{4^n}$.\n\nDo đó, tổng diện tích của các tam giác đã bỏ đi ở $n$ bước là $S_n = \\frac{1}{4} + 3 \\cdot \\frac{1}{4^2} + 3^2 \\cdot \\frac{1}{4^3} + \\dots + 3^{n-1} \\cdot \\frac{1}{4^n}$.\n\n$\\Rightarrow 3S_n = \\frac{3}{4} + \\left(\\frac{3}{4}\\right)^2 + \\left(\\frac{3}{4}\\right)^3 + \\dots + \\left(\\frac{3}{4}\\right)^n = \\frac{3}{4} \\cdot \\frac{1-\\left(\\frac{3}{4}\\right)^n}{1-\\frac{3}{4}} = 3\\left[1-\\left(\\frac{3}{4}\\right)^n\\right] \\Rightarrow S_n = 1 - \\left(\\frac{3}{4}\\right)^n$.\n\nTổng diện tích các tam giác bỏ đi là $S = \\lim S_n = \\lim \\left[1-\\left(\\frac{3}{4}\\right)^n\\right] = 1$.\nVậy tổng diện tích các tam giác đã bỏ đi bằng 1.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
-          "imageUrl": "Images/fig_cau_0046_stem_0_c96b79.png"
+          "imageUrl": "/Images/fig_cau_0046_stem_0_c96b79.png"
         },
         {
           "id": "dinh-luong-04-q47",

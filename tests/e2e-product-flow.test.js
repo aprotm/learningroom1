@@ -132,7 +132,8 @@ mockExam.sections.forEach((sec, sIdx) => {
       studentAnswers[q.id] = correctKey;
       currentCorrect++;
     } else {
-      const wrongChoice = correctKey === "opt-A" ? "opt-B" : "opt-A";
+      const cleanKey = (correctKey || "").replace(/^opt-(?:\d+-)?/i, "").toUpperCase();
+      const wrongChoice = cleanKey === "A" ? "opt-B" : "opt-A";
       studentAnswers[q.id] = wrongChoice;
       simulatedErrors.push({
         questionId: q.id,

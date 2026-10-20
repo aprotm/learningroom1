@@ -3,471 +3,476 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phiếu Báo Điểm HSA Độc Bản - HSARoom</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Phiếu Báo Điểm HSA (Bản Web Độc Quyền) - HSARoom</title>
+  
+  <!-- Inter & Playfair Display Google Fonts with Vietnamese Support -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f1f5f9;
-    }
-    .font-serif-hsa {
-      font-family: 'Merriweather', serif;
-    }
-    @keyframes stampDrop {
-      0% {
-        transform: scale(3.5) translateY(-80px) rotate(-30deg);
-        opacity: 0;
-      }
-      65% {
-        transform: scale(0.92) translateY(4px) rotate(-6deg);
-        opacity: 1;
-      }
-      82% {
-        transform: scale(1.06) translateY(-2px) rotate(-9deg);
-      }
-      100% {
-        transform: scale(1) translateY(0) rotate(-7deg);
-        opacity: 0.95;
-      }
-    }
-    .stamp-animated {
-      animation: stampDrop 0.55s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    }
-    @keyframes shockwave {
-      0% {
-        transform: scale(0.7);
-        opacity: 0.9;
-      }
-      100% {
-        transform: scale(2.2);
-        opacity: 0;
-      }
-    }
-    .shockwave-ring {
-      animation: shockwave 0.65s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: normal !important;
+      letter-spacing: normal !important;
     }
 
-    /* Print styling strictly for A4 Certificate */
+    .cert-root {
+      font-feature-settings: normal !important;
+      letter-spacing: normal !important;
+    }
+
     @media print {
-      body {
-        background: white !important;
-        padding: 0 !important;
+      body * {
+        visibility: hidden !important;
+      }
+      #hsaroom-exclusive-certificate, #hsaroom-exclusive-certificate * {
+        visibility: visible !important;
+      }
+      #hsaroom-exclusive-certificate {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
         margin: 0 !important;
+        padding: 16px !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .no-print {
         display: none !important;
       }
-      #certificate-wrapper {
-        box-shadow: none !important;
-        border: none !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 10px !important;
-        margin: 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+    }
+
+    @keyframes stampLand {
+      0% {
+        transform: scale(3.2) rotate(-28deg) translateY(-70px);
+        opacity: 0;
       }
+      100% {
+        transform: scale(1) rotate(-7deg) translateY(0);
+        opacity: 0.96;
+      }
+    }
+
+    .stamp-animated {
+      animation: stampLand 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
   </style>
 </head>
-<body class="min-h-screen text-slate-800 p-4 sm:p-8">
+<body class="bg-slate-100 min-h-screen py-8 px-4 sm:px-6 text-slate-800">
 
   <div class="max-w-4xl mx-auto space-y-6">
-
-    <!-- ACTION CONTROLS / TOOLBAR -->
-    <div class="no-print bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-3">
+    
+    <!-- Top Action Navigation Bar -->
+    <div class="no-print bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 max-w-[860px] mx-auto">
       <div class="flex items-center gap-3">
-        <a href="/" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-        </a>
+        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-[#08331e] border border-emerald-200/80 flex items-center justify-center font-serif font-black text-sm">
+          HSA
+        </span>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Độc Bản HSARoom
-            </span>
-            <span class="text-xs text-slate-400 font-medium">Phiếu Báo Điểm Thi Thử</span>
-          </div>
-          <h1 class="text-base sm:text-lg font-black text-slate-900 mt-0.5">
-            Chứng Nhận Kết Quả Thi Đánh Giá Năng Lực (Mock Score Report)
-          </h1>
+          <h4 class="text-sm font-bold text-slate-900 leading-tight">Phiếu Báo Điểm HSA (Bản Web Độc Quyền)</h4>
+          <p class="text-xs text-slate-500">Ghi nhận thành tích thi thử trên hệ thống khảo thí HSARoom</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
+      <div class="flex items-center gap-2">
         <button
-          id="btn-re-stamp"
+          type="button"
+          onclick="triggerStampAnimation()"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-red-50 text-red-700 hover:bg-red-100 transition-colors cursor-pointer border border-red-200"
-          title="Bấm để kích hoạt lại hiệu ứng đóng dấu 'bụp!'"
+          title="Kích hoạt lại hiệu ứng đóng dấu bụp"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
           <span>Đóng Dấu Lại (Bụp!)</span>
         </button>
 
         <button
-          onclick="toggleRandomScore()"
+          type="button"
+          onclick="copyPageLink()"
+          id="copyBtn"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-          </svg>
-          <span>Thử Điểm Khác</span>
+          <span id="copyText">Chia sẻ</span>
         </button>
 
         <button
+          type="button"
           onclick="window.print()"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm transition-all cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#08331e] text-white hover:bg-[#052214] shadow-sm transition-all cursor-pointer"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-          </svg>
-          <span>In / Xuất PDF</span>
+          <span>In / Tải PDF</span>
         </button>
       </div>
     </div>
 
-    <!-- CERTIFICATE A4 CANVAS -->
+    <!-- THE SOLEMN ACADEMIC CERTIFICATE -->
     <div 
-      id="certificate-wrapper"
-      class="bg-white border border-slate-300 shadow-2xl rounded-sm p-6 sm:p-10 relative overflow-hidden font-serif-hsa transition-all duration-300"
+      class="cert-root relative bg-white text-slate-900 border-2 border-[#09351e]/30 shadow-2xl rounded-sm print:shadow-none print:border-none print:m-0 w-full max-w-[860px] mx-auto overflow-hidden"
     >
-      <!-- Security inner frame lines -->
-      <div class="absolute inset-2 sm:inset-3 border-2 border-emerald-900/30 pointer-events-none rounded-xs"></div>
-      <div class="absolute inset-3 sm:inset-4 border border-dashed border-emerald-800/20 pointer-events-none"></div>
+      <div 
+        id="hsaroom-exclusive-certificate" 
+        class="p-6 sm:p-10 relative bg-[#fffefc]"
+      >
+        <!-- Classical Double Frame Certificate Border with Ornate Corners -->
+        <div class="absolute inset-2 sm:inset-3 border-2 border-[#09351e]/50 pointer-events-none rounded-xs"></div>
+        <div class="absolute inset-3 sm:inset-4 border border-[#b89758]/60 pointer-events-none"></div>
 
-      <!-- 1. TOP HEADER BANNER (ĐỘC BẢN HSAROOM) -->
-      <div class="bg-[#0f5132] text-white px-4 py-3 sm:py-3.5 rounded-xs flex items-center justify-between shadow-xs mb-6 sm:mb-8">
-        <div class="text-left font-serif-hsa">
-          <h2 class="text-xs sm:text-sm font-bold tracking-wider uppercase leading-tight">
-            HỆ THỐNG LUYỆN THI CHUẨN HÓA HSAROOM
-          </h2>
-          <h3 class="text-[11px] sm:text-xs font-semibold tracking-wide uppercase text-emerald-100 mt-0.5">
-            BAN KHẢO THÍ & ĐÁNH GIÁ NĂNG LỰC HỌC SINH
-          </h3>
+        <!-- Ornate Corner Accents -->
+        <div class="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#b89758] pointer-events-none"></div>
+        <div class="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-[#b89758] pointer-events-none"></div>
+        <div class="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-[#b89758] pointer-events-none"></div>
+        <div class="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[#b89758] pointer-events-none"></div>
+
+        <!-- Subtle Background Guilloche Watermark -->
+        <div class="absolute inset-0 pointer-events-none opacity-[0.03] flex items-center justify-center overflow-hidden" aria-hidden="true">
+          <svg viewBox="0 0 600 600" class="w-[500px] h-[500px] text-emerald-950 fill-current">
+            <circle cx="300" cy="300" r="280" stroke="currentColor" stroke-width="4" fill="none" />
+            <circle cx="300" cy="300" r="240" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" fill="none" />
+            <circle cx="300" cy="300" r="200" stroke="currentColor" stroke-width="3" fill="none" />
+            <path d="M300 120 L330 240 L450 240 L355 315 L390 435 L300 360 L210 435 L245 315 L150 240 L270 240 Z" />
+          </svg>
         </div>
 
-        <!-- HSARoom Exclusive Brand Badge -->
-        <div class="bg-white px-2.5 sm:px-3 py-1 rounded-sm shadow-xs flex items-center gap-1.5 shrink-0">
-          <span class="font-sans font-black text-sm sm:text-base tracking-tight text-[#0f5132]">
-            HSAROOM
-          </span>
-        </div>
-      </div>
-
-      <!-- 2. CERTIFICATE TITLE (BILINGUAL) -->
-      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6 sm:mb-8 pb-4 border-b border-slate-200">
-        <div class="text-left">
-          <h1 class="text-base sm:text-xl font-bold text-[#0f5132] tracking-wide uppercase leading-snug">
-            CHỨNG NHẬN KẾT QUẢ THI THỬ
-          </h1>
-          <h2 class="text-sm sm:text-base font-bold text-slate-800 tracking-wide uppercase leading-tight mt-0.5">
-            BÀI THI ĐÁNH GIÁ NĂNG LỰC HSA
-          </h2>
-          <h3 class="text-xs sm:text-sm font-semibold text-slate-700 tracking-wider uppercase leading-tight mt-0.5">
-            HỌC SINH TRUNG HỌC PHỔ THÔNG
-          </h3>
-        </div>
-
-        <div class="text-left sm:text-right">
-          <div class="text-base sm:text-xl font-bold text-[#0f5132] tracking-wider uppercase">
-            MOCK SCORE REPORT
-          </div>
-          <div class="text-xs sm:text-sm italic font-normal text-slate-600 mt-0.5">
-            Highschool Student Assessment Practice
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. CANDIDATE ESSENTIAL PROFILE (TÊN, NĂM SINH, ĐIỂM, LIVE TIME) -->
-      <div class="flex flex-col-reverse sm:flex-row items-center sm:items-start justify-between gap-6 mb-8">
-        
-        <!-- Left details: Only essential fields -->
-        <div class="flex-1 w-full space-y-2 text-xs sm:text-[13px] font-sans text-slate-800">
-          
-          <div class="grid grid-cols-12 items-baseline py-0.5">
-            <span class="col-span-5 text-slate-600 font-medium">Người dự thi <span class="font-serif-hsa italic text-slate-400 font-normal">- Full Name:</span></span>
-            <span class="col-span-7 font-bold uppercase tracking-wide text-slate-950 flex items-center gap-2">
-              <span id="txt-candidate-name" contenteditable="true" class="outline-none hover:bg-blue-50 px-1 py-0.5 rounded cursor-text" title="Bấm để chỉnh sửa tên trực tiếp">
-                NGÔ VIỆT ANH
-              </span>
-              <span class="no-print text-[10px] text-slate-400 font-normal italic">(bấm để sửa)</span>
-            </span>
-          </div>
-
-          <div class="grid grid-cols-12 items-baseline py-0.5">
-            <span class="col-span-5 text-slate-600 font-medium">Năm sinh <span class="font-serif-hsa italic text-slate-400 font-normal">- Birth Year:</span></span>
-            <span class="col-span-7 font-semibold text-slate-900">2008</span>
-          </div>
-
-          <!-- Live time display -->
-          <div class="grid grid-cols-12 items-baseline py-0.5">
-            <span class="col-span-5 text-slate-600 font-medium">Thời gian nộp bài <span class="font-serif-hsa italic text-slate-400 font-normal">- Completed:</span></span>
-            <span class="col-span-7 font-semibold text-slate-900 flex items-center gap-2" id="txt-live-datetime">
-              <!-- Rendered via JS live -->
-            </span>
-          </div>
-
-          <div class="grid grid-cols-12 items-baseline py-0.5">
-            <span class="col-span-5 text-slate-600 font-medium">Số báo danh <span class="font-serif-hsa italic text-slate-400 font-normal">- Candidate No:</span></span>
-            <span class="col-span-7 font-black font-mono text-base text-blue-900 tracking-wider">HSA-10322</span>
-          </div>
-
-          <div class="grid grid-cols-12 items-baseline py-0.5">
-            <span class="col-span-5 text-slate-600 font-medium">Đề thi <span class="font-serif-hsa italic text-slate-400 font-normal">- Exam:</span></span>
-            <span class="col-span-7 font-semibold text-slate-800" id="txt-exam-title">
-              Đề Khảo Thí Chuẩn Hóa HSA ĐHQGHN #01
-            </span>
-          </div>
-        </div>
-
-        <!-- Student Profile Frame -->
-        <div class="shrink-0 relative">
-          <div class="w-24 sm:w-28 h-32 sm:h-36 bg-slate-900 border-2 border-slate-300 shadow-sm rounded-xs flex flex-col items-center justify-end overflow-hidden relative pb-2">
-            <!-- Student Avatar Silhouette -->
-            <svg class="w-14 h-14 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
-              <path fill-rule="evenodd" d="M12 2a5 5 0 100 10 5 5 0 000-10zm-7 18a7 7 0 0114 0H5z" clip-rule="evenodd" />
-            </svg>
-            <span class="text-[10px] text-white font-sans font-semibold tracking-wider uppercase mt-1">Học Viên</span>
-
-            <!-- Platform Verified Pill -->
-            <div class="absolute top-2 right-2 bg-emerald-600 text-white p-1 rounded-full shadow-xs">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        <!-- 1. TOP INSTITUTIONAL HEADER (SOLEMN NATIONAL ACADEMIC BANNER) -->
+        <div class="bg-[#08331e] text-white px-6 py-4 rounded-xs flex items-center justify-between shadow-xs mb-6 sm:mb-8 border-b-2 border-[#b89758]/50">
+          <div class="text-left flex items-center gap-4">
+            
+            <!-- Custom SVG Official Academic Crest (Replacing generic Lucide GraduationCap) -->
+            <div class="w-12 h-12 rounded-full bg-white/5 border border-[#b89758]/70 flex items-center justify-center shrink-0 shadow-inner">
+              <svg viewBox="0 0 100 100" class="w-9 h-9" fill="none">
+                <circle cx="50" cy="50" r="46" stroke="#b89758" stroke-width="1.5" />
+                <circle cx="50" cy="50" r="42" stroke="#b89758" stroke-width="0.8" stroke-dasharray="2 2" />
+                <path d="M26 68 C 22 55, 25 38, 38 28 C 36 38, 38 52, 48 62" stroke="#f5d77f" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M74 68 C 78 55, 75 38, 62 28 C 64 38, 62 52, 52 62" stroke="#f5d77f" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M34 54 C 42 50, 48 52, 50 56 C 52 52, 58 50, 66 54 L 66 40 C 58 37, 52 39, 50 43 C 48 39, 42 37, 34 40 Z" fill="#b89758" fill-opacity="0.3" stroke="#f5d77f" stroke-width="1.2" />
+                <line x1="50" y1="43" x2="50" y2="56" stroke="#f5d77f" stroke-width="1.2" />
+                <polygon points="50,22 52,27 57,27 53,30 55,35 50,32 45,35 47,30 43,27 48,27" fill="#f5d77f" />
               </svg>
             </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- 4. THE 4 COLORED SCORE BLOCKS -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 my-6 sm:my-8 text-center">
-        
-        <!-- BLOCK 1: TỔNG ĐIỂM (CRIMSON RED) -->
-        <div class="bg-[#a30000] text-white p-3 sm:p-4 rounded-xs shadow-xs flex flex-col justify-between">
-          <div>
-            <div class="font-serif-hsa text-xs sm:text-sm font-bold tracking-wide">Tổng điểm</div>
-            <div class="font-serif-hsa italic text-[11px] sm:text-xs text-red-100 font-light">Total score</div>
-          </div>
-          <div class="my-2 sm:my-3">
-            <span id="score-total" class="font-sans font-black text-2xl sm:text-4xl tracking-tight leading-none">
-              107
-            </span>
-            <span class="font-sans text-xs sm:text-sm font-bold text-red-200 ml-1">/ 150</span>
-          </div>
-          <div class="text-[10px] sm:text-[11px] font-sans font-semibold text-red-100 border-t border-red-700/60 pt-1">
-            Thang điểm 150
-          </div>
-        </div>
-
-        <!-- BLOCK 2: PHẦN 1 - TOÁN HỌC (FOREST GREEN) -->
-        <div class="bg-[#0f5132] text-white p-3 sm:p-4 rounded-xs shadow-xs flex flex-col justify-between">
-          <div>
-            <div class="font-serif-hsa text-xs sm:text-sm font-bold tracking-wide">Phần 1 — Section 1</div>
-            <div class="font-serif-hsa text-[11px] sm:text-xs text-emerald-100 leading-tight mt-0.5 font-medium">Toán học và Xử lý số liệu</div>
-            <div class="font-serif-hsa italic text-[10px] text-emerald-200">Math & Data Analysis</div>
-          </div>
-          <div class="my-2 sm:my-3">
-            <span id="score-p1" class="font-sans font-black text-2xl sm:text-3xl tracking-tight leading-none">
-              41
-            </span>
-            <span class="font-sans text-xs sm:text-sm font-bold text-emerald-200 ml-1">/ 50</span>
-          </div>
-          <div class="text-[10px] sm:text-[11px] font-sans font-semibold text-emerald-100 border-t border-emerald-700/60 pt-1">
-            Bắt buộc - Compulsory
-          </div>
-        </div>
-
-        <!-- BLOCK 3: PHẦN 2 - VĂN HỌC (FOREST GREEN) -->
-        <div class="bg-[#0f5132] text-white p-3 sm:p-4 rounded-xs shadow-xs flex flex-col justify-between">
-          <div>
-            <div class="font-serif-hsa text-xs sm:text-sm font-bold tracking-wide">Phần 2 — Section 2</div>
-            <div class="font-serif-hsa text-[11px] sm:text-xs text-emerald-100 leading-tight mt-0.5 font-medium">Ngôn ngữ và Văn học</div>
-            <div class="font-serif-hsa italic text-[10px] text-emerald-200">Linguistics & Literature</div>
-          </div>
-          <div class="my-2 sm:my-3">
-            <span id="score-p2" class="font-sans font-black text-2xl sm:text-3xl tracking-tight leading-none">
-              36
-            </span>
-            <span class="font-sans text-xs sm:text-sm font-bold text-emerald-200 ml-1">/ 50</span>
-          </div>
-          <div class="text-[10px] sm:text-[11px] font-sans font-semibold text-emerald-100 border-t border-emerald-700/60 pt-1">
-            Bắt buộc - Compulsory
-          </div>
-        </div>
-
-        <!-- BLOCK 4: PHẦN 3 - TỰ CHỌN (SLATE/GRAY) -->
-        <div class="bg-[#475569] text-white p-3 sm:p-4 rounded-xs shadow-xs flex flex-col justify-between">
-          <div>
-            <div class="font-serif-hsa text-xs sm:text-sm font-bold tracking-wide">Phần 3 — Section 3</div>
-            <div class="font-serif-hsa text-[11px] sm:text-xs text-slate-100 leading-tight mt-0.5 font-medium">Khoa học hoặc Tiếng Anh</div>
-            <div class="font-serif-hsa italic text-[10px] text-slate-200">Science or English</div>
-          </div>
-          <div class="my-2 sm:my-3">
-            <span id="score-p3" class="font-sans font-black text-2xl sm:text-3xl tracking-tight leading-none">
-              30
-            </span>
-            <span class="font-sans text-xs sm:text-sm font-bold text-slate-200 ml-1">/ 50</span>
-          </div>
-          <div class="text-[10px] sm:text-[11px] font-sans font-semibold text-slate-100 border-t border-slate-600/60 pt-1">
-            Tự chọn* - Elective*
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. VERIFICATION QR, SIGNATURE & BỤP RUBBER STAMP -->
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-end mt-8 pt-4 border-t border-slate-200">
-        
-        <!-- Left: QR Code Verification -->
-        <div class="sm:col-span-5 flex items-start gap-3 text-slate-700">
-          <div class="w-16 h-16 bg-white p-1 border border-slate-300 rounded-xs shadow-2xs shrink-0 flex items-center justify-center">
-            <svg viewBox="0 0 29 29" class="w-full h-full text-slate-900 fill-current">
-              <path d="M0 0h7v7H0zM2 2h3v3H2zM22 0h7v7h-7zM24 2h3v3h-3zM0 22h7v7H0zM2 24h3v3H2z" />
-              <path d="M10 2h1v1h-1zM13 2h3v1h-3zM18 2h2v1h-2zM9 5h2v1H9zM13 5h1v1h-1zM16 5h2v1h-2zM10 8h2v2h-2zM14 9h3v1h-3zM2 10h1v2H2zM5 11h2v1H5zM8 12h2v2H8zM12 12h1v1h-1zM18 12h3v2h-3zM24 12h2v1h-2zM15 14h2v2h-2zM0 16h2v1H0zM4 16h3v1H4zM10 16h3v1h-3zM22 16h2v2h-2zM2 19h2v1H2zM8 19h1v2H8zM12 19h2v1h-2zM18 19h2v2h-2zM10 22h1v2h-1zM14 22h3v1h-3zM22 22h1v1h-1zM25 22h2v1h-2zM12 25h1v2h-1zM15 25h2v1h-2zM23 25h3v2h-3z" />
-            </svg>
-          </div>
-          
-          <div class="text-[10px] sm:text-[11px] leading-tight space-y-1 font-sans">
-            <p class="font-semibold text-slate-900">
-              Xác thực điện tử: <span class="font-normal text-slate-600">Bài làm được lưu trữ an toàn trên hệ thống HSARoom.</span>
-            </p>
-            <p class="text-emerald-700 font-mono text-[10px]">
-              https://hsaroom.edu.vn/verify
-            </p>
-            <p class="text-slate-500 italic font-serif-hsa">
-              Hệ thống Khảo thí Độc bản HSARoom
-            </p>
-          </div>
-        </div>
-
-        <!-- Right: Signature & Stamp -->
-        <div class="sm:col-span-7 text-center sm:text-right relative">
-          <div class="font-serif-hsa italic text-xs sm:text-[13px] text-slate-700" id="txt-live-sign-date">
-            <!-- Rendered via JS live -->
-          </div>
-          
-          <div class="font-serif-hsa font-bold text-xs sm:text-sm text-slate-900 uppercase tracking-wider mt-1">
-            HỘI ĐỒNG CHUYÊN MÔN KHẢO THÍ
-          </div>
-          <div class="font-serif-hsa italic text-[11px] text-slate-600 uppercase tracking-wide">
-            HSAROOM ACADEMIC ASSESSMENT BOARD
-          </div>
-
-          <!-- Rubber Stamp Landing Zone -->
-          <div class="h-20 sm:h-24 relative flex items-center justify-center sm:justify-end my-1">
-            
-            <!-- Shockwave ring -->
-            <div id="stamp-shockwave" class="hidden absolute right-6 sm:right-14 top-1/2 -translate-y-1/2 w-32 h-20 rounded-xl border-2 border-red-500 pointer-events-none shockwave-ring"></div>
-
-            <!-- The Rubber Stamp -->
-            <div 
-              id="rubber-stamp" 
-              class="stamp-animated relative cursor-pointer select-none inline-block"
-              onclick="triggerStampAnimation()"
-              title="Bấm để đóng dấu 'bụp' lại"
-            >
-              <div class="border-[3px] border-red-600 rounded-lg px-4 py-2 bg-red-500/5 backdrop-blur-2xs shadow-xs text-center">
-                <div class="text-[9px] font-sans font-black tracking-widest text-red-600 uppercase border-b border-red-600/60 pb-0.5">
-                  ★ HSAROOM ASSESSMENT ★
-                </div>
-                <div class="my-0.5">
-                  <span class="font-serif-hsa italic font-black text-xl sm:text-2xl text-red-600 tracking-wider inline-block">
-                    ĐÃ XÁC THỰC
-                  </span>
-                </div>
-                <div class="text-[8px] font-sans font-bold text-red-600 uppercase tracking-tight">
-                  KẾT QUẢ THI THỬ HSA
-                </div>
-              </div>
-              <div class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-red-600/30"></div>
-              <div class="absolute -bottom-1 -left-1 w-1.5 h-1.5 rounded-full bg-red-600/40"></div>
+            <div>
+              <h2 class="text-xs sm:text-sm font-bold tracking-normal uppercase leading-tight text-white font-serif">
+                HỆ THỐNG KHẢO THÍ CHUẨN HÓA HSAROOM
+              </h2>
+              <h3 class="text-[11px] sm:text-xs font-semibold tracking-normal text-emerald-100 flex items-center gap-1.5 mt-0.5">
+                <span>HỘI ĐỒNG ĐÁNH GIÁ NĂNG LỰC HỌC SINH TRUNG HỌC PHỔ THÔNG</span>
+              </h3>
+              <p class="text-[9.5px] italic text-[#f5d77f]/80 tracking-normal mt-0.5 font-serif">
+                National Standardized Assessment & Aptitude Testing System
+              </p>
             </div>
           </div>
 
-          <div class="font-serif-hsa font-bold text-xs sm:text-sm text-slate-900 mt-0.5">
-            BAN CHUYÊN MÔN KHẢO THÍ HSAROOM
-          </div>
-          <div class="font-serif-hsa text-[11px] text-slate-600 uppercase font-semibold">
-            ACADEMIC COMMITTEE
+          <!-- Safe Brand Practice Badge (Zero VNU trademark infringement) -->
+          <div class="bg-[#052214] px-3.5 py-1.5 rounded-xs border border-[#b89758]/50 shadow-xs text-right shrink-0">
+            <span class="block font-black text-xs text-[#f5d77f] tracking-tight uppercase leading-none">
+              HSAROOM
+            </span>
+            <span class="block text-[8px] font-bold text-emerald-200 tracking-normal uppercase mt-0.5">
+              BẢN THI THỬ
+            </span>
           </div>
         </div>
-      </div>
 
-      <!-- 6. BOTTOM INSTITUTIONAL FOOTER -->
-      <div class="mt-8 pt-4 border-t border-slate-200 text-slate-600 text-[10px] sm:text-[11px] font-sans leading-relaxed">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-          <div>
-            <p class="font-semibold text-slate-800">
-              Nền tảng Luyện thi & Khảo thí Đánh giá Năng lực HSA Master (HSARoom.edu.vn)
+        <!-- 2. CERTIFICATE TITLE -->
+        <div class="text-center mb-6 sm:mb-8 pb-5 border-b border-slate-200/90 relative">
+          <div class="inline-block">
+            <span class="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-[#b89758] block mb-1">
+              BẢN GHI NHẬN KẾT QUẢ KHẢO THÍ • OFFICIAL MOCK REPORT
+            </span>
+            <h1 class="text-lg sm:text-2xl font-black text-[#08331e] tracking-normal uppercase leading-snug font-serif">
+              CHỨNG NHẬN KẾT QUẢ THI THỬ HSA
+            </h1>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-700 tracking-normal uppercase mt-0.5">
+              BÀI THI ĐÁNH GIÁ NĂNG LỰC HỌC SINH TRUNG HỌC PHỔ THÔNG
+            </h2>
+            <p class="text-[11px] sm:text-xs italic font-normal text-slate-500 mt-1">
+              High School Student Assessment Standardized Practice Examination
             </p>
+          </div>
+
+          <!-- Center Ornament -->
+          <div class="flex items-center justify-center gap-2 mt-3 text-[#b89758]/70">
+            <span class="h-[1px] w-20 bg-[#b89758]/40"></span>
+            <span class="text-xs">◆</span>
+            <span class="h-[1px] w-20 bg-[#b89758]/40"></span>
+          </div>
+        </div>
+
+        <!-- 3. CANDIDATE ROSTER CARD -->
+        <div class="bg-[#fbfbf9] border border-slate-200 rounded-xl p-4 sm:p-5 mb-6 sm:mb-8 flex flex-col-reverse sm:flex-row items-center sm:items-start justify-between gap-5">
+          
+          <div class="flex-1 w-full space-y-2.5 text-xs sm:text-[13px] text-slate-800">
+            <div class="grid grid-cols-12 items-baseline py-0.5 border-b border-slate-200/70 pb-1.5">
+              <span class="col-span-5 text-slate-600 font-medium">Người dự thi <span class="italic text-slate-400 font-normal">- Full Name:</span></span>
+              <div class="col-span-7 font-bold uppercase tracking-normal text-slate-950 flex items-center gap-2">
+                <span id="candidateName">NGÔ VIỆT ANH</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 items-baseline py-0.5 border-b border-slate-200/70 pb-1.5">
+              <span class="col-span-5 text-slate-600 font-medium">Số báo danh <span class="italic text-slate-400 font-normal">- Candidate No:</span></span>
+              <span class="col-span-7 font-mono font-bold text-sm text-[#08331e] tracking-wider">HSA-41648</span>
+            </div>
+
+            <div class="grid grid-cols-12 items-baseline py-0.5 border-b border-slate-200/70 pb-1.5">
+              <span class="col-span-5 text-slate-600 font-medium">Năm sinh <span class="italic text-slate-400 font-normal">- Birth Year:</span></span>
+              <span class="col-span-7 font-semibold text-slate-900">2008</span>
+            </div>
+
+            <div class="grid grid-cols-12 items-baseline py-0.5 border-b border-slate-200/70 pb-1.5">
+              <span class="col-span-5 text-slate-600 font-medium">Thời gian nộp bài <span class="italic text-slate-400 font-normal">- Completed:</span></span>
+              <span class="col-span-7 font-semibold text-slate-900 flex items-center gap-2">
+                <span>19-10-2026</span>
+                <span class="text-slate-500 font-normal">• 20:53</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-12 items-baseline py-0.5">
+              <span class="col-span-5 text-slate-600 font-medium">Đề thi <span class="italic text-slate-400 font-normal">- Exam:</span></span>
+              <span class="col-span-7 font-medium text-slate-800 line-clamp-1" title="Đề Luyện Tư Duy Định Lượng — Batch 01 (BEMPK0003 - Chuẩn Cấu Trúc HSA ĐHQGHN)">
+                Đề Luyện Tư Duy Định Lượng — Batch 01 (BEMPK0003 - Chuẩn Cấu Trúc HSA ĐHQGHN)
+              </span>
+            </div>
+          </div>
+
+          <!-- Student Profile / Photo Box (Solemn 3x4 Examination Mount with Dry Seal) -->
+          <div class="shrink-0 relative">
+            <div class="w-24 sm:w-28 h-32 sm:h-36 bg-[#f4f2ec] border-2 border-slate-300 rounded-sm shadow-2xs flex flex-col items-center justify-between p-2 relative overflow-hidden group">
+              <div class="w-full h-full flex flex-col items-center justify-center relative">
+                <!-- Subtle Guilloche background -->
+                <div class="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#08331e_1px,transparent_1px)] [background-size:8px_8px]"></div>
+
+                <!-- Dignified Classical Silhouette -->
+                <svg viewBox="0 0 60 70" class="w-14 h-16 text-slate-400 fill-current opacity-85" aria-hidden="true">
+                  <circle cx="30" cy="22" r="13" />
+                  <path d="M10 65 C 10 46, 20 40, 30 40 C 40 40, 50 46, 50 65 Z" />
+                  <polygon points="30,42 26,52 34,52" fill="#f4f2ec" />
+                </svg>
+                
+                <span class="text-[8.5px] text-slate-500 font-bold uppercase tracking-wider mt-1 relative z-10">
+                  ẢNH THẺ 3x4
+                </span>
+              </div>
+
+              <!-- Official Electronic Embossed Dry Seal -->
+              <div class="absolute -bottom-3 -right-3 w-16 h-16 rounded-full border border-red-600/40 pointer-events-none select-none flex items-center justify-center rotate-[-15deg] opacity-75">
+                <div class="w-14 h-14 rounded-full border border-dashed border-red-600/50 flex flex-col items-center justify-center p-0.5 text-center">
+                  <span class="text-[5.5px] font-black tracking-tight text-red-700 uppercase leading-none">
+                    HỘI ĐỒNG KHẢO THÍ
+                  </span>
+                  <span class="text-[7px] text-red-600 font-black my-0.5">★</span>
+                  <span class="text-[5.5px] font-bold tracking-tight text-red-700 uppercase leading-none">
+                    ĐÃ ĐỐI CHIẾU
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. REFINED 4 SCORE CARDS -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 my-6 sm:my-8 text-center">
+          
+          <!-- CARD 1: TỔNG ĐIỂM -->
+          <div class="bg-[#f5f9f6] border-2 border-[#08331e]/50 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#08331e]"></div>
+            <div>
+              <div class="text-xs sm:text-sm font-bold tracking-normal text-[#08331e] uppercase font-serif">Tổng điểm bài thi</div>
+              <div class="italic text-[11px] text-emerald-900 font-medium">Total Scaled Score</div>
+            </div>
+            <div class="my-2 sm:my-3">
+              <span class="font-sans font-black text-3xl sm:text-4xl text-[#08331e] tracking-tight leading-none">0</span>
+              <span class="font-sans text-xs sm:text-sm font-bold text-emerald-800 ml-1">/ 150</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-semibold text-[#08331e] border-t border-emerald-300/70 pt-1.5">
+              Thang điểm 150
+            </div>
+          </div>
+
+          <!-- CARD 2: PHẦN 1 -->
+          <div class="bg-white border-2 border-slate-200 border-t-4 border-t-blue-700 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="text-xs sm:text-sm font-bold tracking-normal text-slate-900">Phần 1 — Section 1</div>
+              <div class="text-[11px] sm:text-xs text-blue-950 font-semibold leading-tight mt-0.5">Toán học & Xử lý số liệu</div>
+              <div class="italic text-[10px] text-slate-500">Quantitative Reasoning</div>
+            </div>
+            <div class="my-2 sm:my-3">
+              <span class="font-sans font-black text-2xl sm:text-3xl text-slate-900 tracking-tight leading-none">0</span>
+              <span class="font-sans text-xs sm:text-sm font-bold text-slate-400 ml-1">/ 50</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-semibold text-blue-800 border-t border-slate-100 pt-1.5">
+              Bắt buộc • Compulsory
+            </div>
+          </div>
+
+          <!-- CARD 3: PHẦN 2 -->
+          <div class="bg-white border-2 border-slate-200 border-t-4 border-t-indigo-700 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="text-xs sm:text-sm font-bold tracking-normal text-slate-900">Phần 2 — Section 2</div>
+              <div class="text-[11px] sm:text-xs text-indigo-950 font-semibold leading-tight mt-0.5">Ngôn ngữ — Văn học</div>
+              <div class="italic text-[10px] text-slate-500">Qualitative Reasoning</div>
+            </div>
+            <div class="my-2 sm:my-3">
+              <span class="font-sans font-black text-2xl sm:text-3xl text-slate-900 tracking-tight leading-none">0</span>
+              <span class="font-sans text-xs sm:text-sm font-bold text-slate-400 ml-1">/ 50</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-semibold text-indigo-800 border-t border-slate-100 pt-1.5">
+              Bắt buộc • Compulsory
+            </div>
+          </div>
+
+          <!-- CARD 4: PHẦN 3 -->
+          <div class="bg-white border-2 border-slate-200 border-t-4 border-t-amber-600 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="text-xs sm:text-sm font-bold tracking-normal text-slate-900">Phần 3 — Section 3</div>
+              <div class="text-[11px] sm:text-xs text-amber-950 font-semibold leading-tight mt-0.5">Khoa học / Tiếng Anh</div>
+              <div class="italic text-[10px] text-slate-500">Elective Domain</div>
+            </div>
+            <div class="my-2 sm:my-3">
+              <span class="font-sans font-black text-2xl sm:text-3xl text-slate-900 tracking-tight leading-none">0</span>
+              <span class="font-sans text-xs sm:text-sm font-bold text-slate-400 ml-1">/ 50</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-semibold text-amber-800 border-t border-slate-100 pt-1.5">
+              Tự chọn • Elective*
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. CEREMONIAL RATIFICATION FOOTER (IMAGE 1 QR CODE REMOVED, SOLEMN ADMINISTRATIVE SEAL) -->
+        <div class="mt-10 pt-6 border-t-2 border-slate-200 flex flex-col sm:flex-row items-end justify-between gap-6">
+          
+          <!-- Left: Security Checksum & Reference Code -->
+          <div class="w-full sm:w-auto text-left space-y-1.5 text-[10px] sm:text-[11px] text-slate-500">
+            <div class="font-mono text-slate-700 font-semibold flex items-center gap-2">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span>MÃ BẢN GHI: HSA-41648-2026</span>
+            </div>
             <p class="text-slate-500">
-              Dành riêng cho học sinh ôn luyện kỳ thi Đánh giá Năng lực HSA
+              Hệ thống Khảo thí Độc bản HSARoom
+            </p>
+            <p class="font-mono text-[9.5px] text-slate-400">
+              Tra cứu trực tuyến: hsaroom.edu.vn/verify
             </p>
           </div>
-          <div class="text-left sm:text-right text-slate-500 font-mono text-[10px]">
-            <p>Hệ thống Khảo thí Trực tuyến</p>
-            <p>support@hsaroom.edu.vn</p>
+
+          <!-- Right: Institutional Date, Committee Title, Hand Signature & Official Red Stamp -->
+          <div class="w-full sm:w-72 text-center sm:text-right relative">
+            
+            <!-- Exact requested date format (NO "Hà Nội,") -->
+            <div class="italic text-xs sm:text-[13px] text-slate-800 font-medium font-serif">
+              Ngày 19 tháng 10 năm 2026
+            </div>
+            
+            <div class="font-bold text-xs sm:text-sm text-slate-900 uppercase tracking-normal mt-1 font-serif">
+              TM. HỘI ĐỒNG KHẢO THÍ ĐGNL HSA
+            </div>
+            <div class="italic text-[10.5px] text-slate-600 uppercase tracking-normal">
+              TRƯỞNG BAN CHUYÊN MÔN KHẢO THÍ
+            </div>
+
+            <!-- STAMP & SIGNATURE LANDING ZONE -->
+            <div class="min-h-[110px] relative flex items-center justify-center sm:justify-end my-1">
+              
+              <!-- Digital Signature Vector Art -->
+              <div class="absolute right-8 sm:right-20 top-4 text-blue-950/70 pointer-events-none select-none">
+                <svg width="150" height="55" viewBox="0 0 150 55" fill="none">
+                  <path 
+                    d="M10 38 C 25 15, 35 10, 48 30 C 58 45, 62 25, 75 18 C 90 10, 95 35, 110 22 C 122 12, 130 28, 142 20" 
+                    stroke="currentColor" 
+                    stroke-width="2.2" 
+                    stroke-linecap="round" 
+                    stroke-linejoin="round" 
+                  />
+                  <path 
+                    d="M30 46 C 45 42, 85 40, 135 36" 
+                    stroke="currentColor" 
+                    stroke-width="1.5" 
+                    stroke-linecap="round" 
+                  />
+                </svg>
+                <span class="block text-[10px] font-serif italic text-blue-950/80 text-center -mt-2">
+                  Ban Chuyên Môn Khảo Thí
+                </span>
+              </div>
+
+              <!-- ANIMATED RED RUBBER STAMP "BỤP!" -->
+              <div id="rubberStamp" class="relative cursor-pointer select-none z-10 mr-1 sm:mr-3 stamp-animated" onclick="triggerStampAnimation()">
+                <div class="border-[2.5px] border-red-600 rounded-lg px-3.5 py-1.5 bg-red-500/5 backdrop-blur-2xs shadow-xs text-center border-double">
+                  <div class="text-[8px] font-sans font-black tracking-normal text-red-600 uppercase border-b border-red-600/50 pb-0.5">
+                    ★ HSAROOM ASSESSMENT ★
+                  </div>
+                  <div class="my-0.5">
+                    <span class="font-serif italic font-black text-lg sm:text-xl text-red-600 tracking-normal inline-block">
+                      ĐÃ XÁC THỰC
+                    </span>
+                  </div>
+                  <div class="text-[7.5px] font-sans font-bold text-red-600 uppercase tracking-normal">
+                    KẾT QUẢ THI THỬ HSA
+                  </div>
+                </div>
+                <div class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-red-600/30"></div>
+                <div class="absolute -bottom-1 -left-1 w-1.5 h-1.5 rounded-full bg-red-600/40"></div>
+              </div>
+            </div>
+
+            <div class="font-bold text-xs sm:text-sm text-slate-900 mt-1 font-serif">
+              BAN CHUYÊN MÔN KHẢO THÍ HSAROOM
+            </div>
+            <div class="text-[9.5px] text-slate-500 font-semibold uppercase">
+              (ĐÃ KÝ SỐ VÀ ĐÓNG DẤU ĐIỆN TỬ)
+            </div>
           </div>
         </div>
 
-        <p class="mt-2 text-[9px] text-slate-400 font-serif-hsa italic border-t border-slate-100 pt-1">
-          * Lưu ý: Bản chứng nhận này phản ánh kết quả thi thử trên hệ thống HSARoom nhằm mục đích định hướng và rèn luyện năng lực cá nhân, không thay thế phiếu báo điểm chính thức do Hội đồng Khảo thí ĐHQGHN cấp.
-        </p>
+        <!-- 6. INSTITUTIONAL FOOTER -->
+        <div class="mt-8 pt-4 border-t border-slate-200 text-slate-500 text-[9.5px] sm:text-[10px] leading-relaxed">
+          <p class="italic">
+            * Lưu ý: Phiếu báo điểm này phản ánh kết quả thi thử trên hệ thống khảo thí chuẩn hóa HSARoom nhằm mục đích định hướng và rèn luyện năng lực học sinh, không thay thế giấy báo điểm chính thức do Hội đồng Khảo thí Đại học Quốc gia Hà Nội cấp.
+          </p>
+        </div>
+
       </div>
     </div>
   </div>
 
   <script>
-    // Live date and time updater
-    function updateLiveTime() {
-      const now = new Date();
-      const d = String(now.getDate()).padStart(2, '0');
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const y = now.getFullYear();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-
-      const liveCompleted = document.getElementById("txt-live-datetime");
-      if (liveCompleted) {
-        liveCompleted.innerHTML = `<span>${d}-${m}-${y}</span><span class="text-slate-500 font-normal">• ${hh}:${mm}</span>`;
-      }
-
-      const liveSign = document.getElementById("txt-live-sign-date");
-      if (liveSign) {
-        liveSign.innerText = `Hà Nội, ngày ${d} tháng ${m} năm ${y}`;
-      }
-    }
-    updateLiveTime();
-
-    // Web Audio Synthesizer for physical rubber stamp "BỤP / THUMP"
-    function playStampThump() {
+    function playStampThumpSound() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        
+        const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtxClass) return;
+        const ctx = new AudioCtxClass();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-
         osc.type = "triangle";
         osc.frequency.setValueAtTime(180, ctx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(32, ctx.currentTime + 0.12);
-
         gain.gain.setValueAtTime(0.9, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
-
         osc.connect(gain);
         gain.connect(ctx.destination);
-
         osc.start();
         osc.stop(ctx.currentTime + 0.16);
 
-        // Click texture
         const clickOsc = ctx.createOscillator();
         const clickGain = ctx.createGain();
         clickOsc.type = "sine";
@@ -478,62 +483,25 @@
         clickGain.connect(ctx.destination);
         clickOsc.start();
         clickOsc.stop(ctx.currentTime + 0.04);
-      } catch (e) {
-        console.warn("Audio autoplay blocked or unavailable", e);
-      }
+      } catch (e) {}
     }
 
     function triggerStampAnimation() {
-      const stamp = document.getElementById("rubber-stamp");
-      const shockwave = document.getElementById("stamp-shockwave");
+      const stamp = document.getElementById('rubberStamp');
       if (!stamp) return;
-
-      stamp.classList.remove("stamp-animated");
-      void stamp.offsetWidth;
-      stamp.classList.add("stamp-animated");
-
-      if (shockwave) {
-        shockwave.classList.remove("hidden");
-        shockwave.classList.remove("shockwave-ring");
-        void shockwave.offsetWidth;
-        shockwave.classList.add("shockwave-ring");
-        setTimeout(() => shockwave.classList.add("hidden"), 650);
-      }
-
-      setTimeout(() => {
-        playStampThump();
-      }, 350);
+      stamp.classList.remove('stamp-animated');
+      void stamp.offsetWidth; // trigger reflow
+      stamp.classList.add('stamp-animated');
+      playStampThumpSound();
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(() => {
-        playStampThump();
-      }, 350);
-    });
-
-    document.getElementById("btn-re-stamp").addEventListener("click", triggerStampAnimation);
-
-    // Dynamic test data switcher
-    let toggleState = 0;
-    function toggleRandomScore() {
-      toggleState = (toggleState + 1) % 3;
-      if (toggleState === 0) {
-        document.getElementById("score-total").innerText = "107";
-        document.getElementById("score-p1").innerText = "41";
-        document.getElementById("score-p2").innerText = "36";
-        document.getElementById("score-p3").innerText = "30";
-      } else if (toggleState === 1) {
-        document.getElementById("score-total").innerText = "124";
-        document.getElementById("score-p1").innerText = "47";
-        document.getElementById("score-p2").innerText = "42";
-        document.getElementById("score-p3").innerText = "35";
-      } else {
-        document.getElementById("score-total").innerText = "92";
-        document.getElementById("score-p1").innerText = "35";
-        document.getElementById("score-p2").innerText = "31";
-        document.getElementById("score-p3").innerText = "26";
+    function copyPageLink() {
+      navigator.clipboard.writeText(window.location.href);
+      const text = document.getElementById('copyText');
+      if (text) {
+        text.innerText = 'Đã chép link!';
+        setTimeout(() => { text.innerText = 'Chia sẻ'; }, 2000);
       }
-      triggerStampAnimation();
     }
   </script>
 </body>

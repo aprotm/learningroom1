@@ -244,7 +244,7 @@
           "explanation": "ĐK: $x \\neq -1$.\nĐặt $y = f(x) = \\frac{x + a}{x + 1}$. Từ đồ thị hàm số đã cho\n\n**ta có:**\nVới $\\forall x_1, x_2 \\in (-1; +\\infty)$, $x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$. Do đó $f(x)$ nghịch biến trên $(-1; +\\infty)$.\nVới $\\forall x_1, x_2 \\in (-\\infty; -1)$, $x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$. Do đó $f(x)$ nghịch biến trên $(-\\infty; -1)$.\nSuy ra hàm số đã cho nghịch biến trên $(-\\infty; -1)$ và $(-1; +\\infty)$. Vậy $y' < 0, \\forall x \\neq -1$.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "Images/fig_cau_0008_stem_0_431f8e.png"
+          "imageUrl": "/Images/fig_cau_0008_stem_0_431f8e.png"
         },
         {
           "id": "dinh-luong-02-q9",
@@ -298,7 +298,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-10-.",
+          "correctAnswerId": "opt-10-b",
           "explanation": "Vì $\\widehat{ACB} + \\widehat{ACx} = 180^{\\circ}$ (hai góc kề bù)\n$\\Rightarrow \\widehat{ACB} = 180^{\\circ} - 75^{\\circ} = 105^{\\circ}$\nTrong $\\Delta ABC$\n\n**ta có:**\n$\\widehat{ACB} + \\widehat{B} + \\widehat{A} = 180^{\\circ}$ (tổng ba góc trong một tam giác)\n$\\Rightarrow \\widehat{A} = 180^{\\circ} - \\widehat{ACB} - \\widehat{B} = 180^{\\circ} - 105^{\\circ} - 30^{\\circ} = 45^{\\circ}$.\nÁp dụng định lí sin vào $\\Delta ABC$,\n\n**ta có:**\n$\\frac{AB}{\\sin\\widehat{ACB}} = \\frac{AC}{\\sin B} = \\frac{BC}{\\sin A}$\n$\\Rightarrow \\begin{cases} AB = \\frac{BC.\\sin\\widehat{ACB}}{\\sin A} = \\frac{8,5.\\sin 105^{\\circ}}{\\sin 45^{\\circ}} \\approx 11,61\\text{ (m)} \\\\ AC = \\frac{BC.\\sin B}{\\sin A} = \\frac{8,5.\\sin 30^{\\circ}}{\\sin 45^{\\circ}} \\approx 6,01\\text{ (m)} \\end{cases}$\nChiều dài của cây tre là:\n$d = AB + AC \\approx 11,61 + 6,01 = 17,62\\text{ (m)}$.\nVậy chiều dài của cây tre xấp xỉ $17,62\\text{ m}$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
@@ -356,7 +356,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-12-}",
+          "correctAnswerId": "opt-12-c",
           "explanation": "Số phần tử của không gian mẫu $n(\\Omega) = 6.6 = 36$.\nGọi $A$ là biến cố: “Tích số chấm xuất hiện trên mặt hai con xúc xắc không vượt quá 9”.\nCác phần tử của $A$ là $(1; 1), (1; 2), (1; 3), (1; 4), (1; 5), (1; 6), (2; 1), (2; 2), (2; 3), (2; 4), (3; 1), (3; 2), (3; 3), (4; 1), (4; 2), (5; 1), (6; 1)$. Do đó số phần tử của $A$ là $n(A) = 17$.\nVậy xác suất cần tìm là $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{17}{36}$.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
@@ -530,7 +530,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-18-}",
+          "correctAnswerId": "opt-18-d",
           "explanation": "Xếp ngẫu nhiên 6 học sinh thành hàng ngang, không gian mẫu có số phần tử là $6!$ .\nGọi $M$ là biến cố “học sinh lớp $C$ chỉ ngồi cạnh học sinh lớp $B$”.\nXét các trường hợp.\nTrường hợp 1. Học sinh lớp $C$ ngồi đầu dãy\n- Chọn vị trí cho học sinh lớp $C$ có 2 cách.\n- Chọn 1 học sinh lớp $B$ ngồi cạnh học sinh lớp $C$ có 2 cách.\n- Hoán vị các học sinh còn lại cho nhau có $4!$ cách.\n\nTrường hợp này thu được. $2.2.4! = 96$ cách.\nTrường hợp 2. Học sinh lớp $C$ ngồi giữa hai học sinh lớp $B$, ta gộp thành 1 nhóm, khi đó.\n+ Hoán vị 4 phần tử gồm 3 học sinh lớp $A$ và nhóm gồm học sinh lớp $B$ và lớp $C$ có: $4!$ cách.\n+ Hoán vị hai học sinh lớp $B$ cho nhau có: $2!$ cách.\nTrường hợp này thu được. $4!.2! = 48$ cách.\nNhư vậy số phần tử của biến cố $M$ là $48 + 96 = 144$ .\nXác suất của biến cố $M$ là $P(M) = \\frac{144}{6!} = \\frac{1}{5}$.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
@@ -976,7 +976,7 @@
           "explanation": "![đồ thị hàm số](Images/fig_cau_0035_expl_1_57bda2.png)\n\nTa có hình vẽ sau\n(Hình vẽ minh họa)\nDựa vào hình vẽ ta có\n$F(5) - F(4) = \\int_{4}^{5} f(x)dx = S_4 = \\frac{1.2}{2} = 1 \\Rightarrow F(5) = 7$.\n$F(6) - F(5) = \\int_{5}^{6} f(x)dx = S_5 = 1.2 = 2 \\Rightarrow F(6) = 9$.\n$F(4) - F(3) = \\int_{3}^{4} f(x)dx = -S_3 = -\\frac{1.2}{2} = -1 \\Rightarrow F(3) = 7$.\n$F(3) - F(1) = \\int_{1}^{3} f(x)dx = -S_2 = -\\frac{2.2}{2} = -2 \\Rightarrow F(1) = 9$.\n$F(1) - F(-3) = \\int_{-3}^{1} f(x)dx = S_1 = \\frac{4.4}{2} = 8 \\Rightarrow F(-3) = 1$.\nVậy $F(-3) + 2F(1) - F(6) = 10$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": "Images/fig_cau_0035_stem_0_4e3158.png"
+          "imageUrl": "/Images/fig_cau_0035_stem_0_4e3158.png"
         },
         {
           "id": "dinh-luong-02-q36",
@@ -1024,7 +1024,7 @@
           "explanation": "Từ đồ thị của hàm số $f(x)$ ta xác định được công thức $f(x) = \\begin{cases} x^2 - 2 & \\text{khi} & -2 \\le x < 1 \\\\ \\frac{1}{2}x - \\frac{3}{2} & \\text{khi} & 1 \\le x \\le 5 \\end{cases}$.\nVì $F(x)$ là nguyên hàm của $f(x)$ nên $F(x) = \\begin{cases} \\frac{x^3}{3} - 2x + c_1 & \\text{khi} & -2 \\le x < 1 \\\\ \\frac{x^2}{4} - \\frac{3}{2}x + c_2 & \\text{khi} & 1 \\le x \\le 5 \\end{cases}$.\nMà $F(-2) = 2 \\Leftrightarrow -\\frac{8}{3} + 4 + c_1 = 2 \\Leftrightarrow c_1 = \\frac{2}{3}$.\nVì $F(x)$ là nguyên hàm của $f(x)$ mà $f(x)$ liên tục trên $[-2; 5]$ nên $F(x)$ liên tục trên $[-2; 5]$, suy ra $F(x)$ liên tục tại $x = 1$\n$\\Rightarrow \\lim_{x \\to 1^+} F(x) = \\lim_{x \\to 1^-} F(x) \\Leftrightarrow -\\frac{5}{4} + c_2 = -\\frac{5}{3} + c_1 \\Leftrightarrow c_2 = -\\frac{5}{3} + \\frac{2}{3} + \\frac{5}{4} = \\frac{1}{4}$.\nDo đó $F(x) = \\begin{cases} \\frac{x^3}{3} - 2x + \\frac{2}{3} & \\text{khi} & -2 \\le x < 1 \\\\ \\frac{x^2}{4} - \\frac{3}{2}x + \\frac{1}{4} & \\text{khi} & 1 \\le x \\le 5 \\end{cases}$.\nVậy $F(3) + F(5) = -2 + (-1) = -3$.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "Images/fig_cau_0039_stem_0_42211f.png"
+          "imageUrl": "/Images/fig_cau_0039_stem_0_42211f.png"
         },
         {
           "id": "dinh-luong-02-q40",
@@ -1096,7 +1096,7 @@
           "explanation": "Giải thích\\n$25^{f(x)} + 125m = m \\cdot 5^{f(x)} + 5^{f(x)+3} \\Leftrightarrow 5^{f(x)} \\cdot 5^{f(x)} - 125 \\cdot 5^{f(x)} + 125m - m \\cdot 5^{f(x)} = 0$\\n$\\Leftrightarrow 5^{f(x)}\\left(5^{f(x)} - 125\\right) - m\\left(5^{f(x)} - 125\\right) = 0 \\Leftrightarrow \\left(5^{f(x)} - m\\right)\\left(5^{f(x)} - 125\\right) = 0$\\n$\\Leftrightarrow \\begin{cases} 5^{f(x)} - m = 0 \\\\ 5^{f(x)} - 125 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} 5^{f(x)} = m \\\\ 5^{f(x)} = 125 \\end{cases} \\Leftrightarrow \\begin{cases} f(x) = \\log_5 m \\text{ với } m > 0. \\\\ f(x) = 3 \\end{cases}$\\nDo phương trình $f(x) = 3$ có hai nghiệm nên để phương trình $25^{f(x)} + 125m = m \\cdot 5^{f(x)} + 5^{f(x)+3}$ có đúng $5$ nghiệm thực phân biệt khi và chỉ khi $-1 < \\log_5 m < 3 \\Leftrightarrow \\frac{1}{5} < m < 125$.\\nVậy có tất cả $124$ giá trị $m$ thỏa yêu cầu.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "Images/fig_cau_0045_stem_0_8bdf27.png"
+          "imageUrl": "/Images/fig_cau_0045_stem_0_8bdf27.png"
         },
         {
           "id": "dinh-luong-02-q46",
@@ -1145,11 +1145,11 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-48-.",
+          "correctAnswerId": "opt-48-c",
           "explanation": "![biểu đồ cột số lượng giảng viên phân theo trình độ](Images/fig_cau_0048_expl_2_ef5f59.png)\n\n![biểu đồ cột số lượng giảng viên phân theo trình độ](Images/fig_cau_0048_expl_1_3c8257.png)\n\nSố giảng viên là tiến sĩ năm học 2016 – 2017 tăng lên $\\frac{11827 - 9731}{9731}.100\\% \\approx 21,54\\%$ so với năm học 2015 – 2016.",
           "subject": "Toán học",
           "topic": "Toán thực tế",
-          "imageUrl": "Images/fig_cau_0048_stem_0_403996.png",
+          "imageUrl": "/Images/fig_cau_0048_stem_0_403996.png",
           "groupId": "grp_De_0002_q48_q50",
           "groupInstruction": "Dựa vào thông tin dưới đây để trả lời các câu từ 48-50",
           "groupRange": "48-50",
@@ -1179,7 +1179,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-49-.",
+          "correctAnswerId": "opt-49-b",
           "explanation": "Trong năm học 2016 – 2017:\nSố giảng viên có trình độ từ phó giáo sư trở lên:\n$574 + 4113 = 4687$ (người)\nTổng số giảng viên đại học năm 2016 – 2017 là:\n$4687 + 11827 + 43065 + 557 + 12507 + 149 = 72792$ (người)\nSố giảng viên có trình độ từ phó giáo sư trở lên chiếm:\n$4687 : 72792 \\approx 0,0644 = 6,44\\%$ tổng số giảng viên năm 2016 – 2017.",
           "subject": "Toán học",
           "topic": "Toán thực tế",
@@ -1213,7 +1213,7 @@
             }
           ],
           "type": "multiple-choice",
-          "correctAnswerId": "opt-50-.",
+          "correctAnswerId": "opt-50-d",
           "explanation": "Tổng số giảng viên đại học năm 2015 – 2016 là\n$550 + 3317 + 9731 + 40426 + 620 + 14897 + 50 = 69591$ người.\n\nTổng số giảng viên đại học năm 2016 – 2017 là 72792 người.\n\nNếu trước khi bắt đầu năm học 2016 – 2017 có\n$69591. 7\\% \\approx 4871$ giảng viên đại học về hưu và nghỉ việc thì có\n$72792 - 69591 + 4871 = 8072$ giảng viên bắt đầu tham gia giảng dạy đại học.",
           "subject": "Toán học",
           "topic": "Toán thực tế",
