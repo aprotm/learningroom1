@@ -58,7 +58,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Dữ liệu yêu cầu không hợp lệ." }, { status: 400 });
     }
 
-    const { id, status, resolutionNotes } = body;
+    const { id, status, resolutionNotes, questionSnippet } = body;
 
     if (!id || typeof id !== "string" || id.trim().length === 0 || id.length > 150) {
       return NextResponse.json({ error: "Thiếu hoặc sai định dạng mã báo cáo (id)." }, { status: 400 });
@@ -73,10 +73,16 @@ export async function PATCH(req: NextRequest) {
       sanitizedNotes = resolutionNotes.trim().slice(0, 2000);
     }
 
+    let sanitizedSnippet: string | undefined;
+    if (typeof questionSnippet === "string" && questionSnippet.trim()) {
+      sanitizedSnippet = questionSnippet.trim().slice(0, 1000);
+    }
+
     const updated = await db.questionReports.updateStatus(
       id.trim(),
       status,
-      sanitizedNotes
+      sanitizedNotes,
+      sanitizedSnippet
     );
 
     if (!updated) {

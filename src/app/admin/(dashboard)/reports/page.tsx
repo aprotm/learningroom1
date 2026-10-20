@@ -135,13 +135,13 @@ export default function AdminReportsPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [resolvingReportId]);
 
-  const handleUpdateStatus = async (id: string, status: ReportStatus, notes?: string) => {
+  const handleUpdateStatus = async (id: string, status: ReportStatus, notes?: string, questionSnippet?: string) => {
     try {
       setUpdatingId(id);
       const res = await fetch("/api/admin/reports", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, status, resolutionNotes: notes }),
+        body: JSON.stringify({ id, status, resolutionNotes: notes, questionSnippet }),
       });
       if (res.ok) {
         await fetchReports();
@@ -510,7 +510,7 @@ export default function AdminReportsPage() {
                         remarkPlugins={[remarkGfm, remarkMath]}
                         rehypePlugins={[[rehypeKatex, { strict: false, throwOnError: false }]]}
                       >
-                        {preprocessLatex(report.questionSnippet)}
+                        {preprocessLatex((report.questionSnippet || "").replace(/!\[.*?\]\([^)]+\)\s*/gi, "").trim())}
                       </ReactMarkdown>
                     </div>
                   </div>
@@ -649,12 +649,13 @@ export default function AdminReportsPage() {
             setEditingQuestion(null);
             setActiveReportForEdit(null);
           }}
-          onSave={async () => {
+          onSave={async (updatedQ) => {
             if (activeReportForEdit && activeReportForEdit.status !== "RESOLVED") {
               await handleUpdateStatus(
                 activeReportForEdit.id,
                 "RESOLVED",
-                "Đã chỉnh sửa và khắc phục câu hỏi trực tiếp qua QuestionEditModal."
+                "Đã chỉnh sửa và khắc phục câu hỏi trực tiếp qua QuestionEditModal.",
+                updatedQ?.text
               );
             } else {
               await fetchReports();

@@ -394,6 +394,14 @@ export const questionBank = {
       updatedAt: new Date().toISOString(),
     };
 
+    // Explicitly delete images when cleared/set to null or empty string
+    if ("imageUrl" in updates && (!updates.imageUrl || updates.imageUrl === "")) {
+      delete (updated as any).imageUrl;
+    }
+    if ("keyImageUrl" in updates && (!updates.keyImageUrl || updates.keyImageUrl === "")) {
+      delete (updated as any).keyImageUrl;
+    }
+
     updated.qualityScore = calculateQualityScore(updated);
 
     questionsCache.set(id, updated);

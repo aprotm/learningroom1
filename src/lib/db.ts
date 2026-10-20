@@ -734,12 +734,13 @@ export const db = {
       return questionReportsCache.find((r) => r.id === id) || null;
     },
 
-    async updateStatus(id: string, status: ReportStatus, notes?: string): Promise<boolean> {
+    async updateStatus(id: string, status: ReportStatus, notes?: string, questionSnippet?: string): Promise<boolean> {
       await initDatabase();
       const report = questionReportsCache.find((r) => r.id === id);
       if (!report) return false;
       report.status = status;
       if (notes) report.resolutionNotes = notes;
+      if (questionSnippet) report.questionSnippet = questionSnippet;
       if (status === "RESOLVED" || status === "REJECTED") {
         report.resolvedAt = new Date().toISOString();
       }

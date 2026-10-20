@@ -216,8 +216,17 @@ export function QuestionEditModal({
 
     try {
       setSaving(true);
-      const payload: Partial<BankQuestion> = {
-        text: text.trim(),
+      let cleanText = text.trim();
+      const cleanImg = imageUrl.trim();
+      const cleanKeyImg = keyImageUrl.trim();
+
+      // If user cleared imageUrl, also ensure no leftover markdown image remains in text
+      if (!cleanImg) {
+        cleanText = cleanText.replace(/!\[.*?\]\([^)]+\)\s*/gi, "").trim();
+      }
+
+      const payload: Record<string, any> = {
+        text: cleanText,
         type,
         section,
         subject,
@@ -226,8 +235,8 @@ export function QuestionEditModal({
         explanation: explanation.trim(),
 
         options: type === "multiple-choice" ? options : undefined,
-        imageUrl: imageUrl.trim() || undefined,
-        keyImageUrl: keyImageUrl.trim() || undefined,
+        imageUrl: cleanImg ? cleanImg : null,
+        keyImageUrl: cleanKeyImg ? cleanKeyImg : null,
         sharedPassage:
           question.isGroup || question.groupId ? sharedPassage.trim() : undefined,
       };
@@ -461,7 +470,10 @@ export function QuestionEditModal({
                   {imageUrl && (
                     <button
                       type="button"
-                      onClick={() => setImageUrl("")}
+                      onClick={() => {
+                        setImageUrl("");
+                        setText((prev) => prev.replace(/!\[.*?\]\([^)]+\)\s*/gi, "").trim());
+                      }}
                       className="text-rose-600 hover:text-rose-700 text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" /> Xóa ảnh đề
