@@ -14,6 +14,22 @@ export interface FigureItem {
   alt_text?: string;
 }
 
+export type DiagramType = 'variation_table' | 'sign_chart' | 'v_diagram' | 'stats_table' | 'geo_space';
+export type DiagramFormat = 'latex_array' | 'table_data' | 'tikz' | 'svg';
+
+export interface StructuredTableData {
+  headers: string[];
+  rows: (string | number)[][];
+}
+
+export interface DiagramPayload {
+  type: DiagramType;
+  format: DiagramFormat;
+  content: string | StructuredTableData;
+  caption?: string;
+  fallbackText?: string;
+}
+
 export interface Question {
   id: string;
   questionNumber: number;
@@ -23,14 +39,14 @@ export interface Question {
   correctAnswerId?: string; // For fill-in-the-blank, this stores the expected string answer
   explanation?: string;
   contextId?: string; 
+  sectionId?: string;
   subject?: string;
   topic?: string;
   imageUrl?: string;
   keyImageUrl?: string;
   figures?: FigureItem[];
+  diagram?: DiagramPayload;
 }
-
-
 
 export interface Context {
   id: string;
@@ -40,6 +56,7 @@ export interface Context {
 
 export interface Section {
   id: string;
+  sectionId?: string;
   title: string;
   description?: string;
   durationMinutes: number;
@@ -72,4 +89,3 @@ export interface ExamSummary {
   isPublished: boolean;
   createdAt: string;
 }
-

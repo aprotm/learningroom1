@@ -86,7 +86,7 @@ async function autoMigrateExistingQuestions() {
           if (exam.sections && Array.isArray(exam.sections)) {
             for (const section of exam.sections) {
               let sectionType: BankSection = "quantitative";
-              const secLower = (section.id + " " + (section.sectionId || "") + " " + section.title).toLowerCase();
+              const secLower = (section.id + " " + ((section as any).sectionId || "") + " " + section.title).toLowerCase();
               if (secLower.includes("định tính") || secLower.includes("văn") || secLower.includes("dinh-tinh") || exam.category === "qualitative") {
                 sectionType = "qualitative";
               } else if (secLower.includes("khoa học")) {
@@ -115,7 +115,7 @@ async function autoMigrateExistingQuestions() {
                     questionsCache.set(bankId, {
                       id: bankId,
                       section: inferSection(q.subject, sectionType),
-                      sectionId: section.sectionId || (sectionType === "qualitative" ? "dinh-tinh" : undefined),
+                      sectionId: (section as any).sectionId || (sectionType === "qualitative" ? "dinh-tinh" : undefined),
                       subject: q.subject || (sectionType === "quantitative" ? "Toán học" : sectionType === "qualitative" ? "van-hoc" : "Khoa học"),
                       type: q.type || (q.options && q.options.length > 0 ? "multiple-choice" : "fill-in-the-blank"),
                       text: q.text,

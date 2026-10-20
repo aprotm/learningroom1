@@ -1,4 +1,4 @@
-import { Context, Option, ExamCategory } from "./exam";
+import { Context, Option, ExamCategory, DiagramPayload } from "./exam";
 
 export type BankSection = "quantitative" | "qualitative" | "science" | "english";
 export type QuestionType = "multiple-choice" | "fill-in-the-blank";
@@ -11,6 +11,7 @@ export type ReviewStatus = "pending" | "approved" | "needs_revision";
 export interface BankQuestion {
   id: string;
   section: BankSection;
+  sectionId?: string;
   subject?: string;
   topic?: string;
   type: QuestionType;
@@ -20,6 +21,7 @@ export interface BankQuestion {
   explanation?: string;
   imageUrl?: string;
   keyImageUrl?: string;
+  diagram?: DiagramPayload;
   context?: Context;
 
   contextId?: string;
