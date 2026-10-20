@@ -3,6 +3,7 @@ import path from "path";
 import os from "os";
 import { Exam, ExamSummary, ExamCategory } from "@/types/exam";
 import { firestore, isFirebaseConfigured } from "./firebase";
+import { tursoDb, isTursoActive } from "./turso";
 
 const EXAMS_DIR = path.join(process.cwd(), "src", "data", "exams");
 const TMP_EXAMS_DIR = path.join(os.tmpdir(), "hsa_exams");
@@ -12,6 +13,7 @@ const globalCache = (globalThis as any).__examDetailCache || new Map<string, Exa
 (globalThis as any).__examDetailCache = globalCache;
 
 let cachedExamSummaries: ExamSummary[] | null = null;
+let tursoOverridesLoaded = false;
 
 async function ensureDir(dirPath: string) {
   try {
@@ -23,6 +25,51 @@ async function ensureDir(dirPath: string) {
 
 export function invalidateExamCache() {
   cachedExamSummaries = null;
+  tursoOverridesLoaded = false;
+}
+
+async function ensureTursoOverrides() {
+  if (tursoOverridesLoaded || !isTursoActive()) return;
+  try {
+    const overrides = await tursoDb.getAllExamOverrides();
+    for (const ov of overrides) {
+      if (ov.isDeleted) {
+        globalCache.set(ov.id, { __deleted: true } as any);
+        globalCache.set(ov.id.toLowerCase(), { __deleted: true } as any);
+      } else if (ov.data) {
+        const exam = ov.data as Exam;
+        globalCache.set(exam.id, exam);
+        globalCache.set(exam.id.toLowerCase(), exam);
+      }
+    }
+    tursoOverridesLoaded = true;
+  } catch (err) {
+    console.error("Failed to load Turso exam overrides:", err);
+  }
+}
+
+function applyTursoOverridesToSummaries(
+  summaries: ExamSummary[],
+  overrides: { id: string; data: any | null; isDeleted: boolean }[]
+): ExamSummary[] {
+  let list = [...summaries];
+  for (const ov of overrides) {
+    if (ov.isDeleted) {
+      list = list.filter((s) => s.id !== ov.id && s.id.toLowerCase() !== ov.id.toLowerCase());
+    } else if (ov.data) {
+      const exam = ov.data as Exam;
+      const summary = createExamSummary(exam);
+      const existingIdx = list.findIndex(
+        (s) => s.id === exam.id || s.id.toLowerCase() === exam.id.toLowerCase()
+      );
+      if (existingIdx >= 0) {
+        list[existingIdx] = summary;
+      } else {
+        list.unshift(summary);
+      }
+    }
+  }
+  return list;
 }
 
 function createExamSummary(exam: Exam): ExamSummary {
@@ -47,6 +94,8 @@ export async function getAllExams(): Promise<ExamSummary[]> {
     return cachedExamSummaries;
   }
 
+  let summaries: ExamSummary[] = [];
+
   // 1. Check Local Filesystem FIRST (Instant local disk read)
   if (!process.env.VERCEL) {
     await ensureDir(EXAMS_DIR);
@@ -57,8 +106,6 @@ export async function getAllExams(): Promise<ExamSummary[]> {
     const jsonFiles = files.filter(file => file.endsWith(".json") && !file.includes(".backup."));
 
     if (jsonFiles.length > 0) {
-      const summaries: ExamSummary[] = [];
-
       for (const file of jsonFiles) {
         try {
           const filePath = path.join(EXAMS_DIR, file);
@@ -71,48 +118,57 @@ export async function getAllExams(): Promise<ExamSummary[]> {
           console.error(`Error reading exam file ${file}:`, err);
         }
       }
-
-      // Sort: Full exams first, then by title
-      summaries.sort((a, b) => {
-        if (a.category === "full" && b.category !== "full") return -1;
-        if (a.category !== "full" && b.category === "full") return 1;
-        return a.title.localeCompare(b.title);
-      });
-
-      cachedExamSummaries = summaries;
-      return summaries;
     }
   } catch (error) {
     console.error("Error reading exams directory:", error);
   }
 
   // 2. Fallback to Firebase Firestore if local disk has no exams
-  if (firestore) {
+  if (summaries.length === 0 && firestore) {
     try {
       const snap = await firestore.collection("exams").get();
       if (!snap.empty) {
-        const summaries: ExamSummary[] = [];
         snap.forEach((doc: any) => {
           const exam = doc.data() as Exam;
           globalCache.set(exam.id, exam);
           summaries.push(createExamSummary(exam));
         });
-
-        summaries.sort((a, b) => {
-          if (a.category === "full" && b.category !== "full") return -1;
-          if (a.category !== "full" && b.category === "full") return 1;
-          return a.title.localeCompare(b.title);
-        });
-
-        cachedExamSummaries = summaries;
-        return summaries;
       }
     } catch (e) {
       console.error("Failed to load exams from Firestore:", e);
     }
   }
 
-  return [];
+  // 3. Apply Turso Cloud Overrides (Authoritative remote store)
+  if (isTursoActive()) {
+    try {
+      const overrides = await tursoDb.getAllExamOverrides();
+      for (const ov of overrides) {
+        if (ov.isDeleted) {
+          globalCache.set(ov.id, { __deleted: true } as any);
+          globalCache.set(ov.id.toLowerCase(), { __deleted: true } as any);
+        } else if (ov.data) {
+          const exam = ov.data as Exam;
+          globalCache.set(exam.id, exam);
+          globalCache.set(exam.id.toLowerCase(), exam);
+        }
+      }
+      tursoOverridesLoaded = true;
+      summaries = applyTursoOverridesToSummaries(summaries, overrides);
+    } catch (err) {
+      console.error("Failed to load exam overrides from Turso:", err);
+    }
+  }
+
+  // Sort: Full exams first, then by title
+  summaries.sort((a, b) => {
+    if (a.category === "full" && b.category !== "full") return -1;
+    if (a.category !== "full" && b.category === "full") return 1;
+    return a.title.localeCompare(b.title);
+  });
+
+  cachedExamSummaries = summaries;
+  return summaries;
 }
 
 /**
@@ -120,13 +176,18 @@ export async function getAllExams(): Promise<ExamSummary[]> {
  */
 export async function getExamById(id: string): Promise<Exam | null> {
   const sanitizedId = id.trim().toLowerCase();
+  await ensureTursoOverrides();
 
   // 1. Check Global Memory Cache
   if (globalCache.has(sanitizedId)) {
-    return globalCache.get(sanitizedId) || null;
+    const cached = globalCache.get(sanitizedId);
+    if ((cached as any)?.__deleted) return null;
+    return cached || null;
   }
   if (globalCache.has(id)) {
-    return globalCache.get(id) || null;
+    const cached = globalCache.get(id);
+    if ((cached as any)?.__deleted) return null;
+    return cached || null;
   }
 
   // Helper to register exam into cache under all key variations
@@ -295,7 +356,17 @@ export async function saveExam(exam: Exam): Promise<boolean> {
 
   // Save to Memory Cache
   globalCache.set(sanitizedId, exam);
+  globalCache.set(exam.id, exam);
   invalidateExamCache();
+
+  // Save to Turso Cloud (9GB Free Tier)
+  if (isTursoActive()) {
+    try {
+      await tursoDb.saveExamOverride(sanitizedId, exam, false);
+    } catch (err) {
+      console.error("Turso saveExam error:", err);
+    }
+  }
 
   // If Firebase Firestore is active, save to Firestore
   if (firestore) {
@@ -327,8 +398,18 @@ export async function saveExam(exam: Exam): Promise<boolean> {
 }
 
 export async function deleteExam(id: string): Promise<boolean> {
-  globalCache.delete(id);
+  const sanitizedId = id.trim().toLowerCase();
+  globalCache.set(sanitizedId, { __deleted: true } as any);
+  globalCache.set(id, { __deleted: true } as any);
   invalidateExamCache();
+
+  if (isTursoActive()) {
+    try {
+      await tursoDb.saveExamOverride(sanitizedId, null, true);
+    } catch (err) {
+      console.error("Turso deleteExam error:", err);
+    }
+  }
 
   if (firestore) {
     try {
@@ -348,7 +429,7 @@ export async function deleteExam(id: string): Promise<boolean> {
       await fs.unlink(tmpPath);
       return true;
     } catch {
-      return false;
+      return true;
     }
   }
 }

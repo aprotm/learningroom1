@@ -117,7 +117,19 @@ export async function initTursoSchema(client: Client): Promise<void> {
       )`,
       `CREATE INDEX IF NOT EXISTS idx_question_reports_status ON question_reports(status)`,
       `CREATE INDEX IF NOT EXISTS idx_question_reports_questionId ON question_reports(questionId)`,
-      `CREATE INDEX IF NOT EXISTS idx_question_reports_createdAt ON question_reports(createdAt DESC)`
+      `CREATE INDEX IF NOT EXISTS idx_question_reports_createdAt ON question_reports(createdAt DESC)`,
+      `CREATE TABLE IF NOT EXISTS question_overrides (
+        id TEXT PRIMARY KEY,
+        data TEXT,
+        isDeleted INTEGER DEFAULT 0,
+        updatedAt TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS exam_overrides (
+        id TEXT PRIMARY KEY,
+        data TEXT,
+        isDeleted INTEGER DEFAULT 0,
+        updatedAt TEXT NOT NULL
+      )`
     ], "write");
     schemaInitialized = true;
     console.log("⚡ [TURSO] Schema verified: users, attempts, audit_logs, question_stats, question_reports ready.");
@@ -465,6 +477,84 @@ export const tursoDb = {
     } catch (err) {
       console.error("❌ [TURSO] Error updating question report status:", err);
       return false;
+    }
+  },
+
+  async saveQuestionOverride(id: string, data: any | null, isDeleted: boolean): Promise<void> {
+    const client = getTursoClient();
+    if (!client) return;
+    await initTursoSchema(client);
+
+    try {
+      const now = new Date().toISOString();
+      await client.execute({
+        sql: `INSERT INTO question_overrides (id, data, isDeleted, updatedAt)
+              VALUES (?, ?, ?, ?)
+              ON CONFLICT(id) DO UPDATE SET
+                data = excluded.data,
+                isDeleted = excluded.isDeleted,
+                updatedAt = excluded.updatedAt`,
+        args: [id, data ? JSON.stringify(data) : null, isDeleted ? 1 : 0, now],
+      });
+    } catch (err) {
+      console.error("❌ [TURSO] Error saving question override:", err);
+    }
+  },
+
+  async getAllQuestionOverrides(): Promise<{ id: string; data: any | null; isDeleted: boolean }[]> {
+    const client = getTursoClient();
+    if (!client) return [];
+    await initTursoSchema(client);
+
+    try {
+      const rs = await client.execute("SELECT id, data, isDeleted FROM question_overrides");
+      return rs.rows.map((row) => ({
+        id: String(row.id),
+        data: row.data ? JSON.parse(String(row.data)) : null,
+        isDeleted: Number(row.isDeleted) === 1,
+      }));
+    } catch (err) {
+      console.error("❌ [TURSO] Error loading question overrides:", err);
+      return [];
+    }
+  },
+
+  async saveExamOverride(id: string, data: any | null, isDeleted: boolean): Promise<void> {
+    const client = getTursoClient();
+    if (!client) return;
+    await initTursoSchema(client);
+
+    try {
+      const now = new Date().toISOString();
+      await client.execute({
+        sql: `INSERT INTO exam_overrides (id, data, isDeleted, updatedAt)
+              VALUES (?, ?, ?, ?)
+              ON CONFLICT(id) DO UPDATE SET
+                data = excluded.data,
+                isDeleted = excluded.isDeleted,
+                updatedAt = excluded.updatedAt`,
+        args: [id, data ? JSON.stringify(data) : null, isDeleted ? 1 : 0, now],
+      });
+    } catch (err) {
+      console.error("❌ [TURSO] Error saving exam override:", err);
+    }
+  },
+
+  async getAllExamOverrides(): Promise<{ id: string; data: any | null; isDeleted: boolean }[]> {
+    const client = getTursoClient();
+    if (!client) return [];
+    await initTursoSchema(client);
+
+    try {
+      const rs = await client.execute("SELECT id, data, isDeleted FROM exam_overrides");
+      return rs.rows.map((row) => ({
+        id: String(row.id),
+        data: row.data ? JSON.parse(String(row.data)) : null,
+        isDeleted: Number(row.isDeleted) === 1,
+      }));
+    } catch (err) {
+      console.error("❌ [TURSO] Error loading exam overrides:", err);
+      return [];
     }
   },
 };

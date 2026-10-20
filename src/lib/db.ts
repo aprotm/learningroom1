@@ -224,31 +224,42 @@ export async function initDatabase() {
     } catch (e) {}
   }
 
-  // 2. Try Loading from Turso (9GB Free Tier) if local files were empty and Turso is active
+  // 2. Try Loading from Turso (9GB Free Tier) if Turso is active (authoritative remote store)
   if (isTursoActive()) {
     try {
-      if (usersCache.size === 0) {
-        const tursoUsers = await tursoDb.getAllUsers();
-        if (tursoUsers.length > 0) {
-          usersCache = new Map(tursoUsers.map((u) => [u.id, u]));
+      const tursoUsers = await tursoDb.getAllUsers();
+      if (tursoUsers.length > 0) {
+        for (const u of tursoUsers) {
+          usersCache.set(u.id, u);
         }
       }
-      if (attemptsCache.length === 0) {
-        const tursoAttempts = await tursoDb.getAllAttempts(200);
-        if (tursoAttempts.length > 0) {
-          attemptsCache = tursoAttempts;
+
+      const tursoAttempts = await tursoDb.getAllAttempts(200);
+      if (tursoAttempts.length > 0) {
+        const existingAttemptIds = new Set(attemptsCache.map((a) => a.id));
+        for (const att of tursoAttempts) {
+          if (!existingAttemptIds.has(att.id)) {
+            attemptsCache.push(att);
+            existingAttemptIds.add(att.id);
+          }
         }
       }
+
       if (questionStatsCache.size === 0) {
         const statsMap = await tursoDb.getAllQuestionStats();
         if (Object.keys(statsMap).length > 0) {
           questionStatsCache = new Map(Object.entries(statsMap));
         }
       }
-      if (questionReportsCache.length === 0) {
-        const reports = await tursoDb.getAllQuestionReports(300);
-        if (reports.length > 0) {
-          questionReportsCache = reports;
+
+      const reports = await tursoDb.getAllQuestionReports(300);
+      if (reports.length > 0) {
+        const existingReportIds = new Set(questionReportsCache.map((r) => r.id));
+        for (const r of reports) {
+          if (!existingReportIds.has(r.id)) {
+            questionReportsCache.push(r);
+            existingReportIds.add(r.id);
+          }
         }
       }
     } catch (e) {
@@ -405,6 +416,15 @@ export const db = {
     async getAll(): Promise<User[]> {
       await initDatabase();
       return Array.from(usersCache.values()).map(({ passwordHash, ...u }) => u);
+    },
+
+    async update(userId: string, updates: Partial<StoredUser>): Promise<boolean> {
+      await initDatabase();
+      const user = usersCache.get(userId);
+      if (!user) return false;
+      Object.assign(user, updates);
+      await saveUser(user);
+      return true;
     },
 
     async updateAvatar(userId: string, avatarUrl: string): Promise<boolean> {

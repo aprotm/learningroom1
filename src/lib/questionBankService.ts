@@ -13,6 +13,7 @@ import { saveExam } from "./examService";
 import { firestore, isFirebaseConfigured } from "./firebase";
 import { calculateQualityScore } from "./questionHealthService";
 import { resolveQuestionTopic } from "./classifierService";
+import { tursoDb, isTursoActive } from "./turso";
 
 const DB_DIR = path.join(process.cwd(), "src", "data", "db");
 const QUESTION_BANK_FILE = path.join(DB_DIR, "question_bank.json");
@@ -65,7 +66,7 @@ function inferSection(subject?: string, defaultSection: BankSection = "quantitat
   if (!subject) return defaultSection;
   const sub = subject.toLowerCase();
   if (sub.includes("toán") || sub.includes("định lượng") || sub.includes("math")) return "quantitative";
-  if (sub.includes("văn") || sub.includes("tiếng việt") || sub.includes("định tính") || sub.includes("ngữ văn")) return "qualitative";
+  if (sub.includes("văn") || sub.includes("tiếng việt") || sub.includes("định tính") || sub.includes("ngữ văn") || sub.includes("van-hoc")) return "qualitative";
   if (sub.includes("lý") || sub.includes("hóa") || sub.includes("sinh") || sub.includes("sử") || sub.includes("địa") || sub.includes("khoa học")) return "science";
   if (sub.includes("anh") || sub.includes("english")) return "english";
   return defaultSection;
@@ -85,8 +86,8 @@ async function autoMigrateExistingQuestions() {
           if (exam.sections && Array.isArray(exam.sections)) {
             for (const section of exam.sections) {
               let sectionType: BankSection = "quantitative";
-              const secLower = section.title.toLowerCase();
-              if (secLower.includes("định tính") || secLower.includes("văn")) {
+              const secLower = (section.id + " " + (section.sectionId || "") + " " + section.title).toLowerCase();
+              if (secLower.includes("định tính") || secLower.includes("văn") || secLower.includes("dinh-tinh") || exam.category === "qualitative") {
                 sectionType = "qualitative";
               } else if (secLower.includes("khoa học")) {
                 sectionType = "science";
@@ -102,7 +103,11 @@ async function autoMigrateExistingQuestions() {
 
               if (section.questions && Array.isArray(section.questions)) {
                 for (const q of section.questions) {
-                  const bankId = `bq-${exam.id}-${q.id}`;
+                  const bankId = q.id.startsWith("bq-")
+                    ? q.id
+                    : q.id.startsWith(`${exam.id}-`)
+                    ? `bq-${q.id}`
+                    : `bq-${exam.id}-${q.id}`;
                   if (!questionsCache.has(bankId)) {
                     const ctx = q.contextId ? contextMap.get(q.contextId) : undefined;
                     const isPartOfGroup = Boolean(q.contextId && ctx);
@@ -110,7 +115,8 @@ async function autoMigrateExistingQuestions() {
                     questionsCache.set(bankId, {
                       id: bankId,
                       section: inferSection(q.subject, sectionType),
-                      subject: q.subject || (sectionType === "quantitative" ? "Toán học" : sectionType === "qualitative" ? "Ngữ văn" : "Khoa học"),
+                      sectionId: section.sectionId || (sectionType === "qualitative" ? "dinh-tinh" : undefined),
+                      subject: q.subject || (sectionType === "quantitative" ? "Toán học" : sectionType === "qualitative" ? "van-hoc" : "Khoa học"),
                       type: q.type || (q.options && q.options.length > 0 ? "multiple-choice" : "fill-in-the-blank"),
                       text: q.text,
                       options: q.options,
@@ -180,6 +186,25 @@ export async function initQuestionBank() {
       );
     } catch (e) {
       console.error("Failed to load question_bank.json:", e);
+    }
+  }
+
+  // 3. Hydrate Question Overrides from Turso Cloud (Persistence on Remote / Serverless)
+  if (isTursoActive()) {
+    try {
+      const overrides = await tursoDb.getAllQuestionOverrides();
+      for (const item of overrides) {
+        if (item.isDeleted) {
+          questionsCache.delete(item.id);
+        } else if (item.data) {
+          questionsCache.set(item.id, item.data as BankQuestion);
+        }
+      }
+      if (overrides.length > 0) {
+        console.log(`⚡ [QUESTION BANK] Hydrated ${overrides.length} question overrides from Turso Cloud.`);
+      }
+    } catch (err) {
+      console.error("Failed to load question overrides from Turso:", err);
     }
   }
 
@@ -333,6 +358,12 @@ export const questionBank = {
         const docRef = firestore.collection("questions").doc(id);
         batch.set(docRef, newQ, { merge: true });
       }
+
+      if (isTursoActive()) {
+        tursoDb.saveQuestionOverride(id, newQ, false).catch((err) => {
+          console.error("Turso saveQuestionOverride error:", err);
+        });
+      }
     }
 
     if (batch) {
@@ -367,6 +398,14 @@ export const questionBank = {
 
     questionsCache.set(id, updated);
 
+    if (isTursoActive()) {
+      try {
+        await tursoDb.saveQuestionOverride(id, updated, false);
+      } catch (err) {
+        console.error("Turso updateQuestion error:", err);
+      }
+    }
+
     if (firestore) {
       try {
         await firestore.collection("questions").doc(id).set(updated, { merge: true });
@@ -385,6 +424,14 @@ export const questionBank = {
   async deleteQuestion(id: string): Promise<boolean> {
     await initQuestionBank();
     const deleted = questionsCache.delete(id);
+
+    if (isTursoActive()) {
+      try {
+        await tursoDb.saveQuestionOverride(id, null, true);
+      } catch (err) {
+        console.error("Turso deleteQuestion error:", err);
+      }
+    }
 
     if (firestore) {
       try {
@@ -410,6 +457,16 @@ export const questionBank = {
     for (const id of ids) {
       if (questionsCache.delete(id)) {
         deletedCount++;
+      }
+    }
+
+    if (isTursoActive() && ids.length > 0) {
+      try {
+        for (const id of ids) {
+          await tursoDb.saveQuestionOverride(id, null, true);
+        }
+      } catch (err) {
+        console.error("Turso batch deleteQuestions error:", err);
       }
     }
 

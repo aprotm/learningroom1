@@ -119,7 +119,53 @@ async function runTursoTests() {
   assert.strictEqual(parsedSections[0].correctCount, 42);
   console.log("  PASS: Exam attempt and multi-section telemetry preserved 100%.\n");
 
-  // 4. Clean up
+  // 4. Question & Exam Overrides (Remote Serverless Persistence)
+  console.log("4. Testing Question & Exam Overrides for Serverless Remote Sync...");
+  await client.batch([
+    `CREATE TABLE IF NOT EXISTS question_overrides (
+      id TEXT PRIMARY KEY,
+      data TEXT,
+      isDeleted INTEGER DEFAULT 0,
+      updatedAt TEXT NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS exam_overrides (
+      id TEXT PRIMARY KEY,
+      data TEXT,
+      isDeleted INTEGER DEFAULT 0,
+      updatedAt TEXT NOT NULL
+    )`
+  ], "write");
+
+  // Save question override (updated text)
+  await client.execute({
+    sql: `INSERT INTO question_overrides (id, data, isDeleted, updatedAt) VALUES (?, ?, ?, ?)`,
+    args: ["q-test-1", JSON.stringify({ id: "q-test-1", text: "Updated Math Question" }), 0, new Date().toISOString()]
+  });
+
+  // Mark question override as deleted
+  await client.execute({
+    sql: `INSERT INTO question_overrides (id, data, isDeleted, updatedAt) VALUES (?, ?, ?, ?)`,
+    args: ["q-test-deleted", null, 1, new Date().toISOString()]
+  });
+
+  const qOverrides = await client.execute("SELECT * FROM question_overrides");
+  assert.strictEqual(qOverrides.rows.length, 2);
+  const qActive = qOverrides.rows.find(r => r.id === "q-test-1");
+  const qDel = qOverrides.rows.find(r => r.id === "q-test-deleted");
+  assert.strictEqual(JSON.parse(qActive.data).text, "Updated Math Question");
+  assert.strictEqual(Number(qDel.isDeleted), 1);
+
+  // Save exam override
+  await client.execute({
+    sql: `INSERT INTO exam_overrides (id, data, isDeleted, updatedAt) VALUES (?, ?, ?, ?)`,
+    args: ["exam-test-1", JSON.stringify({ id: "exam-test-1", title: "New De Thi Thu 2026" }), 0, new Date().toISOString()]
+  });
+  const eOverrides = await client.execute("SELECT * FROM exam_overrides WHERE id = ?", ["exam-test-1"]);
+  assert.strictEqual(eOverrides.rows.length, 1);
+  assert.strictEqual(JSON.parse(eOverrides.rows[0].data).title, "New De Thi Thu 2026");
+  console.log("  PASS: Question & Exam overrides persist and hydrate correctly.\n");
+
+  // 5. Clean up
   client.close();
   try {
     if (fs.existsSync(TEST_DB_FILE)) fs.unlinkSync(TEST_DB_FILE);

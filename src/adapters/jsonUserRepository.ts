@@ -6,6 +6,7 @@
 import fs from "fs";
 import path from "path";
 import { IUserRepository, ManagedUser, UserQueryFilter } from "../core/ports/userPort";
+import { db } from "@/lib/db";
 
 const USERS_FILE = path.join(process.cwd(), "src", "data", "db", "users.json");
 
@@ -107,28 +108,62 @@ export class JsonUserRepository implements IUserRepository {
   private cache: ManagedUser[] = [];
   private initialized = false;
 
-  private ensureLoaded() {
-    if (this.initialized) return;
+  private async ensureLoaded() {
+    if (this.initialized && this.cache.length > 0) return;
     try {
-      if (fs.existsSync(USERS_FILE)) {
-        const raw = fs.readFileSync(USERS_FILE, "utf-8");
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 1) {
-          this.cache = parsed.map(this.normalizeUser);
-        } else {
-          // Merge admin with seed cohort
-          const existingAdmin = parsed[0] || SEED_USERS[0];
-          this.cache = [this.normalizeUser(existingAdmin), ...SEED_USERS.slice(1)];
-          this.persist();
+      const realUsers = await db.users.getAll();
+      const allAttempts = await db.attempts.getAll();
+
+      const attemptStats = new Map<string, { count: number; sumScore: number }>();
+      for (const att of allAttempts) {
+        const stats = attemptStats.get(att.userId) || { count: 0, sumScore: 0 };
+        stats.count += 1;
+        stats.sumScore += att.score || 0;
+        attemptStats.set(att.userId, stats);
+      }
+
+      if (realUsers.length > 0) {
+        const seedMap = new Map(SEED_USERS.map((s) => [s.id, s]));
+
+        this.cache = realUsers.map((u) => {
+          const seed = seedMap.get(u.id);
+          const stats = attemptStats.get(u.id);
+          const totalAttempts = stats ? stats.count : (seed?.totalAttempts ?? 0);
+          const averageScore = stats && stats.count > 0 
+            ? Math.round(stats.sumScore / stats.count) 
+            : (seed?.averageScore ?? 0);
+
+          return {
+            id: u.id,
+            username: u.username,
+            email: u.email || `${u.username}@hsa.edu.vn`,
+            fullName: u.fullName || u.username,
+            role: (u.role === "admin" ? "super_admin" : (u.role || "student")) as ManagedUser["role"],
+            status: u.isActive === false ? "banned" : "active",
+            banReason: seed?.banReason,
+            bannedAt: seed?.bannedAt,
+            bannedBy: seed?.bannedBy,
+            targetScore: seed?.targetScore || 110,
+            averageScore,
+            totalAttempts,
+            createdAt: u.createdAt || new Date().toISOString(),
+            lastActiveAt: (u as any).lastLoginAt || u.createdAt || new Date().toISOString(),
+          };
+        });
+
+        // If no student exists in db yet, merge seed students for demo continuity
+        const hasStudents = this.cache.some((u) => u.role === "student");
+        if (!hasStudents) {
+          this.cache = [...this.cache, ...SEED_USERS.slice(1)];
         }
-      } else {
-        this.cache = [...SEED_USERS];
-        this.persist();
+        this.initialized = true;
+        return;
       }
     } catch (e) {
-      console.error("Failed to load users:", e);
-      this.cache = [...SEED_USERS];
+      console.error("Failed to load real users from db:", e);
     }
+
+    this.cache = [...SEED_USERS];
     this.initialized = true;
   }
 
@@ -161,7 +196,7 @@ export class JsonUserRepository implements IUserRepository {
   }
 
   async list(filter?: UserQueryFilter): Promise<{ users: ManagedUser[]; total: number }> {
-    this.ensureLoaded();
+    await this.ensureLoaded();
     let result = [...this.cache];
 
     if (filter?.search) {
@@ -193,7 +228,7 @@ export class JsonUserRepository implements IUserRepository {
   }
 
   async getById(id: string): Promise<ManagedUser | null> {
-    this.ensureLoaded();
+    await this.ensureLoaded();
     return this.cache.find((u) => u.id === id) || null;
   }
 
@@ -203,7 +238,7 @@ export class JsonUserRepository implements IUserRepository {
     reason?: string,
     actorId?: string
   ): Promise<ManagedUser> {
-    this.ensureLoaded();
+    await this.ensureLoaded();
     const user = this.cache.find((u) => u.id === id);
     if (!user) throw new Error(`Không tìm thấy người dùng với ID: ${id}`);
 
@@ -219,16 +254,27 @@ export class JsonUserRepository implements IUserRepository {
     }
 
     this.persist();
+    try {
+      await db.users.update(id, { isActive: status !== "banned" });
+    } catch (err) {
+      console.error("Failed to sync user status to db:", err);
+    }
     return user;
   }
 
   async updateRole(id: string, role: ManagedUser["role"], actorId?: string): Promise<ManagedUser> {
-    this.ensureLoaded();
+    await this.ensureLoaded();
     const user = this.cache.find((u) => u.id === id);
     if (!user) throw new Error(`Không tìm thấy người dùng với ID: ${id}`);
 
     user.role = role;
     this.persist();
+    try {
+      const appRole = role === "super_admin" ? "admin" : (role as any);
+      await db.users.update(id, { role: appRole });
+    } catch (err) {
+      console.error("Failed to sync user role to db:", err);
+    }
     return user;
   }
 }
