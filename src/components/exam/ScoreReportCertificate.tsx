@@ -295,13 +295,13 @@ export function ScoreReportCertificate({
             </div>
 
             <div>
-              <h2 className="text-xs sm:text-sm font-bold tracking-normal uppercase leading-tight text-white font-serif">
+              <h2 className="text-xs sm:text-sm font-bold tracking-normal uppercase leading-tight text-white font-sans">
                 {nfc("HỆ THỐNG KHẢO THÍ CHUẨN HÓA HSAROOM")}
               </h2>
               <h3 className="text-[11px] sm:text-xs font-semibold tracking-normal text-emerald-100 flex items-center gap-1.5 mt-0.5">
                 <span>{nfc("HỘI ĐỒNG ĐÁNH GIÁ NĂNG LỰC HỌC SINH TRUNG HỌC PHỔ THÔNG")}</span>
               </h3>
-              <p className="text-[9.5px] italic text-[#f5d77f]/80 tracking-normal mt-0.5 font-serif">
+              <p className="text-[9.5px] italic text-[#f5d77f]/80 tracking-normal mt-0.5 font-sans">
                 National Standardized Assessment & Aptitude Testing System
               </p>
             </div>
@@ -324,7 +324,7 @@ export function ScoreReportCertificate({
             <span className="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-[#b89758] block mb-1">
               BẢN GHI NHẬN KẾT QUẢ KHẢO THÍ • OFFICIAL MOCK REPORT
             </span>
-            <h1 className="text-lg sm:text-2xl font-black text-[#08331e] tracking-normal uppercase leading-snug font-serif">
+            <h1 className="text-lg sm:text-2xl font-black text-[#08331e] tracking-normal uppercase leading-snug font-sans">
               {nfc("CHỨNG NHẬN KẾT QUẢ THI THỬ HSA")}
             </h1>
             <h2 className="text-xs sm:text-sm font-bold text-slate-700 tracking-normal uppercase mt-0.5">
@@ -472,7 +472,7 @@ export function ScoreReportCertificate({
           <div className="bg-[#f5f9f6] border-2 border-[#08331e]/50 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col justify-between relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#08331e]" />
             <div>
-              <div className="text-xs sm:text-sm font-bold tracking-normal text-[#08331e] uppercase font-serif">
+              <div className="text-xs sm:text-sm font-bold tracking-normal text-[#08331e] uppercase font-sans">
                 {nfc("Tổng điểm bài thi")}
               </div>
               <div className="italic text-[11px] text-emerald-900 font-medium">
@@ -592,11 +592,11 @@ export function ScoreReportCertificate({
           <div className="w-full sm:w-72 text-center sm:text-right relative">
             
             {/* DATE LINE: NO "Hà Nội," prefix */}
-            <div className="italic text-xs sm:text-[13px] text-slate-800 font-medium font-serif">
+            <div className="italic text-xs sm:text-[13px] text-slate-800 font-medium font-sans">
               {nfc(`Ngày ${liveDateTime.day} tháng ${liveDateTime.month} năm ${liveDateTime.year}`)}
             </div>
             
-            <div className="font-bold text-xs sm:text-sm text-slate-900 uppercase tracking-normal mt-1 font-serif">
+            <div className="font-bold text-xs sm:text-sm text-slate-900 uppercase tracking-normal mt-1 font-sans">
               {nfc("TM. HỘI ĐỒNG KHẢO THÍ ĐGNL HSA")}
             </div>
             <div className="italic text-[10.5px] text-slate-600 uppercase tracking-normal">
@@ -623,7 +623,7 @@ export function ScoreReportCertificate({
                     strokeLinecap="round" 
                   />
                 </svg>
-                <span className="block text-[10px] font-serif italic text-blue-950/80 text-center -mt-2">
+                <span className="block text-[10px] font-sans italic text-blue-950/80 text-center -mt-2">
                   Ban Chuyên Môn Khảo Thí
                 </span>
               </div>
@@ -659,7 +659,7 @@ export function ScoreReportCertificate({
                       ★ HSAROOM ASSESSMENT ★
                     </div>
                     <div className="my-0.5">
-                      <span className="font-serif italic font-black text-lg sm:text-xl text-red-600 tracking-normal inline-block">
+                      <span className="font-sans italic font-black text-lg sm:text-xl text-red-600 tracking-normal inline-block">
                         {nfc("ĐÃ XÁC THỰC")}
                       </span>
                     </div>
@@ -675,7 +675,7 @@ export function ScoreReportCertificate({
               </AnimatePresence>
             </div>
 
-            <div className="font-bold text-xs sm:text-sm text-slate-900 mt-1 font-serif">
+            <div className="font-bold text-xs sm:text-sm text-slate-900 mt-1 font-sans">
               {nfc("BAN CHUYÊN MÔN KHẢO THÍ HSAROOM")}
             </div>
             <div className="text-[9.5px] text-slate-500 font-semibold uppercase">
@@ -702,7 +702,7 @@ export function ScoreReportCertificate({
         {/* Floating Action Bar */}
         <div className="no-print bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 max-w-[860px] mx-auto">
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-xl bg-emerald-50 text-[#08331e] border border-emerald-200/80 flex items-center justify-center font-serif font-black text-sm">
+            <span className="w-9 h-9 rounded-xl bg-emerald-50 text-[#08331e] border border-emerald-200/80 flex items-center justify-center font-sans font-black text-sm">
               HSA
             </span>
             <div>
@@ -766,11 +766,11 @@ export function ScoreReportCertificate({
             {/* Modal Header Bar */}
             <div className="no-print bg-[#08331e] text-white px-6 py-4 flex items-center justify-between border-b border-[#b89758]/50">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-lg bg-white/10 border border-[#b89758]/60 flex items-center justify-center text-[#f5d77f] font-serif font-black text-xs">
+                <span className="w-8 h-8 rounded-lg bg-white/10 border border-[#b89758]/60 flex items-center justify-center text-[#f5d77f] font-sans font-black text-xs">
                   HSA
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold leading-tight font-serif">
+                  <h3 className="text-sm font-bold leading-tight font-sans">
                     {nfc("Chứng Nhận Kết Quả Thi Thử HSA")}
                   </h3>
                   <p className="text-[11px] text-emerald-200">

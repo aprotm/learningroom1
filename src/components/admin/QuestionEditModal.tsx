@@ -220,9 +220,12 @@ export function QuestionEditModal({
       const cleanImg = imageUrl.trim();
       const cleanKeyImg = keyImageUrl.trim();
 
-      // If user cleared imageUrl, also ensure no leftover markdown image remains in text
+      // If user cleared imageUrl, also ensure no leftover markdown/HTML image remains in text
       if (!cleanImg) {
-        cleanText = cleanText.replace(/!\[.*?\]\([^)]+\)\s*/gi, "").trim();
+        cleanText = cleanText
+          .replace(/!\[[\s\S]*?\]\([^)]+\)\s*/gi, "")
+          .replace(/<img[^>]*\/?>\s*/gi, "")
+          .trim();
       }
 
       const payload: Record<string, any> = {
@@ -472,7 +475,12 @@ export function QuestionEditModal({
                       type="button"
                       onClick={() => {
                         setImageUrl("");
-                        setText((prev) => prev.replace(/!\[.*?\]\([^)]+\)\s*/gi, "").trim());
+                        setText((prev) =>
+                          prev
+                            .replace(/!\[[\s\S]*?\]\([^)]+\)\s*/gi, "")
+                            .replace(/<img[^>]*\/?>\s*/gi, "")
+                            .trim()
+                        );
                       }}
                       className="text-rose-600 hover:text-rose-700 text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer"
                     >

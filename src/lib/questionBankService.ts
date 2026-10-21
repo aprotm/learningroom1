@@ -397,6 +397,12 @@ export const questionBank = {
     // Explicitly delete images when cleared/set to null or empty string
     if ("imageUrl" in updates && (!updates.imageUrl || updates.imageUrl === "")) {
       delete (updated as any).imageUrl;
+      if (updated.text) {
+        updated.text = updated.text
+          .replace(/!\[[\s\S]*?\]\([^)]+\)\s*/gi, "")
+          .replace(/<img[^>]*\/?>\s*/gi, "")
+          .trim();
+      }
     }
     if ("keyImageUrl" in updates && (!updates.keyImageUrl || updates.keyImageUrl === "")) {
       delete (updated as any).keyImageUrl;
@@ -423,6 +429,48 @@ export const questionBank = {
     }
 
     saveToDisk();
+
+    // Sync update to corresponding static exam JSON file if this question is part of an exam
+    try {
+      const examsDir = path.join(process.cwd(), "src", "data", "exams");
+      if (fs.existsSync(examsDir)) {
+        const files = fs.readdirSync(examsDir);
+        for (const file of files) {
+          if (!file.endsWith(".json")) continue;
+          const examFilePath = path.join(examsDir, file);
+          let modified = false;
+          try {
+            const examContent = JSON.parse(fs.readFileSync(examFilePath, "utf-8"));
+            if (examContent.sections && Array.isArray(examContent.sections)) {
+              for (const sec of examContent.sections) {
+                if (sec.questions && Array.isArray(sec.questions)) {
+                  for (let i = 0; i < sec.questions.length; i++) {
+                    if (sec.questions[i].id === id) {
+                      sec.questions[i] = {
+                        ...sec.questions[i],
+                        ...updated,
+                      };
+                      if (!updated.imageUrl) {
+                        delete sec.questions[i].imageUrl;
+                      }
+                      if (!updated.keyImageUrl) {
+                        delete sec.questions[i].keyImageUrl;
+                      }
+                      modified = true;
+                    }
+                  }
+                }
+              }
+            }
+            if (modified) {
+              fs.writeFileSync(examFilePath, JSON.stringify(examContent, null, 2), "utf-8");
+            }
+          } catch {}
+        }
+      }
+    } catch (err) {
+      console.warn("Exam sync error in updateQuestion:", err);
+    }
     return updated;
   },
 

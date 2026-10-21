@@ -409,6 +409,7 @@ export const tursoDb = {
               ON CONFLICT(id) DO UPDATE SET
                 status = excluded.status,
                 resolutionNotes = excluded.resolutionNotes,
+                questionSnippet = excluded.questionSnippet,
                 resolvedAt = excluded.resolvedAt`,
         args: [
           report.id,

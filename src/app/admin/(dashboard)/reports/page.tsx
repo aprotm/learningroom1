@@ -509,8 +509,16 @@ export default function AdminReportsPage() {
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm, remarkMath]}
                         rehypePlugins={[[rehypeKatex, { strict: false, throwOnError: false }]]}
+                        components={{
+                          img: () => null,
+                        }}
                       >
-                        {preprocessLatex((report.questionSnippet || "").replace(/!\[.*?\]\([^)]+\)\s*/gi, "").trim())}
+                        {preprocessLatex(
+                          (report.questionSnippet || "")
+                            .replace(/!\[[\s\S]*?\]\([^)]+\)\s*/gi, "")
+                            .replace(/<img[^>]*\/?>\s*/gi, "")
+                            .trim()
+                        )}
                       </ReactMarkdown>
                     </div>
                   </div>
@@ -650,11 +658,11 @@ export default function AdminReportsPage() {
             setActiveReportForEdit(null);
           }}
           onSave={async (updatedQ) => {
-            if (activeReportForEdit && activeReportForEdit.status !== "RESOLVED") {
+            if (activeReportForEdit) {
               await handleUpdateStatus(
                 activeReportForEdit.id,
-                "RESOLVED",
-                "Đã chỉnh sửa và khắc phục câu hỏi trực tiếp qua QuestionEditModal.",
+                activeReportForEdit.status === "PENDING" ? "RESOLVED" : activeReportForEdit.status,
+                activeReportForEdit.resolutionNotes || "Đã chỉnh sửa và khắc phục câu hỏi trực tiếp qua QuestionEditModal.",
                 updatedQ?.text
               );
             } else {

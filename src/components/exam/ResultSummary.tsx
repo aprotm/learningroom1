@@ -39,7 +39,7 @@ interface ResultSummaryProps {
   answers: Record<string, string>;
   allQuestions: Question[];
   timeUsedSeconds: number;
-  onReview: () => void;
+  onReview: (sectionIndex?: number) => void;
   onRetake: () => void;
   serverResult?: SubmitExamResult;
   isAdmin?: boolean;
@@ -73,9 +73,10 @@ export function ResultSummary({
     fetch("/api/auth/me")
       .then((res) => res.json())
       .then((data) => {
-        if (isAdmin === undefined && data?.isAdmin) setUserIsAdmin(true);
-        if (data?.fullName) setCurrentUserName(data.fullName);
-        if (data?.avatarUrl) setCurrentUserAvatar(data.avatarUrl);
+        const u = data?.user || data;
+        if (isAdmin === undefined && (data?.isAdmin || u?.role === "admin")) setUserIsAdmin(true);
+        if (u?.fullName) setCurrentUserName(u.fullName);
+        if (u?.avatarUrl) setCurrentUserAvatar(u.avatarUrl);
       })
       .catch(() => {});
   }, [isAdmin]);
@@ -563,7 +564,7 @@ export function ResultSummary({
 
               <button
                 type="button"
-                onClick={onReview}
+                onClick={() => onReview()}
                 className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm hover:shadow transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Eye className="w-4 h-4" /> Xem lại lời giải chi tiết
@@ -702,7 +703,7 @@ export function ResultSummary({
         </h3>
 
         <div className="space-y-4">
-          {sectionStats.map((sec) => (
+          {sectionStats.map((sec, idx) => (
             <div
               key={sec.id}
               className="p-5 rounded-2xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition-colors"
@@ -727,9 +728,21 @@ export function ResultSummary({
                 />
               </div>
 
-              <div className="flex justify-between text-[11px] text-slate-500">
+              <div className="flex justify-between items-center text-[11px] text-slate-500">
                 <span>Độ chính xác: <strong>{sec.accuracy}%</strong></span>
                 <span>Số câu sai: <strong>{sec.wrong}</strong> • Bỏ qua: <strong>{sec.unanswered}</strong></span>
+              </div>
+
+              <div className="mt-3 pt-2.5 border-t border-slate-200/60 flex items-center justify-end">
+                <button
+                  type="button"
+                  onClick={() => onReview(idx)}
+                  className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5 text-blue-600" />
+                  <span>Xem chi tiết đáp án & lời giải {sec.title.split(":")[0] || `Phần ${idx + 1}`}</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                </button>
               </div>
             </div>
           ))}
@@ -760,7 +773,7 @@ export function ResultSummary({
             </div>
             <button
               type="button"
-              onClick={onReview}
+              onClick={() => onReview()}
               className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
             >
               <Eye className="w-4 h-4" />

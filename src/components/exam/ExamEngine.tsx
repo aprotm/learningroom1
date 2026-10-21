@@ -15,7 +15,7 @@ import { QuestionReportModal } from "./QuestionReportModal";
 import { Timer } from "./Timer";
 import { useAutoSave } from "@/hooks/useAutoSave";
 import { AntiCheatWrapper } from "./AntiCheatWrapper";
-import { History, Play, Trash2, ArrowLeft, BookOpen, LayoutGrid } from "lucide-react";
+import { History, Play, Trash2, ArrowLeft, ArrowRight, BookOpen, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import { submitExamAction, SubmitExamResult } from "@/actions/exam";
 import { recordExamMistakes } from "@/lib/mistakeStorage";
@@ -710,9 +710,17 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
           serverResult={submitResult || undefined}
           telemetry={submitResult?.telemetry || telemetryRef.current}
           isAdmin={isAdmin}
-          onReview={() => {
+          onReview={(sectionIndex?: number) => {
             setExamState("review");
-            setCurrentSectionIndex(0);
+            const targetIdx =
+              typeof sectionIndex === "number" && sectionIndex >= 0 && sectionIndex < activeExam.sections.length
+                ? sectionIndex
+                : 0;
+            setCurrentSectionIndex(targetIdx);
+            const targetSec = activeExam.sections[targetIdx];
+            if (targetSec?.questions.length > 0) {
+              setActiveQuestionId(targetSec.questions[0].id);
+            }
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onRetake={() => {
@@ -760,14 +768,49 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                 </button>
               </div>
 
-              {/* Center: Exam Title & Section Pill */}
+              {/* Center: Exam Title & Section Selector */}
               <div className="flex flex-col items-center justify-center min-w-0 text-center">
                 <div className="text-[11px] sm:text-[12px] font-semibold text-slate-600 uppercase tracking-wide truncate max-w-xl">
                   {exam.title}
                 </div>
-                <span className="inline-block mt-0.5 px-3 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase bg-white border border-slate-300 rounded text-slate-800">
-                  {sectionDisplayName}
-                </span>
+                {examState === "review" && activeExam.sections.length > 1 ? (
+                  <div className="flex items-center gap-1 mt-1 bg-slate-200/80 p-0.5 rounded-lg border border-slate-300">
+                    {activeExam.sections.map((sec, idx) => {
+                      const isActive = currentSectionIndex === idx;
+                      const secCorrect = sec.questions.filter((q) => answers[q.id] === q.correctAnswerId).length;
+                      return (
+                        <button
+                          key={sec.id || idx}
+                          type="button"
+                          onClick={() => {
+                            setCurrentSectionIndex(idx);
+                            if (sec.questions.length > 0) setActiveQuestionId(sec.questions[0].id);
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                          className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                            isActive
+                              ? "bg-[#0F766E] text-white shadow-xs"
+                              : "bg-white text-slate-700 hover:bg-slate-50"
+                          }`}
+                          title={`Xem đáp án & lời giải ${sec.title}`}
+                        >
+                          <span>{`Phần ${idx + 1}`}</span>
+                          <span
+                            className={`text-[9.5px] px-1.5 py-0.2 rounded-full font-mono font-bold ${
+                              isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
+                            }`}
+                          >
+                            {secCorrect}/{sec.questions.length}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <span className="inline-block mt-0.5 px-3 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase bg-white border border-slate-300 rounded text-slate-800">
+                    {sectionDisplayName}
+                  </span>
+                )}
               </div>
 
               {/* Right: Timer & NỘP BÀI */}
@@ -1123,13 +1166,47 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                 {isLastSection ? "NỘP BÀI" : "CHUYỂN PHẦN TIẾP THEO"}
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={() => setExamState("submitted")}
-                className="px-8 py-2.5 rounded-lg bg-[#0F766E] hover:bg-[#0D625B] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer"
-              >
-                QUAY LẠI BẢNG KẾT QUẢ
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {currentSectionIndex > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const prevIdx = currentSectionIndex - 1;
+                      setCurrentSectionIndex(prevIdx);
+                      const prevSec = activeExam.sections[prevIdx];
+                      if (prevSec?.questions.length > 0) setActiveQuestionId(prevSec.questions[0].id);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="px-5 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center gap-1.5"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span>Xem lại Phần {currentSectionIndex}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setExamState("submitted")}
+                  className="px-6 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  QUAY LẠI BẢNG KẾT QUẢ
+                </button>
+                {currentSectionIndex < activeExam.sections.length - 1 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextIdx = currentSectionIndex + 1;
+                      setCurrentSectionIndex(nextIdx);
+                      const nextSec = activeExam.sections[nextIdx];
+                      if (nextSec?.questions.length > 0) setActiveQuestionId(nextSec.questions[0].id);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="px-5 py-2.5 rounded-lg bg-[#0F766E] hover:bg-[#0D625B] text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
+                  >
+                    <span>Xem tiếp Phần {currentSectionIndex + 2}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
             )}
           </div>
         </main>

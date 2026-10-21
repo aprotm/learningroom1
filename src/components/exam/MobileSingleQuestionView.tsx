@@ -159,7 +159,7 @@ export function MobileSingleQuestionView({
           {/* Previous Button */}
           <button
             type="button"
-            disabled={questionIndex === 0}
+            disabled={questionIndex === 0 && examState === "taking"}
             onClick={onPrev}
             className="flex-1 min-h-[46px] px-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-35 disabled:hover:bg-transparent font-bold text-xs flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer"
             aria-label="Câu trước"
@@ -185,7 +185,7 @@ export function MobileSingleQuestionView({
           </button>
 
           {/* Next Button or Submit */}
-          {isLastQuestion ? (
+          {isLastQuestion && examState === "taking" ? (
             <button
               type="button"
               onClick={onSubmitOrNextSection}
@@ -201,7 +201,7 @@ export function MobileSingleQuestionView({
               className="flex-1 min-h-[46px] px-3 rounded-xl bg-[#0F766E] hover:bg-[#0D625B] text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-all cursor-pointer"
               aria-label="Câu tiếp"
             >
-              <span>Câu tiếp</span>
+              <span>{isLastQuestion && examState === "review" ? "Phần tiếp" : "Câu tiếp"}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           )}
