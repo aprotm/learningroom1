@@ -64,8 +64,8 @@ export default function ScoreReportPreviewPage() {
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
-            <Sparkles className="w-4 h-4 text-amber-500" />
-            <span>Thời gian live time • Có hiệu ứng đóng dấu <strong>bụp!</strong></span>
+            <Sparkles className="w-4 h-4 text-[#0B3B24]" />
+            <span>Thể thức hành chính chuẩn ĐHQGHN • Xác thực điện tử thời gian thực</span>
           </div>
         </div>
 

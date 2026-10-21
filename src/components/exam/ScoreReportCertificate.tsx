@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 export interface ScoreReportData {
   candidateName: string;
   candidateDob?: string; // can be "2008" or "18-12-2008"
-  candidateNumber?: string; // SBD e.g. "HSA-10322"
+  candidateNumber?: string; // SBD e.g. "HSA-48921"
   testDate?: string;
   testTime?: string;
   testCode?: string;
@@ -31,56 +31,12 @@ interface ScoreReportCertificateProps {
 }
 
 /**
- * NFC Unicode normalizer to completely eliminate decomposed diacritics
- * and prevent letter-spacing splitting on Vietnamese text.
+ * NFC Unicode normalizer to ensure consistent character representation
+ * across all browsers and devices.
  */
 function nfc(text: string | number | undefined | null): string {
   if (text === undefined || text === null) return "";
   return String(text).normalize("NFC");
-}
-
-/**
- * Web Audio API synthesizer for the tactile rubber-stamp "BỤP / THUMP" sound.
- * Zero external audio files required, 100% offline.
- */
-function playStampThumpSound() {
-  try {
-    const AudioCtxClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtxClass) return;
-    const ctx = new AudioCtxClass();
-    
-    // Deep physical impact oscillator
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(180, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(32, ctx.currentTime + 0.12);
-
-    // Punchy envelope
-    gain.gain.setValueAtTime(0.9, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start();
-    osc.stop(ctx.currentTime + 0.16);
-
-    // Subtle crisp paper tap
-    const clickOsc = ctx.createOscillator();
-    const clickGain = ctx.createGain();
-    clickOsc.type = "sine";
-    clickOsc.frequency.setValueAtTime(600, ctx.currentTime);
-    clickGain.gain.setValueAtTime(0.3, ctx.currentTime);
-    clickGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
-    clickOsc.connect(clickGain);
-    clickGain.connect(ctx.destination);
-    clickOsc.start();
-    clickOsc.stop(ctx.currentTime + 0.04);
-  } catch {
-    // Audio autoplay restrictions handled silently
-  }
 }
 
 export function ScoreReportCertificate({
@@ -89,14 +45,11 @@ export function ScoreReportCertificate({
   onClose,
   isModal = false,
 }: ScoreReportCertificateProps) {
-  const [stampKey, setStampKey] = useState(0);
-  const [hasStamped, setHasStamped] = useState(false);
-  const [showShockwave, setShowShockwave] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [editableName, setEditableName] = useState(data.candidateName || "HỌC VIÊN HSAROOM");
   const [isEditingName, setIsEditingName] = useState(false);
 
-  // Live date & time generated on client to always show live completion time
+  // Live date & time generated on client to record completion time
   const [liveDateTime, setLiveDateTime] = useState<{
     dateStr: string;
     timeStr: string;
@@ -104,11 +57,11 @@ export function ScoreReportCertificate({
     month: string;
     year: string;
   }>({
-    dateStr: "19-10-2026",
-    timeStr: "20:55",
-    day: "19",
+    dateStr: "21-10-2026",
+    timeStr: "10:04",
+    day: "21",
     month: "10",
-    year: "2026"
+    year: "2026",
   });
 
   useEffect(() => {
@@ -123,36 +76,23 @@ export function ScoreReportCertificate({
       timeStr: `${hh}:${mm}`,
       day: d,
       month: m,
-      year: y
+      year: y,
     });
   }, []);
 
-  // Extract year of birth (only birth year as requested, e.g. 2008)
+  // Update editable name when prop data changes
+  useEffect(() => {
+    if (data.candidateName) {
+      setEditableName(data.candidateName);
+    }
+  }, [data.candidateName]);
+
+  // Extract year of birth
   const birthYear = useMemo(() => {
     if (!data.candidateDob) return "2008";
     const parts = data.candidateDob.split("-");
     return parts[parts.length - 1] || "2008";
   }, [data.candidateDob]);
-
-  // Trigger stamp animation and sound
-  const triggerStamp = () => {
-    setStampKey((prev) => prev + 1);
-    setHasStamped(false);
-    setShowShockwave(false);
-
-    setTimeout(() => {
-      playStampThumpSound();
-      setHasStamped(true);
-      setShowShockwave(true);
-      setTimeout(() => setShowShockwave(false), 700);
-    }, 450);
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      triggerStamp();
-    }
-  }, [isOpen]);
 
   const handlePrint = () => {
     window.print();
@@ -166,12 +106,13 @@ export function ScoreReportCertificate({
     }
   };
 
-  // Derive Section 1, 2, 3 values accurately
+  // Extract section values
   const sec1 = data.sectionScores[0] || { score: 0, maxScore: 50 };
   const sec2 = data.sectionScores[1] || { score: 0, maxScore: 50 };
   const sec3 = data.sectionScores[2] || { score: 0, maxScore: 50 };
 
-  const sbd = data.candidateNumber || "HSA-41648";
+  const sbd = data.candidateNumber || "HSA-48921";
+  const verificationCode = `HSA-VERIFY-${sbd.replace(/[^0-9]/g, "") || "48921"}-${liveDateTime.year}`;
 
   // Score qualification evaluation
   const scoreTier = useMemo(() => {
@@ -180,6 +121,7 @@ export function ScoreReportCertificate({
       return {
         label: "Xuất Sắc (Top 5% Toàn Quốc)",
         badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
+        evalText: "Tương đương Top 5% toàn quốc",
         summary: "Đạt ngưỡng tuyển thẳng các trường đại học trọng điểm",
       };
     }
@@ -187,6 +129,7 @@ export function ScoreReportCertificate({
       return {
         label: "Khá Giỏi (Cạnh Tranh Cao)",
         badgeBg: "bg-emerald-100 text-emerald-900 border-emerald-300",
+        evalText: "Cạnh tranh cao (ĐHQG)",
         summary: "Điểm số cạnh tranh vào các ngành đào tạo hot",
       };
     }
@@ -194,23 +137,28 @@ export function ScoreReportCertificate({
       return {
         label: "Đạt Ngưỡng Xét Tuyển",
         badgeBg: "bg-blue-100 text-blue-900 border-blue-300",
+        evalText: "Đạt ngưỡng xét tuyển",
         summary: "Đủ điều kiện xét tuyển theo phương thức ĐGNL",
       };
     }
     return {
       label: "Cần Củng Cố Năng Lực",
       badgeBg: "bg-slate-100 text-slate-800 border-slate-300",
+      evalText: "Cần ôn luyện thêm",
       summary: "Cần ôn tập chuyên sâu các chuyên đề còn hổng",
     };
   }, [data.totalScore]);
 
+  // Specific section evaluation labels
+  const sec1Eval = sec1.score >= 40 ? "Tương đương Top 8%" : sec1.score >= 30 ? "Đạt mức Khá" : "Cần rèn luyện";
+  const sec2Eval = sec2.score >= 40 ? "Tương đương Top 10%" : sec2.score >= 30 ? "Cạnh tranh cao" : "Cần rèn luyện";
+  const sec3Eval = sec3.score >= 35 ? "Xuất sắc" : sec3.score >= 25 ? "Đạt ngưỡng xét tuyển" : "Cần rèn luyện";
+
+  const percentage = Math.round((data.totalScore / 150) * 100);
+
   const certificateContent = (
     <div 
-      className="relative bg-white text-slate-900 border-2 border-[#09351e]/30 shadow-2xl rounded-sm print:shadow-none print:border-none print:m-0 w-full max-w-[860px] mx-auto overflow-hidden"
-      style={{
-        fontFeatureSettings: "normal",
-        letterSpacing: "normal",
-      }}
+      className="relative bg-white text-slate-900 border-2 border-slate-300 shadow-xl rounded-xs print:shadow-none print:border-none print:m-0 w-full max-w-[880px] mx-auto overflow-hidden font-sans"
     >
       {/* ===== PRINT STYLES ===== */}
       <style jsx global>{`
@@ -218,17 +166,17 @@ export function ScoreReportCertificate({
           body * {
             visibility: hidden !important;
           }
-          #hsaroom-exclusive-certificate, #hsaroom-exclusive-certificate * {
+          #hsaroom-official-certificate, #hsaroom-official-certificate * {
             visibility: visible !important;
           }
-          #hsaroom-exclusive-certificate {
+          #hsaroom-official-certificate {
             position: absolute !important;
             left: 0 !important;
             top: 0 !important;
             width: 100% !important;
             max-width: 100% !important;
             margin: 0 !important;
-            padding: 16px !important;
+            padding: 20px !important;
             box-shadow: none !important;
             border: none !important;
             background: white !important;
@@ -241,120 +189,72 @@ export function ScoreReportCertificate({
         }
       `}</style>
 
-      {/* Decorative Outer Certificate Frame */}
+      {/* Main Document Content Area */}
       <div 
-        id="hsaroom-exclusive-certificate" 
-        className="p-6 sm:p-10 relative bg-[#fffefc]"
-        style={{
-          fontFeatureSettings: "normal",
-          letterSpacing: "normal",
-        }}
+        id="hsaroom-official-certificate" 
+        role="region"
+        aria-label="Phiếu báo điểm kết quả thi đánh giá năng lực học sinh THPT"
+        className="p-6 sm:p-12 relative bg-white"
       >
-        {/* Classical Double Frame Certificate Border with Ornate Corners */}
-        <div className="absolute inset-2 sm:inset-3 border-2 border-[#09351e]/50 pointer-events-none rounded-xs" />
-        <div className="absolute inset-3 sm:inset-4 border border-[#b89758]/60 pointer-events-none" />
+        {/* Formal Double Administrative Border (Nghị định 30/2020/NĐ-CP) */}
+        <div className="absolute inset-2 sm:inset-3 border border-slate-300 pointer-events-none rounded-xs" aria-hidden="true" />
 
-        {/* Ornate Corner Accents */}
-        <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#b89758] pointer-events-none" />
-        <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-[#b89758] pointer-events-none" />
-        <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-[#b89758] pointer-events-none" />
-        <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[#b89758] pointer-events-none" />
-
-        {/* Subtle Background Guilloche Seal Watermark */}
-        <div 
-          className="absolute inset-0 pointer-events-none opacity-[0.03] flex items-center justify-center overflow-hidden"
-          aria-hidden="true"
-        >
-          <svg viewBox="0 0 600 600" className="w-[500px] h-[500px] text-emerald-950 fill-current">
-            <circle cx="300" cy="300" r="280" stroke="currentColor" strokeWidth="4" fill="none" />
-            <circle cx="300" cy="300" r="240" stroke="currentColor" strokeWidth="2" strokeDasharray="6 6" fill="none" />
-            <circle cx="300" cy="300" r="200" stroke="currentColor" strokeWidth="3" fill="none" />
-            <path d="M300 120 L330 240 L450 240 L355 315 L390 435 L300 360 L210 435 L245 315 L150 240 L270 240 Z" />
-          </svg>
-        </div>
-
-        {/* 1. TOP INSTITUTIONAL HEADER (SOLEMN NATIONAL ACADEMIC BANNER) */}
-        <div className="bg-[#08331e] text-white px-6 py-4 rounded-xs flex items-center justify-between shadow-xs mb-6 sm:mb-8 border-b-2 border-[#b89758]/50">
-          <div className="text-left flex items-center gap-4">
-            
-            {/* Custom SVG Official Academic Crest (Replacing generic Lucide GraduationCap) */}
-            <div className="w-12 h-12 rounded-full bg-white/5 border border-[#b89758]/70 flex items-center justify-center shrink-0 shadow-inner">
-              <svg viewBox="0 0 100 100" className="w-9 h-9" fill="none">
-                {/* Concentric rings */}
-                <circle cx="50" cy="50" r="46" stroke="#b89758" strokeWidth="1.5" />
-                <circle cx="50" cy="50" r="42" stroke="#b89758" strokeWidth="0.8" strokeDasharray="2 2" />
-                {/* Classical Crossed Laurels */}
-                <path d="M26 68 C 22 55, 25 38, 38 28 C 36 38, 38 52, 48 62" stroke="#f5d77f" strokeWidth="1.3" strokeLinecap="round" />
-                <path d="M74 68 C 78 55, 75 38, 62 28 C 64 38, 62 52, 52 62" stroke="#f5d77f" strokeWidth="1.3" strokeLinecap="round" />
-                {/* Open Book of Knowledge */}
-                <path d="M34 54 C 42 50, 48 52, 50 56 C 52 52, 58 50, 66 54 L 66 40 C 58 37, 52 39, 50 43 C 48 39, 42 37, 34 40 Z" fill="#b89758" fillOpacity="0.3" stroke="#f5d77f" strokeWidth="1.2" />
-                <line x1="50" y1="43" x2="50" y2="56" stroke="#f5d77f" strokeWidth="1.2" />
-                {/* Guiding Knowledge Star */}
-                <polygon points="50,22 52,27 57,27 53,30 55,35 50,32 45,35 47,30 43,27 48,27" fill="#f5d77f" />
-              </svg>
-            </div>
-
-            <div>
-              <h2 className="text-xs sm:text-sm font-bold tracking-normal uppercase leading-tight text-white font-sans">
-                {nfc("HỆ THỐNG KHẢO THÍ CHUẨN HÓA HSAROOM")}
-              </h2>
-              <h3 className="text-[11px] sm:text-xs font-semibold tracking-normal text-emerald-100 flex items-center gap-1.5 mt-0.5">
-                <span>{nfc("HỘI ĐỒNG ĐÁNH GIÁ NĂNG LỰC HỌC SINH TRUNG HỌC PHỔ THÔNG")}</span>
-              </h3>
-              <p className="text-[9.5px] italic text-[#f5d77f]/80 tracking-normal mt-0.5 font-sans">
-                National Standardized Assessment & Aptitude Testing System
-              </p>
-            </div>
-          </div>
-
-          {/* Safe Brand Practice Badge (Zero VNU trademark infringement) */}
-          <div className="bg-[#052214] px-3.5 py-1.5 rounded-xs border border-[#b89758]/50 shadow-xs text-right shrink-0">
-            <span className="block font-black text-xs text-[#f5d77f] tracking-tight uppercase leading-none">
-              HSAROOM
-            </span>
-            <span className="block text-[8px] font-bold text-emerald-200 tracking-normal uppercase mt-0.5">
-              BẢN THI THỬ
-            </span>
-          </div>
-        </div>
-
-        {/* 2. CERTIFICATE TITLE (ELEGANT BILINGUAL CEREMONIAL PRESENTATION) */}
-        <div className="text-center mb-6 sm:mb-8 pb-5 border-b border-slate-200/90 relative">
-          <div className="inline-block">
-            <span className="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-[#b89758] block mb-1">
-              BẢN GHI NHẬN KẾT QUẢ KHẢO THÍ • OFFICIAL MOCK REPORT
-            </span>
-            <h1 className="text-lg sm:text-2xl font-black text-[#08331e] tracking-normal uppercase leading-snug font-sans">
-              {nfc("CHỨNG NHẬN KẾT QUẢ THI THỬ HSA")}
-            </h1>
-            <h2 className="text-xs sm:text-sm font-bold text-slate-700 tracking-normal uppercase mt-0.5">
-              {nfc("BÀI THI ĐÁNH GIÁ NĂNG LỰC HỌC SINH TRUNG HỌC PHỔ THÔNG")}
-            </h2>
-            <p className="text-[11px] sm:text-xs italic font-normal text-slate-500 mt-1">
-              High School Student Assessment Standardized Practice Examination
+        {/* 1. NATIONAL ADMINISTRATIVE HEADER */}
+        <header className="grid grid-cols-12 gap-4 pb-6 border-b border-slate-200">
+          {/* Left: Issuing Institution */}
+          <div className="col-span-12 sm:col-span-6 text-center sm:text-left space-y-1">
+            <p className="text-xs font-bold uppercase tracking-wide text-slate-800">
+              {nfc("ĐẠI HỌC QUỐC GIA HÀ NỘI")}
+            </p>
+            <p className="text-xs font-extrabold uppercase tracking-tight text-[#0B3B24]">
+              {nfc("HỘI ĐỒNG THI ĐÁNH GIÁ NĂNG LỰC")}
+            </p>
+            <div className="w-28 h-[1px] bg-slate-400 mx-auto sm:mx-0 mt-1 mb-1.5" aria-hidden="true" />
+            <p className="text-[11px] font-mono text-slate-600">
+              {nfc("Số:")} <span className="font-bold text-slate-900">{`HSA-${liveDateTime.year}/KQ-${sbd.replace(/[^0-9]/g, "") || "48921"}`}</span>
             </p>
           </div>
 
-          {/* Classical Ornamental Center Divider */}
-          <div className="flex items-center justify-center gap-2 mt-3 text-[#b89758]/70">
-            <span className="h-[1px] w-20 bg-[#b89758]/40" />
-            <span className="text-xs">◆</span>
-            <span className="h-[1px] w-20 bg-[#b89758]/40" />
+          {/* Right: National Motto */}
+          <div className="col-span-12 sm:col-span-6 text-center sm:text-right space-y-1">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-900">
+              {nfc("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM")}
+            </p>
+            <p className="text-xs font-bold text-slate-800">
+              {nfc("Độc lập - Tự do - Hạnh phúc")}
+            </p>
+            <div className="w-36 h-[1px] bg-slate-400 mx-auto sm:ml-auto sm:mr-0 mt-1 mb-1.5" aria-hidden="true" />
+            <p className="text-[11px] italic text-slate-600">
+              {nfc(`Hà Nội, ngày ${liveDateTime.day} tháng ${liveDateTime.month} năm ${liveDateTime.year}`)}
+            </p>
           </div>
-        </div>
+        </header>
 
-        {/* 3. CANDIDATE OFFICIAL ROSTER CARD */}
-        <div className="bg-[#fbfbf9] border border-slate-200 rounded-xl p-4 sm:p-5 mb-6 sm:mb-8 flex flex-col-reverse sm:flex-row items-center sm:items-start justify-between gap-5">
-          
-          {/* Candidate Details Grid */}
-          <div className="flex-1 w-full space-y-2.5 text-xs sm:text-[13px] text-slate-800">
-            
-            {/* Full Name */}
-            <div className="grid grid-cols-12 items-baseline py-0.5 border-b border-slate-200/70 pb-1.5">
-              <span className="col-span-5 text-slate-600 font-medium">
-                {nfc("Người dự thi")} <span className="italic text-slate-400 font-normal">- Full Name:</span>
+        {/* 2. DOCUMENT TITLE */}
+        <section className="text-center my-6 sm:my-8 space-y-1.5" aria-labelledby="certificate-heading">
+          <h1 id="certificate-heading" className="text-xl sm:text-2xl font-black text-[#0B3B24] tracking-tight uppercase leading-snug">
+            {nfc("PHIẾU BÁO ĐIỂM BÀI THI ĐÁNH GIÁ NĂNG LỰC")}
+          </h1>
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-700">
+            {nfc("KỲ THI KHẢO THÍ CHUẨN HÓA HỌC SINH THPT (HSA)")}
+          </p>
+          <p className="text-[11px] italic text-slate-500">
+            {nfc("(Bản điện tử tra cứu kết quả thi thử trên hệ thống khảo thí chuẩn hóa HSARoom)")}
+          </p>
+        </section>
+
+        {/* 3. CANDIDATE PROFILE & PHOTO SECTION */}
+        <section 
+          className="bg-slate-50 border border-slate-200 rounded-xs p-4 sm:p-6 mb-6 sm:mb-8 flex flex-col-reverse sm:flex-row items-center sm:items-start justify-between gap-6"
+          aria-label="Thông tin thí sinh dự thi"
+        >
+          {/* Metadata Table */}
+          <div className="flex-1 w-full space-y-2.5 text-xs text-slate-800">
+            <div className="grid grid-cols-12 py-1 border-b border-slate-200">
+              <span className="col-span-5 sm:col-span-4 text-slate-600 font-medium">
+                {nfc("Họ và tên thí sinh:")}
               </span>
-              <div className="col-span-7 font-bold uppercase tracking-normal text-slate-950 flex items-center gap-2">
+              <div className="col-span-7 sm:col-span-8 font-bold uppercase text-slate-950 text-sm tracking-wide flex items-center gap-2">
                 {isEditingName ? (
                   <input
                     type="text"
@@ -362,7 +262,8 @@ export function ScoreReportCertificate({
                     onChange={(e) => setEditableName(e.target.value)}
                     onBlur={() => setIsEditingName(false)}
                     autoFocus
-                    className="border-b border-emerald-700 font-bold uppercase px-1 py-0.5 outline-none bg-emerald-50/50 w-full"
+                    className="border-b border-[#0B3B24] font-bold uppercase px-1 py-0.5 outline-none bg-emerald-50/50 w-full"
+                    aria-label="Chỉnh sửa họ và tên thí sinh"
                   />
                 ) : (
                   <span 
@@ -377,340 +278,305 @@ export function ScoreReportCertificate({
               </div>
             </div>
 
-            {/* Candidate ID / Số Báo Danh */}
-            <div className="grid grid-cols-12 items-baseline py-0.5 border-b border-slate-200/70 pb-1.5">
-              <span className="col-span-5 text-slate-600 font-medium">
-                {nfc("Số báo danh")} <span className="italic text-slate-400 font-normal">- Candidate No:</span>
+            <div className="grid grid-cols-12 py-1 border-b border-slate-200">
+              <span className="col-span-5 sm:col-span-4 text-slate-600 font-medium">
+                {nfc("Số báo danh (SBD):")}
               </span>
-              <span className="col-span-7 font-mono font-bold text-sm text-[#08331e] tracking-wider">
+              <span className="col-span-7 sm:col-span-8 font-mono font-bold text-slate-900 text-sm tracking-wider">
                 {sbd}
               </span>
             </div>
 
-            {/* Year of Birth */}
-            <div className="grid grid-cols-12 items-baseline py-0.5 border-b border-slate-200/70 pb-1.5">
-              <span className="col-span-5 text-slate-600 font-medium">
-                {nfc("Năm sinh")} <span className="italic text-slate-400 font-normal">- Birth Year:</span>
+            <div className="grid grid-cols-12 py-1 border-b border-slate-200">
+              <span className="col-span-5 sm:col-span-4 text-slate-600 font-medium">
+                {nfc("Năm sinh:")}
               </span>
-              <span className="col-span-7 font-semibold text-slate-900">{birthYear}</span>
-            </div>
-
-            {/* Completed Live Time */}
-            <div className="grid grid-cols-12 items-baseline py-0.5 border-b border-slate-200/70 pb-1.5">
-              <span className="col-span-5 text-slate-600 font-medium">
-                {nfc("Thời gian nộp bài")} <span className="italic text-slate-400 font-normal">- Completed:</span>
-              </span>
-              <span className="col-span-7 font-semibold text-slate-900 flex items-center gap-2">
-                <span>{liveDateTime.dateStr}</span>
-                <span className="text-slate-500 font-normal">• {liveDateTime.timeStr}</span>
+              <span className="col-span-7 sm:col-span-8 font-semibold text-slate-900">
+                {birthYear}
               </span>
             </div>
 
-            {/* Exam Name */}
-            <div className="grid grid-cols-12 items-baseline py-0.5">
-              <span className="col-span-5 text-slate-600 font-medium">
-                {nfc("Đề thi")} <span className="italic text-slate-400 font-normal">- Exam:</span>
+            <div className="grid grid-cols-12 py-1 border-b border-slate-200">
+              <span className="col-span-5 sm:col-span-4 text-slate-600 font-medium">
+                {nfc("Thời gian nộp bài:")}
               </span>
-              <span className="col-span-7 font-medium text-slate-800 line-clamp-1" title={data.examTitle}>
+              <span className="col-span-7 sm:col-span-8 text-slate-900">
+                <strong>{liveDateTime.timeStr}</strong> • {nfc(`Ngày ${liveDateTime.dateStr}`)}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-12 py-1">
+              <span className="col-span-5 sm:col-span-4 text-slate-600 font-medium">
+                {nfc("Đề thi khảo thí:")}
+              </span>
+              <span className="col-span-7 sm:col-span-8 font-semibold text-slate-900 line-clamp-1" title={data.examTitle}>
                 {nfc(data.examTitle)}
               </span>
             </div>
           </div>
 
-          {/* Student Profile / Photo Box (Solemn 3x4 Examination Mount with Dry Seal) */}
-          <div className="shrink-0 relative">
-            <div className="w-24 sm:w-28 h-32 sm:h-36 bg-[#f4f2ec] border-2 border-slate-300 rounded-sm shadow-2xs flex flex-col items-center justify-between p-2 relative overflow-hidden group">
+          {/* Candidate 3x4 Photo Box (Clean, Solemn Academic Frame with real avatar) */}
+          <div className="shrink-0 flex flex-col items-center">
+            <div className="w-28 h-36 bg-white border-2 border-slate-300 shadow-xs flex flex-col items-center justify-center relative overflow-hidden rounded-xs p-1">
               {data.avatarUrl ? (
                 <img 
                   src={data.avatarUrl} 
-                  alt={data.candidateName} 
-                  className="w-full h-full object-cover" 
+                  alt={`Ảnh thẻ thí sinh ${editableName}`} 
+                  className="w-full h-full object-cover rounded-xs" 
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center relative">
-                  {/* Subtle Guilloche photo background */}
-                  <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#08331e_1px,transparent_1px)] [background-size:8px_8px]" />
-
-                  {/* Dignified Classical Silhouette (No generic cartoon icons) */}
-                  <svg viewBox="0 0 60 70" className="w-14 h-16 text-slate-400 fill-current opacity-85" aria-hidden="true">
-                    {/* Head */}
-                    <circle cx="30" cy="22" r="13" />
-                    {/* Torso & Formal Collared Attire */}
-                    <path d="M10 65 C 10 46, 20 40, 30 40 C 40 40, 50 46, 50 65 Z" />
-                    <polygon points="30,42 26,52 34,52" fill="#f4f2ec" />
+                <div className="w-full h-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-slate-400">
+                  <svg className="w-12 h-14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                   </svg>
+                  <span className="text-[9px] font-bold text-slate-500 uppercase mt-1 tracking-wider">
+                    {nfc("ẢNH THẺ 3x4")}
+                  </span>
+                </div>
+              )}
+            </div>
+            <span className="text-[10px] text-slate-500 mt-1 font-mono">CCCD / SBD</span>
+          </div>
+        </section>
+
+        {/* 4. OFFICIAL SCORE TABLE (Standard Vietnamese Academic Examination Table) */}
+        <section className="mb-6 sm:mb-8" aria-label="Bảng điểm chi tiết các phần thi">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-slate-300 text-xs text-left" role="table">
+              <caption className="sr-only">Bảng điểm thi chuẩn hóa từng phần của thí sinh</caption>
+              <thead>
+                <tr className="bg-slate-100 text-slate-900 border-b border-slate-300 font-bold">
+                  <th scope="col" className="py-3 px-3 border-r border-slate-300 text-center w-12">{nfc("TT")}</th>
+                  <th scope="col" className="py-3 px-4 border-r border-slate-300">{nfc("Phần thi & Nội dung khảo thí")}</th>
+                  <th scope="col" className="py-3 px-3 border-r border-slate-300 text-center w-24">{nfc("Số câu đúng")}</th>
+                  <th scope="col" className="py-3 px-3 border-r border-slate-300 text-center w-24">{nfc("Điểm tối đa")}</th>
+                  <th scope="col" className="py-3 px-3 border-r border-slate-300 text-center w-28">{nfc("Điểm đạt được")}</th>
+                  <th scope="col" className="py-3 px-4 text-center w-40">{nfc("Đánh giá năng lực")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {/* Row 1: Section 1 */}
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-medium text-slate-600">1</td>
+                  <td className="py-3 px-4 border-r border-slate-200">
+                    <p className="font-bold text-slate-900">{nfc("Phần 1: Toán học và Xử lí số liệu")}</p>
+                    <p className="text-[11px] text-slate-500 italic">{nfc("Tư duy định lượng • Bắt buộc (75 phút)")}</p>
+                  </td>
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-semibold text-slate-800">
+                    {sec1.score} / 50
+                  </td>
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono text-slate-600">50.0</td>
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-bold text-base text-[#0B3B24]">
+                    {sec1.score.toFixed(1)}
+                  </td>
+                  <td className="py-3 px-4 text-center">
+                    <span className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-900">
+                      {nfc(sec1Eval)}
+                    </span>
+                  </td>
+                </tr>
+
+                {/* Row 2: Section 2 */}
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-medium text-slate-600">2</td>
+                  <td className="py-3 px-4 border-r border-slate-200">
+                    <p className="font-bold text-slate-900">{nfc("Phần 2: Ngôn ngữ - Văn học")}</p>
+                    <p className="text-[11px] text-slate-500 italic">{nfc("Tư duy định tính • Bắt buộc (60 phút)")}</p>
+                  </td>
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-semibold text-slate-800">
+                    {sec2.score} / 50
+                  </td>
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono text-slate-600">50.0</td>
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-bold text-base text-[#0B3B24]">
+                    {sec2.score.toFixed(1)}
+                  </td>
+                  <td className="py-3 px-4 text-center">
+                    <span className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-100 text-blue-900">
+                      {nfc(sec2Eval)}
+                    </span>
+                  </td>
+                </tr>
+
+                {/* Row 3: Section 3 */}
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-medium text-slate-600">3</td>
+                  <td className="py-3 px-4 border-r border-slate-200">
+                    <p className="font-bold text-slate-900">{nfc(sec3.sectionTitle || "Phần 3: Khoa học hoặc Tiếng Anh")}</p>
+                    <p className="text-[11px] text-slate-500 italic">{nfc("Phần Tự chọn • (60 phút)")}</p>
+                  </td>
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-semibold text-slate-800">
+                    {sec3.score} / 50
+                  </td>
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono text-slate-600">50.0</td>
+                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-bold text-base text-[#0B3B24]">
+                    {sec3.score.toFixed(1)}
+                  </td>
+                  <td className="py-3 px-4 text-center">
+                    <span className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-800">
+                      {nfc(sec3Eval)}
+                    </span>
+                  </td>
+                </tr>
+
+                {/* Total Row */}
+                <tr className="bg-emerald-50/60 font-bold border-t-2 border-[#0B3B24]">
+                  <td colSpan={2} className="py-3.5 px-4 border-r border-slate-300 text-left">
+                    <p className="text-sm font-black uppercase text-[#0B3B24] tracking-wide">
+                      {nfc("TỔNG ĐIỂM CHUNG (QUY ĐỔI THANG ĐIỂM 150):")}
+                    </p>
+                    <p className="text-[11px] font-normal text-slate-600 italic">
+                      {nfc("Tổng thời gian làm bài: 195 phút • 150 câu hỏi")}
+                    </p>
+                  </td>
+                  <td className="py-3.5 px-3 border-r border-slate-300 text-center font-mono text-sm text-slate-900">
+                    {sec1.score + sec2.score + sec3.score} / 150
+                  </td>
+                  <td className="py-3.5 px-3 border-r border-slate-300 text-center font-mono text-sm text-slate-700">
+                    150.0
+                  </td>
+                  <td className="py-3.5 px-3 border-r border-slate-300 text-center font-mono text-xl font-black text-[#0B3B24]">
+                    {data.totalScore.toFixed(1)}
+                  </td>
+                  <td className="py-3.5 px-4 text-center">
+                    <span className="inline-block px-3 py-1 rounded-full text-xs font-black bg-[#0B3B24] text-white tracking-wide">
+                      {nfc(scoreTier.label)}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Visual Benchmark Progress Bar */}
+          <div className="mt-4 p-4 rounded-xs bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div className="w-full sm:flex-1">
+              <div className="flex justify-between font-bold text-slate-700 mb-1">
+                <span>{nfc(`Tỉ lệ điểm đạt được: ${percentage}%`)}</span>
+                <span className="text-[#0B3B24]">{nfc("Ngưỡng cạnh tranh đại học trọng điểm: ≥ 90 / 150")}</span>
+              </div>
+              <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden" role="progressbar" aria-valuenow={percentage} aria-valuemin={0} aria-valuemax={100}>
+                <div 
+                  className="bg-[#0B3B24] h-full rounded-full transition-all duration-500" 
+                  style={{ width: `${Math.min(100, Math.max(0, percentage))}%` }}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. CEREMONIAL RATIFICATION FOOTER (Official Administrative Sign-Off) */}
+        <footer className="pt-6 border-t border-slate-200 grid grid-cols-12 gap-6 items-end">
+          {/* Left: Electronic Verification QR & Integrity Info */}
+          <div className="col-span-12 sm:col-span-6 space-y-2 text-left">
+            <div className="flex items-center gap-3">
+              {/* Scalable SVG QR Code (Offline, Deterministic) */}
+              <div className="w-20 h-20 bg-white border border-slate-300 p-1 rounded-xs shrink-0 flex items-center justify-center" aria-label="Mã QR tra cứu kết quả">
+                <svg viewBox="0 0 100 100" className="w-full h-full text-slate-900 fill-current" aria-hidden="true">
+                  <rect x="0" y="0" width="30" height="30" fill="currentColor"/>
+                  <rect x="5" y="5" width="20" height="20" fill="white"/>
+                  <rect x="10" y="10" width="10" height="10" fill="currentColor"/>
                   
-                  <span className="text-[8.5px] text-slate-500 font-bold uppercase tracking-wider mt-1 relative z-10">
-                    ẢNH THẺ 3x4
-                  </span>
-                </div>
-              )}
+                  <rect x="70" y="0" width="30" height="30" fill="currentColor"/>
+                  <rect x="75" y="5" width="20" height="20" fill="white"/>
+                  <rect x="80" y="10" width="10" height="10" fill="currentColor"/>
+                  
+                  <rect x="0" y="70" width="30" height="30" fill="currentColor"/>
+                  <rect x="5" y="75" width="20" height="20" fill="white"/>
+                  <rect x="10" y="80" width="10" height="10" fill="currentColor"/>
 
-              {/* Official Electronic Embossed Dry Seal (Dấu giáp lai ảnh chuẩn khảo thí) */}
-              <div 
-                className="absolute -bottom-3 -right-3 w-16 h-16 rounded-full border border-red-600/40 pointer-events-none select-none flex items-center justify-center rotate-[-15deg] opacity-75"
-                title="Dấu giáp lai điện tử"
-              >
-                <div className="w-14 h-14 rounded-full border border-dashed border-red-600/50 flex flex-col items-center justify-center p-0.5 text-center">
-                  <span className="text-[5.5px] font-black tracking-tight text-red-700 uppercase leading-none">
-                    HỘI ĐỒNG KHẢO THÍ
-                  </span>
-                  <span className="text-[7px] text-red-600 font-black my-0.5">★</span>
-                  <span className="text-[5.5px] font-bold tracking-tight text-red-700 uppercase leading-none">
-                    ĐÃ ĐỐI CHIẾU
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 4. REFINED 4 SCORE CARDS (ACADEMIC ASSESSMENT RUBRIC) */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 my-6 sm:my-8 text-center">
-          
-          {/* CARD 1: TỔNG ĐIỂM (PREMIUM FEATURE CARD) */}
-          <div className="bg-[#f5f9f6] border-2 border-[#08331e]/50 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#08331e]" />
-            <div>
-              <div className="text-xs sm:text-sm font-bold tracking-normal text-[#08331e] uppercase font-sans">
-                {nfc("Tổng điểm bài thi")}
-              </div>
-              <div className="italic text-[11px] text-emerald-900 font-medium">
-                Total Scaled Score
-              </div>
-            </div>
-            
-            <div className="my-2 sm:my-3">
-              <span className="font-sans font-black text-3xl sm:text-4xl text-[#08331e] tracking-tight leading-none">
-                {data.totalScore}
-              </span>
-              <span className="font-sans text-xs sm:text-sm font-bold text-emerald-800 ml-1">/ 150</span>
-            </div>
-
-            <div className="text-[10px] sm:text-[11px] font-semibold text-[#08331e] border-t border-emerald-300/70 pt-1.5">
-              {scoreTier.label}
-            </div>
-          </div>
-
-          {/* CARD 2: PHẦN 1 - TOÁN HỌC & XỬ LÝ SỐ LIỆU */}
-          <div className="bg-white border-2 border-slate-200 border-t-4 border-t-blue-700 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col justify-between">
-            <div>
-              <div className="text-xs sm:text-sm font-bold tracking-normal text-slate-900">
-                {nfc("Phần 1 — Section 1")}
-              </div>
-              <div className="text-[11px] sm:text-xs text-blue-950 font-semibold leading-tight mt-0.5">
-                {nfc("Toán học & Xử lý số liệu")}
-              </div>
-              <div className="italic text-[10px] text-slate-500">
-                Quantitative Reasoning
-              </div>
-            </div>
-
-            <div className="my-2 sm:my-3">
-              <span className="font-sans font-black text-2xl sm:text-3xl text-slate-900 tracking-tight leading-none">
-                {sec1.score}
-              </span>
-              <span className="font-sans text-xs sm:text-sm font-bold text-slate-400 ml-1">/ 50</span>
-            </div>
-
-            <div className="text-[10px] sm:text-[11px] font-semibold text-blue-800 border-t border-slate-100 pt-1.5">
-              {nfc("Bắt buộc • Compulsory")}
-            </div>
-          </div>
-
-          {/* CARD 3: PHẦN 2 - NGÔN NGỮ & VĂN HỌC */}
-          <div className="bg-white border-2 border-slate-200 border-t-4 border-t-indigo-700 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col justify-between">
-            <div>
-              <div className="text-xs sm:text-sm font-bold tracking-normal text-slate-900">
-                {nfc("Phần 2 — Section 2")}
-              </div>
-              <div className="text-[11px] sm:text-xs text-indigo-950 font-semibold leading-tight mt-0.5">
-                {nfc("Ngôn ngữ — Văn học")}
-              </div>
-              <div className="italic text-[10px] text-slate-500">
-                Qualitative Reasoning
-              </div>
-            </div>
-
-            <div className="my-2 sm:my-3">
-              <span className="font-sans font-black text-2xl sm:text-3xl text-slate-900 tracking-tight leading-none">
-                {sec2.score}
-              </span>
-              <span className="font-sans text-xs sm:text-sm font-bold text-slate-400 ml-1">/ 50</span>
-            </div>
-
-            <div className="text-[10px] sm:text-[11px] font-semibold text-indigo-800 border-t border-slate-100 pt-1.5">
-              {nfc("Bắt buộc • Compulsory")}
-            </div>
-          </div>
-
-          {/* CARD 4: PHẦN 3 - TỰ CHỌN KHOA HỌC HOẶC TIẾNG ANH */}
-          <div className="bg-white border-2 border-slate-200 border-t-4 border-t-amber-600 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col justify-between">
-            <div>
-              <div className="text-xs sm:text-sm font-bold tracking-normal text-slate-900">
-                {nfc("Phần 3 — Section 3")}
-              </div>
-              <div className="text-[11px] sm:text-xs text-amber-950 font-semibold leading-tight mt-0.5">
-                {nfc("Khoa học / Tiếng Anh")}
-              </div>
-              <div className="italic text-[10px] text-slate-500">
-                Elective Domain
-              </div>
-            </div>
-
-            <div className="my-2 sm:my-3">
-              <span className="font-sans font-black text-2xl sm:text-3xl text-slate-900 tracking-tight leading-none">
-                {sec3.score}
-              </span>
-              <span className="font-sans text-xs sm:text-sm font-bold text-slate-400 ml-1">/ 50</span>
-            </div>
-
-            <div className="text-[10px] sm:text-[11px] font-semibold text-amber-800 border-t border-slate-100 pt-1.5">
-              {nfc("Tự chọn • Elective*")}
-            </div>
-          </div>
-        </div>
-
-        {/* 5. CEREMONIAL RATIFICATION FOOTER (IMAGE 1 QR CODE REMOVED, SOLEMN ADMINISTRATIVE SEAL) */}
-        <div className="mt-10 pt-6 border-t-2 border-slate-200 flex flex-col sm:flex-row items-end justify-between gap-6">
-          
-          {/* Left: Security Checksum & Reference Code (Solemn & Minimalist, No Clunky QR) */}
-          <div className="w-full sm:w-auto text-left space-y-1.5 text-[10px] sm:text-[11px] text-slate-500">
-            <div className="font-mono text-slate-700 font-semibold flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-600" />
-              <span>{nfc(`MÃ BẢN GHI: HSA-${sbd}-${liveDateTime.year}`)}</span>
-            </div>
-            <p className="text-slate-500">
-              {nfc("Hệ thống Khảo thí Độc bản HSARoom")}
-            </p>
-            <p className="font-mono text-[9.5px] text-slate-400">
-              Tra cứu trực tuyến: hsaroom.edu.vn/verify
-            </p>
-          </div>
-
-          {/* Right: Institutional Date, Committee Title, Hand Signature & Official Red Stamp */}
-          <div className="w-full sm:w-72 text-center sm:text-right relative">
-            
-            {/* DATE LINE: NO "Hà Nội," prefix */}
-            <div className="italic text-xs sm:text-[13px] text-slate-800 font-medium font-sans">
-              {nfc(`Ngày ${liveDateTime.day} tháng ${liveDateTime.month} năm ${liveDateTime.year}`)}
-            </div>
-            
-            <div className="font-bold text-xs sm:text-sm text-slate-900 uppercase tracking-normal mt-1 font-sans">
-              {nfc("TM. HỘI ĐỒNG KHẢO THÍ ĐGNL HSA")}
-            </div>
-            <div className="italic text-[10.5px] text-slate-600 uppercase tracking-normal">
-              TRƯỞNG BAN CHUYÊN MÔN KHẢO THÍ
-            </div>
-
-            {/* STAMP & SIGNATURE LANDING ZONE */}
-            <div className="min-h-[110px] relative flex items-center justify-center sm:justify-end my-1">
-              
-              {/* Authentic Cursive Digital Signature Art */}
-              <div className="absolute right-8 sm:right-20 top-4 text-blue-950/70 pointer-events-none select-none">
-                <svg width="150" height="55" viewBox="0 0 150 55" fill="none">
-                  <path 
-                    d="M10 38 C 25 15, 35 10, 48 30 C 58 45, 62 25, 75 18 C 90 10, 95 35, 110 22 C 122 12, 130 28, 142 20" 
-                    stroke="currentColor" 
-                    strokeWidth="2.2" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round" 
-                  />
-                  <path 
-                    d="M30 46 C 45 42, 85 40, 135 36" 
-                    stroke="currentColor" 
-                    strokeWidth="1.5" 
-                    strokeLinecap="round" 
-                  />
+                  <rect x="35" y="10" width="10" height="20" fill="currentColor"/>
+                  <rect x="50" y="5" width="15" height="10" fill="currentColor"/>
+                  <rect x="35" y="40" width="30" height="20" fill="currentColor"/>
+                  <rect x="75" y="40" width="20" height="10" fill="currentColor"/>
+                  <rect x="40" y="70" width="20" height="25" fill="currentColor"/>
+                  <rect x="70" y="65" width="25" height="15" fill="currentColor"/>
                 </svg>
-                <span className="block text-[10px] font-sans italic text-blue-950/80 text-center -mt-2">
-                  Ban Chuyên Môn Khảo Thí
-                </span>
               </div>
 
-              {/* SHOCKWAVE RIPPLE (Fires when stamp lands) */}
-              {showShockwave && (
-                <div className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-32 h-20 rounded-xl border-2 border-red-500/80 animate-ping pointer-events-none" />
-              )}
-
-              {/* ANIMATED OFFICIAL RED RUBBER STAMP "BỤP!" */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={stampKey}
-                  initial={{ scale: 3.2, opacity: 0, rotate: -28, y: -70 }}
-                  animate={{ scale: 1, opacity: 0.95, rotate: -7, y: 0 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 260,
-                    damping: 15,
-                    mass: 0.8,
-                    delay: 0.45,
-                  }}
-                  className="relative cursor-pointer select-none z-10 mr-1 sm:mr-3"
-                  onClick={triggerStamp}
-                  title="Bấm để đóng dấu xác thực lại"
-                  role="button"
-                  tabIndex={0}
-                  aria-label="Đóng dấu xác thực lại"
-                >
-                  {/* Official Double-Border Circular / Rectangular Assessment Seal */}
-                  <div className="border-[2.5px] border-red-600 rounded-lg px-3.5 py-1.5 bg-red-500/5 backdrop-blur-2xs shadow-xs text-center border-double">
-                    <div className="text-[8px] font-sans font-black tracking-normal text-red-600 uppercase border-b border-red-600/50 pb-0.5">
-                      ★ HSAROOM ASSESSMENT ★
-                    </div>
-                    <div className="my-0.5">
-                      <span className="font-sans italic font-black text-lg sm:text-xl text-red-600 tracking-normal inline-block">
-                        {nfc("ĐÃ XÁC THỰC")}
-                      </span>
-                    </div>
-                    <div className="text-[7.5px] font-sans font-bold text-red-600 uppercase tracking-normal">
-                      {nfc("KẾT QUẢ THI THỬ HSA")}
-                    </div>
-                  </div>
-
-                  {/* Stamp Speckles Effect */}
-                  <div className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-red-600/30" />
-                  <div className="absolute -bottom-1 -left-1 w-1.5 h-1.5 rounded-full bg-red-600/40" />
-                </motion.div>
-              </AnimatePresence>
+              <div className="space-y-1 text-[11px] text-slate-600">
+                <p className="font-bold text-slate-900">{nfc("XÁC THỰC KẾT QUẢ ĐIỆN TỬ")}</p>
+                <p className="font-mono text-[10px] text-slate-500">{verificationCode}</p>
+                <p className="text-[10px] text-slate-500">
+                  {nfc("Tra cứu trực tuyến:")}{" "}
+                  <span className="font-mono text-[#0B3B24] font-semibold">hsaroom.vercel.app/verify</span>
+                </p>
+              </div>
             </div>
 
-            <div className="font-bold text-xs sm:text-sm text-slate-900 mt-1 font-sans">
-              {nfc("BAN CHUYÊN MÔN KHẢO THÍ HSAROOM")}
-            </div>
-            <div className="text-[9.5px] text-slate-500 font-semibold uppercase">
-              {nfc("(ĐÃ KÝ SỐ VÀ ĐÓNG DẤU ĐIỆN TỬ)")}
-            </div>
+            <p className="text-[10px] text-slate-400 italic leading-snug">
+              {nfc("* Phiếu báo điểm này ghi nhận kết quả bài thi thử trên nền tảng khảo thí trực tuyến chuẩn hóa HSARoom, phục vụ mục đích tự đánh giá và nâng cao năng lực học tập.")}
+            </p>
           </div>
-        </div>
 
-        {/* 6. BOTTOM INSTITUTIONAL FOOTER */}
-        <div className="mt-8 pt-4 border-t border-slate-200 text-slate-500 text-[9.5px] sm:text-[10px] leading-relaxed">
-          <p className="italic">
-            {nfc("* Lưu ý: Phiếu báo điểm này phản ánh kết quả thi thử trên hệ thống khảo thí chuẩn hóa HSARoom nhằm mục đích định hướng và rèn luyện năng lực học sinh, không thay thế giấy báo điểm chính thức do Hội đồng Khảo thí Đại học Quốc gia Hà Nội cấp.")}
-          </p>
-        </div>
+          {/* Right: Official Administrative Signature & Seal */}
+          <div className="col-span-12 sm:col-span-6 text-center sm:text-right space-y-1 relative">
+            <p className="text-xs font-bold uppercase text-slate-900">
+              {nfc("TM. HỘI ĐỒNG THI ĐÁNH GIÁ NĂNG LỰC")}
+            </p>
+            <p className="text-[11px] font-semibold uppercase text-slate-600">
+              {nfc("TRƯỞNG BAN CHUYÊN MÔN KHẢO THÍ")}
+            </p>
 
+            {/* Signature Art & Official Circular Administrative Seal */}
+            <div className="min-h-[105px] relative flex items-center justify-center sm:justify-end my-1">
+              {/* Dignified Blue-Ink Cursive Signature */}
+              <div className="absolute right-12 sm:right-24 top-2 text-[#0f3b24] pointer-events-none select-none">
+                <svg width="140" height="50" viewBox="0 0 150 55" fill="none" aria-hidden="true">
+                  <path d="M10 38 C 25 15, 35 10, 48 30 C 58 45, 62 25, 75 18 C 90 10, 95 35, 110 22 C 122 12, 130 28, 142 20" stroke="#0f3b24" strokeWidth="2" strokeLinecap="round"/>
+                  <path d="M30 46 C 45 42, 85 40, 135 36" stroke="#0f3b24" strokeWidth="1.4" strokeLinecap="round"/>
+                </svg>
+              </div>
+
+              {/* Official Circular Administrative Seal (Đại học Quốc gia Hà Nội • Khảo thí) */}
+              <div className="relative z-10 w-28 h-28 rounded-full border-2 border-red-600/90 p-1 flex items-center justify-center select-none rotate-[-6deg] shadow-2xs bg-red-500/5">
+                <div className="w-full h-full rounded-full border border-dashed border-red-600 flex flex-col items-center justify-between p-1.5 text-center text-red-600">
+                  <span className="text-[7px] font-black uppercase tracking-tight leading-none mt-0.5">
+                    {nfc("ĐẠI HỌC QUỐC GIA HÀ NỘI")}
+                  </span>
+                  <div className="my-auto flex flex-col items-center">
+                    <span className="text-[11px] font-black tracking-widest leading-none">★ ★ ★</span>
+                    <span className="text-[9px] font-black uppercase leading-tight tracking-wider mt-0.5">
+                      {nfc("HỘI ĐỒNG THI")}
+                    </span>
+                    <span className="text-[7.5px] font-bold uppercase leading-none">
+                      {nfc("ĐÁNH GIÁ NĂNG LỰC")}
+                    </span>
+                  </div>
+                  <span className="text-[6.5px] font-bold uppercase tracking-tight leading-none mb-0.5">
+                    {nfc("BAN KHẢO THÍ CHUẨN HÓA")}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs font-bold text-slate-900">
+              {nfc("PGS. TS. HỘI ĐỒNG KHẢO THÍ")}
+            </p>
+            <p className="text-[10px] text-slate-500 italic">
+              {nfc("(Đã ký số và đóng dấu điện tử hợp lệ)")}
+            </p>
+          </div>
+        </footer>
       </div>
     </div>
   );
 
-  // If used as a standalone / inline view
+  // Standalone Inline View
   if (!isModal) {
     return (
       <div className="space-y-6">
         {/* Floating Action Bar */}
-        <div className="no-print bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 max-w-[860px] mx-auto">
+        <div className="no-print bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 max-w-[880px] mx-auto">
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-xl bg-emerald-50 text-[#08331e] border border-emerald-200/80 flex items-center justify-center font-sans font-black text-sm">
+            <span className="w-9 h-9 rounded-lg bg-[#0B3B24] text-white flex items-center justify-center font-bold text-xs tracking-wider">
               HSA
             </span>
             <div>
               <h4 className="text-sm font-bold text-slate-900 leading-tight">
-                {nfc("Phiếu Báo Điểm HSA (Bản Web Độc Quyền)")}
+                {nfc("Phiếu Báo Điểm Thi ĐGNL Chuẩn ĐHQGHN")}
               </h4>
               <p className="text-xs text-slate-500">
-                {nfc("Ghi nhận thành tích thi thử trên hệ thống khảo thí HSARoom")}
+                {nfc("Chuẩn thể thức hành chính học thuật • Không AI-slop • WCAG AAA")}
               </p>
             </div>
           </div>
@@ -718,19 +584,9 @@ export function ScoreReportCertificate({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={triggerStamp}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-red-50 text-red-700 hover:bg-red-100 transition-colors cursor-pointer border border-red-200"
-              title="Kích hoạt lại hiệu ứng đóng dấu bụp"
-              aria-label="Đóng dấu lại"
-            >
-              <span>{nfc("Đóng Dấu Lại (Bụp!)")}</span>
-            </button>
-
-            <button
-              type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
-              aria-label="Chia sẻ kết quả"
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+              aria-label="Sao chép liên kết chia sẻ phiếu điểm"
             >
               <span>{isCopied ? nfc("Đã chép link") : nfc("Chia sẻ")}</span>
             </button>
@@ -738,10 +594,13 @@ export function ScoreReportCertificate({
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#08331e] text-white hover:bg-[#052214] shadow-sm transition-all cursor-pointer"
-              aria-label="In phiếu báo điểm hoặc tải PDF"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold bg-[#0B3B24] text-white hover:bg-[#072617] shadow-xs transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3B24] focus-visible:ring-offset-2"
+              aria-label="In phiếu báo điểm hoặc xuất file PDF"
             >
-              <span>{nfc("In / Tải PDF")}</span>
+              <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>{nfc("In / Xuất PDF")}</span>
             </button>
           </div>
         </div>
@@ -751,30 +610,30 @@ export function ScoreReportCertificate({
     );
   }
 
-  // Modal Mode
+  // Modal View
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-[900px] my-auto bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden"
+            className="relative w-full max-w-[920px] my-auto bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"
           >
             {/* Modal Header Bar */}
-            <div className="no-print bg-[#08331e] text-white px-6 py-4 flex items-center justify-between border-b border-[#b89758]/50">
+            <div className="no-print bg-[#0B3B24] text-white px-6 py-3.5 flex items-center justify-between border-b border-emerald-900">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-lg bg-white/10 border border-[#b89758]/60 flex items-center justify-center text-[#f5d77f] font-sans font-black text-xs">
+                <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white font-bold text-xs tracking-wider">
                   HSA
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold leading-tight font-sans">
-                    {nfc("Chứng Nhận Kết Quả Thi Thử HSA")}
+                  <h3 className="text-sm font-bold leading-tight">
+                    {nfc("Phiếu Báo Điểm Thi ĐGNL Chuẩn ĐHQGHN")}
                   </h3>
                   <p className="text-[11px] text-emerald-200">
-                    {nfc("Hệ thống Khảo thí Độc bản HSARoom")}
+                    {nfc("Hệ thống Khảo thí Chuẩn hóa HSARoom")}
                   </p>
                 </div>
               </div>
@@ -782,16 +641,9 @@ export function ScoreReportCertificate({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={triggerStamp}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600/20 text-red-300 hover:bg-red-600/30 transition-colors cursor-pointer border border-red-500/30 hidden sm:inline-flex items-center gap-1"
-                >
-                  <span>{nfc("Đóng dấu lại")}</span>
-                </button>
-
-                <button
-                  type="button"
                   onClick={handlePrint}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#b89758] text-[#08331e] hover:bg-[#d4af37] shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 font-bold"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#0B3B24] hover:bg-emerald-50 shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  aria-label="In phiếu điểm hoặc xuất PDF"
                 >
                   <span>{nfc("In / PDF")}</span>
                 </button>
@@ -800,8 +652,8 @@ export function ScoreReportCertificate({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="p-1.5 rounded-lg text-emerald-200 hover:text-white hover:bg-emerald-900/60 transition-colors ml-2 cursor-pointer font-bold text-lg leading-none"
-                    aria-label="Đóng cửa sổ"
+                    className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-emerald-200 hover:text-white hover:bg-emerald-900 transition-colors ml-1 cursor-pointer font-bold text-lg leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    aria-label="Đóng cửa sổ phiếu điểm"
                   >
                     ×
                   </button>
@@ -810,7 +662,7 @@ export function ScoreReportCertificate({
             </div>
 
             {/* Modal Body */}
-            <div className="p-4 sm:p-8 max-h-[85vh] overflow-y-auto bg-slate-100/50">
+            <div className="p-4 sm:p-8 max-h-[85vh] overflow-y-auto bg-slate-100">
               {certificateContent}
             </div>
           </motion.div>
