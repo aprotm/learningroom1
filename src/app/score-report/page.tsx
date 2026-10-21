@@ -10,7 +10,7 @@ export default function ScoreReportPreviewPage() {
     candidateName: "NGÔ VIỆT ANH",
     candidateDob: "2008",
     candidateNumber: "HSA-10322",
-    examTitle: "Đề Khảo Thí Chuẩn Hóa HSA ĐHQGHN #01",
+    examTitle: "Đề Thi Thử Chuẩn Cấu Trúc HSA #01",
     totalScore: 107,
     sectionScores: [
       {
@@ -65,7 +65,7 @@ export default function ScoreReportPreviewPage() {
 
           <div className="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
             <Sparkles className="w-4 h-4 text-[#0B3B24]" />
-            <span>Thể thức hành chính chuẩn ĐHQGHN • Xác thực điện tử thời gian thực</span>
+            <span>Thể thức chuẩn hóa khảo thí • Xác thực điện tử thời gian thực</span>
           </div>
         </div>
 
