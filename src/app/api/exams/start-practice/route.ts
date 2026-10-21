@@ -142,56 +142,53 @@ export async function POST(req: NextRequest) {
     } else if (mode === "quantitative") {
       config = {
         id: `hsa-math-${randomSuffix}`,
-        title: `Đề Luyện Tư Duy Định Lượng (Toán học) #${randomSuffix}`,
+        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 1: Tư Duy Định Lượng) #${randomSuffix}`,
         category: "quantitative",
         durationMinutes: 75,
-        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
-            title: "Tư duy định lượng (Toán học)",
+            title: "Phần 1: Tư duy định lượng (Toán học & Xử lý số liệu)",
             sectionType: "quantitative",
             count: 50,
             durationMinutes: 75,
-            minGroups: 2,
-            maxGroups: 3,
+            exactMcqCount: 35,
+            exactFibCount: 15,
           },
         ],
       };
     } else if (mode === "qualitative") {
       config = {
         id: `hsa-lit-${randomSuffix}`,
-        title: `Đề Luyện Tư Duy Định Tính (Ngữ văn) #${randomSuffix}`,
+        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 2: Tư Duy Định Tính) #${randomSuffix}`,
         category: "qualitative",
         durationMinutes: 60,
-        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
-            title: "Tư duy định tính (Ngữ văn)",
+            title: "Phần 2: Tư duy định tính (Ngữ văn - Ngôn ngữ)",
             sectionType: "qualitative",
             count: 50,
             durationMinutes: 60,
-            minGroups: 2,
-            maxGroups: 3,
+            minGroups: 5,
+            maxGroups: 5,
           },
         ],
       };
     } else if (mode === "english") {
       config = {
         id: `hsa-eng-${randomSuffix}`,
-        title: `Đề Luyện Tiếng Anh HSA #${randomSuffix}`,
+        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Tiếng Anh) #${randomSuffix}`,
         category: "english",
         durationMinutes: 60,
-        maxGroupsPerSection: 3,
         sections: [
           {
             id: "sec-1",
-            title: "Tiếng Anh",
+            title: "Phần 3 (Tự chọn): Tiếng Anh",
             sectionType: "english",
             count: 50,
             durationMinutes: 60,
-            minGroups: 2,
+            minGroups: 3,
             maxGroups: 3,
           },
         ],
@@ -231,6 +228,28 @@ export async function POST(req: NextRequest) {
             durationMinutes: 30,
             minGroups: 2,
             maxGroups: 3,
+          },
+        ],
+      };
+    } else if (mode === "science" || mode === "science-3" || mode === "science-natural" || mode === "science-social") {
+      let subjects: string[] = Array.isArray(body.subjects) && body.subjects.length > 0 ? body.subjects : [];
+      if (subjects.length === 0) {
+        subjects = mode === "science-social" ? ["sinh-hoc", "lich-su", "dia-li"] : ["vat-li", "hoa-hoc", "sinh-hoc"];
+      }
+
+      config = {
+        id: `hsa-sci-${randomSuffix}`,
+        title: `Đề Thi ĐGNL Chuẩn HSA (Phần 3: Khoa Học) #${randomSuffix}`,
+        category: "science",
+        durationMinutes: 60,
+        sections: [
+          {
+            id: "sec-1",
+            title: `Phần 3 (Tự chọn): Khoa học (${subjects.join(", ")})`,
+            sectionType: "science",
+            count: 50,
+            durationMinutes: 60,
+            subjects,
           },
         ],
       };

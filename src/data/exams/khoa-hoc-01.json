@@ -1,278 +1,1366 @@
 {
   "id": "khoa-hoc-01",
-  "title": "Đề Luyện Kỹ Năng: Khoa Học Tự Nhiên & Xã Hội (Số 01)",
-  "description": "50 câu hỏi liên môn Vật lý, Hóa học, Sinh học, Lịch sử và Địa lý đánh giá tư duy khoa học toàn diện.",
+  "title": "Đề Luyện Thi Chuẩn HSA: Khoa Học Tự Nhiên (Vật lí - Hóa học - Sinh học) #01",
+  "description": "50 câu hỏi chuẩn ma trận ĐGNL ĐHQGHN gồm 3 môn: Vật lí, Hóa học, Sinh học kèm câu hỏi điền đáp án số và chùm phân tích thực nghiệm.",
   "category": "science",
   "durationMinutes": 60,
-  "totalQuestions": 10,
+  "totalQuestions": 50,
   "isPublished": true,
-  "createdAt": "2026-08-15T10:00:00Z",
+  "createdAt": "2026-10-21T13:18:56.262Z",
   "sections": [
     {
-      "id": "sec-kh-1",
-      "title": "Phần 3: Khoa học (Tự nhiên & Xã hội)",
-      "description": "60 phút | 50 câu hỏi trắc nghiệm liên môn.",
+      "id": "sec-khoa-hoc-01-1",
+      "title": "Phần 3 (Tự chọn): Khoa Học Tự Nhiên (Vật lí, Hóa học, Sinh học)",
       "durationMinutes": 60,
       "questions": [
         {
-          "id": "kh-q1",
+          "id": "khoa-hoc-01-q1",
           "questionNumber": 1,
-          "subject": "Vật lý",
-          "text": "Một con lắc lò xo gồm vật nặng khối lượng $m = 100\\text{ g}$ và lò xo có độ cứng $k = 40\\text{ N/m}$. Chu kỳ dao động riêng của con lắc là (lấy $\\pi \\approx 3.14$):",
+          "text": "Trong môn quay tạ, một vận động viên quay dây sao cho cả dây và tạ chuyển động gần như tròn đều trong mặt phẳng nằm ngang. Muốn tạ chuyển động trên đường tròn bán kính $1\\text{ m}$ với tốc độ dài $2\\text{ m/s}$ thì người ấy phải giữ dây với một lực tối thiểu có độ lớn bằng $16\\text{ N}$. Khối lượng của tạ là",
           "options": [
             {
-              "id": "opt-kh-1-a",
-              "text": "$0.314\\text{ s}$"
+              "id": "opt-1-a",
+              "text": "3 kg."
             },
             {
-              "id": "opt-kh-1-b",
-              "text": "$0.628\\text{ s}$"
+              "id": "opt-1-b",
+              "text": "4 kg."
             },
             {
-              "id": "opt-kh-1-c",
-              "text": "$3.14\\text{ s}$"
+              "id": "opt-1-c",
+              "text": "5 kg."
             },
             {
-              "id": "opt-kh-1-d",
-              "text": "$0.157\\text{ s}$"
+              "id": "opt-1-d",
+              "text": "10 kg."
             }
           ],
-          "correctAnswerId": "opt-kh-1-a",
-          "explanation": "Đổi $m = 0.1\\text{ kg}$. Chu kỳ $T = 2\\pi \\sqrt{\\frac{m}{k}} = 2\\pi \\sqrt{\\frac{0.1}{40}} = 2\\pi \\cdot \\frac{1}{20} = \\frac{\\pi}{10} \\approx 0.314\\text{ s}$."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-1-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nLực căng dây đóng vai trò là lực hướng tâm\n$\\rightarrow F_{ht} = T$\n$\\Rightarrow \\frac{mv^2}{r} = 10$\n$\\rightarrow m = \\frac{16.1}{2^2} = 4\\text{ kg}$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": null,
+          "subject": "Khoa học"
         },
         {
-          "id": "kh-q2",
+          "id": "khoa-hoc-01-q2",
           "questionNumber": 2,
-          "subject": "Vật lý",
-          "text": "Trong thí nghiệm Y-âng về giao thoa ánh sáng, khoảng cách giữa 2 khe là $a = 1\\text{ mm}$, khoảng cách từ mặt phẳng chứa 2 khe đến màn là $D = 2\\text{ m}$. Ánh sáng đơn sắc có bước sóng $\\lambda = 0.6\\;\\mu\\text{m}$. Khoảng vân $i$ trên màn quan sát bằng:",
+          "text": "Một chiếc thuyền đang chuyển động trên sông như hình. Xét một khoảng thời gian nào đó, thuyền đang chuyển động thẳng đều và giả sử rằng trên phương nằm ngang thuyền chỉ chịu tác dụng bởi lực đẩy của động cơ lực cản của nước. Nhận xét nào sau đây là đúng?\n\n![hình minh họa thực tế](/Images/fig_cau_0002_stem_0_86c84b.png)",
           "options": [
             {
-              "id": "opt-kh-2-a",
-              "text": "$1.2\\text{ mm}$"
+              "id": "opt-2-a",
+              "text": "Lực đẩy của động cơ và lực cản của nước có độ lớn không bằng nhau."
             },
             {
-              "id": "opt-kh-2-b",
-              "text": "$0.6\\text{ mm}$"
+              "id": "opt-2-b",
+              "text": "Lực đẩy của động cơ và lực cản của nước có cùng phương và cùng chiều."
             },
             {
-              "id": "opt-kh-2-c",
-              "text": "$1.5\\text{ mm}$"
+              "id": "opt-2-c",
+              "text": "Lực đẩy của động cơ và lực cản của nước có độ lớn bằng nhau."
             },
             {
-              "id": "opt-kh-2-d",
-              "text": "$2.4\\text{ mm}$"
+              "id": "opt-2-d",
+              "text": "Lực đẩy của động cơ và lực cản của nước là hai lực trực đối."
             }
           ],
-          "correctAnswerId": "opt-kh-2-a",
-          "explanation": "$i = \\frac{\\lambda D}{a} = \\frac{0.6 \\cdot 10^{-6} \\cdot 2}{1 \\cdot 10^{-3}} = 1.2 \\cdot 10^{-3}\\text{ m} = 1.2\\text{ mm}$."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-2-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nVì thuyền chuyển động thẳng đều nên theo định luật I Newton các lực tác dụng lên vậy phải có hợp lực bằng nhau, do vậy lực đẩy của động cơ và lực cản của nước cân bằng nhau.\n\n**Kết luận:**\nChọn đáp án C.",
+          "imageUrl": "/Images/fig_cau_0002_stem_0_86c84b.png",
+          "subject": "Khoa học"
         },
         {
-          "id": "kh-q3",
+          "id": "khoa-hoc-01-q3",
           "questionNumber": 3,
-          "subject": "Hóa học",
-          "text": "Dung dịch nào sau đây làm quỳ tím chuyển sang màu đỏ?",
+          "text": "Một vật di chuyển từ A đến F theo quỹ đạo giống hình vẽ. Khẳng định nào dưới đây là không đúng?\n\n![sơ đồ quỹ đạo chuyển động](/Images/fig_cau_0003_stem_0_2c1893.png)",
           "options": [
             {
-              "id": "opt-kh-3-a",
-              "text": "$\\text{HCl}$"
+              "id": "opt-3-a",
+              "text": "Quãng đường vật đi được từ A đến F là 115 m ."
             },
             {
-              "id": "opt-kh-3-b",
-              "text": "$\\text{NaOH}$"
+              "id": "opt-3-b",
+              "text": "Độ lớn độ dịch chuyển của vật từ A đến F là 115 m ."
             },
             {
-              "id": "opt-kh-3-c",
-              "text": "$\\text{NaCl}$"
+              "id": "opt-3-c",
+              "text": "Quãng đường của vật từ A đến D bằng 85 m ."
             },
             {
-              "id": "opt-kh-3-d",
-              "text": "$\\text{K}_2\\text{SO}_4$"
+              "id": "opt-3-d",
+              "text": "Độ lớn độ dịch chuyển của vật từ A đến F là 45 m ."
             }
           ],
-          "correctAnswerId": "opt-kh-3-a",
-          "explanation": "Axit clohiđric ($\\text{HCl}$) là axit mạnh, phân li ra ion $\\text{H}^+$ làm quỳ tím hóa đỏ."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-3-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐộ lớn độ dịch chuyển của vật từ A đến F là 115 m .\n\nQuãng đường vật đi được từ A đến F là:\n$s_{AF} = AB + BC + CD + DE + EF = 20 + 30 + 35 + 15 + 15 = 115\\text{ m}$\nĐộ dịch chuyển của vật từ A đến F có độ lớn là: $d = AF = 30 + 15 = 45\\text{ m}$ .\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": "/Images/fig_cau_0003_stem_0_2c1893.png",
+          "subject": "Khoa học"
         },
         {
-          "id": "kh-q4",
+          "id": "khoa-hoc-01-q4",
           "questionNumber": 4,
-          "subject": "Hóa học",
-          "text": "Cho $5.6\\text{ g}$ Fe tác dụng hoàn toàn với dung dịch $\\text{HCl}$ dư thu được $V$ lít khí $\\text{H}_2$ ở đktc. Giá trị của $V$ là:",
+          "text": "Trong trường hợp nào dưới đây sẽ không xảy ra hiện tượng nhiễm điện do hưởng ứng?\nĐặt một quả cầu mang điện ở gần một",
           "options": [
             {
-              "id": "opt-kh-4-a",
-              "text": "$2.24\\text{ lít}$"
+              "id": "opt-4-a",
+              "text": "thanh kim loại không mang điện."
             },
             {
-              "id": "opt-kh-4-b",
-              "text": "$4.48\\text{ lít}$"
+              "id": "opt-4-b",
+              "text": "thanh kim loại mang điện dương."
             },
             {
-              "id": "opt-kh-4-c",
-              "text": "$1.12\\text{ lít}$"
+              "id": "opt-4-c",
+              "text": "thanh kim loại mang điện âm."
             },
             {
-              "id": "opt-kh-4-d",
-              "text": "$3.36\\text{ lít}$"
+              "id": "opt-4-d",
+              "text": "thanh nhựa mang điện âm."
             }
           ],
-          "correctAnswerId": "opt-kh-4-a",
-          "explanation": "$n_{\\text{Fe}} = \\frac{5.6}{56} = 0.1\\text{ mol}$. Phương trình: $\\text{Fe} + 2\\text{HCl} \\to \\text{FeCl}_2 + \\text{H}_2$. Suy ra $n_{\\text{H}_2} = 0.1\\text{ mol} \\Rightarrow V = 0.1 \\times 22.4 = 2.24\\text{ lít}$."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-4-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nNhiễm điện do hưởng ứng xảy ra với một vật tích điện đặt gần một vật dẫn điện.\nDo nhựa không phải vật dẫn điện nên trường hợp đặt quả cầu mang điện gần thanh nhựa sẽ không xảy ra hiện tượng hưởng ứng.\n\n**Kết luận:**\nChọn đáp án D.",
+          "imageUrl": null,
+          "subject": "Khoa học"
         },
         {
-          "id": "kh-q5",
+          "id": "khoa-hoc-01-q5",
           "questionNumber": 5,
-          "subject": "Sinh học",
-          "text": "Trong quá trình nhân đôi ADN, enzim nào sau đây có chức năng tháo xoắn phân tử ADN mẹ?",
+          "text": "Một electron di chuyển từ bản kim loại tích điện dương sang bản kim loại tích điện âm theo một đoạn thẳng MN dài $2\\text{ cm}$, MN có phương làm với đường sức điện góc $60^\\circ$. Biết cường độ điện trường giữa hai bản kim loại là $1000\\text{ V/m}$. Công của lực điện trong dịch chuyển này là",
           "options": [
             {
-              "id": "opt-kh-5-a",
-              "text": "Enzim tháo xoắn (Helicase)"
+              "id": "opt-5-a",
+              "text": "$2,8.10^{-18}\\text{ J}.$"
             },
             {
-              "id": "opt-kh-5-b",
-              "text": "ADN polimeraza"
+              "id": "opt-5-b",
+              "text": "$-2,8.10^{-18}\\text{ J}.$"
             },
             {
-              "id": "opt-kh-5-c",
-              "text": "ARN polimeraza"
+              "id": "opt-5-c",
+              "text": "$1,6.10^{-18}\\text{ J}.$"
             },
             {
-              "id": "opt-kh-5-d",
-              "text": "Enzim nối (Ligase)"
+              "id": "opt-5-d",
+              "text": "$-1,6.10^{-18}\\text{ J}.$"
             }
           ],
-          "correctAnswerId": "opt-kh-5-a",
-          "explanation": "Enzim Helicase cắt đứt các liên kết hiđrô giữa hai mạch đơn, tháo xoắn tạo nên chạc chữ Y tái bản."
+          "type": "multiple-choice",
+          "correctAnswerId": "-1,6.10^{-18} J.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCông của lực điện trong dịch chuyển này là:\nA = qEd = q. E. MN. $\\cos 60^\\circ = -1,6.10^{-19}. 1000. 0,02. \\cos 60^\\circ = -1,6.10^{-18}\\text{ J}.$\n\n**Kết luận:**\nĐáp số cần điền là -1,6.10^{-18} J..",
+          "imageUrl": null,
+          "subject": "Khoa học"
         },
         {
-          "id": "kh-q6",
+          "id": "khoa-hoc-01-q6",
           "questionNumber": 6,
-          "subject": "Sinh học",
-          "text": "Một gen có $1200$ nuclêôtit. Chiều dài của gen này bằng bao nhiêu Angstrom ($\\text{Å}$)?",
+          "text": "Cho một con lắc đơn dao động trong môi trường không khí. Kéo con lắc lệch khỏi phương thẳng đứng một góc $0,1\\text{ rad}$ rồi thả nhẹ. Biết lực cản của không khí tác dụng lên con lắc là không đổi và bằng $1/1000$ lần trọng lượng của vật. Coi biên độ giảm đều trong từng chu kì. Biên độ góc của con lắc còn lại sau 10 dao động toàn phần là",
           "options": [
             {
-              "id": "opt-kh-6-a",
-              "text": "$2040\\;\\text{Å}$"
+              "id": "opt-6-a",
+              "text": "0,02 rad."
             },
             {
-              "id": "opt-kh-6-b",
-              "text": "$4080\\;\\text{Å}$"
+              "id": "opt-6-b",
+              "text": "0,04 rad."
             },
             {
-              "id": "opt-kh-6-c",
-              "text": "$1020\\;\\text{Å}$"
+              "id": "opt-6-c",
+              "text": "0,06 rad."
             },
             {
-              "id": "opt-kh-6-d",
-              "text": "$3060\\;\\text{Å}$"
+              "id": "opt-6-d",
+              "text": "0,08 rad."
             }
           ],
-          "correctAnswerId": "opt-kh-6-a",
-          "explanation": "Chiều dài $L = \\frac{N}{2} \\times 3.4 = \\frac{1200}{2} \\times 3.4 = 600 \\times 3.4 = 2040\\;\\text{Å}$."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-6-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐộ giảm biên độ góc sau 1 chu kì là:\n$\\Delta\\alpha = \\frac{4F_c}{P} = \\frac{4}{1000} = 0,004\\text{rad}$\nBiên độ góc của con lắc còn lại sau 10 dao động toàn phần:\n$\\alpha'_0 = \\alpha_0 - 10.\\Delta\\alpha = 0,1 - 10.0,004 = 0,06\\text{ rad}$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "imageUrl": null,
+          "subject": "Khoa học"
         },
         {
-          "id": "kh-q7",
+          "id": "khoa-hoc-01-q7",
           "questionNumber": 7,
-          "subject": "Lịch sử",
-          "text": "Chiến thắng Điện Biên Phủ trên không diễn ra trong bao nhiêu ngày đêm vào cuối năm 1972?",
+          "text": "Một electron bay không vận tốc đầu từ bản âm sang bản dương của tụ điện phẳng. Hai bản tụ cách nhau $11\\text{ cm}$ và cường độ điện trường giữa hai bản tụ bằng $2.10^4\\text{ V}/\\text{m}$. Biết khối lượng của e là $9,1.10^{-31}\\text{ kg}$. Gia tốc chuyển động của electron khi tới bản dương của tụ điện gần nhất với giá trị nào sau đây?",
           "options": [
             {
-              "id": "opt-kh-7-a",
-              "text": "12 ngày đêm"
+              "id": "opt-7-a",
+              "text": "$3,52.10^{15}\\text{m}/\\text{s}^2$."
             },
             {
-              "id": "opt-kh-7-b",
-              "text": "10 ngày đêm"
+              "id": "opt-7-b",
+              "text": "$3,52.10^{10}\\text{m}/\\text{s}^2$."
             },
             {
-              "id": "opt-kh-7-c",
-              "text": "15 ngày đêm"
+              "id": "opt-7-c",
+              "text": "$3,25.10^{15}\\text{m}/\\text{s}^2$."
             },
             {
-              "id": "opt-kh-7-d",
-              "text": "20 ngày đêm"
+              "id": "opt-7-d",
+              "text": "$3,25.10^{10}\\text{m}/\\text{s}^2$."
             }
           ],
-          "correctAnswerId": "opt-kh-7-a",
-          "explanation": "Chiến dịch phòng không Hà Nội - Hải Phòng đánh bại cuộc tập kích chiến lược bằng máy bay B-52 của đế quốc Mỹ diễn ra trong 12 ngày đêm (từ 18/12 đến 29/12/1972)."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-7-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nLực điện tác dụng lên điện tích $F = |e|E = 1,6.10^{-19}.2.10^4 = 3,2.10^{-15}\\text{ N}$.\nĐịnh luật II Niu - tơn có $F = ma \\rightarrow a = \\frac{F}{m} \\approx 3,52.10^{15}\\text{m}/\\text{s}^2$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "imageUrl": null,
+          "subject": "Khoa học"
         },
         {
-          "id": "kh-q8",
+          "id": "khoa-hoc-01-q8",
           "questionNumber": 8,
-          "subject": "Lịch sử",
-          "text": "Tổ chức Liên Hợp Quốc chính thức được thành lập vào năm nào?",
+          "text": "Sóng điện từ là quá trình lan truyền của điện từ trường biến thiên trong không gian. Khi nói về quan hệ giữa điện trường và từ trường của điện từ trường trên thì kết luận nào sau đây là đúng?",
           "options": [
             {
-              "id": "opt-kh-8-a",
-              "text": "1945"
+              "id": "opt-8-a",
+              "text": "Cường độ điện trường và cảm ứng từ cùng phương và cùng độ lớn."
             },
             {
-              "id": "opt-kh-8-b",
-              "text": "1919"
+              "id": "opt-8-b",
+              "text": "Tại mỗi điểm của không gian, điện trường và từ trường luôn dao động ngược pha."
             },
             {
-              "id": "opt-kh-8-c",
-              "text": "1954"
+              "id": "opt-8-c",
+              "text": "Tại mỗi điểm của không gian, điện trường và từ trường luôn dao động lệch pha nhau \\(\\frac{\\pi}{2}\\)."
             },
             {
-              "id": "opt-kh-8-d",
-              "text": "1975"
+              "id": "opt-8-d",
+              "text": "Điện trường và từ trường biến thiên theo thời gian với cùng chu kì."
             }
           ],
-          "correctAnswerId": "opt-kh-8-a",
-          "explanation": "Hiến chương Liên Hợp Quốc chính thức có hiệu lực vào ngày 24/10/1945 sau khi Chiến tranh thế giới thứ hai kết thúc."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-8-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐiện trường và từ trường biến thiên theo thời gian với cùng chu kì.\n\n**Kết luận:**\nChọn đáp án D.",
+          "imageUrl": null,
+          "subject": "Khoa học"
         },
         {
-          "id": "kh-q9",
+          "id": "khoa-hoc-01-q9",
           "questionNumber": 9,
-          "subject": "Địa lý",
-          "text": "Vùng kinh tế trọng điểm có diện tích lớn nhất và đóng góp tỉ trọng GDP cao nhất cả nước ta là:",
+          "text": "Bản chất của ánh sáng là",
           "options": [
             {
-              "id": "opt-kh-9-a",
-              "text": "Vùng kinh tế trọng điểm phía Nam"
+              "id": "opt-9-a",
+              "text": "sóng cơ lan truyền trong chân không."
             },
             {
-              "id": "opt-kh-9-b",
-              "text": "Vùng kinh tế trọng điểm Bắc Bộ"
+              "id": "opt-9-b",
+              "text": "sóng điện từ lan truyền với bước sóng trong khoảng từ 380 nm đến 760 nm."
             },
             {
-              "id": "opt-kh-9-c",
-              "text": "Vùng kinh tế trọng điểm miền Trung"
+              "id": "opt-9-c",
+              "text": "sóng cơ lan truyền với bước sóng trong khoảng từ 380 nm đến 760 nm."
             },
             {
-              "id": "opt-kh-9-d",
-              "text": "Vùng kinh tế trọng điểm Đồng bằng sông Cửu Long"
+              "id": "opt-9-d",
+              "text": "sóng điện từ lan truyền với bước sóng trong khoảng từ 300 nm đến 700 nm."
             }
           ],
-          "correctAnswerId": "opt-kh-9-a",
-          "explanation": "Vùng kinh tế trọng điểm phía Nam (với hạt nhân là TP. Hồ Chí Minh) là trung tâm kinh tế năng động và đóng góp GDP lớn nhất cả nước."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-9-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nBản chất của ánh sáng là sóng điện từ lan truyền với bước sóng trong khoảng từ 380 nm đến 760 nm.\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": null,
+          "subject": "Khoa học"
         },
         {
-          "id": "kh-q10",
+          "id": "khoa-hoc-01-q10",
           "questionNumber": 10,
-          "subject": "Địa lý",
-          "text": "Gió mùa mùa hạ ở nước ta có hướng thổi chủ đạo là hướng nào?",
+          "text": "Như hình vẽ, đoạn dây ab di chuyển sang phải dọc theo ray dẫn điện trong từ trường đều để cắt đường sức từ, còn thanh dây dẫn cd đứng yên trên ray. Chiều của dòng điện cảm ứng trên đoạn dây ab và chiều của lực từ tác dụng lên đoạn dây cd lần lượt là\n\n![sơ đồ thí nghiệm vật lý](/Images/fig_cau_0010_stem_0_b1ba63.png)",
           "options": [
             {
-              "id": "opt-kh-10-a",
-              "text": "Tây Nam"
+              "id": "opt-10-a",
+              "text": "từ a đến b và hướng sang trái."
             },
             {
-              "id": "opt-kh-10-b",
-              "text": "Đông Bắc"
+              "id": "opt-10-b",
+              "text": "từ b đến a và hướng sang phải."
             },
             {
-              "id": "opt-kh-10-c",
-              "text": "Đông Nam"
+              "id": "opt-10-c",
+              "text": "từ a đến b và hướng sang phải."
             },
             {
-              "id": "opt-kh-10-d",
-              "text": "Tây Bắc"
+              "id": "opt-10-d",
+              "text": "từ b đến a và hướng sang trái."
             }
           ],
-          "correctAnswerId": "opt-kh-10-a",
-          "explanation": "Gió mùa mùa hạ hoạt động từ tháng 5 đến tháng 10, thổi chủ yếu theo hướng Tây Nam mang lại lượng mưa lớn cho cả nước."
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-10-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nÁp dụng quy tắc bàn tay phải, ta có hiểu của dòng điện cảm ứng trên đoạn dây ab là từ b đến a\nÁp dụng quy tắc bàn tay trái, lực từ tác dụng lên đoạn dây cd có chiều hướng sang phải.\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": "/Images/fig_cau_0010_stem_0_b1ba63.png",
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q11",
+          "questionNumber": 11,
+          "text": "Cách làm nào dưới đây có thể tạo ra dòng điện cảm ứng?",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "Nối hai cực của pin vào hai đầu cuộn dây dẫn."
+            },
+            {
+              "id": "opt-11-b",
+              "text": "Nối hai cực của một nam châm vào hai đầu một cuộn dây dẫn."
+            },
+            {
+              "id": "opt-11-c",
+              "text": "Đưa một cực của ắc quy từ ngoài vào trong lòng một cuộn dây dẫn kín."
+            },
+            {
+              "id": "opt-11-d",
+              "text": "Đưa một cực của nam châm từ ngoài vào trong lòng một cuộn dây dẫn kín."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-11-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐể tạo ra dòng điện cảm ứng thì ta đưa một cực của nam châm từ ngoài vào trong lòng một cuộn dây dẫn kín.\n\n**Kết luận:**\nChọn đáp án D.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q12",
+          "questionNumber": 12,
+          "text": "Một chùm hạt $\\alpha$ hẹp được bắn vào một lá vàng mỏng, hướng của các hạt $\\alpha$ khi xuyên qua lá vàng được biểu diễn như hình vẽ. Hướng của hầu hết các hạt $\\alpha$ khi xuyên qua lá vàng là\n\n![sơ đồ thí nghiệm bắn phá hạt alpha vào lá vàng mỏng](/Images/fig_cau_0012_stem_0_c5a828.png)",
+          "options": [
+            {
+              "id": "opt-12-a",
+              "text": "hướng A."
+            },
+            {
+              "id": "opt-12-b",
+              "text": "hướng B."
+            },
+            {
+              "id": "opt-12-c",
+              "text": "hướng C."
+            },
+            {
+              "id": "opt-12-d",
+              "text": "hướng D."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-12-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nKết quả thí nghiệm tán xạ hạt $\\alpha$ của Rutherford cho thấy:\nHầu hết các hạt $\\alpha$ đi thẳng.\nMột số hạt $\\alpha$ bị lệch so với hướng truyền ban đầu (bị tán xạ) với các góc lệch khác nhau.\nMột số hạt $\\alpha$ bị lệch ở góc lớn hơn $90^\\circ$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "imageUrl": "/Images/fig_cau_0012_stem_0_c5a828.png",
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q13",
+          "questionNumber": 13,
+          "text": "Một bình nhôm có khối lượng $20\\text{ g}$, chứa $300\\text{ g}$ nước ở nhiệt độ $20\\,^{\\circ}\\text{C}$. Thả một cục nước đá khối lượng $50\\text{ g}$ ở nhiệt độ $0\\,^{\\circ}\\text{C}$ vào bình nhôm ở trên. Coi nhiệt độ truyền ra ngoài môi trường là không đáng kể, cho nhiệt nóng chảy riêng của nước đá là $3,33\\cdot 10^5\\text{ J/kg}$; nhiệt dung riêng của nước là $4200\\text{ J/kg. K}$; nhiệt dung riêng của nhôm $880\\text{ J/kg. K}$. Nhiệt độ trong bình nhôm khi xảy ra hiện tượng cân bằng nhiệt gần nhất với giá trị nào sau đây?",
+          "options": [
+            {
+              "id": "opt-13-a",
+              "text": "$6\\text{ K}$."
+            },
+            {
+              "id": "opt-13-b",
+              "text": "$274\\text{ K}$."
+            },
+            {
+              "id": "opt-13-c",
+              "text": "$288\\text{ K}$."
+            },
+            {
+              "id": "opt-13-d",
+              "text": "$279\\text{ K}$."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-13-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGiả sử đá tan hết và nhiệt độ của hệ khi xảy ra cân bằng nhiệt là $t$\nNhiệt lượng tỏa ra là:\n$Q_1 = (m_n \\cdot c + m_{nh} \\cdot c_{nh}) \\cdot (20 - t) = (0,3 \\cdot 4200 + 0,02 \\cdot 880) \\cdot (20 - t)$\nNhiệt lượng thu vào là:\n$Q_2 = m_d \\cdot \\lambda + m_d \\cdot c \\cdot (t - 0) = 0,05 \\cdot 3,33 \\cdot 10^5 + 0,05 \\cdot 4200 \\cdot (t - 0)$\nKhi hệ xảy ra cân bằng nhiệt thì $Q_1 = Q_2 \\rightarrow t \\approx 6\\,^{\\circ}\\text{C} = 279\\text{ K}$.\n\n**Kết luận:**\nChọn đáp án D.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q14",
+          "questionNumber": 14,
+          "text": "Trên một sợi dây đàn hồi dài nằm ngang có một sóng ngang hình sin truyền qua. Hình dạng của một đoạn dây tại hai thời điểm $t_1$ (nét liền) và $t_2$ (nét đứt) có dạng như hình vẽ bên. Biết $t_2 - t_1 = 0,75$ (s). Hỏi sóng truyền theo chiều dương với tốc độ bằng bao nhiêu m/s?",
+          "options": [],
+          "type": "short_answer",
+          "correctAnswerId": "2",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nDựa vào đồ thị ta có 1 bước sóng tương ứng với 4 ô là $2\\ (m)$.\nTừ thời điểm $t_1$ đến thời điểm $t_2$ đỉnh sóng di chuyển theo chiều dương 3 ô tương ứng $\\frac{3}{4}\\lambda$.\n$\\rightarrow t_2 - t_1 = 0,75\\ (s) = 0,75T$\n$\\rightarrow T = 1\\ (s)$\n$\\rightarrow v = \\lambda T = 2\\ (m/s)$\n\n**Kết luận:**\nĐáp số cần điền là 2.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q15",
+          "questionNumber": 15,
+          "text": "Áp suất tác dụng lên chuông lặn ở độ sâu $50\\ (m)$ là",
+          "options": [
+            {
+              "id": "opt-15-a",
+              "text": "$600\\ (kPa)$."
+            },
+            {
+              "id": "opt-15-b",
+              "text": "$500\\ (kPa)$."
+            },
+            {
+              "id": "opt-15-c",
+              "text": "$400\\ (kPa)$."
+            },
+            {
+              "id": "opt-15-d",
+              "text": "$300\\ (kPa)$."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "600 (kPa).",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$p_{nc} = p_0 + \\rho gh = 10^5 + 1000.10.50 = 600\\ (kPa)$\n\n**Kết luận:**\nĐáp số cần điền là 600 (kPa)..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q16",
+          "questionNumber": 16,
+          "text": "Biết diện tích đáy chuông là $4\\ (m^2)$. Độ lớn lực tác dụng lên chuông lặn ở độ sâu $50\\ (m)$ là",
+          "options": [
+            {
+              "id": "opt-16-a",
+              "text": "$3600\\ (kN)$."
+            },
+            {
+              "id": "opt-16-b",
+              "text": "$1200\\ (kN)$."
+            },
+            {
+              "id": "opt-16-c",
+              "text": "$1500\\ (kN)$."
+            },
+            {
+              "id": "opt-16-d",
+              "text": "$2400\\ (kN)$."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "2400 (kN).",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$F = pS = (p_0 + \\rho gh)S = 600000.4 = 2400\\ (kN)$.\n\n**Kết luận:**\nĐáp số cần điền là 2400 (kN)..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q17",
+          "questionNumber": 17,
+          "text": "Độ cao $h$ của mực nước trong chuông xấp xỉ là",
+          "options": [
+            {
+              "id": "opt-17-a",
+              "text": "$0,5\\ (m)$."
+            },
+            {
+              "id": "opt-17-b",
+              "text": "$2,5\\ (m)$."
+            },
+            {
+              "id": "opt-17-c",
+              "text": "$1\\ (m)$."
+            },
+            {
+              "id": "opt-17-d",
+              "text": "$1,5\\ (m)$."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "2,5 (m).",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGọi trạng thái\n- **(1)** là trạng thái của khí trong chuông khí ở mặt nước.\n\nGọi trạng thái\n- **(2)** là trạng thái của khí trong chuông khí ở đáy hồ:\n\n$(1) \\begin{cases} p_1 = p_0 \\\\ V_1 = S.H = 3S \\end{cases} \\xrightarrow{T = const}$\n- **(2)** \\begin{cases} p_2 = p_0 + \\rho g. (50, -, h) \\\\ V_2 = S(H, -, h) = S(3, -, h) \\end{cases}$$\n\n$p_1 V_1 = p_2 V_2 \\to 10^5.3S = \\left[10^5 + 1000.10. (50 - h)\\right] . (3 - h)$\n$\\to h \\approx 2,5\\ (m)$.\n\n**Kết luận:**\nĐáp số cần điền là 2,5 (m)..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q18",
+          "questionNumber": 18,
+          "text": "Liên kết hóa học trong phân tử nào sau đây là liên kết ion?",
+          "options": [
+            {
+              "id": "opt-18-a",
+              "text": "HCl."
+            },
+            {
+              "id": "opt-18-b",
+              "text": "NH3."
+            },
+            {
+              "id": "opt-18-c",
+              "text": "NO."
+            },
+            {
+              "id": "opt-18-d",
+              "text": "KI."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "KI.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nLiên kết ion được tạo thành khi kim loại điển hình phản ứng với phi kim điển hình tạo nên hợp chất ion. Do đó, phân tử chứa liên kết ion là KI.\n\n**Kết luận:**\nĐáp số cần điền là KI..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q19",
+          "questionNumber": 19,
+          "text": "Phân tử $Na_2O$ được hình thành do",
+          "options": [
+            {
+              "id": "opt-19-a",
+              "text": "sự kết hợp giữa 2 nguyên tử Na và 1 nguyên tử O."
+            },
+            {
+              "id": "opt-19-b",
+              "text": "sự kết hợp giữa 2 ion $Na^+$ và ion $O^-$."
+            },
+            {
+              "id": "opt-19-c",
+              "text": "sự kết hợp giữa 2 ion $Na^+$ và ion $O^{2-}$."
+            },
+            {
+              "id": "opt-19-d",
+              "text": "sự kết hợp giữa 1 ion $Na^{2+}$ và ion $O^{2-}$."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-19-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nPhân tử $Na_2O$ được hình thành do sự kết hợp giữa 2 ion $Na^+$ và ion $O^{2-}$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q20",
+          "questionNumber": 20,
+          "text": "Số proton, electron và neutron trong nguyên tử của một đồng vị tự nhiên phổ biến nhất của oxygen tương ứng là:",
+          "options": [
+            {
+              "id": "opt-20-a",
+              "text": "8; 8 và 9."
+            },
+            {
+              "id": "opt-20-b",
+              "text": "8; 8 và 8."
+            },
+            {
+              "id": "opt-20-c",
+              "text": "8; 6 và 9."
+            },
+            {
+              "id": "opt-20-d",
+              "text": "8; 8 và 10."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-20-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐồng vị tự nhiên phổ biến nhất của oxygen là $\\mathbf{_{8}^{16}O}$, trong đó:\nSố khối A = 16, số proton = số electron = 8 và số neutron = 16 – 8 = 8.\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q21",
+          "questionNumber": 21,
+          "text": "Có thể dùng nước để dập tắt đám cháy của",
+          "options": [
+            {
+              "id": "opt-21-a",
+              "text": "các chất rắn bao gồm gỗ, giấy, vải."
+            },
+            {
+              "id": "opt-21-b",
+              "text": "các chất lỏng dễ cháy như xăng, dầu, sơn."
+            },
+            {
+              "id": "opt-21-c",
+              "text": "dầu mỡ trong các dụng cụ nấu nướng."
+            },
+            {
+              "id": "opt-21-d",
+              "text": "kim loại và hợp kim dễ cháy."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-21-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCó thể dùng nước để dập tắt đám cháy của các chất rắn bao gồm gỗ, giấy, vải.\nKhông dùng cho đám cháy: các chất lỏng dễ cháy như xăng, dầu, sơn; dầu mỡ trong các dụng cụ nấu nướng; kim loại và hợp kim dễ cháy.\n\n**Kết luận:**\nChọn đáp án A.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q22",
+          "questionNumber": 22,
+          "text": "Hằng số cân bằng của một phản ứng thuận nghịch phụ thuộc vào những yếu tố nào sau đây?",
+          "options": [
+            {
+              "id": "opt-22-a",
+              "text": "Nhiệt độ."
+            },
+            {
+              "id": "opt-22-b",
+              "text": "Chất xúc tác."
+            },
+            {
+              "id": "opt-22-c",
+              "text": "Nồng độ các chất phản ứng."
+            },
+            {
+              "id": "opt-22-d",
+              "text": "Áp suất."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-22-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nHằng số cân bằng của phản ứng xác định chỉ phụ thuộc vào nhiệt độ mà không phụ thuộc vào nồng độ chất phản ứng.\n\n**Kết luận:**\nChọn đáp án A.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q23",
+          "questionNumber": 23,
+          "text": "Trong số các dung dịch cho dưới đây: Na2SO3, K2SO4, NH4NO3, (CH3COO)2Ca, NaHSO4, Na2S, Na3PO4, K2CO3. Có bao nhiêu dung dịch làm quỳ tím chuyển sang màu xanh?",
+          "options": [
+            {
+              "id": "opt-23-a",
+              "text": "5."
+            },
+            {
+              "id": "opt-23-b",
+              "text": "3."
+            },
+            {
+              "id": "opt-23-c",
+              "text": "4."
+            },
+            {
+              "id": "opt-23-d",
+              "text": "6."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-23-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nDung dịch làm quỳ tím chuyển sang màu xanh là dung dịch có môi trường base: Na2SO3, (CH3COO)2Ca, Na2S, Na3PO4, K2CO3.\n\n**Kết luận:**\nChọn đáp án A.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q24",
+          "questionNumber": 24,
+          "text": "Một hỗn hợp gồm $\\text{C}_2\\text{H}_2$ và đồng đẳng A của acetylene có tỉ lệ mol 1: 1. Chia hỗn hợp thành 2 phần bằng nhau:\n+ Phần 1 tác dụng vừa đủ với $9,916\\text{ lít } \\text{H}_2$ (đkc) tạo hydrocarbon no.\n+ Phần 2 tác dụng với $300\\text{ml}$ dung dịch $\\text{AgNO}_3\\text{ 1M/NH}_3$ thu được $40,1\\text{ gam}$ kết tủa.\nTên gọi của A là",
+          "options": [
+            {
+              "id": "opt-24-a",
+              "text": "pent-1-yne."
+            },
+            {
+              "id": "opt-24-b",
+              "text": "ninylacetylene."
+            },
+            {
+              "id": "opt-24-c",
+              "text": "but-1-yne."
+            },
+            {
+              "id": "opt-24-d",
+              "text": "propyne"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-24-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐáp án\nbut-1-yne.\n\nGiải thích\n- Xét phần 1:\n\nHỗn hợp gồm các alkyne $\\rightarrow n_{hh} = \\frac{1}{2}n_{\\text{H}_2} = 0,2\\text{ mol}$\n$\\rightarrow n_{\\text{C}_2\\text{H}_2} = n_A = 0,1\\text{ mol}$\n- Xét phần 2:\n\n$n_{\\text{AgNO}_3} = 0,3\\text{ mol}$\n$n_{\\text{C}_2\\text{Ag}_2} = n_{\\text{C}_2\\text{H}_2} = 0,1\\text{ mol} \\rightarrow m_{\\text{C}_2\\text{Ag}_2} = 24\\text{ gam} < 40,1\\text{ gam}$\n$\\Rightarrow$Alkyne A có dạng alk-1-yne: $CH \\equiv C - R$\n$CH \\equiv C - R \\xrightarrow{+\\text{AgNO}_3/\\text{NH}_3} CAg \\equiv C - R \\downarrow$\n$\\rightarrow m_{CAg \\equiv C - R} = 40,1 - 24 = 16,1\\text{ gam}$\n$\\rightarrow M_{CAg \\equiv C - R} = \\frac{16,1}{0,1} = 161\\text{ g/mol}$\n$\\rightarrow M_R = 29\\text{ } (\\text{C}_2\\text{H}_5)$\nVậy A là but-1-yne.\n\n**Kết luận:**\nChọn đáp án C.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q25",
+          "questionNumber": 25,
+          "text": "Cho biết $1 \\text{ } amu = 1,6605.10^{-27} \\text{ } kg$. Nguyên tử khối của lưu huỳnh là $32,065 \\text{ } amu$. Khối lượng của một nguyên tử lưu huỳnh (theo đơn vị $\\text{g}$) là",
+          "options": [
+            {
+              "id": "opt-25-a",
+              "text": "$53,24.10^{-27}\\text{g}.$"
+            },
+            {
+              "id": "opt-25-b",
+              "text": "$52,34.10^{-24}\\text{g}.$"
+            },
+            {
+              "id": "opt-25-c",
+              "text": "$53,24.10^{-24}\\text{g}.$"
+            },
+            {
+              "id": "opt-25-d",
+              "text": "$54,23.10^{-27}\\text{g}.$"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "53,24.10^{-24}\\text{g}.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Ta có:** $1 \\text{ } amu = 1,6605.10^{-27} \\text{ } kg = 1,6605.10^{-24} \\text{ } g$\nKhối lượng của một nguyên tử lưu huỳnh là:\n$32,065 . 1,6605.10^{-24} \\approx 53,24.10^{-24} \\text{ } g$\n\n**Kết luận:**\nĐáp số cần điền là 53,24.10^{-24}\\text{g}..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q26",
+          "questionNumber": 26,
+          "text": "Nguyên tử của nguyên tố R có 3 lớp e, lớp ngoài cùng có 3e. Số đơn vị điện tích hạt nhân của nguyên tử nguyên tố R là",
+          "options": [
+            {
+              "id": "opt-26-a",
+              "text": "3."
+            },
+            {
+              "id": "opt-26-b",
+              "text": "15."
+            },
+            {
+              "id": "opt-26-c",
+              "text": "12."
+            },
+            {
+              "id": "opt-26-d",
+              "text": "13."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-26-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nNguyên tử của nguyên tố R có 3 lớp e, lớp ngoài cùng có 3e, như vậy electron bố trí vào các phân lớp như sau: $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^1$.\nVậy số đơn vị điện tích hạt nhân của nguyên tử nguyên tố R là 13.\n\n**Kết luận:**\nChọn đáp án D.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q27",
+          "questionNumber": 27,
+          "text": "Công thức cấu tạo của phân tử HCl là",
+          "options": [
+            {
+              "id": "opt-27-a",
+              "text": "H = Cl."
+            },
+            {
+              "id": "opt-27-b",
+              "text": "H - Cl."
+            },
+            {
+              "id": "opt-27-c",
+              "text": "H -> Cl."
+            },
+            {
+              "id": "opt-27-d",
+              "text": "H <- Cl."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-27-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐể tạo liên kết trong phân tử HCl, mỗi nguyên tử H và Cl góp chung 1 electron để đạt cấu hình electron bền vững (vì mỗi nguyên tử H và Cl đều cần 1 electron).\nH. + \\cdot \\bar{\\text{Cl}} : \\rightarrow H : \\bar{\\text{Cl}} :\n-> Công thức cấu tạo của phân tử HCl là H - Cl\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q28",
+          "questionNumber": 28,
+          "text": "Cho dung dịch chứa amino acid X tồn tại ở dạng anion: H₂N-CH(CH₃)-COO⁻\nĐật dung dịch này trong một điện trường. Khi đó",
+          "options": [
+            {
+              "id": "opt-28-a",
+              "text": "Chất X sẽ di chuyển về phía cực âm của điện trường."
+            },
+            {
+              "id": "opt-28-b",
+              "text": "Chất X sẽ di chuyển về phía cực dương của điện trường."
+            },
+            {
+              "id": "opt-28-c",
+              "text": "Chất X không di chuyển dưới tác dụng của điện trường."
+            },
+            {
+              "id": "opt-28-d",
+              "text": "Chất X chuyển hoàn toàn về dạng H₂NCH(R)COOH."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-28-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐặt dung dịch chứa amino acid X tồn tại ở dạng cation trong một điện trường. Khi đó chất X sẽ di chuyển về phía cực dương của điện trường.\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q29",
+          "questionNumber": 29,
+          "text": "Cho 4,5 gam amine X (no, đơn chức, mạch hở) tác dụng hết với dung dịch HCl dư, thu được 8,15 gam muối. Số nguyên tử hydrogen trong phân tử X là",
+          "options": [
+            {
+              "id": "opt-29-a",
+              "text": "C₂H₇N."
+            },
+            {
+              "id": "opt-29-b",
+              "text": "CH₅N."
+            },
+            {
+              "id": "opt-29-c",
+              "text": "C₃H₉N."
+            },
+            {
+              "id": "opt-29-d",
+              "text": "C₄H₁₁N."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "C₂H₇N.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nm_{HCl} = 8,15 - 4,5 = 3,65 g => n_{HCl} = 0,1mol = n_X\n=> M_X = 4,5 : 0,1 = 45 = 14n + 17\n=> n = 2, C₂H₇N.\n\n**Kết luận:**\nĐáp số cần điền là C₂H₇N..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q30",
+          "questionNumber": 30,
+          "text": "Cho sức điện động chuẩn của các pin điện hoá sau: $E_{pin(T-X)}^0 = 2,46\\text{ V}; E_{pin(T-Y)}^0 = 2,00\\text{ V}; E_{pin(Z-Y)}^0 = 0,90\\text{ V}$ (với X, Y, Z, T là bốn kim loại). Hãy sắp xếp các kim loại này theo chiều tăng dần tính khử.",
+          "options": [
+            {
+              "id": "opt-30-a",
+              "text": "T, Y, Z, X."
+            },
+            {
+              "id": "opt-30-b",
+              "text": "Z, Y, X, T."
+            },
+            {
+              "id": "opt-30-c",
+              "text": "X, Y, Z, T."
+            },
+            {
+              "id": "opt-30-d",
+              "text": "Y, X, Z, T."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-30-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTrong kí hiệu pin điện hóa, kim loại viết trước là cực âm, kim loại viết sau là cực dương. Kim loại đóng vai trò là cực âm có tính khử mạnh hơn kim loại đóng vai trò là cực dương. Do đó tính khử $T > X$, $T > Y$, $Z > Y$.\n\n**Ta có:**\n$$\\begin{cases} E_X^o - E_T^o = 2,46 \\\\ E_Y^o - E_T^o = 2,00 \\end{cases} \\rightarrow E_X^o > E_Y^o$$\nTính khử của Y mạnh hơn X.\nVậy tính khử tăng dần theo thứ tự từ trái sang phải là X, Y, Z, T.\n\n**Kết luận:**\nChọn đáp án C.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q31",
+          "questionNumber": 31,
+          "text": "Chất hữu cơ X có công thức phân tử là $\\text{C}_2\\text{H}_{12}\\text{N}_2\\text{O}_4\\text{S}$. Cho X tác dụng với dung dịch $\\text{NaOH}$, đun nóng thu được muối vô cơ Y và thấy thoát ra khí Z (phân tử chứa C, H, N và làm xanh quỳ tím ẩm). Tỷ khối của Z đối với $\\text{H}_2$ là bao nhiêu?",
+          "options": [],
+          "type": "short_answer",
+          "correctAnswerId": "15.5",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nKhí Z là amine.\\nVậy, X phải thuộc ion tạo muối vô cơ, chất đó là $\\text{SO}_4^{2-}$.\\nVậy, ta tìm được công thức X là: $(\\text{CH}_3\\text{NH}_3)_2\\text{SO}_4$\\nSuy ra, Z là $\\text{CH}_3\\text{NH}_2$.\\n$\\text{d}_{(\\text{Z}/\\text{H}_2)} = 31 : 2 = 15,5$.\n\n**Kết luận:**\nĐáp số cần điền là 15.5.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q32",
+          "questionNumber": 32,
+          "text": "Dựa vào bảng tuần hoàn trên hình vẽ, cho các phát biểu sau:\n(a) Các nguyên tố thuộc cùng một chu kì được xếp chung hàng.\n(b) Các nguyên tố được xếp chung cột thuộc cùng nhóm A.\n(c) Thứ tự nhóm A từ nhóm IA đến VIIIA được xếp theo chiều từ trái sang phải.\n(d) Chu kì 1, 2, 3 đều có 8 nguyên tố nhóm A.\nCác phát biểu đúng là",
+          "options": [
+            {
+              "id": "opt-32-a",
+              "text": "(a), (c)."
+            },
+            {
+              "id": "opt-32-b",
+              "text": "(b), (c)."
+            },
+            {
+              "id": "opt-32-c",
+              "text": "(b), (c), (d)."
+            },
+            {
+              "id": "opt-32-d",
+              "text": "(a), (b), (c)."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "(a), (b), (c).",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n(a) Đúng.\n(b) Đúng.\n(c) Đúng.\n(d) Sai. Chu kì 1 chỉ có 2 nguyên tố là H và He.\n\n**Kết luận:**\nĐáp số cần điền là (a), (b), (c)..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q33",
+          "questionNumber": 33,
+          "text": "Dựa vào thông tin bài viết, chọn phát biểu đúng khi so sánh các nguyên tố từ Na, Mg và Be.",
+          "options": [
+            {
+              "id": "opt-33-a",
+              "text": "Thứ tự giảm dần tính kim loại là: Na > Be > Mg."
+            },
+            {
+              "id": "opt-33-b",
+              "text": "Thứ tự tăng dần tính phi kim là: Be < Na < Mg."
+            },
+            {
+              "id": "opt-33-c",
+              "text": "Nguyên tử Na có bán kính nhỏ hơn nguyên tử Mg."
+            },
+            {
+              "id": "opt-33-d",
+              "text": "Nguyên tử Be có độ âm điện lớn hơn nguyên tử Mg."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "Nguyên tử Be có độ âm điện lớn hơn nguyên tử Mg.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n(a) Sai. Trong cùng chu kì, tính kim loại giảm nên Na > Mg. Trong cùng nhóm, tính kim loại tăng nên Na > Be.\n(b) Sai. Trong cùng chu kì, tính phi kim tăng nên Mg > Na. Trong cùng nhóm, tính phi kim giảm nên Be > Mg.\n(c) Sai. Trong cùng chu kì, bán kính nguyên tử giảm nên Na > Mg.\n(d) Đúng. Trong cùng nhóm, độ âm điện giảm nên Be > Mg.\n\n**Kết luận:**\nĐáp số cần điền là Nguyên tử Be có độ âm điện lớn hơn nguyên tử Mg..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q34",
+          "questionNumber": 34,
+          "text": "Dựa vào thông tin bài viết, chọn phát biểu đúng khi so sánh tính các nguyên tố trong bảng.",
+          "options": [
+            {
+              "id": "opt-34-a",
+              "text": "Nếu không tính các nguyên tố nhóm VIIIA và các nguyên tố chu kì 1 thì F là phi kim mạnh nhất."
+            },
+            {
+              "id": "opt-34-b",
+              "text": "Nếu không tính các nguyên tố nhóm VIIIA và các nguyên tố chu kì 1 thì Li là phi kim mạnh nhất."
+            },
+            {
+              "id": "opt-34-c",
+              "text": "Nếu không tính các nguyên tố nhóm VIIIA và các nguyên tố chu kì 1 thì Cl là phi kim mạnh nhất."
+            },
+            {
+              "id": "opt-34-d",
+              "text": "Nếu không tính các nguyên tố nhóm VIIIA và các nguyên tố chu kì 1 thì Na là phi kim mạnh nhất."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "Nếu không tính các nguyên tố nhóm VIIIA và các nguyên tố chu kì 1 thì F là phi kim mạnh nhất.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nXét các nguyên tố thuộc chu kì 2 và chu kì 3, nhóm IA đến nhóm VIIIA.\nTừ trái sang phải tính phi kim tăng. Từ trên xuống dưới tính phi kim giảm. Vậy nguyên tố ở góc trên bên phải có tính phi kim mạnh nhất là nguyên tố F.\n\n**Kết luận:**\nĐáp số cần điền là Nếu không tính các nguyên tố nhóm VIIIA và các nguyên tố chu kì 1 thì F là phi kim mạnh nhất..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q35",
+          "questionNumber": 35,
+          "text": "Cho các bào quan dưới đây:\n(1) Lưới nội chất; (2) Golgi; (3) Nhân; (4) Lysosome.\nCó bao nhiêu bào quan được bao ngoài bởi 1 lớp màng kép phospholipid?",
+          "options": [
+            {
+              "id": "opt-35-a",
+              "text": "1."
+            },
+            {
+              "id": "opt-35-b",
+              "text": "2."
+            },
+            {
+              "id": "opt-35-c",
+              "text": "3."
+            },
+            {
+              "id": "opt-35-d",
+              "text": "4."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-35-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nBào gian được bao ngoài bởi 1 lớp màng kép phospholipid là (1), (2), (4).\n- **(3)** Nhân được bao ngoài bởi 2 lớp màng kép phospholipid.\n\n**Kết luận:**\nChọn đáp án C.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q36",
+          "questionNumber": 36,
+          "text": "Vai trò nào sau đây của trao đổi chất và chuyển hóa năng lượng đối với sinh vật?",
+          "options": [
+            {
+              "id": "opt-36-a",
+              "text": "Cung cấp nguyên liệu cho sự hình thành chất sống, cấu tạo nên tế bào, mô, cơ quan."
+            },
+            {
+              "id": "opt-36-b",
+              "text": "Cung cấp năng lượng cho các hoạt động sống của sinh vật."
+            },
+            {
+              "id": "opt-36-c",
+              "text": "Bài tiết các chất dư thừa, chất độc hại ra ngoài môi trường."
+            },
+            {
+              "id": "opt-36-d",
+              "text": "Tất cả các vai trò trên."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-36-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTrao đổi chất và chuyển hóa năng lượng có vai trò quan trọng đối với mọi hoạt động của cơ thể sống, đảm bảo cho sự tồn tại và phát triển của sinh vật:\n- Cung cấp nguyên liệu cho sự hình thành chất sống, cấu tạo nên tế bào, mô, cơ quan.\n- Cung cấp năng lượng cho các hoạt động sống của sinh vật.\n- Bài tiết các chất dư thừa, chất độc hại ra ngoài môi trường.\n\n**Kết luận:**\nChọn đáp án D.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q37",
+          "questionNumber": 37,
+          "text": "Thành phần cấu trúc nào nằm trên biểu bì của lá giúp lá cây tiếp nhận $CO_2$ phục vụ cho hoạt động quang hợp?",
+          "options": [
+            {
+              "id": "opt-37-a",
+              "text": "Lớp cutin."
+            },
+            {
+              "id": "opt-37-b",
+              "text": "Khí khổng."
+            },
+            {
+              "id": "opt-37-c",
+              "text": "Gân lá."
+            },
+            {
+              "id": "opt-37-d",
+              "text": "Tế bào mô giậu."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-37-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nKhí khổng nằm trên biểu bì lá có vai trò giúp cây lấy $CO_2$ từ môi trường ngoài phục vụ cho quang hợp.\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q38",
+          "questionNumber": 38,
+          "text": "Bệnh nào sau đây không phải bệnh về đường tiêu hóa?",
+          "options": [
+            {
+              "id": "opt-38-a",
+              "text": "Tiêu chảy."
+            },
+            {
+              "id": "opt-38-b",
+              "text": "Viêm loét dạ dày tá tràng."
+            },
+            {
+              "id": "opt-38-c",
+              "text": "Ung thư đại tràng."
+            },
+            {
+              "id": "opt-38-d",
+              "text": "Bệnh động kinh."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-38-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐộng kinh là bệnh về hệ thần kinh, không phải hệ tiêu hóa.\n\n**Kết luận:**\nChọn đáp án D.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q39",
+          "questionNumber": 39,
+          "text": "Áp lực máu thay đổi trong hệ mạch là do",
+          "options": [
+            {
+              "id": "opt-39-a",
+              "text": "cấu tạo thành mạch thay đổi và lực ma sát."
+            },
+            {
+              "id": "opt-39-b",
+              "text": "cấu tạo thành mao mạch mỏng."
+            },
+            {
+              "id": "opt-39-c",
+              "text": "cấu tạo thành cơ tim không đều."
+            },
+            {
+              "id": "opt-39-d",
+              "text": "cấu tạo cơ tim và hệ mạch giống nhau."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-39-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCó sự thay đổi giữa cấu tạo và tiết diện các mạch trong hệ mạch, cũng như lực ma sát sinh ra khi dòng máu di chuyển nên áp lực máu trong hệ mạch có sự thay đổi.\n\n**Kết luận:**\nChọn đáp án A.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q40",
+          "questionNumber": 40,
+          "text": "Tại sao bác sĩ cần phải thử thuốc trước khi tiêm kháng sinh?",
+          "options": [
+            {
+              "id": "opt-40-a",
+              "text": "Để biết được liều lượng phù hợp cần tiêm."
+            },
+            {
+              "id": "opt-40-b",
+              "text": "Để thử mức độ phản ứng của người bệnh với thuốc."
+            },
+            {
+              "id": "opt-40-c",
+              "text": "Để loại bỏ phần dung dịch bảo vệ thuốc."
+            },
+            {
+              "id": "opt-40-d",
+              "text": "Để cơ thể quen với thuốc."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-40-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nThuốc kháng sinh có thể gây dị ứng ở một số người do trong thành phần của thuốc có chứa dị nguyên. Vì vậy cần phải thử mức độ phản ứng của người bệnh với thuốc trước khi sử dụng, nhờ đó mà tránh được những phản ứng phụ không mong muốn khi sử dụng thuốc.\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q41",
+          "questionNumber": 41,
+          "text": "Đặc điểm nào sau đây là đặc điểm cảm ứng ở thực vật?",
+          "options": [
+            {
+              "id": "opt-41-a",
+              "text": "Tốc độ nhanh."
+            },
+            {
+              "id": "opt-41-b",
+              "text": "Hình thức đa dạng."
+            },
+            {
+              "id": "opt-41-c",
+              "text": "Khó nhận thấy."
+            },
+            {
+              "id": "opt-41-d",
+              "text": "Tính chính xác cao."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-41-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCảm ứng ở thực vật thường diễn ra chậm, khó nhận thấy, biểu hiện bằng các cử động dinh dưỡng.\n\n**Kết luận:**\nChọn đáp án C.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q42",
+          "questionNumber": 42,
+          "text": "Người ta xếp quả chín xen kẽ với quả xanh nhằm mục đích gì?",
+          "options": [
+            {
+              "id": "opt-42-a",
+              "text": "Do quả chín sản sinh nhiều ethylene, làm các quả xanh mau chín."
+            },
+            {
+              "id": "opt-42-b",
+              "text": "Do quả chín sản sinh nhiều ethylene, làm quả xanh lâu chín."
+            },
+            {
+              "id": "opt-42-c",
+              "text": "Do quả chín sản sinh nhiều ethylene. Đây là loại chất tự nhiên giúp bảo quản nông sản, tránh thối, hỏng."
+            },
+            {
+              "id": "opt-42-d",
+              "text": "Do quả xanh sản sinh nhiều ethylene giúp bảo quản các quả chín tránh sự xâm nhập của vi sinh vật gây hại làm thối, hỏng."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-42-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nEthylene là loại hormone giúp kích thích sự chín của quả, được sản sinh ra nhiều ở quả chín. Nên người ta xếp những quả chín cạnh những quả xanh để kích thích quả xanh nhanh chín.\n\n**Kết luận:**\nChọn đáp án A.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q43",
+          "questionNumber": 43,
+          "text": "Giai đoạn trước sinh bao gồm",
+          "options": [
+            {
+              "id": "opt-43-a",
+              "text": "sự thụ tinh, giai đoạn phát triển phôi, giai đoạn sơ sinh."
+            },
+            {
+              "id": "opt-43-b",
+              "text": "sự thụ tinh, giai đoạn phát triển thai, giai đoạn sơ sinh."
+            },
+            {
+              "id": "opt-43-c",
+              "text": "giai đoạn phát triển phôi, giai đoạn phát triển thai, giai đoạn sơ sinh."
+            },
+            {
+              "id": "opt-43-d",
+              "text": "sự thụ tinh, giai đoạn phát triển phôi, giai đoạn phát triển thai."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-43-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGiai đoạn trước sinh bao gồm sự thụ tinh, giai đoạn phát triển phôi và giai đoạn phát triển thai.\n\n**Kết luận:**\nChọn đáp án D.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q44",
+          "questionNumber": 44,
+          "text": "Thể đa bội thường gặp ở thực vật. Đặc điểm không đúng đối với thực vật đa bội là",
+          "options": [
+            {
+              "id": "opt-44-a",
+              "text": "tế bào có lượng DNA tăng gấp bội."
+            },
+            {
+              "id": "opt-44-b",
+              "text": "cơ quan sinh dưỡng to, chống chịu khỏe."
+            },
+            {
+              "id": "opt-44-c",
+              "text": "hoàn toàn không có khả năng sinh sản."
+            },
+            {
+              "id": "opt-44-d",
+              "text": "sinh tổng hợp các chất hữu cơ diễn ra mạnh mẽ."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-44-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nThể đa bội lẻ vẫn có khả năng sinh sản sinh dưỡng, thể đa bội chẵn vẫn có khả năng sinh sản hữu tính và sinh dưỡng.\n\n**Kết luận:**\nChọn đáp án C.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q45",
+          "questionNumber": 45,
+          "text": "Vì sao tự thụ phấn và giao phối gần gây ra hiện tượng thoái hóa giống nhưng vẫn được sử dụng trong quá trình chọn giống?",
+          "options": [
+            {
+              "id": "opt-45-a",
+              "text": "Để nhân nhanh các dòng đã có."
+            },
+            {
+              "id": "opt-45-b",
+              "text": "Vì đây là phương pháp nhanh nhất để tạo ra các dòng thuần chủng."
+            },
+            {
+              "id": "opt-45-c",
+              "text": "Vì chỉ có tự thụ mới tạo ra dòng thuần chủng."
+            },
+            {
+              "id": "opt-45-d",
+              "text": "Vì chỉ có tự thụ và giao phối gần mới tạo ra một lượng biến dị tổ hợp phong phú."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-45-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTự thụ ở thực vật và giao phối gần ở động vật nhằm tạo ra các dòng thuần chủng phục vụ cho tạo ưu thế lai.\n\n**Kết luận:**\nChọn đáp án B.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q46",
+          "questionNumber": 46,
+          "text": "Có ba tế bào sinh tinh của một cơ thể có kiểu gene $Aa\\frac{DE}{de}$ thực hiện quá trình giảm phân bình thường, trong đó chỉ có một tế bào có xảy ra hiện tượng hoán vị gene. Theo lý thuyết, tỉ lệ các loại giao tử nào sau đây có thể xuất hiện?",
+          "options": [
+            {
+              "id": "opt-46-a",
+              "text": "$4: 4: 2: 2: 1: 1$"
+            },
+            {
+              "id": "opt-46-b",
+              "text": "$2: 2: 1: 1: 1: 1: 1: 1$"
+            },
+            {
+              "id": "opt-46-c",
+              "text": "$4: 4: 2: 2$"
+            },
+            {
+              "id": "opt-46-d",
+              "text": "$5: 5: 1: 1$"
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "5: 5: 1: 1.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n- Cơ thể có kiểu gene $Aa\\frac{DE}{de}$ giảm phân không có hoán vị gene cho 4 loại giao tử liên kết ADE, aDE, Ade, ade.\n- 3 tế bào sinh tinh của cơ thể này có 1 tế bào xảy ra hiện tượng hoán vị gene có các trường hợp sau có thể xảy ra:\n- 1 tế bào của cơ thể có kiểu gene $Aa\\frac{DE}{de}$ giảm phân có hoán vị gene cho 4 loại giao tử với 2 trường hợp sau:\n\nTH1: ADE, ADe, ade, adE với tỉ lệ là 1: 1: 1: 1.\nTH2: Ade, AdE, aDE, aDe với tỉ lệ là 1: 1: 1: 1.\n+ 2 tế bào còn lại không xảy ra hoán vị gene cùng tạo ra 2 loại giao tử liên kết giống nhau với tỉ lệ 4: 4 và giống với 2 loại giao tử liên kết mà tế bào xảy ra hoán vị trên tạo ra.\n-> Tỉ lệ giao tử tạo ra có thể là: 5: 5: 1: 1.\n\n**Kết luận:**\nĐáp số cần điền là 5: 5: 1: 1..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q47",
+          "questionNumber": 47,
+          "text": "Một cá thể có kiểu gene $\\frac{AB}{ab}\\frac{DE}{de}$. Nếu các gene liên kết hoàn toàn thì qua tự thụ phấn có thể tạo ra tối đa ___ loại kiểu gene ở thế hệ sau.",
+          "options": [],
+          "type": "short_answer",
+          "correctAnswerId": "9",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$\\frac{AB}{ab} \\times \\frac{AB}{ab} \\rightarrow$ tối đa 3 kiểu gene\n$\\frac{DE}{de} \\times \\frac{DE}{de} \\rightarrow$ tối đa 3 kiểu gene\nVậy cá thể trên tự thụ tạo ra tối đa $3 \\times 3 = 9$ loại kiểu gene ở thế hệ sau.\n\n**Kết luận:**\nĐáp số cần điền là 9.",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q48",
+          "questionNumber": 48,
+          "text": "Mô tả nào sau đây về hệ tuần hoàn ở người là chính xác?\n\n![sơ đồ giải phẫu tuần hoàn người](/Images/fig_cau_0048_passage_0_6cae22.png)",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "Cơ tim ở vị trí số (5) dày nhất và khỏe nhất."
+            },
+            {
+              "id": "opt-48-b",
+              "text": "Vận tốc máu ở vị trí số (10) là chậm nhất."
+            },
+            {
+              "id": "opt-48-c",
+              "text": "Ở vị trí số 3, $CO_2$ đi vào máu từ hệ hô hấp."
+            },
+            {
+              "id": "opt-48-d",
+              "text": "Trong cấu trúc số (6) có van khiến máu chỉ đi theo 1 chiều."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "Cơ tim ở vị trí số (5) dày nhất và khỏe nhất.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nA Đúng vì vị trí số (5) là nơi tim co bóp mạnh nhất để đẩy máu đi nuôi cơ thể\nB Sai vì vận tốc máu thấp nhất ở các mao mạch (7)(8).\nC Sai vì ở vị trí số\n- **(3)** máu giàu Oxy sẽ chảy về tim.\n\nD Sai vì không có van ở vị trí số (6).\n\n**Kết luận:**\nĐáp số cần điền là Cơ tim ở vị trí số (5) dày nhất và khỏe nhất..",
+          "imageUrl": "/Images/fig_cau_0048_passage_0_6cae22.png",
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q49",
+          "questionNumber": 49,
+          "text": "Về cấu trúc và hoạt động của hệ tuần hoàn của người, phát biểu nào sau đây là chính xác?",
+          "options": [
+            {
+              "id": "opt-49-a",
+              "text": "(1) là tâm thất trái; (11) là tâm nhĩ trái; (4) là tâm nhĩ phải và (5) là tâm thất phải."
+            },
+            {
+              "id": "opt-49-b",
+              "text": "Khi số (11) và số (4) co, áp lực của máu trong hệ mạch là lớn nhất, lúc này tạo ra huyết áp tối đa."
+            },
+            {
+              "id": "opt-49-c",
+              "text": "Máu ở (6) luôn là máu giàu oxy đi nuôi cơ thể."
+            },
+            {
+              "id": "opt-49-d",
+              "text": "Tốc độ dòng máu ở (10) nhanh hơn so với (6)."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "Máu ở (6) luôn là máu giàu oxy đi nuôi cơ thể.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nA Sai, (11) là tâm nhĩ phải;\n- **(1)** là tâm thất phải;\n- **(4)** là tâm nhĩ trái; (5) là tâm thất trái.\n\nB Sai,\n- **(1)** và (5) co mới tạo huyết áp tối đa.\n\nC Đúng, máu giàu oxi được bơm và vận chuyển qua (6).\nD Sai, máu ở (6) nhanh hơn máu ở (10).\n\n**Kết luận:**\nĐáp số cần điền là Máu ở (6) luôn là máu giàu oxy đi nuôi cơ thể..",
+          "imageUrl": null,
+          "subject": "Khoa học"
+        },
+        {
+          "id": "khoa-hoc-01-q50",
+          "questionNumber": 50,
+          "text": "Khi nói về tương quan huyết áp và vận tốc máu ở các vị trí khác nhau trong hệ mạch, phát biểu nào sau đây không chính xác?",
+          "options": [
+            {
+              "id": "opt-50-a",
+              "text": "Vận tốc máu trong (7) và (8) là thấp nhất vì thiết diện của mao mạch là nhỏ nhất."
+            },
+            {
+              "id": "opt-50-b",
+              "text": "Vận tốc máu ở vị trí số (6) là nhanh nhất vì thiết diện nhỏ và áp lực lớn khi số (1) và (5) co."
+            },
+            {
+              "id": "opt-50-c",
+              "text": "Khi số (1) và (5) co sẽ tạo ra huyết áp tâm thu hay còn gọi là huyết áp tối đa."
+            },
+            {
+              "id": "opt-50-d",
+              "text": "Tính từ vị trí (6) đến (8), càng xa tim, huyết áp và vận tốc máu càng giảm."
+            }
+          ],
+          "type": "multiple-choice",
+          "correctAnswerId": "Vận tốc máu trong (7) và (8) là thấp nhất vì thiết diện của mao mạch là nhỏ nhất.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nA Sai, vận tốc máu ở (7) và (8) thấp nhất vì ở đó thiết diện ở mao mạch là lớn nhất.\nB Đúng, vì khi tim có máu ở động mạch chủ sẽ có vận tốc cao nhất.\nC Đúng, khi tim co là tâm thất co tạo áp lực cao nhất để đẩy máu đi nuôi cơ thể.\nD Đúng, do quãng đường xa và không có áp lực liên tục nên vận tốc máu sẽ chậm dần từ động mạch đến mao mạch.\n\n**Kết luận:**\nĐáp số cần điền là Vận tốc máu trong (7) và (8) là thấp nhất vì thiết diện của mao mạch là nhỏ nhất..",
+          "imageUrl": null,
+          "subject": "Khoa học"
         }
       ]
     }

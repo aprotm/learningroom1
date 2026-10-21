@@ -37,8 +37,10 @@ import {
   X,
   Calendar,
   SlidersHorizontal,
-  HelpCircle
+  HelpCircle,
+  Wrench
 } from "lucide-react";
+import { ExamAutoFillModal } from "@/components/admin/ExamAutoFillModal";
 
 export default function AdminExamsPage() {
   const [exams, setExams] = useState<ExamSummary[]>([]);
@@ -54,6 +56,8 @@ export default function AdminExamsPage() {
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [isAutoFillModalOpen, setIsAutoFillModalOpen] = useState(false);
+  const [fixingExamId, setFixingExamId] = useState<string | null>(null);
 
   const fetchExams = async () => {
     try {
@@ -138,6 +142,30 @@ export default function AdminExamsPage() {
       alert("Lỗi kết nối khi xóa đề thi.");
     } finally {
       setDeletingId(null);
+    }
+  };
+
+  // Quick Auto-Fix Exam
+  const handleQuickFixExam = async (id: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    try {
+      setFixingExamId(id);
+      const res = await fetch("/api/admin/exams/autofill", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ examId: id }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message);
+        fetchExams();
+      } else {
+        alert(data.error || "Không thể vá đề thi.");
+      }
+    } catch {
+      alert("Lỗi kết nối khi vá đề thi.");
+    } finally {
+      setFixingExamId(null);
     }
   };
 
@@ -240,6 +268,13 @@ export default function AdminExamsPage() {
     }
   };
 
+  const incompleteCount = useMemo(() => {
+    return exams.filter((e) => {
+      const meta = getCategoryMeta(e.category);
+      return (e.totalQuestions || 0) < meta.target;
+    }).length;
+  }, [exams]);
+
   return (
     <div className="space-y-6 pb-16">
       
@@ -263,6 +298,24 @@ export default function AdminExamsPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsAutoFillModalOpen(true)}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border text-xs font-bold transition-all backdrop-blur-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98] ${
+                incompleteCount > 0
+                  ? "bg-amber-500/25 hover:bg-amber-500/40 border-amber-400 text-amber-200 shadow-md shadow-amber-500/20"
+                  : "bg-white/10 hover:bg-white/20 border-white/15 text-white"
+              }`}
+            >
+              <Wrench className="w-4 h-4 text-amber-400" />
+              <span>Vá Đề Thiếu Câu</span>
+              {incompleteCount > 0 && (
+                <span className="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black">
+                  {incompleteCount}
+                </span>
+              )}
+            </button>
+
             <Link
               href="/admin/import"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-all backdrop-blur-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
@@ -682,9 +735,20 @@ export default function AdminExamsPage() {
                           <CheckCircle2 className="w-3 h-3" /> {exam.totalQuestions}/{targetQuestions} câu (100%)
                         </span>
                       ) : (
-                        <span className="text-blue-600">
-                          {exam.totalQuestions}/{targetQuestions} câu ({progressPercent}%)
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-amber-600 font-bold">
+                            {exam.totalQuestions}/{targetQuestions} câu ({progressPercent}%)
+                          </span>
+                          <button
+                            type="button"
+                            disabled={fixingExamId === exam.id}
+                            onClick={(e) => handleQuickFixExam(exam.id, e)}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold transition-colors cursor-pointer disabled:opacity-50"
+                          >
+                            <Zap className="w-3 h-3" />
+                            <span>{fixingExamId === exam.id ? "Đang vá..." : "Vá ngay"}</span>
+                          </button>
+                        </div>
                       )}
                     </div>
                     <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
@@ -1067,6 +1131,13 @@ export default function AdminExamsPage() {
           </div>
         </div>
       )}
+
+      {/* Exam Auto-Fill & Health Modal */}
+      <ExamAutoFillModal
+        isOpen={isAutoFillModalOpen}
+        onClose={() => setIsAutoFillModalOpen(false)}
+        onSuccess={fetchExams}
+      />
 
     </div>
   );

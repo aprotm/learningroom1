@@ -26,6 +26,7 @@ import {
   GraduationCap
 } from "lucide-react";
 import { InteractiveHeroTeaser } from "@/components/home/InteractiveHeroTeaser";
+import { HsaSectionExamHub } from "@/components/exam/HsaSectionExamHub";
 
 interface PrecisionExamViewProps {
   initialExams: ExamSummary[];
@@ -41,7 +42,7 @@ export function PrecisionExamView({
   const router = useRouter();
   const [loadingMode, setLoadingMode] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeFilter, setActiveFilter] = useState<"all" | "quantitative" | "qualitative" | "english" | "full">("all");
+  const [activeFilter, setActiveFilter] = useState<"all" | "quantitative" | "qualitative" | "english" | "science" | "full">("all");
   const [visibleCount, setVisibleCount] = useState<number>(18);
 
   const handleStartPractice = async (mode: string) => {
@@ -78,17 +79,20 @@ export function PrecisionExamView({
     let quant = 0;
     let qual = 0;
     let eng = 0;
+    let sci = 0;
     let full = 0;
 
     initialExams.forEach((e) => {
       const isQuant = e.category === "quantitative" || e.title.toLowerCase().includes("định lượng");
       const isQual = e.category === "qualitative" || e.title.toLowerCase().includes("định tính");
       const isEng = e.category === "english" || e.title.toLowerCase().includes("tiếng anh");
-      const isFull = e.category === "full" || (e.durationMinutes > 60 && !isQuant && !isQual && !isEng);
+      const isSci = e.category === "science" || e.title.toLowerCase().includes("khoa học");
+      const isFull = e.category === "full" || (e.durationMinutes > 60 && !isQuant && !isQual && !isEng && !isSci);
 
       if (isQuant) quant++;
       if (isQual) qual++;
       if (isEng) eng++;
+      if (isSci) sci++;
       if (isFull) full++;
     });
 
@@ -109,6 +113,9 @@ export function PrecisionExamView({
       if (activeFilter === "english") {
         return exam.category === "english" || exam.title.toLowerCase().includes("tiếng anh");
       }
+      if (activeFilter === "science") {
+        return exam.category === "science" || exam.title.toLowerCase().includes("khoa học");
+      }
       if (activeFilter === "full") {
         return exam.category === "full" || exam.durationMinutes > 60;
       }
@@ -122,6 +129,7 @@ export function PrecisionExamView({
         quantitative: quant,
         qualitative: qual,
         english: eng,
+        science: sci,
         full: full,
       }
     };
@@ -160,7 +168,7 @@ export function PrecisionExamView({
               {/* Headline dứt khoát */}
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.15]">
                 Luyện thi chuẩn hóa. <br />
-                <span className="text-blue-600">Mổ xẻ bẫy đề.</span> <br />
+                <span className="text-blue-600">Chuẩn hóa phản xạ.</span> <br />
                 Tối ưu điểm số HSA.
               </h1>
 
@@ -221,123 +229,15 @@ export function PrecisionExamView({
         </section>
 
         {/* ======================================================================= */}
-        {/* 🔹 KHỐI 2: CẤU TRÚC 3 TRỤ CỘT ĐỀ THI CHUẨN HSA (HSA BLUEPRINT)          */}
+        {/* 🔹 KHỐI 2: MỤC ĐẶC BIỆT — LUYỆN THI RIÊNG BIỆT 3 PHẦN THEO MA TRẬN HSA */}
         {/* ======================================================================= */}
-        <section id="blueprint-section" className="space-y-6 pt-4 border-t border-slate-200/80">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-                Quy Chuẩn Cấu Trúc Đề Thi
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                3 Phần Độc Lập · 150 Câu Hỏi · 195 Phút
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-md">
-              Hệ thống áp dụng đúng cơ chế khóa đồng hồ từng phần (Timer Lock per Section) của kỳ thi HSA chính thức.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Phần 1: Định lượng */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-4 hover:border-slate-300 transition-all shadow-xs">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 font-bold text-xs border border-blue-100">
-                    Phần 1 · Bắt buộc
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">75 Phút</span>
-                </div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  Tư Duy Định Lượng
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Toán học và xử lý số liệu: Số học, Đại số, Giải tích, Hình học không gian, Thống kê & Xác suất tích hợp thực tế.
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-slate-100 space-y-2 text-xs">
-                <div className="flex items-center justify-between text-slate-600">
-                  <span>Trắc nghiệm 4 lựa chọn:</span>
-                  <span className="font-semibold text-slate-900">35 câu</span>
-                </div>
-                <div className="flex items-center justify-between text-slate-600">
-                  <span>Điền đáp án ngắn (số):</span>
-                  <span className="font-semibold text-slate-900">15 câu</span>
-                </div>
-                <div className="flex items-center justify-between text-slate-600 font-medium pt-1">
-                  <span>Thang điểm phần thi:</span>
-                  <span className="font-bold text-blue-600">50 điểm</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Phần 2: Định tính */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-4 hover:border-slate-300 transition-all shadow-xs">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-100">
-                    Phần 2 · Bắt buộc
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">60 Phút</span>
-                </div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  Tư Duy Định Tính
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Ngôn ngữ và Văn học: Từ vựng, ngữ pháp, ngữ nghĩa, phong cách hành văn và năng lực đọc hiểu văn bản chuyên sâu.
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-slate-100 space-y-2 text-xs">
-                <div className="flex items-center justify-between text-slate-600">
-                  <span>Câu hỏi đơn lẻ:</span>
-                  <span className="font-semibold text-slate-900">25 câu</span>
-                </div>
-                <div className="flex items-center justify-between text-slate-600">
-                  <span>Chùm bài đọc (5 chùm x 5 câu):</span>
-                  <span className="font-semibold text-slate-900">25 câu</span>
-                </div>
-                <div className="flex items-center justify-between text-slate-600 font-medium pt-1">
-                  <span>Thang điểm phần thi:</span>
-                  <span className="font-bold text-emerald-600">50 điểm</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Phần 3: Tự chọn */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-4 hover:border-slate-300 transition-all shadow-xs">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-md bg-purple-50 text-purple-700 font-bold text-xs border border-purple-100">
-                    Phần 3 · Tự chọn
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">60 Phút</span>
-                </div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  Khoa Học hoặc Tiếng Anh
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Thí sinh chọn 1 trong 2 tuyến: Tuyến B1 Khoa học (3 trong 5 môn Lý, Hóa, Sinh, Sử, Địa) HOẶC Tuyến B2 Tiếng Anh.
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-slate-100 space-y-2 text-xs">
-                <div className="flex items-center justify-between text-slate-600">
-                  <span>Tuyến B1 (Khoa học 3 môn):</span>
-                  <span className="font-semibold text-slate-900">50 câu</span>
-                </div>
-                <div className="flex items-center justify-between text-slate-600">
-                  <span>Tuyến B2 (Tiếng Anh đọc hiểu):</span>
-                  <span className="font-semibold text-slate-900">50 câu</span>
-                </div>
-                <div className="flex items-center justify-between text-slate-600 font-medium pt-1">
-                  <span>Thang điểm phần thi:</span>
-                  <span className="font-bold text-purple-600">50 điểm</span>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section id="blueprint-section" className="scroll-mt-8">
+          <HsaSectionExamHub 
+            onFilterCategory={(cat) => {
+              setActiveFilter(cat);
+              scrollToCatalog();
+            }}
+          />
         </section>
 
         {/* ======================================================================= */}
@@ -472,6 +372,20 @@ export function PrecisionExamView({
               Tiếng Anh ({counts.english})
             </button>
 
+            {counts.science > 0 && (
+              <button
+                type="button"
+                onClick={() => { setActiveFilter("science"); setVisibleCount(18); }}
+                className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+                  activeFilter === "science"
+                    ? "bg-slate-900 text-white font-bold"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                }`}
+              >
+                Khoa học ({counts.science})
+              </button>
+            )}
+
             {counts.full > 0 && (
               <button
                 type="button"
@@ -498,6 +412,7 @@ export function PrecisionExamView({
                 const isQuant = exam.category === "quantitative" || exam.title.toLowerCase().includes("định lượng");
                 const isQual = exam.category === "qualitative" || exam.title.toLowerCase().includes("định tính");
                 const isEng = exam.category === "english" || exam.title.toLowerCase().includes("tiếng anh");
+                const isSci = exam.category === "science" || exam.title.toLowerCase().includes("khoa học");
 
                 const badgeLabel = isQuant 
                   ? "Tư Duy Định Lượng" 
@@ -505,6 +420,8 @@ export function PrecisionExamView({
                   ? "Tư Duy Định Tính" 
                   : isEng 
                   ? "Tiếng Anh" 
+                  : isSci
+                  ? "Khoa Học"
                   : "Toàn Diện HSA";
                 const badgeColor = isQuant 
                   ? "bg-blue-50 text-blue-700 border-blue-100" 
@@ -512,7 +429,9 @@ export function PrecisionExamView({
                   ? "bg-amber-50 text-amber-700 border-amber-100"
                   : isEng 
                   ? "bg-indigo-50 text-indigo-700 border-indigo-100" 
-                  : "bg-purple-50 text-purple-700 border-purple-100";
+                  : isSci
+                  ? "bg-purple-50 text-purple-700 border-purple-100"
+                  : "bg-emerald-50 text-emerald-700 border-emerald-100";
 
                 return (
                   <div

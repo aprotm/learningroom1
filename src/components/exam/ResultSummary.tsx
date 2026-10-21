@@ -46,6 +46,9 @@ interface ResultSummaryProps {
   telemetry?: Record<string, QuestionTelemetry>;
 }
 
+// Tạm thời ẩn tính năng Khám Nghiệm Tử Huyệt (Autopsy) theo yêu cầu người dùng
+const SHOW_AUTOPSY = false;
+
 export function ResultSummary({
   exam,
   answers,
@@ -495,27 +498,29 @@ export function ResultSummary({
           <span>Phiếu Báo Điểm HSA</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setActiveTab("autopsy")}
-          className={`flex-1 min-w-[220px] py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
-            activeTab === "autopsy"
-              ? "bg-blue-600 text-white shadow-xs"
-              : "text-slate-600 hover:text-blue-600 hover:bg-blue-50/50"
-          }`}
-        >
-          <BrainCircuit className="w-4 h-4" />
-          <span>Khám Nghiệm Tử Huyệt (Autopsy)</span>
-          {autopsyReport.findings.length > 0 && (
-            <span className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
-              activeTab === "autopsy" 
-                ? "bg-white text-blue-700" 
-                : "bg-rose-500 text-white"
-            }`}>
-              {autopsyReport.findings.length}
-            </span>
-          )}
-        </button>
+        {SHOW_AUTOPSY && (
+          <button
+            type="button"
+            onClick={() => setActiveTab("autopsy")}
+            className={`flex-1 min-w-[220px] py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              activeTab === "autopsy"
+                ? "bg-blue-600 text-white shadow-xs"
+                : "text-slate-600 hover:text-blue-600 hover:bg-blue-50/50"
+            }`}
+          >
+            <BrainCircuit className="w-4 h-4" />
+            <span>Khám Nghiệm Tử Huyệt (Autopsy)</span>
+            {autopsyReport.findings.length > 0 && (
+              <span className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                activeTab === "autopsy" 
+                  ? "bg-white text-blue-700" 
+                  : "bg-rose-500 text-white"
+              }`}>
+                {autopsyReport.findings.length}
+              </span>
+            )}
+          </button>
+        )}
 
         <button
           type="button"
@@ -593,7 +598,7 @@ export function ResultSummary({
           )}
 
       {/* Autopsy Teaser Callout Banner */}
-      {autopsyReport.findings.length > 0 && (
+      {SHOW_AUTOPSY && autopsyReport.findings.length > 0 && (
         <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 border border-indigo-900/50 shadow-lg">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 border border-blue-400/30 flex items-center justify-center shrink-0">
@@ -752,7 +757,7 @@ export function ResultSummary({
       )}
 
       {/* ===== TAB 2: KHÁM NGHIỆM TỬ HUYỆT (HSA AUTOPSY™) ===== */}
-      {activeTab === "autopsy" && (
+      {SHOW_AUTOPSY && activeTab === "autopsy" && (
         <ExamAutopsyView
           report={autopsyReport}
           onRetakeExam={onRetake}

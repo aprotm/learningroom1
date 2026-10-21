@@ -3,6 +3,7 @@ import { getAllExams } from "@/lib/examService";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ExamCard } from "@/components/exam/ExamCard";
+import { HsaSectionExamHub } from "@/components/exam/HsaSectionExamHub";
 import { ExamCategory } from "@/types/exam";
 import { 
   Search, 
@@ -62,44 +63,34 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
       {/* Main Container */}
       <main className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-12 flex-1 space-y-8">
         
-        {/* ===== HERO BANNER KHO ĐỀ ===== */}
-        <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-10 rounded-3xl shadow-lg border border-slate-800/80 relative overflow-hidden space-y-6">
-          
-          {/* Subtle Grid Dot Pattern */}
-          <div 
-            className="absolute inset-0 opacity-10 pointer-events-none" 
-            style={{ 
-              backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", 
-              backgroundSize: "20px 20px" 
-            }} 
-          />
-
+        {/* ===== HERO BANNER KHO ĐỀ (GIAO DIỆN SÁNG CHUẨN MỰC) ===== */}
+        <div className="bg-white text-slate-900 p-6 sm:p-10 rounded-3xl border border-slate-200/90 shadow-xs relative overflow-hidden space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-black uppercase tracking-wider">
-                <GraduationCap className="w-4 h-4 text-blue-400" /> Ngân Hàng Đề Khảo Thí ĐGNL HSA
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold uppercase tracking-wider">
+                <GraduationCap className="w-4 h-4 text-blue-600" /> Ngân Hàng Đề Khảo Thí ĐGNL HSA
               </div>
-              <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-slate-900">
                 Kho Đề Thi Thử HSA ĐHQGHN Chuẩn Hóa
               </h1>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Tuyển tập đề thi thử ĐGNL Đại học Quốc gia Hà Nội mô phỏng phòng thi thật, đếm ngược từng phần độc lập và giải thích chi tiết đáp án.
               </p>
             </div>
 
             {/* Quick 3 Stat Pills */}
-            <div className="grid grid-cols-3 gap-3 p-4 bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 text-center shrink-0">
+            <div className="grid grid-cols-3 gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-center shrink-0">
               <div className="space-y-0.5">
-                <div className="text-xl sm:text-2xl font-black text-blue-400">{allExams.length}</div>
-                <div className="text-[11px] text-slate-300 font-medium">Đề có sẵn</div>
+                <div className="text-xl sm:text-2xl font-black text-blue-600">{allExams.length}</div>
+                <div className="text-[11px] text-slate-500 font-medium">Đề có sẵn</div>
               </div>
-              <div className="space-y-0.5 border-x border-white/10 px-3">
-                <div className="text-xl sm:text-2xl font-black text-emerald-400">150</div>
-                <div className="text-[11px] text-slate-300 font-medium">Câu / Đề Full</div>
+              <div className="space-y-0.5 border-x border-slate-200 px-3">
+                <div className="text-xl sm:text-2xl font-black text-emerald-600">150</div>
+                <div className="text-[11px] text-slate-500 font-medium">Câu / Đề Full</div>
               </div>
               <div className="space-y-0.5">
-                <div className="text-xl sm:text-2xl font-black text-purple-400">195p</div>
-                <div className="text-[11px] text-slate-300 font-medium">Chuẩn HSA</div>
+                <div className="text-xl sm:text-2xl font-black text-purple-600">195p</div>
+                <div className="text-[11px] text-slate-500 font-medium">Chuẩn HSA</div>
               </div>
             </div>
           </div>
@@ -116,12 +107,14 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
                 name="search"
                 defaultValue={searchQuery}
                 placeholder="Tìm kiếm đề thi theo tên, mã đề, năm thi (ví dụ: HSA 2025, Đề số 1)..."
-                className="w-full pl-12 pr-4 py-3.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-slate-900/90 transition-all font-medium shadow-inner"
+                className="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200/90 rounded-2xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 focus:bg-white transition-all font-medium"
               />
             </form>
           </div>
-
         </div>
+
+        {/* ===== MỤC ĐẶC BIỆT: THI RIÊNG TỪNG PHẦN THEO MA TRẬN ĐHQGHN ===== */}
+        <HsaSectionExamHub />
 
         {/* ===== CATEGORY FILTER BAR ===== */}
         <div className="bg-white p-3 sm:p-4 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs">

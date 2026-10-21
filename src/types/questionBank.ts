@@ -101,6 +101,9 @@ export interface ExamSectionConfig {
   durationMinutes?: number;
   minGroups?: number; // Tối thiểu số chùm câu hỏi cho phần này (mặc định ít nhất 2-3)
   maxGroups?: number; // Tối đa số chùm câu hỏi cho phần này (mặc định 2-3)
+  subjects?: string[]; // Danh sách môn cụ thể (ví dụ môn Khoa học: Vật lí, Hóa học, Sinh học...)
+  exactMcqCount?: number; // Số câu trắc nghiệm chính xác (ví dụ 35 câu cho phần Định lượng)
+  exactFibCount?: number; // Số câu điền đáp án chính xác (ví dụ 15 câu cho phần Định lượng)
 }
 
 export interface ExamGenerationConfig {
