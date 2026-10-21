@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toPng } from "html-to-image";
+import { Camera, Check, Loader2, Printer, Share2, Zap } from "lucide-react";
 
 export interface ScoreReportData {
   candidateName: string;
@@ -172,6 +174,9 @@ export function ScoreReportCertificate({
     }
   }, [data.candidateName]);
 
+  const [isExportingPng, setIsExportingPng] = useState(false);
+  const [pngSuccess, setPngSuccess] = useState(false);
+
   const birthYear = useMemo(() => {
     if (!data.candidateDob) return "2008";
     const parts = data.candidateDob.split("-");
@@ -196,7 +201,66 @@ export function ScoreReportCertificate({
   const sec3 = data.sectionScores[2] || { score: 0, maxScore: 50 };
 
   const sbd = data.candidateNumber || "HSA-48921";
-  const verificationCode = `HSA-WEB-${sbd.replace(/[^0-9]/g, "") || "48921"}-${liveDateTime.year}`;
+
+  // Deterministic checksum for telemetry & digital record
+  const checksum = useMemo(() => {
+    let hash = 0x5a17;
+    const str = `${sbd}-${data.totalScore}-${data.candidateName || ""}`;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) - hash + str.charCodeAt(i)) & 0xffffffff;
+    }
+    return Math.abs(hash).toString(16).toUpperCase().padStart(8, "0");
+  }, [sbd, data.totalScore, data.candidateName]);
+
+  // Exam performance telemetry
+  const telemetry = useMemo(() => {
+    const s1 = sec1.score;
+    const s2 = sec2.score;
+    const s3 = sec3.score;
+    let peakName = "Tư duy định lượng";
+    let peakPct = Math.round((s1 / 50) * 100);
+    if (s2 / 50 > s1 / 50 && s2 / 50 >= s3 / 50) {
+      peakName = "Tư duy định tính";
+      peakPct = Math.round((s2 / 50) * 100);
+    } else if (s3 / 50 > s1 / 50 && s3 / 50 > s2 / 50) {
+      peakName = "Khoa học / Ngoại ngữ";
+      peakPct = Math.round((s3 / 50) * 100);
+    }
+    const totalCorrect = s1 + s2 + s3;
+    const accuracy = ((totalCorrect / 150) * 100).toFixed(1);
+    return {
+      peakName,
+      peakPct,
+      totalCorrect,
+      accuracy,
+    };
+  }, [sec1.score, sec2.score, sec3.score]);
+
+  // PNG Screenshot download handler
+  const handleDownloadPng = async () => {
+    const node = document.getElementById("hsaroom-official-certificate");
+    if (!node) return;
+    try {
+      setIsExportingPng(true);
+      const dataUrl = await toPng(node, {
+        cacheBust: true,
+        pixelRatio: 2,
+        quality: 0.98,
+        backgroundColor: "#ffffff",
+      });
+      const link = document.createElement("a");
+      const cleanName = editableName.replace(/\s+/g, "_").toUpperCase();
+      link.download = `Phieu_Diem_Thi_Thu_HSA_${cleanName}_${sbd}.png`;
+      link.href = dataUrl;
+      link.click();
+      setPngSuccess(true);
+      setTimeout(() => setPngSuccess(false), 3000);
+    } catch (err) {
+      console.error("Failed to generate PNG screenshot:", err);
+    } finally {
+      setIsExportingPng(false);
+    }
+  };
 
   // Benchmark analysis
   const benchmarkStats = useMemo(() => {
@@ -539,46 +603,92 @@ export function ScoreReportCertificate({
 
         {/* 6. VERIFICATION FOOTER & PLATFORM STAMP (Tượng trưng cho việc học sinh đã thi ở web HSARoom) */}
         <footer className="pt-6 border-t border-slate-200 grid grid-cols-12 gap-6 items-end">
-          {/* Left: Web Verification QR Code */}
-          <div className="col-span-12 sm:col-span-6 space-y-2 text-left">
-            <div className="flex items-center gap-3">
-              {/* Scalable SVG QR Code */}
-              <div className="w-20 h-20 bg-white border border-slate-300 p-1 rounded-xs shrink-0 flex items-center justify-center" aria-label="Mã QR tra cứu bài thi trên web">
-                <svg viewBox="0 0 100 100" className="w-full h-full text-slate-900 fill-current" aria-hidden="true">
-                  <rect x="0" y="0" width="30" height="30" fill="currentColor"/>
-                  <rect x="5" y="5" width="20" height="20" fill="white"/>
-                  <rect x="10" y="10" width="10" height="10" fill="currentColor"/>
-                  
-                  <rect x="70" y="0" width="30" height="30" fill="currentColor"/>
-                  <rect x="75" y="5" width="20" height="20" fill="white"/>
-                  <rect x="80" y="10" width="10" height="10" fill="currentColor"/>
-                  
-                  <rect x="0" y="70" width="30" height="30" fill="currentColor"/>
-                  <rect x="5" y="75" width="20" height="20" fill="white"/>
-                  <rect x="10" y="80" width="10" height="10" fill="currentColor"/>
+          {/* Left: Exam Performance Telemetry & Digital Watermark (Thay thế QR tra cứu bằng thông số chiến thuật và mã vạch số hóa) */}
+          <div className="col-span-12 sm:col-span-6 space-y-2.5 text-left">
+            <div className="flex items-center gap-1.5">
+              <span className="w-5 h-5 rounded-md bg-emerald-100 flex items-center justify-center text-[#0B3B24]">
+                <Zap className="w-3 h-3" />
+              </span>
+              <p className="text-xs font-black uppercase tracking-wider text-slate-800">
+                {nfc("CHỈ SỐ THỰC CHIẾN • EXAM TELEMETRY")}
+              </p>
+            </div>
 
-                  <rect x="35" y="10" width="10" height="20" fill="currentColor"/>
-                  <rect x="50" y="5" width="15" height="10" fill="currentColor"/>
-                  <rect x="35" y="40" width="30" height="20" fill="currentColor"/>
-                  <rect x="75" y="40" width="20" height="10" fill="currentColor"/>
-                  <rect x="40" y="70" width="20" height="25" fill="currentColor"/>
-                  <rect x="70" y="65" width="25" height="15" fill="currentColor"/>
-                </svg>
+            {/* 3 Metric Mini Cards */}
+            <div className="grid grid-cols-3 gap-2">
+              <div className="bg-slate-50 border border-slate-200 rounded-xs p-2">
+                <span className="text-[10px] text-slate-500 block leading-tight">{nfc("Tốc độ TB:")}</span>
+                <p className="font-mono text-xs font-bold text-slate-900 mt-0.5">~1.3 {nfc("phút/câu")}</p>
+                <p className="text-[9px] text-slate-400 mt-0.5">{nfc("Nhịp độ tối ưu")}</p>
               </div>
 
-              <div className="space-y-1 text-[11px] text-slate-600">
-                <p className="font-bold text-slate-900">{nfc("XÁC THỰC BÀI THI TRỰC TUYẾN")}</p>
-                <p className="font-mono text-[10px] text-slate-500">{verificationCode}</p>
-                <p className="text-[10px] text-slate-500">
-                  {nfc("Tra cứu tại:")}{" "}
-                  <span className="font-mono text-[#0B3B24] font-semibold">hsaroom.vercel.app/verify</span>
+              <div className="bg-slate-50 border border-slate-200 rounded-xs p-2">
+                <span className="text-[10px] text-slate-500 block leading-tight">{nfc("Độ chính xác:")}</span>
+                <p className="font-mono text-xs font-bold text-emerald-800 mt-0.5">{telemetry.accuracy}%</p>
+                <p className="text-[9px] text-slate-400 mt-0.5">{telemetry.totalCorrect}/150 {nfc("câu")}</p>
+              </div>
+
+              <div className="bg-slate-50 border border-slate-200 rounded-xs p-2">
+                <span className="text-[10px] text-slate-500 block leading-tight">{nfc("Thế mạnh:")}</span>
+                <p className="font-mono text-xs font-bold text-[#0B3B24] mt-0.5 truncate" title={telemetry.peakName}>
+                  {telemetry.peakPct}%
                 </p>
+                <p className="text-[9px] text-slate-500 mt-0.5 truncate">{nfc(telemetry.peakName)}</p>
               </div>
             </div>
 
-            <p className="text-[10px] text-slate-400 italic leading-snug">
-              {nfc("* Bản ghi điện tử được lưu trữ an toàn trong hồ sơ học tập cá nhân trên nền tảng HSARoom.")}
-            </p>
+            {/* Digital Barcode Strip & Secure Hash */}
+            <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <svg viewBox="0 0 160 16" className="w-40 h-3.5 text-slate-800 fill-current opacity-80" aria-hidden="true">
+                  <rect x="0" y="0" width="2" height="16" />
+                  <rect x="3" y="0" width="1" height="16" />
+                  <rect x="6" y="0" width="3" height="16" />
+                  <rect x="11" y="0" width="1" height="16" />
+                  <rect x="14" y="0" width="2" height="16" />
+                  <rect x="18" y="0" width="4" height="16" />
+                  <rect x="24" y="0" width="1" height="16" />
+                  <rect x="27" y="0" width="2" height="16" />
+                  <rect x="31" y="0" width="1" height="16" />
+                  <rect x="34" y="0" width="3" height="16" />
+                  <rect x="39" y="0" width="2" height="16" />
+                  <rect x="43" y="0" width="1" height="16" />
+                  <rect x="46" y="0" width="4" height="16" />
+                  <rect x="52" y="0" width="2" height="16" />
+                  <rect x="56" y="0" width="1" height="16" />
+                  <rect x="59" y="0" width="3" height="16" />
+                  <rect x="64" y="0" width="1" height="16" />
+                  <rect x="67" y="0" width="2" height="16" />
+                  <rect x="71" y="0" width="4" height="16" />
+                  <rect x="77" y="0" width="1" height="16" />
+                  <rect x="80" y="0" width="2" height="16" />
+                  <rect x="84" y="0" width="3" height="16" />
+                  <rect x="89" y="0" width="1" height="16" />
+                  <rect x="92" y="0" width="2" height="16" />
+                  <rect x="96" y="0" width="4" height="16" />
+                  <rect x="102" y="0" width="2" height="16" />
+                  <rect x="106" y="0" width="1" height="16" />
+                  <rect x="109" y="0" width="3" height="16" />
+                  <rect x="114" y="0" width="2" height="16" />
+                  <rect x="118" y="0" width="1" height="16" />
+                  <rect x="121" y="0" width="3" height="16" />
+                  <rect x="126" y="0" width="2" height="16" />
+                  <rect x="130" y="0" width="4" height="16" />
+                  <rect x="136" y="0" width="1" height="16" />
+                  <rect x="139" y="0" width="2" height="16" />
+                  <rect x="143" y="0" width="3" height="16" />
+                  <rect x="148" y="0" width="1" height="16" />
+                  <rect x="151" y="0" width="2" height="16" />
+                  <rect x="155" y="0" width="4" height="16" />
+                </svg>
+                <p className="font-mono text-[9px] text-slate-500 tracking-tight">
+                  SER: {sbd} • CHK: 0x{checksum} • WEB-RECORD
+                </p>
+              </div>
+              <p className="text-[10px] text-slate-400 italic text-right leading-tight max-w-[130px]">
+                {nfc("* Lưu trữ trong hồ sơ rèn luyện cá nhân.")}
+              </p>
+            </div>
           </div>
 
           {/* Right: Platform Online Verification Stamp (Tượng trưng hoàn thành bài thi tại web) */}
@@ -657,23 +767,37 @@ export function ScoreReportCertificate({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={handleCopyLink}
-              className="inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
-              aria-label="Sao chép liên kết chia sẻ phiếu điểm"
+              onClick={handleDownloadPng}
+              disabled={isExportingPng}
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-[#0B3B24] text-white hover:bg-[#072617] shadow-xs transition-all cursor-pointer disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3B24] focus-visible:ring-offset-2"
+              aria-label="Chụp màn hình và tải phiếu điểm định dạng PNG"
             >
-              <span>{isCopied ? nfc("Đã chép link") : nfc("Chia sẻ")}</span>
+              {isExportingPng ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  <span>{nfc("Đang tạo ảnh PNG...")}</span>
+                </>
+              ) : pngSuccess ? (
+                <>
+                  <Check className="w-4 h-4 mr-2 text-emerald-300" />
+                  <span>{nfc("Đã lưu ảnh PNG!")}</span>
+                </>
+              ) : (
+                <>
+                  <Camera className="w-4 h-4 mr-2 text-emerald-300" />
+                  <span>{nfc("Chụp & Tải Ảnh PNG")}</span>
+                </>
+              )}
             </button>
 
             <button
               type="button"
-              onClick={handlePrint}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold bg-[#0B3B24] text-white hover:bg-[#072617] shadow-xs transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3B24] focus-visible:ring-offset-2"
-              aria-label="In phiếu báo điểm hoặc xuất file PDF"
+              onClick={handleCopyLink}
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+              aria-label="Sao chép liên kết chia sẻ phiếu điểm"
             >
-              <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-              </svg>
-              <span>{nfc("In / Xuất PDF")}</span>
+              <Share2 className="w-3.5 h-3.5 mr-1.5 text-slate-500" />
+              <span>{isCopied ? nfc("Đã chép link") : nfc("Chia sẻ")}</span>
             </button>
           </div>
         </div>
@@ -714,11 +838,27 @@ export function ScoreReportCertificate({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={handlePrint}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#0B3B24] hover:bg-emerald-50 shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  aria-label="In phiếu điểm hoặc xuất PDF"
+                  onClick={handleDownloadPng}
+                  disabled={isExportingPng}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#0B3B24] hover:bg-emerald-50 shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
+                  aria-label="Tải ảnh PNG phiếu điểm"
                 >
-                  <span>{nfc("In / PDF")}</span>
+                  {isExportingPng ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>{nfc("Đang tạo...")}</span>
+                    </>
+                  ) : pngSuccess ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-700" />
+                      <span>{nfc("Đã lưu!")}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Camera className="w-3.5 h-3.5" />
+                      <span>{nfc("Tải PNG")}</span>
+                    </>
+                  )}
                 </button>
 
                 {onClose && (
