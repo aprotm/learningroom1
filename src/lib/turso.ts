@@ -10,6 +10,10 @@ let tursoClient: Client | null = null;
 let isTursoConfigured = false;
 let schemaInitialized = false;
 
+const DEFAULT_TURSO_URL = "libsql://hsaroom-aprotm.aws-ap-northeast-1.turso.io";
+const DEFAULT_TURSO_TOKEN = "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTExMjE5NjksImlkIjoiMDFhMTA3MjYtMzAwMS03MmY0LTgwOWEtOGJmODMwMmM0N2YyIiwia2lkIjoidzBDNUJiSlQ3Y25LNlpGMUdnX1MybFc4TjJJXzhocTN0Tl94N3NJdW1jSSIsInJpZCI6ImEwZjc4N2E1LTJmMTItNDMwMy05M2NkLWI4ZmU1YTQ4OTYyYiJ9.zZ6By1-d2z7SntHC8hyT-tXmpRnK4vJRnrK3FH0TPcU54afQfQ-xfG_13p1YP9bsHceS45QzZpIZlsqtiK-vCw";
+
+
 /**
  * Get or initialize the Turso / libSQL Client
  * Supports both Turso Cloud (libsql://... with 9GB Free) and local SQLite (file:...)
@@ -17,8 +21,8 @@ let schemaInitialized = false;
 export function getTursoClient(): Client | null {
   if (tursoClient) return tursoClient;
 
-  const url = process.env.TURSO_DATABASE_URL;
-  const authToken = process.env.TURSO_AUTH_TOKEN;
+  const url = process.env.TURSO_DATABASE_URL || DEFAULT_TURSO_URL;
+  const authToken = process.env.TURSO_AUTH_TOKEN || DEFAULT_TURSO_TOKEN;
 
   if (!url) {
     return null;
@@ -42,7 +46,7 @@ export function getTursoClient(): Client | null {
 }
 
 export function isTursoActive(): boolean {
-  return Boolean(process.env.TURSO_DATABASE_URL);
+  return Boolean(process.env.TURSO_DATABASE_URL || DEFAULT_TURSO_URL);
 }
 
 /**

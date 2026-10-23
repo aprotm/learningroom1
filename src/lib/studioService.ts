@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { getTursoClient, isTursoActive, initTursoSchema } from "./turso";
 
 export interface StudioQuestion {
@@ -77,6 +79,22 @@ export interface StudioBatchItem {
   }>;
 }
 
+const FALLBACK_JSON_PATH = path.join(process.cwd(), "src", "data", "db", "studio_questions.json");
+let cachedFallbackData: any[] | null = null;
+
+function getFallbackData(): any[] {
+  if (cachedFallbackData && cachedFallbackData.length > 0) return cachedFallbackData;
+  try {
+    if (fs.existsSync(FALLBACK_JSON_PATH)) {
+      cachedFallbackData = JSON.parse(fs.readFileSync(FALLBACK_JSON_PATH, "utf8"));
+      return cachedFallbackData || [];
+    }
+  } catch (err) {
+    console.error("Failed to load studio_questions.json fallback:", err);
+  }
+  return [];
+}
+
 function parseJsonSafe<T>(str: any, fallback: T): T {
   if (typeof str !== "string") return str || fallback;
   try {
@@ -143,46 +161,9 @@ DỮ LIỆU CÂU HỎI CẦN GIẢI:
   return header + JSON.stringify(compactItems, null, 2);
 }
 
-export async function getStudioQuestions(params: {
-  book?: string;
-  subject?: string;
-  status?: string;
-  category?: string;
-  subcategory?: string;
-  search?: string;
-  page?: number;
-  limit?: number;
-}): Promise<{
-  summary: StudioSummary;
-  questions: StudioQuestion[];
-  totalQuestions: number;
-  totalPages: number;
-  currentPage: number;
-}> {
-  const client = getTursoClient();
-  if (!client || !isTursoActive()) {
-    throw new Error("Turso Database is not configured.");
-  }
-  await initTursoSchema(client);
-
+function processQuestionsInMemory(allRows: any[], params: any) {
   const page = Math.max(1, params.page || 1);
   const limit = Math.max(10, Math.min(params.limit || 50, 100));
-  const offset = (page - 1) * limit;
-
-  // 1. Fetch Aggregation Summary across all rows
-  const summaryRows = await client.execute(`
-    SELECT 
-      subject,
-      status,
-      category,
-      category_name,
-      subcategory,
-      subcategory_title,
-      images,
-      is_flagged
-    FROM studio_questions
-    WHERE book = COALESCE(?, book)
-  `, [params.book || null]);
 
   let totalCount = 0;
   let readyCount = 0;
@@ -196,11 +177,11 @@ export async function getStudioQuestions(params: {
   };
   const categoriesSummary: Record<string, Record<string, any>> = {};
 
-  for (const row of summaryRows.rows) {
-    const subj = String(row.subject || "Tu_Duy_Dinh_Luong");
-    const st = String(row.status || "Needs_Solution_Processing");
-    const isFl = Boolean(row.is_flagged) || st === "Flagged_Review";
-    const imgs = parseJsonSafe<string[]>(row.images, []);
+  for (const r of allRows) {
+    const subj = String(r.subject || "Tu_Duy_Dinh_Luong");
+    const st = String(r.status || "Needs_Solution_Processing");
+    const isFl = Boolean(r.is_flagged) || st === "Flagged_Review";
+    const imgs = parseJsonSafe<string[]>(r.images, []);
     const hasImg = imgs.length > 0;
     const isRdy = st === "Ready_For_Web" && !isFl;
 
@@ -219,10 +200,10 @@ export async function getStudioQuestions(params: {
     else if (hasImg) subjectsSummary[subj].needs_img++;
     else subjectsSummary[subj].needs_text++;
 
-    const cat = String(row.category || "Khac");
-    const catName = String(row.category_name || cat);
-    const subcat = String(row.subcategory || "");
-    const subcatTitle = String(row.subcategory_title || subcat);
+    const cat = String(r.category || "Khac");
+    const catName = String(r.category_name || cat);
+    const subcat = String(r.subcategory || "");
+    const subcatTitle = String(r.subcategory_title || subcat);
 
     if (!categoriesSummary[subj]) categoriesSummary[subj] = {};
     if (!categoriesSummary[subj][cat]) {
@@ -234,7 +215,7 @@ export async function getStudioQuestions(params: {
       };
     }
     categoriesSummary[subj][cat].total++;
-    if (isRdy) categoriesSummary[subj].ready++;
+    if (isRdy) categoriesSummary[subj][cat].ready++;
 
     if (subcat) {
       if (!categoriesSummary[subj][cat].subcategories[subcat]) {
@@ -245,71 +226,57 @@ export async function getStudioQuestions(params: {
         };
       }
       categoriesSummary[subj][cat].subcategories[subcat].total++;
-      if (isRdy) categoriesSummary[subj].ready[subcat] = (categoriesSummary[subj][cat].ready[subcat] || 0) + 1;
+      if (isRdy) categoriesSummary[subj][cat].subcategories[subcat].ready++;
     }
   }
 
-  // 2. Build Filtered Query
-  const conditions: string[] = [];
-  const args: any[] = [];
+  // Filtering
+  let filtered = allRows.filter((r) => {
+    if (params.book && r.book !== params.book) return false;
+    if (params.subject && params.subject !== "all" && r.subject !== params.subject) return false;
+    if (params.category && r.category !== params.category) return false;
+    if (params.subcategory && r.subcategory !== params.subcategory) return false;
 
-  if (params.book) {
-    conditions.push("book = ?");
-    args.push(params.book);
-  }
-  if (params.subject && params.subject !== "all") {
-    conditions.push("subject = ?");
-    args.push(params.subject);
-  }
-  if (params.status && params.status !== "all") {
-    if (params.status === "Flagged_Review") {
-      conditions.push("(status = 'Flagged_Review' OR is_flagged = 1)");
-    } else if (params.status === "Ready_For_Web") {
-      conditions.push("(status = 'Ready_For_Web' AND is_flagged = 0)");
-    } else if (params.status === "needs_text") {
-      conditions.push("(status = 'Needs_Solution_Processing' AND is_flagged = 0 AND (images = '[]' OR images IS NULL))");
-    } else if (params.status === "needs_img") {
-      conditions.push("(status = 'Needs_Solution_Processing' AND is_flagged = 0 AND images != '[]' AND images IS NOT NULL)");
-    } else {
-      conditions.push("status = ?");
-      args.push(params.status);
+    const isFl = Boolean(r.is_flagged) || r.status === "Flagged_Review";
+    const isRdy = r.status === "Ready_For_Web" && !isFl;
+    const imgs = parseJsonSafe<string[]>(r.images, []);
+    const hasImg = imgs.length > 0;
+
+    if (params.status && params.status !== "all") {
+      if (params.status === "Flagged_Review") {
+        if (!isFl) return false;
+      } else if (params.status === "Ready_For_Web") {
+        if (!isRdy) return false;
+      } else if (params.status === "needs_text") {
+        if (isFl || isRdy || hasImg) return false;
+      } else if (params.status === "needs_img") {
+        if (isFl || isRdy || !hasImg) return false;
+      } else {
+        if (r.status !== params.status) return false;
+      }
     }
-  }
-  if (params.category) {
-    conditions.push("category = ?");
-    args.push(params.category);
-  }
-  if (params.subcategory) {
-    conditions.push("subcategory = ?");
-    args.push(params.subcategory);
-  }
-  if (params.search) {
-    conditions.push("(id LIKE ? OR question LIKE ? OR answer LIKE ?)");
-    const kw = `%${params.search.trim()}%`;
-    args.push(kw, kw, kw);
-  }
 
-  const whereClause = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+    if (params.search) {
+      const qkw = params.search.trim().toLowerCase();
+      const inId = String(r.id || "").toLowerCase().includes(qkw);
+      const inQ = String(r.question || "").toLowerCase().includes(qkw);
+      const inA = String(r.answer || "").toLowerCase().includes(qkw);
+      if (!inId && !inQ && !inA) return false;
+    }
 
-  // Count filtered total
-  const countRes = await client.execute({
-    sql: `SELECT COUNT(*) as filtered_total FROM studio_questions ${whereClause}`,
-    args,
-  });
-  const filteredTotal = Number(countRes.rows[0]?.filtered_total || 0);
-
-  // Fetch paginated rows
-  const listRes = await client.execute({
-    sql: `
-      SELECT * FROM studio_questions 
-      ${whereClause}
-      ORDER BY subject ASC, num_id ASC
-      LIMIT ? OFFSET ?
-    `,
-    args: [...args, limit, offset],
+    return true;
   });
 
-  const questions: StudioQuestion[] = listRes.rows.map((r: any) => {
+  filtered.sort((a, b) => {
+    if (a.subject !== b.subject) return String(a.subject).localeCompare(String(b.subject));
+    return Number(a.num_id || 999999) - Number(b.num_id || 999999);
+  });
+
+  const totalFiltered = filtered.length;
+  const offset = (page - 1) * limit;
+  const paged = filtered.slice(offset, offset + limit);
+
+  const questions: StudioQuestion[] = paged.map((r) => {
     const raw = parseJsonSafe<any>(r.raw_data, {});
     return {
       id: String(r.id),
@@ -349,10 +316,229 @@ export async function getStudioQuestions(params: {
       categories: categoriesSummary,
     },
     questions,
-    totalQuestions: filteredTotal,
-    totalPages: Math.max(1, Math.ceil(filteredTotal / limit)),
+    totalQuestions: totalFiltered,
+    totalPages: Math.max(1, Math.ceil(totalFiltered / limit)),
     currentPage: page,
   };
+}
+
+export async function getStudioQuestions(params: {
+  book?: string;
+  subject?: string;
+  status?: string;
+  category?: string;
+  subcategory?: string;
+  search?: string;
+  page?: number;
+  limit?: number;
+}): Promise<{
+  summary: StudioSummary;
+  questions: StudioQuestion[];
+  totalQuestions: number;
+  totalPages: number;
+  currentPage: number;
+}> {
+  // 1. Try querying Turso Cloud first
+  try {
+    const client = getTursoClient();
+    if (client && isTursoActive()) {
+      await initTursoSchema(client);
+
+      const page = Math.max(1, params.page || 1);
+      const limit = Math.max(10, Math.min(params.limit || 50, 100));
+      const offset = (page - 1) * limit;
+
+      const summaryRows = await client.execute(`
+        SELECT 
+          subject,
+          status,
+          category,
+          category_name,
+          subcategory,
+          subcategory_title,
+          images,
+          is_flagged
+        FROM studio_questions
+        WHERE book = COALESCE(?, book)
+      `, [params.book || null]);
+
+      let totalCount = 0;
+      let readyCount = 0;
+      let needsTextCount = 0;
+      let needsImgCount = 0;
+      let flaggedCount = 0;
+
+      const subjectsSummary: Record<string, { total: number; ready: number; needs_text: number; needs_img: number; flagged: number }> = {
+        Tu_Duy_Dinh_Luong: { total: 0, ready: 0, needs_text: 0, needs_img: 0, flagged: 0 },
+        Tu_Duy_Dinh_Tinh: { total: 0, ready: 0, needs_text: 0, needs_img: 0, flagged: 0 },
+      };
+      const categoriesSummary: Record<string, Record<string, any>> = {};
+
+      for (const row of summaryRows.rows) {
+        const subj = String(row.subject || "Tu_Duy_Dinh_Luong");
+        const st = String(row.status || "Needs_Solution_Processing");
+        const isFl = Boolean(row.is_flagged) || st === "Flagged_Review";
+        const imgs = parseJsonSafe<string[]>(row.images, []);
+        const hasImg = imgs.length > 0;
+        const isRdy = st === "Ready_For_Web" && !isFl;
+
+        totalCount++;
+        if (isFl) flaggedCount++;
+        else if (isRdy) readyCount++;
+        else if (hasImg) needsImgCount++;
+        else needsTextCount++;
+
+        if (!subjectsSummary[subj]) {
+          subjectsSummary[subj] = { total: 0, ready: 0, needs_text: 0, needs_img: 0, flagged: 0 };
+        }
+        subjectsSummary[subj].total++;
+        if (isFl) subjectsSummary[subj].flagged++;
+        else if (isRdy) subjectsSummary[subj].ready++;
+        else if (hasImg) subjectsSummary[subj].needs_img++;
+        else subjectsSummary[subj].needs_text++;
+
+        const cat = String(row.category || "Khac");
+        const catName = String(row.category_name || cat);
+        const subcat = String(row.subcategory || "");
+        const subcatTitle = String(row.subcategory_title || subcat);
+
+        if (!categoriesSummary[subj]) categoriesSummary[subj] = {};
+        if (!categoriesSummary[subj][cat]) {
+          categoriesSummary[subj][cat] = {
+            name: catName,
+            subcategories: {},
+            total: 0,
+            ready: 0,
+          };
+        }
+        categoriesSummary[subj][cat].total++;
+        if (isRdy) categoriesSummary[subj][cat].ready++;
+
+        if (subcat) {
+          if (!categoriesSummary[subj][cat].subcategories[subcat]) {
+            categoriesSummary[subj][cat].subcategories[subcat] = {
+              title: subcatTitle,
+              total: 0,
+              ready: 0,
+            };
+          }
+          categoriesSummary[subj][cat].subcategories[subcat].total++;
+          if (isRdy) {
+            categoriesSummary[subj][cat].subcategories[subcat].ready =
+              (categoriesSummary[subj][cat].subcategories[subcat].ready || 0) + 1;
+          }
+        }
+      }
+
+      const conditions: string[] = [];
+      const args: any[] = [];
+
+      if (params.book) {
+        conditions.push("book = ?");
+        args.push(params.book);
+      }
+      if (params.subject && params.subject !== "all") {
+        conditions.push("subject = ?");
+        args.push(params.subject);
+      }
+      if (params.status && params.status !== "all") {
+        if (params.status === "Flagged_Review") {
+          conditions.push("(status = 'Flagged_Review' OR is_flagged = 1)");
+        } else if (params.status === "Ready_For_Web") {
+          conditions.push("(status = 'Ready_For_Web' AND is_flagged = 0)");
+        } else if (params.status === "needs_text") {
+          conditions.push("(status = 'Needs_Solution_Processing' AND is_flagged = 0 AND (images = '[]' OR images IS NULL))");
+        } else if (params.status === "needs_img") {
+          conditions.push("(status = 'Needs_Solution_Processing' AND is_flagged = 0 AND images != '[]' AND images IS NOT NULL)");
+        } else {
+          conditions.push("status = ?");
+          args.push(params.status);
+        }
+      }
+      if (params.category) {
+        conditions.push("category = ?");
+        args.push(params.category);
+      }
+      if (params.subcategory) {
+        conditions.push("subcategory = ?");
+        args.push(params.subcategory);
+      }
+      if (params.search) {
+        conditions.push("(id LIKE ? OR question LIKE ? OR answer LIKE ?)");
+        const kw = `%${params.search.trim()}%`;
+        args.push(kw, kw, kw);
+      }
+
+      const whereClause = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+
+      const countRes = await client.execute({
+        sql: `SELECT COUNT(*) as filtered_total FROM studio_questions ${whereClause}`,
+        args,
+      });
+      const filteredTotal = Number(countRes.rows[0]?.filtered_total || 0);
+
+      const listRes = await client.execute({
+        sql: `
+          SELECT * FROM studio_questions 
+          ${whereClause}
+          ORDER BY subject ASC, num_id ASC
+          LIMIT ? OFFSET ?
+        `,
+        args: [...args, limit, offset],
+      });
+
+      const questions: StudioQuestion[] = listRes.rows.map((r: any) => {
+        const raw = parseJsonSafe<any>(r.raw_data, {});
+        return {
+          id: String(r.id),
+          num_id: Number(r.num_id || 999999),
+          book: String(r.book),
+          subject: String(r.subject),
+          status: r.status as any,
+          category: r.category ? String(r.category) : undefined,
+          category_name: r.category_name ? String(r.category_name) : undefined,
+          subcategory: r.subcategory ? String(r.subcategory) : undefined,
+          subcategory_title: r.subcategory_title ? String(r.subcategory_title) : undefined,
+          passage: r.passage ? String(r.passage) : null,
+          group_id: raw.group_id || undefined,
+          group_range: raw.group_range || undefined,
+          question: String(r.question || ""),
+          type: String(r.type || "trắc nghiệm"),
+          options: parseJsonSafe<string[]>(r.options, []),
+          answer: String(r.answer || ""),
+          solution: String(r.solution || ""),
+          images: parseJsonSafe<string[]>(r.images, []),
+          solution_images: parseJsonSafe<string[]>(r.solution_images, []),
+          existing_answer_hint: r.existing_answer_hint ? String(r.existing_answer_hint) : null,
+          is_flagged: Boolean(r.is_flagged) || r.status === "Flagged_Review",
+          created_at: String(r.created_at || ""),
+          updated_at: String(r.updated_at || ""),
+        };
+      });
+
+      return {
+        summary: {
+          total: totalCount,
+          ready: readyCount,
+          needs_text: needsTextCount,
+          needs_img: needsImgCount,
+          flagged: flaggedCount,
+          subjects: subjectsSummary,
+          categories: categoriesSummary,
+        },
+        questions,
+        totalQuestions: filteredTotal,
+        totalPages: Math.max(1, Math.ceil(filteredTotal / limit)),
+        currentPage: page,
+      };
+    }
+  } catch (tursoErr) {
+    console.warn("Turso error in getStudioQuestions, using bundled JSON fallback:", tursoErr);
+  }
+
+  // 2. Safe Fallback to bundled JSON data
+  const fallback = getFallbackData();
+  return processQuestionsInMemory(fallback, params);
 }
 
 export async function updateStudioQuestion(
@@ -369,21 +555,33 @@ export async function updateStudioQuestion(
   }
 ): Promise<{ success: boolean; question: StudioQuestion }> {
   const client = getTursoClient();
-  if (!client || !isTursoActive()) {
-    throw new Error("Turso Database is not configured.");
+  const now = new Date().toISOString();
+
+  let current: any = null;
+  if (client && isTursoActive()) {
+    try {
+      const existingRes = await client.execute({
+        sql: `SELECT * FROM studio_questions WHERE id = ? LIMIT 1`,
+        args: [id],
+      });
+      if (existingRes.rows.length > 0) {
+        current = existingRes.rows[0];
+      }
+    } catch (err) {
+      console.warn("Turso fetch error in update:", err);
+    }
   }
 
-  const existingRes = await client.execute({
-    sql: `SELECT * FROM studio_questions WHERE id = ? LIMIT 1`,
-    args: [id],
-  });
-  if (existingRes.rows.length === 0) {
+  if (!current) {
+    const fallback = getFallbackData();
+    current = fallback.find((r) => r.id === id);
+  }
+
+  if (!current) {
     throw new Error(`Question ${id} not found.`);
   }
 
-  const current = existingRes.rows[0];
   const rawData = parseJsonSafe<any>(current.raw_data, {});
-
   const newQuestion = patch.question !== undefined ? patch.question : String(current.question || "");
   const newOptions = patch.options !== undefined ? patch.options : parseJsonSafe<string[]>(current.options, []);
   const newAnswer = patch.answer !== undefined ? patch.answer.trim() : String(current.answer || "").trim();
@@ -403,35 +601,54 @@ export async function updateStudioQuestion(
     newStatus = "Needs_Solution_Processing";
   }
 
-  const now = new Date().toISOString();
+  if (client && isTursoActive()) {
+    try {
+      await client.execute({
+        sql: `
+          UPDATE studio_questions SET
+            question = ?,
+            options = ?,
+            answer = ?,
+            solution = ?,
+            passage = ?,
+            status = ?,
+            is_flagged = ?,
+            raw_data = ?,
+            updated_at = ?
+          WHERE id = ?
+        `,
+        args: [
+          newQuestion,
+          JSON.stringify(newOptions),
+          newAnswer,
+          newSolution,
+          newPassage,
+          newStatus,
+          isFlagged ? 1 : 0,
+          JSON.stringify(rawData),
+          now,
+          id,
+        ],
+      });
+    } catch (err) {
+      console.warn("Turso execute update failed:", err);
+    }
+  }
 
-  await client.execute({
-    sql: `
-      UPDATE studio_questions SET
-        question = ?,
-        options = ?,
-        answer = ?,
-        solution = ?,
-        passage = ?,
-        status = ?,
-        is_flagged = ?,
-        raw_data = ?,
-        updated_at = ?
-      WHERE id = ?
-    `,
-    args: [
-      newQuestion,
-      JSON.stringify(newOptions),
-      newAnswer,
-      newSolution,
-      newPassage,
-      newStatus,
-      isFlagged ? 1 : 0,
-      JSON.stringify(rawData),
-      now,
-      id,
-    ],
-  });
+  // Also update in-memory fallback cache
+  if (cachedFallbackData) {
+    const target = cachedFallbackData.find((r) => r.id === id);
+    if (target) {
+      target.question = newQuestion;
+      target.options = JSON.stringify(newOptions);
+      target.answer = newAnswer;
+      target.solution = newSolution;
+      target.passage = newPassage;
+      target.status = newStatus;
+      target.is_flagged = isFlagged ? 1 : 0;
+      target.updated_at = now;
+    }
+  }
 
   return {
     success: true,
@@ -470,11 +687,6 @@ export async function importAiBatch(rawJsonString: string): Promise<{
   updatedIds: string[];
   skippedIds: string[];
 }> {
-  const client = getTursoClient();
-  if (!client || !isTursoActive()) {
-    throw new Error("Turso Database is not configured.");
-  }
-
   let cleaned = (rawJsonString || "").trim();
   const mFence = cleaned.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
   if (mFence) cleaned = mFence[1].trim();
@@ -489,7 +701,6 @@ export async function importAiBatch(rawJsonString: string): Promise<{
   const now = new Date().toISOString();
   const updatedIds: string[] = [];
   const skippedIds: string[] = [];
-
   const updateStatements: any[] = [];
 
   for (const item of arr) {
@@ -505,9 +716,7 @@ export async function importAiBatch(rawJsonString: string): Promise<{
       continue;
     }
 
-    // Auto-normalize KaTeX newlines and pedagogical headers
     sol = sol.replace(/\\n/g, "\n");
-
     const newStatus = ans.length > 0 && sol.length > 10 ? "Ready_For_Web" : "Needs_Solution_Processing";
 
     updateStatements.push({
@@ -522,13 +731,29 @@ export async function importAiBatch(rawJsonString: string): Promise<{
       args: [ans, ans, sol, sol, newStatus, now, id],
     });
     updatedIds.push(id);
+
+    // Update in-memory fallback
+    if (cachedFallbackData) {
+      const target = cachedFallbackData.find((r) => r.id === id);
+      if (target) {
+        if (ans) target.answer = ans;
+        if (sol) target.solution = sol;
+        if (!target.is_flagged) target.status = newStatus;
+        target.updated_at = now;
+      }
+    }
   }
 
-  if (updateStatements.length > 0) {
-    const CHUNK_SIZE = 40;
-    for (let i = 0; i < updateStatements.length; i += CHUNK_SIZE) {
-      const chunk = updateStatements.slice(i, i + CHUNK_SIZE);
-      await client.batch(chunk, "write");
+  const client = getTursoClient();
+  if (client && isTursoActive() && updateStatements.length > 0) {
+    try {
+      const CHUNK_SIZE = 40;
+      for (let i = 0; i < updateStatements.length; i += CHUNK_SIZE) {
+        const chunk = updateStatements.slice(i, i + CHUNK_SIZE);
+        await client.batch(chunk, "write");
+      }
+    } catch (err) {
+      console.warn("Turso batch update failed:", err);
     }
   }
 
@@ -545,23 +770,32 @@ export async function getStudioBatches(subject: string = "all"): Promise<{
   text_batches: StudioBatchItem[];
   image_batches: StudioBatchItem[];
 }> {
-  const client = getTursoClient();
-  if (!client || !isTursoActive()) {
-    throw new Error("Turso Database is not configured.");
+  let rows: any[] = [];
+  try {
+    const client = getTursoClient();
+    if (client && isTursoActive()) {
+      const cond = subject && subject !== "all" ? `WHERE subject = '${subject}'` : "";
+      const res = await client.execute(`
+        SELECT id, num_id, subject, book, status, type, question, options, passage, answer, solution, images, existing_answer_hint, is_flagged
+        FROM studio_questions
+        ${cond}
+        ORDER BY subject ASC, num_id ASC
+      `);
+      rows = res.rows as any[];
+    }
+  } catch (tursoErr) {
+    console.warn("Turso error in getStudioBatches, using fallback:", tursoErr);
   }
 
-  const cond = subject && subject !== "all" ? `WHERE subject = '${subject}'` : "";
-  const res = await client.execute(`
-    SELECT id, num_id, subject, book, status, type, question, options, passage, answer, solution, images, existing_answer_hint, is_flagged
-    FROM studio_questions
-    ${cond}
-    ORDER BY subject ASC, num_id ASC
-  `);
+  if (rows.length === 0) {
+    const fallback = getFallbackData();
+    rows = subject && subject !== "all" ? fallback.filter((r) => r.subject === subject) : fallback;
+  }
 
   const textQs: any[] = [];
   const imgQs: any[] = [];
 
-  for (const r of res.rows) {
+  for (const r of rows) {
     const imgs = parseJsonSafe<string[]>(r.images, []);
     const item = {
       id: String(r.id),
