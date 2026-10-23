@@ -11,7 +11,6 @@ import {
   AlertCircle, 
   ArrowLeft, 
   GraduationCap, 
-  ShieldCheck,
   CheckCircle2
 } from "lucide-react";
 import Link from "next/link";
@@ -165,28 +164,6 @@ function LoginForm() {
           href="/auth/register"
           className="font-bold text-[#005fff] hover:text-[#0047cc] hover:underline"
         >
-          Đăng ký tài khoản mới &rarr;
-        </Link>
-      </div>
-
-      {/* Master Admin quickfill chip */}
-      <div className="mt-5 p-3.5 bg-[#F8FAFF] border border-[#DBE7F8] rounded-2xl text-[11px] text-[#405F7F] flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-medium">
-          <div className="p-1.5 bg-emerald-100/70 text-emerald-700 rounded-lg shrink-0">
-            <ShieldCheck className="w-3.5 h-3.5" />
-          </div>
-          <span>Tài khoản Admin: <strong className="text-[#0F1730]">admin</strong> / <strong className="text-[#0F1730]">Admin@HSA2026!</strong></span>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            setUsername("admin");
-            setPassword("Admin@HSA2026!");
-          }}
-          className="px-2.5 py-1 rounded-full bg-white border border-[#DBE7F8] hover:border-[#005fff] text-[10px] font-bold text-[#005fff] shadow-2xs hover:bg-[#EEF8FF] transition-all shrink-0 cursor-pointer"
-        >
-          Điền nhanh
-        </button>
       </div>
     </div>
   );

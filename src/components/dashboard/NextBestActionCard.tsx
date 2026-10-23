@@ -30,14 +30,14 @@ export function NextBestActionCard({
   const [isLoading, setIsLoading] = useState(false);
 
   const handleStartTargetedDrill = async () => {
-    if (!topWeakSkill?.id) return;
+    const targetSkillId = topWeakSkill?.id || "QUANT_OXYZ_DISTANCE_ANGLE";
     setIsLoading(true);
     try {
       const res = await fetch("/api/practice/targeted", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          skillIds: [topWeakSkill.id],
+          skillIds: [targetSkillId],
           count: 10,
         }),
       });

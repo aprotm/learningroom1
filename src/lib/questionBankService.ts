@@ -6,6 +6,7 @@ import {
   BankStats,
   ExamGenerationConfig,
   QuestionDifficulty,
+  QuestionType,
   ValidationStatus,
 } from "@/types/questionBank";
 import { Exam, Question, Context, Section } from "@/types/exam";
@@ -117,7 +118,7 @@ async function autoMigrateExistingQuestions() {
                       section: inferSection(q.subject, sectionType),
                       sectionId: (section as any).sectionId || (sectionType === "qualitative" ? "dinh-tinh" : undefined),
                       subject: q.subject || (sectionType === "quantitative" ? "Toán học" : sectionType === "qualitative" ? "van-hoc" : "Khoa học"),
-                      type: q.type || (q.options && q.options.length > 0 ? "multiple-choice" : "fill-in-the-blank"),
+                      type: ((q.type === "short_answer" ? "fill-in-the-blank" : q.type) || (q.options && q.options.length > 0 ? "multiple-choice" : "fill-in-the-blank")) as QuestionType,
                       text: q.text,
                       options: q.options,
                       correctAnswerId: q.correctAnswerId || "",

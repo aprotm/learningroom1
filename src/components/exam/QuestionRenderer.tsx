@@ -27,6 +27,7 @@ interface QuestionRendererProps {
   isAdmin?: boolean;
   displayQuestionText?: string;
   inClusterCard?: boolean;
+  reviewKey?: { correctAnswerId: string; explanation?: string; keyImageUrl?: string };
 }
 
 export const QuestionRenderer = React.memo(function QuestionRenderer({
@@ -41,6 +42,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   isAdmin,
   displayQuestionText,
   inClusterCard = false,
+  reviewKey,
 }: QuestionRendererProps) {
   const [userIsAdmin, setUserIsAdmin] = useState(isAdmin ?? false);
   const [copiedId, setCopiedId] = useState(false);
@@ -60,7 +62,11 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       .catch(() => {});
   }, [isAdmin]);
 
-  const isCorrect = selectedAnswerId === question.correctAnswerId;
+  const effectiveCorrectAnswerId = reviewKey?.correctAnswerId || question.correctAnswerId;
+  const effectiveExplanation = reviewKey?.explanation || question.explanation;
+  const effectiveKeyImageUrl = reviewKey?.keyImageUrl || question.keyImageUrl;
+
+  const isCorrect = selectedAnswerId === effectiveCorrectAnswerId;
 
   // Local state for fill-in-the-blank input to eliminate typing lag
   const [localInput, setLocalInput] = useState(selectedAnswerId || "");
@@ -159,16 +165,16 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
   // Memoize Explanation Markdown parsing with MathFigure support
   const renderedExplanation = useMemo(() => {
-    if (!question.explanation && !question.diagram) return null;
+    if (!effectiveExplanation && !question.diagram) return null;
     return (
       <SolutionRenderer
-        solutionText={question.explanation}
+        solutionText={effectiveExplanation}
         figures={question.figures}
         diagram={question.diagram}
         customMarkdownComponents={customMarkdownComponents}
       />
     );
-  }, [question.explanation, question.figures, question.diagram, customMarkdownComponents]);
+  }, [effectiveExplanation, question.figures, question.diagram, customMarkdownComponents]);
 
   const isRevealed = showResult;
 
@@ -369,7 +375,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       )}
 
       {/* Fill-in-the-blank Input (Short Answer) */}
-      {question.type === "fill-in-the-blank" && (
+      {(question.type === "fill-in-the-blank" || (question.type as string) === "short_answer" || (!question.options || question.options.length === 0)) && (
         <div className="mt-3 max-w-lg">
           <input
             type="text"
@@ -392,34 +398,34 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
           {isRevealed && !isCorrect && (
             <div className="mt-2 text-xs font-semibold text-emerald-700">
-              Đáp án đúng: <strong>{question.correctAnswerId}</strong>
+              Đáp án đúng: <strong>{effectiveCorrectAnswerId}</strong>
             </div>
           )}
         </div>
       )}
 
       {/* Explanation Box (Only shown in Review mode after submitting) */}
-      {isRevealed && question.explanation && (
+      {isRevealed && effectiveExplanation && (
         <div className="mt-4 p-4 rounded-lg bg-[#F4F7FA] border border-slate-200 text-xs sm:text-sm">
           <div className="flex items-center justify-between gap-2 font-bold text-slate-800 mb-1.5">
             <div className="flex items-center gap-1.5">
               <HelpCircle className="w-4 h-4 text-[#0F766E]" />
               <span>Lời giải chi tiết:</span>
             </div>
-            {question.correctAnswerId && (
+            {effectiveCorrectAnswerId && (
               <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
-                Đáp án: {question.correctAnswerId.replace(/^opt-\d+-/i, "").toUpperCase()}
+                Đáp án: {effectiveCorrectAnswerId.replace(/^opt-\d+-/i, "").toUpperCase()}
               </span>
             )}
           </div>
           <div className="prose prose-slate prose-sm max-w-none text-slate-700 leading-relaxed whitespace-pre-line">
             {renderedExplanation}
           </div>
-          {question.keyImageUrl && (
+          {effectiveKeyImageUrl && (
             <div className="mt-2 inline-block max-w-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={question.keyImageUrl.startsWith("Images/") ? `/${question.keyImageUrl}` : question.keyImageUrl}
+                src={effectiveKeyImageUrl.startsWith("Images/") ? `/${effectiveKeyImageUrl}` : effectiveKeyImageUrl}
                 alt="Ảnh lời giải"
                 className="max-h-56 object-contain"
               />

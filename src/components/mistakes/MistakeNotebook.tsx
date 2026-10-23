@@ -40,7 +40,7 @@ export function MistakeNotebook() {
   const [practiceQueue, setPracticeQueue] = useState<MistakeItem[]>([]);
   const [practiceIndex, setPracticeIndex] = useState(0);
   const [practiceAnswers, setPracticeAnswers] = useState<Record<string, string>>({});
-  const [practiceSubmitted, setPracticeSubmitted] = useState(false);
+  const [practiceSubmitted, setPracticeSubmitted] = useState<Record<string, boolean>>({});
 
   // Lightbox state
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
@@ -86,12 +86,18 @@ export function MistakeNotebook() {
     setPracticeQueue([...unmasteredList]);
     setPracticeIndex(0);
     setPracticeAnswers({});
-    setPracticeSubmitted(false);
+    setPracticeSubmitted({});
     setPracticeMode(true);
   };
 
-  const handlePracticeSubmit = () => {
-    setPracticeSubmitted(true);
+  const handlePracticeSubmit = (questionId?: string) => {
+    if (questionId) {
+      setPracticeSubmitted(prev => ({ ...prev, [questionId]: true }));
+    } else {
+      const all: Record<string, boolean> = {};
+      practiceQueue.forEach(q => { all[q.questionId] = true; });
+      setPracticeSubmitted(all);
+    }
   };
 
   const handleTogglePracticeMastered = (questionId: string) => {
@@ -105,6 +111,7 @@ export function MistakeNotebook() {
     const currentQ = practiceQueue[practiceIndex];
     const isLast = practiceIndex === practiceQueue.length - 1;
     const answeredCount = Object.keys(practiceAnswers).length;
+    const isCurrentSubmitted = Boolean(practiceSubmitted[currentQ.questionId]);
 
     return (
       <div className="max-w-4xl mx-auto space-y-6 animate-in fade-in duration-200">
@@ -128,10 +135,10 @@ export function MistakeNotebook() {
               Thoát luyện tập
             </button>
 
-            {!practiceSubmitted && (
+            {!isCurrentSubmitted && (
               <button
                 type="button"
-                onClick={handlePracticeSubmit}
+                onClick={() => handlePracticeSubmit(currentQ.questionId)}
                 className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm shadow-md transition-all cursor-pointer"
               >
                 Chấm điểm ({answeredCount}/{practiceQueue.length})
@@ -187,7 +194,7 @@ export function MistakeNotebook() {
                 const isCorrect = currentQ.correctAnswerId === opt.id;
 
                 let optClass = "border-slate-200 bg-white hover:border-blue-400 text-slate-800";
-                if (practiceSubmitted) {
+                if (isCurrentSubmitted) {
                   if (isCorrect) {
                     optClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
                   } else if (isSelected) {
@@ -203,7 +210,7 @@ export function MistakeNotebook() {
                   <button
                     key={opt.id}
                     type="button"
-                    disabled={practiceSubmitted}
+                    disabled={isCurrentSubmitted}
                     onClick={() => {
                       setPracticeAnswers(prev => ({ ...prev, [currentQ.questionId]: opt.id }));
                     }}
@@ -231,7 +238,7 @@ export function MistakeNotebook() {
               </label>
               <input
                 type="text"
-                disabled={practiceSubmitted}
+                disabled={isCurrentSubmitted}
                 value={practiceAnswers[currentQ.questionId] || ""}
                 onChange={(e) => {
                   setPracticeAnswers(prev => ({ ...prev, [currentQ.questionId]: e.target.value }));
@@ -239,7 +246,7 @@ export function MistakeNotebook() {
                 placeholder="Ví dụ: 12 hoặc 3.5..."
                 className="w-full max-w-sm px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none text-base font-bold font-mono"
               />
-              {practiceSubmitted && (
+              {isCurrentSubmitted && (
                 <div className="flex items-center gap-2 pt-1 text-xs">
                   <span className="font-bold text-slate-600">Đáp án chính xác:</span>
                   <span className="font-mono font-black text-emerald-600 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200">
@@ -251,7 +258,7 @@ export function MistakeNotebook() {
           )}
 
           {/* Explanation if submitted */}
-          {practiceSubmitted && (
+          {isCurrentSubmitted && (
             <div className="p-5 bg-blue-50/60 border border-blue-200 rounded-2xl space-y-3 animate-in fade-in">
               <div className="flex items-center justify-between text-blue-900 font-black text-sm">
                 <span className="flex items-center gap-1.5">

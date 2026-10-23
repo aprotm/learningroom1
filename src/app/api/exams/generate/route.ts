@@ -3,6 +3,7 @@ import { questionBank } from "@/lib/questionBankService";
 import { getCurrentSession } from "@/lib/auth";
 import { ExamGenerationConfig } from "@/types/questionBank";
 import { db } from "@/lib/db";
+import { sanitizeExamForClient } from "@/lib/examService";
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,8 +13,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Unauthorized. Please login to generate exams." }, { status: 401 });
     }
 
+    const userId = session.userId || (session as any).id;
     // Rate limit: max 10 generations per 5 minutes per user
-    const rate = db.rateLimit.consume(`exam_gen:${session.id}`, 10, 5 * 60 * 1000);
+    const rate = db.rateLimit.consume(`exam_gen:${userId}`, 10, 5 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         { error: `Tạo đề quá nhanh! Vui lòng thử lại sau ${rate.retryAfterSeconds} giây.` },
@@ -28,10 +30,11 @@ export async function POST(req: NextRequest) {
     }
 
     const exam = await questionBank.generateAndPublishExam(body);
+    const clientExam = session.role === "admin" ? exam : sanitizeExamForClient(exam);
 
     return NextResponse.json({
       success: true,
-      exam,
+      exam: clientExam,
       examId: exam.id,
       redirectTo: `/exam/${exam.id}`,
     });

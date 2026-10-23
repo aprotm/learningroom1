@@ -329,6 +329,11 @@ export async function updateAvatarAction(avatarUrl: string) {
     return { success: false, error: "Vui lòng đăng nhập để thay đổi ảnh đại diện." };
   }
 
+  // Prevent large base64 data URLs (>2KB) from bloating the 4KB hsa_auth_session cookie
+  if (avatarUrl.startsWith("data:") && avatarUrl.length > 2048) {
+    return { success: false, error: "Dung lượng ảnh đại diện vượt quá giới hạn cho phép (tối đa 2KB)." };
+  }
+
   try {
     await db.users.updateAvatar(session.userId, avatarUrl);
 

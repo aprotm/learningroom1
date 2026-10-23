@@ -29,7 +29,8 @@ import {
   RefreshCw,
   SlidersHorizontal,
   FileText,
-  AlertTriangle
+  AlertTriangle,
+  Eye
 } from "lucide-react";
 import { StudioQuestion, StudioSummary, StudioBatchItem } from "@/lib/studioService";
 
@@ -88,6 +89,18 @@ export default function AdminStudioPage() {
   // AI Import State
   const [aiJsonInput, setAiJsonInput] = useState<string>("");
   const [aiValidationMsg, setAiValidationMsg] = useState<{ valid: boolean; text: string; count?: number } | null>(null);
+  const [parsedAiItems, setParsedAiItems] = useState<Array<{
+    id: string;
+    answer: string;
+    solution: string;
+    hasMethod: boolean;
+    hasDetail: boolean;
+    hasConclusion: boolean;
+    hasMath: boolean;
+  }>>([]);
+  const [isPreviewModalOpen, setIsPreviewModalOpen] = useState<boolean>(false);
+  const [previewSearch, setPreviewSearch] = useState<string>("");
+  const [previewFilter, setPreviewFilter] = useState<"all" | "has_ans" | "missing_ans" | "pedagogical">("all");
   const [aiImporting, setAiImporting] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -201,11 +214,12 @@ export default function AdminStudioPage() {
     }
   }, [activeTab, materialsList.length, loadChapter]);
 
-  // Validate AI Input Live
+  // Validate AI Input Live & Pre-parse for Inspection
   useEffect(() => {
     const raw = aiJsonInput.trim();
     if (!raw) {
       setAiValidationMsg(null);
+      setParsedAiItems([]);
       return;
     }
     try {
@@ -220,26 +234,60 @@ export default function AdminStudioPage() {
       const arr = Array.isArray(parsed) ? parsed : parsed.questions || [parsed];
       const valid = arr.filter((x: any) => x && (x.id || x["id "] || x.ID));
       if (valid.length > 0) {
-        const first = valid[0].id || valid[0]["id "];
-        const last = valid[valid.length - 1].id || valid[valid.length - 1]["id "];
+        const normalized = valid.map((item: any) => {
+          const rawId = item.id || item["id "] || item.ID;
+          const ans = String(item.answer || item.dap_an || "").trim();
+          let sol = String(item.solution || item.loi_giai || "").trim();
+          sol = sol.replace(/\\n/g, "\n");
+          return {
+            id: String(rawId).trim(),
+            answer: ans,
+            solution: sol,
+            hasMethod: sol.includes("Phương pháp"),
+            hasDetail: sol.includes("Lời giải chi tiết"),
+            hasConclusion: sol.includes("Kết luận"),
+            hasMath: sol.includes("\\frac") || sol.includes("\\sqrt") || sol.includes("$") || sol.includes("\\begin"),
+          };
+        });
+        setParsedAiItems(normalized);
+        const first = normalized[0].id;
+        const last = normalized[normalized.length - 1].id;
         setAiValidationMsg({
           valid: true,
-          count: valid.length,
-          text: `Hợp lệ: Phát hiện ${valid.length} câu giải (${first} ➔ ${last})`,
+          count: normalized.length,
+          text: `Hợp lệ: Phát hiện ${normalized.length} câu giải (${first} ➔ ${last})`,
         });
       } else {
+        setParsedAiItems([]);
         setAiValidationMsg({
           valid: false,
           text: "JSON hợp lệ nhưng không tìm thấy trường ID câu hỏi (BEMPK... / BDTK...)",
         });
       }
     } catch (err: any) {
+      setParsedAiItems([]);
       setAiValidationMsg({
         valid: false,
         text: `Chuỗi JSON chưa hoàn chỉnh: ${err.message}`,
       });
     }
   }, [aiJsonInput]);
+
+  const filteredPreviewItems = useMemo(() => {
+    let items = parsedAiItems;
+    if (previewSearch.trim()) {
+      const q = previewSearch.trim().toLowerCase();
+      items = items.filter((it) => it.id.toLowerCase().includes(q) || it.solution.toLowerCase().includes(q));
+    }
+    if (previewFilter === "has_ans") {
+      items = items.filter((it) => it.answer.length > 0);
+    } else if (previewFilter === "missing_ans") {
+      items = items.filter((it) => it.answer.length === 0);
+    } else if (previewFilter === "pedagogical") {
+      items = items.filter((it) => it.hasMethod && it.hasDetail && it.hasConclusion);
+    }
+    return items;
+  }, [parsedAiItems, previewSearch, previewFilter]);
 
   // Handle Edit Toggle
   const handleOpenEdit = (q: StudioQuestion) => {
@@ -325,6 +373,8 @@ export default function AdminStudioPage() {
         showToast(`Đã nạp thành công ${json.updatedCount} câu hỏi vào Cloud Turso!`);
         setAiJsonInput("");
         setAiValidationMsg(null);
+        setParsedAiItems([]);
+        setIsPreviewModalOpen(false);
         fetchQuestions();
         if (activeTab === "ai-station") fetchBatches();
       } else {
@@ -361,6 +411,181 @@ export default function AdminStudioPage() {
         <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2 border border-slate-700 animate-in fade-in slide-in-from-bottom-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
+        </div>
+      )}
+
+      
+      {/* Pre-Import Preview & Inspection Modal */}
+      {isPreviewModalOpen && (
+        <div 
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in"
+          onClick={() => setIsPreviewModalOpen(false)}
+        >
+          <div 
+            className="relative bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 font-bold shrink-0">
+                  <Eye className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-sm sm:text-base font-bold text-slate-900">
+                      Thẩm Định & Xem Trước Lô Kết Quả AI
+                    </h2>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">
+                      {parsedAiItems.length} câu hỏi
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    Kiểm tra trực quan công thức KaTeX, cấu trúc sư phạm và đáp án trước khi ghi vào Cloud Turso
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsPreviewModalOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-slate-200/60 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Filter & Search Toolbar */}
+            <div className="p-3 sm:px-5 py-2.5 border-b border-slate-100 bg-white flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="flex items-center gap-1.5 flex-wrap w-full sm:w-auto">
+                <button
+                  onClick={() => setPreviewFilter("all")}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    previewFilter === "all" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
+                >
+                  Tất cả ({parsedAiItems.length})
+                </button>
+                <button
+                  onClick={() => setPreviewFilter("has_ans")}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    previewFilter === "has_ans" ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                  }`}
+                >
+                  Có đáp án ({parsedAiItems.filter((x) => x.answer).length})
+                </button>
+                <button
+                  onClick={() => setPreviewFilter("pedagogical")}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    previewFilter === "pedagogical" ? "bg-indigo-600 text-white" : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+                  }`}
+                >
+                  Chuẩn sư phạm HSA ({parsedAiItems.filter((x) => x.hasMethod && x.hasDetail && x.hasConclusion).length})
+                </button>
+                <button
+                  onClick={() => setPreviewFilter("missing_ans")}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    previewFilter === "missing_ans" ? "bg-amber-600 text-white" : "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                  }`}
+                >
+                  Chưa có đáp án ({parsedAiItems.filter((x) => !x.answer).length})
+                </button>
+              </div>
+
+              <div className="relative w-full sm:w-64">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Lọc theo mã câu (BEMPK...)..."
+                  value={previewSearch}
+                  onChange={(e) => setPreviewSearch(e.target.value)}
+                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-indigo-600"
+                />
+              </div>
+            </div>
+
+            {/* List Body */}
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-slate-50/50">
+              {filteredPreviewItems.length === 0 ? (
+                <div className="py-12 text-center text-xs text-slate-400">
+                  Không có câu hỏi nào khớp với bộ lọc tìm kiếm.
+                </div>
+              ) : (
+                filteredPreviewItems.map((item, idx) => (
+                  <div key={item.id} className="bg-white border border-slate-200/80 rounded-xl p-4 shadow-2xs space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] font-bold text-slate-400">#{idx + 1}</span>
+                        <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/60">
+                          {item.id}
+                        </span>
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded ${
+                          item.answer ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-700 border border-amber-200"
+                        }`}>
+                          Đáp án: {item.answer || "Chưa có"}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 text-[10px] font-semibold">
+                        <span className={`px-2 py-0.5 rounded ${item.hasMethod ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-400"}`}>
+                          {item.hasMethod ? "✓ Phương pháp" : "Thiếu Phương pháp"}
+                        </span>
+                        <span className={`px-2 py-0.5 rounded ${item.hasDetail ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-400"}`}>
+                          {item.hasDetail ? "✓ Lời giải" : "Thiếu Lời giải"}
+                        </span>
+                        <span className={`px-2 py-0.5 rounded ${item.hasConclusion ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-400"}`}>
+                          {item.hasConclusion ? "✓ Kết luận" : "Thiếu Kết luận"}
+                        </span>
+                        {item.hasMath && (
+                          <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
+                            KaTeX Math
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="bg-slate-50/70 p-3 rounded-lg border border-slate-100 text-xs text-slate-800 leading-relaxed font-sans max-h-60 overflow-y-auto">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                        Lời giải hiển thị (Live KaTeX Preview):
+                      </div>
+                      {item.solution ? (
+                        <MathText text={item.solution} />
+                      ) : (
+                        <span className="text-slate-400 italic">Không có nội dung lời giải</span>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="p-4 sm:px-5 border-t border-slate-100 bg-white flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="text-xs text-slate-500">
+                Đang duyệt {filteredPreviewItems.length} / {parsedAiItems.length} câu. Bấm nạp để cập nhật tức thì lên Turso Cloud.
+              </div>
+
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <Button
+                  variant="outline"
+                  onClick={() => setIsPreviewModalOpen(false)}
+                  className="text-xs cursor-pointer"
+                >
+                  Quay lại sửa JSON
+                </Button>
+                <Button
+                  disabled={aiImporting || parsedAiItems.length === 0}
+                  onClick={handleSubmitAiJson}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-4 rounded-lg cursor-pointer"
+                >
+                  {aiImporting ? (
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                  ) : (
+                    <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" />
+                  )}
+                  <span>Xác Nhận Nạp {parsedAiItems.length} Câu Vào Turso Cloud</span>
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
@@ -1113,18 +1338,30 @@ export default function AdminStudioPage() {
                   <div>3. Câu sạch chuyển sang <strong>Ready_For_Web</strong>, câu có cờ vào <strong>Flagged_Review</strong>.</div>
                 </div>
 
-                <Button
-                  disabled={aiImporting || !aiValidationMsg?.valid}
-                  onClick={handleSubmitAiJson}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-lg transition-all shadow-xs cursor-pointer disabled:opacity-40"
-                >
-                  {aiImporting ? (
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1.5" />
-                  ) : (
-                    <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" />
-                  )}
-                  <span>Nạp Kết Quả & Chuẩn Hóa Ngay</span>
-                </Button>
+                <div className="space-y-2 pt-1">
+                  <Button
+                    disabled={!aiValidationMsg?.valid || parsedAiItems.length === 0}
+                    onClick={() => setIsPreviewModalOpen(true)}
+                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 rounded-lg transition-all shadow-xs cursor-pointer disabled:opacity-40 flex items-center justify-center gap-1.5"
+                  >
+                    <Eye className="w-4 h-4" />
+                    <span>Xem Trước & Thẩm Định ({parsedAiItems.length} câu)</span>
+                  </Button>
+
+                  <Button
+                    disabled={aiImporting || !aiValidationMsg?.valid}
+                    onClick={handleSubmitAiJson}
+                    variant="outline"
+                    className="w-full border-slate-200 text-slate-700 hover:bg-slate-100 font-semibold text-xs py-2 rounded-lg transition-all cursor-pointer disabled:opacity-40 flex items-center justify-center gap-1.5"
+                  >
+                    {aiImporting ? (
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                    ) : (
+                      <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
+                    )}
+                    <span>Nạp Trực Tiếp (Bỏ qua xem)</span>
+                  </Button>
+                </div>
               </div>
             </div>
           </div>

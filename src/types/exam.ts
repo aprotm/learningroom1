@@ -35,7 +35,7 @@ export interface Question {
   questionNumber: number;
   text: string;
   options?: Option[]; 
-  type?: 'multiple-choice' | 'fill-in-the-blank';
+  type?: 'multiple-choice' | 'fill-in-the-blank' | 'short_answer';
   correctAnswerId?: string; // For fill-in-the-blank, this stores the expected string answer
   explanation?: string;
   contextId?: string; 
@@ -46,6 +46,8 @@ export interface Question {
   keyImageUrl?: string;
   figures?: FigureItem[];
   diagram?: DiagramPayload;
+  sharedPassage?: string;
+  groupId?: string;
 }
 
 export interface Context {

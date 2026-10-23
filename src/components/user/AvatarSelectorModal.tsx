@@ -72,18 +72,40 @@ export function AvatarSelectorModal({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 3 * 1024 * 1024) {
-      setError("Dung lượng ảnh tối đa là 3MB");
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Dung lượng file gốc tối đa là 5MB");
       return;
     }
 
     const reader = new FileReader();
     reader.onload = (event) => {
-      const dataUrl = event.target?.result as string;
-      if (dataUrl) {
-        setSelectedUrl(dataUrl);
-        setError(null);
-      }
+      const rawData = event.target?.result as string;
+      if (!rawData) return;
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        const maxDim = 64;
+        const width = img.width;
+        const height = img.height;
+
+        const minSide = Math.min(width, height);
+        const startX = (width - minSide) / 2;
+        const startY = (height - minSide) / 2;
+
+        canvas.width = maxDim;
+        canvas.height = maxDim;
+
+        if (ctx) {
+          ctx.drawImage(img, startX, startY, minSide, minSide, 0, 0, maxDim, maxDim);
+          // 64x64 jpeg with 0.65 quality produces ~1-1.5KB base64
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.65);
+          setSelectedUrl(compressedDataUrl);
+          setError(null);
+        }
+      };
+      img.src = rawData;
     };
     reader.readAsDataURL(file);
   };

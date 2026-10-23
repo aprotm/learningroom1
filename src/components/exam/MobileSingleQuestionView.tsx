@@ -39,6 +39,11 @@ interface MobileSingleQuestionViewProps {
   onSubmitOrNextSection: () => void;
   fontSize: "small" | "normal" | "large";
   isAdmin?: boolean;
+  reviewKey?: {
+    correctAnswerId: string;
+    explanation?: string;
+    keyImageUrl?: string;
+  };
 }
 
 export function MobileSingleQuestionView({
@@ -62,6 +67,7 @@ export function MobileSingleQuestionView({
   onSubmitOrNextSection,
   fontSize,
   isAdmin,
+  reviewKey,
 }: MobileSingleQuestionViewProps) {
   const touchStartX = useRef<number>(0);
   const touchStartY = useRef<number>(0);
@@ -150,6 +156,7 @@ export function MobileSingleQuestionView({
           fontSize={fontSize}
           isAdmin={isAdmin}
           inClusterCard={false}
+          reviewKey={reviewKey}
         />
       </div>
 

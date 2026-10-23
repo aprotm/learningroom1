@@ -44,7 +44,13 @@ export async function setSessionCookie(session: UserSession, rememberMe = false)
   const expiresIn = rememberMe ? "7d" : "24h";
   const maxAge = rememberMe ? 60 * 60 * 24 * 7 : 60 * 60 * 24; // 7 days or 24 hours
 
-  const token = await signToken(session, expiresIn);
+  // Defend against cookie size bloat (>4KB limit)
+  const safeSession = { ...session };
+  if (safeSession.avatarUrl && safeSession.avatarUrl.startsWith("data:") && safeSession.avatarUrl.length > 2048) {
+    safeSession.avatarUrl = undefined;
+  }
+
+  const token = await signToken(safeSession, expiresIn);
   const cookieStore = await cookies();
 
   cookieStore.set(COOKIE_NAME, token, {

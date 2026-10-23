@@ -158,27 +158,63 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
   };
 
   // Active exam: in review mode, merges verified review keys and explanations from server
+  // Also synthesizes missing contexts and contextId from questions that have sharedPassage
   const activeExam = useMemo(() => {
-    if (examState !== "review" || !submitResult?.reviewKeys) {
-      return exam;
-    }
+    const isReview = examState === "review" && Boolean(submitResult?.reviewKeys);
+
     return {
       ...exam,
-      sections: exam.sections.map((sec) => ({
-        ...sec,
-        questions: sec.questions.map((q) => {
-          const rev = submitResult.reviewKeys[q.id];
-          if (rev) {
-            return {
-              ...q,
-              correctAnswerId: rev.correctAnswerId,
-              explanation: rev.explanation,
-              keyImageUrl: rev.keyImageUrl,
-            };
+      sections: exam.sections.map((sec, secIdx) => {
+        const contexts: Context[] = sec.contexts ? [...sec.contexts] : [];
+        const existingContextIds = new Set(contexts.map((c) => c.id));
+        const passageToContextIdMap = new Map<string, string>();
+
+        contexts.forEach((c) => {
+          if (c.text) {
+            passageToContextIdMap.set(c.text.trim(), c.id);
           }
-          return q;
-        }),
-      })),
+        });
+
+        let syntheticCounter = 0;
+        const normalizedQuestions = sec.questions.map((q) => {
+          let updatedQ = { ...q };
+
+          if (isReview && submitResult?.reviewKeys) {
+            const rev = submitResult.reviewKeys[q.id];
+            if (rev) {
+              updatedQ.correctAnswerId = rev.correctAnswerId;
+              updatedQ.explanation = rev.explanation;
+              updatedQ.keyImageUrl = rev.keyImageUrl;
+            }
+          }
+
+          if (!updatedQ.contextId || !existingContextIds.has(updatedQ.contextId)) {
+            const passage = updatedQ.sharedPassage?.trim();
+            if (passage && passage.length > 0) {
+              let targetContextId = passageToContextIdMap.get(passage);
+              if (!targetContextId) {
+                syntheticCounter++;
+                targetContextId = `synth-ctx-sec${secIdx}-${syntheticCounter}`;
+                contexts.push({
+                  id: targetContextId,
+                  text: passage,
+                });
+                existingContextIds.add(targetContextId);
+                passageToContextIdMap.set(passage, targetContextId);
+              }
+              updatedQ.contextId = targetContextId;
+            }
+          }
+
+          return updatedQ;
+        });
+
+        return {
+          ...sec,
+          contexts,
+          questions: normalizedQuestions,
+        };
+      }),
     };
   }, [exam, examState, submitResult]);
 
@@ -460,10 +496,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
       }
     } catch (err: any) {
       console.error("Submit error:", err);
-      clearSavedState();
-      setExamState("submitted");
-      setShowConfirmModal(false);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      alert("Đã xảy ra lỗi khi nộp bài thi. Vui lòng kiểm tra kết nối mạng và thử lại.");
     } finally {
       setIsSubmitting(false);
     }
@@ -974,6 +1007,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                 }}
                 fontSize={fontSize}
                 isAdmin={isAdmin}
+                reviewKey={submitResult?.reviewKeys?.[activeQuestion.id]}
               />
             )}
           </div>
@@ -1107,6 +1141,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                           examTitle={exam.title}
                           isAdmin={isAdmin}
                           inClusterCard={true}
+                          reviewKey={submitResult?.reviewKeys?.[question.id]}
                         />
                       ))}
                     </div>
@@ -1145,6 +1180,7 @@ export function ExamEngine({ exam, isAdmin = false }: ExamEngineProps) {
                       examTitle={exam.title}
                       isAdmin={isAdmin}
                       inClusterCard={false}
+                      reviewKey={submitResult?.reviewKeys?.[question.id]}
                     />
                   ))}
                 </div>
