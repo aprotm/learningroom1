@@ -129,10 +129,37 @@ export async function initTursoSchema(client: Client): Promise<void> {
         data TEXT,
         isDeleted INTEGER DEFAULT 0,
         updatedAt TEXT NOT NULL
-      )`
+      )`,
+      `CREATE TABLE IF NOT EXISTS studio_questions (
+        id TEXT PRIMARY KEY,
+        num_id INTEGER NOT NULL DEFAULT 999999,
+        book TEXT NOT NULL,
+        subject TEXT NOT NULL,
+        status TEXT NOT NULL,
+        category TEXT,
+        category_name TEXT,
+        subcategory TEXT,
+        subcategory_title TEXT,
+        passage TEXT,
+        question TEXT NOT NULL,
+        type TEXT NOT NULL DEFAULT 'trắc nghiệm',
+        options TEXT,
+        answer TEXT,
+        solution TEXT,
+        images TEXT,
+        solution_images TEXT,
+        existing_answer_hint TEXT,
+        is_flagged INTEGER DEFAULT 0,
+        raw_data TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_studio_book_subj_stat ON studio_questions(book, subject, status)`,
+      `CREATE INDEX IF NOT EXISTS idx_studio_status ON studio_questions(status)`,
+      `CREATE INDEX IF NOT EXISTS idx_studio_num_id ON studio_questions(num_id)`
     ], "write");
     schemaInitialized = true;
-    console.log("⚡ [TURSO] Schema verified: users, attempts, audit_logs, question_stats, question_reports ready.");
+    console.log("⚡ [TURSO] Schema verified: users, attempts, audit_logs, question_stats, question_reports, studio_questions ready.");
   } catch (err) {
     console.error("❌ [TURSO] Schema initialization error:", err);
   }

@@ -525,3 +525,133 @@ export function detectBareLatex(str: string): boolean {
   const bareLatexRegex = /\\(frac|dfrac|sqrt|ln|log|left|right|cdot|alpha|beta|gamma|theta|int|sum|lim|times|pm|approx|leq|geq|neq|rightarrow|Leftarrow|Leftrightarrow)\b/;
   return bareLatexRegex.test(stripped);
 }
+
+const VN_DIACRITICS_REGEX = /[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệđìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]/i;
+const VN_COMMON_STOPWORDS = new Set([
+  "va", "hoac", "hay", "voi", "trong", "cho", "tam", "giac", "co", "cac",
+  "dinh", "diem", "goi", "la", "trong", "tam", "cua", "xac", "dinh", "de",
+  "vuong", "tai", "phuong", "trinh", "duong", "tron", "tiep", "xuc", "hai",
+  "truc", "neu", "thi", "vo", "nghiem", "vay", "dap", "so", "can", "dien",
+  "ta", "ma", "tieu", "elip", "parabol", "hypebol"
+]);
+
+function isVietnameseWord(word: string): boolean {
+  if (!word) return false;
+  const clean = word.replace(/^[^\w\u00C0-\u1EF9]+|[^\w\u00C0-\u1EF9]+$/g, "").toLowerCase();
+  if (!clean) return false;
+  if (VN_DIACRITICS_REGEX.test(clean)) return true;
+  if (VN_COMMON_STOPWORDS.has(clean)) return true;
+  return false;
+}
+
+function isNakedMathChunk(text: string): boolean {
+  if (!text) return false;
+  if (/\\[a-zA-Z]+/.test(text)) return true;
+  if (/[\^_]/.test(text) && !/[a-zA-Z]{3,}_/.test(text)) return true;
+  if (/[=<>]\s*\d+/.test(text) && !VN_DIACRITICS_REGEX.test(text)) return true;
+  return false;
+}
+
+function autoEncloseLine(line: string): string {
+  let bullet = "";
+  const mBullet = line.match(/^(\s*[-*•]\s*)(.*)$/);
+  let content = line;
+  if (mBullet) {
+    bullet = mBullet[1];
+    content = mBullet[2];
+  }
+
+  const parts = content.split(/(\s+)/);
+  const tokenTypes: Array<{ type: "space" | "vn" | "non_vn"; val: string }> = [];
+  for (const p of parts) {
+    if (!p) continue;
+    if (/^\s+$/.test(p)) {
+      tokenTypes.push({ type: "space", val: p });
+    } else if (isVietnameseWord(p)) {
+      tokenTypes.push({ type: "vn", val: p });
+    } else {
+      tokenTypes.push({ type: "non_vn", val: p });
+    }
+  }
+
+  const result: string[] = [];
+  let i = 0;
+  while (i < tokenTypes.length) {
+    const t = tokenTypes[i];
+    if (t.type === "vn" || t.type === "space") {
+      result.push(t.val);
+      i++;
+    } else {
+      const chunkTokens: string[] = [];
+      while (
+        i < tokenTypes.length &&
+        (tokenTypes[i].type === "non_vn" ||
+          (tokenTypes[i].type === "space" &&
+            i + 1 < tokenTypes.length &&
+            tokenTypes[i + 1].type === "non_vn"))
+      ) {
+        chunkTokens.push(tokenTypes[i].val);
+        i++;
+      }
+
+      let chunkStr = chunkTokens.join("");
+      let trail = "";
+      const mTrail = chunkStr.match(/([.,;:!?]+)$/);
+      if (mTrail) {
+        trail = mTrail[1];
+        chunkStr = chunkStr.slice(0, -trail.length);
+      }
+
+      if (isNakedMathChunk(chunkStr.trim())) {
+        result.push(`$${chunkStr.trim()}$${trail}`);
+      } else {
+        result.push(`${chunkStr}${trail}`);
+      }
+    }
+  }
+
+  return bullet + result.join("");
+}
+
+export function autoEncloseNakedLatex(rawText: string): string {
+  if (!rawText) return "";
+  let str = String(rawText);
+
+  const preservedTokens: string[] = [];
+  const pPrefix = "___EXISTING_MATH_";
+
+  str = str.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\])/g, (m) => {
+    const id = preservedTokens.length;
+    preservedTokens.push(m);
+    return `${pPrefix}${id}___`;
+  });
+
+  str = str.replace(/(\$[^$\n]+\$|\\\([\s\S]*?\\\))/g, (m) => {
+    const id = preservedTokens.length;
+    preservedTokens.push(m);
+    return `${pPrefix}${id}___`;
+  });
+
+  str = str.replace(/(\\begin\{(cases|matrix|pmatrix|bmatrix|aligned|array|gathered)\}[\s\S]*?\\end\{\2\})/g, (m) => {
+    const id = preservedTokens.length;
+    preservedTokens.push(`$$\n${m}\n$$`);
+    return `${pPrefix}${id}___`;
+  });
+
+  const lines = str.split("\n");
+  const newLines = lines.map((line) => {
+    if (line.includes(pPrefix) || line.trim().startsWith("**")) {
+      return line;
+    }
+    return autoEncloseLine(line);
+  });
+
+  str = newLines.join("\n");
+
+  preservedTokens.forEach((tok, idx) => {
+    str = str.replace(`${pPrefix}${idx}___`, () => tok);
+  });
+
+  return str;
+}
+

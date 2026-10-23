@@ -32,7 +32,8 @@ import {
   ChevronRight,
   ChevronsUpDown,
   FolderArchive,
-  AlertTriangle
+  AlertTriangle,
+  Sparkles
 } from "lucide-react";
 import { ViewAsStudentModal } from "./ViewAsStudentModal";
 
@@ -312,6 +313,15 @@ export function AdminSidebar() {
 
           {folders.content && (
             <div className="space-y-0.5 pl-1.5 pt-0.5 border-l-2 border-slate-200/70 ml-2 animate-in fade-in duration-150">
+              <NavItem
+                href="/admin/studio"
+                label="HSA Web Studio"
+                icon={Sparkles}
+                badge="Cloud"
+                badgeVariant="emerald"
+                isActive={isActive("/admin/studio")}
+              />
+
               <NavItem
                 href="/admin/questions"
                 label="Ngân Hàng Câu Hỏi"

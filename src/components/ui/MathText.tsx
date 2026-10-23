@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
-import { autoConvertRawMathToLatex, preprocessLatex, enhanceKatexHtml } from "@/lib/latexHelper";
+import { autoConvertRawMathToLatex, preprocessLatex, enhanceKatexHtml, autoEncloseNakedLatex } from "@/lib/latexHelper";
 
 interface MathTextProps {
   text?: string;
@@ -35,8 +35,8 @@ function MathTextComponent({
   const renderedContent = useMemo(() => {
     if (!rawText) return null;
 
-    // 1. Tự động chuyển đổi các ký tự toán học thô sang LaTeX
-    const preparedText = preprocessLatex(autoConvertRawMathToLatex(rawText));
+    // 1. Tự động chuyển đổi các ký tự toán học thô sang LaTeX & bọc công thức trần
+    const preparedText = preprocessLatex(autoConvertRawMathToLatex(autoEncloseNakedLatex(rawText)));
 
     // 2. Tách chuỗi theo các khối toán học: $$...$$ (display) và $...$ (inline)
     const segments = preparedText.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$|<[^>]+>)/g);
