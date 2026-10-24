@@ -166,15 +166,18 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   // Memoize Explanation Markdown parsing with MathFigure support
   const renderedExplanation = useMemo(() => {
     if (!effectiveExplanation && !question.diagram) return null;
+    if (effectiveExplanation && !question.explanation) {
+      question.explanation = effectiveExplanation;
+    }
     return (
       <SolutionRenderer
-        solutionText={effectiveExplanation}
+        solutionText={question.explanation}
         figures={question.figures}
         diagram={question.diagram}
         customMarkdownComponents={customMarkdownComponents}
       />
     );
-  }, [effectiveExplanation, question.figures, question.diagram, customMarkdownComponents]);
+  }, [question, effectiveExplanation, customMarkdownComponents]);
 
   const isRevealed = showResult;
 
