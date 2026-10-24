@@ -4,6 +4,7 @@ import { jwtVerify, createRemoteJWKSet, JWTPayload } from "jose";
 export interface DecodedIdToken extends JWTPayload {
   uid: string;
   email?: string;
+  email_verified?: boolean;
   name?: string;
   picture?: string;
   role?: string;
@@ -30,34 +31,26 @@ const GOOGLE_JWKS = createRemoteJWKSet(
 export async function verifyFirebaseIdToken(idToken: string): Promise<DecodedIdToken | null> {
   const projectId = process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
 
+  if (!projectId) {
+    console.error("Security alert: Firebase verification rejected because FIREBASE_PROJECT_ID is not configured.");
+    return null;
+  }
+
   try {
     const { payload } = await jwtVerify(idToken, GOOGLE_JWKS, {
-      issuer: projectId ? `https://securetoken.google.com/${projectId}` : undefined,
-      audience: projectId || undefined,
+      issuer: `https://securetoken.google.com/${projectId}`,
+      audience: projectId,
     });
 
     return {
       ...payload,
       uid: (payload.sub as string) || (payload.user_id as string) || "",
       email: payload.email as string | undefined,
+      email_verified: Boolean(payload.email_verified),
       name: payload.name as string | undefined,
       picture: payload.picture as string | undefined,
     };
   } catch (jwksErr) {
-    // If strict project validation failed because of missing projectId, try validating without issuer constraint
-    if (!projectId) {
-      try {
-        const { payload } = await jwtVerify(idToken, GOOGLE_JWKS);
-        return {
-          ...payload,
-          uid: (payload.sub as string) || "",
-          email: payload.email as string | undefined,
-          name: payload.name as string | undefined,
-          picture: payload.picture as string | undefined,
-        };
-      } catch {}
-    }
-
     console.warn("Notice: Firebase ID Token verification failed:", jwksErr);
     return null;
   }

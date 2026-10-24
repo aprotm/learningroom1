@@ -30,6 +30,8 @@ function MathTextComponent({
       ? text
       : typeof children === "string"
       ? children
+      : typeof text === "object" && text !== null
+      ? ((text as any).text || (text as any).content || (text as any).value || "")
       : "";
 
   const renderedContent = useMemo(() => {

@@ -15,12 +15,13 @@ export async function GET(req: NextRequest) {
     const topic = searchParams.get("topic") || undefined;
     const search = searchParams.get("search") || undefined;
     const type = searchParams.get("type") || undefined;
-    const pTier = searchParams.get("pTier") || undefined;
+    const pTier = isAdmin ? (searchParams.get("pTier") || undefined) : undefined;
     
     // Non-admin can query at most 30 questions at a time
     const rawLimit = parseInt(searchParams.get("limit") || "20", 10);
-    const limit = isAdmin ? rawLimit : Math.min(rawLimit, 30);
-    const offset = parseInt(searchParams.get("offset") || "0", 10);
+    const limit = isNaN(rawLimit) ? 20 : Math.max(1, isAdmin ? rawLimit : Math.min(rawLimit, 30));
+    const rawOffset = parseInt(searchParams.get("offset") || "0", 10);
+    const offset = isNaN(rawOffset) || rawOffset < 0 ? 0 : rawOffset;
 
     const [result, stats, psychometricsMap] = await Promise.all([
       questionBank.getAllQuestions({
@@ -31,6 +32,7 @@ export async function GET(req: NextRequest) {
         type,
         limit: pTier ? 2000 : limit,
         offset: pTier ? 0 : offset,
+        includeExplanationInSearch: isAdmin,
       }),
       questionBank.getStats(),
       isAdmin ? db.questionStats.getAll() : Promise.resolve({} as Record<string, QuestionPsychometrics>),

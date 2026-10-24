@@ -137,8 +137,15 @@ export const examAutoFillService = {
    * Fill a specific exam by ID to full standard capacity
    */
   fillExam(examId: string): AutoFillResult {
-    const examsDir = getExamsDir();
-    const filePath = path.join(examsDir, `${examId}.json`);
+    const cleanId = (examId || "").trim().toLowerCase();
+    if (!cleanId || !/^[a-zA-Z0-9_-]+$/.test(cleanId)) {
+      return { success: false, examId, previousCount: 0, newCount: 0, addedQuestionsCount: 0, error: "Invalid exam ID" };
+    }
+    const examsDir = path.resolve(getExamsDir());
+    const filePath = path.resolve(examsDir, `${cleanId}.json`);
+    if (!filePath.startsWith(examsDir + path.sep)) {
+      return { success: false, examId, previousCount: 0, newCount: 0, addedQuestionsCount: 0, error: "Invalid file path" };
+    }
 
     if (!fs.existsSync(filePath)) {
       return { success: false, examId, previousCount: 0, newCount: 0, addedQuestionsCount: 0, error: "File not found" };

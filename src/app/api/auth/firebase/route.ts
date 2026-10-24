@@ -75,6 +75,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (decodedToken.email_verified !== true) {
+      return NextResponse.json(
+        { success: false, error: "Email của bạn chưa được xác thực (email_verified: false). Vui lòng xác thực email trước khi đăng nhập." },
+        { status: 403 }
+      );
+    }
+
     const normalizedEmail = email.trim().toLowerCase();
     const name = decodedToken.name || email.split("@")[0] || "Thí sinh";
     const picture = decodedToken.picture;

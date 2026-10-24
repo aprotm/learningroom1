@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 import { importAiBatch } from "@/lib/studioService";
+import { getCurrentSession } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     const body = await request.json();
     const rawJson = body.raw_json || body.rawJson;
 

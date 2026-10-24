@@ -28,16 +28,20 @@ import {
 import { InteractiveHeroTeaser } from "@/components/home/InteractiveHeroTeaser";
 import { HsaSectionExamHub } from "@/components/exam/HsaSectionExamHub";
 
+import { UserSession } from "@/types/user";
+
 interface PrecisionExamViewProps {
   initialExams: ExamSummary[];
   showHeader?: boolean;
   showFooter?: boolean;
+  session?: UserSession | null;
 }
 
 export function PrecisionExamView({ 
   initialExams = [],
   showHeader = false,
-  showFooter = false
+  showFooter = false,
+  session = null,
 }: PrecisionExamViewProps) {
   const router = useRouter();
   const [loadingMode, setLoadingMode] = useState<string | null>(null);
@@ -150,7 +154,40 @@ export function PrecisionExamView({
       )}
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-16 sm:space-y-24">
-        
+        {session && (
+          <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border border-blue-500/30 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                  Không gian học tập thí sinh
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                Chào mừng trở lại, {session.fullName || session.username}!
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+                Bảng điều khiển cá nhân hóa đã sẵn sàng với chẩn đoán điểm số, sổ tay câu sai và bài luyện tập mục tiêu.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Link
+                href="/dashboard"
+                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Bàn làm việc thí sinh</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/mistakes"
+                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/15 transition-all cursor-pointer"
+              >
+                Sổ tay câu sai
+              </Link>
+            </div>
+          </div>
+        )}
+
         {/* ======================================================================= */}
         {/* 🔹 KHỐI 1: HERO — ĐỊNH VỊ GIÁ TRỊ & QUESTION AUTOPSY INTERACTIVE       */}
         {/* ======================================================================= */}

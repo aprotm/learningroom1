@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 import { getStudioQuestions, updateStudioQuestion } from "@/lib/studioService";
+import { getCurrentSession } from "@/lib/auth";
 
 export async function GET(request: Request) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     const { searchParams } = new URL(request.url);
     const book = searchParams.get("book") || undefined;
     const subject = searchParams.get("subject") || undefined;
@@ -36,6 +42,11 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     const body = await request.json();
     const { id, ...patch } = body;
 

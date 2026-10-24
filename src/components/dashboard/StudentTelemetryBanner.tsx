@@ -31,10 +31,13 @@ export function StudentTelemetryBanner({
   onOpenAvatarModal,
 }: StudentTelemetryBannerProps) {
   const candidateId = `HSA-${session.userId ? session.userId.slice(-6).toUpperCase() : "849102"}`;
-  const gapToTarget = (targetScore - dynamicScore).toFixed(1);
+  const gapValue = targetScore - dynamicScore;
+  const isTargetAchieved = gapValue <= 0;
+  const gapFormatted = Math.abs(gapValue).toFixed(1);
   const progressPercent = Math.min(100, Math.round((dynamicScore / targetScore) * 100));
   const ciLow = (dynamicScore - 2.5).toFixed(1);
   const ciHigh = (dynamicScore + 2.5).toFixed(1);
+  const theta = ((dynamicScore - 75) / 25).toFixed(2);
 
   const handleExportReport = () => {
     window.print();
@@ -80,9 +83,9 @@ export function StudentTelemetryBanner({
               <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold border border-slate-200/60">
                 {candidateId}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200/60">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                Chuỗi 7 ngày liên tục
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold border border-blue-200/60">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+                {totalExamsTaken > 0 ? `${totalExamsTaken} bài thi đã làm` : "Thí sinh mới"}
               </span>
             </div>
 
@@ -144,8 +147,8 @@ export function StudentTelemetryBanner({
             </span>
             <span className="text-xs sm:text-sm text-slate-400 font-medium">/ 150</span>
           </div>
-          <span className="text-xs text-emerald-600 font-bold mt-1 flex items-center gap-1">
-            <TrendingUp className="w-3.5 h-3.5" /> +5.5 so với tuần trước
+          <span className="text-xs text-blue-600 font-semibold mt-1 flex items-center gap-1">
+            <Target className="w-3.5 h-3.5" /> Dựa trên {totalExamsTaken} bài thi đã làm
           </span>
         </div>
 
@@ -160,7 +163,7 @@ export function StudentTelemetryBanner({
             </span>
           </div>
           <span className="text-xs text-slate-500 mt-1 font-medium">
-            Mô hình IRT (Theta: +1.42)
+            Mô hình IRT (Theta: {Number(theta) >= 0 ? `+${theta}` : theta})
           </span>
         </div>
 
@@ -170,10 +173,12 @@ export function StudentTelemetryBanner({
             Cách Ngưỡng Mục Tiêu
           </span>
           <div className="flex items-baseline gap-1.5 mt-1">
-            <span className="text-xl sm:text-2xl font-black text-blue-600 tracking-tight">
-              -{gapToTarget}
+            <span className={`text-xl sm:text-2xl font-black tracking-tight ${isTargetAchieved ? "text-emerald-600" : "text-blue-600"}`}>
+              {isTargetAchieved ? `+${gapFormatted}` : `-${gapFormatted}`}
             </span>
-            <span className="text-xs text-slate-500 font-medium">đến mốc {targetScore}.0</span>
+            <span className="text-xs text-slate-500 font-medium">
+              {isTargetAchieved ? `vượt mốc ${targetScore}.0` : `đến mốc ${targetScore}.0`}
+            </span>
           </div>
           <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mt-2">
             <div 

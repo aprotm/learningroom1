@@ -33,7 +33,11 @@ interface ExamsPageProps {
 
 export default async function ExamsPage({ searchParams }: ExamsPageProps) {
   const { category, search } = await searchParams;
-  const allExams = await getAllExams();
+  const allExamsRaw = await getAllExams();
+  // Exclude ephemeral student-generated exam sessions from official catalog
+  const allExams = allExamsRaw.filter(
+    (e) => !e.id.match(/-(?:en|soc|sci|sprint|random)-\d{4}$/) && !e.id.startsWith("drill_")
+  );
 
   const currentCategory = category as ExamCategory | undefined;
   const searchQuery = search?.toLowerCase().trim() || "";

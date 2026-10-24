@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   try {
     const ip = req.headers.get("x-forwarded-for") || "local";
     const session = await getCurrentSession();
-    const rateKey = session ? `exam_gen:${session.id}` : `exam_gen:ip_${ip}`;
+    const rateKey = session ? `exam_gen:${session.userId || (session as any).id}` : `exam_gen:ip_${ip}`;
 
     // Rate limit: max 8 exams per 5 minutes per user/IP to prevent disk/resource DoS
     const rate = db.rateLimit.consume(rateKey, 8, 5 * 60 * 1000);

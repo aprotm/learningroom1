@@ -104,12 +104,16 @@ export async function uploadToStorage({
   }
 
   // 2. Local Fallback (Development & Offline Testing)
-  const uploadsDir = path.join(process.cwd(), "public", "uploads");
+  const uploadsDir = path.resolve(process.cwd(), "public", "uploads");
+  const targetPath = path.resolve(uploadsDir, cleanKey);
+  if (!targetPath.startsWith(uploadsDir + path.sep) && targetPath !== uploadsDir) {
+    throw new Error("Invalid storage key: path traversal detected");
+  }
+
   if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true });
   }
 
-  const targetPath = path.join(uploadsDir, cleanKey);
   const targetDir = path.dirname(targetPath);
   if (!fs.existsSync(targetDir)) {
     fs.mkdirSync(targetDir, { recursive: true });
@@ -149,7 +153,12 @@ export async function deleteFromStorage(key: string): Promise<boolean> {
   }
 
   // Local fallback delete
-  const targetPath = path.join(process.cwd(), "public", "uploads", cleanKey);
+  const uploadsDir = path.resolve(process.cwd(), "public", "uploads");
+  const targetPath = path.resolve(uploadsDir, cleanKey);
+  if (!targetPath.startsWith(uploadsDir + path.sep) && targetPath !== uploadsDir) {
+    return false;
+  }
+
   if (fs.existsSync(targetPath)) {
     try {
       fs.unlinkSync(targetPath);

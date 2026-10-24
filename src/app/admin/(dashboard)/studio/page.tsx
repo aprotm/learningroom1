@@ -32,7 +32,26 @@ import {
   AlertTriangle,
   Eye
 } from "lucide-react";
-import { StudioQuestion, StudioSummary, StudioBatchItem } from "@/lib/studioService";
+import type { StudioQuestion, StudioSummary, StudioBatchItem } from "@/lib/studioService";
+
+function getOptionDisplay(opt: any, optIdx: number): { label: string; text: string } {
+  if (!opt) return { label: String.fromCharCode(65 + optIdx), text: "" };
+  if (typeof opt === "string") {
+    const trimmed = opt.trim();
+    const match = trimmed.match(/^([A-D])[\.\:\)]\s*([\s\S]*)$/i);
+    if (match) {
+      return { label: match[1].toUpperCase(), text: match[2] };
+    }
+    return { label: String.fromCharCode(65 + optIdx), text: trimmed };
+  }
+  if (typeof opt === "object") {
+    const rawLabel = opt.label || opt.key || String.fromCharCode(65 + optIdx);
+    const label = String(rawLabel).replace(/[\.\:\)]/g, "").trim().toUpperCase();
+    const text = String(opt.text || opt.content || opt.value || "");
+    return { label, text };
+  }
+  return { label: String.fromCharCode(65 + optIdx), text: String(opt) };
+}
 
 export default function AdminStudioPage() {
   // Navigation & Filter State
@@ -1011,7 +1030,7 @@ export default function AdminStudioPage() {
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => {
-                            const prompt = `Bạn là Chuyên gia Đề thi HSA.\nHãy giải câu hỏi ${q.id} sau:\nĐề bài: ${q.question}\n${q.options && q.options.length ? `Phương án:\n${q.options.join('\n')}` : ''}\n\nTrả về duy nhất 1 JSON:\n[\n  {\n    "id": "${q.id}",\n    "answer": "...",\n    "solution": "**Phương pháp:**\\n...\\n\\n**Lời giải chi tiết:**\\n...\\n\\n**Kết luận:**\\nChọn..."\n  }\n]`;
+                            const prompt = `Bạn là Chuyên gia Đề thi HSA.\nHãy giải câu hỏi ${q.id} sau:\nĐề bài: ${q.question}\n${q.options && q.options.length ? `Phương án:\n${q.options.map((o: any, idx: number) => { const { label, text } = getOptionDisplay(o, idx); return `${label}. ${text}`; }).join('\n')}` : ''}\n\nTrả về duy nhất 1 JSON:\n[\n  {\n    "id": "${q.id}",\n    "answer": "...",\n    "solution": "**Phương pháp:**\\n...\\n\\n**Lời giải chi tiết:**\\n...\\n\\n**Kết luận:**\\nChọn..."\n  }\n]`;
                             copyPromptToClipboard(prompt, `Câu hỏi ${q.id}`, q.id);
                           }}
                           className="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-colors flex items-center gap-1 cursor-pointer"
@@ -1098,21 +1117,22 @@ export default function AdminStudioPage() {
                       <div className="space-y-1.5">
                         <div className="font-semibold text-[11px] text-slate-400 uppercase tracking-wider">Phương án lựa chọn</div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                          {q.options.map((opt, optIdx) => (
-                            <div
-                              key={optIdx}
-                              className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200/70 text-slate-800 flex items-start gap-2"
-                            >
-                              <span className="font-bold text-slate-500 uppercase shrink-0">
-                                {opt.trim().startsWith("A.") || opt.trim().startsWith("B.") || opt.trim().startsWith("C.") || opt.trim().startsWith("D.")
-                                  ? ""
-                                  : `${String.fromCharCode(65 + optIdx)}.`}
-                              </span>
-                              <div className="leading-relaxed">
-                                <MathText text={opt} />
+                          {q.options.map((opt: any, optIdx: number) => {
+                            const { label, text } = getOptionDisplay(opt, optIdx);
+                            return (
+                              <div
+                                key={optIdx}
+                                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200/70 text-slate-800 flex items-start gap-2"
+                              >
+                                <span className="font-bold text-slate-500 uppercase shrink-0">
+                                  {label}.
+                                </span>
+                                <div className="leading-relaxed">
+                                  <MathText text={text} />
+                                </div>
                               </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
                     )}

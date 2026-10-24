@@ -1,12 +1,18 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { getCurrentSession } from "@/lib/auth";
 
 const LESSONS_DIR = path.join(process.cwd(), "src", "data", "lessons", "emp_chuyen_de");
 const TOC_FILE = path.join(LESSONS_DIR, "toc_cache.json");
 
 export async function GET(request: Request) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     const { searchParams } = new URL(request.url);
     const chapter = searchParams.get("chapter");
 

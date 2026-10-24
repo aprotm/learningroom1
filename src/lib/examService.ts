@@ -175,7 +175,10 @@ export async function getAllExams(): Promise<ExamSummary[]> {
  * Get an exam by its unique ID with multi-tier fallback (Memory -> Firestore -> Disk -> /tmp -> On-the-fly generation)
  */
 export async function getExamById(id: string): Promise<Exam | null> {
-  const sanitizedId = id.trim().toLowerCase();
+  const sanitizedId = (id || "").trim().toLowerCase();
+  if (!sanitizedId || !/^[a-zA-Z0-9_-]+$/.test(sanitizedId)) {
+    return null;
+  }
   await ensureTursoOverrides();
 
   // 1. Check Global Memory Cache
@@ -200,11 +203,14 @@ export async function getExamById(id: string): Promise<Exam | null> {
 
   // 2. Check Static Exam Files in src/data/exams (Fast local disk)
   try {
-    const filePath = path.join(EXAMS_DIR, `${sanitizedId}.json`);
-    const fileContent = await fs.readFile(filePath, "utf-8");
-    const exam: Exam = JSON.parse(fileContent);
-    setCache(exam);
-    return exam;
+    const examsResolved = path.resolve(EXAMS_DIR);
+    const filePath = path.resolve(examsResolved, `${sanitizedId}.json`);
+    if (filePath.startsWith(examsResolved + path.sep)) {
+      const fileContent = await fs.readFile(filePath, "utf-8");
+      const exam: Exam = JSON.parse(fileContent);
+      setCache(exam);
+      return exam;
+    }
   } catch {
     // Not found in static files, fallback to remote
   }
@@ -398,7 +404,10 @@ export async function saveExam(exam: Exam): Promise<boolean> {
 }
 
 export async function deleteExam(id: string): Promise<boolean> {
-  const sanitizedId = id.trim().toLowerCase();
+  const sanitizedId = (id || "").trim().toLowerCase();
+  if (!sanitizedId || !/^[a-zA-Z0-9_-]+$/.test(sanitizedId)) {
+    return false;
+  }
   globalCache.set(sanitizedId, { __deleted: true } as any);
   globalCache.set(id, { __deleted: true } as any);
   invalidateExamCache();
@@ -413,25 +422,32 @@ export async function deleteExam(id: string): Promise<boolean> {
 
   if (firestore) {
     try {
-      await firestore.collection("exams").doc(id).delete();
+      await firestore.collection("exams").doc(sanitizedId).delete();
     } catch (err) {
       console.error("Firestore deleteExam error:", err);
     }
   }
 
   try {
-    const filePath = path.join(EXAMS_DIR, `${id}.json`);
-    await fs.unlink(filePath);
-    return true;
+    const examsResolved = path.resolve(EXAMS_DIR);
+    const filePath = path.resolve(examsResolved, `${sanitizedId}.json`);
+    if (filePath.startsWith(examsResolved + path.sep)) {
+      await fs.unlink(filePath);
+      return true;
+    }
   } catch {
     try {
-      const tmpPath = path.join(TMP_EXAMS_DIR, `${id}.json`);
-      await fs.unlink(tmpPath);
-      return true;
+      const tmpResolved = path.resolve(TMP_EXAMS_DIR);
+      const tmpPath = path.resolve(tmpResolved, `${sanitizedId}.json`);
+      if (tmpPath.startsWith(tmpResolved + path.sep)) {
+        await fs.unlink(tmpPath);
+        return true;
+      }
     } catch {
       return true;
     }
   }
+  return false;
 }
 
 /**

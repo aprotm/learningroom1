@@ -29,9 +29,14 @@ export function ScoreTuningConsole({ dynamicScore }: ScoreTuningConsoleProps) {
     };
   }, [sliderMath, sliderLit, sliderSci, baseNV1Prob]);
 
-  const hustGap = (dynamicScore - 104.5).toFixed(1);
-  const uetGap = (dynamicScore - 94.0).toFixed(1);
-  const neuGap = (dynamicScore - 92.5).toFixed(1);
+  const hustGapVal = dynamicScore - 104.5;
+  const uetGapVal = dynamicScore - 94.0;
+  const neuGapVal = dynamicScore - 92.5;
+
+  const formatDelta = (val: number) => {
+    const formatted = val.toFixed(1);
+    return val > 0 ? `+${formatted}` : formatted;
+  };
 
   return (
     <section className="w-full flex flex-col gap-5">
@@ -59,8 +64,12 @@ export function ScoreTuningConsole({ dynamicScore }: ScoreTuningConsoleProps) {
               <span className="font-mono text-[11px] text-blue-600 font-bold uppercase tracking-wider">
                 Nguyện Vọng 1
               </span>
-              <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-amber-50 text-amber-800 border border-amber-200/60 font-semibold">
-                Cần bù điểm
+              <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold ${
+                hustGapVal >= 0 
+                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200/60" 
+                  : "bg-amber-50 text-amber-800 border border-amber-200/60"
+              }`}>
+                {hustGapVal >= 0 ? "Vùng an toàn" : "Cần bù điểm"}
               </span>
             </div>
             <h3 className="text-base font-extrabold text-slate-900 mt-2 leading-snug">
@@ -79,7 +88,9 @@ export function ScoreTuningConsole({ dynamicScore }: ScoreTuningConsoleProps) {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-500">Biên độ chênh lệch:</span>
-                <span className="font-mono text-rose-600 font-bold">{hustGap} đ</span>
+                <span className={`font-mono font-bold ${hustGapVal >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
+                  {formatDelta(hustGapVal)} đ
+                </span>
               </div>
             </div>
           </div>
@@ -108,8 +119,12 @@ export function ScoreTuningConsole({ dynamicScore }: ScoreTuningConsoleProps) {
               <span className="font-mono text-[11px] text-emerald-600 font-bold uppercase tracking-wider">
                 Nguyện Vọng 2
               </span>
-              <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-semibold">
-                Vùng an toàn (+2.5đ)
+              <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold ${
+                uetGapVal >= 0 
+                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200/60" 
+                  : "bg-amber-50 text-amber-800 border border-amber-200/60"
+              }`}>
+                {uetGapVal >= 0 ? `Vùng an toàn (${formatDelta(uetGapVal)}đ)` : "Cần bù điểm"}
               </span>
             </div>
             <h3 className="text-base font-extrabold text-slate-900 mt-2 leading-snug">
@@ -128,7 +143,9 @@ export function ScoreTuningConsole({ dynamicScore }: ScoreTuningConsoleProps) {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-500">Biên độ chênh lệch:</span>
-                <span className="font-mono text-emerald-600 font-bold">+{uetGap} đ</span>
+                <span className={`font-mono font-bold ${uetGapVal >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
+                  {formatDelta(uetGapVal)} đ
+                </span>
               </div>
             </div>
           </div>
@@ -154,8 +171,12 @@ export function ScoreTuningConsole({ dynamicScore }: ScoreTuningConsoleProps) {
               <span className="font-mono text-[11px] text-purple-600 font-bold uppercase tracking-wider">
                 Nguyện Vọng 3
               </span>
-              <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-purple-50 text-purple-800 border border-purple-200/60 font-semibold">
-                Dự phòng an toàn (+4.0đ)
+              <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold ${
+                neuGapVal >= 0 
+                  ? "bg-purple-50 text-purple-800 border border-purple-200/60" 
+                  : "bg-amber-50 text-amber-800 border border-amber-200/60"
+              }`}>
+                {neuGapVal >= 0 ? `Dự phòng an toàn (${formatDelta(neuGapVal)}đ)` : "Cần bù điểm"}
               </span>
             </div>
             <h3 className="text-base font-extrabold text-slate-900 mt-2 leading-snug">
@@ -174,7 +195,9 @@ export function ScoreTuningConsole({ dynamicScore }: ScoreTuningConsoleProps) {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-500">Biên độ chênh lệch:</span>
-                <span className="font-mono text-emerald-600 font-bold">+{neuGap} đ</span>
+                <span className={`font-mono font-bold ${neuGapVal >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
+                  {formatDelta(neuGapVal)} đ
+                </span>
               </div>
             </div>
           </div>

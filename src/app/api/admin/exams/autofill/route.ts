@@ -11,7 +11,9 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     const session = await getCurrentSession();
-    // Allow admin or fallback for dev
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
     const reports = examAutoFillService.scanIncompleteExams();
     return NextResponse.json({
       success: true,
@@ -31,6 +33,9 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
     const body = await req.json().catch(() => ({}));
 
     if (body.all) {

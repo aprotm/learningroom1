@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 import { getStudioBatches } from "@/lib/studioService";
+import { getCurrentSession } from "@/lib/auth";
 
 export async function GET(request: Request) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     const { searchParams } = new URL(request.url);
     const subject = searchParams.get("subject") || "all";
 

@@ -774,13 +774,18 @@ export async function getStudioBatches(subject: string = "all"): Promise<{
   try {
     const client = getTursoClient();
     if (client && isTursoActive()) {
-      const cond = subject && subject !== "all" ? `WHERE subject = '${subject}'` : "";
-      const res = await client.execute(`
+      const hasSubject = Boolean(subject && subject !== "all");
+      const cond = hasSubject ? `WHERE subject = ?` : "";
+      const args = hasSubject ? [subject] : [];
+      const res = await client.execute({
+        sql: `
         SELECT id, num_id, subject, book, status, type, question, options, passage, answer, solution, images, existing_answer_hint, is_flagged
         FROM studio_questions
         ${cond}
         ORDER BY subject ASC, num_id ASC
-      `);
+      `,
+        args,
+      });
       rows = res.rows as any[];
     }
   } catch (tursoErr) {

@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { getCurrentSession } from "@/lib/auth";
 
 const LESSONS_DIR = path.join(process.cwd(), "src", "data", "lessons");
 
 export async function GET() {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     if (!fs.existsSync(LESSONS_DIR)) {
       return NextResponse.json({ lessons: [] });
     }

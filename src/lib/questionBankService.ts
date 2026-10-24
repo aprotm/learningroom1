@@ -238,6 +238,7 @@ export const questionBank = {
     minQualityScore?: number;
     limit?: number;
     offset?: number;
+    includeExplanationInSearch?: boolean;
   }): Promise<{ questions: BankQuestion[]; total: number }> {
     await initQuestionBank();
     let list = Array.from(questionsCache.values());
@@ -286,11 +287,12 @@ export const questionBank = {
 
     if (filters?.search) {
       const qStr = filters.search.toLowerCase().trim();
+      const includeExpl = filters?.includeExplanationInSearch ?? true;
       list = list.filter(
         (q) =>
           q.id.toLowerCase().includes(qStr) ||
           q.text.toLowerCase().includes(qStr) ||
-          (q.explanation && q.explanation.toLowerCase().includes(qStr)) ||
+          (includeExpl && q.explanation && q.explanation.toLowerCase().includes(qStr)) ||
           (q.subject && q.subject.toLowerCase().includes(qStr)) ||
           (q.sharedPassage && q.sharedPassage.toLowerCase().includes(qStr)) ||
           (q.groupId && q.groupId.toLowerCase().includes(qStr)) ||

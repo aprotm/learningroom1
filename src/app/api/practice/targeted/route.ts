@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
   try {
     const ip = req.headers.get("x-forwarded-for") || "local";
     const session = await getCurrentSession();
-    const rateKey = session ? `drill_gen:${session.id}` : `drill_gen:ip_${ip}`;
+    const rateKey = session ? `drill_gen:${session.userId || (session as any).id}` : `drill_gen:ip_${ip}`;
 
     // Rate limit: max 12 drills per 5 minutes to prevent DoS
     const rate = db.rateLimit.consume(rateKey, 12, 5 * 60 * 1000);

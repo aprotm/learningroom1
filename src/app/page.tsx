@@ -2,14 +2,18 @@ import { getAllExams } from "@/lib/examService";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PrecisionExamView } from "@/app/draft-precision/PrecisionExamView";
+import { getCurrentSession } from "@/lib/auth";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
+  const session = await getCurrentSession();
   let publishedExams: any[] = [];
   try {
     const exams = await getAllExams();
-    publishedExams = exams.filter((e) => e.isPublished);
+    publishedExams = exams.filter(
+      (e) => e.isPublished && !e.id.match(/-(?:en|soc|sci|sprint|random)-\d{4}$/) && !e.id.startsWith("drill_")
+    );
   } catch (err) {
     console.error("Failed to load exams on HomePage:", err);
     publishedExams = [];
@@ -26,6 +30,7 @@ export default async function HomePage() {
           initialExams={publishedExams} 
           showHeader={false} 
           showFooter={false} 
+          session={session}
         />
       </div>
 

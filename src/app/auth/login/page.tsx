@@ -164,6 +164,8 @@ function LoginForm() {
           href="/auth/register"
           className="font-bold text-[#005fff] hover:text-[#0047cc] hover:underline"
         >
+          Đăng ký ngay
+        </Link>
       </div>
     </div>
   );

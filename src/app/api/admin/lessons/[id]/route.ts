@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { getCurrentSession } from "@/lib/auth";
 
 const LESSONS_DIR = path.join(process.cwd(), "src", "data", "lessons");
 const BACKUP_DIR = path.join(process.cwd(), "src", "data", "lessons", ".backups");
@@ -11,7 +12,16 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     const { id } = await params;
+    if (!id || !/^[a-zA-Z0-9_-]+$/.test(id)) {
+      return NextResponse.json({ error: "Invalid lesson ID format" }, { status: 400 });
+    }
+
     const filePath = path.join(LESSONS_DIR, `${id}.lesson.md`);
 
     if (!fs.existsSync(filePath)) {
@@ -39,7 +49,16 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     const { id } = await params;
+    if (!id || !/^[a-zA-Z0-9_-]+$/.test(id)) {
+      return NextResponse.json({ error: "Invalid lesson ID format" }, { status: 400 });
+    }
+
     const filePath = path.join(LESSONS_DIR, `${id}.lesson.md`);
     const body = await request.json();
     const { content } = body;
@@ -92,7 +111,16 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    }
+
     const { id } = await params;
+    if (!id || !/^[a-zA-Z0-9_-]+$/.test(id)) {
+      return NextResponse.json({ error: "Invalid lesson ID format" }, { status: 400 });
+    }
+
     const filePath = path.join(LESSONS_DIR, `${id}.lesson.md`);
 
     if (fs.existsSync(filePath)) {
