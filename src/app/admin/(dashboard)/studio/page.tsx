@@ -645,7 +645,7 @@ export default function AdminStudioPage() {
                 </span>
               </div>
               <p className="text-xs text-slate-500">
-                Quản lý, duyệt ngân hàng câu hỏi, nạp AI và bọc KaTeX chuẩn sư phạm trực tiếp trên Cloud Turso & R2
+                Quản lý, duyệt ngân hàng câu hỏi và thẩm định kết quả AI
               </p>
             </div>
           </div>
@@ -934,8 +934,14 @@ export default function AdminStudioPage() {
             {/* Action Bar */}
             <div className="bg-white border border-slate-200/80 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs">
               <div className="text-slate-600">
-                Hiển thị <strong className="text-slate-900 font-bold">{questions.length}</strong> / {totalQuestions} câu hỏi
-                {activeStatus !== "all" && <span className="text-blue-600 ml-1">({activeStatus})</span>}
+                {loading ? (
+                  <span className="text-slate-400 font-medium">Loading...</span>
+                ) : (
+                  <>
+                    Hiển thị <strong className="text-slate-900 font-bold">{questions.length}</strong> / {totalQuestions} câu hỏi
+                    {activeStatus !== "all" && <span className="text-blue-600 ml-1">({activeStatus})</span>}
+                  </>
+                )}
               </div>
               
               <div className="flex items-center gap-2">
@@ -961,8 +967,8 @@ export default function AdminStudioPage() {
 
             {loading ? (
               <div className="bg-white border border-slate-200/80 rounded-2xl p-12 text-center text-slate-400 text-xs flex flex-col items-center justify-center gap-2">
-                <RefreshCw className="w-6 h-6 animate-spin text-blue-600" />
-                <span>Đang tải câu hỏi từ Cloud Turso...</span>
+                <RefreshCw className="w-5 h-5 animate-spin text-slate-400" />
+                <span className="font-medium tracking-wide">Loading...</span>
               </div>
             ) : questions.length === 0 ? (
               <div className="bg-white border border-slate-200/80 rounded-2xl p-12 text-center text-slate-500 text-xs">
@@ -1401,7 +1407,7 @@ export default function AdminStudioPage() {
               </div>
 
               {loadingBatches ? (
-                <div className="p-8 text-center text-xs text-slate-400">Đang tạo lô câu hỏi...</div>
+                <div className="p-8 text-center text-xs text-slate-400">Loading...</div>
               ) : textBatches.length === 0 ? (
                 <div className="p-8 text-center text-xs text-emerald-700 font-semibold bg-emerald-50 rounded-xl">
                   ✓ Không còn lô thuần chữ nào cần giải cho phân môn này!
@@ -1499,7 +1505,7 @@ export default function AdminStudioPage() {
               </div>
 
               {loadingBatches ? (
-                <div className="p-8 text-center text-xs text-slate-400">Đang tải lô hình vẽ...</div>
+                <div className="p-8 text-center text-xs text-slate-400">Loading...</div>
               ) : imageBatches.length === 0 ? (
                 <div className="p-8 text-center text-xs text-emerald-700 font-semibold bg-emerald-50 rounded-xl">
                   ✓ Không còn lô hình vẽ nào cần giải!
@@ -1596,7 +1602,7 @@ export default function AdminStudioPage() {
             {loadingMaterials ? (
               <div className="p-16 text-center text-xs text-slate-400 flex flex-col items-center gap-2">
                 <RefreshCw className="w-6 h-6 animate-spin text-amber-600" />
-                <span>Đang tải nội dung chuyên đề...</span>
+                <span>Loading...</span>
               </div>
             ) : chapterContent ? (
               <div className="space-y-4">
