@@ -40,9 +40,13 @@ console.log(' PASS: Cases environment structure is correct');
 
 // 6. Test CSS file exists and has .strut matching HTML
 const fs = require('fs');
-const cssPath = fs.existsSync('node_modules/katex/dist/katex.css') 
-  ? 'node_modules/katex/dist/katex.css' 
-  : 'C:/hsa-practice-platform/node_modules/katex/dist/katex.css';
+const path = require('path');
+const candidatePaths = [
+  path.join(__dirname, '../node_modules/katex/dist/katex.css'),
+  path.join(process.cwd(), 'node_modules/katex/dist/katex.css'),
+  'E:/hsa-practice-platform/node_modules/katex/dist/katex.css'
+];
+const cssPath = candidatePaths.find(p => fs.existsSync(p)) || candidatePaths[0];
 const css = fs.readFileSync(cssPath, 'utf8');
 assert(css.includes('.strut') || css.includes('.katex-strut'), 'CSS must define .strut or .katex-strut rule');
 assert(css.includes('.vlist-t'), 'CSS must define .vlist-t rule');
