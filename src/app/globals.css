@@ -494,4 +494,40 @@
   white-space: pre-line;
 }
 
+/* ========================================================================== */
+/* Authentic Technical Graph Paper Grid (Vở Kẻ Ô Toán Học) & Neobrutalism     */
+/* ========================================================================== */
+.math-grid-paper {
+  background-color: #FAFAFA;
+  background-image: 
+    linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+    linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.shadow-brutal-sm {
+  box-shadow: 2px 2px 0px 0px #0F172A;
+}
+
+.shadow-brutal {
+  box-shadow: 4px 4px 0px 0px #0F172A;
+}
+
+.shadow-brutal-lg {
+  box-shadow: 6px 6px 0px 0px #0F172A;
+}
+
+.btn-brutal {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn-brutal:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #0F172A;
+}
+.btn-brutal:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #0F172A;
+}
+
+
 

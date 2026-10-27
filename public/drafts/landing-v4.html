@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khảo Thí HSA — Nền Tảng Luyện Thi Đánh Giá Năng Lực ĐHQGHN</title>
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            exam: {
+              teal: '#0F766E',
+              tealDark: '#0D655E',
+              tealLight: '#F0FDFA',
+              tealBorder: '#99F6E4',
+              ink: '#0F172A',
+              subtle: '#475569',
+              muted: '#64748B',
+              surface: '#FFFFFF',
+              surfaceSubtle: '#F8FAFC',
+              border: '#E2E8F0',
+              borderDark: '#CBD5E1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- KaTeX Scripts with Reliable Callback -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Subtle Technical Light Grid Pattern */
+    .light-grid-pattern {
+      background-color: #FFFFFF;
+      background-image: 
+        linear-gradient(to right, #F1F5F9 1px, transparent 1px),
+        linear-gradient(to bottom, #F1F5F9 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .katex-display {
+      margin: 0.6em 0 !important;
+      padding: 0.25rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .tab-selected {
+      background-color: #0F172A !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#0F766E] selection:text-white light-grid-pattern">
+
+  <!-- ========================================================================= -->
+  <!-- 1. HEADER (Tối Giản, Không Thừa Thãi, Thuần Việt)                        -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-4">
+      
+      <!-- Logo Đơn Giản -->
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-mono font-bold text-xs tracking-tight">
+          HSA
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-extrabold text-slate-950 text-base tracking-tight">Khảo Thí HSA</span>
+          <span class="text-xs text-slate-500 hidden sm:inline">· ĐHQGHN</span>
+        </div>
+      </a>
+
+      <!-- Menu Điều Hướng Thiết Yếu -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-700">
+        <a href="#cau-truc-de" class="hover:text-[#0F766E] transition-colors">Cấu trúc đề & Thời gian</a>
+        <a href="#luyen-3-phan" class="hover:text-[#0F766E] transition-colors">Luyện 3 phần</a>
+        <a href="#kho-de" class="hover:text-[#0F766E] transition-colors">Kho đề chuẩn hóa</a>
+        <a href="/mistakes" class="hover:text-[#0F766E] transition-colors text-slate-500">Sổ tay câu sai</a>
+      </nav>
+
+      <!-- Nút Hành Động Trực Tiếp -->
+      <div class="flex items-center gap-3">
+        <a href="/auth/login" class="text-xs font-semibold text-slate-700 hover:text-slate-950 px-2 py-1.5">
+          Đăng nhập
+        </a>
+        <a href="/exam/dinh-luong-01" class="px-3.5 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#0D655E] text-white text-xs font-bold transition-all shadow-2xs">
+          Vào phòng thi
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 2. MAIN WORKSPACE (Bố Cục Phiếu Thi Tinh Gọn & Bàn Làm Việc)              -->
+  <!-- ========================================================================= -->
+  <main class="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- KHỐI ĐẦU: PHIẾU ĐỀ THI TƯƠNG TÁC + BÀN ĐIỀU HÀNH THỜI GIAN -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- CỘT TRÁI (7 CỘT): PHIẾU ĐỀ THI CHÍNH THỨC (Không để lộ công thức trước) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-300 shadow-xs p-6 sm:p-7 space-y-5">
+        
+        <!-- Đầu Phiếu Đề Thi -->
+        <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-mono text-slate-500 font-semibold uppercase">ĐỀ THI ĐÁNH GIÁ NĂNG LỰC ĐHQGHN</div>
+            <div class="text-base font-extrabold text-slate-950 mt-0.5" id="booklet-title">
+              Mã đề: HSA-2026 · Phiếu trắc nghiệm mẫu
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="subject-badge" class="px-2.5 py-1 rounded bg-teal-50 text-[#0F766E] border border-teal-200 text-xs font-bold">
+              Phần 1: Tư duy Định lượng
+            </span>
+            <span id="qnum-badge" class="px-2 py-1 rounded bg-slate-100 text-slate-700 text-xs font-mono font-bold">
+              Câu 12 / 50
+            </span>
+          </div>
+        </div>
+
+        <!-- Thanh Chuyển Câu Môn Học (Toán / Văn / Anh) -->
+        <div class="flex items-center justify-between text-xs font-medium border-b border-slate-100 pb-3">
+          <span class="text-slate-500">Chọn câu giải thử:</span>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="switchSubject(0)" class="subj-tab px-3 py-1 rounded-md tab-selected transition-all text-xs" data-idx="0">Toán học</button>
+            <button type="button" onclick="switchSubject(1)" class="subj-tab px-3 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all text-xs" data-idx="1">Ngữ văn</button>
+            <button type="button" onclick="switchSubject(2)" class="subj-tab px-3 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all text-xs" data-idx="2">Tiếng Anh</button>
+          </div>
+        </div>
+
+        <!-- Nội Dung Đề Bài (Tự Chứa KaTeX Chuẩn, Không Hiện Trước Công Thức Lời Giải) -->
+        <div class="space-y-4">
+          <div id="booklet-prompt" class="text-sm sm:text-[14.5px] text-slate-900 leading-relaxed min-h-[64px]">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Bảng 4 Phương Án Chọn A, B, C, D -->
+          <div id="booklet-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Hộp Lời Giải Sư Phạm (Chỉ bung ra sau khi học sinh đã chọn) -->
+          <div id="booklet-solution" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs leading-relaxed">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <span id="solution-status" class="font-bold text-xs"></span>
+              <button type="button" onclick="resetCurrentSubject()" class="text-slate-500 hover:text-slate-800 underline font-medium">
+                Chọn lại đáp án
+              </button>
+            </div>
+
+            <div class="space-y-2 text-slate-700">
+              <div>
+                <strong class="text-slate-900">Mấu chốt tư duy:</strong>
+                <p id="solution-method" class="mt-0.5 text-slate-800"></p>
+              </div>
+              <div id="solution-steps" class="space-y-1.5 pt-1 border-t border-slate-200">
+                <!-- Steps rendered here -->
+              </div>
+              <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 text-amber-900">
+                <strong>Bẫy thường gặp:</strong>
+                <span id="solution-trap" class="ml-1 text-amber-800"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chân Phiếu Đề Thi -->
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+          <span id="time-budget-hint">Thời gian chuẩn cho câu này: 90 giây</span>
+          <span class="text-slate-400 font-mono">Bản quyền đề thi số hóa © 2026</span>
+        </div>
+
+      </div>
+
+      <!-- CỘT PHẢI (5 CỘT): ĐIỀU HÀNH PHÒNG THI & THƯỚC ĐO THỜI GIAN -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-300 p-6 sm:p-7 space-y-6 shadow-xs">
+        
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-slate-100 text-slate-800 text-xs font-mono font-semibold">
+            <span>CẤU TRÚC CHÍNH THỨC 150 CÂU</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-950 tracking-tight leading-snug">
+            Luyện thi chuẩn ma trận ĐHQGHN trong 195 phút.
+          </h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Hệ thống chấm điểm tự động, mô phỏng đúng quy chế đóng khóa đồng hồ độc lập giữa 3 phần thi để rèn luyện phản xạ phòng thi thực tế.
+          </p>
+        </div>
+
+        <!-- Nút Hành Động Chính -->
+        <div class="space-y-2.5">
+          <a href="/exam/dinh-luong-01" class="w-full py-3.5 px-4 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xs active:scale-[0.99]">
+            <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span>Bắt Đầu Làm Đề Toàn Phần (150 câu / 195 phút)</span>
+          </a>
+          <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+            <a href="/exam/dinh-luong-01" class="py-2.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-center transition-colors">
+              Luyện Phần 1 (75p)
+            </a>
+            <a href="/exam/dinh-tinh-01" class="py-2.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-center transition-colors">
+              Luyện Phần 2 (60p)
+            </a>
+          </div>
+        </div>
+
+        <!-- Thước Đo Thời Gian Trung Bình (Thực tế, Không Dùng Từ Ngữ Lạ) -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-700">Thời gian trung bình mỗi câu:</span>
+            <span id="slider-val" class="font-mono font-bold text-[#0F766E]">90 giây / câu</span>
+          </div>
+          <input 
+            type="range" 
+            min="45" 
+            max="150" 
+            value="90" 
+            step="5"
+            id="pace-slider"
+            oninput="handlePaceChange(this.value)"
+            class="w-full accent-[#0F766E] bg-slate-200 rounded-lg h-2 cursor-pointer"
+          >
+          <div id="pace-comment" class="text-xs text-slate-600 leading-relaxed bg-white p-2.5 rounded-lg border border-slate-200">
+            <strong>Mức chuẩn môn Toán:</strong> 90 giây/câu giúp bạn hoàn thành đúng 50 câu trong 75 phút, vừa đủ thời gian giải 15 câu điền số.
+          </div>
+        </div>
+
+        <!-- Tóm Tắt 3 Quy Chuẩn Cốt Lõi -->
+        <div class="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <span>Khóa đồng hồ độc lập: Hết giờ phần nào đóng phần đó.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+            <span>Phần 1 có 15 câu điền đáp án dạng số hoặc phân số.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
+            <span>Phần 2 gồm 5 bài đọc dài kèm đúng 5 câu hỏi con mỗi bài.</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 3. MA TRẬN CẤU TRÚC ĐỀ & ĐỊNH MỨC THỜI GIAN (Thuần Việt 100%)             -->
+    <!-- ======================================================================= -->
+    <section id="cau-truc-de" class="scroll-mt-16 space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-xs font-bold text-[#0F766E] uppercase tracking-wider">Khung Ma Trận Chính Thức</div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mt-0.5">
+            Phân Bổ Thời Gian & Cấu Trúc 3 Phần Thi
+          </h2>
+        </div>
+        <div class="text-xs font-mono text-slate-500">
+          Tổng thời gian làm bài: <strong>195 phút</strong> · Thang điểm: <strong>150</strong>
+        </div>
+      </div>
+
+      <!-- Bảng Ma Trận 3 Phần Thi -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <!-- Phần 1 -->
+        <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2 py-0.5 rounded bg-teal-50 text-[#0F766E] font-bold border border-teal-200">
+                Phần 1 (Bắt buộc)
+              </span>
+              <span class="font-mono font-bold text-slate-700">75 Phút</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-950">Toán Học & Xử Lí Số Liệu</h3>
+            
+            <div class="p-3 bg-slate-50 rounded-lg text-xs space-y-1.5 font-mono text-slate-700 border border-slate-200">
+              <div class="flex justify-between"><span>Số câu:</span><strong>50 câu</strong></div>
+              <div class="flex justify-between"><span>Định mức:</span><strong class="text-[#0F766E]">~90 giây / câu</strong></div>
+              <div class="flex justify-between"><span>Hình thức:</span><strong>35 trắc nghiệm + 15 điền số</strong></div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Bắt buộc tính toán cụ thể cho 15 câu điền số. Hết 75 phút máy chủ tự động khóa phần 1 và chuyển tiếp sang phần 2.
+            </p>
+          </div>
+
+          <a href="/exam/dinh-luong-01" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-[#0F766E] hover:text-white text-slate-800 text-xs font-bold text-center transition-colors">
+            Vào luyện đề phần 1
+          </a>
+        </div>
+
+        <!-- Phần 2 -->
+        <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold border border-amber-200">
+                Phần 2 (Bắt buộc)
+              </span>
+              <span class="font-mono font-bold text-slate-700">60 Phút</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-950">Ngôn Ngữ & Văn Học</h3>
+            
+            <div class="p-3 bg-slate-50 rounded-lg text-xs space-y-1.5 font-mono text-slate-700 border border-slate-200">
+              <div class="flex justify-between"><span>Số câu:</span><strong>50 câu</strong></div>
+              <div class="flex justify-between"><span>Định mức:</span><strong class="text-amber-800">~72 giây / câu</strong></div>
+              <div class="flex justify-between"><span>Hình thức:</span><strong>25 câu đơn + 5 bài đọc chùm</strong></div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Mỗi bài đọc dài đi kèm 5 câu hỏi con. Đòi hỏi kỹ năng đọc quét nhanh thông tin và phân tích lập luận tác giả.
+            </p>
+          </div>
+
+          <a href="/exam/dinh-tinh-01" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-amber-700 hover:text-white text-slate-800 text-xs font-bold text-center transition-colors">
+            Vào luyện đề phần 2
+          </a>
+        </div>
+
+        <!-- Phần 3 -->
+        <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold border border-indigo-200">
+                Phần 3 (Tự chọn)
+              </span>
+              <span class="font-mono font-bold text-slate-700">60 Phút</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-950">Khoa Học HOẶC Tiếng Anh</h3>
+            
+            <div class="p-3 bg-slate-50 rounded-lg text-xs space-y-1.5 font-mono text-slate-700 border border-slate-200">
+              <div class="flex justify-between"><span>Số câu:</span><strong>50 câu</strong></div>
+              <div class="flex justify-between"><span>Định mức:</span><strong class="text-indigo-800">~72 giây / câu</strong></div>
+              <div class="flex justify-between"><span>Tùy chọn:</span><strong>Chọn 3 môn KHTN hoặc Tiếng Anh</strong></div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Thí sinh chọn 3 môn Khoa học (Lí, Hóa, Sinh, Sử, Địa) hoặc toàn bộ Tiếng Anh. Hết 60 phút hệ thống tự động nộp bài và chấm điểm.
+            </p>
+          </div>
+
+          <a href="/exam/tieng-anh-01" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-indigo-700 hover:text-white text-slate-800 text-xs font-bold text-center transition-colors">
+            Vào luyện đề phần 3
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 4. KHO ĐỀ THI THỰC CHIẾN (Gọn Gàng, Dễ Tra Cứu)                         -->
+    <!-- ======================================================================= -->
+    <section id="kho-de" class="scroll-mt-16 space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-xs font-bold text-[#0F766E] uppercase tracking-wider">Thư Viện Đề Thi</div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mt-0.5">
+            Kho Đề Chuẩn Hóa
+          </h2>
+        </div>
+        
+        <!-- Ô Tìm Kiếm Nhanh -->
+        <div class="relative w-full sm:w-72">
+          <input 
+            type="text" 
+            placeholder="Tìm theo mã đề, tên chuyên đề..." 
+            oninput="handleCatalogSearch(this.value)"
+            class="w-full pl-8 pr-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-[#0F766E]"
+          >
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Danh Sách Đề Dạng Bảng Gọn -->
+      <div id="catalog-list" class="space-y-2.5">
+        
+        <div class="catalog-entry bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-slate-400 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-teal-50 text-[#0F766E] font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-teal-200">
+              P1
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-950">Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #01</span>
+                <span class="text-[11px] font-mono text-slate-400">75 phút · 50 câu</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Hàm số, tương giao cực trị qua Sơ đồ V, 15 câu điền số hình học không gian Oxyz.</p>
+            </div>
+          </div>
+          <a href="/exam/dinh-luong-01" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-[#0F766E] hover:text-white text-slate-800 text-xs font-bold transition-colors shrink-0 text-center">
+            Vào thi ngay
+          </a>
+        </div>
+
+        <div class="catalog-entry bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-slate-400 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-amber-50 text-amber-800 font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-amber-200">
+              P2
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-950">Đề Luyện Thi Chuẩn HSA: Tư Duy Định Tính #01</span>
+                <span class="text-[11px] font-mono text-slate-400">60 phút · 50 câu</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">5 chùm đọc hiểu văn bản thời sự, văn học hiện đại và 25 câu phân tích lỗi dùng từ.</p>
+            </div>
+          </div>
+          <a href="/exam/dinh-tinh-01" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-amber-700 hover:text-white text-slate-800 text-xs font-bold transition-colors shrink-0 text-center">
+            Vào thi ngay
+          </a>
+        </div>
+
+        <div class="catalog-entry bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-slate-400 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-800 font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-indigo-200">
+              P3
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-950">Đề Luyện Thi Chuẩn HSA: Tiếng Anh Khảo Thí #01</span>
+                <span class="text-[11px] font-mono text-slate-400">60 phút · 50 câu</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">30 câu trắc nghiệm ngữ pháp từ vựng, 3 chùm đọc hiểu khoa học tự nhiên và 5 câu tình huống.</p>
+            </div>
+          </div>
+          <a href="/exam/tieng-anh-01" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-indigo-700 hover:text-white text-slate-800 text-xs font-bold transition-colors shrink-0 text-center">
+            Vào thi ngay
+          </a>
+        </div>
+
+        <div class="catalog-entry bg-white rounded-xl border-2 border-slate-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-slate-900 text-white font-mono font-black text-xs flex items-center justify-center shrink-0">
+              FULL
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-950">Đề Khảo Thí Toàn Diện HSA 2026 (Đề Số 01)</span>
+                <span class="text-[11px] font-mono font-bold text-[#0F766E]">195 phút · 150 câu</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Trọn vẹn 3 phần thi với cơ chế khóa đồng hồ tự động theo chuẩn của Trung tâm Khảo thí ĐHQGHN.</p>
+            </div>
+          </div>
+          <a href="/exam/hsa-full-01" class="px-4 py-2 rounded-lg bg-[#0F766E] hover:bg-[#0D655E] text-white text-xs font-bold transition-colors shrink-0 text-center">
+            Thi toàn phần 150 câu
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 5. FOOTER (Chuẩn Mực, Không Phô Trương)                                   -->
+  <!-- ========================================================================= -->
+  <footer class="bg-white border-t border-slate-200 py-8 text-xs text-slate-500 mt-16">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800">Khảo Thí HSA</span>
+        <span>·</span>
+        <span>Hệ thống luyện thi độc lập bám sát ma trận ĐGNL Đại học Quốc gia Hà Nội</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <a href="#cau-truc-de" class="hover:text-slate-700">Cấu trúc đề</a>
+        <a href="#kho-de" class="hover:text-slate-700">Kho đề</a>
+        <a href="/mistakes" class="hover:text-slate-700">Sổ câu sai</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 6. JAVASCRIPT (Khắc phục 100% Lỗi Render & Chuyển Môn Không Dính Công Thức)-->
+  <!-- ========================================================================= -->
+  <script>
+    // Dữ liệu 3 câu hỏi cho 3 môn (Toán, Văn, Anh)
+    const SUBJECT_DATA = [
+      {
+        subjectName: "Phần 1: Tư duy Định lượng",
+        qNum: "Câu 12 / 50",
+        timeHint: "Thời gian chuẩn cho câu này: 90 giây",
+        prompt: "Một xưởng sản xuất cần chế tạo thùng chứa nhiên liệu hình hộp chữ nhật không nắp có thể tích $V = 4\\,\\text{m}^3$. Đáy là hình chữ nhật có chiều dài gấp đôi chiều rộng. Giá vật liệu làm đáy và các mặt bên là như nhau. Để diện tích toàn phần của thùng nhỏ nhất thì diện tích đó gần nhất với giá trị nào sau đây?",
+        options: [
+          { id: "A", text: "(A) 11,2 m²" },
+          { id: "B", text: "(B) 13,8 m²" },
+          { id: "C", text: "(C) 12,6 m²" },
+          { id: "D", text: "(D) 15,4 m²" }
+        ],
+        correctId: "B",
+        method: "Gọi chiều rộng đáy là $x > 0$, chiều dài là $2x$. Rút chiều cao $h$ từ thể tích $V = 2x^2 h = 4 \\implies h = \\dfrac{2}{x^2}$. Lập hàm diện tích toàn phần rồi tìm cực tiểu bằng đạo hàm.",
+        steps: [
+          "Diện tích gồm 1 đáy và 4 mặt bên: $S(x) = 2x^2 + 2xh + 2(2x)h = 2x^2 + \\dfrac{12}{x}$.",
+          "Đạo hàm: $S'(x) = 4x - \\dfrac{12}{x^2} = 0 \\implies x^3 = 3 \\implies x = \\sqrt[3]{3} \\approx 1,442\\,\\text{m}$.",
+          "Diện tích nhỏ nhất: $S_{\\min} = 2(3)^{2/3} + \\dfrac{12}{\\sqrt[3]{3}} = 6\\sqrt[3]{9} \\approx 13,82\\,\\text{m}^2$."
+        ],
+        trap: "Thùng không nắp chỉ tính 1 đáy ($2x^2$). Nhầm công thức có 2 đáy ($4x^2$) sẽ dẫn đến kết quả sai."
+      },
+      {
+        subjectName: "Phần 2: Tư duy Định tính",
+        qNum: "Câu 05 / 50",
+        timeHint: "Thời gian chuẩn cho câu này: 72 giây",
+        prompt: "Đọc đoạn trích sau và xác định phương thức biểu đạt chính:<br><br><em>\"Trí tuệ nhân tạo đang tái định hình cách thức con người làm việc và tiếp cận tri thức. Tuy nhiên, máy móc không thể thay thế được sự thấu cảm, tư duy phê phán và trách nhiệm đạo đức vốn là đặc quyền của con người.\"</em>",
+        options: [
+          { id: "A", text: "(A) Thuyết minh" },
+          { id: "B", text: "(B) Nghị luận" },
+          { id: "C", text: "(C) Biểu cảm" },
+          { id: "D", text: "(D) Tự sự" }
+        ],
+        correctId: "B",
+        method: "Xem xét mục đích của phát ngôn: Tác giả nêu luận điểm và lập luận tranh biện ('Tuy nhiên... không thể thay thế') để thuyết phục người đọc.",
+        steps: [
+          "Mục đích: Không chỉ cung cấp tri thức thuần túy mà bày tỏ quan điểm đối thoại về vai trò của con người trước AI.",
+          "Đặc trưng: Có luận điểm, có lý lẽ đối sánh $\\implies$ Phương thức chính là Nghị luận."
+        ],
+        trap: "Thấy xuất hiện khái niệm công nghệ thì vội vàng chọn Thuyết minh mà bỏ qua tính tranh luận của câu văn."
+      },
+      {
+        subjectName: "Phần 3: Tiếng Anh Khảo Thí",
+        qNum: "Câu 18 / 50",
+        timeHint: "Thời gian chuẩn cho câu này: 72 giây",
+        prompt: "Read the excerpt and determine the valid inference:<br><br><em>\"Although renewable energy has seen exponential growth, fossil fuels still account for over 70% of global energy consumption due to existing infrastructure inertia.\"</em><br><br>What can be inferred from the sentence?",
+        options: [
+          { id: "A", text: "(A) Renewable energy has completely replaced traditional fuels." },
+          { id: "B", text: "(B) Transitioning away from fossil fuels faces structural obstacles." },
+          { id: "C", text: "(C) Infrastructure plays no role in global energy adoption." },
+          { id: "D", text: "(D) Governments have halted renewable energy investments." }
+        ],
+        correctId: "B",
+        method: "Nhận diện từ khóa 'infrastructure inertia' (sức ì của cơ sở hạ tầng cũ) $\\implies$ tương đương với rào cản mang tính cấu trúc (structural obstacles).",
+        steps: [
+          "Phương án A mâu thuẫn trực tiếp với 'still account for over 70%'.",
+          "Phương án C sai với thực tế văn bản; phương án D không được nhắc tới. Chọn đáp án B."
+        ],
+        trap: "Đọc lướt thấy 'exponential growth' rồi vội vàng chọn A mà bỏ quên mệnh đề chính đằng sau."
+      }
+    ];
+
+    let currentSubjIdx = 0;
+
+    function renderMathSafely(element) {
+      if (window.renderMathInElement && element) {
+        window.renderMathInElement(element, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderBooklet() {
+      const data = SUBJECT_DATA[currentSubjIdx];
+
+      // Update badges
+      document.getElementById("subject-badge").innerText = data.subjectName;
+      document.getElementById("qnum-badge").innerText = data.qNum;
+      document.getElementById("time-budget-hint").innerText = data.timeHint;
+
+      // Update Tab Visual
+      document.querySelectorAll(".subj-tab").forEach((btn, idx) => {
+        if (idx === currentSubjIdx) {
+          btn.className = "subj-tab px-3 py-1 rounded-md tab-selected transition-all text-xs";
+        } else {
+          btn.className = "subj-tab px-3 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all text-xs";
+        }
+      });
+
+      // Prompt Render
+      const promptEl = document.getElementById("booklet-prompt");
+      promptEl.innerHTML = data.prompt;
+      renderMathSafely(promptEl);
+
+      // Options Render (Sạch sẽ, không dính công thức cũ)
+      const optionsEl = document.getElementById("booklet-options");
+      let optsHtml = "";
+      data.options.forEach(opt => {
+        optsHtml += `
+          <button 
+            type="button" 
+            onclick="handleBookletChoice('${opt.id}')"
+            id="opt-${opt.id}"
+            class="opt-btn p-3 rounded-xl border border-slate-300 bg-white hover:border-[#0F766E] hover:bg-teal-50/30 text-left text-xs font-semibold text-slate-800 flex items-center justify-between transition-all"
+          >
+            <span>${opt.text}</span>
+            <span class="opt-badge text-xs"></span>
+          </button>
+        `;
+      });
+      optionsEl.innerHTML = optsHtml;
+
+      // Hide solution box on fresh switch
+      document.getElementById("booklet-solution").classList.add("hidden");
+    }
+
+    function handleBookletChoice(choiceId) {
+      const data = SUBJECT_DATA[currentSubjIdx];
+      const isCorrect = (choiceId === data.correctId);
+
+      // Disable buttons & update styles
+      data.options.forEach(opt => {
+        const btn = document.getElementById(`opt-${opt.id}`);
+        btn.disabled = true;
+        const badge = btn.querySelector('.opt-badge');
+
+        if (opt.id === data.correctId) {
+          btn.className = "opt-btn p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold text-xs flex items-center justify-between";
+          badge.innerText = "✓ Đáp án đúng";
+          badge.className = "opt-badge text-xs text-emerald-700 font-bold";
+        } else if (opt.id === choiceId && !isCorrect) {
+          btn.className = "opt-btn p-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 font-bold text-xs flex items-center justify-between";
+          badge.innerText = "✗ Bạn đã chọn";
+          badge.className = "opt-badge text-xs text-rose-600 font-bold";
+        } else {
+          btn.className = "opt-btn p-3 rounded-xl border border-slate-200 opacity-50 text-slate-400 text-xs flex items-center justify-between";
+        }
+      });
+
+      // Populate Solution
+      const statusEl = document.getElementById("solution-status");
+      if (isCorrect) {
+        statusEl.innerHTML = `<span class="text-emerald-700">✓ Chính xác! Phương án đúng là ${data.correctId}.</span>`;
+      } else {
+        statusEl.innerHTML = `<span class="text-rose-600">✗ Chưa đúng. Đáp án chuẩn là ${data.correctId}.</span>`;
+      }
+
+      const methodEl = document.getElementById("solution-method");
+      methodEl.innerHTML = data.method;
+
+      const stepsEl = document.getElementById("solution-steps");
+      let stepsHtml = "";
+      data.steps.forEach((st, i) => {
+        stepsHtml += `<div class="pl-2.5 border-l-2 border-slate-300 text-slate-700"><strong>Bước ${i + 1}:</strong> ${st}</div>`;
+      });
+      stepsEl.innerHTML = stepsHtml;
+
+      document.getElementById("solution-trap").innerText = data.trap;
+
+      // Reveal & KaTeX render solution
+      const solEl = document.getElementById("booklet-solution");
+      solEl.classList.remove("hidden");
+      renderMathSafely(solEl);
+    }
+
+    function switchSubject(idx) {
+      currentSubjIdx = idx;
+      renderBooklet();
+    }
+
+    function resetCurrentSubject() {
+      renderBooklet();
+    }
+
+    // Pacing Slider
+    function handlePaceChange(val) {
+      const v = parseInt(val, 10);
+      document.getElementById("slider-val").innerText = `${v} giây / câu`;
+      const commentEl = document.getElementById("pace-comment");
+
+      if (v < 70) {
+        commentEl.innerHTML = `<strong class="text-amber-700">Tốc độ quá nhanh (${v}s):</strong> Bạn hoàn thành 50 câu chỉ trong ${Math.round(v*50/60)} phút. Nguy cơ mắc bẫy đề thi rất cao do chưa đọc kỹ các giả thiết biên!`;
+      } else if (v <= 90) {
+        commentEl.innerHTML = `<strong class="text-[#0F766E]">Tốc độ chuẩn định mức (${v}s):</strong> Bạn hoàn thành đúng 50 câu môn Toán trong 75 phút, vừa đủ thời gian giải 15 câu điền số.`;
+      } else {
+        commentEl.innerHTML = `<strong class="text-rose-600">Nguy cơ thiếu giờ (${v}s):</strong> Với ${v}s/câu, bạn cần ${Math.round(v*50/60)} phút $\\implies$ bạn sẽ bị khóa đồng hồ khi chưa kịp làm 10–15 câu cuối!`;
+      }
+      renderMathSafely(commentEl);
+    }
+
+    // Catalog Search
+    function handleCatalogSearch(query) {
+      const q = query.toLowerCase().trim();
+      document.querySelectorAll(".catalog-entry").forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.classList.toggle("hidden", !text.includes(q));
+      });
+    }
+
+    // Ensure KaTeX is loaded and initialize
+    function initOnReady() {
+      if (window.renderMathInElement) {
+        renderBooklet();
+      } else {
+        let attempts = 0;
+        const timer = setInterval(() => {
+          attempts++;
+          if (window.renderMathInElement || attempts > 50) {
+            clearInterval(timer);
+            renderBooklet();
+          }
+        }, 50);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initOnReady);
+  </script>
+</body>
+</html>

@@ -25,7 +25,9 @@ import {
   SlidersHorizontal,
   GraduationCap
 } from "lucide-react";
-import { InteractiveHeroTeaser } from "@/components/home/InteractiveHeroTeaser";
+import { LatexEditorialHero } from "@/components/home/LatexEditorialHero";
+import { HsaExamStructureSection } from "@/components/home/HsaExamStructureSection";
+import { TargetScoreCalculator } from "@/components/home/TargetScoreCalculator";
 import { HsaSectionExamHub } from "@/components/exam/HsaSectionExamHub";
 
 import { UserSession } from "@/types/user";
@@ -189,80 +191,10 @@ export function PrecisionExamView({
         )}
 
         {/* ======================================================================= */}
-        {/* 🔹 KHỐI 1: HERO — ĐỊNH VỊ GIÁ TRỊ & QUESTION AUTOPSY INTERACTIVE       */}
+        {/* 🔹 KHỐI 1: HERO — CỬA SỔ KHẢO THÍ CHUẨN LATEX & TIKZ NEOBRUTALISM      */}
         {/* ======================================================================= */}
         <section id="hero-section" className="pt-2 sm:pt-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Cột trái: Thông điệp tinh gọn & CTA trực tiếp */}
-            <div className="lg:col-span-6 space-y-6">
-              {/* Eyebrow badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold tracking-wide">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                <span>KHẢO THÍ ĐGNL ĐHQGHN · CHUẨN MA TRẬN 2026</span>
-              </div>
-
-              {/* Headline dứt khoát */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.15]">
-                Luyện thi chuẩn hóa. <br />
-                <span className="text-blue-600">Chuẩn hóa phản xạ.</span> <br />
-                Tối ưu điểm số HSA.
-              </h1>
-
-              {/* Subtitle */}
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-                Nền tảng khảo thí chuyên sâu bám sát 150 câu theo cấu trúc chính thức của ĐHQGHN. 
-                Đột phá phương pháp với Sơ đồ V giải nhanh hàm hợp và cơ chế tự động truy vết bẫy sai ngắt quãng.
-              </p>
-
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={scrollToCatalog}
-                  className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-xs active:scale-[0.98] cursor-pointer"
-                >
-                  <span>Vào Luyện Đề Ngay</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleStartPractice("full-group-1")}
-                  className="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-2xs active:scale-[0.98] cursor-pointer"
-                >
-                  <Play className="w-4 h-4 fill-slate-700 text-slate-700" />
-                  <span>Thi Thử Đề Toàn Diện 150 Câu</span>
-                </button>
-              </div>
-
-              {/* Live Metric Pills */}
-              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-medium text-slate-500">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  {counts.quantitative || 12} Đề Tư duy Định lượng
-                </span>
-                <span className="text-slate-300">·</span>
-                <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  {counts.qualitative || 69} Đề Tư duy Định tính
-                </span>
-                <span className="text-slate-300">·</span>
-                <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-                  {counts.english || 8} Đề Tiếng Anh (Đọc hiểu)
-                </span>
-                <span className="text-slate-300">·</span>
-                <span>10.200+ Câu hỏi chuẩn hóa</span>
-              </div>
-            </div>
-
-            {/* Cột phải: Khung giải phẫu câu hỏi tương tác (Interactive Question Autopsy) */}
-            <div className="lg:col-span-6">
-              <InteractiveHeroTeaser />
-            </div>
-
-          </div>
+          <LatexEditorialHero />
         </section>
 
         {/* ======================================================================= */}
@@ -278,59 +210,10 @@ export function PrecisionExamView({
         </section>
 
         {/* ======================================================================= */}
-        {/* 🔹 KHỐI 3: PHƯƠNG PHÁP & NĂNG LỰC CỐT LÕI (CORE CAPABILITIES)            */}
+        {/* 🔹 KHỐI 3: CẤU TRÚC ĐỀ THI 195 PHÚT & BÀN TÍNH MỤC TIÊU ĐIỂM SỐ        */}
         {/* ======================================================================= */}
-        <section id="capabilities-section" className="space-y-6 pt-4 border-t border-slate-200/80">
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-              Năng Lực Độc Quyền
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              Phương Pháp Học Khác Biệt
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Feature 1 */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 hover:border-slate-300 transition-all shadow-xs">
-              <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900">
-                Sơ Đồ V & Khảo Sát Nhanh
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Rút ngắn thời gian giải hàm hợp, tương giao đồ thị và cực trị từ 5 phút xuống còn 30 giây. Bóc tách chính xác điểm tiếp xúc đáy không làm sai lệch số nghiệm.
-              </p>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 hover:border-slate-300 transition-all shadow-xs">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
-                <BookMarked className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900">
-                Sổ Sai Spaced Repetition
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Tự động lưu trữ mọi câu bạn làm sai trong quá trình thi. Phân loại theo nguyên nhân (bẫy triệt tiêu, bẫy biên, nhầm công thức) và nhắc luyện lại đúng chu kỳ.
-              </p>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 hover:border-slate-300 transition-all shadow-xs">
-              <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900">
-                Giao Diện Khảo Thí Chuẩn CBT
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Mô phỏng 1:1 phần mềm thi chính thức của Trung tâm Khảo thí ĐHQGHN: Layout chia đôi ngữ cảnh, thanh điều hướng 50 câu, tự động lưu bài làm và chấm điểm tức thì.
-              </p>
-            </div>
-          </div>
-        </section>
+        <HsaExamStructureSection />
+        <TargetScoreCalculator />
 
         {/* ======================================================================= */}
         {/* 🔹 KHỐI 4: KHO ĐỀ THI THỰC CHIẾN (LIVE EXAM CATALOG)                    */}

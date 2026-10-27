@@ -20,7 +20,7 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] flex flex-col font-sans selection:bg-[#005fff] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] math-grid-paper flex flex-col font-sans selection:bg-[#1D4ED8] selection:text-white">
       {/* Global Header Navigation with Session & User Dropdown */}
       <Header />
 

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khảo Thí HSA — Hệ Thống Luyện Thi Đánh Giá Năng Lực ĐHQGHN</title>
+  
+  <!-- Typography: Newsreader (Học thuật) + Inter (Giao diện) + JetBrains Mono (Số liệu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            vnu: {
+              paper: '#FFFFFF',
+              paperSubtle: '#F8FAFC',
+              ink: '#0F172A',
+              slate: '#334155',
+              muted: '#64748B',
+              border: '#E2E8F0',
+              borderDark: '#CBD5E1',
+              sealRed: '#991B1B',
+              sealRedLight: '#FEF2F2',
+              teal: '#0F766E',
+              tealDark: '#0D655E',
+              amber: '#B45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Subtle Technical Light Grid */
+    .light-grid-pattern {
+      background-color: #FFFFFF;
+      background-image: 
+        linear-gradient(to right, #F1F5F9 1px, transparent 1px),
+        linear-gradient(to bottom, #F1F5F9 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .katex-display {
+      margin: 0.5em 0 !important;
+      padding: 0.2rem 0;
+      overflow-x: auto;
+    }
+    /* OMR Bubble Sheet Button */
+    .omr-bubble {
+      transition: all 0.15s ease;
+    }
+    .omr-bubble.selected {
+      background-color: #0F172A !important;
+      color: #FFFFFF !important;
+      border-color: #0F172A !important;
+    }
+    .omr-bubble.correct {
+      background-color: #065F46 !important;
+      color: #FFFFFF !important;
+      border-color: #065F46 !important;
+    }
+    .omr-bubble.incorrect {
+      background-color: #991B1B !important;
+      color: #FFFFFF !important;
+      border-color: #991B1B !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#0F766E] selection:text-white light-grid-pattern">
+
+  <!-- ========================================================================= -->
+  <!-- 1. HEADER (Tối Giản, Trang Trọng, Không Thừa Thãi)                       -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-mono font-bold text-xs tracking-tight">
+          HSA
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif font-black text-slate-950 text-lg tracking-tight">Khảo Thí HSA</span>
+          <span class="text-xs text-slate-500 font-sans hidden sm:inline">· ĐHQGHN</span>
+        </div>
+      </a>
+
+      <!-- Menu Điều Hướng Thiết Yếu -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold text-slate-700">
+        <a href="#de-thi-mau" class="hover:text-[#0F766E] transition-colors">Đề thi mẫu</a>
+        <a href="#cau-truc-195p" class="hover:text-[#0F766E] transition-colors">Cấu trúc 195 phút</a>
+        <a href="#tinh-diem-muc-tieu" class="hover:text-[#0F766E] transition-colors">Mục tiêu điểm số</a>
+        <a href="#kho-de" class="hover:text-[#0F766E] transition-colors">Kho đề thi</a>
+        <a href="/mistakes" class="hover:text-[#0F766E] transition-colors text-slate-500">Sổ câu sai</a>
+      </nav>
+
+      <!-- Nút Hành Động -->
+      <div class="flex items-center gap-3">
+        <a href="/auth/login" class="text-xs font-semibold text-slate-700 hover:text-slate-950 px-2 py-1.5 hidden sm:inline-block">
+          Đăng nhập
+        </a>
+        <a href="#kho-de" class="px-3.5 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#0D655E] text-white text-xs font-bold transition-all shadow-xs">
+          Vào phòng thi
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 2. WORKSPACE CHÍNH                                                        -->
+  <!-- ========================================================================= -->
+  <main class="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- ======================================================================= -->
+    <!-- 🔹 KHỐI 1: ĐỀ THI MẪU VỚI HÌNH VẼ THẬT TỪ KHO ĐỀ & PHIẾU TÔ OMR        -->
+    <!-- ======================================================================= -->
+    <section id="de-thi-mau" class="space-y-6">
+      
+      <!-- Tiêu Đề Khu Vực -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-[11px] font-mono font-bold text-[#0F766E] uppercase tracking-wider">
+            KHẢO THÍ CHUẨN HÓA ĐHQGHN · KHUNG 150 CÂU
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-serif font-black text-slate-950 tracking-tight mt-1">
+            Luyện Thi Đánh Giá Năng Lực (HSA)
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
+            Hệ thống thi thử mô phỏng 1:1 định dạng của Trung tâm Khảo thí ĐHQGHN: 150 câu hỏi, 195 phút, khóa chuyển phần tự động và 15 câu điền đáp án ngắn.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="/exam/dinh-luong-01" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow-2xs">
+            <span>Thi toàn phần 150 câu</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- BẢNG PHIẾU ĐỀ THI TƯƠNG TÁC (7 CỘT CÂU HỎI CÓ HÌNH THẬT / 5 CỘT PHIẾU TÔ) -->
+      <div class="bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden">
+        
+        <!-- Header Dải Đề Thi -->
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-3">
+            <span class="font-mono font-bold text-slate-900 bg-white px-2.5 py-1 rounded border border-slate-200">
+              MÃ ĐỀ: HSA-MATH-02
+            </span>
+            <span class="text-slate-600 font-medium" id="question-header-info">
+              Câu 08 / 50 (Tư duy Định lượng)
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 font-medium text-slate-500">
+            <span>Chọn câu giải thử:</span>
+            <button type="button" onclick="loadSample(0)" id="sample-tab-0" class="px-2.5 py-0.5 rounded bg-slate-900 text-white font-bold text-xs">Toán (Có đồ thị)</button>
+            <button type="button" onclick="loadSample(1)" id="sample-tab-1" class="px-2.5 py-0.5 rounded bg-slate-200 text-slate-700 hover:bg-slate-300 text-xs">Ngữ văn</button>
+            <button type="button" onclick="loadSample(2)" id="sample-tab-2" class="px-2.5 py-0.5 rounded bg-slate-200 text-slate-700 hover:bg-slate-300 text-xs">Vật lí</button>
+            <button type="button" onclick="loadSample(3)" id="sample-tab-3" class="px-2.5 py-0.5 rounded bg-slate-200 text-slate-700 hover:bg-slate-300 text-xs">Tiếng Anh</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          
+          <!-- CỘT TRÁI (7 CỘT): ĐỀ BÀI VÀ HÌNH VẼ THỰC TẾ TRONG KHO ĐỀ -->
+          <div class="lg:col-span-7 p-6 sm:p-7 space-y-4">
+            
+            <div class="flex items-center justify-between text-xs text-slate-500 pb-2 border-b border-slate-100">
+              <span id="question-subject-badge" class="font-bold text-[#0F766E]">Phần 1: Toán học</span>
+              <span id="question-pacing-hint" class="font-mono">Định mức: 90 giây</span>
+            </div>
+
+            <!-- Nội Dung Đề Bài Với KaTeX -->
+            <div id="question-text-box" class="text-sm sm:text-[14.5px] text-slate-900 leading-relaxed font-serif">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- HÌNH VẼ THẬT TỪ KHO ĐỀ (KHÔNG DÙNG SVG VẼ TAY) -->
+            <div id="question-real-image-container" class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col items-center justify-center">
+              <img 
+                id="question-real-image" 
+                src="data:image/png;base64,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QEpA/oJqWJb927/920uXLq1evZphGJ1Op3aNAEYU+h9AISqL5uj1+qeeemrFihUMw+zYsaOhoYFO5QBSAfIXVGY0Gmtqamw228cff7xs2bLTp0+rXSOAEYL8BYUorpgTCoX0en1RUdHnn3++dOnSTz/9lFbJAKMZ8heUC4VCVAbtejwel8u1dOnSX/ziF19//fWCBQs2bNjg8/kSLxlgNEP+gkIU278sy3o8Hr1e/9BDD61Zs8ZgMNx///2rV69ua2ujdQqAUQj5C+pjWZbjOLIo5aJFi37729/OmTNn9erVDz74IPoi4AqG/AXlaM0Yjlh/ffr06Zs3b/7Rj370pz/9adGiRa+//nprayuVEwGMKshfGBUiojw/P//nP//5O++843A4Hn300QceeGDHjh1R9u4ESEXIX1CI4ziGUhN4uPUnv/vd727evPnxxx/fv3//kiVLli9f/uc//znx0wGMEshfGBWGW/9swoQJv/jFL7Zs2TJ79ux169bV1NQ8+eSThw4dGvEKAtCH/AWFqG8aP1xRPM/PnTv3nXfe+Y//+I+cnJyXXnpp8eLFK1as+OKLL2idGkAVyF9QLkn334aUlZV1zz33/O53v1uzZk16evovf/nLu+++m+wm5/F4qFQDYIQhf0F98pvSRUVFy5Yt27Zt27p16woKCjZs2HDvvff+9V//9a9//euGhgasIAypBeufwagQ1/4XeXl5Dz300IIFC/bv379p06YPPvjgs88+GzNmzI033njXXXdVVVXZ7XaspgajH/IXFKI4/42ItzfDbrfPmzdv7ty5R48era2t3bZt23vvvffuu++WlJTceOONt9xyS1VVlc1mMxgMdOsJQAvyF1KbKIrf/va3v/3tbz/66KO7d+/evn07aRT/6le/Gj9+/C233DJlypSqqqr8/PyMjAwyZg5glED+gkKkx4DKLTiO4xLffzMjI6O6urq6urqtrW3v3r07duw4cODAe++9t3btWqvVOm3atOuuu+5b3/pWeXl5ZmamzWZDFoPqkL8wWtAaTZGbm7to0aJFixa1trYePnx4//79n3766ZkzZ3bt2uXxeMaOHVtZWTlp0qTKysri4uK8vDy73W4ymaicGiAuyF9QiHr/L3V5eXl5eXm33377wMBAXV3d0aNHjx8/fvDgwbq6uj/84Q8+ny89Pf3qq68uLS11OBwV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crKb/JjRj+E4zmw2Hz9+/K233uJ5ftWqVTabLaJJJWFZlrzDg0/U0dGxf//+2bNnWyyWQCAg890Y/L7p9fqWlpbnnntu3Lhxjz76qNTiYL75/cb8rcn8waUjh0sHZtDVRbIp5tUV88ImJZA3M8qvUrq0yEUoZ4YLSeoh019mZ7r8I2VuuRJlN+uIpJa/h4sqRwYCgbVr19bW1jocjhtuuGH69OkzZ84cN26c1WqVebHFpLyU3//+9+Qtlv8Dx3VNyC9TrSMTvFmkbs29Xi/HcW+88YYgCA8//LDM8sM1NzdzHPe9733PYrEoeHlEUb/85S+Li4vvueeeBIsCoOX48ePt7e0vvPDC3LlzHQ6HwWCI2e0ZL+X5G33fdRjl9Hr9j370oy+//PInP/nJ1VdfffPNNysoxOfzDddwjgv5g9rn8/l8vit+p2dICcFg0OFwPPfcc2azOXlnwfgz7crJyVm9erXJZPrxj3+sYJCjdNsn8ZqQP6Tk35wBSDaO49LT05MavgzyV+Ouv/76H/7wh5999tnrr7+u7toLWM0HNAj5q3U/+MEPrrvuurfeemv//v0KXk4rNKN3pckcsgqQWjD/QusyMjKeffbZ73znO6+//vrVV18d7x9cdButEaWdP39+7969R48e7ezstFqtf/VXfzVr1qyJEydSPCOAipC/wMyZM+e+++7bsGHDkiVLqqur43otrfUfBvc/bNu27bXXXtu1axfDMDzPk47mqVOnLl++fOnSpfJH3QCMWshfYHQ63bJly7Zt2/bmm2/Onj3bZrONfB2koa/ky+3btz/yyCPNzc3f/e53582bl5WV1dPT88c//vHf/u3fHnvsMZZlly5disUiINUhf4FhGKaysvKBBx546aWXdu7cKXNdiIjETFD4aj6tra1PPfVUc3PzT3/607//+7/PyMggx9x5552TJ09euXLlk08+ec0111RWVlI5NYBa8EccMAzD8Dx/zz33FBUVrVmzpre3V/4LKfb/SgPa33///cOHD8+bN2/VqlVS+DIMYzQaH3744XvvvbetrW3Lli0YrAbJc+HChVdeeeVf//VfW1tbI55/9dVX169f7/F4Ej8L8hf+z6RJkxYuXLhr165PPvlE/qso9v8y37R/d+7cKYriggULBi+uxnHcXXfdZbfbP/roo6TuKwoap9frDxw48MQTT7z66qvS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" 
+                alt="Đồ thị hàm số đề thi HSA" 
+                class="max-h-52 w-auto object-contain bg-white p-2 rounded-lg border border-slate-200 shadow-2xs"
+              >
+              <div class="text-[11px] font-mono text-slate-500 mt-2">
+                Hình minh họa: Đồ thị hàm phân thức $y = \frac{x + a}{x + 1}$
+              </div>
+            </div>
+
+            <!-- Lời Giải Chi Tiết (Chỉ bung ra sau khi học sinh bấm chọn) -->
+            <div id="solution-container" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2.5 leading-relaxed">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span id="solution-verdict" class="font-bold text-xs"></span>
+                <button type="button" onclick="resetSample()" class="text-slate-500 hover:text-slate-800 underline font-medium">
+                  Chọn lại đáp án
+                </button>
+              </div>
+
+              <div>
+                <strong class="text-slate-900">Cách tư duy bài toán:</strong>
+                <p id="solution-reasoning" class="mt-0.5 text-slate-700"></p>
+              </div>
+
+              <div id="solution-details" class="p-2.5 bg-white rounded-lg border border-slate-200 font-mono text-slate-800 space-y-1">
+                <!-- Mathematical steps -->
+              </div>
+
+              <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 text-amber-900">
+                <strong>Lưu ý tránh nhầm lẫn:</strong>
+                <span id="solution-trap-note" class="ml-1 text-amber-800"></span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CỘT PHẢI (5 CỘT): PHIẾU TÔ TRẢ LỜI TRẮC NGHIỆM -->
+          <div class="lg:col-span-5 p-6 sm:p-7 bg-slate-50/60 flex flex-col justify-between space-y-6">
+            
+            <div class="space-y-3">
+              <div class="border-b border-slate-200 pb-2 flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-900 font-serif">Phiếu trả lời trắc nghiệm</span>
+                <span class="text-slate-400 font-mono">CHẤM TỰ ĐỘNG</span>
+              </div>
+
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Nhấp vào phương án để chọn đáp án. Hệ thống sẽ lập tức đánh giá và phân tích lời giải chi tiết bên cạnh.
+              </p>
+
+              <!-- Các Ô Phương Án A, B, C, D -->
+              <div id="options-bubble-list" class="space-y-2 pt-1">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Ghi chú về 15 câu điền số -->
+              <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
+                <div class="font-bold text-slate-900 flex items-center gap-1.5 text-[11.5px]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                  <span>Đặc thù 15 câu điền đáp án ngắn:</span>
+                </div>
+                <p class="text-[11px] leading-relaxed text-slate-500">
+                  Từ câu 36 đến 50 môn Toán, đề thi không có 4 phương án A/B/C/D. Thí sinh phải tự tính toán và nhập đáp số cụ thể.
+                </p>
+              </div>
+            </div>
+
+            <!-- Nút Hành Động -->
+            <div class="pt-3 border-t border-slate-200 space-y-2">
+              <a href="/exam/dinh-luong-01" class="w-full py-3 px-4 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-2xs">
+                <span>Vào phòng thi thử đầy đủ 150 câu</span>
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+              <div class="text-center text-[11px] text-slate-400">
+                195 phút · 3 phần thi độc lập
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 🔹 KHỐI 2: CẤU TRÚC 195 PHÚT & CƠ CHẾ KHÓA CHUYỂN PHẦN (CHÍNH THỨC)    -->
+    <!-- ======================================================================= -->
+    <section id="cau-truc-195p" class="scroll-mt-16 space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-xs font-mono font-bold text-[#0F766E] uppercase tracking-wider">QUY CHUẨN ĐỀ THI ĐHQGHN</div>
+          <h2 class="text-xl sm:text-2xl font-serif font-black text-slate-950 tracking-tight mt-0.5">
+            Cấu Trúc 3 Phần Thi & Phân Bổ Thời Gian
+          </h2>
+        </div>
+        <div class="text-xs font-mono text-slate-500">
+          Tổng thời gian: <strong>195 phút</strong> · Thang điểm: <strong>150</strong>
+        </div>
+      </div>
+
+      <!-- 3 Khối Phân Bổ Thời Gian -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <!-- Phần 1 -->
+        <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2 py-0.5 rounded bg-teal-50 text-[#0F766E] font-bold border border-teal-200">
+                Phần 1 (Bắt buộc)
+              </span>
+              <span class="font-mono font-bold text-slate-700">75 Phút</span>
+            </div>
+            <h3 class="text-base font-serif font-black text-slate-950">
+              Toán Học & Xử Lí Số Liệu
+            </h3>
+            
+            <div class="p-3 bg-slate-50 rounded-lg text-xs space-y-1.5 font-mono text-slate-700 border border-slate-200">
+              <div class="flex justify-between"><span>Số câu hỏi:</span><strong>50 câu</strong></div>
+              <div class="flex justify-between"><span>Định mức:</span><strong class="text-[#0F766E]">~90 giây / câu</strong></div>
+              <div class="flex justify-between"><span>Hình thức:</span><strong>35 trắc nghiệm + 15 điền số</strong></div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              15 câu điền số yêu cầu tự tính ra số nguyên hoặc phân số tối giản. Hết 75 phút, hệ thống tự động khóa phần 1 và chuyển tiếp sang phần 2.
+            </p>
+          </div>
+
+          <a href="/exam/dinh-luong-01" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-[#0F766E] hover:text-white text-slate-800 text-xs font-bold text-center transition-colors">
+            Luyện 50 câu Định Lượng
+          </a>
+        </div>
+
+        <!-- Phần 2 -->
+        <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold border border-amber-200">
+                Phần 2 (Bắt buộc)
+              </span>
+              <span class="font-mono font-bold text-slate-700">60 Phút</span>
+            </div>
+            <h3 class="text-base font-serif font-black text-slate-950">
+              Ngôn Ngữ & Văn Học
+            </h3>
+            
+            <div class="p-3 bg-slate-50 rounded-lg text-xs space-y-1.5 font-mono text-slate-700 border border-slate-200">
+              <div class="flex justify-between"><span>Số câu hỏi:</span><strong>50 câu</strong></div>
+              <div class="flex justify-between"><span>Định mức:</span><strong class="text-amber-800">~72 giây / câu</strong></div>
+              <div class="flex justify-between"><span>Hình thức:</span><strong>25 câu đơn + 5 bài đọc chùm</strong></div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              5 chùm đọc hiểu ngữ cảnh dài (mỗi chùm 5 câu con) và 25 câu hỏi từ vựng, ngữ pháp. Hết 60 phút hệ thống khóa phần 2 và chuyển sang phần 3.
+            </p>
+          </div>
+
+          <a href="/exam/dinh-tinh-01" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-amber-700 hover:text-white text-slate-800 text-xs font-bold text-center transition-colors">
+            Luyện 50 câu Định Tính
+          </a>
+        </div>
+
+        <!-- Phần 3 -->
+        <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold border border-indigo-200">
+                Phần 3 (Tự chọn)
+              </span>
+              <span class="font-mono font-bold text-slate-700">60 Phút</span>
+            </div>
+            <h3 class="text-base font-serif font-black text-slate-950">
+              Khoa Học HOẶC Tiếng Anh
+            </h3>
+            
+            <div class="p-3 bg-slate-50 rounded-lg text-xs space-y-1.5 font-mono text-slate-700 border border-slate-200">
+              <div class="flex justify-between"><span>Số câu hỏi:</span><strong>50 câu</strong></div>
+              <div class="flex justify-between"><span>Định mức:</span><strong class="text-indigo-800">~72 giây / câu</strong></div>
+              <div class="flex justify-between"><span>Tùy chọn:</span><strong>3 môn KHTN hoặc 50 câu Anh</strong></div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Thí sinh chọn thi 3 môn Khoa học (Lí, Hóa, Sinh, Sử, Địa) hoặc toàn bộ Tiếng Anh. Hết 60 phút máy tính tự động nộp bài và xuất điểm.
+            </p>
+          </div>
+
+          <a href="/exam/tieng-anh-01" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-indigo-700 hover:text-white text-slate-800 text-xs font-bold text-center transition-colors">
+            Luyện 50 câu Tự Chọn
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 🔹 KHỐI 3: BÀN TÍNH MỤC TIÊU ĐIỂM SỐ & CHỈ SỐ CẦN ĐẠT (THỰC TẾ 100%)    -->
+    <!-- (Thay thế hoàn toàn 3 trụ cột quảng cáo bằng công cụ tính điểm thực tế)  -->
+    <!-- ======================================================================= -->
+    <section id="tinh-diem-muc-tieu" class="scroll-mt-16 bg-slate-50 rounded-2xl border border-slate-300 p-6 sm:p-8 space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-xs font-mono font-bold text-[#0F766E] uppercase tracking-wider">CÔNG CỤ THỰC HÀNH CHO THÍ SINH</div>
+          <h2 class="text-xl sm:text-2xl font-serif font-black text-slate-950 tracking-tight mt-0.5">
+            Mục Tiêu Điểm Số & Phân Bổ Chỉ Tiêu 3 Phần
+          </h2>
+          <p class="text-xs text-slate-600 mt-1">
+            Chọn mốc điểm mục tiêu để xem phân bổ số câu đúng tối thiểu cần đạt ở từng phần thi.
+          </p>
+        </div>
+
+        <!-- Các Nút Chọn Mốc Mục Tiêu -->
+        <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 text-xs font-mono font-bold">
+          <button type="button" onclick="setScoreTarget(80)" class="target-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700" data-score="80">Mốc 80+</button>
+          <button type="button" onclick="setScoreTarget(95)" class="target-btn px-3 py-1.5 rounded-lg bg-[#0F172A] text-white" data-score="95">Mốc 95+</button>
+          <button type="button" onclick="setScoreTarget(110)" class="target-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700" data-score="110">Mốc 110+</button>
+        </div>
+      </div>
+
+      <!-- Bảng Phân Bổ Điểm Số Tương Ứng -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="text-xs font-mono text-slate-500 uppercase">Phần 1: Toán học (50 câu)</div>
+          <div class="text-2xl font-mono font-black text-[#0F766E]" id="target-quant-text">33 / 50 câu</div>
+          <div class="text-xs text-slate-600 leading-relaxed" id="target-quant-note">
+            Cần ăn chắc 28 câu trắc nghiệm cơ bản và ít nhất 5 câu điền số ngắn.
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="text-xs font-mono text-slate-500 uppercase">Phần 2: Ngữ văn (50 câu)</div>
+          <div class="text-2xl font-mono font-black text-amber-700" id="target-qual-text">32 / 50 câu</div>
+          <div class="text-xs text-slate-600 leading-relaxed" id="target-qual-note">
+            Cần đọc đúng tối thiểu 3 trong 5 bài đọc chùm và xử lý tốt các câu từ vựng.
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="text-xs font-mono text-slate-500 uppercase">Phần 3: Tự chọn (50 câu)</div>
+          <div class="text-2xl font-mono font-black text-indigo-700" id="target-part3-text">30 / 50 câu</div>
+          <div class="text-xs text-slate-600 leading-relaxed" id="target-part3-note">
+            Chia đều mục tiêu khoảng 10 câu đúng mỗi môn trong 3 môn tự chọn.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Nhận Định Mục Tiêu -->
+      <div class="p-4 bg-white rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed" id="target-summary-box">
+        <strong>Đánh giá mốc 95/150:</strong> Đây là mức điểm cạnh tranh cao, đủ điều kiện xét tuyển vào nhiều ngành đào tạo trọng điểm của Đại học Quốc gia Hà Nội và các trường đại học khối Kinh tế, Kỹ thuật.
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 🔹 KHỐI 4: KHO ĐỀ THI CHUẨN HÓA (DANH MỤC GỌN GÀNG, DỄ TRA CỨU)         -->
+    <!-- ======================================================================= -->
+    <section id="kho-de" class="scroll-mt-16 space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-xs font-bold text-[#0F766E] uppercase tracking-wider">THƯ VIỆN ĐỀ THI</div>
+          <h2 class="text-xl sm:text-2xl font-serif font-black text-slate-950 tracking-tight mt-0.5">
+            Kho Đề Khảo Thí Thực Chiến
+          </h2>
+        </div>
+        
+        <!-- Ô Tìm Kiếm Nhanh -->
+        <div class="relative w-full sm:w-72">
+          <input 
+            type="text" 
+            placeholder="Tìm theo mã đề, tên chuyên đề..." 
+            oninput="handleSearch(this.value)"
+            class="w-full pl-8 pr-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-[#0F766E]"
+          >
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Danh Sách Đề Dạng Bảng Gọn -->
+      <div id="catalog-entries" class="space-y-2.5">
+        
+        <!-- Đề 1: Toán -->
+        <div class="exam-entry bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-slate-400 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-teal-50 text-[#0F766E] font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-teal-200">
+              P1
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-950">Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #01</span>
+                <span class="text-[11px] font-mono text-slate-400">75 phút · 50 câu</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Khảo sát hàm số, đồ thị phân thức, 15 câu điền số hình học không gian Oxyz.</p>
+            </div>
+          </div>
+          <a href="/exam/dinh-luong-01" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-[#0F766E] hover:text-white text-slate-800 text-xs font-bold transition-colors shrink-0 text-center">
+            Vào thi ngay
+          </a>
+        </div>
+
+        <!-- Đề 2: Văn -->
+        <div class="exam-entry bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-slate-400 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-amber-50 text-amber-800 font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-amber-200">
+              P2
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-950">Đề Luyện Thi Chuẩn HSA: Tư Duy Định Tính #01</span>
+                <span class="text-[11px] font-mono text-slate-400">60 phút · 50 câu</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">5 bài đọc chùm thời sự, văn học hiện đại và 25 câu phân tích lỗi dùng từ, câu sai ngữ pháp.</p>
+            </div>
+          </div>
+          <a href="/exam/dinh-tinh-01" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-amber-700 hover:text-white text-slate-800 text-xs font-bold transition-colors shrink-0 text-center">
+            Vào thi ngay
+          </a>
+        </div>
+
+        <!-- Đề 3: Tiếng Anh -->
+        <div class="exam-entry bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-slate-400 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-800 font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-indigo-200">
+              P3
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-950">Đề Luyện Thi Chuẩn HSA: Tiếng Anh Khảo Thí #01</span>
+                <span class="text-[11px] font-mono text-slate-400">60 phút · 50 câu</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">30 câu trắc nghiệm ngữ pháp từ vựng, 3 chùm đọc hiểu khoa học tự nhiên và 5 câu tình huống.</p>
+            </div>
+          </div>
+          <a href="/exam/tieng-anh-01" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-indigo-700 hover:text-white text-slate-800 text-xs font-bold transition-colors shrink-0 text-center">
+            Vào thi ngay
+          </a>
+        </div>
+
+        <!-- Đề 4: Toàn Diện 150 Câu -->
+        <div class="exam-entry bg-white rounded-xl border-2 border-slate-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-slate-900 text-white font-mono font-black text-xs flex items-center justify-center shrink-0">
+              ALL
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-950">Đề Khảo Thí Toàn Diện HSA 2026 (Đề Số 01)</span>
+                <span class="text-[11px] font-mono font-bold text-[#0F766E]">195 phút · 150 câu</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Trọn vẹn 3 phần thi với cơ chế khóa chuyển phần tự động theo chuẩn của Trung tâm Khảo thí ĐHQGHN.</p>
+            </div>
+          </div>
+          <a href="/exam/hsa-full-01" class="px-4 py-2 rounded-lg bg-[#0F766E] hover:bg-[#0D655E] text-white text-xs font-bold transition-colors shrink-0 text-center">
+            Thi toàn phần 150 câu
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 5. CHÂN TRANG (Học Thuật, Gọn Gàng, Không Khoe Khoang)                   -->
+  <!-- ========================================================================= -->
+  <footer class="bg-white border-t border-slate-200 py-8 text-xs text-slate-500 mt-16">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-900">Khảo Thí HSA</span>
+        <span>·</span>
+        <span>Hệ thống luyện thi độc lập bám sát ma trận đánh giá năng lực ĐHQGHN</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <a href="#de-thi-mau" class="hover:text-slate-700">Đề thi mẫu</a>
+        <a href="#cau-truc-195p" class="hover:text-slate-700">Cấu trúc đề</a>
+        <a href="#kho-de" class="hover:text-slate-700">Kho đề</a>
+        <a href="/mistakes" class="hover:text-slate-700">Sổ câu sai</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 6. JAVASCRIPT ĐIỀU KHIỂN                                                  -->
+  <!-- ========================================================================= -->
+  <script>
+    // Dữ liệu câu hỏi thực tế từ kho đề (Toán có ảnh thật, Văn và Anh)
+    const REAL_QUESTIONS = [
+      {
+        subjectBadge: "Phần 1: Tư duy Định lượng (Toán học)",
+        headerInfo: "Câu 08 / 50 (Tư duy Định lượng)",
+        pacingHint: "Định mức: 90 giây",
+        promptText: "Biết hàm số $y = \\frac{x + a}{x + 1}$ ($a$ là số thực cho trước, $a \\neq 1$) có đồ thị như trong hình bên. Mệnh đề nào dưới đây đúng?",
+        hasImage: true,
+        imageSrc: "data:image/png;base64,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QEpA/oJqWJb927/920uXLq1evZphGJ1Op3aNAEYU+h9AISqL5uj1+qeeemrFihUMw+zYsaOhoYFO5QBSAfIXVGY0Gmtqamw228cff7xs2bLTp0+rXSOAEYL8BYUorpgTCoX0en1RUdHnn3++dOnSTz/9lFbJAKMZ8heUC4VCVAbtejwel8u1dOnSX/ziF19//fWCBQs2bNjg8/kSLxlgNEP+gkIU278sy3o8Hr1e/9BDD61Zs8ZgMNx///2rV69ua2ujdQqAUQj5C+pjWZbjOLIo5aJFi37729/OmTNn9erVDz74IPoi4AqG/AXlaM0Yjlh/ffr06Zs3b/7Rj370pz/9adGiRa+//nprayuVEwGMKshfGBUiojw/P//nP//5O++843A4Hn300QceeGDHjh1R9u4ESEXIX1CI4ziGUhN4uPUnv/vd727evPnxxx/fv3//kiVLli9f/uc//znx0wGMEshfGBWGW/9swoQJv/jFL7Zs2TJ79ux169bV1NQ8+eSThw4dGvEKAtCH/AWFqG8aP1xRPM/PnTv3nXfe+Y//+I+cnJyXXnpp8eLFK1as+OKLL2idGkAVyF9QLkn334aUlZV1zz33/O53v1uzZk16evovf/nLu+++m+wm5/F4qFQDYIQhf0F98pvSRUVFy5Yt27Zt27p16woKCjZs2HDvvff+9V//9a9//euGhgasIAypBeufwagQ1/4XeXl5Dz300IIFC/bv379p06YPPvjgs88+GzNmzI033njXXXdVVVXZ7XaspgajH/IXFKI4/42ItzfDbrfPmzdv7ty5R48era2t3bZt23vvvffuu++WlJTceOONt9xyS1VVlc1mMxgMdOsJQAvyF1KbKIrf/va3v/3tbz/66KO7d+/evn07aRT/6le/Gj9+/C233DJlypSqqqr8/PyMjAwyZg5glED+gkKkx4DKLTiO4xLffzMjI6O6urq6urqtrW3v3r07duw4cODAe++9t3btWqvVOm3atOuuu+5b3/pWeXl5ZmamzWZDFoPqkL8wWtAaTZGbm7to0aJFixa1trYePnx4//79n3766ZkzZ3bt2uXxeMaOHVtZWTlp0qTKysri4uK8vDy73W4ymaicGiAuyF9QiHr/L3V5eXl5eXm33377wMBAXV3d0aNHjx8/fvDgwbq6uj/84Q8+ny89Pf3qq68uLS11OBwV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crKb/JjRj+E4zmw2Hz9+/K233uJ5ftWqVTabLaJJJWFZlrzDg0/U0dGxf//+2bNnWyyWQCAg890Y/L7p9fqWlpbnnntu3Lhxjz76qNTiYL75/cb8rcn8waUjh0sHZtDVRbIp5tUV88ImJZA3M8qvUrq0yEUoZ4YLSeoh019mZ7r8I2VuuRJlN+uIpJa/h4sqRwYCgbVr19bW1jocjhtuuGH69OkzZ84cN26c1WqVebHFpLyU3//+9+Qtlv8Dx3VNyC9TrSMTvFmkbs29Xi/HcW+88YYgCA8//LDM8sM1NzdzHPe9733PYrEoeHlEUb/85S+Li4vvueeeBIsCoOX48ePt7e0vvPDC3LlzHQ6HwWCI2e0ZL+X5G33fdRjl9Hr9j370oy+//PInP/nJ1VdfffPNNysoxOfzDddwjgv5g9rn8/l8vit+p2dICcFg0OFwPPfcc2azOXlnwfgz7crJyVm9erXJZPrxj3+sYJCjdNsn8ZqQP6Tk35wBSDaO49LT05MavgzyV+Ouv/76H/7wh5999tnrr7+u7toLWM0HNAj5q3U/+MEPrrvuurfeemv//v0KXk4rNKN3pckcsgqQWjD/QusyMjKeffbZ73znO6+//vrVV18d7x9cdButEaWdP39+7969R48e7ezstFqtf/VXfzVr1qyJEydSPCOAipC/wMyZM+e+++7bsGHDkiVLqqur43otrfUfBvc/bNu27bXXXtu1axfDMDzPk47mqVOnLl++fOnSpfJH3QCMWshfYHQ63bJly7Zt2/bmm2/Onj3bZrONfB2koa/ky+3btz/yyCPNzc3f/e53582bl5WV1dPT88c//vHf/u3fHnvsMZZlly5disUiINUhf4FhGKaysvKBBx546aWXdu7cKXNdiIjETFD4aj6tra1PPfVUc3PzT3/607//+7/PyMggx9x5552TJ09euXLlk08+ec0111RWVlI5NYBa8EccMAzD8Dx/zz33FBUVrVmzpre3V/4LKfb/SgPa33///cOHD8+bN2/VqlVS+DIMYzQaH3744XvvvbetrW3Lli0YrAbJc+HChVdeeeVf//VfW1tbI55/9dVX169f7/F4Ej8L8hf+z6RJkxYuXLhr165PPvlE/qso9v8y37R/d+7cKYriggULBi+uxnHcXXfdZbfbP/roo6TuKwoap9frDxw48MQTT7z66qvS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",
+        imageCaption: "Hình vẽ: Đồ thị hàm phân thức bậc nhất trên bậc nhất $y = \\frac{x + a}{x + 1}$",
+        options: [
+          { id: "A", label: "A", text: "$y' < 0, \\forall x \\in \\mathbb{R}$." },
+          { id: "B", label: "B", text: "$y' > 0, \\forall x \\neq -1$." },
+          { id: "C", label: "C", text: "$y' < 0, \\forall x \\neq -1$." },
+          { id: "D", label: "D", text: "$y' > 0, \\forall x \\in \\mathbb{R}$." }
+        ],
+        correctId: "C",
+        reasoning: "Quan sát hướng đi của đồ thị: Trên từng khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$, đồ thị hàm số đều đi xuống từ trái sang phải, suy ra hàm số nghịch biến trên từng khoảng xác định.",
+        details: [
+          "Tập xác định: $D = \\mathbb{R} \\setminus \\{-1\\}$.",
+          "Hàm số nghịch biến trên $(-\\infty; -1)$ và $(-1; +\\infty) \\implies y' < 0, \\forall x \\neq -1$."
+        ],
+        trapNote: "Rất nhiều học sinh chọn phương án A ($y' < 0, \\forall x \\in \\mathbb{R}$). Đây là lỗi sai cơ bản do bỏ quên điều kiện hàm số không xác định và đạo hàm không tồn tại tại điểm $x = -1$."
+      },
+      {
+        subjectBadge: "Phần 2: Tư duy Định tính (Ngôn ngữ)",
+        headerInfo: "Câu 01 / 50 (Tư duy Định tính)",
+        pacingHint: "Định mức: 72 giây",
+        promptText: "Chọn một từ/cụm từ mà nghĩa của nó <strong>KHÔNG</strong> cùng nhóm với các từ/cụm từ còn lại sau đây:",
+        hasImage: false,
+        imageSrc: "",
+        imageCaption: "",
+        options: [
+          { id: "A", label: "A", text: "Tài trợ." },
+          { id: "B", label: "B", text: "Giúp đỡ." },
+          { id: "C", label: "C", text: "Doanh thu." },
+          { id: "D", label: "D", text: "Chi phí." }
+        ],
+        correctId: "B",
+        reasoning: "Căn cứ vào trường nghĩa và mục đích sử dụng trong ngữ cảnh kinh tế - xã hội để tiến hành phân nhóm.",
+        details: [
+          "Các từ <em>tài trợ</em>, <em>doanh thu</em>, <em>chi phí</em> đều thuộc trường từ vựng kinh tế - thương mại, liên quan đến hoạt động tài chính của doanh nghiệp.",
+          "Từ <em>giúp đỡ</em> thuộc trường nghĩa quan hệ xã hội thông thường, chỉ hành động hỗ trợ người khác giảm bớt khó khăn."
+        ],
+        trapNote: "Học sinh dễ nhầm từ 'tài trợ' và 'giúp đỡ' là đồng nghĩa hoàn toàn, bỏ qua tính chất tài chính chuyên biệt của từ ngữ trong văn bản thông tin."
+      },
+      {
+        subjectBadge: "Phần 3: Tự chọn Khoa học (Vật lí)",
+        headerInfo: "Câu 11 / 50 (Khoa học Tự nhiên)",
+        pacingHint: "Định mức: 72 giây",
+        promptText: "Cách làm nào dưới đây có thể tạo ra dòng điện cảm ứng trong một cuộn dây dẫn kín?",
+        hasImage: false,
+        imageSrc: "",
+        imageCaption: "",
+        options: [
+          { id: "A", label: "A", text: "Nối hai cực của một quả pin vào hai đầu cuộn dây dẫn." },
+          { id: "B", label: "B", text: "Nối hai cực của một nam châm vào hai đầu một cuộn dây dẫn." },
+          { id: "C", label: "C", text: "Đưa một cực của ắc quy từ ngoài vào trong lòng cuộn dây dẫn kín." },
+          { id: "D", label: "D", text: "Đưa một cực của thanh nam châm từ ngoài vào trong lòng cuộn dây dẫn kín." }
+        ],
+        correctId: "D",
+        reasoning: "Theo định luật cảm ứng điện từ Faraday, dòng điện cảm ứng chỉ xuất hiện trong mạch kín khi có sự biến thiên từ thông qua diện tích giới hạn bởi mạch.",
+        details: [
+          "Khi đưa một cực nam châm chuyển động lại gần hoặc ra xa lòng cuộn dây, số đường sức từ xuyên qua tiết diện cuộn dây thay đổi (từ thông biến thiên), làm phát sinh suất điện động cảm ứng.",
+          "Pin và ắc quy chỉ tạo ra dòng điện một chiều thông qua mạch nối trực tiếp, không phải là cơ chế xuất hiện dòng điện cảm ứng."
+        ],
+        trapNote: "Học sinh thường nhầm lẫn giữa mạch điện một chiều (nối nguồn pin) và hiện tượng cảm ứng điện từ (cần sự biến thiên từ thông)."
+      },
+      {
+        subjectBadge: "Phần 3: Tiếng Anh Khảo Thí",
+        headerInfo: "Câu 18 / 50 (Tiếng Anh)",
+        pacingHint: "Định mức: 72 giây",
+        promptText: "Read the excerpt and determine the valid inference:<br><br><em>\"Although renewable energy has seen exponential growth, fossil fuels still account for over 70% of global energy consumption due to existing infrastructure inertia.\"</em><br><br>What can be inferred from the sentence?",
+        hasImage: false,
+        imageSrc: "",
+        imageCaption: "",
+        options: [
+          { id: "A", label: "A", text: "Renewable energy has completely replaced traditional fuels." },
+          { id: "B", label: "B", text: "Transitioning away from fossil fuels faces structural obstacles." },
+          { id: "C", label: "C", text: "Infrastructure plays no role in global energy adoption." },
+          { id: "D", label: "D", text: "Governments have halted renewable energy investments." }
+        ],
+        correctId: "B",
+        reasoning: "Cụm từ then chốt 'infrastructure inertia' (sức ì của cơ sở hạ tầng cũ) giải thích nguyên nhân nhiên liệu hóa thạch vẫn chiếm hơn 70%, tương đương với rào cản mang tính cấu trúc (structural obstacles).",
+        details: [
+          "Phương án A mâu thuẫn trực tiếp với mệnh đề 'still account for over 70%'.",
+          "Phương án C sai thực tế; phương án D không được nhắc tới trong câu. Chọn B."
+        ],
+        trapNote: "Thí sinh đọc lướt thấy cụm từ 'exponential growth' dễ vội vàng chọn phương án A mà bỏ qua mệnh đề chính khẳng định vị thế áp đảo của năng lượng truyền thống."
+      }
+    ];
+
+    let currentSampleIdx = 0;
+
+    function renderMathSafe(element) {
+      if (window.renderMathInElement && element) {
+        window.renderMathInElement(element, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function loadSample(idx) {
+      currentSampleIdx = idx;
+      const q = REAL_QUESTIONS[idx];
+
+      // Update Header Text
+      document.getElementById("question-header-info").innerText = q.headerInfo;
+      document.getElementById("question-subject-badge").innerText = q.subjectBadge;
+      document.getElementById("question-pacing-hint").innerText = q.pacingHint;
+
+      // Update Nav Buttons
+      [0, 1, 2, 3].forEach(i => {
+        const btn = document.getElementById(`sample-tab-0`.replace('0', i));
+        if (btn) {
+          if (i === idx) {
+            btn.className = "px-2.5 py-0.5 rounded bg-slate-900 text-white font-bold text-xs";
+          } else {
+            btn.className = "px-2.5 py-0.5 rounded bg-slate-200 text-slate-700 hover:bg-slate-300 text-xs";
+          }
+        }
+      });
+
+      // Update Prompt
+      const promptEl = document.getElementById("question-text-box");
+      promptEl.innerHTML = q.promptText;
+      renderMathSafe(promptEl);
+
+      // Show/Hide Image
+      const imgContainer = document.getElementById("question-real-image-container");
+      if (q.hasImage && q.imageSrc) {
+        imgContainer.classList.remove("hidden");
+        document.getElementById("question-real-image").src = q.imageSrc;
+      } else {
+        imgContainer.classList.add("hidden");
+      }
+
+      // Hide Solution
+      document.getElementById("solution-container").classList.add("hidden");
+
+      // Render Options
+      const optsContainer = document.getElementById("options-bubble-list");
+      let optsHtml = "";
+      q.options.forEach(opt => {
+        optsHtml += `
+          <button
+            type="button"
+            onclick="handleSelectAnswer('${opt.id}')"
+            id="bubble-opt-${opt.id}"
+            class="omr-bubble w-full p-3 rounded-xl border border-slate-300 bg-white hover:border-[#0F766E] text-left text-xs font-semibold flex items-center justify-between transition-all"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full border border-slate-400 font-mono font-bold text-xs flex items-center justify-center text-slate-700">
+                ${opt.label}
+              </span>
+              <span class="text-slate-900">${opt.text}</span>
+            </div>
+            <span class="bubble-verdict-icon font-mono text-xs font-bold"></span>
+          </button>
+        `;
+      });
+      optsContainer.innerHTML = optsHtml;
+      renderMathSafe(optsContainer);
+    }
+
+    function handleSelectAnswer(chosenId) {
+      const q = REAL_QUESTIONS[currentSampleIdx];
+      const isCorrect = (chosenId === q.correctId);
+
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`bubble-opt-${opt.id}`);
+        btn.disabled = true;
+        const icon = btn.querySelector('.bubble-verdict-icon');
+
+        if (opt.id === q.correctId) {
+          btn.className = "omr-bubble correct w-full p-3 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-950 font-bold text-xs flex items-center justify-between";
+          icon.innerText = "✓ Đáp án đúng";
+          icon.className = "bubble-verdict-icon font-mono text-xs text-emerald-700 font-bold";
+        } else if (opt.id === chosenId && !isCorrect) {
+          btn.className = "omr-bubble incorrect w-full p-3 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-950 font-bold text-xs flex items-center justify-between";
+          icon.innerText = "✗ Bạn đã chọn";
+          icon.className = "bubble-verdict-icon font-mono text-xs text-rose-600 font-bold";
+        } else {
+          btn.className = "omr-bubble w-full p-3 rounded-xl border border-slate-200 opacity-50 text-slate-400 text-xs flex items-center justify-between";
+        }
+      });
+
+      // Show Solution Box
+      const verdictEl = document.getElementById("solution-verdict");
+      if (isCorrect) {
+        verdictEl.innerHTML = `<span class="text-emerald-700 font-bold">✓ Chính xác! Phương án đúng là ${q.correctId}.</span>`;
+      } else {
+        verdictEl.innerHTML = `<span class="text-rose-600 font-bold">✗ Chưa chính xác. Đáp án chuẩn là ${q.correctId}.</span>`;
+      }
+
+      document.getElementById("solution-reasoning").innerHTML = q.reasoning;
+
+      const detailsEl = document.getElementById("solution-details");
+      let stepsHtml = "";
+      q.details.forEach((st, i) => {
+        stepsHtml += `<div>• ${st}</div>`;
+      });
+      detailsEl.innerHTML = stepsHtml;
+
+      document.getElementById("solution-trap-note").innerText = q.trapNote;
+
+      const solBox = document.getElementById("solution-container");
+      solBox.classList.remove("hidden");
+      renderMathSafe(solBox);
+    }
+
+    function resetSample() {
+      loadSample(currentSampleIdx);
+    }
+
+    // Target Score Calculator Logic
+    function setScoreTarget(score) {
+      document.querySelectorAll(".target-btn").forEach(btn => {
+        const s = parseInt(btn.getAttribute("data-score"), 10);
+        if (s === score) {
+          btn.className = "target-btn px-3 py-1.5 rounded-lg bg-[#0F172A] text-white";
+        } else {
+          btn.className = "target-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700";
+        }
+      });
+
+      const quantText = document.getElementById("target-quant-text");
+      const quantNote = document.getElementById("target-quant-note");
+      const qualText = document.getElementById("target-qual-text");
+      const qualNote = document.getElementById("target-qual-note");
+      const part3Text = document.getElementById("target-part3-text");
+      const part3Note = document.getElementById("target-part3-note");
+      const summaryBox = document.getElementById("target-summary-box");
+
+      if (score === 80) {
+        quantText.innerText = "28 / 50 câu";
+        quantNote.innerText = "Chắc chắn 25 câu trắc nghiệm thông hiểu và ít nhất 3 câu điền số.";
+        qualText.innerText = "27 / 50 câu";
+        qualNote.innerText = "Đúng tối thiểu 2 trong 5 bài đọc chùm và xử lý tốt các câu từ vựng.";
+        part3Text.innerText = "25 / 50 câu";
+        part3Note.innerText = "Mục tiêu đạt khoảng 8-9 câu đúng mỗi môn trong 3 môn tự chọn.";
+        summaryBox.innerHTML = "<strong>Đánh giá mốc 80/150:</strong> Mức điểm đạt chuẩn đầu ra và an toàn cho các ngành thuộc nhóm khoa học xã hội, kinh tế cơ bản của ĐHQGHN.";
+      } else if (score === 95) {
+        quantText.innerText = "33 / 50 câu";
+        quantNote.innerText = "Cần ăn chắc 28 câu trắc nghiệm cơ bản và ít nhất 5 câu điền số ngắn.";
+        qualText.innerText = "32 / 50 câu";
+        qualNote.innerText = "Cần đọc đúng tối thiểu 3 trong 5 bài đọc chùm và xử lý tốt các câu từ vựng.";
+        part3Text.innerText = "30 / 50 câu";
+        part3Note.innerText = "Chia đều mục tiêu khoảng 10 câu đúng mỗi môn trong 3 môn tự chọn.";
+        summaryBox.innerHTML = "<strong>Đánh giá mốc 95/150:</strong> Đây là mức điểm cạnh tranh cao, đủ điều kiện xét tuyển vào nhiều ngành đào tạo trọng điểm của ĐHQGHN, NEU, FTU.";
+      } else if (score === 110) {
+        quantText.innerText = "40 / 50 câu";
+        quantNote.innerText = "Đòi hỏi làm đúng tối thiểu 10 trên 15 câu điền số ngắn và không được sai câu trắc nghiệm.";
+        qualText.innerText = "36 / 50 câu";
+        qualNote.innerText = "Yêu cầu đọc hiểu xuất sắc 4 trong 5 chùm bài đọc và vững kiến thức văn học sử.";
+        part3Text.innerText = "35 / 50 câu";
+        part3Note.innerText = "Mục tiêu đạt từ 12 câu đúng trở lên cho mỗi môn khoa học.";
+        summaryBox.innerHTML = "<strong>Đánh giá mốc 110/150:</strong> Thuộc top 1% thí sinh có điểm số cao nhất toàn khóa, mở rộng cơ hội trúng tuyển vào các ngành Y Dược, Khoa học Máy tính UET.";
+      }
+    }
+
+    // Search filter in exam catalog
+    function handleSearch(q) {
+      const query = q.toLowerCase().trim();
+      document.querySelectorAll(".exam-entry").forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.classList.toggle("hidden", !text.includes(query));
+      });
+    }
+
+    // Init
+    function init() {
+      if (window.renderMathInElement) {
+        loadSample(0);
+      } else {
+        let count = 0;
+        const itv = setInterval(() => {
+          count++;
+          if (window.renderMathInElement || count > 40) {
+            clearInterval(itv);
+            loadSample(0);
+          }
+        }, 50);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

@@ -93,9 +93,18 @@ export function MistakeNotebook() {
   const handlePracticeSubmit = (questionId?: string) => {
     if (questionId) {
       setPracticeSubmitted(prev => ({ ...prev, [questionId]: true }));
+      const q = practiceQueue.find(item => item.questionId === questionId);
+      if (q && practiceAnswers[questionId] === q.correctAnswerId && !q.isMastered) {
+        handleTogglePracticeMastered(questionId);
+      }
     } else {
       const all: Record<string, boolean> = {};
-      practiceQueue.forEach(q => { all[q.questionId] = true; });
+      practiceQueue.forEach(q => { 
+        all[q.questionId] = true; 
+        if (practiceAnswers[q.questionId] === q.correctAnswerId && !q.isMastered) {
+          handleTogglePracticeMastered(q.questionId);
+        }
+      });
       setPracticeSubmitted(all);
     }
   };
@@ -359,6 +368,34 @@ export function MistakeNotebook() {
           </button>
         )}
       </div>
+
+      {/* ===== SPACED REPETITION / ĐỢT RỬA HẬN HÔM NAY ===== */}
+      {unmasteredCount > 0 && (
+        <div className="bg-white p-5 sm:p-6 rounded-2xl border-2 border-slate-900 shadow-brutal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-red-100 text-red-700 font-mono font-bold text-xs border border-red-300">
+              <span>●</span>
+              <span>CHẾ ĐỘ RỬA HẬN · ÔN TẬP NGẮT QUÃNG</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-serif font-black text-slate-950">
+              Đợt Rửa Hận Hôm Nay: {Math.min(unmasteredCount, 10)} câu sai cần khắc phục
+            </h2>
+            <p className="text-xs text-slate-600 font-sans leading-relaxed max-w-xl">
+              Hệ thống tự động xếp lịch ôn tập ngắt quãng sau 24h và 3 ngày. Tự tay giải lại câu sai để khắc sâu phản xạ và loại bỏ hoàn toàn bẫy đề thi.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleStartPractice}
+            className="btn-brutal px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-700 text-white font-mono font-bold text-xs sm:text-sm border-2 border-slate-900 shadow-brutal flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <Zap className="w-4 h-4 text-amber-400 fill-amber-400" />
+            <span>Bắt đầu đợt rửa hận</span>
+            <span className="font-mono">→</span>
+          </button>
+        </div>
+      )}
 
       {/* ===== MASTERY RECOVERY PROGRESS STRIP (GAMIFIED MOTIVATION) ===== */}
       {totalCount > 0 && (
