@@ -129,6 +129,29 @@ export function PrecisionExamView({
       return true;
     });
 
+    // Sort exams by priority: Full -> Quantitative -> Qualitative -> English -> Science
+    const getExamPriority = (exam: ExamSummary) => {
+      const isQuant = exam.category === "quantitative" || exam.title.toLowerCase().includes("định lượng");
+      const isQual = exam.category === "qualitative" || exam.title.toLowerCase().includes("định tính");
+      const isEng = exam.category === "english" || exam.title.toLowerCase().includes("tiếng anh");
+      const isSci = exam.category === "science" || exam.title.toLowerCase().includes("khoa học");
+      const isFull = exam.category === "full" || exam.durationMinutes > 60;
+
+      if (isFull) return 1;
+      if (isQuant) return 2;
+      if (isQual) return 3;
+      if (isEng) return 4;
+      if (isSci) return 5;
+      return 6;
+    };
+
+    filtered.sort((a, b) => {
+      const pA = getExamPriority(a);
+      const pB = getExamPriority(b);
+      if (pA !== pB) return pA - pB;
+      return a.title.localeCompare(b.title, "vi");
+    });
+
     return {
       filteredExams: filtered,
       counts: {
@@ -375,8 +398,11 @@ export function PrecisionExamView({
                 const isQual = exam.category === "qualitative" || exam.title.toLowerCase().includes("định tính");
                 const isEng = exam.category === "english" || exam.title.toLowerCase().includes("tiếng anh");
                 const isSci = exam.category === "science" || exam.title.toLowerCase().includes("khoa học");
+                const isFull = exam.category === "full" || exam.durationMinutes > 60;
 
-                const badgeLabel = isQuant 
+                const badgeLabel = isFull
+                  ? "Toàn Diện HSA"
+                  : isQuant 
                   ? "Tư Duy Định Lượng" 
                   : isQual 
                   ? "Tư Duy Định Tính" 
@@ -384,51 +410,79 @@ export function PrecisionExamView({
                   ? "Tiếng Anh" 
                   : isSci
                   ? "Khoa Học"
-                  : "Toàn Diện HSA";
-                const badgeColor = isQuant 
-                  ? "bg-blue-50 text-blue-700 border-blue-100" 
+                  : "Đề Thi HSA";
+
+                const badgeStyle = isFull
+                  ? "bg-rose-100 text-rose-950 border-rose-900"
+                  : isQuant 
+                  ? "bg-blue-100 text-blue-950 border-blue-900" 
                   : isQual
-                  ? "bg-amber-50 text-amber-700 border-amber-100"
+                  ? "bg-amber-100 text-amber-950 border-amber-900"
                   : isEng 
-                  ? "bg-indigo-50 text-indigo-700 border-indigo-100" 
+                  ? "bg-indigo-100 text-indigo-950 border-indigo-900" 
                   : isSci
-                  ? "bg-purple-50 text-purple-700 border-purple-100"
-                  : "bg-emerald-50 text-emerald-700 border-emerald-100";
+                  ? "bg-emerald-100 text-emerald-950 border-emerald-900"
+                  : "bg-slate-100 text-slate-950 border-slate-900";
+
+                const structureTag = isFull
+                  ? "3 phần thi độc lập · 150 câu"
+                  : isQuant
+                  ? "35 trắc nghiệm + 15 điền số"
+                  : isQual
+                  ? "25 câu đơn + 5 bài đọc chùm"
+                  : isEng
+                  ? "30 câu lẻ + 3 bài đọc chùm"
+                  : "Trắc nghiệm + Điền đáp án";
+
+                const formattedCode = exam.id.toUpperCase().replace(/^HSA-/, "");
 
                 return (
                   <div
                     key={exam.id}
-                    className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 hover:border-slate-300 hover:shadow-xs transition-all"
+                    className="bg-white rounded-2xl border-2 border-slate-900 p-5 flex flex-col justify-between space-y-4 shadow-brutal-sm hover:shadow-brutal hover:-translate-y-1 transition-all"
                   >
-                    <div className="space-y-2.5">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`px-2 py-0.5 rounded-md font-semibold text-[11px] border ${badgeColor}`}>
+                        <span className={`px-2.5 py-0.5 rounded-md font-mono font-bold text-[11px] border ${badgeStyle}`}>
                           {badgeLabel}
                         </span>
-                        <span className="text-[11px] font-mono text-slate-400">
-                          {exam.durationMinutes} phút
+                        <span className="text-[11px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-300">
+                          MÃ: {formattedCode}
                         </span>
                       </div>
 
-                      <h3 className="text-sm sm:text-base font-bold text-slate-900 line-clamp-2 leading-snug">
+                      <h3 className="text-sm sm:text-base font-sans font-black text-slate-950 line-clamp-2 leading-snug">
                         {exam.title}
                       </h3>
 
-                      <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
-                        {exam.description || `Đề thi trắc nghiệm chuẩn hóa HSA gồm ${exam.totalQuestions || 50} câu hỏi.`}
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-700 font-mono text-[11px]">
+                        <Layers className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        <span>{structureTag}</span>
+                      </div>
+
+                      <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed font-sans">
+                        {exam.description || `Đề thi chuẩn hóa Trung tâm Khảo thí ĐHQGHN, tích hợp chấm điểm tự động và lời giải chi tiết.`}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                      <span className="text-xs font-medium text-slate-500">
-                        {exam.totalQuestions || 50} câu hỏi
-                      </span>
+                    <div className="pt-3 border-t-2 border-slate-100 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-3 text-xs font-mono text-slate-600">
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          <span>{exam.durationMinutes}p</span>
+                        </span>
+                        <span>•</span>
+                        <span className="flex items-center gap-1">
+                          <FileText className="w-3.5 h-3.5 text-slate-400" />
+                          <span>{exam.totalQuestions || 50} câu</span>
+                        </span>
+                      </div>
 
                       <Link
                         href={`/exam/${exam.id}`}
-                        className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
+                        className="btn-brutal px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-mono font-bold text-xs border-2 border-slate-900 shadow-brutal-sm flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
                       >
-                        <span>Vào thi ngay</span>
+                        <span>Vào thi</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>

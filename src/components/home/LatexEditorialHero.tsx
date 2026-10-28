@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { MathText } from "@/components/ui/MathText";
-import { ArrowRight, CheckCircle2, XCircle, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, XCircle, RotateCcw, Sparkles, BookOpen, HelpCircle, Info } from "lucide-react";
 import { STREAK_STORAGE_KEY, StudentStreakData } from "./StudentActivityStreakCard";
 
 export interface HeroQuestionItem {
@@ -16,6 +16,7 @@ export interface HeroQuestionItem {
   imageSrc: string;
   imageCaption?: string;
   correctAnswer: string;
+  methodHint: string;
   options?: {
     id: string;
     label: string;
@@ -37,6 +38,7 @@ const HERO_QUESTIONS: HeroQuestionItem[] = [
     imageSrc: "/Images/fig_cau_0035_stem_0_133247.png",
     imageCaption: "Hình vẽ TikZ: Khối chóp $S.ABC$ gắn hệ trục tọa độ $Oxyz$ và phép chiếu không gian",
     correctAnswer: "-6",
+    methodHint: "Xác định chân đường cao $O$ là trung điểm $BC$ do $Ox \\perp Oy$ và tam giác đều. Từ cao độ $N(0; 2\\sqrt{3}; 1)$ suy ra $OA = 2\\sqrt{3}$, tính cạnh $BC$, suy ra tọa độ $B(-2; 0; 0)$ và đỉnh $S(0; 2\\sqrt{3}; 3)$.",
     reason: "Căn cứ vào giả thiết $N\\left(0; 2\\sqrt{3}; 1\\right)$ và tính chất tam giác đều $ABC$ để xác định tọa độ các đỉnh $B, S$, từ đó tìm tọa độ vectơ $\\overrightarrow{SB}$.",
     steps: [
       "Do $Ox \\perp Oy$ mà $A \\in Oy \\Rightarrow O$ là trung điểm cạnh $BC$ (do $ABC$ là tam giác đều).",
@@ -64,6 +66,7 @@ const HERO_QUESTIONS: HeroQuestionItem[] = [
       { id: "D", label: "D", text: "$y' > 0, \\forall x \\in \\mathbb{R}$." }
     ],
     correctAnswer: "C",
+    methodHint: "Quan sát hướng đi xuống của hai nhánh đồ thị trên từng khoảng xác định. Lưu ý loại trừ giá trị gián đoạn tại tiệm cận đứng $x = -1$.",
     reason: "Quan sát hướng đi của đồ thị: Trên từng khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$, đồ thị hàm số đều đi xuống từ trái sang phải, suy ra hàm số nghịch biến trên từng khoảng xác định.",
     steps: [
       "Tập xác định của hàm số: $D = \\mathbb{R} \\setminus \\{-1\\}$.",
@@ -86,6 +89,7 @@ const HERO_QUESTIONS: HeroQuestionItem[] = [
       { id: "D", label: "D", text: "Chi phí." }
     ],
     correctAnswer: "B",
+    methodHint: "So sánh phạm vi áp dụng giữa thuật ngữ kinh tế - tài chính doanh nghiệp với từ chỉ hành vi đạo đức xã hội thông thường.",
     reason: "Căn cứ vào trường nghĩa và mục đích sử dụng trong ngữ cảnh kinh tế - xã hội để phân nhóm từ vựng.",
     steps: [
       "Các từ tài trợ, doanh thu, chi phí đều thuộc trường từ vựng kinh tế - tài chính doanh nghiệp.",
@@ -108,6 +112,7 @@ const HERO_QUESTIONS: HeroQuestionItem[] = [
       { id: "D", label: "D", text: "Đưa một cực của thanh nam châm từ ngoài vào trong lòng cuộn dây dẫn kín." }
     ],
     correctAnswer: "D",
+    methodHint: "Dòng điện cảm ứng chỉ sinh ra khi từ thông qua mạch kín có sự biến thiên theo thời gian (hiện tượng cảm ứng điện từ Faraday).",
     reason: "Theo định luật cảm ứng điện từ Faraday, dòng điện cảm ứng chỉ sinh ra khi có sự biến thiên từ thông qua diện tích mạch kín.",
     steps: [
       "Khi đưa một cực nam châm lại gần hoặc ra xa lòng cuộn dây, số đường sức từ xuyên qua tiết diện cuộn dây biến thiên, làm phát sinh dòng điện cảm ứng.",
@@ -130,6 +135,7 @@ const HERO_QUESTIONS: HeroQuestionItem[] = [
       { id: "D", label: "D", text: "Governments have halted renewable energy investments." }
     ],
     correctAnswer: "B",
+    methodHint: "Chú ý mệnh đề nhượng bộ 'Although...' và cụm từ 'infrastructure inertia' (sức ì hạ tầng) chỉ rào cản mang tính cấu trúc.",
     reason: "Cụm từ then chốt 'infrastructure inertia' (sức ì của hạ tầng cũ) giải thích nguyên nhân nhiên liệu hóa thạch vẫn chiếm tỉ trọng áp đảo, tương ứng với trở ngại mang tính cấu trúc (structural obstacles).",
     steps: [
       "Phương án A mâu thuẫn trực tiếp với 'still account for over 70%'.",
@@ -144,6 +150,8 @@ export function LatexEditorialHero() {
   const [fillValue, setFillValue] = useState<string>("");
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [isSurrendered, setIsSurrendered] = useState<boolean>(false);
+  const [showHint, setShowHint] = useState<boolean>(false);
 
   // Streak & Auto Check-in State
   const [mounted, setMounted] = useState(false);
@@ -156,8 +164,24 @@ export function LatexEditorialHero() {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }, []);
 
+  const todayDateFormatted = useMemo(() => {
+    const d = new Date();
+    const weekdays = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+    return `${weekdays[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+  }, []);
+
   useEffect(() => {
     setMounted(true);
+
+    // Dynamic rotation: Automatically select question of the day based on day of year
+    try {
+      const d = new Date();
+      const startOfYear = new Date(d.getFullYear(), 0, 1);
+      const diffDays = Math.floor((d.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24));
+      const dailyIndex = diffDays % HERO_QUESTIONS.length;
+      setActiveTab(dailyIndex);
+    } catch {}
+
     const syncStreak = () => {
       try {
         const raw = localStorage.getItem(STREAK_STORAGE_KEY);
@@ -182,6 +206,8 @@ export function LatexEditorialHero() {
     setFillValue("");
     setSelectedOption(null);
     setIsSubmitted(false);
+    setIsSurrendered(false);
+    setShowHint(false);
   };
 
   const triggerAutoCheckIn = () => {
@@ -252,6 +278,7 @@ export function LatexEditorialHero() {
   const handleFillSubmit = () => {
     if (!fillValue.trim()) return;
     setIsSubmitted(true);
+    setIsSurrendered(false);
     if (fillValue.trim() === currentQ.correctAnswer) {
       triggerAutoCheckIn();
     }
@@ -260,15 +287,23 @@ export function LatexEditorialHero() {
   const handleOptionSelect = (optId: string) => {
     setSelectedOption(optId);
     setIsSubmitted(true);
+    setIsSurrendered(false);
     if (optId === currentQ.correctAnswer) {
       triggerAutoCheckIn();
     }
+  };
+
+  const handleSurrenderAndShowSolution = () => {
+    setIsSubmitted(true);
+    setIsSurrendered(true);
   };
 
   const handleReset = () => {
     setFillValue("");
     setSelectedOption(null);
     setIsSubmitted(false);
+    setIsSurrendered(false);
+    setShowHint(false);
   };
 
   const isCorrect = currentQ.type === "fill-in" 
@@ -330,9 +365,14 @@ export function LatexEditorialHero() {
               <span className="w-3 h-3 rounded-full bg-amber-400 border border-amber-600 inline-block"></span>
               <span className="w-3 h-3 rounded-full bg-emerald-500 border border-emerald-700 inline-block"></span>
             </div>
-            <span className="font-mono font-bold text-xs text-slate-900 pl-1 border-l border-slate-300">
-              khảo-thí-hsa-2026.tex
-            </span>
+            <div className="flex items-center gap-2 pl-1 border-l border-slate-300">
+              <span className="font-mono font-bold text-xs text-slate-900">
+                khảo-thí-hsa-2026.tex
+              </span>
+              <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono text-[10px] font-semibold">
+                {todayDateFormatted}
+              </span>
+            </div>
 
             {/* Daily Streak & Check-in Pill */}
             {mounted && (
@@ -419,28 +459,40 @@ export function LatexEditorialHero() {
             {isSubmitted && (
               <div className="p-5 rounded-xl bg-slate-50 border-2 border-slate-900 space-y-3 text-xs leading-relaxed animate-in fade-in duration-200">
                 <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                  <span className={`font-bold text-sm font-sans flex items-center gap-1.5 ${isCorrect ? "text-emerald-700" : "text-red-600"}`}>
-                    {isCorrect ? (
-                      <>
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>Chính xác! Kết quả đúng là {currentQ.correctAnswer}.</span>
-                      </>
-                    ) : (
-                      <>
-                        <XCircle className="w-4 h-4" />
-                        <span>Chưa chính xác (Bạn chọn: {currentQ.type === "fill-in" ? fillValue : selectedOption}). Đáp án chuẩn là {currentQ.correctAnswer}.</span>
-                      </>
-                    )}
-                  </span>
+                  {isSurrendered ? (
+                    <span className="font-bold text-sm font-sans flex items-center gap-1.5 text-blue-900">
+                      <BookOpen className="w-4 h-4 text-blue-600 shrink-0" />
+                      <span>Chế độ học tập: Đáp án chuẩn là {currentQ.correctAnswer}.</span>
+                    </span>
+                  ) : isCorrect ? (
+                    <span className="font-bold text-sm font-sans flex items-center gap-1.5 text-emerald-700">
+                      <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      <span>Chính xác! Kết quả đúng là {currentQ.correctAnswer}.</span>
+                    </span>
+                  ) : (
+                    <span className="font-bold text-sm font-sans flex items-center gap-1.5 text-red-600">
+                      <XCircle className="w-4 h-4 shrink-0" />
+                      <span>Chưa chính xác (Bạn chọn: {currentQ.type === "fill-in" ? fillValue : selectedOption}). Đáp án chuẩn là {currentQ.correctAnswer}.</span>
+                    </span>
+                  )}
                   <button 
                     type="button" 
                     onClick={handleReset} 
-                    className="text-slate-600 hover:text-slate-950 underline font-mono text-xs flex items-center gap-1"
+                    className="text-slate-600 hover:text-slate-950 underline font-mono text-xs flex items-center gap-1 cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Thử lại</span>
                   </button>
                 </div>
+
+                {isSurrendered && (
+                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-blue-950 font-sans text-xs flex items-start gap-2">
+                    <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                    <p className="leading-relaxed">
+                      Bạn đã mở hướng dẫn giải chi tiết để tiếp thu phương pháp tư duy. Do chưa tự hoàn thành, câu hỏi này không tính điểm danh streak hôm nay. Hãy nghiên cứu kỹ các bước biến đổi bên dưới!
+                    </p>
+                  </div>
+                )}
 
                 <div>
                   <span className="font-bold text-slate-900 font-mono text-[11px] uppercase tracking-wider">Mấu chốt tư duy:</span>
@@ -511,16 +563,10 @@ export function LatexEditorialHero() {
                     <button 
                       type="button" 
                       onClick={handleFillSubmit}
-                      className="btn-brutal px-5 py-3 rounded-xl bg-slate-900 text-white font-mono font-bold text-xs border-2 border-slate-900 shadow-brutal shrink-0"
+                      className="btn-brutal px-5 py-3 rounded-xl bg-slate-900 text-white font-mono font-bold text-xs border-2 border-slate-900 shadow-brutal shrink-0 cursor-pointer"
                     >
                       Chấm bài
                     </button>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
-                    <span>Gợi ý bấm nhanh:</span>
-                    <button type="button" onClick={() => setFillValue("-6")} className="px-2 py-0.5 rounded bg-white border border-slate-300 hover:border-slate-900 font-bold">-6</button>
-                    <button type="button" onClick={() => setFillValue("6")} className="px-2 py-0.5 rounded bg-white border border-slate-300 hover:border-slate-900 font-bold">6</button>
-                    <button type="button" onClick={() => setFillValue("-12")} className="px-2 py-0.5 rounded bg-white border border-slate-300 hover:border-slate-900 font-bold">-12</button>
                   </div>
                 </div>
               ) : (
@@ -534,7 +580,7 @@ export function LatexEditorialHero() {
                       const isChosen = selectedOption === opt.id;
                       const isAnswer = opt.id === currentQ.correctAnswer;
                       
-                      let btnClass = "w-full p-3 rounded-xl border-2 border-slate-300 bg-white hover:border-slate-900 text-left text-xs font-semibold flex items-center justify-between transition-all";
+                      let btnClass = "w-full p-3 rounded-xl border-2 border-slate-300 bg-white hover:border-slate-900 text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer";
                       if (isSubmitted) {
                         if (isAnswer) {
                           btnClass = "w-full p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold text-xs flex items-center justify-between";
@@ -574,14 +620,51 @@ export function LatexEditorialHero() {
                 </div>
               )}
 
+              {/* Pedagogy Actions: Method Clue & "Chưa nghĩ ra" Surrender Button */}
+              <div className="space-y-2.5 pt-1">
+                {/* Method Clue Toggle */}
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setShowHint(!showHint)}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-blue-700 hover:text-blue-900 cursor-pointer"
+                  >
+                    <HelpCircle className="w-3.5 h-3.5" />
+                    <span>{showHint ? "Ẩn gợi ý phương pháp" : "Gợi ý định hướng (Không mất lượt)"}</span>
+                  </button>
+
+                  {showHint && (
+                    <div className="mt-2 p-3 bg-blue-50/80 border border-blue-200 rounded-xl text-xs text-blue-950 font-sans leading-relaxed animate-in fade-in">
+                      <span className="font-bold font-mono text-[10.5px] uppercase block text-blue-800 mb-1">Định hướng giải:</span>
+                      <MathText text={currentQ.methodHint} />
+                    </div>
+                  )}
+                </div>
+
+                {/* Honest Learning Exit: Chưa giải được */}
+                {!isSubmitted && (
+                  <button
+                    type="button"
+                    onClick={handleSurrenderAndShowSolution}
+                    className="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Chưa nghĩ ra · Mở hướng dẫn giải chi tiết</span>
+                  </button>
+                )}
+              </div>
+
               {/* Guidelines Info */}
-              <div className="p-3 bg-white rounded-xl border border-slate-300 text-xs text-slate-600 space-y-1">
-                <div className="font-bold text-slate-900 flex items-center gap-1.5 text-[11.5px]">
-                  <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span>Quy định làm bài thi HSA:</span>
+              <div className="p-3 bg-white rounded-xl border border-slate-300 text-xs text-slate-600 space-y-1.5">
+                <div className="font-bold text-slate-900 flex items-center justify-between text-[11.5px]">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                    <span>Cơ chế câu hỏi hằng ngày:</span>
+                  </div>
+                  <span className="font-mono text-[10px] text-slate-400">Tự động xoay tua</span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-slate-500 font-sans">
-                  Học sinh không được mang máy tính có chức năng nhớ văn bản. 15 câu điền số yêu cầu nhập chính xác giá trị số thập phân hoặc số nguyên âm/dương.
+                  Hệ thống tự động thay đổi câu hỏi trọng tâm mỗi ngày từ ngân hàng đề chuẩn HSA, luân phiên 5 cấu phần: Hình học không gian TikZ, Đồ thị giải tích, Ngữ văn, Khoa học tự nhiên và Tiếng Anh khảo thí.
                 </p>
               </div>
 
