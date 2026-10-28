@@ -224,7 +224,7 @@ export function StudentActivityStreakCard() {
     : "0%";
 
   return (
-    <div className="relative mx-auto max-w-md w-full rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xl shadow-slate-200/50 space-y-4 font-sans text-slate-800 transition-all hover:shadow-2xl hover:shadow-slate-200/60">
+    <div className="relative mx-auto max-w-md w-full rounded-2xl border-2 border-slate-900 bg-white p-5 sm:p-6 shadow-brutal space-y-4 font-sans text-slate-800 transition-all">
       
       {/* Celebration Popup Toast */}
       {showCelebration && (

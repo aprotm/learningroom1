@@ -26,6 +26,7 @@ import {
   GraduationCap
 } from "lucide-react";
 import { LatexEditorialHero } from "@/components/home/LatexEditorialHero";
+import { StudentActivityStreakCard } from "@/components/home/StudentActivityStreakCard";
 import { HsaExamStructureSection } from "@/components/home/HsaExamStructureSection";
 import { TargetScoreCalculator } from "@/components/home/TargetScoreCalculator";
 import { HsaSectionExamHub } from "@/components/exam/HsaSectionExamHub";
@@ -195,6 +196,47 @@ export function PrecisionExamView({
         {/* ======================================================================= */}
         <section id="hero-section" className="pt-2 sm:pt-4">
           <LatexEditorialHero />
+        </section>
+
+        {/* ======================================================================= */}
+        {/* 🔹 ĐIỂM DANH HẰNG NGÀY & NHẬT KÝ ÔN LUYỆN (DAILY STREAK)               */}
+        {/* ======================================================================= */}
+        <section id="daily-streak-section" className="scroll-mt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 bg-white rounded-2xl border-2 border-slate-900 p-6 sm:p-8 shadow-brutal flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 font-mono font-bold text-xs uppercase">
+                  <span>●</span>
+                  <span>THỬ THÁCH HẰNG NGÀY · DUY TRÌ PHẢN XẠ</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-sans font-black text-slate-950 tracking-tight">
+                  Điểm Danh & Nhật Ký Luyện Đề Tuần
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed">
+                  Thi ĐGNL HSA là bài kiểm tra phản xạ và sự bền bỉ. Giải đúng 1 câu hỏi trên bảng đề thi mỗi ngày để tự động ghi nhận điểm danh, duy trì chuỗi Streak và tích lũy điểm kinh nghiệm (+20 XP).
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 pt-2 font-mono">
+                <div className="p-3 sm:p-4 rounded-xl bg-slate-50 border-2 border-slate-900 shadow-brutal-sm text-center">
+                  <div className="text-[11px] text-slate-500 font-bold uppercase">Mục tiêu ngày</div>
+                  <div className="text-base sm:text-xl font-black text-blue-700 mt-0.5">15 Phút</div>
+                </div>
+                <div className="p-3 sm:p-4 rounded-xl bg-slate-50 border-2 border-slate-900 shadow-brutal-sm text-center">
+                  <div className="text-[11px] text-slate-500 font-bold uppercase">Thưởng điểm danh</div>
+                  <div className="text-base sm:text-xl font-black text-amber-600 mt-0.5">+20 XP</div>
+                </div>
+                <div className="p-3 sm:p-4 rounded-xl bg-slate-50 border-2 border-slate-900 shadow-brutal-sm text-center">
+                  <div className="text-[11px] text-slate-500 font-bold uppercase">Chu kỳ rà soát</div>
+                  <div className="text-base sm:text-xl font-black text-emerald-700 mt-0.5">7 Ngày</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center">
+              <StudentActivityStreakCard />
+            </div>
+          </div>
         </section>
 
         {/* ======================================================================= */}
