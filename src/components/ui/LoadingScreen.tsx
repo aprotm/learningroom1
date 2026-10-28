@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Sparkles, Brain, GraduationCap, Clock, CheckCircle2, Lightbulb, Compass, Zap, Atom, BookOpen, Sigma } from "lucide-react";
 
 interface LoadingScreenProps {
@@ -260,16 +261,33 @@ export function LoadingScreen({
     return () => clearInterval(tipInterval);
   }, []);
 
+  // Mount state for SSR portal safety
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Lock background body scroll when fullscreen loading is visible
+  useEffect(() => {
+    if (fullScreen && !isDismissed && typeof document !== "undefined") {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [fullScreen, isDismissed]);
+
   const activeTip = HSA_TIPS[tipIndex];
   const TipIcon = activeTip.icon;
 
   if (isDismissed) return null;
 
   const containerClasses = fullScreen
-    ? "fixed inset-0 z-[9999] flex items-center justify-center bg-white/95 backdrop-blur-2xl p-4 sm:p-6 overflow-y-auto"
+    ? "fixed inset-0 z-[999999] w-screen h-screen flex items-center justify-center bg-slate-950/85 backdrop-blur-xl p-4 sm:p-6 overflow-hidden select-none"
     : "w-full py-16 flex items-center justify-center p-4";
 
-  return (
+  const content = (
     <div className={containerClasses} role="status" aria-live="polite">
       {/* Background Decorative Ambient Glows */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -383,4 +401,10 @@ export function LoadingScreen({
       </div>
     </div>
   );
+
+  if (fullScreen && mounted && typeof document !== "undefined") {
+    return createPortal(content, document.body);
+  }
+
+  return content;
 }

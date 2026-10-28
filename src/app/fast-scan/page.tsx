@@ -113,7 +113,7 @@ export default function FastScanPage() {
               <Sparkles className="w-3.5 h-3.5" />
               <span>CHỨNG THƯ CHẨN ĐOÁN NĂNG LỰC HSA (FAST-SCAN)</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-serif font-black text-slate-950">
+            <h1 className="text-2xl sm:text-3xl font-sans font-black text-slate-950">
               Kết Quả Đánh Giá Năng Lực 10 Phút
             </h1>
             <p className="text-xs text-slate-500 font-mono">
@@ -220,7 +220,7 @@ export default function FastScanPage() {
             HSA
           </div>
           <div className="flex items-baseline gap-1.5">
-            <span className="font-serif font-black text-slate-950 text-base">Khảo Thí HSA</span>
+            <span className="font-sans font-black text-slate-950 text-base">Khảo Thí HSA</span>
             <span className="text-[11px] font-mono font-bold text-blue-600">· Fast-Scan 10p</span>
           </div>
         </Link>
@@ -289,7 +289,7 @@ export default function FastScanPage() {
           </div>
 
           {/* Stem Text */}
-          <div className="text-base sm:text-lg font-serif text-slate-950 leading-relaxed">
+          <div className="text-base sm:text-lg font-sans text-slate-950 leading-relaxed font-normal">
             <MathText text={currentQ.stem} />
           </div>
 

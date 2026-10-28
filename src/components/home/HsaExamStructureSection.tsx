@@ -8,7 +8,7 @@ export function HsaExamStructureSection() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-2 border-slate-900 pb-4">
         <div>
           <div className="text-xs font-mono font-bold text-blue-700 uppercase tracking-wider">QUY CHUẨN ĐỀ THI ĐHQGHN</div>
-          <h2 className="text-2xl font-serif font-black text-slate-950 tracking-tight mt-0.5">
+          <h2 className="text-2xl font-sans font-black text-slate-950 tracking-tight mt-0.5">
             Cấu Trúc 3 Phần & Định Mức Thời Gian Từng Câu
           </h2>
         </div>
@@ -30,7 +30,7 @@ export function HsaExamStructureSection() {
               <span className="font-black text-slate-900">75 Phút</span>
             </div>
             
-            <h3 className="text-lg font-serif font-black text-slate-950">
+            <h3 className="text-lg font-sans font-black text-slate-950">
               Toán Học & Xử Lí Số Liệu
             </h3>
 
@@ -60,7 +60,7 @@ export function HsaExamStructureSection() {
               <span className="font-black text-slate-900">60 Phút</span>
             </div>
             
-            <h3 className="text-lg font-serif font-black text-slate-950">
+            <h3 className="text-lg font-sans font-black text-slate-950">
               Ngôn Ngữ & Văn Học
             </h3>
 
@@ -90,7 +90,7 @@ export function HsaExamStructureSection() {
               <span className="font-black text-slate-900">60 Phút</span>
             </div>
             
-            <h3 className="text-lg font-serif font-black text-slate-950">
+            <h3 className="text-lg font-sans font-black text-slate-950">
               Khoa Học HOẶC Tiếng Anh
             </h3>
 
