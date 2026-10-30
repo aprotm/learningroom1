@@ -27,7 +27,7 @@ export interface HeroQuestionItem {
   trapWarning: string;
 }
 
-const HERO_QUESTIONS: HeroQuestionItem[] = [
+export const HERO_QUESTIONS: HeroQuestionItem[] = [
   {
     id: "q-math-3d",
     badge: "Phần 1: Tư Duy Định Lượng",
