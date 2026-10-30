@@ -547,7 +547,7 @@ export function LatexEditorialHero() {
               {currentQ.type === "fill-in" ? (
                 <div className="space-y-3">
                   <label className="block text-xs font-mono font-bold text-slate-700">
-                    Nhập giá trị biểu thức $T$:
+                    <MathText text="Nhập giá trị biểu thức $T$:" />
                   </label>
                   <div className="flex items-center gap-2">
                     <input 
