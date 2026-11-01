@@ -783,7 +783,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-26-a",
-          "explanation": "Phép thử là chọn 7 câu hỏi từ 40 câu hỏi \\(\\Rightarrow n(\\Omega) = C_{40}^{7}\\).\nGọi biến cố \\(A\\): \"Chọn 7 câu có đủ 3 loại câu hỏi (khó, trung bình, dễ) và số câu hỏi dễ không ít hơn 4\".\nTa có các kết quả thuận lợi cho biến cố \\(A\\) như sau:\nTH1: 4 câu dễ, 2 câu trung bình, 1 câu khó có \\(C_{20}^{4}.C_{15}^{2}.5\\) cách\nTH2: 4 câu dễ, 1 câu trung bình, 2 câu khó có \\(C_{20}^{4}.15.C_{5}^{2}\\) cách\nTH3: 5 câu dễ, 1 câu trung bình, 1 câu khó có \\(C_{20}^{5}.15.5\\) cách\nVậy số để có thể ra là: \\(n(A) = C_{20}^{4}.C_{15}^{2}.5 + C_{20}^{4}.15.C_{5}^{2} + C_{20}^{5}.15.5\\)\nXác suất cần tìm là \\(P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{C_{20}^{4}.C_{15}^{2}.5 + C_{20}^{4}.15.C_{5}^{2} + C_{20}^{5}.15.5}{C_{40}^{7}} = \\frac{915}{3848} \\approx 0,238\\).",
+          "explanation": "Phép thử là chọn 7 câu hỏi từ 40 câu hỏi $\\Rightarrow n(\\Omega) = C_{40}^{7}$.\nGọi biến cố $A$: \"Chọn 7 câu có đủ 3 loại câu hỏi (khó, trung bình, dễ) và số câu hỏi dễ không ít hơn 4\".\nTa có các kết quả thuận lợi cho biến cố $A$ như sau:\nTH1: 4 câu dễ, 2 câu trung bình, 1 câu khó có $C_{20}^{4}.C_{15}^{2}.5$ cách\nTH2: 4 câu dễ, 1 câu trung bình, 2 câu khó có $C_{20}^{4}.15.C_{5}^{2}$ cách\nTH3: 5 câu dễ, 1 câu trung bình, 1 câu khó có $C_{20}^{5}.15.5$ cách\nVậy số để có thể ra là: $n(A) = C_{20}^{4}.C_{15}^{2}.5 + C_{20}^{4}.15.C_{5}^{2} + C_{20}^{5}.15.5$\nXác suất cần tìm là $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{C_{20}^{4}.C_{15}^{2}.5 + C_{20}^{4}.15.C_{5}^{2} + C_{20}^{5}.15.5}{C_{40}^{7}} = \\frac{915}{3848} \\approx 0,238$.",
           "subject": "Toán học",
           "topic": "Toán thực tế",
           "imageUrl": null
@@ -1154,7 +1154,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-48-d",
-          "explanation": "Tổng doanh thu xuất khẩu phần mềm của 12 công ty:\n- Giai đoạn 1997 – 1998 là 2889,54 triệu Rupee.\n- Giai đoạn 1999 – 2000 là 7618,82 triệu Rupee.\n\nTỉ trọng xuất khẩu phần mềm của công ty Tata Consultancy Services:\n- Giai đoạn 1997 – 1998 là \\(\\frac{955,27}{2889,54} \\cdot 100\\% \\approx 33,06\\%\\).\n- Giai đoạn 1999 – 2000 là \\(\\frac{1820,35}{7618,82} \\cdot 100\\% \\approx 23,89\\%\\).\n\nVậy tỉ trọng xuất khẩu phần mềm của công ty Tata Consultancy Services đã giảm \\(33,06\\% - 23,89\\% = 9,17\\%\\).",
+          "explanation": "Tổng doanh thu xuất khẩu phần mềm của 12 công ty:\n- Giai đoạn 1997 – 1998 là 2889,54 triệu Rupee.\n- Giai đoạn 1999 – 2000 là 7618,82 triệu Rupee.\n\nTỉ trọng xuất khẩu phần mềm của công ty Tata Consultancy Services:\n- Giai đoạn 1997 – 1998 là $\\frac{955,27}{2889,54} \\cdot 100\\% \\approx 33,06\\%$.\n- Giai đoạn 1999 – 2000 là $\\frac{1820,35}{7618,82} \\cdot 100\\% \\approx 23,89\\%$.\n\nVậy tỉ trọng xuất khẩu phần mềm của công ty Tata Consultancy Services đã giảm $33,06\\% - 23,89\\% = 9,17\\%$.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
           "imageUrl": "/Images/fig_cau_0048_table_revenue.png",
@@ -1167,7 +1167,7 @@
         {
           "id": "dinh-luong-08-q49",
           "questionNumber": 48,
-          "text": "Nếu tổng kim ngạch xuất khẩu phần mềm của 12 công ty trong giai đoạn 2000 – 2001 cũng bằng giai đoạn 1999 – 2000 thì doanh thu của công ty Patni Computers giai đoạn 2000 – 2001 là:\n295,51 \\((100\\% + 34, 38\\%) \\approx 397, 11\\) (triệu Rupee)\nTrong giai đoạn 2000 – 2001, thị phần xuất khẩu phần mềm của Patni Computers trong 12 công ty là:\n\\(\\frac{397, 11}{1000 \\cdot 10^3} \\approx 0, 04\\%\\).",
+          "text": "Nếu tổng kim ngạch xuất khẩu phần mềm của 12 công ty trong giai đoạn 2000 – 2001 cũng bằng giai đoạn 1999 – 2000 thì doanh thu của công ty Patni Computers giai đoạn 2000 – 2001 là:\n295,51 $(100\\% + 34, 38\\%) \\approx 397, 11$ (triệu Rupee)\nTrong giai đoạn 2000 – 2001, thị phần xuất khẩu phần mềm của Patni Computers trong 12 công ty là:\n$\\frac{397, 11}{1000 \\cdot 10^3} \\approx 0, 04\\%$.",
           "options": [
             {
               "id": "opt-49-a",
@@ -1188,7 +1188,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-49-a",
-          "explanation": "Nếu tốc độ tăng trưởng của công ty Patni Computers giai đoạn 2000 – 2001 cũng bằng giai đoạn 1999 – 2000 thì doanh thu của công ty Patni Computers giai đoạn 2000 – 2001 là:\n295,51 \\((100\\% + 34, 38\\%) \\approx 397, 11\\) (triệu Rupee)\nTrong giai đoạn 2000 – 2001, thị phần xuất khẩu phần mềm của Patni Computers trong 12 công ty là:\n\\(\\frac{397, 11}{1000 \\cdot 10^3} \\approx 0, 04\\%\\).",
+          "explanation": "Nếu tốc độ tăng trưởng của công ty Patni Computers giai đoạn 2000 – 2001 cũng bằng giai đoạn 1999 – 2000 thì doanh thu của công ty Patni Computers giai đoạn 2000 – 2001 là:\n295,51 $(100\\% + 34, 38\\%) \\approx 397, 11$ (triệu Rupee)\nTrong giai đoạn 2000 – 2001, thị phần xuất khẩu phần mềm của Patni Computers trong 12 công ty là:\n$\\frac{397, 11}{1000 \\cdot 10^3} \\approx 0, 04\\%$.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
           "imageUrl": "/Images/fig_cau_0048_table_revenue.png",
@@ -1222,7 +1222,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-50-b",
-          "explanation": "- Tốc độ tăng trưởng của công ty trong giai đoạn 1997 – 1999 là \\(\\frac{290,03-113,16}{113,16} \\approx 156,3\\%\\), cao hơn và gấp khoảng \\(\\frac{156,3}{42,83} \\approx 3\\), 6 lần so với tốc độ tăng trưởng của công ty trong giai đoạn 1998 – 2000.\n- Trong giai đoạn 1997 – 1998, doanh thu của công ty Cognizant chỉ bằng khoảng \\(\\frac{113,16}{955,27} \\approx 12\\%\\) so với Tata Consultancy Services.\n- Trong giai đoạn 1998 – 1999, doanh thu của công ty Cognizant gấp khoảng \\(\\frac{290,03}{103,95} \\approx 2\\), 8 lần so với Silverline Technologies.",
+          "explanation": "- Tốc độ tăng trưởng của công ty trong giai đoạn 1997 – 1999 là $\\frac{290,03-113,16}{113,16} \\approx 156,3\\%$, cao hơn và gấp khoảng $\\frac{156,3}{42,83} \\approx 3$, 6 lần so với tốc độ tăng trưởng của công ty trong giai đoạn 1998 – 2000.\n- Trong giai đoạn 1997 – 1998, doanh thu của công ty Cognizant chỉ bằng khoảng $\\frac{113,16}{955,27} \\approx 12\\%$ so với Tata Consultancy Services.\n- Trong giai đoạn 1998 – 1999, doanh thu của công ty Cognizant gấp khoảng $\\frac{290,03}{103,95} \\approx 2$, 8 lần so với Silverline Technologies.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
           "imageUrl": "/Images/fig_cau_0048_table_revenue.png",

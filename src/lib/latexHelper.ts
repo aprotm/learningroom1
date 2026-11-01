@@ -20,9 +20,9 @@ export function autoWrapBareLatex(str: string): string {
       }
     );
 
-    // 2. Bọc các lệnh LaTeX đơn lẻ còn lại
+    // 2. Bọc các lệnh LaTeX đơn lẻ còn lại (hỗ trợ dấu âm/dương và ngoặc nhọn lồng nhau sâu đến 3 cấp)
     segment = segment.replace(
-      /(\\([a-zA-Z]+)(?:\{[^}]*\}|\[[^\]]*\])*(?:_\{?[^}\s\\]+\}?)?(?:\^\{?[^}\s\\]+\}?)?)/g,
+      /([-+]?\\([a-zA-Z]+)(?:\{(?:[^{}]*|\{(?:[^{}]*|\{[^{}]*\})*\})*\}|\[[^\]]*\])*(?:_\{(?:[^{}]*|\{[^{}]*\})*\}|_\w+)?(?:\^\{(?:[^{}]*|\{[^{}]*\})*\}|\^\w+)?)/g,
       (match, expr, cmd) => {
         if (
           [
@@ -127,9 +127,9 @@ export function autoConvertRawMathToLatex(content: string): string {
     let segment = parts[i];
     if (!segment) continue;
 
-    // 0. Bọc các lệnh LaTeX bị rò rỉ bên ngoài $...$
+    // 0. Bọc các lệnh LaTeX bị rò rỉ bên ngoài $...$ (hỗ trợ dấu âm/dương và ngoặc nhọn lồng nhau)
     segment = segment.replace(
-      /(\\([a-zA-Z]+)(?:\{[^}]*\}|\[[^\]]*\])*(?:_\{?[^}\s\\]+\}?)?(?:\^\{?[^}\s\\]+\}?)?)/g,
+      /([-+]?\\([a-zA-Z]+)(?:\{(?:[^{}]*|\{(?:[^{}]*|\{[^{}]*\})*\})*\}|\[[^\]]*\])*(?:_\{(?:[^{}]*|\{[^{}]*\})*\}|_\w+)?(?:\^\{(?:[^{}]*|\{[^{}]*\})*\}|\^\w+)?)/g,
       (match, expr, cmd) => {
         if (
           ["begin", "end", "newline", "indent", "vspace", "hspace", "Images", "href"].includes(
@@ -316,6 +316,20 @@ export function preprocessLatex(content: string): string {
   if (!content) return "";
   let text = content;
 
+  // 0000. Tự chữa lành lỗi unescaped TeX & corrupted tokens TRƯỚC mọi bước khác
+  // Phục hồi ký tự điều khiển JSON (CR=0x0D, FF=0x0C) bị unescape thành \r, \f
+  text = text.replace(/\r(?=ight\b)/g, "\\r");
+  text = text.replace(/\r(?=rightarrow\b)/g, "\\r");
+  text = text.replace(/\r(?=ightleftharpoons\b)/g, "\\r");
+  text = text.replace(/\f(?=rac\{)/g, "\\f");
+  text = text.replace(/\\nightarrow\b/g, "\\rightarrow");
+  text = text.replace(/\\nightleftharpoons\b/g, "\\rightleftharpoons");
+  text = text.replace(/\\night([\)\|\.|\]\}])/g, "\\right$1");
+  text = text.replace(/\\night\b/g, "\\right");
+  text = text.replace(/\\neft\b/g, "\\left");
+  text = text.replace(/[\x0c]rac\{/g, "\\frac{");
+  text = text.replace(/(?<![a-zA-Z\\])rac\{/g, "\\frac{");
+
   // 000. Giải mã các thực thể HTML tránh lỗi sập bộ phân tích KaTeX
   text = decodeHtmlEntities(text);
 
@@ -328,9 +342,19 @@ export function preprocessLatex(content: string): string {
     /\\n(?!(?:eq|e\b|u\b|abla|otin|ot\b|atural|eg\b|i\b|oindent|ewline|ewpage|mid|parallel|vdash|vDash|cong|sim|prec|succ|subset|supset|leq|geq|less|gtr|leftarrow|rightarrow|leftrightarrow|Leftarrow|Rightarrow|Leftrightarrow))/g,
     "\n"
   );
-
   // 0a2. Chuẩn hóa môi trường rỗng \begin{} / \end{} do lỗi OCR
   text = text.replace(/\\begin\{\s*\}/g, "\\begin{cases}").replace(/\\end\{\s*\}/g, "\\end{cases}");
+
+  // 0a3. Tự chữa lành lỗi OCR / JSON escape corruption:
+  // - Lỗi rụng backslash trước frac: []rac{ hoặc bare rac{
+  text = text.replace(/[\x0c]rac\{/g, "\\frac{");
+  text = text.replace(/(?<![a-zA-Z\\])rac\{/g, "\\frac{");
+
+  // - Lỗi rụng \r thành \night hoặc \nightarrow hoặc \nightleftharpoons
+  text = text.replace(/\\nightarrow\b/g, "\\rightarrow");
+  text = text.replace(/\\nightleftharpoons\b/g, "\\rightleftharpoons");
+  text = text.replace(/\\night\b/g, "\\right");
+  text = text.replace(/\\neft\b/g, "\\left");
 
   // 0b. Chuyển đổi chuẩn delimiter \[...\] -> $$...$$ và \(...\) -> $...$
   text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_m, inner) => `\n$$\n${inner.trim()}\n$$\n`);

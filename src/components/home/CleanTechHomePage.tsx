@@ -808,7 +808,7 @@ export function CleanTechHomePage({ initialExams = [], session = null }: CleanTe
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-mono font-bold text-[10px] border border-blue-200">
-                    {exam.code || exam.id.toUpperCase()}
+                    {exam.id.toUpperCase()}
                   </span>
                   <div className="flex items-center gap-2 text-[11px] text-slate-500 font-medium">
                     <span className="flex items-center gap-1">
@@ -836,7 +836,7 @@ export function CleanTechHomePage({ initialExams = [], session = null }: CleanTe
 
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                 <span className="text-[11px] text-slate-500 font-medium">
-                  {exam.passingScore ? `Chuẩn đạt: ${exam.passingScore} điểm` : "Thang 150 điểm"}
+                  Thang 150 điểm
                 </span>
 
                 <Link
