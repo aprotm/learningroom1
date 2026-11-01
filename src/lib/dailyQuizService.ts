@@ -321,7 +321,7 @@ export function mapBankQuestionToSampleItem(
   }
 
   const rawExpl = q.explanation || "";
-  let methodHint = "Vận dụng kiến thức lý thuyết chuẩn hóa và suy luận logic.";
+  let methodHint = "";
   let reason = rawExpl || "Căn cứ vào dữ kiện đề bài và kiến thức trọng tâm để xác định phương án đúng.";
   const steps: string[] = [];
 
@@ -338,7 +338,14 @@ export function mapBankQuestionToSampleItem(
       steps.push(l.replace(/^[-*•]\s*/, ""));
     }
     if (steps.length > 0) {
-      reason = steps.join(" ");
+      reason = steps.join("\n");
+    }
+  } else if (rawExpl) {
+    const lines = rawExpl.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (lines.length > 1) {
+      for (const l of lines) {
+        steps.push(l);
+      }
     }
   }
 

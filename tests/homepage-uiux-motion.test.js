@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-const COMPONENT_PATH = path.resolve("src/components/home/CleanTechHomePage.tsx");
+const rootDir = fs.existsSync(path.resolve(process.cwd(), "src")) ? process.cwd() : path.resolve("E:/hsa-practice-platform");
+const COMPONENT_PATH = path.resolve(rootDir, "src/components/home/CleanTechHomePage.tsx");
 
 test("CleanTechHomePage UI/UX & Motion Integrity Suite", async (t) => {
   const content = fs.readFileSync(COMPONENT_PATH, "utf8");

@@ -826,42 +826,72 @@ export function CleanTechHomePage({
                 {/* Pedagogical Breakdown Cards */}
                 <div className="bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-4 text-xs">
                   
-                  {/* Thinking Anchor */}
-                  <div>
-                    <h3 className="font-bold text-slate-900 mb-1 text-xs uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                      <span>Mấu chốt tư duy:</span>
-                    </h3>
-                    <p className="text-slate-700 leading-relaxed">
-                      <MathText text={currentQ.reason} />
-                    </p>
+                  {/* Official Correct Answer Banner */}
+                  <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-lg text-emerald-950 flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="font-bold text-emerald-800 uppercase tracking-wider">Đáp án chính xác:</span>
+                      <span className="font-bold font-mono text-sm px-2 py-0.5 bg-emerald-100 border border-emerald-300 rounded text-emerald-950">
+                        {currentQ.correctAnswer}
+                      </span>
+                      {currentQ.options?.find(
+                        (o) => o.label === currentQ.correctAnswer || o.id === currentQ.correctAnswer
+                      ) && (
+                        <span className="text-slate-700 font-medium">
+                          — <MathText text={currentQ.options.find((o) => o.label === currentQ.correctAnswer || o.id === currentQ.correctAnswer)?.text || ""} />
+                        </span>
+                      )}
+                    </div>
                   </div>
+
+                  {/* Thinking Anchor - Only show when there is a distinct methodHint different from the full solution */}
+                  {currentQ.methodHint &&
+                    currentQ.methodHint.trim().length > 0 &&
+                    currentQ.methodHint !== currentQ.reason && (
+                      <div className="bg-blue-50/70 p-3.5 rounded-xl border border-blue-200/80 text-sm">
+                        <h3 className="font-bold text-slate-900 mb-1 text-xs uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                          <span>Mấu chốt tư duy:</span>
+                        </h3>
+                        <p className="text-slate-700 leading-relaxed font-sans text-xs">
+                          <MathText text={currentQ.methodHint} />
+                        </p>
+                      </div>
+                    )}
 
                   {/* Step-by-Step Derivation */}
                   <div>
                     <h3 className="font-bold text-slate-900 mb-2 text-xs uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5 text-slate-600" />
-                      <span>Các bước biến đổi:</span>
+                      <span>Lời giải chi tiết:</span>
                     </h3>
-                    <div className="space-y-1.5 pl-3 border-l-2 border-blue-500/30">
-                      {currentQ.steps.map((st, i) => (
-                        <div key={i} className="text-slate-800 leading-relaxed font-sans">
-                          <MathText text={`- ${st}`} />
+                    <div className="space-y-1.5 pl-3 border-l-2 border-blue-500/30 text-slate-800 leading-relaxed font-sans">
+                      {currentQ.steps && currentQ.steps.length > 1 ? (
+                        currentQ.steps.map((st, i) => (
+                          <div key={i} className="leading-relaxed">
+                            <MathText text={st.startsWith("-") ? st : `- ${st}`} />
+                          </div>
+                        ))
+                      ) : (
+                        <div className="leading-relaxed">
+                          <MathText text={currentQ.reason || currentQ.steps?.[0] || ""} />
                         </div>
-                      ))}
+                      )}
                     </div>
                   </div>
 
                   {/* Amber Trap Warning Box */}
-                  <div className="p-3 bg-amber-50/90 rounded-lg border border-amber-300 text-amber-950 flex items-start gap-2.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-bold block mb-0.5 text-amber-900">Cảnh báo bẫy sai lầm:</span>
-                      <span className="leading-relaxed">
-                        <MathText text={currentQ.trapWarning} />
-                      </span>
+                  {currentQ.trapWarning && currentQ.trapWarning.trim().length > 0 && (
+                    <div className="p-3 bg-amber-50/90 rounded-lg border border-amber-300 text-amber-950 flex items-start gap-2.5">
+                      <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block mb-0.5 text-amber-900">Cảnh báo bẫy sai lầm:</span>
+                        <span className="leading-relaxed">
+                          <MathText text={currentQ.trapWarning} />
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                 </div>
 
