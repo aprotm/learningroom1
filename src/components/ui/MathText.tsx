@@ -41,7 +41,7 @@ function MathTextComponent({
     const preparedText = preprocessLatex(autoConvertRawMathToLatex(autoEncloseNakedLatex(rawText)));
 
     // 2. Tách chuỗi theo các khối toán học: $$...$$ (display) và $...$ (inline)
-    const segments = preparedText.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$|<[^>]+>)/g);
+    const segments = preparedText.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
 
     return segments.map((seg, idx) => {
       if (!seg) return null;
@@ -107,17 +107,53 @@ function MathTextComponent({
         }
       }
 
-      // Plain text segment (hỗ trợ phân tách xuống dòng \n và chữ in đậm **...**)
-      const textParts = seg.split(/(\*\*[^*]+\*\*|\n)/g);
+      // Prose segment (hỗ trợ phân tách xuống dòng \n, thẻ HTML <strong>, <em>, <b>, <i> và Markdown **...**, *...*)
+      const textParts = seg.split(/(<strong>[\s\S]*?<\/strong>|<em>[\s\S]*?<\/em>|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|\n)/g);
       return (
         <span key={idx} suppressHydrationWarning>
           {textParts.map((sub, sIdx) => {
+            if (!sub) return null;
             if (sub === "\n") return <br key={sIdx} />;
+            if (sub.startsWith("<strong>") && sub.endsWith("</strong>")) {
+              return (
+                <strong key={sIdx} className="font-bold text-slate-900">
+                  {sub.slice(8, -9)}
+                </strong>
+              );
+            }
+            if (sub.startsWith("<b>") && sub.endsWith("</b>")) {
+              return (
+                <strong key={sIdx} className="font-bold text-slate-900">
+                  {sub.slice(3, -4)}
+                </strong>
+              );
+            }
+            if (sub.startsWith("<em>") && sub.endsWith("</em>")) {
+              return (
+                <em key={sIdx} className="italic text-slate-900">
+                  {sub.slice(4, -5)}
+                </em>
+              );
+            }
+            if (sub.startsWith("<i>") && sub.endsWith("</i>")) {
+              return (
+                <em key={sIdx} className="italic text-slate-900">
+                  {sub.slice(3, -4)}
+                </em>
+              );
+            }
             if (sub.startsWith("**") && sub.endsWith("**")) {
               return (
                 <strong key={sIdx} className="font-bold text-slate-900">
                   {sub.slice(2, -2)}
                 </strong>
+              );
+            }
+            if (sub.startsWith("*") && sub.endsWith("*")) {
+              return (
+                <em key={sIdx} className="italic text-slate-900">
+                  {sub.slice(1, -1)}
+                </em>
               );
             }
             return sub;

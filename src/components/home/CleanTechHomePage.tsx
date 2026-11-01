@@ -7,6 +7,12 @@ import { UserSession } from "@/types/user";
 import { MathText } from "@/components/ui/MathText";
 import { TargetScoreCalculator } from "@/components/home/TargetScoreCalculator";
 import {
+  SampleQuestionItem,
+  HsaScienceSubject,
+  getScheduledScienceSubject,
+  BUILTIN_SCIENCE_FALLBACKS,
+} from "@/lib/dailyQuizTypes";
+import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
@@ -23,24 +29,7 @@ import {
   Play
 } from "lucide-react";
 
-export interface SampleQuestionItem {
-  id: string;
-  badge: string;
-  indexInfo: string;
-  subjectTab: "math" | "lit" | "phys" | "eng";
-  mathIndex?: number;
-  type: "mcq" | "fill-in";
-  stem: string;
-  hasImage?: boolean;
-  imageSrc?: string;
-  imageCaption?: string;
-  options?: { id: string; label: string; text: string }[];
-  correctAnswer: string;
-  methodHint: string;
-  reason: string;
-  steps: string[];
-  trapWarning: string;
-}
+export type { SampleQuestionItem } from "@/lib/dailyQuizService";
 
 const SAMPLE_QUESTIONS: SampleQuestionItem[] = [
   {
@@ -118,9 +107,10 @@ const SAMPLE_QUESTIONS: SampleQuestionItem[] = [
   },
   {
     id: "q-phys",
-    badge: "Phần 3: Khoa Học Tự Nhiên",
-    indexInfo: "Câu 11 / 50 · Trắc Nghiệm Vật Lí",
-    subjectTab: "phys",
+    badge: "Phần 3: Khoa Học",
+    indexInfo: "Môn: Vật lí · Hiện tượng Cảm ứng điện từ · Trắc nghiệm 4 lựa chọn",
+    subjectTab: "science",
+    scienceSubject: "Vật lí",
     type: "mcq",
     stem: "Cách làm nào dưới đây có thể tạo ra dòng điện cảm ứng trong một cuộn dây dẫn kín?",
     hasImage: false,
@@ -166,25 +156,57 @@ const SAMPLE_QUESTIONS: SampleQuestionItem[] = [
 
 const SUBJECT_TABS = [
   { id: "math", label: "Toán" },
-  { id: "lit", label: "Ngữ Văn" },
-  { id: "phys", label: "Vật Lí" },
+  { id: "lit", label: "Ngữ văn" },
+  { id: "science", label: "Khoa học" },
   { id: "eng", label: "Tiếng Anh" },
 ] as const;
+
+export type DailyQuizSubjectTab = (typeof SUBJECT_TABS)[number]["id"] | "phys";
 
 interface CleanTechHomePageProps {
   initialExams: ExamSummary[];
   session?: UserSession | null;
+  dailyQuestions?: Record<"math" | "lit" | "science" | "eng", SampleQuestionItem>;
 }
 
-export function CleanTechHomePage({ initialExams = [], session = null }: CleanTechHomePageProps) {
+export function CleanTechHomePage({
+  initialExams = [],
+  session = null,
+  dailyQuestions,
+}: CleanTechHomePageProps) {
   // Sample Question State
-  const [activeSubject, setActiveSubject] = useState<"math" | "lit" | "phys" | "eng">("math");
+  const [activeSubject, setActiveSubject] = useState<DailyQuizSubjectTab>("math");
   const [activeMathIndex, setActiveMathIndex] = useState<number>(0);
   const [fillValue, setFillValue] = useState<string>("");
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [isSurrendered, setIsSurrendered] = useState<boolean>(false);
   const [hasCheckedIn, setHasCheckedIn] = useState<boolean>(false);
+
+  // Dynamic calendar date formatting for the title bar badge
+  const todayFormatted = useMemo(() => {
+    const d = new Date();
+    const dayNames = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
+    const dayName = dayNames[d.getDay()];
+    const day = String(d.getDate()).padStart(2, "0");
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const year = d.getFullYear();
+    return `${dayName}, ${day}/${month}/${year}`;
+  }, []);
+
+  // Compute resolved daily questions: prioritize dailyQuestions prop, fallback to rotated dynamic computation
+  const resolvedDailyQuestions = useMemo(() => {
+    if (dailyQuestions && dailyQuestions.science) {
+      return dailyQuestions;
+    }
+    const scheduledSci = getScheduledScienceSubject(new Date());
+    return {
+      math: SAMPLE_QUESTIONS[0],
+      lit: SAMPLE_QUESTIONS[2],
+      science: BUILTIN_SCIENCE_FALLBACKS[scheduledSci] || SAMPLE_QUESTIONS[2],
+      eng: SAMPLE_QUESTIONS[3],
+    };
+  }, [dailyQuestions]);
 
   // Exam Catalog State
   const [searchQuery, setSearchQuery] = useState("");
@@ -193,13 +215,27 @@ export function CleanTechHomePage({ initialExams = [], session = null }: CleanTe
 
   // Compute current question based on active tab and math index
   const currentQ = useMemo(() => {
-    if (activeSubject === "math") {
-      return SAMPLE_QUESTIONS.find((q) => q.subjectTab === "math" && q.mathIndex === activeMathIndex) || SAMPLE_QUESTIONS[0];
-    }
-    return SAMPLE_QUESTIONS.find((q) => q.subjectTab === activeSubject) || SAMPLE_QUESTIONS[0];
-  }, [activeSubject, activeMathIndex]);
+    const normSubject = activeSubject === "phys" ? "science" : activeSubject;
 
-  const handleTabChange = (subj: "math" | "lit" | "phys" | "eng") => {
+    if (normSubject === "math") {
+      if (activeMathIndex === 1) {
+        return SAMPLE_QUESTIONS.find((q) => q.subjectTab === "math" && q.mathIndex === 1) || SAMPLE_QUESTIONS[1];
+      }
+      return resolvedDailyQuestions?.math || SAMPLE_QUESTIONS[0];
+    }
+    if (normSubject === "science") {
+      return resolvedDailyQuestions?.science || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "science") || SAMPLE_QUESTIONS[2];
+    }
+    if (normSubject === "lit") {
+      return resolvedDailyQuestions?.lit || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "lit") || SAMPLE_QUESTIONS[2];
+    }
+    if (normSubject === "eng") {
+      return resolvedDailyQuestions?.eng || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "eng") || SAMPLE_QUESTIONS[3];
+    }
+    return SAMPLE_QUESTIONS[0];
+  }, [activeSubject, activeMathIndex, resolvedDailyQuestions]);
+
+  const handleTabChange = (subj: DailyQuizSubjectTab) => {
     setActiveSubject(subj);
     setFillValue("");
     setSelectedOption(null);
@@ -375,7 +411,7 @@ export function CleanTechHomePage({ initialExams = [], session = null }: CleanTe
                   khảo-thí-hsa-2026.tex
                 </span>
                 <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono text-[10px] font-semibold">
-                  Thứ Sáu, 30/10/2026
+                  {todayFormatted}
                 </span>
               </div>
 
@@ -395,22 +431,25 @@ export function CleanTechHomePage({ initialExams = [], session = null }: CleanTe
               </div>
             </div>
 
-            {/* 4 PURE SUBJECT TABS (Zero Technical Jargon) */}
+            {/* 4 PURE SUBJECT TABS (Toán, Ngữ văn, Khoa học, Tiếng Anh) */}
             <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
-              {SUBJECT_TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleTabChange(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-lg border transition-all cursor-pointer ${
-                    activeSubject === tab.id
-                      ? "bg-slate-900 text-white font-bold border-slate-900 shadow-brutal-sm"
-                      : "bg-white text-slate-800 font-semibold border-slate-300 hover:border-slate-900"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+              {SUBJECT_TABS.map((tab) => {
+                const isActive = activeSubject === tab.id || (tab.id === "science" && activeSubject === "phys");
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleTabChange(tab.id)}
+                    className={`px-3.5 py-1.5 rounded-lg border transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-slate-900 text-white font-bold border-slate-900 shadow-brutal-sm"
+                        : "bg-white text-slate-800 font-semibold border-slate-300 hover:border-slate-900"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
 
           </div>
@@ -420,10 +459,15 @@ export function CleanTechHomePage({ initialExams = [], session = null }: CleanTe
             
             {/* Question Meta Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 text-xs">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
                   {currentQ.badge}
                 </span>
+                {currentQ.scienceSubject && (
+                  <span className="font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 text-xs">
+                    Môn hôm nay: {currentQ.scienceSubject}
+                  </span>
+                )}
                 <span className="text-slate-500 font-medium">
                   {currentQ.indexInfo}
                 </span>

@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CleanTechHomePage } from "@/components/home/CleanTechHomePage";
 import { getCurrentSession } from "@/lib/auth";
+import { getDailyQuizQuestions } from "@/lib/dailyQuizService";
 
 export const revalidate = 60;
 
@@ -19,6 +20,14 @@ export default async function HomePage() {
     publishedExams = [];
   }
 
+  // Deterministic daily questions for all 4 HSA tabs: Toán, Ngữ văn, Khoa học, Tiếng Anh
+  let dailyQuestions;
+  try {
+    dailyQuestions = getDailyQuizQuestions(new Date());
+  } catch (err) {
+    console.error("Failed to generate daily questions on HomePage:", err);
+  }
+
   return (
     <div className="min-h-screen bg-[#FAFAFA] math-grid-paper flex flex-col font-sans selection:bg-[#1D4ED8] selection:text-white">
       {/* Global Header Navigation with Session & User Dropdown */}
@@ -29,6 +38,7 @@ export default async function HomePage() {
         <CleanTechHomePage 
           initialExams={publishedExams} 
           session={session}
+          dailyQuestions={dailyQuestions}
         />
       </div>
 

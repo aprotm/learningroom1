@@ -9,6 +9,7 @@ exports.enhanceKatexHtml = enhanceKatexHtml;
 exports.normalizeFractions = normalizeFractions;
 exports.preprocessLatex = preprocessLatex;
 exports.decodeHtmlEntities = decodeHtmlEntities;
+exports.normalizeMarkdownQuotes = normalizeMarkdownQuotes;
 exports.compileMathInText = compileMathInText;
 exports.compileRawMathToLatex = compileRawMathToLatex;
 
@@ -162,12 +163,28 @@ function cleanMathAndProseSpacing(content) {
     }
     return parts.join("");
 }
+function normalizeMarkdownQuotes(content) {
+    if (!content || typeof content !== "string")
+        return content;
+    var parts = content.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g);
+    for (var i = 0; i < parts.length; i += 2) {
+        var seg = parts[i];
+        if (!seg)
+            continue;
+        seg = seg.replace(/\*\*\s*([“"‘'«„](?:[^\n*]|\n(?!\n))*?[”"’'»])\s*\*\*/g, "<strong>$1</strong>");
+        seg = seg.replace(/(?<!\*)\*\s*([“"‘'«„](?:[^\n*]|\n(?!\n))*?[”"’'»])\s*\*(?!\*)/g, "<em>$1</em>");
+        parts[i] = seg;
+    }
+    return parts.join("");
+}
 function preprocessLatex(content) {
     if (!content)
         return "";
     var text = content;
     // 000. Giải mã các thực thể HTML tránh lỗi sập bộ phân tích KaTeX
     text = decodeHtmlEntities(text);
+    // 000b. Chuẩn hóa nhấn mạnh Markdown bọc dấu ngoặc kép thành thẻ HTML emphasis tags
+    text = normalizeMarkdownQuotes(text);
 
     // 0a2. Chuẩn hóa môi trường rỗng \begin{} / \end{} do lỗi OCR
     text = text.replace(/\\begin\{\s*\}/g, "\\begin{cases}").replace(/\\end\{\s*\}/g, "\\end{cases}");

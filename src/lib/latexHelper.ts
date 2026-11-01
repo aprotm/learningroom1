@@ -312,6 +312,33 @@ export function cleanMathAndProseSpacing(content: string): string {
   return parts.join("");
 }
 
+/**
+ * Chuẩn hóa các định dạng nhấn mạnh Markdown bọc dấu ngoặc kép (e.g. **"..."**, *"..."*, hoặc biến thể ngoặc cong)
+ * thành thẻ HTML hợp lệ (<strong> hoặc <em>) để tránh bị CommonMark render thành dấu hoa thị trần thô.
+ * Đồng thời bảo toàn 100% các khối toán học LaTeX ($...$ và $$...$$).
+ */
+export function normalizeMarkdownQuotes(content: string): string {
+  if (!content || typeof content !== "string") return content;
+
+  // Tách biệt tuyệt đối các khối toán học $$...$$ và $...$
+  const parts = content.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g);
+
+  for (let i = 0; i < parts.length; i += 2) {
+    let seg = parts[i];
+    if (!seg) continue;
+
+    // 1. In đậm bọc dấu ngoặc kép/đơn/ngoặc cong/guillemets: **"..."**, **“...”**, **‘...’**, **'...'**, **«...»**, **„...”**
+    seg = seg.replace(/\*\*\s*([“"‘'«„](?:[^\n*]|\n(?!\n))*?[”"’'»])\s*\*\*/g, "<strong>$1</strong>");
+
+    // 2. In nghiêng bọc dấu ngoặc: *"..."*, *“...”*, *‘...’*, *'...'*, *«...»*, *„...”*
+    seg = seg.replace(/(?<!\*)\*\s*([“"‘'«„](?:[^\n*]|\n(?!\n))*?[”"’'»])\s*\*(?!\*)/g, "<em>$1</em>");
+
+    parts[i] = seg;
+  }
+
+  return parts.join("");
+}
+
 export function preprocessLatex(content: string): string {
   if (!content) return "";
   let text = content;
@@ -344,6 +371,9 @@ export function preprocessLatex(content: string): string {
 
   // 000. Giải mã các thực thể HTML tránh lỗi sập bộ phân tích KaTeX
   text = decodeHtmlEntities(text);
+
+  // 000b. Chuẩn hóa nhấn mạnh Markdown bọc dấu ngoặc kép (**"..."**, *"..."*, curly quotes) thành HTML emphasis tags
+  text = normalizeMarkdownQuotes(text);
 
   // 00. Khử lỗi Markdown Ordered List hijacking khi đáp án hoặc dòng chỉ chứa số kèm dấu chấm (e.g. "2.", "77.")
   // Trong CommonMark, một số kèm dấu chấm ở đầu dòng (e.g. "77.") bị parse thành <ol><li></li></ol> rỗng
