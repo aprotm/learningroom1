@@ -421,36 +421,33 @@
           "imageUrl": null
         },
         {
-          "id": "dinh-luong-09-q15",
+          "id": "dinh-luong-01-q8",
           "questionNumber": 15,
-          "text": "Cho hàm số $f(x), g(x)$ có đồ thị như hình vẽ. Đặt $h(x)=\\frac{f(x)}{g(x)}$. Tính $h^{\\prime}(2)$ (đạo hàm của hàm số $h(x)$ tại $x=2$).",
+          "text": "Hệ thống định vị một vị trí cần có 3 bộ phận cơ bản: Thứ nhất là bộ phận không gian để phát sóng (vệ tinh, máy phát, ...); thứ hai là bộ phận trung tâm điều khiển (trạm mặt đất); thứ ba là bộ phận thu sóng (điện thoại, máy thu, ... có kèm phần mềm tính toán). Người ta sử dụng tính chất giao nhau của hai đường hypabol để định vị. Hai máy phát tín hiệu $A, B$ cách nhau $100\\;km$ truyền tín hiệu đến vị trí $C$. Tại $C$, tín hiệu nhận được từ $B$ sớm hơn $2\\;s$ so với $A$. Biết vận tốc truyền tín hiệu trong không khí là $335\\;m/s$. Vị trí có thể của điểm $C$ đúng nhất là (đơn vị trên mỗi trục tọa độ là $1\\;km$)",
+          "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-15-a",
-              "text": "$h^{\\prime}(2)=\\frac{4}{49}$."
+              "id": "opt-8-a",
+              "text": "$C \\in (H): \\frac{x^2}{0, 335} - \\frac{y^2}{50} = 1$"
             },
             {
-              "id": "opt-15-b",
-              "text": "$h^{\\prime}(2)=-\\frac{4}{49}$."
+              "id": "opt-8-b",
+              "text": "$C \\in (H): \\frac{x^2}{0, 4489} - \\frac{y^2}{2500} = 1$"
             },
             {
-              "id": "opt-15-c",
-              "text": "$h^{\\prime}(2)=\\frac{2}{7}$."
+              "id": "opt-8-c",
+              "text": "$C \\in (H): \\frac{x^2}{0, 67} - \\frac{y^2}{50} = 1$"
             },
             {
-              "id": "opt-15-d",
-              "text": "$h^{\\prime}(2)=-\\frac{2}{7}$."
+              "id": "opt-8-d",
+              "text": "$C \\in (H): \\frac{x^2}{0, 112225} - \\frac{y^2}{2500} = 1$"
             }
           ],
-          "type": "multiple-choice",
-          "correctAnswerId": "opt-15-b",
-          "explanation": "Đáp án\n$h^{\\prime}(2)=-\\frac{4}{49}$.\nGiải thích\nXét $x \\in(-\\infty ; 4)$,\n\n**ta có:**\nĐồ thị $y=g(x)$ là đường thẳng nên $g(x)$ có dạng $g(x)=a x+b$ và đồ thị $y=g(x)$ đi qua hai điểm $(0 ; 3)$ và $(2 ; 7)$ nên $g(x)=2 x+3$.\nĐồ thị $y=f(x)$ là Parabol nên $f(x)$ có dạng $f(x)=c x^{2}+d x+e$ và đồ thị $y=f(x)$ đi qua điểm $(0 ; 6)$ và có đỉnh là $(2 ; 2)$ nên $f(x)=x^{2}-4 x+6$.\nSuy ra $h(x)=\\frac{f(x)}{g(x)}=\\frac{x^{2}-4 x+6}{2 x+3}$ khi $x \\in(-\\infty ; 4)$,\nTa có $h^{\\prime}(x)=\\frac{(2 x-4)(2 x+3)-2\\left(x^{2}-4 x+6\\right)}{(2 x+3)^{2}}$ mà $2 \\in(-\\infty ; 4)$ nên $h^{\\prime}(2)=-\\frac{4}{49}$.",
-          "subject": "Toán học",
-          "topic": "Hàm số",
+          "correctAnswerId": "opt-8-d",
+          "explanation": "![đồ thị hàm hyperbol](Images/fig_cau_0008_expl_4_776e6f.png)\n\nĐổi đơn vị: $335\\;m/s = 0,335\\;km/s$.\nDo nhận được tín hiệu từ $B$ sớm hơn nên điểm $C$ gần $B$ hơn.\nHiệu khoảng cách $CA - CB = v(t_A - t_B) = 0,335 . 2 = 0,67\\;(km)$.\nDựng hệ trục tọa độ $Oxy$ như hình vẽ.\n\nVị trí có thể của điểm $C$ nằm trên một nhánh hypbol $(H)$ nhận $A, B$ làm tiêu điểm và có hoành độ dương.\n\n**Ta có:** $c = 50$ và $|CA - CB| = 2a \\Leftrightarrow 2a = 0,67 \\Leftrightarrow a = 0,335$.\n$c^2 = a^2 + b^2 \\Leftrightarrow 50^2 = 0,335^2 + b^2 \\Leftrightarrow b^2 \\approx 2500$\nVậy $C \\in (H): \\frac{x^2}{0,112225} - \\frac{y^2}{2500} = 1$ và $x > 0$.",
           "imageUrl": null,
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "subject": "Toán học",
+          "topic": "Toán thực tế"
         },
         {
           "id": "dinh-luong-09-q16",
@@ -772,36 +769,33 @@
           "imageUrl": null
         },
         {
-          "id": "dinh-luong-09-q27",
+          "id": "dinh-luong-01-q9",
           "questionNumber": 27,
-          "text": "Có bao nhiêu hình chữ nhật trong hình vẽ dưới đây?",
+          "text": "Trong không gian $Oxyz$, cho điểm $A(-5; 2; 3)$ và $B$ là điểm đối xứng với $A$ qua trục $Oy$. Độ dài đoạn thẳng $AB$ bằng",
+          "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-27-a",
-              "text": "16"
+              "id": "opt-9-a",
+              "text": "$\\sqrt{34}$."
             },
             {
-              "id": "opt-27-b",
-              "text": "18"
+              "id": "opt-9-b",
+              "text": "$2\\sqrt{38}$."
             },
             {
-              "id": "opt-27-c",
-              "text": "15"
+              "id": "opt-9-c",
+              "text": "$2\\sqrt{34}$."
             },
             {
-              "id": "opt-27-d",
-              "text": "14"
+              "id": "opt-9-d",
+              "text": "$\\sqrt{38}$."
             }
           ],
-          "type": "multiple-choice",
-          "correctAnswerId": "opt-27-b",
-          "explanation": "18.\n\nGiải thích\nChọn 2 đỉnh trong 3 đỉnh chiều rộng có $C_{3}^{2}$ cách.\nChọn 2 đỉnh trong 4 đỉnh chiều dài có $C_{4}^{2}$ cách.\nTrong hình vẽ có $C_{3}^{2}. C_{4}^{2} = 18$ hình chữ nhật.",
-          "subject": "Toán học",
-          "topic": "Xác suất & Thống kê",
+          "correctAnswerId": "opt-9-c",
+          "explanation": "Vì $B$ là điểm đối xứng với $A$ qua trục $Oy$ nên $B(5; 2; -3)$.\nDo đó $\\vec{AB} = (10; 0; -6)$.\nVậy $AB = \\sqrt{100 + 36} = \\sqrt{136} = 2\\sqrt{34}$.",
           "imageUrl": null,
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "subject": "Toán học",
+          "topic": "Tọa độ Oxyz"
         },
         {
           "id": "dinh-luong-09-q28",

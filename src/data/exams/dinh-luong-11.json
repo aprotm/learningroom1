@@ -363,36 +363,33 @@
           "imageUrl": null
         },
         {
-          "id": "dinh-luong-11-q13",
+          "id": "dinh-luong-01-q10",
           "questionNumber": 13,
-          "text": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$. Đồ thị $y = f(x)$ như hình vẽ.\nSố đường tiệm cận đứng của đồ thị hàm số $y = \\frac{x^2 + x - 2}{f^2(x) - f(x)}$ là",
+          "text": "Gọi $S$ là tập hợp tất cả các số tự nhiên gồm 6 chữ số và các chữ số thuộc tập hợp $\\{1; 2; 3; 4\\}$. Chọn ngẫu nhiên một số thuộc $S$, xác suất để số đó có mặt số 1 ít nhất một lần bằng",
+          "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-13-a",
-              "text": "4"
+              "id": "opt-10-a",
+              "text": "$\\frac{729}{2048}$"
             },
             {
-              "id": "opt-13-b",
-              "text": "3"
+              "id": "opt-10-b",
+              "text": "$\\frac{5}{6}$"
             },
             {
-              "id": "opt-13-c",
-              "text": "2"
+              "id": "opt-10-c",
+              "text": "$\\frac{91}{1024}$"
             },
             {
-              "id": "opt-13-d",
-              "text": "5"
+              "id": "opt-10-d",
+              "text": "$\\frac{3367}{4096}$"
             }
           ],
-          "type": "multiple-choice",
-          "correctAnswerId": "opt-13-a",
-          "explanation": "Xét hàm số $y = \\frac{x^2 + x - 2}{f^2(x) - f(x)} = \\frac{(x - 1)(x + 2)}{f(x)[f(x) - 1]}.\nXét phương trình $f(x)[f(x) - 1] = 0 \\Leftrightarrow \\left[\\begin{array}{l} f(x) = 0 \\\\ f(x) = 1 \\end{array}\\right..\nVới $f(x) = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 1 \\text{ (kep)} \\\\ x = -2 \\text{ (don)} \\end{array}\\right. \\Rightarrow x = 1$ là tiệm cận đứng, $x = -2$ không là tiệm cận đứng.\nVới $f(x) = 1 \\Leftrightarrow \\left[\\begin{array}{l} x = 0 \\\\ x = x_1 \\in (0; 1) \\\\ x = x_2 \\in (-2; -1) \\end{array}\\right. \\Rightarrow x = 0, x = x_1, x = x_2$ đều là các đường tiệm cận đứng.\nVậy đồ thị hàm số có 4 đường tiệm cận đứng.",
-          "subject": "Toán học",
-          "topic": "Hàm số",
+          "correctAnswerId": "opt-10-d",
+          "explanation": "Ta có số các số tự nhiên có 6 chữ số và các chữ số thuộc tập hợp $\\{1; 2; 3; 4\\}$ là $4 \\times 4 \\times 4 \\times 4 \\times 4 \\times 4 = 4^6$, suy ra $n(\\Omega) = 4^6$.\nGọi $A$ là biến cố: \"Số lấy được có mặt số 1 ít nhất một lần\".\n$\\Rightarrow \\overline{A}$ là biến cố: \"Số lấy được không có mặt số 1\".\nKhi đó $n(\\overline{A}) = 3^6$.\n\nVậy xác suất cần tìm là $P(A) = 1 - P(\\overline{A}) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)} = 1 - \\frac{3^6}{4^6} = \\frac{3367}{4096}$.",
           "imageUrl": null,
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "subject": "Toán học",
+          "topic": "Xác suất & Thống kê"
         },
         {
           "id": "dinh-luong-11-q14",

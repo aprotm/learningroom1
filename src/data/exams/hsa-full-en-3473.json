@@ -405,35 +405,33 @@
           "subject": "Toán học"
         },
         {
-          "id": "dinh-luong-03-q15",
+          "id": "dinh-luong-01-q14",
           "questionNumber": 15,
-          "text": "Cho hàm số $y = ax^3 + bx^2 + cx + d (a, b, c, d \\in \\mathbb{R})$ có đồ thị là đường cong trong hình bên. Có bao nhiêu số dương trong các số $a, b, c, d$?",
+          "text": "Cho khối lăng trụ đứng $ABCD.A'B'C'D'$ có đáy là hình thôi cạnh $a$, $\\widehat{ABC} = 120^{\\circ}$. Biết góc giữa hai mặt phẳng $(A'BC)$ và $(A'CD)$ bằng $60^{\\circ}$. Tính thể tích $V$ của khối lăng trụ đã cho.",
           "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-15-a",
-              "text": "$1$."
+              "id": "opt-14-a",
+              "text": "$V = \\frac{3}{8}a^3$."
             },
             {
-              "id": "opt-15-b",
-              "text": "$3$."
+              "id": "opt-14-b",
+              "text": "$V = \\frac{3\\sqrt{6}}{8}a^3$."
             },
             {
-              "id": "opt-15-c",
-              "text": "$2$."
+              "id": "opt-14-c",
+              "text": "$V = \\frac{3\\sqrt{2}}{8}a^3$."
             },
             {
-              "id": "opt-15-d",
-              "text": "$4$."
+              "id": "opt-14-d",
+              "text": "$V = \\frac{3\\sqrt{3}}{8}a^3$."
             }
           ],
-          "correctAnswerId": "opt-15-a",
-          "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$\nĐồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$\nTa có $y' = 3ax^2 + 2bx + c$\nĐồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$\nVậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
+          "correctAnswerId": "opt-14-c",
+          "explanation": "Ta có $ABCD$ là hình thoi cạnh $a$, $\\widehat{ABC} = 120^0$ nên $BD = a$, $AC = a\\sqrt{3}$ và $S_{ABCD} = \\frac{1}{2}AC.BD = \\frac{a^2\\sqrt{3}}{2}$.\nGọi $O = AC \\cap BD$. Ta có $BD \\perp (A'AC) \\Rightarrow BD \\perp A'C$.\nKẻ $OM \\perp A'C$ tại $M$ thì $A'C \\perp (BDM) \\Rightarrow A'C \\perp MD$, do đó góc giữa hai mặt phẳng $(A'BC)$ và $(A'CD)$ là góc giữa hai đường thẳng $MB$ và $MD$. Vậy $\\widehat{BMD} = 60^0$ hoặc $\\widehat{BMD} = 120^0$.\nTH1. $\\widehat{BMD} = 60^0$ thì do $MB = MD$ nên tam giác $BMD$ là tam giác đều, do đó $OM = a\\frac{\\sqrt{3}}{2} \\Rightarrow OM = OC$ (vô lý vì $\\Delta OMC$ vuông tại $M$).\nTH2. $\\widehat{BMD} = 120^0$ thì do tam giác $BMD$ cân tại $M$ nên $\\widehat{BMO} = 60^0 \\Rightarrow MO = BO.\\cot 60^0 = \\frac{a\\sqrt{3}}{6}$, do đó $MC = \\sqrt{OC^2 - MO^2} = \\frac{a\\sqrt{6}}{3}$.\nCó tam giác $AA'C$ đồng dạng với tam giác $MOC$ nên $\\frac{AA'}{AC} = \\frac{MO}{MC} \\Rightarrow AA' = \\frac{a\\sqrt{6}}{4}$.\nVậy $V = AA'.S_{ABCD} = \\frac{a\\sqrt{6}}{4}.\\frac{a^2\\sqrt{3}}{2} = \\frac{3\\sqrt{2}}{8}a^3$.",
           "imageUrl": null,
           "subject": "Toán học",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "topic": "Hình học không gian"
         },
         {
           "id": "dinh-luong-03-q16",
@@ -800,35 +798,33 @@
           "subject": "Toán học"
         },
         {
-          "id": "dinh-luong-03-q29",
+          "id": "dinh-luong-01-q15",
           "questionNumber": 29,
-          "text": "Cho một lưới ô vuông gồm $9$ ô vuông nhỏ, mỗi ô vuông nhỏ có kích thước $1 \\times 1\\ (m)$ như hình vẽ bên. Con kiến thứ nhất ở vị trí $A$ muốn di chuyển lên vị trí $B$, con kiến thứ hai ở vị trí $B$ muốn di chuyển xuống vị trí $A$. Biết rằng con kiến thứ nhất chỉ có thể di chuyển ngẫu nhiên về phía bên phải hoặc lên trên, con kiến thứ hai chỉ có thể di chuyển ngẫu nhiên về phía bên trái hoặc xuống dưới (theo cạnh của các hình vuông). Hai con kiến xuất phát cùng một thời điểm và có cùng vận tốc di chuyển là $1\\ m/$ phút. Xác suất để hai con kiến gặp nhau trên đường đi là",
+          "text": "Một con châu chấu nhảy từ gốc tọa độ $O(0;0)$ đến điểm $A(9;0)$ dọc theo trục $Ox$ của hệ trục tọa độ $Oxy$ . Con châu chấu có bao nhiêu cách nhảy để đến điểm $A$ biết mỗi lần nó có thể nhảy 1 bước hoặc 2 bước ( 1 bước có độ dài 1 đơn vị).",
           "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-29-a",
-              "text": "$\\frac{5}{16}$."
+              "id": "opt-15-a",
+              "text": "47"
             },
             {
-              "id": "opt-29-b",
-              "text": "$\\frac{9}{64}$."
+              "id": "opt-15-b",
+              "text": "51"
             },
             {
-              "id": "opt-29-c",
-              "text": "$\\frac{1}{27}$."
+              "id": "opt-15-c",
+              "text": "55"
             },
             {
-              "id": "opt-29-d",
-              "text": "$\\frac{8}{15}$."
+              "id": "opt-15-d",
+              "text": "54"
             }
           ],
-          "correctAnswerId": "opt-29-a",
-          "explanation": "Để di chuyển đến đích, mỗi con kiến phải có hành trình $6\\ m$ . Vì hai con kiến xuất phát cùng thời điểm và cùng vận tốc di chuyển nên chúng chỉ có thể gặp nhau khi mỗi con kiến đều di chuyển được $3\\ m$ sau $3$ phút. Do vậy chúng chỉ có thể gặp nhau tại các giao điểm trên đường chéo chính $A_1A_2A_3A_4$ như hình vẽ.\n\nCoi đường đi hết $1$ cạnh hình vuông nhỏ là $1$ bước.\nHai con kiến đi $3$ bước bất kì có $\\left(2^3\\right)^2$ cách.\n- Con kiến thứ nhất đi đến vị trí $A_1$ :\n- Đi sang phải có: $C_3^0$ cách (do chỉ cần đi thẳng lên trên là đến $A_1$ ).\n- Đi lên trên có: $1^3 = 1$ cách.\n\n$\\Rightarrow$ Con kiến thứ nhất đi đến vị trí $A_1$ có $C_3^0$ cách.\n- Con kiến thứ hai đi đến vị trí $A_1$ :\n- Đi sang trái có: $C_3^0$ cách (do chỉ cần đi thẳng sang trái là đến $A_1$ ).\n- Đi lên trên có: $1^3 = 1$ cách.\n\n$\\Rightarrow$ Con kiến thứ hai đi đến vị trí $A_1$ có $C_3^0$ cách.\nVậy để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_1$ có $\\left(C_3^0\\right)^2$ cách\nTương tự\n\n**ta có:**\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_2$ có $\\left(C_3^1\\right)^2$ cách .\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_3$ có $\\left(C_3^2\\right)^2$ cách .\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_4$ có $\\left(C_3^3\\right)^2$ cách .\n\nVậy xác suất để hai con kiến gặp nhau trên đường đi là $\\frac{\\left(C_3^0\\right)^2 + \\left(C_3^1\\right)^2 + \\left(C_3^2\\right)^2 + \\left(C_3^3\\right)^2}{\\left(2^3\\right)^2} = \\frac{5}{16}$.",
+          "correctAnswerId": "opt-15-c",
+          "explanation": "Gọi $x, y$ lần lượt là số lần nhảy 1 bước và 2 bước của con châu chấu.\nTa có $x + 2y = 9$ . Do $x, y \\in \\mathbb{N}$ nên ta có các bộ số $(x; y)$ như sau: $\\{(9; 0); (7; 1); (5; 2); (3; 3); (1; 4)\\}$.\nVới mỗi cặp $(x; y)$ thỏa mãn số cách con châu chấu về đến đích là $C_{x+y}^{x}$ .\nVậy ta có $C_{9}^{9} + C_{8}^{7} + C_{7}^{5} + C_{6}^{3} + C_{5}^{1} = 55$ cách.",
           "imageUrl": null,
           "subject": "Toán học",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "topic": "Tổ hợp và Xác suất"
         },
         {
           "id": "dinh-luong-03-q30",
@@ -1343,35 +1339,33 @@
           "subject": "Toán học"
         },
         {
-          "id": "dinh-luong-02-q32",
+          "id": "dinh-luong-01-q16",
           "questionNumber": 50,
-          "text": "Có một khối gỗ dạng hình chóp $OABC$ có $OA, OB, OC$ đôi một vuông góc với nhau, $OA = 3\\text{cm}, OB = 6\\text{cm}, OC = 12\\text{cm}$ . Trên mặt $ABC$ người ta đánh dấu một điểm $M$ sau đó người ta cắt gọt khối gỗ để thu được một hình hộp chữ nhật có $OM$ là một đường chéo đồng thời hình hộp có ba mặt nằm trên ba mặt của tứ diện (xem hình vẽ). Thể tích lớn nhất của khối gỗ hình hộp chữ nhật bằng",
+          "text": "Gọi $S$ là tập hợp tất cả các số tự nhiên có 5 chữ số đôi một khác nhau. Chọn ngẫu nhiên một số thuộc $S$, xác suất để số đó có hai chữ số tận cùng có cùng tính chẵn lẻ bằng",
           "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-32-a",
-              "text": "$8\\text{ cm}^3$."
+              "id": "opt-16-a",
+              "text": "$\\frac{4}{9}$."
             },
             {
-              "id": "opt-32-b",
-              "text": "$24\\text{ cm}^3$."
+              "id": "opt-16-b",
+              "text": "$\\frac{32}{81}$."
             },
             {
-              "id": "opt-32-c",
-              "text": "$12\\text{ cm}^3$."
+              "id": "opt-16-c",
+              "text": "$\\frac{2}{5}$."
             },
             {
-              "id": "opt-32-d",
-              "text": "$36\\text{ cm}^3$."
+              "id": "opt-16-d",
+              "text": "$\\frac{32}{45}$."
             }
           ],
-          "correctAnswerId": "opt-32-a",
-          "explanation": "Giả sử $d(M, (OBC)) = a, d(M, (OAC)) = b, d(M, (OAB)) = c$.\nSuy ra thể tích khối hộp bằng $V = abc$\nMặt khác $V_{OABC} = V_{M.OAB} + V_{M.OAC} + V_{M.OBC} \\Leftrightarrow \\frac{1}{6}.3.6.12 = \\frac{1}{6}.3.6.c + \\frac{1}{6}.3.12.b + \\frac{1}{6}.6.12.a$\n$\\Leftrightarrow \\frac{a}{3} + \\frac{b}{6} + \\frac{c}{12} = 1 \\Rightarrow 1 \\ge 3\\sqrt[3]{\\frac{a}{3}\\frac{b}{6}\\frac{c}{12}} \\Rightarrow a.b.c \\le \\frac{12.6.3}{27} = 8\\text{ (cm}^3\\text{).}$\nDấu bằng xảy ra khi $\\frac{a}{3} = \\frac{b}{6} = \\frac{c}{12} = \\frac{1}{3} \\Leftrightarrow a = 1, b = 2, c = 4$.",
+          "correctAnswerId": "opt-16-a",
+          "explanation": "Số các số tự nhiên có 5 chữ số đôi một khác nhau là $9.9.8.7.6 = 27216$, nên số phần tử của không gian mẫu bằng $n(\\Omega) = C_{27216}^1 = 27216$.\nGọi $B$ là biến cố chọn được số tự nhiên có 5 chữ số đôi một khác nhau là hai chữ số tận cùng có cùng tính chẵn lẻ, thì $\\overline{B}$ gồm các trường hợp sau.\nTH1. Trong hai chữ số tận cùng có chữ số $0$, có $C_5^1.P_2.A_8^3 = 3360$ số.\nTH2. Trong hai chữ số tận cùng không có chữ số $0$, có $C_5^1.C_4^1.P_2.7.7.6 = 11760$ số.\nVậy xác suất của biến cố cần tìm là $P(B) = 1 - P(\\overline{B}) = 1 - \\frac{3360 + 11760}{27216} = \\frac{4}{9}$.",
           "imageUrl": null,
           "subject": "Toán học",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "topic": "Xác suất & Thống kê"
         }
       ],
       "contexts": [

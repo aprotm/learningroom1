@@ -75,10 +75,11 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
     const sectionScores: SectionScoreSummary[] = exam.sections.map((sec) => {
       let secCorrect = 0;
       let secAnswered = 0;
-      const secTotal = sec.questions.length;
+      const activeQuestions = sec.questions.filter((q) => !q.is_quarantined);
+      const secTotal = activeQuestions.length;
       totalQuestionsCount += secTotal;
 
-      sec.questions.forEach((q) => {
+      activeQuestions.forEach((q) => {
         const userAns = answers[q.id];
         const correctAns = q.correctAnswerId || "";
 

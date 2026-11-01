@@ -15,33 +15,39 @@
       "durationMinutes": 75,
       "questions": [
         {
-          "id": "full-q1",
-          "questionNumber": 1,
+          "id": "dinh-luong-01-q1",
+          "section": "quantitative",
           "subject": "Toán học",
-          "text": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ. Điểm cực tiểu của hàm số đã cho là:",
+          "topic": "Tổ hợp và Xác suất",
+          "type": "multiple-choice",
+          "text": "Một lớp có 12 bạn nam và 10 bạn nữ đạt học lực giỏi trong tổng số 30 bạn nam và 20 bạn nữ. Chọn ngẫu nhiên 2 học sinh trong lớp. Khi đó số phần tử của biến cố “Chọn được hai học sinh giỏi trong đó có một bạn nam và một bạn nữ” là",
           "options": [
             {
-              "id": "opt-f1-a",
-              "text": "$x = 2$"
+              "id": "opt-1-a",
+              "text": "50"
             },
             {
-              "id": "opt-f1-b",
-              "text": "$x = -1$"
+              "id": "opt-1-b",
+              "text": "18"
             },
             {
-              "id": "opt-f1-c",
-              "text": "$y = -3$"
+              "id": "opt-1-c",
+              "text": "120"
             },
             {
-              "id": "opt-f1-d",
-              "text": "$x = 0$"
+              "id": "opt-1-d",
+              "text": "600"
             }
           ],
-          "correctAnswerId": "opt-f1-a",
-          "explanation": "Quan sát đồ thị hoặc bảng biến thiên, hàm số chuyển từ nghịch biến sang đồng biến tại $x = 2$, do đó điểm cực tiểu là $x = 2$.",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "correctAnswerId": "opt-1-c",
+          "explanation": "Số cách chọn một bạn nam là học sinh giỏi là 12.\nSố cách chọn một bạn nữ là học sinh giỏi là 10.\nVậy số cách chọn 2 bạn trong đó có 1 bạn nam và 1 bạn nữ là 10.12 = 120 (cách chọn).\nVậy số phần tử của biến cố là 120.",
+          "imageUrl": null,
+          "difficulty": 3,
+          "validationStatus": "validated",
+          "reviewStatus": "approved",
+          "source": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #01",
+          "createdAt": "2026-10-09T13:47:51.360Z",
+          "questionNumber": 1
         },
         {
           "id": "full-q2",
@@ -475,35 +481,33 @@
           "subject": "Toán học"
         },
         {
-          "id": "dinh-luong-07-q32",
+          "id": "dinh-luong-01-q11",
           "questionNumber": 27,
-          "text": "Cho hai hàm số $f(x) = ax^3 + bx^2 + cx - \\frac{1}{2}$ và $g(x) = dx^2 + ex + 1 \\ (a, b, c, d, e \\in \\mathbb{R})$. Biết rằng đồ thị hàm số $y = f(x)$ và $y = g(x)$ cắt nhau tại 3 điểm có hoành độ lần lượt là $-3; -1; 1$ (tham khảo hình vẽ). Hình phẳng giới hạn bởi 2 đồ thị đã cho có diện tích bằng",
+          "text": "Cho phương trình $\\frac{2 \\sin x + \\cos x + 1}{\\sin x - 2 \\cos x + 3} = m (*)$. Tổng các giá trị nguyên của m để phương trình (*) có nghiệm là",
           "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-32-a",
-              "text": "$5$."
+              "id": "opt-11-a",
+              "text": "3"
             },
             {
-              "id": "opt-32-b",
-              "text": "$\\frac{9}{2}$."
+              "id": "opt-11-b",
+              "text": "1"
             },
             {
-              "id": "opt-32-c",
-              "text": "$4$."
+              "id": "opt-11-c",
+              "text": "2"
             },
             {
-              "id": "opt-32-d",
-              "text": "$8$."
+              "id": "opt-11-d",
+              "text": "5"
             }
           ],
-          "correctAnswerId": "opt-32-c",
-          "explanation": "Phương trình hoành độ giao điểm của hai đồ thị $y = f(x)$ và $y = g(x)$ là\n$ax^3 + bx^2 + cx - \\frac{1}{2} = dx^2 + ex + 1 \\Leftrightarrow ax^3 + (b - d)x^2 + (c - e)x - \\frac{3}{2} = 0 \\ (*)$\nDo đồ thị hàm số $y = f(x)$ và $y = g(x)$ cắt nhau tại ba điểm có hoành độ lần lượt là $-3; -1; 1$ nên phương trình $(*)$ có ba nghiệm $x = -3; x = -1; x = 1$. Khi đó ta có hệ phương trình\n$\\begin{cases} -27a + 9(b - d) - 3(c - e) - \\frac{3}{2} = 0 \\\\ -a + (b - d) - (c - e) - \\frac{3}{2} = 0 \\\\ a + (b - d) + (c - e) - \\frac{3}{2} = 0 \\end{cases} \\Leftrightarrow \\begin{cases} b - d = \\frac{3}{2} \\\\ a = \\frac{1}{2} \\\\ c - e = \\frac{-1}{2} \\end{cases}$.\nSuy ra $f(x) - g(x) = \\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}$.\nVậy hình phẳng giới hạn bởi hai đồ thị hàm số đã cho có diện tích là\n$S = \\int_{-3}^{-1} (f(x) - g(x))\\mathrm{d}x + \\int_{-1}^{1} (g(x) - f(x))\\mathrm{d}x$\n$= \\int_{-3}^{-1} \\left(\\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}\\right)\\mathrm{d}x - \\int_{-1}^{1} \\left(\\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}\\right)\\mathrm{d}x$\n$= 2 + 2 = 4$.",
+          "correctAnswerId": "opt-11-a",
+          "explanation": "Ta có $\\sin x - 2\\cos x + 3 = 0$ vô nghiệm nên\n$PT \\Leftrightarrow 2\\sin x + \\cos x + 1 = m(\\sin x - 2\\cos x + 3)$\n$\\Leftrightarrow (2-m)\\sin x + (1+2m)\\cos x = 3m-1$\nVậy để phương trình có nghiệm thì $(2-m)^2 + (1+2m)^2 \\ge (3m-1)^2 \\Leftrightarrow -\\frac{1}{2} \\le m \\le 2$",
           "imageUrl": null,
           "subject": "Toán học",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "topic": "Tổ hợp và Xác suất"
         },
         {
           "id": "dinh-luong-07-q1",
@@ -3488,35 +3492,33 @@
           "subject": "Khoa học"
         },
         {
-          "id": "khoa-hoc-01-q32",
+          "id": "khoa-hoc-01-q4",
           "questionNumber": 132,
-          "text": "Dựa vào bảng tuần hoàn trên hình vẽ, cho các phát biểu sau:\n(a) Các nguyên tố thuộc cùng một chu kì được xếp chung hàng.\n(b) Các nguyên tố được xếp chung cột thuộc cùng nhóm A.\n(c) Thứ tự nhóm A từ nhóm IA đến VIIIA được xếp theo chiều từ trái sang phải.\n(d) Chu kì 1, 2, 3 đều có 8 nguyên tố nhóm A.\nCác phát biểu đúng là",
+          "text": "Trong trường hợp nào dưới đây sẽ không xảy ra hiện tượng nhiễm điện do hưởng ứng?\nĐặt một quả cầu mang điện ở gần một",
           "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-32-a",
-              "text": "(a), (c)."
+              "id": "opt-4-a",
+              "text": "thanh kim loại không mang điện."
             },
             {
-              "id": "opt-32-b",
-              "text": "(b), (c)."
+              "id": "opt-4-b",
+              "text": "thanh kim loại mang điện dương."
             },
             {
-              "id": "opt-32-c",
-              "text": "(b), (c), (d)."
+              "id": "opt-4-c",
+              "text": "thanh kim loại mang điện âm."
             },
             {
-              "id": "opt-32-d",
-              "text": "(a), (b), (c)."
+              "id": "opt-4-d",
+              "text": "thanh nhựa mang điện âm."
             }
           ],
-          "correctAnswerId": "opt-32-d",
-          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n(a) Đúng.\n(b) Đúng.\n(c) Đúng.\n(d) Sai. Chu kì 1 chỉ có 2 nguyên tố là H và He.\n\n**Kết luận:**\nĐáp số cần điền là (a), (b), (c)..",
+          "correctAnswerId": "opt-4-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nNhiễm điện do hưởng ứng xảy ra với một vật tích điện đặt gần một vật dẫn điện.\nDo nhựa không phải vật dẫn điện nên trường hợp đặt quả cầu mang điện gần thanh nhựa sẽ không xảy ra hiện tượng hưởng ứng.\n\n**Kết luận:**\nChọn đáp án D.",
           "imageUrl": null,
           "subject": "Khoa học",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "topic": "Khoa học tổng hợp"
         },
         {
           "id": "khoa-hoc-02-q28",

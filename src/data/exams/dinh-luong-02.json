@@ -305,36 +305,33 @@
           "imageUrl": null
         },
         {
-          "id": "dinh-luong-02-q11",
+          "id": "dinh-luong-01-q1",
           "questionNumber": 11,
-          "text": "Hội đua ghe truyền thống tỉnh Thừa Thiên Huế là một ngày lễ hội mới được tổ chức sau ngày Giải phóng miền Nam 1975. Hội được tổ chức trong một ngày, địa điểm đua là bờ sông Hương trước trường Quốc Học. Trong cuộc đua ghe, ghe $A$ và ghe $B$ ở vị trí như hình vẽ. Điểm $K$ là vị trí khán giả đứng xem và quan sát thấy ghe $A$ và ghe $B$ theo các góc tạo với bờ $IK$ lần lượt là $50^{\\circ}$ và $65^{\\circ}$. Điểm $I$ là đích đến của cuộc đua. Lúc ghe $A$, ghe $B$ và đích $I$ thẳng hàng, từ điểm $I$ quan sát thấy ghe $A$ và ghe $B$ tạo với bờ một góc bằng $60^{\\circ}$. Tính khoảng cách giữa hai ghe thuyền (đơn vị: mét, làm tròn đến chữ số thập phân thứ hai).",
+          "text": "Một lớp có 12 bạn nam và 10 bạn nữ đạt học lực giỏi trong tổng số 30 bạn nam và 20 bạn nữ. Chọn ngẫu nhiên 2 học sinh trong lớp. Khi đó số phần tử của biến cố “Chọn được hai học sinh giỏi trong đó có một bạn nam và một bạn nữ” là",
+          "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-11-a",
-              "text": "$110,65$."
+              "id": "opt-1-a",
+              "text": "50"
             },
             {
-              "id": "opt-11-b",
-              "text": "$107,03$."
+              "id": "opt-1-b",
+              "text": "18"
             },
             {
-              "id": "opt-11-c",
-              "text": "$103,33$."
+              "id": "opt-1-c",
+              "text": "120"
             },
             {
-              "id": "opt-11-d",
-              "text": "$103,97$."
+              "id": "opt-1-d",
+              "text": "600"
             }
           ],
-          "type": "multiple-choice",
-          "correctAnswerId": "opt-11-a",
-          "explanation": "Trong $\\Delta AKI$\n\n**ta có:**\n$\\widehat{AIK} + \\widehat{IKA} + \\widehat{KAI} = 180^{\\circ}$ (tổng ba góc trong một tam giác)\n$\\Rightarrow \\widehat{IAK} = 180^{\\circ} - \\widehat{AIK} - \\widehat{AKI} = 180^{\\circ} - 60^{\\circ} - 50^{\\circ} = 70^{\\circ}$.\nÁp dụng định lí sin vào $\\Delta AKI$,\n\n**ta có:**\n$\\dfrac{AK}{\\sin \\widehat{AIK}} = \\dfrac{IK}{\\sin \\widehat{KAI}} = \\dfrac{AI}{\\sin \\widehat{IKA}}$\n$\\Rightarrow AK = \\dfrac{IK . \\sin \\widehat{AIK}}{\\sin \\widehat{KAI}} = \\dfrac{380 . \\sin 60^{\\circ}}{\\sin 70^{\\circ}} \\approx 350,21$ (m).\nTa có $\\widehat{KAI} + \\widehat{KAB} = 180^{\\circ}$ (hai góc kề bù)\n$\\widehat{KAB} = 180^{\\circ} - \\widehat{KAI} = 180^{\\circ} - 70^{\\circ} = 110^{\\circ}$.\nÁp dụng định lí sin vào $\\Delta AKB$,\n\n**ta có:**\n$\\Rightarrow AB = \\dfrac{AK . \\sin \\widehat{AKB}}{\\sin \\widehat{ABK}} = \\dfrac{350,21 . \\sin(65^{\\circ} - 50^{\\circ})}{\\sin(180^{\\circ} - 110^{\\circ} - 15^{\\circ})} \\approx 110,65$ (m).",
-          "subject": "Toán học",
-          "topic": "Lượng giác & Oxy",
+          "correctAnswerId": "opt-1-c",
+          "explanation": "Số cách chọn một bạn nam là học sinh giỏi là 12.\nSố cách chọn một bạn nữ là học sinh giỏi là 10.\nVậy số cách chọn 2 bạn trong đó có 1 bạn nam và 1 bạn nữ là 10.12 = 120 (cách chọn).\nVậy số phần tử của biến cố là 120.",
           "imageUrl": null,
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "subject": "Toán học",
+          "topic": "Tổ hợp và Xác suất"
         },
         {
           "id": "dinh-luong-02-q12",
@@ -424,36 +421,33 @@
           "imageUrl": null
         },
         {
-          "id": "dinh-luong-02-q15",
+          "id": "dinh-luong-01-q2",
           "questionNumber": 15,
-          "text": "Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình dưới. Phương trình $f\\left(x^2\\right) + 1 = 0$ có bao nhiêu nghiệm?",
+          "text": "Trong không gian $Oxyz$, cho đường thẳng $\\Delta$ đi qua $A(-1;-1;1)$ và nhận $\\vec{u}(1;2;3)$ làm vectơ chỉ phương có phương trình chính tắc là",
+          "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-15-a",
-              "text": "0"
+              "id": "opt-2-a",
+              "text": "$\\dfrac{x-1}{1} = \\dfrac{y-1}{2} = \\dfrac{z+1}{3}$."
             },
             {
-              "id": "opt-15-b",
-              "text": "3"
+              "id": "opt-2-b",
+              "text": "$\\dfrac{x+1}{-1} = \\dfrac{y+2}{-1} = \\dfrac{z+3}{1}$."
             },
             {
-              "id": "opt-15-c",
-              "text": "4"
+              "id": "opt-2-c",
+              "text": "$\\dfrac{x+1}{1} = \\dfrac{y+1}{2} = \\dfrac{z-1}{3}$."
             },
             {
-              "id": "opt-15-d",
-              "text": "2"
+              "id": "opt-2-d",
+              "text": "$\\dfrac{x-1}{-1} = \\dfrac{y-2}{-1} = \\dfrac{z-3}{1}$."
             }
           ],
-          "type": "multiple-choice",
-          "correctAnswerId": "opt-15-c",
-          "explanation": "Từ đồ thị hàm số bậc ba $y = f(x)$ suy ra $f(x) = -1 \\Leftrightarrow \\left[\\begin{array}{l} x = x_1 \\\\ x = x_2 \\text{ với } x_1 < 0 < x_2 < x_3 \\\\ x = x_3 \\end{array}\\right.$\n\n**Ta có:** $f\\left(x^2\\right) + 1 = 0 \\Leftrightarrow f\\left(x^2\\right) = -1 \\Leftrightarrow \\left[\\begin{array}{l} x^2 = x_1 \\quad\n- **(1)** \\\\ x^2 = x_2 \\quad\n- **(2)** \\\\ x^2 = x_3 \\quad\n- **(3)** \\end{array}\\right.$\n\nVì $x_1 < 0 < x_2 < x_3$ nên phương trình\n- **(1)** vô nghiệm; mỗi phương trình\n- **(2)** và\n- **(3)** có 2 nghiệm phân biệt.\n\nVậy phương trình $f\\left(x^2\\right) + 1 = 0$ có 4 nghiệm.",
-          "subject": "Toán học",
-          "topic": "Hàm số",
+          "correctAnswerId": "opt-2-c",
+          "explanation": "Đường thẳng $\\Delta$ qua $A(-1;-1;1)$ và nhận $\\vec{u}(1;2;3)$ làm vectơ chỉ phương có phương trình chính tắc là\n$\\dfrac{x+1}{1} = \\dfrac{y+1}{2} = \\dfrac{z-1}{3}$",
           "imageUrl": null,
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "subject": "Toán học",
+          "topic": "Tọa độ Oxyz"
         },
         {
           "id": "dinh-luong-02-q16",
@@ -920,36 +914,33 @@
           "imageUrl": null
         },
         {
-          "id": "dinh-luong-02-q32",
+          "id": "dinh-luong-01-q4",
           "questionNumber": 32,
-          "text": "Có một khối gỗ dạng hình chóp $OABC$ có $OA, OB, OC$ đôi một vuông góc với nhau, $OA = 3\\text{cm}, OB = 6\\text{cm}, OC = 12\\text{cm}$ . Trên mặt $ABC$ người ta đánh dấu một điểm $M$ sau đó người ta cắt gọt khối gỗ để thu được một hình hộp chữ nhật có $OM$ là một đường chéo đồng thời hình hộp có ba mặt nằm trên ba mặt của tứ diện (xem hình vẽ). Thể tích lớn nhất của khối gỗ hình hộp chữ nhật bằng",
+          "text": "Làm tròn số $23547,5261$ đến hàng phần chục.",
+          "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-32-a",
-              "text": "$8\\text{ cm}^3$."
+              "id": "opt-4-a",
+              "text": "$23550$."
             },
             {
-              "id": "opt-32-b",
-              "text": "$24\\text{ cm}^3$."
+              "id": "opt-4-b",
+              "text": "$23547,53$."
             },
             {
-              "id": "opt-32-c",
-              "text": "$12\\text{ cm}^3$."
+              "id": "opt-4-c",
+              "text": "$23547,52$."
             },
             {
-              "id": "opt-32-d",
-              "text": "$36\\text{ cm}^3$."
+              "id": "opt-4-d",
+              "text": "$23547,5$."
             }
           ],
-          "type": "multiple-choice",
-          "correctAnswerId": "opt-32-a",
-          "explanation": "Giả sử $d(M, (OBC)) = a, d(M, (OAC)) = b, d(M, (OAB)) = c$.\nSuy ra thể tích khối hộp bằng $V = abc$\nMặt khác $V_{OABC} = V_{M.OAB} + V_{M.OAC} + V_{M.OBC} \\Leftrightarrow \\frac{1}{6}.3.6.12 = \\frac{1}{6}.3.6.c + \\frac{1}{6}.3.12.b + \\frac{1}{6}.6.12.a$\n$\\Leftrightarrow \\frac{a}{3} + \\frac{b}{6} + \\frac{c}{12} = 1 \\Rightarrow 1 \\ge 3\\sqrt[3]{\\frac{a}{3}\\frac{b}{6}\\frac{c}{12}} \\Rightarrow a.b.c \\le \\frac{12.6.3}{27} = 8\\text{ (cm}^3\\text{).}$\nDấu bằng xảy ra khi $\\frac{a}{3} = \\frac{b}{6} = \\frac{c}{12} = \\frac{1}{3} \\Leftrightarrow a = 1, b = 2, c = 4$.",
-          "subject": "Toán học",
-          "topic": "Hình học không gian",
+          "correctAnswerId": "opt-4-d",
+          "explanation": "Làm tròn số $23547,5261$ đến hàng phần chục ta được $23547,5$.",
           "imageUrl": null,
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "subject": "Toán học",
+          "topic": "Tổ hợp và Xác suất"
         },
         {
           "id": "dinh-luong-02-q33",
@@ -1000,19 +991,22 @@
           "imageUrl": null
         },
         {
-          "id": "dinh-luong-02-q37",
-          "questionNumber": 37,
-          "text": "Hình phẳng $(H)$ được giới hạn bởi đồ thị $(C)$ của hàm đa thức bậc ba và parabol $(P)$ có trục đối xứng vuông góc với trục hoành. Phần tô đậm của hình vẽ có diện tích bằng $\\frac{m}{n}$; $m, n$ nguyên dương và nguyên tố cùng nhau. Giá trị của $m^2 + n^2$ bằng bao nhiêu?",
-          "options": [],
-          "type": "fill-in-the-blank",
-          "correctAnswerId": "1513",
-          "explanation": "![đồ thị hàm số](Images/fig_cau_0037_expl_0_45d864.png)\n\nVì đồ thị hàm bậc ba và đồ thị hàm bậc hai cắt trục tung tại các điểm có tung độ lần lượt là $y = 2; y = 0$ nên ta xét hai hàm số là $f(x) = ax^3 + bx^2 + cx + 2, g(x) = mx^2 + nx$.\nPhương trình hoành độ giao điểm: $ax^3 + bx^2 + cx + 2 = mx^2 + nx$\n$\\Leftrightarrow ax^3 + (b - m)x^2 + (c - n)x + 2 = 0$.\nHai đồ thị cắt nhau tại các điểm có hoành độ $x = -1; x = 1; x = 2$ nên ta có\n$\\begin{cases} -a + (b - m) - (c - n) + 2 = 0 \\\\ a + (b - m) + (c - n) + 2 = 0 \\\\ 8a + 4(b - m) + 2(c - n) + 2 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} a = 1 \\\\ b - m = -2 \\\\ c - n = -1 \\end{cases}$. Suy ra $f(x) - g(x) = x^3 - 2x^2 - x + 2$.\nVậy diện tích phần tô đậm là: $S = \\int_{-1}^{2} |x^3 - 2x^2 - x + 2| dx = \\frac{37}{12}$. Do đó\n$m = 37, n = 12 \\Rightarrow m^2 + n^2 = 1513$.",
+          "id": "dinh-luong-01-q33",
+          "section": "quantitative",
           "subject": "Toán học",
-          "topic": "Tư duy định lượng",
+          "topic": "Phương trình & Hệ PT",
+          "type": "fill-in-the-blank",
+          "text": "Một đa giác đều có số đường chéo gấp đôi số cạnh. Đa giác đó có bao nhiêu cạnh?",
+          "options": [],
+          "correctAnswerId": "7",
+          "explanation": "Giải thích\nĐa giác có $n$ cạnh ($n \\in \\mathbb{N}, n \\ge 3$)\nSố đường chéo trong đa giác là: $C_n^2 - n$\n\n**Ta có:** $C_n^2 - n = 2n \\Leftrightarrow \\frac{n!}{(n-2)!.2!} = 3n \\Leftrightarrow n(n-1) = 6n \\Rightarrow n = 7$",
           "imageUrl": null,
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "difficulty": 3,
+          "validationStatus": "validated",
+          "reviewStatus": "approved",
+          "source": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #01",
+          "createdAt": "2026-10-09T13:47:51.370Z",
+          "questionNumber": 37
         },
         {
           "id": "dinh-luong-02-q38",

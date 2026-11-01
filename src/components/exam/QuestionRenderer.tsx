@@ -249,21 +249,6 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         </div>
       </div>
 
-      {/* Quarantined Notice */}
-      {question.is_quarantined && (
-        <div className="mb-3 px-3.5 py-2.5 rounded-lg bg-amber-50/90 border border-amber-200/90 text-amber-900 text-[12px] sm:text-[12.5px] flex items-start gap-2.5 leading-relaxed">
-          <span className="inline-flex px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-800 font-bold text-[10px] tracking-wide shrink-0 uppercase">
-            Bảo trì đề thi
-          </span>
-          <div>
-            <span className="font-semibold text-amber-950">Thông báo từ Hội đồng Khảo thí: </span>
-            <span className="text-amber-800">
-              Câu hỏi này đang trong diện chuẩn hóa hình ảnh minh họa. Trong chế độ tính điểm chính thức, hệ thống tự động ghi nhận điểm tuyệt đối cho thí sinh ở câu hỏi này.
-            </span>
-          </div>
-        </div>
-      )}
-
       {/* Question Stem */}
       <div className={`prose prose-slate max-w-none text-[#2D3748] font-normal mb-3 whitespace-pre-line ${fontClass.questionText}`}>
         {renderedQuestionText}

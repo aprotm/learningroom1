@@ -461,14 +461,21 @@ export async function deleteExam(id: string): Promise<boolean> {
 export function sanitizeExamForClient(exam: Exam): Exam {
   return {
     ...exam,
-    sections: exam.sections.map((section) => ({
-      ...section,
-      questions: section.questions.map((q) => {
-        const { correctAnswerId, explanation, keyImageUrl, ...safeQuestion } = q as any;
-        delete safeQuestion.psychometrics;
-        return safeQuestion;
-      }),
-    })),
+    sections: exam.sections.map((section) => {
+      const activeQuestions = section.questions
+        .filter((q) => !q.is_quarantined)
+        .map((q, idx) => {
+          const { correctAnswerId, explanation, keyImageUrl, ...safeQuestion } = q as any;
+          delete safeQuestion.psychometrics;
+          safeQuestion.questionNumber = idx + 1;
+          return safeQuestion;
+        });
+
+      return {
+        ...section,
+        questions: activeQuestions,
+      };
+    }),
   };
 }
 

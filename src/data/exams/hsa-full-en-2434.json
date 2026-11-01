@@ -391,66 +391,62 @@
           "subject": "Toán học"
         },
         {
-          "id": "dinh-luong-07-q32",
+          "id": "dinh-luong-01-q12",
           "questionNumber": 15,
-          "text": "Cho hai hàm số $f(x) = ax^3 + bx^2 + cx - \\frac{1}{2}$ và $g(x) = dx^2 + ex + 1 \\ (a, b, c, d, e \\in \\mathbb{R})$. Biết rằng đồ thị hàm số $y = f(x)$ và $y = g(x)$ cắt nhau tại 3 điểm có hoành độ lần lượt là $-3; -1; 1$ (tham khảo hình vẽ). Hình phẳng giới hạn bởi 2 đồ thị đã cho có diện tích bằng",
+          "text": "Gọi $S$ là tập hợp các giá trị nguyên dương của tham số $m$ để hàm số $y = \\frac{x+m}{\\sqrt{x^2+6}}$ đồng biến trên $(1; 2)$. Tổng các phần tử của $S$ bằng",
           "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-32-a",
-              "text": "$5$."
+              "id": "opt-12-a",
+              "text": "6"
             },
             {
-              "id": "opt-32-b",
-              "text": "$\\frac{9}{2}$."
+              "id": "opt-12-b",
+              "text": "9"
             },
             {
-              "id": "opt-32-c",
-              "text": "$4$."
+              "id": "opt-12-c",
+              "text": "21"
             },
             {
-              "id": "opt-32-d",
-              "text": "$8$."
+              "id": "opt-12-d",
+              "text": "15"
             }
           ],
-          "correctAnswerId": "opt-32-c",
-          "explanation": "Phương trình hoành độ giao điểm của hai đồ thị $y = f(x)$ và $y = g(x)$ là\n$ax^3 + bx^2 + cx - \\frac{1}{2} = dx^2 + ex + 1 \\Leftrightarrow ax^3 + (b - d)x^2 + (c - e)x - \\frac{3}{2} = 0 \\ (*)$\nDo đồ thị hàm số $y = f(x)$ và $y = g(x)$ cắt nhau tại ba điểm có hoành độ lần lượt là $-3; -1; 1$ nên phương trình $(*)$ có ba nghiệm $x = -3; x = -1; x = 1$. Khi đó ta có hệ phương trình\n$\\begin{cases} -27a + 9(b - d) - 3(c - e) - \\frac{3}{2} = 0 \\\\ -a + (b - d) - (c - e) - \\frac{3}{2} = 0 \\\\ a + (b - d) + (c - e) - \\frac{3}{2} = 0 \\end{cases} \\Leftrightarrow \\begin{cases} b - d = \\frac{3}{2} \\\\ a = \\frac{1}{2} \\\\ c - e = \\frac{-1}{2} \\end{cases}$.\nSuy ra $f(x) - g(x) = \\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}$.\nVậy hình phẳng giới hạn bởi hai đồ thị hàm số đã cho có diện tích là\n$S = \\int_{-3}^{-1} (f(x) - g(x))\\mathrm{d}x + \\int_{-1}^{1} (g(x) - f(x))\\mathrm{d}x$\n$= \\int_{-3}^{-1} \\left(\\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}\\right)\\mathrm{d}x - \\int_{-1}^{1} \\left(\\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}\\right)\\mathrm{d}x$\n$= 2 + 2 = 4$.",
+          "correctAnswerId": "opt-12-a",
+          "explanation": "TXĐ: $D = \\mathbb{R}$.\n\n**Ta có:** $y' = \\frac{\\sqrt{x^2+6} - (x+m)\\frac{x}{\\sqrt{x^2+6}}}{x^2+6} = \\frac{x^2+6-x^2-mx}{(x^2+6)\\sqrt{x^2+6}} = \\frac{6-mx}{(x^2+6)\\sqrt{x^2+6}}$.\nĐể hàm số đồng biến trên khoảng $(1; 2)$ thì $y' \\ge 0, \\forall x \\in (1; 2)$\nhay $6 - mx \\ge 0 \\Rightarrow m \\le \\frac{6}{x}, \\forall x \\in (1; 2) \\Leftrightarrow m \\le \\min_{[1; 2]} \\frac{6}{x} = 3$.\nVậy $S = \\{1; 2; 3\\}$, suy ra tổng các phần tử của $S$ là $6$.",
           "imageUrl": null,
           "subject": "Toán học",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "topic": "Tổ hợp và Xác suất"
         },
         {
-          "id": "dinh-luong-03-q15",
+          "id": "dinh-luong-01-q13",
           "questionNumber": 16,
-          "text": "Cho hàm số $y = ax^3 + bx^2 + cx + d (a, b, c, d \\in \\mathbb{R})$ có đồ thị là đường cong trong hình bên. Có bao nhiêu số dương trong các số $a, b, c, d$?",
+          "text": "Có bao nhiêu giá trị nguyên của $m$ để hàm số $y = \\frac{mx + 4}{x + m}$ nghịch biến trên khoảng $(-1; 1)$ ?",
           "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-15-a",
-              "text": "$1$."
+              "id": "opt-13-a",
+              "text": "2"
             },
             {
-              "id": "opt-15-b",
-              "text": "$3$."
+              "id": "opt-13-b",
+              "text": "5"
             },
             {
-              "id": "opt-15-c",
-              "text": "$2$."
+              "id": "opt-13-c",
+              "text": "4"
             },
             {
-              "id": "opt-15-d",
-              "text": "$4$."
+              "id": "opt-13-d",
+              "text": "0"
             }
           ],
-          "correctAnswerId": "opt-15-a",
-          "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$\nĐồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$\nTa có $y' = 3ax^2 + 2bx + c$\nĐồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$\nVậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
+          "correctAnswerId": "opt-13-a",
+          "explanation": "Tập xác định: $D = \\mathbb{R} \\setminus \\{-m\\}$.\n\n**Ta có:** $y' = \\frac{m^2 - 4}{(x + m)^2}$.\nHàm số nghịch biến biến trên khoảng $(-1; 1) \\Leftrightarrow \\begin{cases} m^2 - 4 < 0 \\\\ -m \\ge 1 \\\\ -m \\le -1 \\end{cases} \\Leftrightarrow \\begin{cases} -2 < m < 2 \\\\ m \\le -1 \\\\ m \\ge 1 \\end{cases} \\Leftrightarrow \\begin{bmatrix} -2 < m \\le -1 \\\\ 1 \\le m < 2 \\end{bmatrix}$.\nVì $m$ nguyên nên $m \\in \\{-1; 1\\}$.",
           "imageUrl": null,
           "subject": "Toán học",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "topic": "Hàm số"
         },
         {
           "id": "dinh-luong-11-q4",

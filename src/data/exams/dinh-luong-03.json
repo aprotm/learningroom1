@@ -421,36 +421,33 @@
           "imageUrl": null
         },
         {
-          "id": "dinh-luong-03-q15",
+          "id": "dinh-luong-01-q5",
           "questionNumber": 15,
-          "text": "Cho hàm số $y = ax^3 + bx^2 + cx + d (a, b, c, d \\in \\mathbb{R})$ có đồ thị là đường cong trong hình bên. Có bao nhiêu số dương trong các số $a, b, c, d$?",
+          "text": "Tập hợp tất cả các giá trị của tham số $m$ để hàm số $y = mx^3 - 3x^2 + (5 - m)x$ đồng biến trên khoảng $(2; +\\infty)$ là",
+          "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-15-a",
-              "text": "$1$."
+              "id": "opt-5-a",
+              "text": "$(-\\infty; 2)$."
             },
             {
-              "id": "opt-15-b",
-              "text": "$3$."
+              "id": "opt-5-b",
+              "text": "$(-\\infty; 0)$."
             },
             {
-              "id": "opt-15-c",
-              "text": "$2$."
+              "id": "opt-5-c",
+              "text": "$\\left[\\frac{7}{11}; +\\infty\\right)$."
             },
             {
-              "id": "opt-15-d",
-              "text": "$4$."
+              "id": "opt-5-d",
+              "text": "$(-\\infty; 0]$."
             }
           ],
-          "type": "multiple-choice",
-          "correctAnswerId": "opt-15-a",
-          "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$\nĐồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$\nTa có $y' = 3ax^2 + 2bx + c$\nĐồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$\nVậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
-          "subject": "Toán học",
-          "topic": "Hàm số",
+          "correctAnswerId": "opt-5-c",
+          "explanation": "Với $m = 0$\n\n**ta có:** $y = -3x^2 + 5x \\Rightarrow y' = -6x + 5 < 0, \\forall x \\in (2; +\\infty)$.\nVới $m \\neq 0$ ta có $y' = 3mx^2 - 6x + 5 - m$.\nHàm số đã cho đồng biến trên $(2; +\\infty)$ khi và chỉ khi $y' \\ge 0, \\forall x \\in (2; +\\infty)$\n$\\Leftrightarrow 3mx^2 - 6x + 5 - m \\ge 0, \\forall x > 2 \\Leftrightarrow m \\ge \\frac{6x-5}{3x^2-1}, \\forall x > 2$\n$\\Leftrightarrow m \\ge \\max_{(2;+\\infty)} \\frac{6x-5}{3x^2-1}$.\nXét hàm số $f(x) = \\frac{6x-5}{3x^2-1}$ trên khoảng $(2; +\\infty)$.\n\n**Ta có:** $f'(x) = -\\frac{6(3x^2 - 5x + 1)}{(3x^2-1)^2} < 0; \\forall x \\in (2; +\\infty)$\n$\\Rightarrow$ Hàm số luôn nghịch biến trên $(2; +\\infty)$.\n$\\Rightarrow m \\ge \\max_{(2;+\\infty)} f(x) \\Leftrightarrow m \\ge f(2) = \\frac{7}{11}$.\nVậy $m \\in \\left",
           "imageUrl": null,
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "subject": "Toán học",
+          "topic": "Hàm số"
         },
         {
           "id": "dinh-luong-03-q16",
@@ -830,36 +827,33 @@
           "imageUrl": null
         },
         {
-          "id": "dinh-luong-03-q29",
+          "id": "dinh-luong-01-q6",
           "questionNumber": 29,
-          "text": "Cho một lưới ô vuông gồm $9$ ô vuông nhỏ, mỗi ô vuông nhỏ có kích thước $1 \\times 1\\ (m)$ như hình vẽ bên. Con kiến thứ nhất ở vị trí $A$ muốn di chuyển lên vị trí $B$, con kiến thứ hai ở vị trí $B$ muốn di chuyển xuống vị trí $A$. Biết rằng con kiến thứ nhất chỉ có thể di chuyển ngẫu nhiên về phía bên phải hoặc lên trên, con kiến thứ hai chỉ có thể di chuyển ngẫu nhiên về phía bên trái hoặc xuống dưới (theo cạnh của các hình vuông). Hai con kiến xuất phát cùng một thời điểm và có cùng vận tốc di chuyển là $1\\ m/$ phút. Xác suất để hai con kiến gặp nhau trên đường đi là",
+          "text": "Một cơ sở khoan giếng đưa ra định mức giá như sau: Giá từ mét khoan đầu tiên là 100000 đồng và kể từ mét khoan thứ hai, giá của mỗi mét sau tăng thêm 30000 đồng so với giá của mét khoan ngay trước đó. Một người muốn kí hợp đồng với cơ sở khoan giếng này để khoan một giếng sâu 20 mét lấy nước dùng cho sinh hoạt của gia đình. Hỏi sau khi hoàn thành việc khoan giếng, gia đình đó phải thanh toán cho cơ sở khoan giếng số tiền bằng bao nhiêu?",
+          "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-29-a",
-              "text": "$\\frac{5}{16}$."
+              "id": "opt-6-a",
+              "text": "7700000 đồng."
             },
             {
-              "id": "opt-29-b",
-              "text": "$\\frac{9}{64}$."
+              "id": "opt-6-b",
+              "text": "15400000 đồng."
             },
             {
-              "id": "opt-29-c",
-              "text": "$\\frac{1}{27}$."
+              "id": "opt-6-c",
+              "text": "8000000 đồng."
             },
             {
-              "id": "opt-29-d",
-              "text": "$\\frac{8}{15}$."
+              "id": "opt-6-d",
+              "text": "7400000 đồng."
             }
           ],
-          "type": "multiple-choice",
-          "correctAnswerId": "opt-29-a",
-          "explanation": "Để di chuyển đến đích, mỗi con kiến phải có hành trình $6\\ m$ . Vì hai con kiến xuất phát cùng thời điểm và cùng vận tốc di chuyển nên chúng chỉ có thể gặp nhau khi mỗi con kiến đều di chuyển được $3\\ m$ sau $3$ phút. Do vậy chúng chỉ có thể gặp nhau tại các giao điểm trên đường chéo chính $A_1A_2A_3A_4$ như hình vẽ.\n\nCoi đường đi hết $1$ cạnh hình vuông nhỏ là $1$ bước.\nHai con kiến đi $3$ bước bất kì có $\\left(2^3\\right)^2$ cách.\n- Con kiến thứ nhất đi đến vị trí $A_1$ :\n- Đi sang phải có: $C_3^0$ cách (do chỉ cần đi thẳng lên trên là đến $A_1$ ).\n- Đi lên trên có: $1^3 = 1$ cách.\n\n$\\Rightarrow$ Con kiến thứ nhất đi đến vị trí $A_1$ có $C_3^0$ cách.\n- Con kiến thứ hai đi đến vị trí $A_1$ :\n- Đi sang trái có: $C_3^0$ cách (do chỉ cần đi thẳng sang trái là đến $A_1$ ).\n- Đi lên trên có: $1^3 = 1$ cách.\n\n$\\Rightarrow$ Con kiến thứ hai đi đến vị trí $A_1$ có $C_3^0$ cách.\nVậy để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_1$ có $\\left(C_3^0\\right)^2$ cách\nTương tự\n\n**ta có:**\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_2$ có $\\left(C_3^1\\right)^2$ cách .\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_3$ có $\\left(C_3^2\\right)^2$ cách .\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_4$ có $\\left(C_3^3\\right)^2$ cách .\n\nVậy xác suất để hai con kiến gặp nhau trên đường đi là $\\frac{\\left(C_3^0\\right)^2 + \\left(C_3^1\\right)^2 + \\left(C_3^2\\right)^2 + \\left(C_3^3\\right)^2}{\\left(2^3\\right)^2} = \\frac{5}{16}$.",
-          "subject": "Toán học",
-          "topic": "Xác suất & Thống kê",
+          "correctAnswerId": "opt-6-a",
+          "explanation": "Gọi $u_n$ là giá của mét khoan thứ $n$, trong đó $1 \\le n \\le 20$.\nTheo giả thiết, ta có $u_1 = 100.000$ và $u_{n+1} - u_n = 30.000$ với $1 \\le n \\le 19$.\nTa có $(u_n)$ là cấp số cộng có số hạng đầu $u_1 = 100000$ và công sai $d = 30000$.\nTổng số tiền gia đình thanh toán cho cơ sở khoan giếng chính là tổng các số hạng của cấp số cộng $d$. Suy ra số tiền mà gia đình phải thanh toán cho cơ sở khoan giếng là\n$S_{20} = u_1 + u_2 + \\dots + u_{20} = \\frac{20[2u_1 + (20-1)d]}{2} = 7\\,700\\,000 \\text{ (đồng)}$.",
           "imageUrl": null,
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "subject": "Toán học",
+          "topic": "Tổ hợp và Xác suất"
         },
         {
           "id": "dinh-luong-03-q30",

@@ -378,18 +378,17 @@
           "subject": "Khoa học"
         },
         {
-          "id": "khoa-hoc-01-q14",
-          "questionNumber": 14,
-          "text": "Trên một sợi dây đàn hồi dài nằm ngang có một sóng ngang hình sin truyền qua. Hình dạng của một đoạn dây tại hai thời điểm $t_1$ (nét liền) và $t_2$ (nét đứt) có dạng như hình vẽ bên. Biết $t_2 - t_1 = 0,75$ (s). Hỏi sóng truyền theo chiều dương với tốc độ bằng bao nhiêu m/s?",
+          "id": "sci_91962",
+          "section": "science",
+          "sectionId": "science",
+          "subject": "Vật lí",
+          "type": "fill-in-the-blank",
+          "text": "Một mẫu khí carbonic có thể tích giảm từ $21\\text{ dm}^3$ đến $14\\text{ dm}^3$ và áp suất của nó tăng từ $80\\text{ kPa}$ đến $150\\text{ kPa}$. Nhiệt độ ban đầu của mẫu khí là $27^{\\circ}\\text{C}$. Nhiệt độ trạng thái sau của mẫu khí là bao nhiêu Kelvin?",
           "options": [],
-          "type": "short_answer",
-          "correctAnswerId": "2",
-          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nDựa vào đồ thị ta có 1 bước sóng tương ứng với 4 ô là $2\\ (m)$.\nTừ thời điểm $t_1$ đến thời điểm $t_2$ đỉnh sóng di chuyển theo chiều dương 3 ô tương ứng $\\frac{3}{4}\\lambda$.\n$\\rightarrow t_2 - t_1 = 0,75\\ (s) = 0,75T$\n$\\rightarrow T = 1\\ (s)$\n$\\rightarrow v = \\lambda T = 2\\ (m/s)$\n\n**Kết luận:**\nĐáp số cần điền là 2.",
-          "imageUrl": null,
-          "subject": "Khoa học",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "correctAnswerId": "375",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Đáp án:** 375\\nTrạng thái 1 | Trạng thái 2\\n$V_1 = 21\\text{ dm}^3$ | $V_2 = 14\\text{ dm}^3$\\n$p_1 = 80.10^3\\text{ Pa}$ | $p_2 = 150.10^3\\text{ Pa}$\\n$T_1 = 27 + 273 = 300\\text{ K}$ | $T_2 = ?$\\nÁp dụng phương trình trạng thái của khí lí tưởng\n\n**ta có:** \\n$\\frac{p_1V_1}{T_1} = \\frac{p_2V_2}{T_2} \\rightarrow T_2 = \\frac{p_2V_2T_1}{p_1V_1} = \\frac{150.10^3.14.300}{80.10^3.21} = 375\\text{ K}$.\n\n**Kết luận:**\nĐáp số cần điền là 375.",
+          "createdAt": "2026-10-21T14:16:45.733Z",
+          "questionNumber": 14
         },
         {
           "id": "khoa-hoc-01-q15",
@@ -851,35 +850,33 @@
           "subject": "Khoa học"
         },
         {
-          "id": "khoa-hoc-01-q32",
+          "id": "khoa-hoc-02-q1",
           "questionNumber": 32,
-          "text": "Dựa vào bảng tuần hoàn trên hình vẽ, cho các phát biểu sau:\n(a) Các nguyên tố thuộc cùng một chu kì được xếp chung hàng.\n(b) Các nguyên tố được xếp chung cột thuộc cùng nhóm A.\n(c) Thứ tự nhóm A từ nhóm IA đến VIIIA được xếp theo chiều từ trái sang phải.\n(d) Chu kì 1, 2, 3 đều có 8 nguyên tố nhóm A.\nCác phát biểu đúng là",
+          "text": "Nhận định đúng khi nói về một thế giới sống?",
+          "type": "multiple-choice",
           "options": [
             {
-              "id": "opt-32-a",
-              "text": "(a), (c)."
+              "id": "opt-1-a",
+              "text": "Một hệ thống mở, có khả năng tự điều chỉnh và thường xuyên trao đổi chất với môi trường, liên tục tiến hoá."
             },
             {
-              "id": "opt-32-b",
-              "text": "(b), (c)."
+              "id": "opt-1-b",
+              "text": "Một hệ thống đóng, có khả năng tự điều chỉnh, không trao đổi chất với môi trường, không tiến hoá."
             },
             {
-              "id": "opt-32-c",
-              "text": "(b), (c), (d)."
+              "id": "opt-1-c",
+              "text": "Luôn trao đổi chất với môi trường, không có khả năng tự điều chỉnh, không tiến hoá."
             },
             {
-              "id": "opt-32-d",
-              "text": "(a), (b), (c)."
+              "id": "opt-1-d",
+              "text": "Một hệ thống mở, luôn trao đổi chất với môi trường, không có khả năng tự điều chỉnh, liên tục tiến hoá."
             }
           ],
-          "type": "multiple-choice",
-          "correctAnswerId": "opt-32-d",
-          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n(a) Đúng.\n(b) Đúng.\n(c) Đúng.\n(d) Sai. Chu kì 1 chỉ có 2 nguyên tố là H và He.\n\n**Kết luận:**\nĐáp số cần điền là (a), (b), (c)..",
+          "correctAnswerId": "opt-1-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nThế giới sống có đặc điểm:\nLà một hệ thống mở: sinh vật với môi trường luôn tác động qua lại thông qua quá trình trao đổi chất và chuyển hoá năng lượng. Sinh vật không chỉ chịu tác động của môi trường mà còn góp phần làm biến đổi môi trường.\nCó khả năng tự điều chỉnh: đảm bảo duy trì và điều hoà sự cân bằng động trong hệ thống → giúp tổ chức sống có thể tồn tại và phát triển.\nLiên tục tiến hoá: qua trình tiến hoá của sinh giới là cơ chế gắn liền với sự biến đổi của các cấp độ tổ chức sống, qua đó thiết lập các trạng thái cân bằng mới thích nghi với môi trường sống.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
           "subject": "Khoa học",
-          "is_quarantined": true,
-          "quarantine_reason": "missing_figure",
-          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
+          "topic": "Khoa học tổng hợp"
         },
         {
           "id": "khoa-hoc-01-q33",
