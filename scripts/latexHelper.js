@@ -185,6 +185,9 @@ function preprocessLatex(content) {
     if (!content)
         return "";
     var text = content;
+    // 0000a. Chuẩn hóa khoảng trắng bên trong thẻ HTML định dạng văn bản (e.g. <u >, </u >, < / u >)
+    text = text.replace(/<\s*(\/)?\s*(u|b|i|strong|em|mark)\s*>/gi, "<$1$2>");
+    text = text.replace(/<\s*br\s*\/?\s*>/gi, "<br/>");
     // 000. Giải mã các thực thể HTML tránh lỗi sập bộ phân tích KaTeX
     text = decodeHtmlEntities(text);
     // 000b. Chuẩn hóa nhấn mạnh Markdown bọc dấu ngoặc kép thành thẻ HTML emphasis tags

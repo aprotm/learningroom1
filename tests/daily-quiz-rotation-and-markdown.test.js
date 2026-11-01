@@ -22,7 +22,8 @@ import {
 } from "../scripts/latexHelper.js";
 
 test("HSA Daily Quiz Architecture, Science Rotation & Markdown Normalization Suite", async (t) => {
-  const homePagePath = path.resolve(process.cwd(), "src/components/home/CleanTechHomePage.tsx");
+  const rootDir = fs.existsSync(path.resolve(process.cwd(), "src")) ? process.cwd() : path.resolve("E:/hsa-practice-platform");
+  const homePagePath = path.resolve(rootDir, "src/components/home/CleanTechHomePage.tsx");
 
   // -------------------------------------------------------------
   // Test 1: Daily Quiz Tab Architecture & Subject Representation
@@ -269,5 +270,41 @@ test("HSA Daily Quiz Architecture, Science Rotation & Markdown Normalization Sui
     // Ensure English tab fallback does NOT point to SAMPLE_QUESTIONS[3] (which is Physics)
     assert.ok(!pageSource.includes("eng: SAMPLE_QUESTIONS[3]"), "English fallback must not point to Physics (SAMPLE_QUESTIONS[3])");
     assert.ok(!pageSource.includes("science: BUILTIN_SCIENCE_FALLBACKS[scheduledSci] || SAMPLE_QUESTIONS[2]"), "Science fallback must not point to Lit (SAMPLE_QUESTIONS[2])");
+  });
+
+  // -------------------------------------------------------------
+  // Test 8: HTML <u> (Underline) Tag Preservation & Zero Math Corruption
+  // -------------------------------------------------------------
+  await t.test("8. HTML <u> (Underline) tags in English & Vietnamese questions are preserved without being mangled by math operators", () => {
+    // English question test case (from user bug report)
+    const englishStem = "Pointing at someone is usually considered rude but it is <u > acceptable</u> when teachers want to attract their students' attention in class.";
+    const processedEng = preprocessLatex(englishStem);
+
+    // Whitespace inside <u > should be healed to <u>
+    assert.ok(processedEng.includes("<u>"), "Messy '<u >' must be normalized to '<u>'");
+    assert.ok(processedEng.includes("</u>"), "'</u>' must remain intact");
+    assert.ok(!processedEng.includes("<$u >"), "'<u>' must NOT be converted into '<$u >'");
+    assert.ok(!processedEng.includes("$u >"), "Must not treat '<u >' as mathematical inequality");
+    assert.ok(!processedEng.includes("when$"), "Must not bleed math delimiter into adjacent words like 'when'");
+
+    // Vietnamese error-identification test case (from user bug report with multiple <u> tags)
+    const vnStem = "Xác định một từ/cụm từ <u>SAI</u> về ngữ nghĩa/ logic.\nTối ngày 8 tháng 5, Lễ hội Hoa Phượng Đỏ - Hải Phòng 2026 chính thức <u>tổ chức</u> <u>với chủ đề</u> “Hải Phòng – Hội tụ và Tỏa sáng” <u>diễn ra</u> <u>tại quảng trường</u> Trung tâm Chính trị - Hành chính thành phố.";
+    const processedVn = preprocessLatex(vnStem);
+
+    // All 5 <u> tags preserved
+    const uCount = (processedVn.match(/<u>/g) || []).length;
+    assert.strictEqual(uCount, 5, "All 5 <u> tags must be preserved");
+
+    // Zero math injection into words: 'về', 'tổ chức', 'với', 'diễn ra', 'tại', 'Trung tâm'
+    assert.ok(!processedVn.includes("$u >"), "Must not contain math inequality '$u >'");
+    assert.ok(!processedVn.includes("v$"), "'về' must not be split into 'v$'");
+    assert.ok(!processedVn.includes("t$"), "'tổ chức' must not be split into 't$'");
+    assert.ok(!processedVn.includes("di$"), "'diễn ra' must not be split into 'di$'");
+    assert.ok(!processedVn.includes("Trung$"), "'Trung tâm' must not be split into 'Trung$'");
+    assert.ok(processedVn.includes("<u>SAI</u>"), "<u>SAI</u> must be intact");
+    assert.ok(processedVn.includes("<u>tổ chức</u>"), "<u>tổ chức</u> must be intact");
+    assert.ok(processedVn.includes("<u>với chủ đề</u>"), "<u>với chủ đề</u> must be intact");
+    assert.ok(processedVn.includes("<u>diễn ra</u>"), "<u>diễn ra</u> must be intact");
+    assert.ok(processedVn.includes("<u>tại quảng trường</u>"), "<u>tại quảng trường</u> must be intact");
   });
 });

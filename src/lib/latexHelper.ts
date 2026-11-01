@@ -120,8 +120,17 @@ export function autoConvertRawMathToLatex(content: string): string {
   // 0. Chạy qua Mathematical Code Compiler Engine để xử lý phân số phức, giải tích, vector, logarit
   const precompiled = compileMathInText(content);
 
+  // 0a. Bảo vệ an toàn tuyệt đối các thẻ HTML (<u>, </u>, <b>, </b>, <i>, </i>, <strong>, <em>, <mark>, <br>, v.v.)
+  // Ngăn chặn các regex toán học (như dấu so sánh <, >) phá hủy thẻ HTML
+  const htmlTagPlaceholders: string[] = [];
+  const protectedContent = precompiled.replace(/<\/?[a-zA-Z][^>]*>/g, (tag) => {
+    const idx = htmlTagPlaceholders.length;
+    htmlTagPlaceholders.push(tag);
+    return `\uE004${idx}\uE005`;
+  });
+
   // Tách theo các khối toán học đã có ($$...$$ hoặc $...$)
-  const parts = precompiled.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
+  const parts = protectedContent.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
 
   for (let i = 0; i < parts.length; i += 2) {
     let segment = parts[i];
@@ -171,7 +180,7 @@ export function autoConvertRawMathToLatex(content: string): string {
 
     // 4. Biến & Bất phương trình: x = -1, x = 2, u >= 0, u <= 0, x >= -4, y = 2
     segment = segment.replace(
-      /(?<![a-zA-Z0-9$\uE000\uE001\\|])([xyzutkmn]\'*)\s*(=|!=|<>|<=|>=|<|>)\s*(-?\d+(?:\/\d+)?|[a-zA-Z0-9_\{\}\^]+)(?![a-zA-Z0-9$\uE000\uE001\\|])/g,
+      /(?<![a-zA-Z0-9$\uE000-\uE00F\\|<>/])([xyzutkmn]\'*)\s*(=|!=|<>|<=|>=|<|>)\s*(-?\d+(?:[.,]\d+)?(?:\/\d+)?|[a-zA-Z](?:_[a-zA-Z0-9]+)?|\\pi|\\infty|e\b)(?![a-zA-Z0-9$\uE000-\uE00F\\|<>/])/g,
       (_m, v, op, val) => {
         let latexOp = op;
         if (op === ">=") latexOp = "\\ge";
@@ -212,7 +221,7 @@ export function autoConvertRawMathToLatex(content: string): string {
     parts[i] = segment;
   }
 
-  return parts.join("");
+  return parts.join("").replace(/\uE004(\d+)\uE005/g, (_m, idx) => htmlTagPlaceholders[Number(idx)]);
 }
 
 export function normalizeFractions(text: string): string {
@@ -356,6 +365,10 @@ export function normalizeMarkdownQuotes(content: string): string {
 export function preprocessLatex(content: string): string {
   if (!content) return "";
   let text = content;
+
+  // 0000a. Chuẩn hóa khoảng trắng bên trong thẻ HTML định dạng văn bản (e.g. <u >, </u >, < / u >)
+  text = text.replace(/<\s*(\/)?\s*(u|b|i|strong|em|mark)\s*>/gi, "<$1$2>");
+  text = text.replace(/<\s*br\s*\/?\s*>/gi, "<br/>");
 
   // 0000. Tự chữa lành lỗi unescaped TeX & corrupted tokens TRƯỚC mọi bước khác
   // Phục hồi ký tự điều khiển JSON (CR=0x0D, FF=0x0C) bị unescape thành \r, \f
@@ -697,6 +710,15 @@ export function autoEncloseNakedLatex(rawText: string): string {
   if (!rawText) return "";
   let str = String(rawText);
 
+  // Bảo vệ an toàn các thẻ HTML định dạng văn bản
+  const preservedHtmlTags: string[] = [];
+  const hPrefix = "___EXISTING_HTML_TAG_";
+  str = str.replace(/<\/?[a-zA-Z][^>]*>/g, (m) => {
+    const id = preservedHtmlTags.length;
+    preservedHtmlTags.push(m);
+    return `${hPrefix}${id}___`;
+  });
+
   const preservedTokens: string[] = [];
   const pPrefix = "___EXISTING_MATH_";
 
@@ -730,6 +752,10 @@ export function autoEncloseNakedLatex(rawText: string): string {
 
   preservedTokens.forEach((tok, idx) => {
     str = str.replace(`${pPrefix}${idx}___`, () => tok);
+  });
+
+  preservedHtmlTags.forEach((tok, idx) => {
+    str = str.replace(`${hPrefix}${idx}___`, () => tok);
   });
 
   return str;

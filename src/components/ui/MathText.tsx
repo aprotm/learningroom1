@@ -107,15 +107,68 @@ function MathTextComponent({
         }
       }
 
-      // Prose segment (hỗ trợ phân tách xuống dòng \n, thẻ HTML <strong>, <em>, <b>, <i> và Markdown ***...***, **...**, *...*)
-      const textParts = seg.split(/(<strong>[\s\S]*?<\/strong>|<em>[\s\S]*?<\/em>|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|\n)/g);
+      // Prose segment (hỗ trợ phân tách xuống dòng \n, thẻ HTML <u>, <strong>, <em>, <b>, <i>, <mark>, <br> và Markdown ***...***, **...**, *...*)
+      const textParts = seg.split(/(<u>[\s\S]*?<\/u>|<strong>[\s\S]*?<\/strong>|<em>[\s\S]*?<\/em>|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|<mark>[\s\S]*?<\/mark>|<br\s*\/?>|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|\n)/gi);
       return (
         <span key={idx} suppressHydrationWarning>
           {textParts.map((sub, sIdx) => {
             if (!sub) return null;
-            if (sub === "\n") return <br key={sIdx} />;
+            if (sub === "\n" || /^<br\s*\/?>$/i.test(sub)) return <br key={sIdx} />;
+
+            // Underline: <u>...</u> (phổ biến trong đề tiếng Anh và xác định lỗi sai tiếng Việt)
+            if (sub.toLowerCase().startsWith("<u>") && sub.toLowerCase().endsWith("</u>")) {
+              let inner = sub.slice(3, -4).trim();
+              let isBold = false;
+              let isItalic = false;
+
+              if (inner.toLowerCase().startsWith("<strong>") && inner.toLowerCase().endsWith("</strong>")) {
+                isBold = true;
+                inner = inner.slice(8, -9).trim();
+              } else if (inner.toLowerCase().startsWith("<b>") && inner.toLowerCase().endsWith("</b>")) {
+                isBold = true;
+                inner = inner.slice(3, -4).trim();
+              }
+
+              if (inner.toLowerCase().startsWith("<em>") && inner.toLowerCase().endsWith("</em>")) {
+                isItalic = true;
+                inner = inner.slice(4, -5).trim();
+              } else if (inner.toLowerCase().startsWith("<i>") && inner.toLowerCase().endsWith("</i>")) {
+                isItalic = true;
+                inner = inner.slice(3, -4).trim();
+              }
+
+              return (
+                <u
+                  key={sIdx}
+                  className={`underline underline-offset-4 decoration-2 decoration-slate-900 ${
+                    isBold ? "font-bold text-slate-950" : "font-semibold text-slate-900"
+                  } ${isItalic ? "italic" : ""} inline`}
+                >
+                  {inner}
+                </u>
+              );
+            }
+
+            // Highlight: <mark>...</mark>
+            if (sub.toLowerCase().startsWith("<mark>") && sub.toLowerCase().endsWith("</mark>")) {
+              return (
+                <mark key={sIdx} className="bg-amber-100 text-amber-900 px-1 rounded font-medium">
+                  {sub.slice(6, -7)}
+                </mark>
+              );
+            }
+
             if (sub.startsWith("<strong>") && sub.endsWith("</strong>")) {
-              const inner = sub.slice(8, -9);
+              let inner = sub.slice(8, -9);
+              if (inner.toLowerCase().startsWith("<u>") && inner.toLowerCase().endsWith("</u>")) {
+                return (
+                  <strong key={sIdx} className="font-bold text-slate-900">
+                    <u className="underline underline-offset-4 decoration-2 decoration-slate-900 inline">
+                      {inner.slice(3, -4).trim()}
+                    </u>
+                  </strong>
+                );
+              }
               if (inner.startsWith("<em>") && inner.endsWith("</em>")) {
                 return (
                   <strong key={sIdx} className="font-bold text-slate-900">
@@ -137,7 +190,16 @@ function MathTextComponent({
               );
             }
             if (sub.startsWith("<b>") && sub.endsWith("</b>")) {
-              const inner = sub.slice(3, -4);
+              let inner = sub.slice(3, -4);
+              if (inner.toLowerCase().startsWith("<u>") && inner.toLowerCase().endsWith("</u>")) {
+                return (
+                  <strong key={sIdx} className="font-bold text-slate-900">
+                    <u className="underline underline-offset-4 decoration-2 decoration-slate-900 inline">
+                      {inner.slice(3, -4).trim()}
+                    </u>
+                  </strong>
+                );
+              }
               if (inner.startsWith("<i>") && inner.endsWith("</i>")) {
                 return (
                   <strong key={sIdx} className="font-bold text-slate-900">
