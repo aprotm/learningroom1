@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "HSA Master Platform — 5-Stage System Architecture",
+    "subtitle": "Exam Ingestion → Multi-Tier Cache → Daily Quiz Engine → Exam Engine & Scoring Defense → Quarantine Lab",
+    "output": "hsa-platform-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "ingest_manifest", "type": "frontend", "label": "Ingestion Package", "sublabel": "JSON + images manifest", "pos": [40, 150], "size": [140, 60] },
+    { "id": "ingest_gate", "type": "security", "label": "Ingestion Gate Svc", "sublabel": "5 Strict Gates check", "pos": [40, 270], "size": [140, 60], "tag": "Count + Schema" },
+    { "id": "leak_scanner", "type": "security", "label": "Answer Leak Scanner", "sublabel": "Red/Green color check", "pos": [40, 390], "size": [140, 60], "tag": "Anti-Leak Gate" },
+
+    { "id": "global_cache", "type": "database", "label": "In-Memory Cache", "sublabel": "globalThis RAM", "pos": [300, 150], "size": [140, 60], "tag": "< 1ms Latency" },
+    { "id": "turso_db", "type": "database", "label": "Turso Edge DB", "sublabel": "libSQL SQLite Cloud", "pos": [300, 270], "size": [140, 60], "tag": "Overrides & Users" },
+    { "id": "r2_storage", "type": "cloud", "label": "Cloudflare R2", "sublabel": "Object storage (0đ egress)", "pos": [300, 390], "size": [140, 60], "tag": "Verified Figures" },
+
+    { "id": "daily_svc", "type": "backend", "label": "Daily Quiz Svc", "sublabel": "Modulo-5 calendar cycle", "pos": [560, 150], "size": [140, 60], "tag": "Deterministic" },
+    { "id": "daily_fallback", "type": "backend", "label": "Circular Fallback", "sublabel": "Probes next subject on 0", "pos": [560, 270], "size": [140, 60], "tag": "No Empty Quiz" },
+    { "id": "cleantech_home", "type": "frontend", "label": "CleanTech Homepage", "sublabel": "4 HSA tabs + KaTeX", "pos": [560, 390], "size": [140, 60], "tag": "Client UI" },
+
+    { "id": "client_sanitizer", "type": "security", "label": "Client Sanitizer", "sublabel": "Level 2 Defense (strip keys)", "pos": [820, 150], "size": [140, 60], "tag": "Safe Payload" },
+    { "id": "exam_engine", "type": "frontend", "label": "Exam Engine UI", "sublabel": "Timers & useAutoSave", "pos": [820, 270], "size": [140, 60], "tag": "Dual-Mode Mobile" },
+    { "id": "server_scoring", "type": "backend", "label": "Server Scoring Action", "sublabel": "submitExamAction", "pos": [820, 390], "size": [140, 60], "tag": "Fill-In Normalizer" },
+
+    { "id": "quarantine_store", "type": "database", "label": "Quarantine Store", "sublabel": "quarantined_questions.json", "pos": [1080, 150], "size": [140, 60], "tag": "Isolated" },
+    { "id": "admin_studio", "type": "backend", "label": "Admin Studio", "sublabel": "/admin/studio interface", "pos": [1080, 270], "size": [140, 60], "tag": "RBAC Admin" },
+    { "id": "remedy_pipeline", "type": "backend", "label": "Remediation Pipeline", "sublabel": "Repair & unquarantine", "pos": [1080, 390], "size": [140, 60], "tag": "Audit Logged" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Stage 1: Exam Ingestion", "wraps": ["ingest_manifest", "ingest_gate", "leak_scanner"] },
+    { "kind": "region", "label": "Stage 2: Multi-Tier Cache & Storage", "wraps": ["global_cache", "turso_db", "r2_storage"] },
+    { "kind": "region", "label": "Stage 3: Daily Quiz Engine", "wraps": ["daily_svc", "daily_fallback", "cleantech_home"] },
+    { "kind": "region", "label": "Stage 4: Exam Engine & Scoring", "wraps": ["client_sanitizer", "exam_engine", "server_scoring"] },
+    { "kind": "region", "label": "Stage 5: Quarantine Lab", "wraps": ["quarantine_store", "admin_studio", "remedy_pipeline"] }
+  ],
+  "connections": [
+    { "id": "conn-manifest-gate", "from": "ingest_manifest", "to": "ingest_gate", "label": "raw package" },
+    { "id": "conn-gate-leak", "from": "ingest_gate", "to": "leak_scanner", "label": "scan figures", "variant": "security" },
+    { "id": "conn-gate-cache", "from": "ingest_gate", "to": "global_cache", "label": "clean exam feed", "variant": "emphasis" },
+    { "id": "conn-leak-r2", "from": "leak_scanner", "to": "r2_storage", "label": "clean figures" },
+    { "id": "conn-cache-turso", "from": "global_cache", "to": "turso_db", "label": "sync overrides" },
+    { "id": "conn-cache-daily", "from": "global_cache", "to": "daily_svc", "label": "bank questions", "variant": "emphasis" },
+    { "id": "conn-daily-fallback", "from": "daily_svc", "to": "daily_fallback", "label": "count check" },
+    { "id": "conn-fallback-home", "from": "daily_fallback", "to": "cleantech_home", "label": "deterministic quiz", "variant": "emphasis" },
+    { "id": "conn-daily-sanitizer", "from": "daily_svc", "to": "client_sanitizer", "label": "exam questions" },
+    { "id": "conn-sanitizer-engine", "from": "client_sanitizer", "to": "exam_engine", "label": "sanitized exam", "variant": "security" },
+    { "id": "conn-engine-scoring", "from": "exam_engine", "to": "server_scoring", "label": "submit answers", "variant": "emphasis" },
+    { "id": "conn-scoring-admin", "from": "server_scoring", "to": "admin_studio", "label": "flagged reports" },
+    { "id": "conn-quarantine-admin", "from": "quarantine_store", "to": "admin_studio", "label": "quarantine items" },
+    { "id": "conn-admin-remedy", "from": "admin_studio", "to": "remedy_pipeline", "label": "inspect & edit" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Stage 1: Ingestion & Verification",
+      "items": [
+        "IngestionGateService runs 5 strict gates: Count Invariant (50/150), Zero FAILED_*, 2-Way Image Integrity, SHA-256 Manifest, Schema v2",
+        "AnswerLeakScanner evaluates color thresholds (>180 red / >160 green) to detect circled answers",
+        "Defective packages are immediately quarantined before reaching production"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Stage 2 & 3: Cache, Storage & Daily Quiz",
+      "items": [
+        "In-Memory globalCache provides sub-millisecond exam delivery, synced with Turso libSQL Edge SQLite",
+        "Cloudflare R2 stores all diagrams and figures with 0đ egress and zero bandwidth exhaustion",
+        "Daily Quiz Engine computes deterministic modulo-5 calendar rotation with circular fallback"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Stage 4 & 5: Exam Engine & Quarantine Lab",
+      "items": [
+        "Level 2 Defense: sanitizeExamForClient strips all answer keys and explanations from client payload",
+        "Server-Side Scoring Engine normalizes numeric fill-ins (commas, decimals, scientific units) and syncs mistakes",
+        "Quarantine Lab at /admin/studio allows inspection, crop editing, KaTeX repair, and audited unquarantine"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 import React, { useState, useId } from "react";
 import Link from "next/link";
-import { ArrowRight, RotateCcw, AlertCircle, CheckCircle2, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowRight, AlertCircle, CheckCircle2, Sparkles } from "lucide-react";
 
 interface Preset {
   id: string;
@@ -53,13 +53,16 @@ export function TargetScoreCalculator() {
   const qualId = useId();
   const part3Id = useId();
 
-  // Custom scores for 3 sections (0 - 50 each)
-  const [quantScore, setQuantScore] = useState<number>(32);
-  const [qualScore, setQualScore] = useState<number>(30);
-  const [part3Score, setPart3Score] = useState<number>(30);
+  // Custom scores for 3 sections (0 - 50 each), allowing empty string while typing
+  const [quantScore, setQuantScore] = useState<number | "">(32);
+  const [qualScore, setQualScore] = useState<number | "">(30);
+  const [part3Score, setPart3Score] = useState<number | "">(30);
   const [activePreset, setActivePreset] = useState<string | null>("balanced-85");
 
-  const totalScore = quantScore + qualScore + part3Score;
+  const numQuant = typeof quantScore === "number" ? quantScore : 0;
+  const numQual = typeof qualScore === "number" ? qualScore : 0;
+  const numPart3 = typeof part3Score === "number" ? part3Score : 0;
+  const totalScore = numQuant + numQual + numPart3;
 
   const handleApplyPreset = (preset: Preset) => {
     setQuantScore(preset.quant);
@@ -77,6 +80,31 @@ export function TargetScoreCalculator() {
     if (type === "quant") setQuantScore(clamped);
     if (type === "qual") setQualScore(clamped);
     if (type === "part3") setPart3Score(clamped);
+  };
+
+  const handleInputChange = (
+    type: "quant" | "qual" | "part3",
+    rawValue: string
+  ) => {
+    setActivePreset(null);
+    if (rawValue === "") {
+      if (type === "quant") setQuantScore("");
+      if (type === "qual") setQualScore("");
+      if (type === "part3") setPart3Score("");
+      return;
+    }
+    const parsed = parseInt(rawValue, 10);
+    if (isNaN(parsed)) return;
+    const clamped = Math.max(0, Math.min(50, parsed));
+    if (type === "quant") setQuantScore(clamped);
+    if (type === "qual") setQualScore(clamped);
+    if (type === "part3") setPart3Score(clamped);
+  };
+
+  const handleInputBlur = (type: "quant" | "qual" | "part3") => {
+    if (type === "quant" && quantScore === "") setQuantScore(0);
+    if (type === "qual" && qualScore === "") setQualScore(0);
+    if (type === "part3" && part3Score === "") setPart3Score(0);
   };
 
   // Tactical Insight based on specific section targets
@@ -131,7 +159,7 @@ export function TargetScoreCalculator() {
         targetSchools: "Đủ điều kiện xét tuyển vào nhiều ngành thuộc khối Xã hội, Kinh tế cơ bản, Ngôn ngữ của ĐHQGHN, ĐH Thương mại, ĐH Mở.",
       };
     }
-    if (score < 105) {
+    if (score < 110) {
       return {
         level: "Mức Giỏi · Cạnh tranh cao",
         color: "text-indigo-700 bg-indigo-50 border-indigo-300",
@@ -214,33 +242,33 @@ export function TargetScoreCalculator() {
         {/* Mini Breakdown Bar */}
         <div className="w-full md:w-72 space-y-2 shrink-0">
           <div className="flex justify-between text-xs font-mono">
-            <span className="text-blue-400 font-bold">Toán: {quantScore}</span>
-            <span className="text-amber-400 font-bold">Văn: {qualScore}</span>
-            <span className="text-emerald-400 font-bold">T.Chọn: {part3Score}</span>
+            <span className="text-blue-400 font-bold">Toán: {numQuant}</span>
+            <span className="text-amber-400 font-bold">Văn: {numQual}</span>
+            <span className="text-emerald-400 font-bold">T.Chọn: {numPart3}</span>
           </div>
           <div className="h-3 w-full bg-slate-800 rounded-full overflow-hidden flex border border-slate-700">
             <div 
-              style={{ width: `${(quantScore / 150) * 100}%` }} 
+              style={{ width: `${(numQuant / 150) * 100}%` }} 
               className="bg-blue-500 h-full transition-all duration-300"
-              title={`Toán: ${quantScore}`}
+              title={`Toán: ${numQuant}`}
             />
             <div 
-              style={{ width: `${(qualScore / 150) * 100}%` }} 
+              style={{ width: `${(numQual / 150) * 100}%` }} 
               className="bg-amber-500 h-full transition-all duration-300"
-              title={`Văn: ${qualScore}`}
+              title={`Văn: ${numQual}`}
             />
             <div 
-              style={{ width: `${(part3Score / 150) * 100}%` }} 
+              style={{ width: `${(numPart3 / 150) * 100}%` }} 
               className="bg-emerald-500 h-full transition-all duration-300"
-              title={`Tự chọn: ${part3Score}`}
+              title={`Tự chọn: ${numPart3}`}
             />
           </div>
-          <div className="flex justify-between text-[10px] font-mono text-slate-500">
-            <span>0</span>
-            <span>Mốc 75</span>
-            <span>Mốc 90</span>
-            <span>Mốc 110</span>
-            <span>150</span>
+          <div className="relative h-4 text-[10px] font-mono text-slate-400 select-none">
+            <span className="absolute left-0">0</span>
+            <span className="absolute left-[50%] -translate-x-1/2">Mốc 75</span>
+            <span className="absolute left-[60%] -translate-x-1/2">Mốc 90</span>
+            <span className="absolute left-[73.3%] -translate-x-1/2">Mốc 110</span>
+            <span className="absolute right-0">150</span>
           </div>
         </div>
       </div>
@@ -268,7 +296,8 @@ export function TargetScoreCalculator() {
                 min={0}
                 max={50}
                 value={quantScore}
-                onChange={(e) => handleSliderChange("quant", parseInt(e.target.value, 10))}
+                onChange={(e) => handleInputChange("quant", e.target.value)}
+                onBlur={() => handleInputBlur("quant")}
                 className="w-20 px-3 py-2 text-2xl font-mono font-black text-blue-700 bg-slate-50 border-2 border-slate-900 rounded-xl focus:bg-white focus:outline-none shadow-brutal-sm"
               />
               <span className="text-sm font-mono font-bold text-slate-700">/ 50 câu</span>
@@ -280,7 +309,7 @@ export function TargetScoreCalculator() {
               min={0}
               max={50}
               step={1}
-              value={quantScore}
+              value={numQuant}
               onChange={(e) => handleSliderChange("quant", parseInt(e.target.value, 10))}
               aria-label="Thanh trượt điểm Phần 1: Toán học"
               className="w-full accent-blue-600 cursor-pointer"
@@ -288,11 +317,11 @@ export function TargetScoreCalculator() {
 
             {/* Practical Advice */}
             <p className="text-xs text-slate-700 font-sans leading-relaxed pt-1 border-t border-slate-200">
-              {getQuantAdvice(quantScore)}
+              {getQuantAdvice(numQuant)}
             </p>
           </div>
 
-          {quantScore >= 40 && (
+          {numQuant >= 40 && (
             <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-300 text-[11px] font-sans text-amber-900 leading-tight flex items-start gap-1.5 mt-2">
               <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <span>Toán 40+ đòi hỏi giải quyết rất nhanh 15 câu điền số. Nếu không thuộc khối chuyên Toán, cân nhắc bù điểm ở Phần 2 hoặc 3.</span>
@@ -320,7 +349,8 @@ export function TargetScoreCalculator() {
                 min={0}
                 max={50}
                 value={qualScore}
-                onChange={(e) => handleSliderChange("qual", parseInt(e.target.value, 10))}
+                onChange={(e) => handleInputChange("qual", e.target.value)}
+                onBlur={() => handleInputBlur("qual")}
                 className="w-20 px-3 py-2 text-2xl font-mono font-black text-amber-700 bg-slate-50 border-2 border-slate-900 rounded-xl focus:bg-white focus:outline-none shadow-brutal-sm"
               />
               <span className="text-sm font-mono font-bold text-slate-700">/ 50 câu</span>
@@ -332,7 +362,7 @@ export function TargetScoreCalculator() {
               min={0}
               max={50}
               step={1}
-              value={qualScore}
+              value={numQual}
               onChange={(e) => handleSliderChange("qual", parseInt(e.target.value, 10))}
               aria-label="Thanh trượt điểm Phần 2: Ngữ văn"
               className="w-full accent-amber-600 cursor-pointer"
@@ -340,11 +370,11 @@ export function TargetScoreCalculator() {
 
             {/* Practical Advice */}
             <p className="text-xs text-slate-700 font-sans leading-relaxed pt-1 border-t border-slate-200">
-              {getQualAdvice(qualScore)}
+              {getQualAdvice(numQual)}
             </p>
           </div>
 
-          {qualScore >= 38 && (
+          {numQual >= 38 && (
             <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-300 text-[11px] font-sans text-amber-900 leading-tight flex items-start gap-1.5 mt-2">
               <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <span>Văn 38+ là mức hiếm gặp do thời lượng đọc 5 bài chùm rất gấp. Cần rèn thói quen bấm giờ 72s/câu khi luyện đề.</span>
@@ -372,7 +402,8 @@ export function TargetScoreCalculator() {
                 min={0}
                 max={50}
                 value={part3Score}
-                onChange={(e) => handleSliderChange("part3", parseInt(e.target.value, 10))}
+                onChange={(e) => handleInputChange("part3", e.target.value)}
+                onBlur={() => handleInputBlur("part3")}
                 className="w-20 px-3 py-2 text-2xl font-mono font-black text-emerald-700 bg-slate-50 border-2 border-slate-900 rounded-xl focus:bg-white focus:outline-none shadow-brutal-sm"
               />
               <span className="text-sm font-mono font-bold text-slate-700">/ 50 câu</span>
@@ -384,7 +415,7 @@ export function TargetScoreCalculator() {
               min={0}
               max={50}
               step={1}
-              value={part3Score}
+              value={numPart3}
               onChange={(e) => handleSliderChange("part3", parseInt(e.target.value, 10))}
               aria-label="Thanh trượt điểm Phần 3: Tự chọn"
               className="w-full accent-emerald-600 cursor-pointer"
@@ -392,7 +423,7 @@ export function TargetScoreCalculator() {
 
             {/* Practical Advice */}
             <p className="text-xs text-slate-700 font-sans leading-relaxed pt-1 border-t border-slate-200">
-              {getPart3Advice(part3Score)}
+              {getPart3Advice(numPart3)}
             </p>
           </div>
 

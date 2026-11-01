@@ -1,14 +1,16 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { ExamSummary } from "@/types/exam";
 import { UserSession } from "@/types/user";
 import { MathText } from "@/components/ui/MathText";
 import { TargetScoreCalculator } from "@/components/home/TargetScoreCalculator";
+import { isAnswerCorrect } from "@/lib/scoringHelper";
+import { STREAK_STORAGE_KEY, StudentStreakData } from "./StudentActivityStreakCard";
 import {
   SampleQuestionItem,
-  HsaScienceSubject,
   getScheduledScienceSubject,
   BUILTIN_SCIENCE_FALLBACKS,
 } from "@/lib/dailyQuizTypes";
@@ -22,11 +24,9 @@ import {
   FileText,
   Search,
   Sparkles,
-  HelpCircle,
   Layers,
   ChevronRight,
-  AlertTriangle,
-  Play
+  AlertTriangle
 } from "lucide-react";
 
 export type { SampleQuestionItem } from "@/lib/dailyQuizService";
@@ -182,6 +182,85 @@ export function CleanTechHomePage({
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [isSurrendered, setIsSurrendered] = useState<boolean>(false);
   const [hasCheckedIn, setHasCheckedIn] = useState<boolean>(false);
+  const [showCelebration, setShowCelebration] = useState<boolean>(false);
+
+  // Check streak check-in status on mount and sync with event bus
+  useEffect(() => {
+    const checkStreak = () => {
+      try {
+        if (typeof window !== "undefined") {
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const raw = localStorage.getItem(STREAK_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw) as StudentStreakData;
+            if (parsed.checkInDates && parsed.checkInDates.includes(todayStr)) {
+              setHasCheckedIn(true);
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Lỗi kiểm tra streak ban đầu:", err);
+      }
+    };
+
+    checkStreak();
+
+    const handleStreakUpdate = () => {
+      checkStreak();
+    };
+
+    window.addEventListener("hsa_streak_updated", handleStreakUpdate);
+    window.addEventListener("storage", handleStreakUpdate);
+    return () => {
+      window.removeEventListener("hsa_streak_updated", handleStreakUpdate);
+      window.removeEventListener("storage", handleStreakUpdate);
+    };
+  }, []);
+
+  const triggerDailyCheckIn = () => {
+    setHasCheckedIn(true);
+    setShowCelebration(true);
+    setTimeout(() => setShowCelebration(false), 3500);
+
+    // Sync streak activity to localStorage and dispatch event for streak widget
+    try {
+      if (typeof window !== "undefined") {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const raw = localStorage.getItem(STREAK_STORAGE_KEY);
+        const currentData: StudentStreakData = raw
+          ? JSON.parse(raw)
+          : {
+              checkInDates: [],
+              streakDays: 0,
+              lastCheckInDate: null,
+              totalMinutesToday: 0,
+              totalQuestionsToday: 0,
+              totalCorrectToday: 0,
+              lastActiveDate: todayStr,
+            };
+
+        const currentDates = currentData.checkInDates || [];
+        const isAlreadyCheckedIn = currentDates.includes(todayStr);
+        const updatedDates = isAlreadyCheckedIn ? currentDates : [...currentDates, todayStr];
+
+        const updatedData: StudentStreakData = {
+          ...currentData,
+          checkInDates: updatedDates,
+          streakDays: isAlreadyCheckedIn ? (currentData.streakDays || 1) : ((currentData.streakDays || 0) + 1),
+          lastCheckInDate: todayStr,
+          totalMinutesToday: Math.max((currentData.totalMinutesToday || 0) + 5, 5),
+          totalQuestionsToday: (currentData.totalQuestionsToday || 0) + 1,
+          totalCorrectToday: (currentData.totalCorrectToday || 0) + 1,
+          lastActiveDate: todayStr,
+        };
+
+        localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify(updatedData));
+        window.dispatchEvent(new Event("hsa_streak_updated"));
+      }
+    } catch (err) {
+      console.error("Lỗi đồng bộ streak:", err);
+    }
+  };
 
   // Dynamic calendar date formatting for the title bar badge
   const todayFormatted = useMemo(() => {
@@ -255,8 +334,8 @@ export function CleanTechHomePage({
     if (!fillValue.trim()) return;
     setIsSubmitted(true);
     setIsSurrendered(false);
-    if (fillValue.trim() === currentQ.correctAnswer) {
-      setHasCheckedIn(true);
+    if (isAnswerCorrect(fillValue, currentQ.correctAnswer, "fill-in-the-blank")) {
+      triggerDailyCheckIn();
     }
   };
 
@@ -265,8 +344,8 @@ export function CleanTechHomePage({
     setSelectedOption(optId);
     setIsSubmitted(true);
     setIsSurrendered(false);
-    if (optId === currentQ.correctAnswer) {
-      setHasCheckedIn(true);
+    if (isAnswerCorrect(optId, currentQ.correctAnswer, "multiple-choice")) {
+      triggerDailyCheckIn();
     }
   };
 
@@ -283,8 +362,8 @@ export function CleanTechHomePage({
   };
 
   const isCorrect = currentQ.type === "fill-in"
-    ? (fillValue.trim() === currentQ.correctAnswer || fillValue.trim().replace(",", ".") === currentQ.correctAnswer.replace(",", "."))
-    : selectedOption === currentQ.correctAnswer;
+    ? isAnswerCorrect(fillValue, currentQ.correctAnswer, "fill-in-the-blank")
+    : isAnswerCorrect(selectedOption ?? undefined, currentQ.correctAnswer, "multiple-choice");
 
   // Filter exams dynamically
   const { filteredExams, counts } = useMemo(() => {
@@ -329,7 +408,11 @@ export function CleanTechHomePage({
         return exam.category === "science" || exam.title.toLowerCase().includes("khoa học");
       }
       if (activeFilter === "full") {
-        return exam.category === "full" || exam.durationMinutes > 60;
+        const isQuant = exam.category === "quantitative" || exam.title.toLowerCase().includes("định lượng");
+        const isQual = exam.category === "qualitative" || exam.title.toLowerCase().includes("định tính");
+        const isEng = exam.category === "english" || exam.title.toLowerCase().includes("tiếng anh");
+        const isSci = exam.category === "science" || exam.title.toLowerCase().includes("khoa học");
+        return exam.category === "full" || (exam.durationMinutes > 60 && !isQuant && !isQual && !isEng && !isSci);
       }
       return true;
     });
@@ -375,14 +458,14 @@ export function CleanTechHomePage({
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
               href="#catalog"
-              className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer active:scale-[0.98]"
+              className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold text-sm border-2 border-slate-900 shadow-brutal hover:shadow-brutal-lg transition-all flex items-center gap-2 cursor-pointer active:translate-x-0.5 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               <span>Vào Kho Đề Thi HSA</span>
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
               href="#sample-question"
-              className="px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm border-2 border-slate-900 shadow-brutal-sm hover:shadow-none transition-all flex items-center gap-1.5 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+              className="px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-sans font-bold text-sm border-2 border-slate-900 shadow-brutal-sm hover:shadow-none transition-all flex items-center gap-1.5 cursor-pointer active:translate-x-0.5 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               <Sparkles className="w-4 h-4 text-blue-600" />
               <span>Chẩn đoán 10 phút (Miễn phí)</span>
@@ -392,9 +475,28 @@ export function CleanTechHomePage({
       </section>
 
       {/* 2. INTERACTIVE SAMPLE QUESTION STUDIO (MAC WINDOW STYLE) */}
-      <section id="sample-question" className="py-6 max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="bg-white rounded-2xl border-2 border-slate-900 shadow-brutal-lg overflow-hidden">
+      <section id="sample-question" className="py-6 max-w-6xl mx-auto px-4 sm:px-6 relative">
+        <div className="bg-white rounded-2xl border-2 border-slate-900 shadow-brutal-lg overflow-hidden relative">
           
+          {/* Floating Celebration Toast when answering correctly */}
+          <AnimatePresence>
+            {showCelebration && (
+              <motion.div
+                initial={{ opacity: 0, y: -24, scale: 0.85 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -16, scale: 0.9 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                className="absolute top-2 left-1/2 -translate-x-1/2 z-30 bg-slate-900 text-white border-2 border-amber-400 px-5 py-2.5 rounded-full shadow-brutal flex items-center gap-2.5 text-xs font-sans font-bold select-none pointer-events-none"
+              >
+                <Sparkles className="w-4 h-4 text-amber-400 animate-spin" style={{ animationDuration: "3s" }} />
+                <span>+20 XP · Điểm danh chuỗi thành công!</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-xs">
+                  Lưu tiến độ
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Mac Window Title Bar */}
           <div className="bg-slate-100 border-b-2 border-slate-900 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             
@@ -411,7 +513,7 @@ export function CleanTechHomePage({
                   khảo-thí-hsa-2026.tex
                 </span>
                 <span
-                  className="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono text-[10px] font-semibold"
+                  className="hidden sm:inline-block px-2.5 py-1 rounded bg-slate-200 text-slate-800 font-sans text-xs font-bold"
                   suppressHydrationWarning
                 >
                   {todayFormatted}
@@ -421,12 +523,12 @@ export function CleanTechHomePage({
               {/* XP Check-in Pill */}
               <div className="ml-1">
                 {hasCheckedIn ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-800 font-mono font-bold text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-800 font-sans font-bold text-xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Đã điểm danh hôm nay (+20 XP)</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-amber-900 font-mono font-bold text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-100 border border-amber-300 text-amber-900 font-sans font-bold text-xs">
                     <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                     <span>Giải đúng 1 câu để điểm danh (+20 XP)</span>
                   </span>
@@ -435,7 +537,7 @@ export function CleanTechHomePage({
             </div>
 
             {/* 4 PURE SUBJECT TABS (Toán, Ngữ văn, Khoa học, Tiếng Anh) */}
-            <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-200/80 rounded-xl border border-slate-300">
               {SUBJECT_TABS.map((tab) => {
                 const isActive = activeSubject === tab.id || (tab.id === "science" && activeSubject === "phys");
                 return (
@@ -443,13 +545,18 @@ export function CleanTechHomePage({
                     key={tab.id}
                     type="button"
                     onClick={() => handleTabChange(tab.id)}
-                    className={`px-3.5 py-1.5 rounded-lg border transition-all cursor-pointer ${
-                      isActive
-                        ? "bg-slate-900 text-white font-bold border-slate-900 shadow-brutal-sm"
-                        : "bg-white text-slate-800 font-semibold border-slate-300 hover:border-slate-900"
+                    className={`relative min-h-[44px] px-4 py-2.5 rounded-lg text-xs font-sans font-bold transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+                      isActive ? "text-white" : "text-slate-700 hover:text-slate-950"
                     }`}
                   >
-                    {tab.label}
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeDailyQuizTab"
+                        className="absolute inset-0 bg-slate-900 rounded-lg shadow-brutal-sm"
+                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
@@ -471,21 +578,21 @@ export function CleanTechHomePage({
                     Môn hôm nay: {currentQ.scienceSubject}
                   </span>
                 )}
-                <span className="text-slate-500 font-medium">
+                <span className="text-slate-600 font-medium">
                   {currentQ.indexInfo}
                 </span>
               </div>
 
               {/* Sub-selector under Math: Question 1 vs Question 2 */}
               {activeSubject === "math" ? (
-                <div className="inline-flex p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-[11px]">
+                <div className="inline-flex p-1 bg-slate-100 rounded-lg border border-slate-300 text-xs font-sans">
                   <button
                     type="button"
                     onClick={() => handleMathSubChange(0)}
-                    className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-md transition-all cursor-pointer font-sans text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                       activeMathIndex === 0
                         ? "bg-white text-slate-900 font-bold shadow-xs border border-slate-300"
-                        : "text-slate-600 hover:text-slate-900"
+                        : "text-slate-700 hover:text-slate-900 font-medium"
                     }`}
                   >
                     Câu 1: Trắc nghiệm
@@ -493,17 +600,17 @@ export function CleanTechHomePage({
                   <button
                     type="button"
                     onClick={() => handleMathSubChange(1)}
-                    className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-md transition-all cursor-pointer font-sans text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                       activeMathIndex === 1
                         ? "bg-white text-slate-900 font-bold shadow-xs border border-slate-300"
-                        : "text-slate-600 hover:text-slate-900"
+                        : "text-slate-700 hover:text-slate-900 font-medium"
                     }`}
                   >
                     Câu 2: Điền số
                   </button>
                 </div>
               ) : (
-                <span className="text-slate-500 text-[11px]">
+                <span className="text-slate-600 text-xs font-medium">
                   {currentQ.type === "fill-in" ? "Nhập số nguyên / thập phân" : "Chọn 1 trong 4 phương án"}
                 </span>
               )}
@@ -524,7 +631,7 @@ export function CleanTechHomePage({
                   className="max-h-64 w-auto object-contain bg-white p-2 rounded-lg border border-slate-200 shadow-xs"
                 />
                 {currentQ.imageCaption && (
-                  <div className="text-xs text-slate-500 mt-2 text-center">
+                  <div className="text-xs text-slate-600 mt-2 text-center">
                     <MathText text={currentQ.imageCaption} />
                   </div>
                 )}
@@ -548,21 +655,21 @@ export function CleanTechHomePage({
                       }}
                       placeholder="Ví dụ: -6"
                       disabled={isSubmitted}
-                      className="flex-1 min-w-[140px] px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
+                      className="flex-1 min-w-[140px] px-4 py-2.5 min-h-[44px] bg-slate-50 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition-all"
                     />
                     {!isSubmitted ? (
                       <>
                         <button
                           type="button"
                           onClick={handleFillSubmit}
-                          className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-all shadow-xs cursor-pointer"
+                          className="px-5 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold text-xs border border-slate-900 shadow-brutal-sm hover:shadow-none transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                         >
                           Chấm điểm
                         </button>
                         <button
                           type="button"
                           onClick={handleSurrender}
-                          className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition-all cursor-pointer"
+                          className="px-4 py-2.5 min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-sans font-bold text-xs border border-slate-300 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                         >
                           Xem lời giải
                         </button>
@@ -571,7 +678,7 @@ export function CleanTechHomePage({
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                        className="px-4 py-2.5 min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-sans font-bold text-xs border border-slate-300 flex items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>Làm lại</span>
@@ -589,7 +696,7 @@ export function CleanTechHomePage({
                       <button
                         type="button"
                         onClick={handleSurrender}
-                        className="text-xs text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
+                        className="text-xs text-blue-600 hover:text-blue-700 font-medium cursor-pointer focus-visible:outline-none focus-visible:underline"
                       >
                         Chưa rõ cách giải? Xem hướng dẫn
                       </button>
@@ -597,46 +704,69 @@ export function CleanTechHomePage({
                   </div>
 
                   {/* 2-Column Options Grid (Local Presentation Style) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {currentQ.options?.map((opt) => {
                       const isChosen = selectedOption === opt.id;
                       const isAnswer = opt.id === currentQ.correctAnswer;
 
-                      let cardStyle = "border-slate-200 bg-slate-50/50 hover:bg-slate-100/70 hover:border-slate-300 text-slate-800";
+                      let cardStyle = "border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-400 text-slate-800";
                       if (isSubmitted) {
                         if (isAnswer) {
-                          cardStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-500";
+                          cardStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-500";
                         } else if (isChosen && !isAnswer) {
-                          cardStyle = "border-red-400 bg-red-50 text-red-950 line-through opacity-80";
+                          cardStyle = "border-red-500 bg-red-50 text-red-950 line-through";
                         } else {
-                          cardStyle = "border-slate-100 bg-slate-50/30 text-slate-400 opacity-60";
+                          cardStyle = "border-slate-200 bg-slate-50/50 text-slate-600";
                         }
                       }
 
                       return (
-                        <button
+                        <motion.button
                           key={opt.id}
                           type="button"
                           onClick={() => handleOptionSelect(opt.id)}
                           disabled={isSubmitted}
-                          className={`p-3.5 rounded-xl border text-left text-xs transition-all flex items-center justify-between cursor-pointer ${cardStyle}`}
+                          whileTap={!isSubmitted ? { scale: 0.98 } : undefined}
+                          animate={isSubmitted && isChosen && !isAnswer ? { x: [-4, 4, -4, 4, 0] } : {}}
+                          transition={{ duration: 0.3 }}
+                          className={`min-h-[52px] p-4 rounded-xl border-2 text-left text-xs transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${cardStyle}`}
                         >
-                          <div className="flex items-center gap-2.5">
-                            <span className="w-6 h-6 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-slate-700 text-xs shrink-0 shadow-2xs">
+                          <div className="flex items-center gap-3">
+                            <span className={`w-7 h-7 rounded-lg border-2 border-slate-900 flex items-center justify-center font-sans font-bold text-xs shrink-0 shadow-brutal-sm ${
+                              isChosen ? "bg-slate-900 text-white" : "bg-white text-slate-800"
+                            }`}>
                               {opt.label}
                             </span>
-                            <span>
+                            <span className="font-sans font-medium text-slate-900">
                               <MathText text={opt.text} />
                             </span>
                           </div>
 
-                          {isSubmitted && isAnswer && (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 ml-2" />
-                          )}
-                          {isSubmitted && isChosen && !isAnswer && (
-                            <XCircle className="w-4 h-4 text-red-500 shrink-0 ml-2" />
-                          )}
-                        </button>
+                          <AnimatePresence>
+                            {isSubmitted && isAnswer && (
+                              <motion.div
+                                key="correct-icon"
+                                initial={{ scale: 0, rotate: -45 }}
+                                animate={{ scale: 1, rotate: 0 }}
+                                exit={{ scale: 0 }}
+                                transition={{ type: "spring", stiffness: 500, damping: 22 }}
+                              >
+                                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 ml-2" />
+                              </motion.div>
+                            )}
+                            {isSubmitted && isChosen && !isAnswer && (
+                              <motion.div
+                                key="wrong-icon"
+                                initial={{ scale: 0 }}
+                                animate={{ scale: 1 }}
+                                exit={{ scale: 0 }}
+                                transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                              >
+                                <XCircle className="w-5 h-5 text-red-500 shrink-0 ml-2" />
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </motion.button>
                       );
                     })}
                   </div>
@@ -648,43 +778,50 @@ export function CleanTechHomePage({
             {isSubmitted && (
               <div className="mt-6 pt-6 border-t border-slate-200 space-y-4">
                 
-                {/* Result Status Banner */}
-                {!isSurrendered && (
-                  <div
-                    className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 text-xs ${
-                      isCorrect
-                        ? "bg-emerald-50/80 border-emerald-200 text-emerald-900"
-                        : "bg-red-50/80 border-red-200 text-red-900"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      {isCorrect ? (
-                        <>
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                          <span className="font-bold">
-                            Chính xác! Bạn đã ghi nhớ đúng quy tắc khảo thí và nhận diện đúng bản chất bài toán.
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <XCircle className="w-4 h-4 text-red-600 shrink-0" />
-                          <span className="font-bold">
-                            Chưa chính xác. Xem phân tích bẫy sai lầm và các bước biến đổi chi tiết dưới đây.
-                          </span>
-                        </>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center gap-1 shrink-0 cursor-pointer"
-                    >
-                      <RotateCcw className="w-3 h-3" />
-                      <span>Làm lại câu này</span>
-                    </button>
+                {/* Result Status Banner or Surrender Notice */}
+                <div
+                  className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 text-xs ${
+                    isSurrendered
+                      ? "bg-amber-50/90 border-amber-300 text-amber-950"
+                      : isCorrect
+                      ? "bg-emerald-50/80 border-emerald-200 text-emerald-900"
+                      : "bg-red-50/80 border-red-200 text-red-900"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    {isSurrendered ? (
+                      <>
+                        <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                        <span className="font-bold">
+                          Bạn đã xem hướng dẫn giải. Hãy đọc kỹ mấu chốt tư duy rồi bấm làm lại để tự tay giải lại câu hỏi.
+                        </span>
+                      </>
+                    ) : isCorrect ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span className="font-bold">
+                          Chính xác! Bạn đã ghi nhớ đúng quy tắc khảo thí và nhận diện đúng bản chất bài toán.
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="w-4 h-4 text-red-600 shrink-0" />
+                        <span className="font-bold">
+                          Chưa chính xác. Xem phân tích bẫy sai lầm và các bước biến đổi chi tiết dưới đây.
+                        </span>
+                      </>
+                    )}
                   </div>
-                )}
+
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="px-3.5 py-2 min-h-[36px] rounded-lg bg-white border-2 border-slate-900 hover:bg-slate-50 text-slate-800 font-sans font-bold text-xs flex items-center gap-1.5 shrink-0 shadow-brutal-sm hover:shadow-none transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Làm lại câu này</span>
+                  </button>
+                </div>
 
                 {/* Pedagogical Breakdown Cards */}
                 <div className="bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-4 text-xs">
@@ -758,7 +895,7 @@ export function CleanTechHomePage({
             <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-900 text-sm">Phần 1: Toán Học</span>
-                <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">75 phút</span>
+                <span className="px-2.5 py-0.5 rounded bg-blue-100 text-blue-900 text-xs font-bold">75 phút</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 50 câu hỏi: 35 câu trắc nghiệm 4 lựa chọn + 15 câu điền số ngắn. Đại số, giải tích, hình học không gian, thống kê.
@@ -768,7 +905,7 @@ export function CleanTechHomePage({
             <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-900 text-sm">Phần 2: Ngữ Văn</span>
-                <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">60 phút</span>
+                <span className="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold">60 phút</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 50 câu hỏi trắc nghiệm: 25 câu đơn lẻ từ vựng - ngữ pháp + 25 câu thuộc 5 chùm bài đọc hiểu chuyên sâu.
@@ -778,7 +915,7 @@ export function CleanTechHomePage({
             <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-900 text-sm">Phần 3: Tự Chọn</span>
-                <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">60 phút</span>
+                <span className="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold">60 phút</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 50 câu hỏi: Tuyến Khoa Học (chọn 3 trong 5 môn Lí, Hóa, Sinh, Sử, Địa) HOẶC Tuyến Tiếng Anh (30 câu đơn + 20 câu đọc hiểu).
@@ -804,13 +941,16 @@ export function CleanTechHomePage({
 
           {/* Search Input */}
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleCount(12);
+              }}
               placeholder="Tìm kiếm đề thi..."
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500 shadow-2xs"
+              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 shadow-2xs"
             />
           </div>
         </div>
@@ -828,16 +968,19 @@ export function CleanTechHomePage({
             <button
               key={pill.id}
               type="button"
-              onClick={() => setActiveFilter(pill.id as any)}
-              className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+              onClick={() => {
+                setActiveFilter(pill.id as "all" | "quantitative" | "qualitative" | "english" | "science" | "full");
+                setVisibleCount(12);
+              }}
+              className={`min-h-[44px] px-4 py-2.5 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 font-sans text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
                 activeFilter === pill.id
                   ? "bg-slate-900 text-white font-bold shadow-brutal-sm"
-                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
+                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-300"
               }`}
             >
               <span>{pill.label}</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                activeFilter === pill.id ? "bg-slate-700 text-white" : "bg-slate-100 text-slate-500"
+              <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
+                activeFilter === pill.id ? "bg-slate-700 text-white" : "bg-slate-100 text-slate-700"
               }`}>
                 {pill.count}
               </span>
@@ -845,58 +988,87 @@ export function CleanTechHomePage({
           ))}
         </div>
 
-        {/* Exam Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {displayedExams.map((exam) => (
-            <div
-              key={exam.id}
-              className="bg-white rounded-xl border-2 border-slate-900/10 hover:border-slate-900 shadow-brutal-sm hover:shadow-brutal-md transition-all p-5 flex flex-col justify-between space-y-4"
+        {/* Exam Cards Grid or Empty Search State */}
+        {displayedExams.length === 0 ? (
+          <div className="bg-white rounded-2xl border-2 border-slate-900 p-8 sm:p-12 text-center space-y-4 shadow-brutal-sm">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 border-2 border-slate-900 flex items-center justify-center mx-auto shadow-brutal-sm">
+              <Search className="w-6 h-6 text-slate-700" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-base font-bold text-slate-900 font-sans">
+                Không tìm thấy đề thi phù hợp
+              </h3>
+              <p className="text-xs text-slate-600 max-w-md mx-auto">
+                {searchQuery.trim()
+                  ? `Không có đề thi nào khớp với từ khóa "${searchQuery}" trong bộ lọc hiện tại.`
+                  : "Không có đề thi nào trong phân loại đã chọn."}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setActiveFilter("all");
+                setVisibleCount(12);
+              }}
+              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold text-xs border-2 border-slate-900 shadow-brutal-sm hover:shadow-none transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-mono font-bold text-[10px] border border-blue-200">
-                    {exam.id.toUpperCase()}
-                  </span>
-                  <div className="flex items-center gap-2 text-[11px] text-slate-500 font-medium">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      {exam.durationMinutes}p
+              Xóa bộ lọc tìm kiếm
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {displayedExams.map((exam) => (
+              <div
+                key={exam.id}
+                className="bg-white rounded-xl border-2 border-slate-900 shadow-brutal-sm hover:shadow-brutal hover:-translate-y-0.5 transition-all p-5 flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-1 rounded bg-blue-50 text-blue-700 font-sans font-bold text-xs border border-blue-200">
+                      {exam.id.toUpperCase()}
                     </span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <FileText className="w-3 h-3" />
-                      {exam.totalQuestions} câu
-                    </span>
+                    <div className="flex items-center gap-2 text-xs text-slate-600 font-medium">
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5" />
+                        {exam.durationMinutes}p
+                      </span>
+                      <span>•</span>
+                      <span className="flex items-center gap-1">
+                        <FileText className="w-3.5 h-3.5" />
+                        {exam.totalQuestions} câu
+                      </span>
+                    </div>
                   </div>
+
+                  <h3 className="font-bold text-slate-900 text-sm line-clamp-2 leading-snug">
+                    {exam.title}
+                  </h3>
+
+                  {exam.description && (
+                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                      {exam.description}
+                    </p>
+                  )}
                 </div>
 
-                <h3 className="font-bold text-slate-900 text-sm line-clamp-2 leading-snug">
-                  {exam.title}
-                </h3>
+                <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+                  <span className="text-xs text-slate-600 font-medium">
+                    Thang 150 điểm
+                  </span>
 
-                {exam.description && (
-                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
-                    {exam.description}
-                  </p>
-                )}
+                  <Link
+                    href={`/exam/${exam.id}`}
+                    className="px-4 py-2 min-h-[36px] rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold text-xs border border-slate-900 shadow-brutal-sm hover:shadow-none flex items-center gap-1 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  >
+                    <span>Vào làm đề</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
-
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] text-slate-500 font-medium">
-                  Thang 150 điểm
-                </span>
-
-                <Link
-                  href={`/exam/${exam.id}`}
-                  className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1 shadow-xs transition-all cursor-pointer"
-                >
-                  <span>Vào làm đề</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Load More Button */}
         {visibleCount < filteredExams.length && (

@@ -414,9 +414,14 @@ export function getDailyQuizQuestions(
   // 1. Science question with deterministic rotation and fallback
   const scienceQuestion = getDailyScienceQuestion(dateInput, bank);
 
-  // 2. Math question
+  // 2. Math question (MCQ only for Question 1)
   const mathPool = bank.filter(
-    (q) => q.subject && (q.subject.includes("Toán") || q.section === "quantitative")
+    (q) =>
+      q.subject &&
+      (q.subject.includes("Toán") || q.section === "quantitative") &&
+      q.type !== "fill-in" &&
+      q.type !== "fill-in-the-blank" &&
+      q.type !== "short_answer"
   );
   let mathQuestion: SampleQuestionItem;
   if (mathPool.length > 0) {

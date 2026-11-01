@@ -4,12 +4,13 @@ import { Footer } from "@/components/layout/Footer";
 import { CleanTechHomePage } from "@/components/home/CleanTechHomePage";
 import { getCurrentSession } from "@/lib/auth";
 import { getDailyQuizQuestions } from "@/lib/dailyQuizService";
+import type { ExamSummary } from "@/types/exam";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
   const session = await getCurrentSession();
-  let publishedExams: any[] = [];
+  let publishedExams: ExamSummary[] = [];
   try {
     const exams = await getAllExams();
     publishedExams = exams.filter(
