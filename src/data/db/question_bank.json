@@ -637,7 +637,7 @@
       }
     ],
     "correctAnswerId": "opt-20-b",
-    "explanation": "Điều kiện: $xy \\neq 0$.\n\n**Ta có:** $x - \\frac{1}{x} = y - \\frac{1}{y} \\Leftrightarrow x - y - \\frac{1}{x} + \\frac{1}{y} = 0 \\Leftrightarrow x - y + \\frac{x - y}{xy} = 0 \\Leftrightarrow (x - y)\\left(1 + \\frac{1}{xy}\\right) = 0$\n\nTH 1. $x = y$ thế vào $2y = x^3 + 1$ ta được:\n$$x^3 - 2x + 1 = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 1 \\\\ x = \\dfrac{-1 \\pm \\sqrt{5}}{2} \\text{ (thỏa mãn)} \\end{array}\\right.$$\n\nTH 2. $1 + \\frac{1}{xy} = 0 \\Leftrightarrow y = -\\frac{1}{x}$ thế vào $2y = x^3 + 1$ ta được:\n$$x^4 + x + 2 = 0 \\Leftrightarrow \\left(x^2 - \\frac{1}{2}\\right)^2 + \\left(x + \\frac{1}{2}\\right)^2 + \\frac{3}{2} = 0 \\text{ (vô nghiệm)}$$\n\nVậy tập nghiệm của hệ phương trình là $S = \\left\\{(1; 1); \\left(\\frac{-1 + \\sqrt{5}}{2}; \\frac{-1 + \\sqrt{5}}{2}\\right); \\left(\\frac{-1 - \\sqrt{5}}{2}; \\frac{-1 - \\sqrt{5}}{2}\\right)\\right\\}$.\nTrong đó chỉ có $1$ nghiệm nguyên là $(1; 1)$.\n\n**Kết luận:** Hệ có 1 nghiệm nguyên. Chọn đáp án B.",
+    "explanation": "Điều kiện: $xy \\neq 0$.\n\n**Ta có:** $x - \\frac{1}{x} = y - \\frac{1}{y} \\Leftrightarrow x - y - \\frac{1}{x} + \\frac{1}{y} = 0 \\Leftrightarrow x - y + \\frac{x - y}{xy} = 0 \\Leftrightarrow (x - y)\\left(1 + \\frac{1}{xy}\\right) = 0$\n\nTH 1. $x = y$ thế vào $2y = x^3 + 1$ ta được:\n$$x^3 - 2x + 1 = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 1 \\\\ x = \\dfrac{-1 \\pm \\sqrt{5}}{2} \\text{ (thỏa mãn)} \\end{array}\\right.$$\n\nTH 2. $1 + \\frac{1}{xy} = 0 \\Leftrightarrow y = -\\frac{1}{x}$ thế vào $2y = x^3 + 1$ ta được:\n$$x^4 + x + 2 = 0 \\Leftrightarrow \\left(x^2 - \\frac{1}{2}\\right)^2 + \\left(x + \\frac{1}{2}\\right)^2 + \\frac{3}{2} = 0 \\text{ (vô nghiệm)}$$\n\nVậy tập nghiệm của hệ phương trình là $S = \\left\\{(1; 1); \\left(\\frac{-1 + \\sqrt{5}}{2}; \\frac{-1 + \\sqrt{5}}{2}\\right); \\left(\\frac{-1 - \\sqrt{5}}{2}; \\frac{-1 - \\sqrt{5}}{2}\\right)\\}$.\nTrong đó chỉ có $1$ nghiệm nguyên là $(1; 1)$.\n\n**Kết luận:** Hệ có 1 nghiệm nguyên. Chọn đáp án B.",
     "imageUrl": null,
     "difficulty": 3,
     "validationStatus": "validated",
@@ -1896,7 +1896,10 @@
     "validationStatus": "validated",
     "reviewStatus": "approved",
     "source": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #03",
-    "createdAt": "2026-10-09T13:47:51.472Z"
+    "createdAt": "2026-10-09T13:47:51.472Z",
+    "is_quarantined": true,
+    "quarantine_reason": "missing_figure",
+    "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
   },
   {
     "id": "dinh-luong-03-q16",
@@ -2372,7 +2375,10 @@
     "validationStatus": "validated",
     "reviewStatus": "approved",
     "source": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #03",
-    "createdAt": "2026-10-09T13:47:51.472Z"
+    "createdAt": "2026-10-09T13:47:51.472Z",
+    "is_quarantined": true,
+    "quarantine_reason": "missing_figure",
+    "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
   },
   {
     "id": "dinh-luong-03-q30",
@@ -2840,7 +2846,7 @@
       }
     ],
     "correctAnswerId": "opt-14-b",
-    "explanation": "Chu kì của $2 \\tan \\frac{x}{m}$ là $T_1 = m\\pi$\nChu kì của $3 \\cot \\frac{x}{n}$ là $T_2 = n\\pi$\n$\\Rightarrow$ Chu kì của hàm số $y = 2 \\tan \\frac{x}{m} - 3 \\cot \\frac{x}{n}$ là $BCNN(m\\pi, n\\pi) = 12\\pi$\n$\\Rightarrow BCNN(m, n) = 12$\n$\\Rightarrow (m; n) = \\left\\{\\begin{matrix}(1; 12), (12; 1), (12; 2), (2; 12)\\\\(12; 3), (3; 12), (12; 4), (4; 12), (12; 6), (6; 12)\\\\(12; 12), (3; 4), (4; 3), (6; 4), (4; 6)\\end{matrix}\\right\\}$",
+    "explanation": "Chu kì của $2 \\tan \\frac{x}{m}$ là $T_1 = m\\pi$\nChu kì của $3 \\cot \\frac{x}{n}$ là $T_2 = n\\pi$\n$\\Rightarrow$ Chu kì của hàm số $y = 2 \\tan \\frac{x}{m} - 3 \\cot \\frac{x}{n}$ là $BCNN(m\\pi, n\\pi) = 12\\pi$\n$\\Rightarrow BCNN(m, n) = 12$\n$\\Rightarrow (m; n) = \\left\\{\\begin{matrix}(1; 12), (12; 1), (12; 2), (2; 12)\\\\(12; 3), (3; 12), (12; 4), (4; 12), (12; 6), (6; 12)\\\\(12; 12), (3; 4), (4; 3), (6; 4), (4; 6)\\end{matrix}\\}$",
     "imageUrl": null,
     "difficulty": 3,
     "validationStatus": "validated",
@@ -3050,7 +3056,10 @@
     "validationStatus": "validated",
     "reviewStatus": "approved",
     "source": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #04",
-    "createdAt": "2026-10-09T13:47:51.512Z"
+    "createdAt": "2026-10-09T13:47:51.512Z",
+    "is_quarantined": true,
+    "quarantine_reason": "missing_figure",
+    "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
   },
   {
     "id": "dinh-luong-04-q22",
@@ -3350,7 +3359,7 @@
       }
     ],
     "correctAnswerId": "opt-30-b",
-    "explanation": "Với $x > 2$ ta có $f(x) = \\sqrt{2x - 4} + 3$ nên hàm số liên tục trên $(2; +\\infty)$.\nĐể hàm số liên tục trên $\\mathbb{R}$ thì hàm số phải liên tục trên khoảng $(-\\infty; 2)$ và liên tục tại $x = 2$.\n• Hàm số liên tục trên $(-\\infty; 2)$ khi và chỉ khi tam thức $g(x) = x^2 - 2mx + 3m + 2 \\neq 0, \\forall x \\le 2$\nTH 1. $\\begin{cases} \\Delta' = m^2 - 3m - 2 \\le 0 \\\\ g(2) = -m + 6 \\neq 0 \\end{cases} \\Leftrightarrow \\dfrac{3 - \\sqrt{17}}{2} \\le m \\le \\dfrac{3 + \\sqrt{17}}{2}$\nTH 2. $\\begin{cases} \\Delta' = m^2 - 3m - 2 > 0 \\\\ \\begin{bmatrix} x_1 = m - \\sqrt{\\Delta'} > 2 \\\\ x_2 = m + \\sqrt{\\Delta'} < 2 \\end{bmatrix} \\end{cases} \\Leftrightarrow \\left[ \\begin{matrix} \\begin{cases} m^2 - 3m - 2 > 0 \\\\ m > 2 \\\\ \\Delta' < (m - 2)^2 \\end{cases} \\Leftrightarrow \\begin{cases} m > \\dfrac{3 + \\sqrt{17}}{2} \\\\ m < 6 \\end{cases} \\\\ \\begin{cases} m^2 - 3m - 2 > 0 \\\\ m < 2 \\\\ \\Delta' < (m - 2)^2 \\end{cases} \\Leftrightarrow \\begin{cases} m > \\dfrac{3 + \\sqrt{17}}{2} \\\\ m < 2 \\end{cases} (L) \\end{matrix} \\right.$\nNên $\\dfrac{3 - \\sqrt{17}}{2} \\le m < 6 (*)$ thì $g(x) \\neq 0, \\forall x \\le 2$\n• $\\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^+} (\\sqrt{2x - 4} + 3) = 3$\n$\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} \\dfrac{x + 1}{x^2 - 2mx + 3m + 2} = \\dfrac{3}{6 - m}$\nHàm số liên tục tại $x = 2 \\Leftrightarrow \\dfrac{3}{6 - m} = 3 \\Leftrightarrow m = 5$ (thỏa mãn (*))",
+    "explanation": "Với $x > 2$ ta có $f(x) = \\sqrt{2x - 4} + 3$ nên hàm số liên tục trên $(2; +\\infty)$.\nĐể hàm số liên tục trên $\\mathbb{R}$ thì hàm số phải liên tục trên khoảng $(-\\infty; 2)$ và liên tục tại $x = 2$.\n• Hàm số liên tục trên $(-\\infty; 2)$ khi và chỉ khi tam thức $g(x) = x^2 - 2mx + 3m + 2 \\neq 0, \\forall x \\le 2$\nTH 1. $\\begin{cases} \\Delta' = m^2 - 3m - 2 \\le 0 \\\\ g(2) = -m + 6 \\neq 0 \\end{cases} \\Leftrightarrow \\dfrac{3 - \\sqrt{17}}{2} \\le m \\le \\dfrac{3 + \\sqrt{17}}{2}$\nTH 2. $\\begin{cases} \\Delta' = m^2 - 3m - 2 > 0 \\\\ \\begin{cases} x_1 = m - \\sqrt{\\Delta'} > 2 \\\\ x_2 = m + \\sqrt{\\Delta'} < 2 \\end{bmatrix} \\end{cases} \\Leftrightarrow \\left[ \\begin{matrix} \\begin{cases} m^2 - 3m - 2 > 0 \\\\ m > 2 \\\\ \\Delta' < (m - 2)^2 \\end{cases} \\Leftrightarrow \\begin{cases} m > \\dfrac{3 + \\sqrt{17}}{2} \\\\ m < 6 \\end{cases} \\\\ \\begin{cases} m^2 - 3m - 2 > 0 \\\\ m < 2 \\\\ \\Delta' < (m - 2)^2 \\end{cases} \\Leftrightarrow \\begin{cases} m > \\dfrac{3 + \\sqrt{17}}{2} \\\\ m < 2 \\end{cases} (L) \\end{matrix} \\right.$\nNên $\\dfrac{3 - \\sqrt{17}}{2} \\le m < 6 (*)$ thì $g(x) \\neq 0, \\forall x \\le 2$\n• $\\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^+} (\\sqrt{2x - 4} + 3) = 3$\n$\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} \\dfrac{x + 1}{x^2 - 2mx + 3m + 2} = \\dfrac{3}{6 - m}$\nHàm số liên tục tại $x = 2 \\Leftrightarrow \\dfrac{3}{6 - m} = 3 \\Leftrightarrow m = 5$ (thỏa mãn (*))",
     "imageUrl": null,
     "difficulty": 3,
     "validationStatus": "validated",
@@ -7683,7 +7692,7 @@
       }
     ],
     "correctAnswerId": "opt-48-c",
-    "explanation": "Kẻ đường cao $AH$ trong tam giác $ABD'$, suy ra $d\\left(A, BD'\\) = AH$.\nVì $ABCD \\cdot A'B'C'D'$ là hình hộp chữ nhật nên $AB \\perp \\left(ADD'A'\\right)$.\nsuy ra $AB \\perp AD'$ hay tam giác $ABD'$ vuông tại $A$.\nTam giác $ADD'$ vuông tại $D$ có: $AD' = \\sqrt{AD^2 + DD'^2} = \\sqrt{b^2 + c^2}$.\nTam giác $ABD'$ vuông tại $A$ có đường cao $AH$ nên\n$\\frac{1}{AH^2} = \\frac{1}{AB^2} + \\frac{1}{AD'^2} \\Rightarrow AH = \\frac{AB \\cdot AD'}{\\sqrt{AB^2 + AD'^2}} = \\frac{a\\sqrt{b^2 + c^2}}{\\sqrt{a^2 + b^2 + c^2}}$.\nVậy $d\\left(A, BD'\\) = \\frac{a\\sqrt{b^2 + c^2}}{\\sqrt{a^2 + b^2 + c^2}}$.",
+    "explanation": "Kẻ đường cao $AH$ trong tam giác $ABD'$, suy ra $d\\left(A, BD'\\right) = AH$.\nVì $ABCD \\cdot A'B'C'D'$ là hình hộp chữ nhật nên $AB \\perp \\left(ADD'A'\\right)$.\nsuy ra $AB \\perp AD'$ hay tam giác $ABD'$ vuông tại $A$.\nTam giác $ADD'$ vuông tại $D$ có: $AD' = \\sqrt{AD^2 + DD'^2} = \\sqrt{b^2 + c^2}$.\nTam giác $ABD'$ vuông tại $A$ có đường cao $AH$ nên\n$\\frac{1}{AH^2} = \\frac{1}{AB^2} + \\frac{1}{AD'^2} \\Rightarrow AH = \\frac{AB \\cdot AD'}{\\sqrt{AB^2 + AD'^2}} = \\frac{a\\sqrt{b^2 + c^2}}{\\sqrt{a^2 + b^2 + c^2}}$.\nVậy $d\\left(A, BD'\\right) = \\frac{a\\sqrt{b^2 + c^2}}{\\sqrt{a^2 + b^2 + c^2}}$.",
     "imageUrl": "/Images/fig_cau_0048_stem_0_ce03fa.png",
     "difficulty": 3,
     "validationStatus": "validated",
@@ -9096,7 +9105,10 @@
     "validationStatus": "validated",
     "reviewStatus": "approved",
     "source": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #02",
-    "createdAt": "2026-10-09T13:47:51.409Z"
+    "createdAt": "2026-10-09T13:47:51.409Z",
+    "is_quarantined": true,
+    "quarantine_reason": "missing_figure",
+    "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
   },
   {
     "id": "dinh-luong-02-q33",
@@ -9181,7 +9193,10 @@
     "validationStatus": "validated",
     "reviewStatus": "approved",
     "source": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #02",
-    "createdAt": "2026-10-09T13:47:51.409Z"
+    "createdAt": "2026-10-09T13:47:51.409Z",
+    "is_quarantined": true,
+    "quarantine_reason": "missing_figure",
+    "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
   },
   {
     "id": "dinh-luong-02-q38",
@@ -10127,7 +10142,7 @@
       }
     ],
     "correctAnswerId": "opt-12-d",
-    "explanation": "$3\\sin 3x + \\sqrt{3}\\cos 9x = 2\\cos x + 4\\sin^3 3x$\n$\\Leftrightarrow 3\\sin 3x - 4\\sin^3 3x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\sin 9x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\cos \\left(9x - \\frac{\\pi}{6}\\right) = \\cos x$\n$\\Leftrightarrow \\left[\\begin{array}{l}9x - \\frac{\\pi}{6} = x + k2\\pi\\\\ 9x - \\frac{\\pi}{6} = -x + k2\\pi\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}x = \\frac{\\pi}{48} + k\\frac{\\pi}{4}\\\\ x = \\frac{\\pi}{60} + k\\frac{\\pi}{5}\\end{array}\\right.$\nTrên $\\left[0; \\frac{\\pi}{2}\\right]$\n\n**ta có:** $x = \\left\\{\\frac{\\pi}{48}; \\frac{13\\pi}{48}; \\frac{\\pi}{60}; \\frac{13\\pi}{60}; \\frac{5\\pi}{12}\\right\\}$",
+    "explanation": "$3\\sin 3x + \\sqrt{3}\\cos 9x = 2\\cos x + 4\\sin^3 3x$\n$\\Leftrightarrow 3\\sin 3x - 4\\sin^3 3x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\sin 9x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\cos \\left(9x - \\frac{\\pi}{6}\\right) = \\cos x$\n$\\Leftrightarrow \\left[\\begin{array}{l}9x - \\frac{\\pi}{6} = x + k2\\pi\\\\ 9x - \\frac{\\pi}{6} = -x + k2\\pi\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}x = \\frac{\\pi}{48} + k\\frac{\\pi}{4}\\\\ x = \\frac{\\pi}{60} + k\\frac{\\pi}{5}\\end{array}\\right.$\nTrên $\\left[0; \\frac{\\pi}{2}\\right]$\n\n**ta có:** $x = \\left\\{\\frac{\\pi}{48}; \\frac{13\\pi}{48}; \\frac{\\pi}{60}; \\frac{13\\pi}{60}; \\frac{5\\pi}{12}\\}$",
     "imageUrl": null,
     "difficulty": 3,
     "validationStatus": "validated",
@@ -10501,7 +10516,7 @@
       }
     ],
     "correctAnswerId": "opt-23-c",
-    "explanation": "![đồ thị miền nghiệm](Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
+    "explanation": "![đồ thị miền nghiệm](Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
     "imageUrl": null,
     "difficulty": 3,
     "validationStatus": "validated",
@@ -11680,7 +11695,7 @@
       }
     ],
     "correctAnswerId": "opt-20-c",
-    "explanation": "Xét hàm số $f(t) = t-\\frac{1}{t} \\quad (t \\neq 0) \\Rightarrow f'(t) = 1+\\frac{1}{t^{2}} > 0$ nên hàm số đồng biến.\\nKhi đó, $x-\\frac{1}{x} = y-\\frac{1}{y} \\Leftrightarrow f(x)=f(y) \\Leftrightarrow x=y$\\nThay vào phương trình thứ hai\n\n**ta có:** $2x = x^{3} + 1 \\Leftrightarrow \\left[\\begin{matrix} x = 1 \\\\ x = \\frac{-1 \\pm \\sqrt{5}}{4} \\end{matrix}\\right.\\nVậy tập nghiệm của hệ phương trình là $S = \\left\\{(1; 1); \\left(\\frac{-1+\\sqrt{5}}{4}; \\frac{-1+\\sqrt{5}}{4}\\right); \\left(\\frac{-1-\\sqrt{5}}{4}; \\frac{-1-\\sqrt{5}}{4}\\right)\\right\\}$.",
+    "explanation": "Xét hàm số $f(t) = t-\\frac{1}{t} \\quad (t \\neq 0) \\Rightarrow f'(t) = 1+\\frac{1}{t^{2}} > 0$ nên hàm số đồng biến.\\nKhi đó, $x-\\frac{1}{x} = y-\\frac{1}{y} \\Leftrightarrow f(x)=f(y) \\Leftrightarrow x=y$\\nThay vào phương trình thứ hai\n\n**ta có:** $2x = x^{3} + 1 \\Leftrightarrow \\left[\\begin{matrix} x = 1 \\\\ x = \\frac{-1 \\pm \\sqrt{5}}{4} \\end{matrix}\\right.\\nVậy tập nghiệm của hệ phương trình là $S = \\left\\{(1; 1); \\left(\\frac{-1+\\sqrt{5}}{4}; \\frac{-1+\\sqrt{5}}{4}\\right); \\left(\\frac{-1-\\sqrt{5}}{4}; \\frac{-1-\\sqrt{5}}{4}\\right)\\}$.",
     "imageUrl": null,
     "difficulty": 3,
     "validationStatus": "validated",
@@ -13403,7 +13418,10 @@
     "validationStatus": "validated",
     "reviewStatus": "approved",
     "source": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #07",
-    "createdAt": "2026-10-09T13:47:51.643Z"
+    "createdAt": "2026-10-09T13:47:51.643Z",
+    "is_quarantined": true,
+    "quarantine_reason": "missing_figure",
+    "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
   },
   {
     "id": "dinh-luong-07-q34",
@@ -14655,7 +14673,7 @@
     "text": "Có bao nhiêu giá trị nguyên $m$ thuộc $[-10; 10]$ để phương trình $\\log \\left(x^2 + mx\\right) = \\log (x + m - 1)$ có nghiệm duy nhất?",
     "options": [],
     "correctAnswerId": "8",
-    "explanation": "Phương trình $\\Leftrightarrow \\begin{cases} g(x) = x^2 + mx = x + m - 1 \\\\ x + m - 1 > 0 \\end{cases} \\Leftrightarrow \\begin{cases} g(x) = x^2 - (1 - m)x + 1 - m = 0 \\quad\n- **(1)** \\\\ x > 1 - m \\end{cases}$.\n\nPT đã cho có nghiệm duy nhất khi và chỉ khi xảy ra 1 trong 2 TH sau:\nTH1: PT\n- **(1)** có nghiệm kép $x > 1 - m$\n\n$\\Leftrightarrow \\begin{cases} \\Delta = 0 \\\\ \\dfrac{1 - m}{2} > 1 - m \\end{cases} \\Leftrightarrow \\begin{cases} (1 - m)^2 - 4(1 - m) = 0 \\\\ 1 - m < 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\begin{bmatrix} m = 1 \\\\ m = -3 \\end{cases} \\Leftrightarrow m \\in \\emptyset \\\\ m > 1 \\end{cases}$\nTH2: PT\n- **(1)** có hai nghiệm phân biệt thỏa mãn $x_1 < 1 - m = x_2$\n\nĐk: $\\begin{cases} \\Delta > 0 \\\\ \\dfrac{S}{2} > 1 - m \\\\ g(1 - m) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} m^2 + 2m - 3 > 0 \\\\ \\dfrac{1 - m}{2} > 1 - m \\\\ (1 - m)^2 - (1 - m)(1 - m) + 1 - m = 0 \\end{cases}$ :Không có $m$ thỏa mãn.\nTH3: Phương trình có hai nghiệm phân biệt thỏa mãn $x_1 < 1 - m < x_2$\nĐk: $\\begin{cases} \\Delta > 0 \\\\ \\left[x_1 - (1 - m)\\right] \\left[x_2 - (1 - m)\\right] < 0 (*) \\end{cases}$ trong đó $\\begin{cases} x_1 + x_2 = 1 - m \\\\ x_1 x_2 = 1 - m \\end{cases}$\nKhi đó $(*)$ thành $\\begin{cases} m^2 + 2m - 3 > 0 \\\\ x_1 x_2 - (1 - m)(x_1 + x_2) + (1 - m)^2 < 0 \\end{cases} \\Leftrightarrow \\begin{cases} m^2 + 2m - 3 > 0 \\\\ 1 - m < 0 \\end{cases} \\Leftrightarrow m > 1$.\nKL: $m > 1$.",
+    "explanation": "Phương trình $\\Leftrightarrow \\begin{cases} g(x) = x^2 + mx = x + m - 1 \\\\ x + m - 1 > 0 \\end{cases} \\Leftrightarrow \\begin{cases} g(x) = x^2 - (1 - m)x + 1 - m = 0 \\quad\n- **(1)** \\\\ x > 1 - m \\end{cases}$.\n\nPT đã cho có nghiệm duy nhất khi và chỉ khi xảy ra 1 trong 2 TH sau:\nTH1: PT\n- **(1)** có nghiệm kép $x > 1 - m$\n\n$\\Leftrightarrow \\begin{cases} \\Delta = 0 \\\\ \\dfrac{1 - m}{2} > 1 - m \\end{cases} \\Leftrightarrow \\begin{cases} (1 - m)^2 - 4(1 - m) = 0 \\\\ 1 - m < 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\begin{cases} m = 1 \\\\ m = -3 \\end{cases} \\Leftrightarrow m \\in \\emptyset \\\\ m > 1 \\end{cases}$\nTH2: PT\n- **(1)** có hai nghiệm phân biệt thỏa mãn $x_1 < 1 - m = x_2$\n\nĐk: $\\begin{cases} \\Delta > 0 \\\\ \\dfrac{S}{2} > 1 - m \\\\ g(1 - m) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} m^2 + 2m - 3 > 0 \\\\ \\dfrac{1 - m}{2} > 1 - m \\\\ (1 - m)^2 - (1 - m)(1 - m) + 1 - m = 0 \\end{cases}$ :Không có $m$ thỏa mãn.\nTH3: Phương trình có hai nghiệm phân biệt thỏa mãn $x_1 < 1 - m < x_2$\nĐk: $\\begin{cases} \\Delta > 0 \\\\ \\left[x_1 - (1 - m)\\right] \\left[x_2 - (1 - m)\\right] < 0 (*) \\end{cases}$ trong đó $\\begin{cases} x_1 + x_2 = 1 - m \\\\ x_1 x_2 = 1 - m \\end{cases}$\nKhi đó $(*)$ thành $\\begin{cases} m^2 + 2m - 3 > 0 \\\\ x_1 x_2 - (1 - m)(x_1 + x_2) + (1 - m)^2 < 0 \\end{cases} \\Leftrightarrow \\begin{cases} m^2 + 2m - 3 > 0 \\\\ 1 - m < 0 \\end{cases} \\Leftrightarrow m > 1$.\nKL: $m > 1$.",
     "imageUrl": null,
     "difficulty": 3,
     "validationStatus": "validated",
@@ -15596,7 +15614,10 @@
     "validationStatus": "validated",
     "reviewStatus": "approved",
     "source": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #09",
-    "createdAt": "2026-10-09T13:47:51.707Z"
+    "createdAt": "2026-10-09T13:47:51.707Z",
+    "is_quarantined": true,
+    "quarantine_reason": "missing_figure",
+    "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
   },
   {
     "id": "dinh-luong-09-q28",
@@ -65987,7 +66008,7 @@
       }
     ],
     "correctAnswerId": "opt-16-b",
-    "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Xác định câu văn chứa thông tin về độ tuổi và trí lực của con trai:** “Con trai đến tuổi dậy thì (khoảng 12 - 16 tuổi), trí lực bắt đầu vượt trên nữ giới; và, càng về sau, ưu thế này càng rõ rệt.” $$\nightarrow$ Như vậy, đến độ tuổi dậy thì là lúc con trai có ưu thế về trí lực hơn con gái. (Đáp án B).$\n\nCác tài liệu chỉ ra 12 –16 tuổi chính là độ tuổi dậy thì.\nGiải thích\n\n**đáp án:**\n- Các phương án A, D là các độ tuổi mà con trai và con gái không có sự chênh lệch nhiều về trí lực $$\n\nightarrow$ Loại.$\n- Phương án C là lứa tuổi con gái có ưu thế về trí lực hơn $$\n\nightarrow$ Loại.$\n\n**Kết luận:**\nChọn đáp án B.",
+    "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Xác định câu văn chứa thông tin về độ tuổi và trí lực của con trai:** “Con trai đến tuổi dậy thì (khoảng 12 - 16 tuổi), trí lực bắt đầu vượt trên nữ giới; và, càng về sau, ưu thế này càng rõ rệt.” $$\n\\rightarrow$ Như vậy, đến độ tuổi dậy thì là lúc con trai có ưu thế về trí lực hơn con gái. (Đáp án B).$\n\nCác tài liệu chỉ ra 12 –16 tuổi chính là độ tuổi dậy thì.\nGiải thích\n\n**đáp án:**\n- Các phương án A, D là các độ tuổi mà con trai và con gái không có sự chênh lệch nhiều về trí lực $$\n\n\\rightarrow$ Loại.$\n- Phương án C là lứa tuổi con gái có ưu thế về trí lực hơn $$\n\n\\rightarrow$ Loại.$\n\n**Kết luận:**\nChọn đáp án B.",
     "imageUrl": null,
     "contextId": "ctx-dinh-tinh-19-De_0019_q16_q20",
     "groupId": "grp_dinh-tinh-19_De_0019_q16_q20",
@@ -66075,7 +66096,7 @@
       }
     ],
     "correctAnswerId": "opt-18-b",
-    "explanation": "**Phương pháp:**\n- Phân tích ngữ cảnh, đặc điểm ngữ nghĩa và cấu trúc ngữ pháp tiếng Việt.\n\n**Lời giải chi tiết:**\nĐọc câu hỏi, đáp án và tìm thông tin trong đoạn trích:\n- **Phương án A có thông tin trong đoạn 3:** “trình độ trí lực và thành tích học tập của nam giới nói chung rất không đồng đều, phần đông tập trung ở hai cực: hoặc giỏi nhất, hoặc kém nhất. Còn nữ giới phần đông nằm ở khúc giữa.” $$\n\nightarrow$ Loại.$\n- Phương án B không có thông tin trong đoạn trích $$\n\nightarrow$ Đáp án đúng là B.$\n- **Phương án C có thông tin trong đoạn 2:** “trình độ phát triển của trí lực của nam và nữ có sự khác biệt tùy theo lứa tuổi.” $$\n\nightarrow$ Loại.$\n- **Phương án D có thông tin trong đoạn 3:** “người ta thấy sự phân bố giữa nam - nữ trên thang trí lực có sự khác biệt.” $$\n\nightarrow$ Loại.$\n\n**Kết luận:**\nChọn đáp án B.",
+    "explanation": "**Phương pháp:**\n- Phân tích ngữ cảnh, đặc điểm ngữ nghĩa và cấu trúc ngữ pháp tiếng Việt.\n\n**Lời giải chi tiết:**\nĐọc câu hỏi, đáp án và tìm thông tin trong đoạn trích:\n- **Phương án A có thông tin trong đoạn 3:** “trình độ trí lực và thành tích học tập của nam giới nói chung rất không đồng đều, phần đông tập trung ở hai cực: hoặc giỏi nhất, hoặc kém nhất. Còn nữ giới phần đông nằm ở khúc giữa.” $$\n\n\\rightarrow$ Loại.$\n- Phương án B không có thông tin trong đoạn trích $$\n\n\\rightarrow$ Đáp án đúng là B.$\n- **Phương án C có thông tin trong đoạn 2:** “trình độ phát triển của trí lực của nam và nữ có sự khác biệt tùy theo lứa tuổi.” $$\n\n\\rightarrow$ Loại.$\n- **Phương án D có thông tin trong đoạn 3:** “người ta thấy sự phân bố giữa nam - nữ trên thang trí lực có sự khác biệt.” $$\n\n\\rightarrow$ Loại.$\n\n**Kết luận:**\nChọn đáp án B.",
     "imageUrl": null,
     "contextId": "ctx-dinh-tinh-19-De_0019_q16_q20",
     "groupId": "grp_dinh-tinh-19_De_0019_q16_q20",
@@ -66119,7 +66140,7 @@
       }
     ],
     "correctAnswerId": "opt-20-d",
-    "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Xác định được tác giả đưa ra nhận định trong câu:** ** ** ** “Như vậy, xét về tổng thể, sự khác biệt giữa nam và nữ ở vào trạng thái cân bằng, chẳng ai hơn ai kém.”\nNhư vậy, đáp án đúng là D.\nCác phương án A, B, C không xuất hiện/không thể hiện nhận định của tác giả về trình độ trí lực của nam và nữ. $$\nightarrow$ Loại.$\n\n**Kết luận:**\nChọn đáp án D.",
+    "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Xác định được tác giả đưa ra nhận định trong câu:** ** ** ** “Như vậy, xét về tổng thể, sự khác biệt giữa nam và nữ ở vào trạng thái cân bằng, chẳng ai hơn ai kém.”\nNhư vậy, đáp án đúng là D.\nCác phương án A, B, C không xuất hiện/không thể hiện nhận định của tác giả về trình độ trí lực của nam và nữ. $$\n\\rightarrow$ Loại.$\n\n**Kết luận:**\nChọn đáp án D.",
     "imageUrl": null,
     "contextId": "ctx-dinh-tinh-19-De_0019_q16_q20",
     "groupId": "grp_dinh-tinh-19_De_0019_q16_q20",
@@ -148630,7 +148651,10 @@
     "validationStatus": "validated",
     "reviewStatus": "approved",
     "source": "Đề Luyện Thi Chuẩn HSA: Khoa Học Tự Nhiên (Vật lí - Hóa học - Sinh học) #01",
-    "createdAt": "2026-10-21T13:19:25.252Z"
+    "createdAt": "2026-10-21T13:19:25.252Z",
+    "is_quarantined": true,
+    "quarantine_reason": "missing_figure",
+    "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
   },
   {
     "id": "khoa-hoc-01-q15",
@@ -149225,7 +149249,10 @@
     "validationStatus": "validated",
     "reviewStatus": "approved",
     "source": "Đề Luyện Thi Chuẩn HSA: Khoa Học Tự Nhiên (Vật lí - Hóa học - Sinh học) #01",
-    "createdAt": "2026-10-21T13:19:25.252Z"
+    "createdAt": "2026-10-21T13:19:25.252Z",
+    "is_quarantined": true,
+    "quarantine_reason": "missing_figure",
+    "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
   },
   {
     "id": "khoa-hoc-01-q33",
@@ -167971,7 +167998,7 @@
       }
     ],
     "correctAnswerId": "opt-2-c",
-    "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Có:** $\\begin{cases} v_A = \\omega_A . R_A \\\\ v_B = \\omega_B . R_B \\end{cases}$\\nMặt khác: $v = \\frac{\\Delta s}{\\Delta t}$\\n$\\left.\\begin{matrix} \\omega_A = \\omega_B = \\omega \\\\ R_A > R_B \\end{matrix}\\right\\} s_A > s_B$.\n\n**Kết luận:**\nChọn đáp án C.",
+    "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Có:** $\\begin{cases} v_A = \\omega_A . R_A \\\\ v_B = \\omega_B . R_B \\end{cases}$\\nMặt khác: $v = \\frac{\\Delta s}{\\Delta t}$\\n$\\left.\\begin{matrix} \\omega_A = \\omega_B = \\omega \\\\ R_A > R_B \\end{matrix}\\} s_A > s_B$.\n\n**Kết luận:**\nChọn đáp án C.",
     "createdAt": "2026-10-21T14:16:45.746Z"
   },
   {
@@ -202560,7 +202587,7 @@
       }
     ],
     "correctAnswerId": "opt-6-a",
-    "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nChuẩn hóa phương trình: $x = 5 \\sin \\left(4t + \\frac{\\pi}{3}\\right) = 5 \\cos \\left(4t - \\frac{\\pi}{6}\\right) cm$\nCó: $v = x' \\rightarrow \\left\\{\\begin{matrix} v_{\\text{max}} = \\omega A = 20\\text{ cm/s} \\\\ \\varphi_v = \\varphi + \\frac{\\pi}{2} = -\\frac{\\pi}{6} + \\frac{\\pi}{2} = \\frac{\\pi}{3}\\end{matrix}\\right\\}$\n$\\rightarrow v = 20 \\cos \\left(4t + \\frac{\\pi}{3}\\right) cm/s$.\n\n**Kết luận:**\nChọn đáp án A.",
+    "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nChuẩn hóa phương trình: $x = 5 \\sin \\left(4t + \\frac{\\pi}{3}\\right) = 5 \\cos \\left(4t - \\frac{\\pi}{6}\\right) cm$\nCó: $v = x' \\rightarrow \\left\\{\\begin{matrix} v_{\\text{max}} = \\omega A = 20\\text{ cm/s} \\\\ \\varphi_v = \\varphi + \\frac{\\pi}{2} = -\\frac{\\pi}{6} + \\frac{\\pi}{2} = \\frac{\\pi}{3}\\end{matrix}\\}$\n$\\rightarrow v = 20 \\cos \\left(4t + \\frac{\\pi}{3}\\right) cm/s$.\n\n**Kết luận:**\nChọn đáp án A.",
     "createdAt": "2026-10-21T14:16:45.825Z"
   },
   {

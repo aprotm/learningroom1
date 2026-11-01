@@ -1,3 +1,4 @@
+import { QuarantineStudioTab } from "@/components/admin/QuarantineStudioTab";
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
@@ -55,7 +56,8 @@ function getOptionDisplay(opt: any, optIdx: number): { label: string; text: stri
 
 export default function AdminStudioPage() {
   // Navigation & Filter State
-  const [activeTab, setActiveTab] = useState<"bank" | "ai-station" | "materials">("bank");
+  const [activeTab, setActiveTab] = useState<"bank" | "ai-station" | "materials" | "quarantine">("bank");
+  const [quarantineCount, setQuarantineCount] = useState<number>(16);
   const [activeSubject, setActiveSubject] = useState<string>("all");
   const [activeStatus, setActiveStatus] = useState<string>("all");
   const [activeCategory, setActiveCategory] = useState<string>("");
@@ -80,6 +82,19 @@ export default function AdminStudioPage() {
   const [loadingBatches, setLoadingBatches] = useState<boolean>(false);
   const [textBatches, setTextBatches] = useState<StudioBatchItem[]>([]);
   const [imageBatches, setImageBatches] = useState<StudioBatchItem[]>([]);
+  
+  // Fetch Quarantine Count
+  useEffect(() => {
+    fetch("/api/admin/studio/quarantine")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.stats) {
+          setQuarantineCount(data.stats.total);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const [copiedMemory, setCopiedMemory] = useState<Record<string, string>>({});
 
   // Editor State
@@ -673,6 +688,22 @@ export default function AdminStudioPage() {
             >
               <Upload className="w-3.5 h-3.5 text-indigo-600" />
               <span>Trạm Nạp AI & Lô 50 Câu</span>
+            </button>
+            <button
+              onClick={() => setActiveTab("quarantine")}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+                activeTab === "quarantine"
+                  ? "bg-white text-slate-900 shadow-2xs border border-slate-200/60 font-bold"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
+              <span>Trạm Cách Ly & Kiểm Định</span>
+              {quarantineCount > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-white font-mono font-bold">
+                  {quarantineCount}
+                </span>
+              )}
             </button>
             <button
               onClick={() => setActiveTab("materials")}
@@ -1560,6 +1591,11 @@ export default function AdminStudioPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* MODE 4: QUARANTINE LAB */}
+      {activeTab === "quarantine" && (
+        <QuarantineStudioTab onShowToast={showToast} />
       )}
 
       {/* MODE 3: MATERIALS & 25 CHAPTERS */}

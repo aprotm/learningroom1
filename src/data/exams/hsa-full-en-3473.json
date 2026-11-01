@@ -430,7 +430,10 @@
           "correctAnswerId": "opt-15-a",
           "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$\nĐồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$\nTa có $y' = 3ax^2 + 2bx + c$\nĐồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$\nVậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
           "imageUrl": null,
-          "subject": "Toán học"
+          "subject": "Toán học",
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "dinh-luong-03-q16",
@@ -822,7 +825,10 @@
           "correctAnswerId": "opt-29-a",
           "explanation": "Để di chuyển đến đích, mỗi con kiến phải có hành trình $6\\ m$ . Vì hai con kiến xuất phát cùng thời điểm và cùng vận tốc di chuyển nên chúng chỉ có thể gặp nhau khi mỗi con kiến đều di chuyển được $3\\ m$ sau $3$ phút. Do vậy chúng chỉ có thể gặp nhau tại các giao điểm trên đường chéo chính $A_1A_2A_3A_4$ như hình vẽ.\n\nCoi đường đi hết $1$ cạnh hình vuông nhỏ là $1$ bước.\nHai con kiến đi $3$ bước bất kì có $\\left(2^3\\right)^2$ cách.\n- Con kiến thứ nhất đi đến vị trí $A_1$ :\n- Đi sang phải có: $C_3^0$ cách (do chỉ cần đi thẳng lên trên là đến $A_1$ ).\n- Đi lên trên có: $1^3 = 1$ cách.\n\n$\\Rightarrow$ Con kiến thứ nhất đi đến vị trí $A_1$ có $C_3^0$ cách.\n- Con kiến thứ hai đi đến vị trí $A_1$ :\n- Đi sang trái có: $C_3^0$ cách (do chỉ cần đi thẳng sang trái là đến $A_1$ ).\n- Đi lên trên có: $1^3 = 1$ cách.\n\n$\\Rightarrow$ Con kiến thứ hai đi đến vị trí $A_1$ có $C_3^0$ cách.\nVậy để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_1$ có $\\left(C_3^0\\right)^2$ cách\nTương tự\n\n**ta có:**\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_2$ có $\\left(C_3^1\\right)^2$ cách .\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_3$ có $\\left(C_3^2\\right)^2$ cách .\n- Để con kiến thứ nhất và con kiến thứ hai đi đến vị trí $A_4$ có $\\left(C_3^3\\right)^2$ cách .\n\nVậy xác suất để hai con kiến gặp nhau trên đường đi là $\\frac{\\left(C_3^0\\right)^2 + \\left(C_3^1\\right)^2 + \\left(C_3^2\\right)^2 + \\left(C_3^3\\right)^2}{\\left(2^3\\right)^2} = \\frac{5}{16}$.",
           "imageUrl": null,
-          "subject": "Toán học"
+          "subject": "Toán học",
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "dinh-luong-03-q30",
@@ -1362,7 +1368,10 @@
           "correctAnswerId": "opt-32-a",
           "explanation": "Giả sử $d(M, (OBC)) = a, d(M, (OAC)) = b, d(M, (OAB)) = c$.\nSuy ra thể tích khối hộp bằng $V = abc$\nMặt khác $V_{OABC} = V_{M.OAB} + V_{M.OAC} + V_{M.OBC} \\Leftrightarrow \\frac{1}{6}.3.6.12 = \\frac{1}{6}.3.6.c + \\frac{1}{6}.3.12.b + \\frac{1}{6}.6.12.a$\n$\\Leftrightarrow \\frac{a}{3} + \\frac{b}{6} + \\frac{c}{12} = 1 \\Rightarrow 1 \\ge 3\\sqrt[3]{\\frac{a}{3}\\frac{b}{6}\\frac{c}{12}} \\Rightarrow a.b.c \\le \\frac{12.6.3}{27} = 8\\text{ (cm}^3\\text{).}$\nDấu bằng xảy ra khi $\\frac{a}{3} = \\frac{b}{6} = \\frac{c}{12} = \\frac{1}{3} \\Leftrightarrow a = 1, b = 2, c = 4$.",
           "imageUrl": null,
-          "subject": "Toán học"
+          "subject": "Toán học",
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         }
       ],
       "contexts": [

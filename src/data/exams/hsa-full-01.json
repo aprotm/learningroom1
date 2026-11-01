@@ -38,7 +38,10 @@
             }
           ],
           "correctAnswerId": "opt-f1-a",
-          "explanation": "Quan sát đồ thị hoặc bảng biến thiên, hàm số chuyển từ nghịch biến sang đồng biến tại $x = 2$, do đó điểm cực tiểu là $x = 2$."
+          "explanation": "Quan sát đồ thị hoặc bảng biến thiên, hàm số chuyển từ nghịch biến sang đồng biến tại $x = 2$, do đó điểm cực tiểu là $x = 2$.",
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "full-q2",
@@ -497,7 +500,10 @@
           "correctAnswerId": "opt-32-c",
           "explanation": "Phương trình hoành độ giao điểm của hai đồ thị $y = f(x)$ và $y = g(x)$ là\n$ax^3 + bx^2 + cx - \\frac{1}{2} = dx^2 + ex + 1 \\Leftrightarrow ax^3 + (b - d)x^2 + (c - e)x - \\frac{3}{2} = 0 \\ (*)$\nDo đồ thị hàm số $y = f(x)$ và $y = g(x)$ cắt nhau tại ba điểm có hoành độ lần lượt là $-3; -1; 1$ nên phương trình $(*)$ có ba nghiệm $x = -3; x = -1; x = 1$. Khi đó ta có hệ phương trình\n$\\begin{cases} -27a + 9(b - d) - 3(c - e) - \\frac{3}{2} = 0 \\\\ -a + (b - d) - (c - e) - \\frac{3}{2} = 0 \\\\ a + (b - d) + (c - e) - \\frac{3}{2} = 0 \\end{cases} \\Leftrightarrow \\begin{cases} b - d = \\frac{3}{2} \\\\ a = \\frac{1}{2} \\\\ c - e = \\frac{-1}{2} \\end{cases}$.\nSuy ra $f(x) - g(x) = \\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}$.\nVậy hình phẳng giới hạn bởi hai đồ thị hàm số đã cho có diện tích là\n$S = \\int_{-3}^{-1} (f(x) - g(x))\\mathrm{d}x + \\int_{-1}^{1} (g(x) - f(x))\\mathrm{d}x$\n$= \\int_{-3}^{-1} \\left(\\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}\\right)\\mathrm{d}x - \\int_{-1}^{1} \\left(\\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}\\right)\\mathrm{d}x$\n$= 2 + 2 = 4$.",
           "imageUrl": null,
-          "subject": "Toán học"
+          "subject": "Toán học",
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "dinh-luong-07-q1",
@@ -3507,7 +3513,10 @@
           "correctAnswerId": "opt-32-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n(a) Đúng.\n(b) Đúng.\n(c) Đúng.\n(d) Sai. Chu kì 1 chỉ có 2 nguyên tố là H và He.\n\n**Kết luận:**\nĐáp số cần điền là (a), (b), (c)..",
           "imageUrl": null,
-          "subject": "Khoa học"
+          "subject": "Khoa học",
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "khoa-hoc-02-q28",

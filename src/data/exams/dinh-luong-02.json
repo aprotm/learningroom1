@@ -331,7 +331,10 @@
           "explanation": "Trong $\\Delta AKI$\n\n**ta có:**\n$\\widehat{AIK} + \\widehat{IKA} + \\widehat{KAI} = 180^{\\circ}$ (tổng ba góc trong một tam giác)\n$\\Rightarrow \\widehat{IAK} = 180^{\\circ} - \\widehat{AIK} - \\widehat{AKI} = 180^{\\circ} - 60^{\\circ} - 50^{\\circ} = 70^{\\circ}$.\nÁp dụng định lí sin vào $\\Delta AKI$,\n\n**ta có:**\n$\\dfrac{AK}{\\sin \\widehat{AIK}} = \\dfrac{IK}{\\sin \\widehat{KAI}} = \\dfrac{AI}{\\sin \\widehat{IKA}}$\n$\\Rightarrow AK = \\dfrac{IK . \\sin \\widehat{AIK}}{\\sin \\widehat{KAI}} = \\dfrac{380 . \\sin 60^{\\circ}}{\\sin 70^{\\circ}} \\approx 350,21$ (m).\nTa có $\\widehat{KAI} + \\widehat{KAB} = 180^{\\circ}$ (hai góc kề bù)\n$\\widehat{KAB} = 180^{\\circ} - \\widehat{KAI} = 180^{\\circ} - 70^{\\circ} = 110^{\\circ}$.\nÁp dụng định lí sin vào $\\Delta AKB$,\n\n**ta có:**\n$\\Rightarrow AB = \\dfrac{AK . \\sin \\widehat{AKB}}{\\sin \\widehat{ABK}} = \\dfrac{350,21 . \\sin(65^{\\circ} - 50^{\\circ})}{\\sin(180^{\\circ} - 110^{\\circ} - 15^{\\circ})} \\approx 110,65$ (m).",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
-          "imageUrl": null
+          "imageUrl": null,
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "dinh-luong-02-q12",
@@ -447,7 +450,10 @@
           "explanation": "Từ đồ thị hàm số bậc ba $y = f(x)$ suy ra $f(x) = -1 \\Leftrightarrow \\left[\\begin{array}{l} x = x_1 \\\\ x = x_2 \\text{ với } x_1 < 0 < x_2 < x_3 \\\\ x = x_3 \\end{array}\\right.$\n\n**Ta có:** $f\\left(x^2\\right) + 1 = 0 \\Leftrightarrow f\\left(x^2\\right) = -1 \\Leftrightarrow \\left[\\begin{array}{l} x^2 = x_1 \\quad\n- **(1)** \\\\ x^2 = x_2 \\quad\n- **(2)** \\\\ x^2 = x_3 \\quad\n- **(3)** \\end{array}\\right.$\n\nVì $x_1 < 0 < x_2 < x_3$ nên phương trình\n- **(1)** vô nghiệm; mỗi phương trình\n- **(2)** và\n- **(3)** có 2 nghiệm phân biệt.\n\nVậy phương trình $f\\left(x^2\\right) + 1 = 0$ có 4 nghiệm.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": null
+          "imageUrl": null,
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "dinh-luong-02-q16",
@@ -940,7 +946,10 @@
           "explanation": "Giả sử $d(M, (OBC)) = a, d(M, (OAC)) = b, d(M, (OAB)) = c$.\nSuy ra thể tích khối hộp bằng $V = abc$\nMặt khác $V_{OABC} = V_{M.OAB} + V_{M.OAC} + V_{M.OBC} \\Leftrightarrow \\frac{1}{6}.3.6.12 = \\frac{1}{6}.3.6.c + \\frac{1}{6}.3.12.b + \\frac{1}{6}.6.12.a$\n$\\Leftrightarrow \\frac{a}{3} + \\frac{b}{6} + \\frac{c}{12} = 1 \\Rightarrow 1 \\ge 3\\sqrt[3]{\\frac{a}{3}\\frac{b}{6}\\frac{c}{12}} \\Rightarrow a.b.c \\le \\frac{12.6.3}{27} = 8\\text{ (cm}^3\\text{).}$\nDấu bằng xảy ra khi $\\frac{a}{3} = \\frac{b}{6} = \\frac{c}{12} = \\frac{1}{3} \\Leftrightarrow a = 1, b = 2, c = 4$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
-          "imageUrl": null
+          "imageUrl": null,
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "dinh-luong-02-q33",
@@ -1000,7 +1009,10 @@
           "explanation": "![đồ thị hàm số](Images/fig_cau_0037_expl_0_45d864.png)\n\nVì đồ thị hàm bậc ba và đồ thị hàm bậc hai cắt trục tung tại các điểm có tung độ lần lượt là $y = 2; y = 0$ nên ta xét hai hàm số là $f(x) = ax^3 + bx^2 + cx + 2, g(x) = mx^2 + nx$.\nPhương trình hoành độ giao điểm: $ax^3 + bx^2 + cx + 2 = mx^2 + nx$\n$\\Leftrightarrow ax^3 + (b - m)x^2 + (c - n)x + 2 = 0$.\nHai đồ thị cắt nhau tại các điểm có hoành độ $x = -1; x = 1; x = 2$ nên ta có\n$\\begin{cases} -a + (b - m) - (c - n) + 2 = 0 \\\\ a + (b - m) + (c - n) + 2 = 0 \\\\ 8a + 4(b - m) + 2(c - n) + 2 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} a = 1 \\\\ b - m = -2 \\\\ c - n = -1 \\end{cases}$. Suy ra $f(x) - g(x) = x^3 - 2x^2 - x + 2$.\nVậy diện tích phần tô đậm là: $S = \\int_{-1}^{2} |x^3 - 2x^2 - x + 2| dx = \\frac{37}{12}$. Do đó\n$m = 37, n = 12 \\Rightarrow m^2 + n^2 = 1513$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": null
+          "imageUrl": null,
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "dinh-luong-02-q38",

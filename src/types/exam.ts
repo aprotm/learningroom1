@@ -48,6 +48,9 @@ export interface Question {
   diagram?: DiagramPayload;
   sharedPassage?: string;
   groupId?: string;
+  is_quarantined?: boolean;
+  quarantine_reason?: string;
+  quarantine_notes?: string;
 }
 
 export interface Context {

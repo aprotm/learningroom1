@@ -416,7 +416,10 @@
           "correctAnswerId": "opt-32-c",
           "explanation": "Phương trình hoành độ giao điểm của hai đồ thị $y = f(x)$ và $y = g(x)$ là\n$ax^3 + bx^2 + cx - \\frac{1}{2} = dx^2 + ex + 1 \\Leftrightarrow ax^3 + (b - d)x^2 + (c - e)x - \\frac{3}{2} = 0 \\ (*)$\nDo đồ thị hàm số $y = f(x)$ và $y = g(x)$ cắt nhau tại ba điểm có hoành độ lần lượt là $-3; -1; 1$ nên phương trình $(*)$ có ba nghiệm $x = -3; x = -1; x = 1$. Khi đó ta có hệ phương trình\n$\\begin{cases} -27a + 9(b - d) - 3(c - e) - \\frac{3}{2} = 0 \\\\ -a + (b - d) - (c - e) - \\frac{3}{2} = 0 \\\\ a + (b - d) + (c - e) - \\frac{3}{2} = 0 \\end{cases} \\Leftrightarrow \\begin{cases} b - d = \\frac{3}{2} \\\\ a = \\frac{1}{2} \\\\ c - e = \\frac{-1}{2} \\end{cases}$.\nSuy ra $f(x) - g(x) = \\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}$.\nVậy hình phẳng giới hạn bởi hai đồ thị hàm số đã cho có diện tích là\n$S = \\int_{-3}^{-1} (f(x) - g(x))\\mathrm{d}x + \\int_{-1}^{1} (g(x) - f(x))\\mathrm{d}x$\n$= \\int_{-3}^{-1} \\left(\\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}\\right)\\mathrm{d}x - \\int_{-1}^{1} \\left(\\frac{1}{2}x^3 + \\frac{3}{2}x^2 - \\frac{1}{2}x - \\frac{3}{2}\\right)\\mathrm{d}x$\n$= 2 + 2 = 4$.",
           "imageUrl": null,
-          "subject": "Toán học"
+          "subject": "Toán học",
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "dinh-luong-03-q15",
@@ -444,7 +447,10 @@
           "correctAnswerId": "opt-15-a",
           "explanation": "Từ hình dạng của đồ thị hàm số $\\Rightarrow a < 0$\nĐồ thị hàm số cắt trục tung tại điểm có tung độ dương $\\Rightarrow d > 0$\nTa có $y' = 3ax^2 + 2bx + c$\nĐồ thị hàm số có hai điểm cực trị có hoành độ âm $\\Rightarrow \\begin{cases} \\Delta' > 0 \\\\ x_1 + x_2 = -\\frac{2b}{3a} < 0 \\\\ x_1x_2 = \\frac{c}{3a} > 0 \\end{cases} \\Rightarrow \\begin{cases} b < 0 \\\\ c < 0 \\end{cases}$\nVậy chỉ có $1$ số dương $d$ trong các số $a, b, c, d$.",
           "imageUrl": null,
-          "subject": "Toán học"
+          "subject": "Toán học",
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         },
         {
           "id": "dinh-luong-11-q4",
@@ -537,7 +543,7 @@
             }
           ],
           "correctAnswerId": "opt-12-d",
-          "explanation": "$3\\sin 3x + \\sqrt{3}\\cos 9x = 2\\cos x + 4\\sin^3 3x$\n$\\Leftrightarrow 3\\sin 3x - 4\\sin^3 3x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\sin 9x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\cos \\left(9x - \\frac{\\pi}{6}\\right) = \\cos x$\n$\\Leftrightarrow \\left[\\begin{array}{l}9x - \\frac{\\pi}{6} = x + k2\\pi\\\\ 9x - \\frac{\\pi}{6} = -x + k2\\pi\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}x = \\frac{\\pi}{48} + k\\frac{\\pi}{4}\\\\ x = \\frac{\\pi}{60} + k\\frac{\\pi}{5}\\end{array}\\right.$\nTrên $\\left[0; \\frac{\\pi}{2}\\right]$\n\n**ta có:** $x = \\left\\{\\frac{\\pi}{48}; \\frac{13\\pi}{48}; \\frac{\\pi}{60}; \\frac{13\\pi}{60}; \\frac{5\\pi}{12}\\right\\}$",
+          "explanation": "$3\\sin 3x + \\sqrt{3}\\cos 9x = 2\\cos x + 4\\sin^3 3x$\n$\\Leftrightarrow 3\\sin 3x - 4\\sin^3 3x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\sin 9x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\cos \\left(9x - \\frac{\\pi}{6}\\right) = \\cos x$\n$\\Leftrightarrow \\left[\\begin{array}{l}9x - \\frac{\\pi}{6} = x + k2\\pi\\\\ 9x - \\frac{\\pi}{6} = -x + k2\\pi\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}x = \\frac{\\pi}{48} + k\\frac{\\pi}{4}\\\\ x = \\frac{\\pi}{60} + k\\frac{\\pi}{5}\\end{array}\\right.$\nTrên $\\left[0; \\frac{\\pi}{2}\\right]$\n\n**ta có:** $x = \\left\\{\\frac{\\pi}{48}; \\frac{13\\pi}{48}; \\frac{\\pi}{60}; \\frac{13\\pi}{60}; \\frac{5\\pi}{12}\\}$",
           "imageUrl": null,
           "subject": "Toán học"
         },

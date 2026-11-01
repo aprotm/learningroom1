@@ -904,7 +904,7 @@
             }
           ],
           "correctAnswerId": "opt-23-c",
-          "explanation": "![đồ thị miền nghiệm](Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
+          "explanation": "![đồ thị miền nghiệm](Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -3952,7 +3952,10 @@
           "correctAnswerId": "2",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nDựa vào đồ thị ta có 1 bước sóng tương ứng với 4 ô là $2\\ (m)$.\nTừ thời điểm $t_1$ đến thời điểm $t_2$ đỉnh sóng di chuyển theo chiều dương 3 ô tương ứng $\\frac{3}{4}\\lambda$.\n$\\rightarrow t_2 - t_1 = 0,75\\ (s) = 0,75T$\n$\\rightarrow T = 1\\ (s)$\n$\\rightarrow v = \\lambda T = 2\\ (m/s)$\n\n**Kết luận:**\nĐáp số cần điền là 2.",
           "imageUrl": null,
-          "subject": "Khoa học"
+          "subject": "Khoa học",
+          "is_quarantined": true,
+          "quarantine_reason": "missing_figure",
+          "quarantine_notes": "Câu hỏi có lời dẫn nhắc đến hình vẽ nhưng chưa liên kết file ảnh/đồ thị"
         }
       ],
       "contexts": []

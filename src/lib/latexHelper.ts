@@ -330,6 +330,18 @@ export function preprocessLatex(content: string): string {
   text = text.replace(/[\x0c]rac\{/g, "\\frac{");
   text = text.replace(/(?<![a-zA-Z\\])rac\{/g, "\\frac{");
 
+  // 0000b. Tự chữa lành các dị tật cú pháp LaTeX phổ biến trong dữ liệu trích xuất OCR cũ
+  text = text.replace(/\\left\\\\\{/g, "\\left\\{");
+  text = text.replace(/\\right\\\\\}/g, "\\right\\}");
+  text = text.replace(/\\begin\{bmatrix\}([\s\S]*?)\\end\{cases\}/g, "\\begin{cases}$1\\end{cases}");
+  text = text.replace(/(\\left\[[\s\S]*?\\end\{matrix\})(?!\s*\\right)/g, "$1\\right.");
+  text = text.replace(/d\\left\(A,\s*BD'\\\)/g, "d\\left(A, BD'\\right)");
+  text = text.replace(/g\\left\(\\log_6\s*\\left\(\\dfrac\{3\}\{\\ln 6\}\\right\)(?!\\right)/g, "g\\left(\\log_6 \\left(\\dfrac{3}{\\ln 6}\\right)\\right)");
+  text = text.replace(/(?<![\\a-zA-Z])ightarrow\$/g, "\\rightarrow$");
+  text = text.replace(/\\dfrac\{(\\pi)\}\{(\d+)\}\$\+\s*k2?\$\\pi\s*\$,\s*k\$\in/g, "\\dfrac{$1}{$2} + k2\\pi, k\\in");
+  text = text.replace(/\\dfrac\{(\\pi)\}\{(\d+)\}\$\+\s*k\$\\pi\s*\$,\s*k\$\in/g, "\\dfrac{$1}{$2} + k\\pi, k\\in");
+  text = text.replace(/\\dfrac\{r\}\{R\}\$\s*\$\le\$\s*\$\dfrac\{1\}\{2\}/g, "\\dfrac{r}{R} \\le \\dfrac{1}{2}");
+
   // 000. Giải mã các thực thể HTML tránh lỗi sập bộ phân tích KaTeX
   text = decodeHtmlEntities(text);
 
