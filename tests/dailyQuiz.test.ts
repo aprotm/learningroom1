@@ -98,6 +98,19 @@ async function runTests() {
   assert(normMixed.includes("\\mathcal{E}") && normMixed.includes("R + r"), "LaTeX math formula tokens must remain intact");
   assert(normMixed.includes("<em>\"Cường độ dòng điện"), "Quote inside prose must be properly emphasized");
 
+  // Test trailing comma / period inside asterisks
+  const punctInQuote = `Câu thơ *"Mùa xuân nho nhỏ",* của Thanh Hải và nhận định **"Bền vững".**`;
+  const normPunct = normalizeMarkdownQuotes(punctInQuote);
+  console.log("Punctuation inside asterisks output:", normPunct);
+  assert(normPunct.includes('<em>"Mùa xuân nho nhỏ",</em>'), "Trailing comma inside asterisk must be preserved in <em>");
+  assert(normPunct.includes('<strong>"Bền vững".</strong>'), "Trailing period inside asterisk must be preserved in <strong>");
+
+  // Test triple asterisks (bold + italic)
+  const tripleQuote = `Khái niệm ***"quang điện ngoài"*** là gì?`;
+  const normTriple = normalizeMarkdownQuotes(tripleQuote);
+  console.log("Triple asterisks quote output:", normTriple);
+  assert(normTriple.includes('<strong><em>"quang điện ngoài"</em></strong>'), "Triple asterisks must be converted to strong em");
+
   console.log("\n>>> ALL VERIFICATION SUITE TESTS PASSED 100%! <<<");
 }
 

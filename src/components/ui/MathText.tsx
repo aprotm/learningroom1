@@ -107,39 +107,85 @@ function MathTextComponent({
         }
       }
 
-      // Prose segment (hỗ trợ phân tách xuống dòng \n, thẻ HTML <strong>, <em>, <b>, <i> và Markdown **...**, *...*)
-      const textParts = seg.split(/(<strong>[\s\S]*?<\/strong>|<em>[\s\S]*?<\/em>|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|\n)/g);
+      // Prose segment (hỗ trợ phân tách xuống dòng \n, thẻ HTML <strong>, <em>, <b>, <i> và Markdown ***...***, **...**, *...*)
+      const textParts = seg.split(/(<strong>[\s\S]*?<\/strong>|<em>[\s\S]*?<\/em>|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|\n)/g);
       return (
         <span key={idx} suppressHydrationWarning>
           {textParts.map((sub, sIdx) => {
             if (!sub) return null;
             if (sub === "\n") return <br key={sIdx} />;
             if (sub.startsWith("<strong>") && sub.endsWith("</strong>")) {
+              const inner = sub.slice(8, -9);
+              if (inner.startsWith("<em>") && inner.endsWith("</em>")) {
+                return (
+                  <strong key={sIdx} className="font-bold text-slate-900">
+                    <em className="italic">{inner.slice(4, -5)}</em>
+                  </strong>
+                );
+              }
+              if (inner.startsWith("<i>") && inner.endsWith("</i>")) {
+                return (
+                  <strong key={sIdx} className="font-bold text-slate-900">
+                    <em className="italic">{inner.slice(3, -4)}</em>
+                  </strong>
+                );
+              }
               return (
                 <strong key={sIdx} className="font-bold text-slate-900">
-                  {sub.slice(8, -9)}
+                  {inner}
                 </strong>
               );
             }
             if (sub.startsWith("<b>") && sub.endsWith("</b>")) {
+              const inner = sub.slice(3, -4);
+              if (inner.startsWith("<i>") && inner.endsWith("</i>")) {
+                return (
+                  <strong key={sIdx} className="font-bold text-slate-900">
+                    <em className="italic">{inner.slice(3, -4)}</em>
+                  </strong>
+                );
+              }
               return (
                 <strong key={sIdx} className="font-bold text-slate-900">
-                  {sub.slice(3, -4)}
+                  {inner}
                 </strong>
               );
             }
             if (sub.startsWith("<em>") && sub.endsWith("</em>")) {
+              const inner = sub.slice(4, -5);
+              if (inner.startsWith("<strong>") && inner.endsWith("</strong>")) {
+                return (
+                  <em key={sIdx} className="italic text-slate-900">
+                    <strong className="font-bold">{inner.slice(8, -9)}</strong>
+                  </em>
+                );
+              }
               return (
                 <em key={sIdx} className="italic text-slate-900">
-                  {sub.slice(4, -5)}
+                  {inner}
                 </em>
               );
             }
             if (sub.startsWith("<i>") && sub.endsWith("</i>")) {
+              const inner = sub.slice(3, -4);
+              if (inner.startsWith("<b>") && inner.endsWith("</b>")) {
+                return (
+                  <em key={sIdx} className="italic text-slate-900">
+                    <strong className="font-bold">{inner.slice(3, -4)}</strong>
+                  </em>
+                );
+              }
               return (
                 <em key={sIdx} className="italic text-slate-900">
-                  {sub.slice(3, -4)}
+                  {inner}
                 </em>
+              );
+            }
+            if (sub.startsWith("***") && sub.endsWith("***")) {
+              return (
+                <strong key={sIdx} className="font-bold text-slate-900">
+                  <em className="italic">{sub.slice(3, -3)}</em>
+                </strong>
               );
             }
             if (sub.startsWith("**") && sub.endsWith("**")) {

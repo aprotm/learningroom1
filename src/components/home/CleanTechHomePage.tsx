@@ -201,10 +201,10 @@ export function CleanTechHomePage({
     }
     const scheduledSci = getScheduledScienceSubject(new Date());
     return {
-      math: SAMPLE_QUESTIONS[0],
-      lit: SAMPLE_QUESTIONS[2],
-      science: BUILTIN_SCIENCE_FALLBACKS[scheduledSci] || SAMPLE_QUESTIONS[2],
-      eng: SAMPLE_QUESTIONS[3],
+      math: SAMPLE_QUESTIONS.find((q) => q.subjectTab === "math" && q.mathIndex === 0) || SAMPLE_QUESTIONS[0],
+      lit: SAMPLE_QUESTIONS.find((q) => q.subjectTab === "lit") || SAMPLE_QUESTIONS[2],
+      science: BUILTIN_SCIENCE_FALLBACKS[scheduledSci] || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "science") || SAMPLE_QUESTIONS[3],
+      eng: SAMPLE_QUESTIONS.find((q) => q.subjectTab === "eng") || SAMPLE_QUESTIONS[4],
     };
   }, [dailyQuestions]);
 
@@ -221,16 +221,16 @@ export function CleanTechHomePage({
       if (activeMathIndex === 1) {
         return SAMPLE_QUESTIONS.find((q) => q.subjectTab === "math" && q.mathIndex === 1) || SAMPLE_QUESTIONS[1];
       }
-      return resolvedDailyQuestions?.math || SAMPLE_QUESTIONS[0];
+      return resolvedDailyQuestions?.math || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "math" && q.mathIndex === 0) || SAMPLE_QUESTIONS[0];
     }
     if (normSubject === "science") {
-      return resolvedDailyQuestions?.science || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "science") || SAMPLE_QUESTIONS[2];
+      return resolvedDailyQuestions?.science || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "science") || SAMPLE_QUESTIONS[3];
     }
     if (normSubject === "lit") {
       return resolvedDailyQuestions?.lit || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "lit") || SAMPLE_QUESTIONS[2];
     }
     if (normSubject === "eng") {
-      return resolvedDailyQuestions?.eng || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "eng") || SAMPLE_QUESTIONS[3];
+      return resolvedDailyQuestions?.eng || SAMPLE_QUESTIONS.find((q) => q.subjectTab === "eng") || SAMPLE_QUESTIONS[4];
     }
     return SAMPLE_QUESTIONS[0];
   }, [activeSubject, activeMathIndex, resolvedDailyQuestions]);
@@ -283,7 +283,7 @@ export function CleanTechHomePage({
   };
 
   const isCorrect = currentQ.type === "fill-in"
-    ? fillValue.trim() === currentQ.correctAnswer
+    ? (fillValue.trim() === currentQ.correctAnswer || fillValue.trim().replace(",", ".") === currentQ.correctAnswer.replace(",", "."))
     : selectedOption === currentQ.correctAnswer;
 
   // Filter exams dynamically
@@ -410,7 +410,10 @@ export function CleanTechHomePage({
                 <span className="font-mono font-bold text-xs text-slate-900">
                   khảo-thí-hsa-2026.tex
                 </span>
-                <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono text-[10px] font-semibold">
+                <span
+                  className="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono text-[10px] font-semibold"
+                  suppressHydrationWarning
+                >
                   {todayFormatted}
                 </span>
               </div>
@@ -533,7 +536,7 @@ export function CleanTechHomePage({
               {currentQ.type === "fill-in" ? (
                 <div className="space-y-3">
                   <label className="block text-xs font-semibold text-slate-700">
-                    <MathText text="Nhập đáp số biểu thức $T$:" />
+                    <MathText text={currentQ.id === "q-math-fillin" ? "Nhập đáp số biểu thức $T$:" : "Nhập đáp án của bạn (số nguyên hoặc số thập phân):"} />
                   </label>
                   <div className="flex flex-wrap items-center gap-2.5 max-w-md">
                     <input

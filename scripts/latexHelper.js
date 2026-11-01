@@ -171,8 +171,12 @@ function normalizeMarkdownQuotes(content) {
         var seg = parts[i];
         if (!seg)
             continue;
-        seg = seg.replace(/\*\*\s*([“"‘'«„](?:[^\n*]|\n(?!\n))*?[”"’'»])\s*\*\*/g, "<strong>$1</strong>");
-        seg = seg.replace(/(?<!\*)\*\s*([“"‘'«„](?:[^\n*]|\n(?!\n))*?[”"’'»])\s*\*(?!\*)/g, "<em>$1</em>");
+        // 0. In đậm + In nghiêng bọc dấu ngoặc trong 3 dấu hoa thị: ***"..."***, ***“...”***
+        seg = seg.replace(/\*\*\*\s*(\\?[“"‘'«„](?:[^\n*]|\n(?!\n))*?\\?[”"’'»][,.;:!?]?)\s*\*\*\*/g, "<strong><em>$1</em></strong>");
+        // 1. In đậm bọc dấu ngoặc: **"..."**, **“...”**, **‘...’**, **'...'**, **«...»**, **„...”**, **\"...\"**
+        seg = seg.replace(/\*\*\s*(\\?[“"‘'«„](?:[^\n*]|\n(?!\n))*?\\?[”"’'»][,.;:!?]?)\s*\*\*/g, "<strong>$1</strong>");
+        // 2. In nghiêng bọc dấu ngoặc: *"..."*, *“...”*, *‘...’*, *'...'*, *«...»*, *„...”*, *\"...\"*
+        seg = seg.replace(/(?<!\*)\*\s*(\\?[“"‘'«„](?:[^\n*]|\n(?!\n))*?\\?[”"’'»][,.;:!?]?)\s*\*(?!\*)/g, "<em>$1</em>");
         parts[i] = seg;
     }
     return parts.join("");

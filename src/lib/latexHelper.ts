@@ -327,11 +327,25 @@ export function normalizeMarkdownQuotes(content: string): string {
     let seg = parts[i];
     if (!seg) continue;
 
-    // 1. In đậm bọc dấu ngoặc kép/đơn/ngoặc cong/guillemets: **"..."**, **“...”**, **‘...’**, **'...'**, **«...»**, **„...”**
-    seg = seg.replace(/\*\*\s*([“"‘'«„](?:[^\n*]|\n(?!\n))*?[”"’'»])\s*\*\*/g, "<strong>$1</strong>");
+    // 0. In đậm + In nghiêng bọc dấu ngoặc trong 3 dấu hoa thị: ***"..."***, ***“...”***
+    seg = seg.replace(
+      /\*\*\*\s*(\\?[“"‘'«„](?:[^\n*]|\n(?!\n))*?\\?[”"’'»][,.;:!?]?)\s*\*\*\*/g,
+      "<strong><em>$1</em></strong>"
+    );
 
-    // 2. In nghiêng bọc dấu ngoặc: *"..."*, *“...”*, *‘...’*, *'...'*, *«...»*, *„...”*
-    seg = seg.replace(/(?<!\*)\*\s*([“"‘'«„](?:[^\n*]|\n(?!\n))*?[”"’'»])\s*\*(?!\*)/g, "<em>$1</em>");
+    // 1. In đậm bọc dấu ngoặc kép/đơn/ngoặc cong/guillemets: **"..."**, **“...”**, **‘...’**, **'...'**, **«...»**, **„...”**, **\"...\"**
+    // Hỗ trợ dấu câu đặt trước dấu hoa thị đóng: **"phát triển",** hoặc **"phát triển".**
+    seg = seg.replace(
+      /\*\*\s*(\\?[“"‘'«„](?:[^\n*]|\n(?!\n))*?\\?[”"’'»][,.;:!?]?)\s*\*\*/g,
+      "<strong>$1</strong>"
+    );
+
+    // 2. In nghiêng bọc dấu ngoặc: *"..."*, *“...”*, *‘...’*, *'...'*, *«...»*, *„...”*, *\"...\"*
+    // Hỗ trợ dấu câu trước hoa thị đóng: *"Mùa xuân nho nhỏ",*
+    seg = seg.replace(
+      /(?<!\*)\*\s*(\\?[“"‘'«„](?:[^\n*]|\n(?!\n))*?\\?[”"’'»][,.;:!?]?)\s*\*(?!\*)/g,
+      "<em>$1</em>"
+    );
 
     parts[i] = seg;
   }
@@ -620,7 +634,7 @@ function isNakedMathChunk(text: string): boolean {
 
 function autoEncloseLine(line: string): string {
   let bullet = "";
-  const mBullet = line.match(/^(\s*[-*•]\s*)(.*)$/);
+  const mBullet = line.match(/^(\s*[-*•]\s+)(.*)$/);
   let content = line;
   if (mBullet) {
     bullet = mBullet[1];

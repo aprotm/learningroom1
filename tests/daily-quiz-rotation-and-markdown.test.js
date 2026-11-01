@@ -238,4 +238,36 @@ test("HSA Daily Quiz Architecture, Science Rotation & Markdown Normalization Sui
     const rendered = katex.renderToString(mathMatch[1], { throwOnError: true });
     assert.ok(rendered.includes("katex-html"), "KaTeX must successfully render the math formula without syntax errors");
   });
+
+  // -------------------------------------------------------------
+  // Test 7: Adversarial Edge Cases & Component Fallback Integrity
+  // -------------------------------------------------------------
+  await t.test("7. Adversarial edge cases: punctuation inside asterisks, triple asterisks, escaped quotes & CleanTech fallback", () => {
+    // 7a. Trailing comma/period inside asterisks
+    const inComma = 'Đoạn trích *"Mùa xuân nho nhỏ",* sáng tác năm 1980.';
+    const outComma = normalizeMarkdownQuotes(inComma);
+    assert.ok(!outComma.includes('*"'), "Must remove leading *");
+    assert.ok(!outComma.includes(',*'), "Must not leave trailing ,*");
+    assert.ok(outComma.includes('<em>"Mùa xuân nho nhỏ",</em>'), "Trailing comma must be cleanly wrapped inside <em>");
+
+    const inPeriod = 'Chủ tịch Hồ Chí Minh khẳng định: **"Không có gì quý hơn độc lập tự do".**';
+    const outPeriod = normalizeMarkdownQuotes(inPeriod);
+    assert.ok(outPeriod.includes('<strong>"Không có gì quý hơn độc lập tự do".</strong>'), "Trailing period must be wrapped inside <strong>");
+
+    // 7b. Triple asterisks (bold + italic)
+    const inTriple = 'Từ ***"đặc biệt"*** trong câu văn';
+    const outTriple = normalizeMarkdownQuotes(inTriple);
+    assert.ok(outTriple.includes('<strong><em>"đặc biệt"</em></strong>'), "Triple asterisks must convert to <strong><em>");
+
+    // 7c. Escaped quotes
+    const inEscaped = 'Từ **\\"phát triển\\"** trong câu';
+    const outEscaped = normalizeMarkdownQuotes(inEscaped);
+    assert.ok(outEscaped.includes('<strong>\\"phát triển\\"</strong>'), "Escaped quotes must be normalized");
+
+    // 7d. Standalone CleanTechHomePage questions fallback integrity
+    const pageSource = fs.readFileSync(homePagePath, "utf-8");
+    // Ensure English tab fallback does NOT point to SAMPLE_QUESTIONS[3] (which is Physics)
+    assert.ok(!pageSource.includes("eng: SAMPLE_QUESTIONS[3]"), "English fallback must not point to Physics (SAMPLE_QUESTIONS[3])");
+    assert.ok(!pageSource.includes("science: BUILTIN_SCIENCE_FALLBACKS[scheduledSci] || SAMPLE_QUESTIONS[2]"), "Science fallback must not point to Lit (SAMPLE_QUESTIONS[2])");
+  });
 });
