@@ -12,7 +12,7 @@ const TMP_EXAMS_DIR = path.join(os.tmpdir(), "hsa_exams");
 const globalCache = (globalThis as any).__examDetailCache || new Map<string, Exam>();
 (globalThis as any).__examDetailCache = globalCache;
 
-let cachedExamSummaries: ExamSummary[] | null = null;
+let cachedExamSummaries: ExamSummary[] | null = (globalThis as any).__cachedExamSummaries || null;
 let tursoOverridesLoaded = false;
 
 async function ensureDir(dirPath: string) {
@@ -25,6 +25,7 @@ async function ensureDir(dirPath: string) {
 
 export function invalidateExamCache() {
   cachedExamSummaries = null;
+  (globalThis as any).__cachedExamSummaries = null;
   tursoOverridesLoaded = false;
 }
 
@@ -106,18 +107,20 @@ export async function getAllExams(): Promise<ExamSummary[]> {
     const jsonFiles = files.filter(file => file.endsWith(".json") && !file.includes(".backup."));
 
     if (jsonFiles.length > 0) {
-      for (const file of jsonFiles) {
+      const readTasks = jsonFiles.map(async (file) => {
         try {
           const filePath = path.join(EXAMS_DIR, file);
           const fileContent = await fs.readFile(filePath, "utf-8");
           const exam: Exam = JSON.parse(fileContent);
-          
           globalCache.set(exam.id, exam);
-          summaries.push(createExamSummary(exam));
+          return createExamSummary(exam);
         } catch (err) {
           console.error(`Error reading exam file ${file}:`, err);
+          return null;
         }
-      }
+      });
+      const results = await Promise.all(readTasks);
+      summaries = results.filter(Boolean) as ExamSummary[];
     }
   } catch (error) {
     console.error("Error reading exams directory:", error);
@@ -168,6 +171,7 @@ export async function getAllExams(): Promise<ExamSummary[]> {
   });
 
   cachedExamSummaries = summaries;
+  (globalThis as any).__cachedExamSummaries = summaries;
   return summaries;
 }
 
