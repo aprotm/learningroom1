@@ -1,6 +1,6 @@
-import { QuarantineStudioTab } from "@/components/admin/QuarantineStudioTab";
 "use client";
 
+import { QuarantineStudioTab } from "@/components/admin/QuarantineStudioTab";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { MathText } from "@/components/ui/MathText";
