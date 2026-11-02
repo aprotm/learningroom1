@@ -402,3 +402,12 @@ function preprocessLatex(content) {
     text = text.replace(/!\[([^\]]*)\]\(Images\/([^)]+)\)/g, "![$1](/Images/$2)");
     return text;
 }
+
+function detectBareLatex(str) {
+  if (!str) return false;
+  var stripped = str.replace(/\$\$[\s\S]*?\$\$/g, "");
+  stripped = stripped.replace(/\$[^\$]+?\$/g, "");
+  var bareLatexRegex = /\\(frac|dfrac|sqrt|ln|log|left|right|cdot|alpha|beta|gamma|theta|int|sum|lim|times|pm|approx|leq|geq|neq|rightarrow|Leftarrow|Leftrightarrow)\b/;
+  return bareLatexRegex.test(stripped);
+}
+exports.detectBareLatex = detectBareLatex;

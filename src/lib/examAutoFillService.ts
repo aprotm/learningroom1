@@ -3,6 +3,7 @@ import path from "path";
 import { Exam, Section, Question, Context } from "@/types/exam";
 import { BankQuestion } from "@/types/questionBank";
 import { IncompleteExamReport, AutoFillResult, BatchAutoFillResult } from "@/types/examAutoFill";
+import { validateQuestionConstraints, autoRemediateQuestion } from "./examConstraintValidator";
 
 export type { IncompleteExamReport, AutoFillResult, BatchAutoFillResult };
 
@@ -207,7 +208,7 @@ export const examAutoFillService = {
 
         // Pool of available bank questions for this section type
         const pool = bank.filter(
-          (q) => q.section === secType && q.text && q.text.trim().length > 5 && !existingQIds.has(q.id)
+          (q) => q.section === secType && q.text && q.text.trim().length > 5 && !existingQIds.has(q.id) && validateQuestionConstraints(q).canBeAssembled
         );
 
         const needed = targetCount - sec.questions.length;

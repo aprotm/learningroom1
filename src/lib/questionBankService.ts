@@ -13,6 +13,7 @@ import { Exam, Question, Context, Section } from "@/types/exam";
 import { saveExam } from "./examService";
 import { firestore, isFirebaseConfigured } from "./firebase";
 import { calculateQualityScore } from "./questionHealthService";
+import { validateQuestionConstraints, validateExamAssemblyConstraints, autoRemediateQuestion } from "./examConstraintValidator";
 import { resolveQuestionTopic } from "./classifierService";
 import { tursoDb, isTursoActive } from "./turso";
 
@@ -642,13 +643,8 @@ export const questionBank = {
         // Lọc an toàn: Chỉ lấy câu hỏi đạt chuẩn (không rỗng đáp án, đủ phương án, có đáp án đúng)
         const pool = allQuestions.filter((q) => {
           if (q.section !== secConfig.sectionType) return false;
-          if (!q.text || q.text.trim().length < 5) return false;
-          if (q.type === "multiple-choice") {
-            if (!q.options || q.options.length < 2) return false;
-            if (q.options.some((o) => !o.text || o.text.trim().length === 0)) return false;
-            if (!q.correctAnswerId || q.correctAnswerId.trim() === "") return false;
-          }
-          return true;
+          const constraintCheck = validateQuestionConstraints(q);
+          return constraintCheck.canBeAssembled;
         });
 
         // =========================================================================
@@ -668,6 +664,7 @@ export const questionBank = {
 
           const sectionQuestionsList: Question[] = [];
           for (const item of pickedMcq) {
+            const cleanItem = autoRemediateQuestion(item);
             sectionQuestionsList.push({
               id: item.id,
               questionNumber: currentGlobalQuestionNumber++,
@@ -1112,6 +1109,10 @@ export const questionBank = {
    */
   async generateAndPublishExam(config: ExamGenerationConfig): Promise<Exam> {
     const exam = await this.generateRandomExam(config);
+    const validation = validateExamAssemblyConstraints(exam);
+    if (!validation.valid) {
+      console.warn("[EXAM_ASSEMBLY_CONSTRAINT_VIOLATION]:", validation.blockingErrors);
+    }
     await saveExam(exam);
     return exam;
   },

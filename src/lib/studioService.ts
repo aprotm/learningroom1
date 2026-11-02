@@ -717,6 +717,9 @@ export async function importAiBatch(rawJsonString: string): Promise<{
     }
 
     sol = sol.replace(/\\n/g, "\n");
+    sol = healUnclosedDelimiters(sol);
+    sol = sol.replace(/<\s*(\/)?\s*(u|b|i|strong|em|mark)\s*>/gi, "<$1$2>");
+    sol = sol.replace(/!\[([^\]]*)\]\(Images\/([^)]+)\)/g, "![$1](/Images/$2)");
     const newStatus = ans.length > 0 && sol.length > 10 ? "Ready_For_Web" : "Needs_Solution_Processing";
 
     updateStatements.push({

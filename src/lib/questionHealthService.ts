@@ -1,5 +1,7 @@
 import { BankQuestion, BankSection } from "@/types/questionBank";
 import { detectSubjectMismatch } from "./subjectDetector";
+import { isImageEmbeddedInText } from "./latexHelper";
+export { validateQuestionConstraints, validateExamAssemblyConstraints, autoRemediateQuestion } from "./examConstraintValidator";
 
 export type HealthIssueType =
   | "EMPTY_OPTIONS"
@@ -15,7 +17,12 @@ export type HealthIssueType =
   | "MISSING_DIFFICULTY"
   | "POOR_EXPLANATION"
   | "MISSING_SKILL"
-  | "MISSING_VISUAL_ASSET";
+  | "MISSING_VISUAL_ASSET"
+  | "DUPLICATE_IMAGE_EMBEDDING"
+  | "CORRUPTED_HTML_TAGS"
+  | "SPLIT_VIETNAMESE_WORDS"
+  | "OPTIONS_COUNT_INVALID"
+  | "INVALID_SHORT_ANSWER";
 
 export interface HealthIssue {
   type: HealthIssueType;
@@ -165,16 +172,56 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
     });
   }
 
-  // 3. Kiểm tra công thức LaTeX chưa đóng dấu $ hoặc có LaTeX trần
-  if (text) {
-    const rawMatches = text.match(/(?<!\\)\$/g);
+  // 3. Kiểm tra công thức LaTeX chưa đóng dấu $ (ở đề bài, phương án hoặc lời giải)
+  const checkDelimiters = (str: string, fieldName: string) => {
+    if (!str) return;
+    const stripped = str.replace(/\$\$/g, "");
+    const rawMatches = stripped.match(/(?<!\\)\$/g);
     if (rawMatches && rawMatches.length % 2 !== 0) {
       issues.push({
         type: "UNBALANCED_LATEX",
-        message: "Công thức toán LaTeX chưa đóng dấu $ (lẻ dấu $)",
+        message: `${fieldName} chưa đóng dấu $ (lẻ dấu $), gây lỗi đảo phân cực KaTeX`,
         severity: "error",
       });
     }
+  };
+  checkDelimiters(text, "Đề bài");
+  if (Array.isArray(q.options)) {
+    q.options.forEach((opt, idx) => {
+      checkDelimiters(opt.text || "", `Phương án ${String.fromCharCode(65 + idx)}`);
+    });
+  }
+  if (q.explanation) {
+    checkDelimiters(q.explanation, "Lời giải chi tiết");
+  }
+
+  // 3b. Kiểm tra thẻ HTML dị dạng có khoảng trắng (<u >, </u >)
+  const malformedTagRegex = /<\s+(\/)?\s*(u|b|i|strong|em|mark)|<(\/)?(u|b|i|strong|em|mark)\s+>/i;
+  if (malformedTagRegex.test(text) || (Array.isArray(q.options) && q.options.some(o => malformedTagRegex.test(o.text || "")))) {
+    issues.push({
+      type: "CORRUPTED_HTML_TAGS",
+      message: "Phát hiện thẻ HTML có khoảng trắng lỗi (<u >, </u >), có thể gây vỡ font hoặc mất chữ",
+      severity: "error",
+    });
+  }
+
+  // 3c. Kiểm tra chữ tiếng Việt bị tách rời dấu/nguyên âm
+  const splitVnRegex = /\b([a-zA-Z])\s+([àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệđìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ][a-zA-Z]*)\b/i;
+  if (splitVnRegex.test(text)) {
+    issues.push({
+      type: "SPLIT_VIETNAMESE_WORDS",
+      message: "Phát hiện chữ tiếng Việt bị tách rời dấu do lỗi OCR (ví dụ: 't ổ', 'v ề', 'v ới', 'di ễn')",
+      severity: "warning",
+    });
+  }
+
+  // 3d. Kiểm tra khai báo ảnh trùng lặp (Déjà-vu image embedding)
+  if (q.imageUrl && isImageEmbeddedInText(text, q.imageUrl)) {
+    issues.push({
+      type: "DUPLICATE_IMAGE_EMBEDDING",
+      message: "Ảnh minh họa bị khai báo 2 lần (vừa nhúng trong Markdown đề bài, vừa có imageUrl riêng)",
+      severity: "warning",
+    });
   }
 
   // Kiểm tra LaTeX trần ở đề bài, lời giải hoặc phương án
@@ -192,7 +239,7 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
   }
 
   // 4. Kiểm tra phương án trắc nghiệm
-  if (q.type === "multiple-choice") {
+  if (q.type === "multiple-choice" || !q.type) {
     if (!q.options || q.options.length < 2) {
       issues.push({
         type: "BROKEN_OPTIONS",
@@ -200,6 +247,13 @@ export function lintQuestion(q: BankQuestion): HealthIssue[] {
         severity: "error",
       });
     } else {
+      if (q.options.length !== 4) {
+        issues.push({
+          type: "OPTIONS_COUNT_INVALID",
+          message: `Chuẩn HSA bắt buộc đúng 4 phương án A, B, C, D (hiện có ${q.options.length} phương án)`,
+          severity: "error",
+        });
+      }
       const hasEmptyOption = q.options.some((o) => !o.text || o.text.trim().length === 0);
       if (hasEmptyOption) {
         issues.push({

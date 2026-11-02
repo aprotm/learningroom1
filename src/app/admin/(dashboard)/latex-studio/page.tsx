@@ -136,6 +136,21 @@ export default function LatexStudioPage() {
       errs.push(`Môi trường LaTeX chưa đóng mở cân xứng (${beginMatches.length} \\begin vs ${endMatches.length} \\end).`);
     }
 
+    // Check malformed HTML tags
+    if (/<\\s+(\\/)?\\s*(u|b|i|strong|em|mark)|<(\\/)?(u|b|i|strong|em|mark)\\s+>/i.test(source)) {
+      errs.push("Phát hiện thẻ HTML có khoảng trắng lỗi (<u >, </u >), có thể gây lỗi hiển thị KaTeX.");
+    }
+
+    // Check split Vietnamese syllables
+    if (/\\b([a-zA-Z])\\s+([àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệđìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ][a-zA-Z]*)\\b/i.test(source)) {
+      errs.push("Cảnh báo: Phát hiện chữ tiếng Việt bị tách rời dấu do lỗi trích xuất OCR (ví dụ: 't ổ', 'v ề', 'v ới').");
+    }
+
+    // Check relative image path
+    if (/!\\[[^\\]]*\\]\\(Images\\//.test(source)) {
+      errs.push("Đường dẫn ảnh thiếu gạch chéo đầu (/Images/...), cần chuyển thành dạng tuyệt đối.");
+    }
+
     return errs;
   }, [source]);
 
