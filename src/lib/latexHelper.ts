@@ -1,9 +1,115 @@
 import { compileMathInText, compileRawMathToLatex } from "./mathCompiler";
 export { compileMathInText, compileRawMathToLatex };
 
+/**
+ * Tự động cân bằng và chữa lành các dấu $ bị thiếu cặp (Delimiter Parity Healing)
+ * Ngăn chặn triệt để hiện tượng Delimiter Parity Inversion khi một công thức bị thiếu dấu $ đóng
+ */
+export function healUnclosedDelimiters(content: string): string {
+  if (!content || typeof content !== "string") return content;
+
+  // Xử lý từng dòng nếu có xuống dòng
+  const lines = content.split("\n");
+  const healedLines = lines.map((line) => {
+    const trimmed = line.trim();
+    if (!trimmed) return line;
+
+    const matches = line.match(/(?<!\\)\$/g);
+    const count = matches ? matches.length : 0;
+    if (count % 2 === 0) return line;
+
+    // Case 1: Dấu $ đơn độc ở cuối dòng do OCR cắt cụt (e.g. "nhóm $")
+    if (/(?:\s|^)\$\s*$/.test(line)) {
+      return line.replace(/(?:\s|^)\$\s*$/, "");
+    }
+
+    // Case 2: Phương án hoặc dòng bắt đầu bằng $ nhưng thiếu $ đóng trước dấu chấm hoặc ở cuối
+    // e.g. "$x = \pm \frac{\pi}{3} + k2\pi, k \in \mathbb{Z}." -> "$x = \pm \frac{\pi}{3} + k2\pi, k \in \mathbb{Z}.$"
+    if (trimmed.startsWith("$") && count === 1) {
+      if (trimmed.endsWith(".")) {
+        return line.replace(/\.\s*$/, ".$");
+      }
+      return line + "$";
+    }
+
+    // Case 3: Dòng chứa lệnh TeX, kết thúc bằng $ nhưng rụng $ ở đầu
+    if (trimmed.endsWith("$") && count === 1) {
+      if (/^(?:\\|[=<>+\-*/])/.test(trimmed)) {
+        return "$" + line;
+      }
+    }
+
+    // Case 4: Dòng có số lẻ dấu $ và phần sau dấu $ cuối cùng chứa biểu thức toán học
+    const lastDollarIdx = line.lastIndexOf("$");
+    if (lastDollarIdx !== -1) {
+      const after = line.slice(lastDollarIdx + 1);
+      if (/\\[a-zA-Z]+|[=<>^_{}]|[0-9]/.test(after)) {
+        const matchPunct = after.match(/^([\s\S]*?)([.,;!?]?\s*)$/);
+        if (matchPunct) {
+          return line.slice(0, lastDollarIdx + 1) + matchPunct[1] + "$" + matchPunct[2];
+        }
+        return line + "$";
+      }
+    }
+
+    return line;
+  });
+
+  let result = healedLines.join("\n");
+
+  // Kiểm tra tổng thể toàn bộ chuỗi
+  const totalMatches = result.match(/(?<!\\)\$/g);
+  if (totalMatches && totalMatches.length % 2 !== 0) {
+    if (/(?:\s|^)\$\s*$/.test(result)) {
+      result = result.replace(/(?:\s|^)\$\s*$/, "");
+    } else {
+      const lastDollarIdx = result.lastIndexOf("$");
+      if (lastDollarIdx !== -1) {
+        const after = result.slice(lastDollarIdx + 1);
+        if (/\\[a-zA-Z]+|[=<>^_{}]|[0-9]/.test(after)) {
+          const matchPunct = after.match(/^([\s\S]*?)([.,;!?]?\s*)$/);
+          if (matchPunct) {
+            result = result.slice(0, lastDollarIdx + 1) + matchPunct[1] + "$" + matchPunct[2];
+          } else {
+            result = result + "$";
+          }
+        }
+      }
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Kiểm tra xem hình ảnh minh họa có đã được nhúng trong văn bản Markdown hay chưa.
+ * Tránh triệt để lỗi lặp đôi hình vẽ (1 hình do ReactMarkdown vẽ, 1 hình do <img> độc lập vẽ).
+ */
+export function isImageEmbeddedInText(text?: string | null, imageUrl?: string | null): boolean {
+  if (!text) return false;
+
+  // Nếu text đã chứa cú pháp ảnh Markdown ![alt](url)
+  if (/!\[.*?\]\([^)]+\)/.test(text)) {
+    return true;
+  }
+
+  if (!imageUrl) return false;
+
+  const cleanUrl = imageUrl.replace(/^\/+/, "").trim().toLowerCase();
+  const filename = cleanUrl.split("/").pop()?.split("?")[0];
+  const cleanText = text.toLowerCase();
+
+  if (cleanText.includes(cleanUrl)) return true;
+  if (filename && cleanText.includes(filename)) return true;
+
+  return false;
+}
+
+
 export function autoWrapBareLatex(str: string): string {
   if (!str || typeof str !== "string") return str;
-  const parts = str.split(/(\$\$[\s\S]*?\$\$|\$[^$]+\$)/g);
+  str = healUnclosedDelimiters(str);
+const parts = str.split(/(\$\$[\s\S]*?\$\$|\$[^$]+\$)/g);
 
   for (let i = 0; i < parts.length; i += 2) {
     let segment = parts[i];
@@ -116,8 +222,8 @@ export function enhanceKatexHtml(html: string): string {
  */
 export function autoConvertRawMathToLatex(content: string): string {
   if (!content || typeof content !== "string") return content;
-
-  // 0. Chạy qua Mathematical Code Compiler Engine để xử lý phân số phức, giải tích, vector, logarit
+  content = healUnclosedDelimiters(content);
+// 0. Chạy qua Mathematical Code Compiler Engine để xử lý phân số phức, giải tích, vector, logarit
   const precompiled = compileMathInText(content);
 
   // 0a. Bảo vệ an toàn tuyệt đối các thẻ HTML (<u>, </u>, <b>, </b>, <i>, </i>, <strong>, <em>, <mark>, <br>, v.v.)
@@ -364,9 +470,8 @@ export function normalizeMarkdownQuotes(content: string): string {
 
 export function preprocessLatex(content: string): string {
   if (!content) return "";
-  let text = content;
-
-  // 0000a. Chuẩn hóa khoảng trắng bên trong thẻ HTML định dạng văn bản (e.g. <u >, </u >, < / u >)
+  let text = healUnclosedDelimiters(content);
+// 0000a. Chuẩn hóa khoảng trắng bên trong thẻ HTML định dạng văn bản (e.g. <u >, </u >, < / u >)
   text = text.replace(/<\s*(\/)?\s*(u|b|i|strong|em|mark)\s*>/gi, "<$1$2>");
   text = text.replace(/<\s*br\s*\/?\s*>/gi, "<br/>");
 
@@ -392,8 +497,6 @@ export function preprocessLatex(content: string): string {
   text = text.replace(/d\\left\(A,\s*BD'\\\)/g, "d\\left(A, BD'\\right)");
   text = text.replace(/g\\left\(\\log_6\s*\\left\(\\dfrac\{3\}\{\\ln 6\}\\right\)(?!\\right)/g, "g\\left(\\log_6 \\left(\\dfrac{3}{\\ln 6}\\right)\\right)");
   text = text.replace(/(?<![\\a-zA-Z])ightarrow\$/g, "\\rightarrow$");
-  text = text.replace(/\\dfrac\{(\\pi)\}\{(\d+)\}\$\+\s*k2?\$\\pi\s*\$,\s*k\$\in/g, "\\dfrac{$1}{$2} + k2\\pi, k\\in");
-  text = text.replace(/\\dfrac\{(\\pi)\}\{(\d+)\}\$\+\s*k\$\\pi\s*\$,\s*k\$\in/g, "\\dfrac{$1}{$2} + k\\pi, k\\in");
   text = text.replace(/\\dfrac\{r\}\{R\}\$\s*\$\le\$\s*\$\dfrac\{1\}\{2\}/g, "\\dfrac{r}{R} \\le \\dfrac{1}{2}");
 
   // 000. Giải mã các thực thể HTML tránh lỗi sập bộ phân tích KaTeX

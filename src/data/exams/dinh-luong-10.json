@@ -67,7 +67,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-2-d",
-          "explanation": "Giá trị đại diện của nhóm $",
+          "explanation": "Giá trị đại diện của nhóm",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
           "imageUrl": null
@@ -154,7 +154,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-5-d",
-          "explanation": "Tần số lớn nhất là $12$ nên nhóm chứa mốt là nhóm $",
+          "explanation": "Tần số lớn nhất là $12$ nên nhóm chứa mốt là nhóm",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
           "imageUrl": null
@@ -386,7 +386,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-13-d",
-          "explanation": "Điều kiện $\\sin 2x \\neq 0 \\Leftrightarrow x \\neq \\frac{k\\pi}{2} \\quad k \\in \\mathbb{Z}$\n$PT \\Leftrightarrow \\tan x - \\sin x - \\sqrt{3}(\\cot x - \\cos x) + 1 - \\sqrt{3} = 0$\n$\\Leftrightarrow \\frac{1}{\\cos x}(\\sin x - \\sin x \\cos x + \\cos x) - \\frac{\\sqrt{3}}{\\sin x}(\\sin x - \\sin x \\cos x + \\cos x) = 0$\n$\\Leftrightarrow \\left(\\frac{1}{\\cos x} - \\frac{\\sqrt{3}}{\\sin x}\\right)(\\sin x - \\sin x \\cos x + \\cos x) = 0$\n$\\Leftrightarrow \\begin{cases} \\frac{1}{\\cos x} - \\frac{\\sqrt{3}}{\\sin x} = 0 \\quad\n- **(1)** \\\\ \\sin x - \\sin x \\cos x + \\cos x = 0 \\quad\n- **(2)** \\end{cases}$\n\n$(1) \\Leftrightarrow \\tan x = \\sqrt{3} \\Leftrightarrow x = \\frac{\\pi}{3} + k\\pi \\quad k \\in \\mathbb{Z} \\to$ có $2$ điểm biểu diễn trên đường tròn lượng giác\nGiải (2). Đặt $t = \\sin x + \\cos x = \\sqrt{2}\\cos\\left(\\frac{\\pi}{4} - x\\right) \\quad |t| \\le \\sqrt{2}$\nPhương trình $(2)$ trở thành $t - \\frac{t^2 - 1}{2} = 0 \\Leftrightarrow t^2 - 2t - 1 = 0 \\Leftrightarrow \\begin{cases} t = 1 - \\sqrt{2} \\\\ t = 1 + \\sqrt{2} \\text{ (L)} \\end{cases}$\nVới $t = 1 - \\sqrt{2}$ ta có $\\sqrt{2}\\cos\\left(\\frac{\\pi}{4} - x\\right) = 1 - \\sqrt{2} \\Leftrightarrow \\cos\\left(\\frac{\\pi}{4} - x\\right) = \\frac{1 - \\sqrt{2}}{\\sqrt{2}} = \\cos \\alpha$\ncó $2$ điểm biểu diễn trên đường tròn lượng giác khác với (1)",
+          "explanation": "Điều kiện $\\sin 2x \\neq 0 \\Leftrightarrow x \\neq \\frac{k\\pi}{2} \\quad k \\in \\mathbb{Z}$\n$PT \\Leftrightarrow \\tan x - \\sin x - \\sqrt{3}(\\cot x - \\cos x) + 1 - \\sqrt{3} = 0$\n$\\Leftrightarrow \\frac{1}{\\cos x}(\\sin x - \\sin x \\cos x + \\cos x) - \\frac{\\sqrt{3}}{\\sin x}(\\sin x - \\sin x \\cos x + \\cos x) = 0$\n$\\Leftrightarrow \\left(\\frac{1}{\\cos x} - \\frac{\\sqrt{3}}{\\sin x}\\right)(\\sin x - \\sin x \\cos x + \\cos x) = 0$\n$\\Leftrightarrow \\begin{cases} \\frac{1}{\\cos x} - \\frac{\\sqrt{3}}{\\sin x} = 0 \\quad$\n- **(1)** \\\\ \\sin x - \\sin x \\cos x + \\cos x = 0 \\quad\n$- **(2)** \\end{cases}$\n\n$(1) \\Leftrightarrow \\tan x = \\sqrt{3} \\Leftrightarrow x = \\frac{\\pi}{3} + k\\pi \\quad k \\in \\mathbb{Z} \\to$ có $2$ điểm biểu diễn trên đường tròn lượng giác\nGiải (2). Đặt $t = \\sin x + \\cos x = \\sqrt{2}\\cos\\left(\\frac{\\pi}{4} - x\\right) \\quad |t| \\le \\sqrt{2}$\nPhương trình $(2)$ trở thành $t - \\frac{t^2 - 1}{2} = 0 \\Leftrightarrow t^2 - 2t - 1 = 0 \\Leftrightarrow \\begin{cases} t = 1 - \\sqrt{2} \\\\ t = 1 + \\sqrt{2} \\text{ (L)} \\end{cases}$\nVới $t = 1 - \\sqrt{2}$ ta có $\\sqrt{2}\\cos\\left(\\frac{\\pi}{4} - x\\right) = 1 - \\sqrt{2} \\Leftrightarrow \\cos\\left(\\frac{\\pi}{4} - x\\right) = \\frac{1 - \\sqrt{2}}{\\sqrt{2}} = \\cos \\alpha$\ncó $2$ điểm biểu diễn trên đường tròn lượng giác khác với (1)",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
           "imageUrl": null
@@ -473,7 +473,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-16-a",
-          "explanation": "Phương trình hoành độ giao điểm là $\\frac{2x + 2}{x - 1} = -x + m \\Leftrightarrow \\begin{cases} x \\neq 1 \\\\ x^2 + (1 - m)x + 2 + m = 0 \\quad\n- **(1)** \\end{cases}$.\n\nĐường thẳng $d$ cắt đồ thị $(C)$ tại hai điểm phân biệt khi và chỉ khi phương trình $(1)$ có hai nghiệm phân biệt khác $1 \\Leftrightarrow \\begin{cases} \\Delta = m^2 - 6m - 7 > 0 \\\\ 1^2 + (1 - m)1 + 2 + m \\neq 0 \\end{cases} \\Leftrightarrow",
+          "explanation": "Phương trình hoành độ giao điểm là $\\frac{2x + 2}{x - 1} = -x + m \\Leftrightarrow \\begin{cases} x \\neq 1 \\\\ x^2 + (1 - m)x + 2 + m = 0 \\quad$\n- **(1)** \\end{cases}$.\n\nĐường thẳng $d$ cắt đồ thị $(C)$ tại hai điểm phân biệt khi và chỉ khi phương trình $(1)$ có hai nghiệm phân biệt khác $1 \\Leftrightarrow \\begin{cases} \\Delta = m^2 - 6m - 7 > 0 \\\\ 1^2 + (1 - m)1 + 2 + m \\neq 0 \\end{cases} \\Leftrightarrow$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
           "imageUrl": null
@@ -734,7 +734,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-25-c",
-          "explanation": "![hình minh họa sơ đồ hai chiếc tàu](Images/fig_cau_0025_expl_0_a8c1e9.png)\n\nGọi vị trí của tàu thứ nhất và tàu thứ hai sau 3 giờ chạy lần lượt là $A$ và $B$.\nQuãng đường tàu thứ nhất di chuyển là: $MA = 3.55 = 165\\text{ (km)}$.\nQuãng đường tàu thứ hai di chuyển là: $MB = 3.45 = 135\\text{ (km)}$.\nÁp dụng định lí côsin đối với $\\Delta ABM$,\n\n**ta có:**\n$AB = \\sqrt{AM^2 + BM^2 - 2AM.BM. \\cos 120^{\\circ}} = \\sqrt{165^2 + 135^2 - 2.165.135. \\cos 120^{\\circ}} = 15\\sqrt{301}\\text{ (km)}$.\nVậy sau 3 giờ, khoảng cách giữa hai tàu là $15\\sqrt{301}\\text{ km}$.",
+          "explanation": "![hình minh họa sơ đồ hai chiếc tàu](/Images/fig_cau_0025_expl_0_a8c1e9.png)\n\nGọi vị trí của tàu thứ nhất và tàu thứ hai sau 3 giờ chạy lần lượt là $A$ và $B$.\nQuãng đường tàu thứ nhất di chuyển là: $MA = 3.55 = 165\\text{ (km)}$.\nQuãng đường tàu thứ hai di chuyển là: $MB = 3.45 = 135\\text{ (km)}$.\nÁp dụng định lí côsin đối với $\\Delta ABM$,\n\n**ta có:**\n$AB = \\sqrt{AM^2 + BM^2 - 2AM.BM. \\cos 120^{\\circ}} = \\sqrt{165^2 + 135^2 - 2.165.135. \\cos 120^{\\circ}} = 15\\sqrt{301}\\text{ (km)}$.\nVậy sau 3 giờ, khoảng cách giữa hai tàu là $15\\sqrt{301}\\text{ km}$.",
           "subject": "Toán học",
           "topic": "Toán thực tế",
           "imageUrl": null
@@ -961,7 +961,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "9",
-          "explanation": "![tứ diện ABCD](Images/fig_cau_0034_expl_0_8a6407.png)\n\nXét tứ giác $MNPQ$ có $\\left\\{\\begin{matrix} MQ//NP//AB\\\\ MN//PQ//CD\\end{matrix}\\right.$\n$\\Rightarrow MNPQ$ là hình bình hành.\nMặt khác, $AB\\perp CD \\Rightarrow MQ\\perp MN$.\nDo đó, $MNPQ$ là hình chữ nhật.\nVì $MQ//AB$ nên $\\frac{MQ}{AB} = \\frac{CM}{CB} = x \\Rightarrow MQ = x.AB = 6x$.\nTheo giả thiết $MC = x. BC \\Rightarrow BM = (1 - x)BC$.\nVì $MN//CD$ nên $\\frac{MN}{CD} = \\frac{BM}{BC} = 1 - x \\Rightarrow MN = (1 - x).CD = 6(1 - x)$.\nDiện tích hình chữ nhật $MNPQ$ là:\n$S_{MNPQ} = MN.MQ = 6(1-x).6x = 36x.(1-x) \\le 36\\left(\\frac{x + 1 - x}{2}\\right)^2 = 9$.\nDấu \"=\" xảy ra khi $x = 1 - x \\Leftrightarrow x = \\frac{1}{2}$.\nVậy diện tích tứ giác $MNPQ$ lớn nhất bằng $9$ khi $M$ là trung điểm của $BC$.",
+          "explanation": "![tứ diện ABCD](/Images/fig_cau_0034_expl_0_8a6407.png)\n\nXét tứ giác $MNPQ$ có $\\left\\{\\begin{matrix} MQ//NP//AB\\\\ MN//PQ//CD\\end{matrix}\\right.$\n$\\Rightarrow MNPQ$ là hình bình hành.\nMặt khác, $AB\\perp CD \\Rightarrow MQ\\perp MN$.\nDo đó, $MNPQ$ là hình chữ nhật.\nVì $MQ//AB$ nên $\\frac{MQ}{AB} = \\frac{CM}{CB} = x \\Rightarrow MQ = x.AB = 6x$.\nTheo giả thiết $MC = x. BC \\Rightarrow BM = (1 - x)BC$.\nVì $MN//CD$ nên $\\frac{MN}{CD} = \\frac{BM}{BC} = 1 - x \\Rightarrow MN = (1 - x).CD = 6(1 - x)$.\nDiện tích hình chữ nhật $MNPQ$ là:\n$S_{MNPQ} = MN.MQ = 6(1-x).6x = 36x.(1-x) \\le 36\\left(\\frac{x + 1 - x}{2}\\right)^2 = 9$.\nDấu \"=\" xảy ra khi $x = 1 - x \\Leftrightarrow x = \\frac{1}{2}$.\nVậy diện tích tứ giác $MNPQ$ lớn nhất bằng $9$ khi $M$ là trung điểm của $BC$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
           "imageUrl": null
@@ -1009,7 +1009,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "50",
-          "explanation": "![minh họa hình học không gian](Images/fig_cau_0038_expl_0_717014.png)\n\nBán kính của chiếc tàu ngầm là $R = \\sqrt{30^2 + 15^2 + 50^2 - 3600} = 5\\,(m)$.\nVậy khoảng cách từ thiết bị do thám đến bề mặt nước biển là $45 + 5 = 50\\,(m)$.",
+          "explanation": "![minh họa hình học không gian](/Images/fig_cau_0038_expl_0_717014.png)\n\nBán kính của chiếc tàu ngầm là $R = \\sqrt{30^2 + 15^2 + 50^2 - 3600} = 5\\,(m)$.\nVậy khoảng cách từ thiết bị do thám đến bề mặt nước biển là $45 + 5 = 50\\,(m)$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
           "imageUrl": null
@@ -1125,7 +1125,7 @@
         {
           "id": "dinh-luong-10-q48",
           "questionNumber": 48,
-          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](Images/fig_cau_0048_stem_0_005e0a.png)",
+          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](/Images/fig_cau_0048_stem_0_005e0a.png)",
           "options": [
             {
               "id": "opt-48-a",

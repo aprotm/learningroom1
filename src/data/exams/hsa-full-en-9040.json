@@ -47,7 +47,7 @@
           "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "9",
-          "explanation": "![tứ diện ABCD](Images/fig_cau_0034_expl_0_8a6407.png)\n\nXét tứ giác $MNPQ$ có $\\left\\{\\begin{matrix} MQ//NP//AB\\\\ MN//PQ//CD\\end{matrix}\\right.$\n$\\Rightarrow MNPQ$ là hình bình hành.\nMặt khác, $AB\\perp CD \\Rightarrow MQ\\perp MN$.\nDo đó, $MNPQ$ là hình chữ nhật.\nVì $MQ//AB$ nên $\\frac{MQ}{AB} = \\frac{CM}{CB} = x \\Rightarrow MQ = x.AB = 6x$.\nTheo giả thiết $MC = x. BC \\Rightarrow BM = (1 - x)BC$.\nVì $MN//CD$ nên $\\frac{MN}{CD} = \\frac{BM}{BC} = 1 - x \\Rightarrow MN = (1 - x).CD = 6(1 - x)$.\nDiện tích hình chữ nhật $MNPQ$ là:\n$S_{MNPQ} = MN.MQ = 6(1-x).6x = 36x.(1-x) \\le 36\\left(\\frac{x + 1 - x}{2}\\right)^2 = 9$.\nDấu \"=\" xảy ra khi $x = 1 - x \\Leftrightarrow x = \\frac{1}{2}$.\nVậy diện tích tứ giác $MNPQ$ lớn nhất bằng $9$ khi $M$ là trung điểm của $BC$.",
+          "explanation": "![tứ diện ABCD](/Images/fig_cau_0034_expl_0_8a6407.png)\n\nXét tứ giác $MNPQ$ có $\\left\\{\\begin{matrix} MQ//NP//AB\\\\ MN//PQ//CD\\end{matrix}\\right.$\n$\\Rightarrow MNPQ$ là hình bình hành.\nMặt khác, $AB\\perp CD \\Rightarrow MQ\\perp MN$.\nDo đó, $MNPQ$ là hình chữ nhật.\nVì $MQ//AB$ nên $\\frac{MQ}{AB} = \\frac{CM}{CB} = x \\Rightarrow MQ = x.AB = 6x$.\nTheo giả thiết $MC = x. BC \\Rightarrow BM = (1 - x)BC$.\nVì $MN//CD$ nên $\\frac{MN}{CD} = \\frac{BM}{BC} = 1 - x \\Rightarrow MN = (1 - x).CD = 6(1 - x)$.\nDiện tích hình chữ nhật $MNPQ$ là:\n$S_{MNPQ} = MN.MQ = 6(1-x).6x = 36x.(1-x) \\le 36\\left(\\frac{x + 1 - x}{2}\\right)^2 = 9$.\nDấu \"=\" xảy ra khi $x = 1 - x \\Leftrightarrow x = \\frac{1}{2}$.\nVậy diện tích tứ giác $MNPQ$ lớn nhất bằng $9$ khi $M$ là trung điểm của $BC$.",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -188,7 +188,7 @@
         {
           "id": "dinh-luong-10-q48",
           "questionNumber": 9,
-          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](Images/fig_cau_0048_stem_0_005e0a.png)",
+          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](/Images/fig_cau_0048_stem_0_005e0a.png)",
           "type": "multiple-choice",
           "options": [
             {
@@ -352,7 +352,7 @@
             }
           ],
           "correctAnswerId": "opt-19-a",
-          "explanation": "Gọi số cây ở hàng thứ $n$ là $u_n$.\n\n**Ta có:** $u_1 = 1, u_2 = 2, u_3 = 3, ...$ và $S = u_1 + u_2 + u_3 + ... + u_n = 3003$.\nNhận xét dãy số $(u_n)$ là cấp số cộng có $u_1 = 1$, công sai $d = 1$.\nKhi đó $S = \\frac{n[2u_1 + (n - 1)d]}{2} = 3003$.\nSuy ra $\\frac{n[2.1 + (n - 1)1]}{2} = 3003 \\Leftrightarrow n(n + 1) = 6006 \\Leftrightarrow n^2 + n - 6006 = 0 $$\\Leftrightarrow \\left[\\begin{array}{l} n = 77 \\text{ (thỏa mãn)} \\\\ n = -78 \\text{ (loại vì } n > 0) \\end{array}\\right.$$\nVậy số hàng cây được trồng là 77.\n\n**Kết luận:** Chọn đáp án A.",
+          "explanation": "Gọi số cây ở hàng thứ $n$ là $u_n$.\n\n**Ta có:** $u_1 = 1, u_2 = 2, u_3 = 3, ...$ và $S = u_1 + u_2 + u_3 + ... + u_n = 3003$.\nNhận xét dãy số $(u_n)$ là cấp số cộng có $u_1 = 1$, công sai $d = 1$.\nKhi đó $S = \\frac{n[2u_1 + (n - 1)d]}{2} = 3003$.\nSuy ra $\\frac{n[2.1 + (n - 1)1]}{2} = 3003 \\Leftrightarrow n(n + 1) = 6006 \\Leftrightarrow n^2 + n - 6006 = 0 $$\\Leftrightarrow \\left[\\begin{array}{l} n = 77 \\text{ (thỏa mãn)} \\\\ n = -78 \\text{ (loại vì } n > 0) \\end{array}\\right.$$\nVậy số hàng cây được trồng là 77.\n\n**Kết luận:** Chọn đáp án A$.",
           "imageUrl": null,
           "subject": "Toán học",
           "topic": "Dãy số & Cấp số"
@@ -364,7 +364,7 @@
           "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "2023",
-          "explanation": "Ta có $y' = \\cos x \\cdot \\frac{-1 - m}{(\\sin x - 1)^2}$\nHàm số nghịch biến trên khoảng $\\left(\\frac{\\pi}{2}; \\pi\\right) \\Leftrightarrow y' < 0 \\; \\forall x \\in \\left(\\frac{\\pi}{2}; \\pi\\right)$\n$\\Leftrightarrow \\cos x \\cdot \\frac{-1 - m}{(\\sin x - 1)^2} < 0 \\quad (*)$\nTa thấy $\\forall x \\in \\left(\\frac{\\pi}{2}; \\pi\\right)$ thì $\\begin{cases} \\cos x < 0 \\\\ (\\sin x - 1)^2 > 0 \\end{cases}$\nDo đó $(*) \\Leftrightarrow -1 - m > 0 \\Leftrightarrow m < -1$\nMà $m$ thuộc đoạn $[-2024; 2024]$ nên $m \\in",
+          "explanation": "Ta có $y' = \\cos x \\cdot \\frac{-1 - m}{(\\sin x - 1)^2}$\nHàm số nghịch biến trên khoảng $\\left(\\frac{\\pi}{2}; \\pi\\right) \\Leftrightarrow y' < 0 \\; \\forall x \\in \\left(\\frac{\\pi}{2}; \\pi\\right)$\n$\\Leftrightarrow \\cos x \\cdot \\frac{-1 - m}{(\\sin x - 1)^2} < 0 \\quad (*)$\nTa thấy $\\forall x \\in \\left(\\frac{\\pi}{2}; \\pi\\right)$ thì $\\begin{cases} \\cos x < 0 \\\\ (\\sin x - 1)^2 > 0 \\end{cases}$\nDo đó $(*) \\Leftrightarrow -1 - m > 0 \\Leftrightarrow m < -1$\nMà $m$ thuộc đoạn $[-2024; 2024]$ nên $m \\in$",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -472,7 +472,7 @@
           "options": [
             {
               "id": "opt-6-a",
-              "text": "$\\{6; 9\\}."
+              "text": "$\\{6; 9\\}.$"
             },
             {
               "id": "opt-6-b",
@@ -480,7 +480,7 @@
             },
             {
               "id": "opt-6-c",
-              "text": "$\\{1; 2; 3; 5\\}."
+              "text": "$\\{1; 2; 3; 5\\}.$"
             },
             {
               "id": "opt-6-d",
@@ -499,7 +499,7 @@
           "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "3",
-          "explanation": "![khối lăng trụ đứng](Images/fig_cau_0034_expl_0_86cd03.png)\n\nGọi $H$ là trung điểm của $B'C'$, khi đó góc giữa $(AB'C')$ và đáy là góc $\\widehat{AHA'} = 60^\\circ$.\nTa có $S_{\\Delta ABC} = \\frac{1}{2} AC.AB.\\sin 120^\\circ = \\sqrt{3}$.\n$B'C' = BC = \\sqrt{AB^2 + AC^2 - 2AB.AC.\\cos 120^\\circ} = \\sqrt{2^2 + 2^2 - 2.2.2.\\frac{-1}{2}} = 2\\sqrt{3}$\n$\\Rightarrow A'H = \\frac{2S_{\\Delta ABC}}{B'C'} = 1 \\Rightarrow AA' = A'H.\\tan 60^\\circ = \\sqrt{3}$.\nVậy $V = S_{\\Delta ACB}.AA' = 3$.",
+          "explanation": "![khối lăng trụ đứng](/Images/fig_cau_0034_expl_0_86cd03.png)\n\nGọi $H$ là trung điểm của $B'C'$, khi đó góc giữa $(AB'C')$ và đáy là góc $\\widehat{AHA'} = 60^\\circ$.\nTa có $S_{\\Delta ABC} = \\frac{1}{2} AC.AB.\\sin 120^\\circ = \\sqrt{3}$.\n$B'C' = BC = \\sqrt{AB^2 + AC^2 - 2AB.AC.\\cos 120^\\circ} = \\sqrt{2^2 + 2^2 - 2.2.2.\\frac{-1}{2}} = 2\\sqrt{3}$\n$\\Rightarrow A'H = \\frac{2S_{\\Delta ABC}}{B'C'} = 1 \\Rightarrow AA' = A'H.\\tan 60^\\circ = \\sqrt{3}$.\nVậy $V = S_{\\Delta ACB}.AA' = 3$.",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -749,7 +749,7 @@
         {
           "id": "dinh-luong-05-q45",
           "questionNumber": 33,
-          "text": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Góc giữa $(BA'C)$ và $(DA'C)$ bằng bao nhiêu độ?\n\n![hình lăng trụ đứng tam giác](Images/fig_cau_0045_stem_0_c841fa.png)",
+          "text": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Góc giữa $(BA'C)$ và $(DA'C)$ bằng bao nhiêu độ?\n\n![hình lăng trụ đứng tam giác](/Images/fig_cau_0045_stem_0_c841fa.png)",
           "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "60",
@@ -760,7 +760,7 @@
         {
           "id": "dinh-luong-19-q3",
           "questionNumber": 34,
-          "text": "Thống kê thời gian dùng điện thoại thông minh của 40 học sinh lớp 10B trong 1 ngày được cho trong bảng sau:\n| Thời gian (giờ) | [0;1) | [1;2) | [2;3) | [3;4) | [4;5) |\n| Số học sinh | 5 | 18 | 10 | 5 | 2 |\n\nNhóm chứa tứ phân vị thứ nhất là\n\n![bảng thống kê](Images/fig_cau_0003_stem_0_ce5a94.png)",
+          "text": "Thống kê thời gian dùng điện thoại thông minh của 40 học sinh lớp 10B trong 1 ngày được cho trong bảng sau:\n| Thời gian (giờ) | [0;1) | [1;2) | [2;3) | [3;4) | [4;5) |\n| Số học sinh | 5 | 18 | 10 | 5 | 2 |\n\nNhóm chứa tứ phân vị thứ nhất là\n\n![bảng thống kê](/Images/fig_cau_0003_stem_0_ce5a94.png)",
           "type": "multiple-choice",
           "options": [
             {
@@ -781,7 +781,7 @@
             }
           ],
           "correctAnswerId": "opt-3-d",
-          "explanation": "Cỡ mẫu $n = 40$. Gọi $x_1, x_2, \\dots, x_{40}$ là thời gian dùng điện thoại của 40 học sinh và giả sử dãy này đã được sắp xếp theo thứ tự không giảm. Khi đó tứ phân vị thứ nhất là $\\frac{x_{10} + x_{11}}{2}$. Do hai giá trị $x_{10}, x_{11}$ thuộc nhóm $",
+          "explanation": "Cỡ mẫu $n = 40$. Gọi $x_1, x_2, \\dots, x_{40}$ là thời gian dùng điện thoại của 40 học sinh và giả sử dãy này đã được sắp xếp theo thứ tự không giảm. Khi đó tứ phân vị thứ nhất là $\\frac{x_{10} + x_{11}}{2}$. Do hai giá trị $x_{10}, x_{11}$ thuộc nhóm",
           "imageUrl": "/Images/fig_cau_0003_stem_0_ce5a94.png",
           "subject": "Toán học"
         },
@@ -876,7 +876,7 @@
           "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "7/9",
-          "explanation": "![bảng số liệu](Images/fig_cau_0038_expl_0_544974.png)\n\nGọi $A$ là biến cố: “Ý kiến được chọn đến từ người dùng nam”.\nGọi $B$ là biến cố: “Ý kiến được chọn là hài lòng” .\nTổng số ý kiến của người dùng nam là $35 + 25 = 60$ (ý kiến).\nTổng số ý kiến hài lòng là $35 + 10 = 45$ (ý kiến).\nTổng số ý kiến là $35 + 10 + 25 + 50 = 120$ (ý kiến).\n\n**Ta có:** $P(A) = \\frac{60}{120} = \\frac{1}{2}$; $P(B|A) = \\frac{35}{60} = \\frac{7}{12}$; $P(B) = \\frac{45}{120} = \\frac{3}{8}$.\nÁp dụng công thức Bayes, xác suất cần tìm là:\n$P(A|B) = \\frac{P(A)P(B|A)}{P(B)} = \\frac{7}{9}$.",
+          "explanation": "![bảng số liệu](/Images/fig_cau_0038_expl_0_544974.png)\n\nGọi $A$ là biến cố: “Ý kiến được chọn đến từ người dùng nam”.\nGọi $B$ là biến cố: “Ý kiến được chọn là hài lòng” .\nTổng số ý kiến của người dùng nam là $35 + 25 = 60$ (ý kiến).\nTổng số ý kiến hài lòng là $35 + 10 = 45$ (ý kiến).\nTổng số ý kiến là $35 + 10 + 25 + 50 = 120$ (ý kiến).\n\n**Ta có:** $P(A) = \\frac{60}{120} = \\frac{1}{2}$; $P(B|A) = \\frac{35}{60} = \\frac{7}{12}$; $P(B) = \\frac{45}{120} = \\frac{3}{8}$.\nÁp dụng công thức Bayes, xác suất cần tìm là:\n$P(A|B) = \\frac{P(A)P(B|A)}{P(B)} = \\frac{7}{9}$.",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -1097,7 +1097,7 @@
             }
           ],
           "correctAnswerId": "opt-5-d",
-          "explanation": "Tần số lớn nhất là $12$ nên nhóm chứa mốt là nhóm $",
+          "explanation": "Tần số lớn nhất là $12$ nên nhóm chứa mốt là nhóm",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -1160,7 +1160,7 @@
         {
           "id": "dinh-luong-08-q44",
           "questionNumber": 50,
-          "text": "Cho hình chóp tam giác $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$, cạnh bên $SA$ vuông góc với mặt phẳng đáy. Biết $AB = 1$, $BC = \\sqrt{2}$ và $[S, BC, A] = 45^\\circ$. Góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$ bằng bao nhiêu độ?\n\n![hình chóp tam giác](Images/fig_cau_0044_stem_0_3b2557.png)",
+          "text": "Cho hình chóp tam giác $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$, cạnh bên $SA$ vuông góc với mặt phẳng đáy. Biết $AB = 1$, $BC = \\sqrt{2}$ và $[S, BC, A] = 45^\\circ$. Góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$ bằng bao nhiêu độ?\n\n![hình chóp tam giác](/Images/fig_cau_0044_stem_0_3b2557.png)",
           "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "30",

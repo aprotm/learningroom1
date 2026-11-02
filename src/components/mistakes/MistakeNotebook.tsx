@@ -8,7 +8,7 @@ import {
   deleteMistakeItem,
   clearAllMasteredMistakes 
 } from "@/lib/mistakeStorage";
-import { preprocessLatex } from "@/lib/latexHelper";
+import { preprocessLatex, isImageEmbeddedInText } from "@/lib/latexHelper";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
@@ -178,7 +178,7 @@ export function MistakeNotebook() {
           </div>
 
           {/* Question Image if any */}
-          {currentQ.imageUrl && (
+          {currentQ.imageUrl && !isImageEmbeddedInText(currentQ.text, currentQ.imageUrl) && (
             <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 inline-block max-w-md group cursor-zoom-in">
               <button
                 type="button"
@@ -621,7 +621,7 @@ export function MistakeNotebook() {
                     </div>
 
                     {/* Question Image */}
-                    {item.imageUrl && (
+                    {item.imageUrl && !isImageEmbeddedInText(item.text, item.imageUrl) && (
                       <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 inline-block max-w-md group cursor-zoom-in">
                         <button
                           type="button"

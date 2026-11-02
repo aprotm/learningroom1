@@ -20,19 +20,19 @@
           "options": [
             {
               "id": "opt-27-a",
-              "text": "$25 \\pm 0,2\\text{ cm}."
+              "text": "$25 \\pm 0,2\\text{ cm}.$"
             },
             {
               "id": "opt-27-b",
-              "text": "$20 \\pm 0,8\\text{ cm}."
+              "text": "$20 \\pm 0,8\\text{ cm}.$"
             },
             {
               "id": "opt-27-c",
-              "text": "$20\\text{ cm}."
+              "text": "$20\\text{ cm}.$"
             },
             {
               "id": "opt-27-d",
-              "text": "$20 \\pm 0,2\\text{ cm}."
+              "text": "$20 \\pm 0,2\\text{ cm}.$"
             }
           ],
           "correctAnswerId": "opt-27-b",
@@ -319,7 +319,7 @@
             }
           ],
           "correctAnswerId": "opt-16-a",
-          "explanation": "Phương trình hoành độ giao điểm là $\\frac{2x + 2}{x - 1} = -x + m \\Leftrightarrow \\begin{cases} x \\neq 1 \\\\ x^2 + (1 - m)x + 2 + m = 0 \\quad\n- **(1)** \\end{cases}$.\n\nĐường thẳng $d$ cắt đồ thị $(C)$ tại hai điểm phân biệt khi và chỉ khi phương trình $(1)$ có hai nghiệm phân biệt khác $1 \\Leftrightarrow \\begin{cases} \\Delta = m^2 - 6m - 7 > 0 \\\\ 1^2 + (1 - m)1 + 2 + m \\neq 0 \\end{cases} \\Leftrightarrow",
+          "explanation": "Phương trình hoành độ giao điểm là $\\frac{2x + 2}{x - 1} = -x + m \\Leftrightarrow \\begin{cases} x \\neq 1 \\\\ x^2 + (1 - m)x + 2 + m = 0 \\quad$\n- **(1)** \\end{cases}$.\n\nĐường thẳng $d$ cắt đồ thị $(C)$ tại hai điểm phân biệt khi và chỉ khi phương trình $(1)$ có hai nghiệm phân biệt khác $1 \\Leftrightarrow \\begin{cases} \\Delta = m^2 - 6m - 7 > 0 \\\\ 1^2 + (1 - m)1 + 2 + m \\neq 0 \\end{cases} \\Leftrightarrow$",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -827,7 +827,7 @@
           "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "2",
-          "explanation": "![bảng biến thiên](Images/fig_cau_0036_expl_0_5d6356.png)\n\n**Ta có:** $g'(x) = f'(x) - 2 = x(x^2 - 1) + 2 - 2 = x(x^2 - 1)$\n$g'(x) = 0 \\Leftrightarrow \\begin{cases} x = 0 \\\\ x = 1 \\\\ x = -1 \\end{cases}$\nBảng biến thiên của hàm số $g(x)$:\nTừ bảng biến thiên ta thấy hàm số $g(x) = f(x) - 2x$ có 2 điểm cực tiểu.",
+          "explanation": "![bảng biến thiên](/Images/fig_cau_0036_expl_0_5d6356.png)\n\n**Ta có:** $g'(x) = f'(x) - 2 = x(x^2 - 1) + 2 - 2 = x(x^2 - 1)$\n$g'(x) = 0 \\Leftrightarrow \\begin{cases} x = 0 \\\\ x = 1 \\\\ x = -1 \\end{cases}$\nBảng biến thiên của hàm số $g(x)$:\nTừ bảng biến thiên ta thấy hàm số $g(x) = f(x) - 2x$ có 2 điểm cực tiểu.",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -1115,7 +1115,7 @@
             }
           ],
           "correctAnswerId": "opt-25-d",
-          "explanation": "![đồ thị đáp án](Images/fig_cau_0025_expl_4_490bec.png)\n\nVẽ các đường thẳng $3x+2y=6, x-y=0, x=1, x=4, y=-1, y=4$. Ta có điểm $(1;0)$ không phải là nghiệm của bất phương trình $3x+2y>6$ nhưng là nghiệm của bất phương trình $x-y>0$; điểm $(2;0)$ là nghiệm của các bất phương trình $1<x<4, -1<y<4$. Miền nghiệm của hệ bất phương trình là phần mặt phẳng không tô màu (không kể các đường thẳng $3x+2y=6, x-y=0, x=1, x=4, y=-1, y=4$).",
+          "explanation": "![đồ thị đáp án](/Images/fig_cau_0025_expl_4_490bec.png)\n\nVẽ các đường thẳng $3x+2y=6, x-y=0, x=1, x=4, y=-1, y=4$. Ta có điểm $(1;0)$ không phải là nghiệm của bất phương trình $3x+2y>6$ nhưng là nghiệm của bất phương trình $x-y>0$; điểm $(2;0)$ là nghiệm của các bất phương trình $1<x<4, -1<y<4$. Miền nghiệm của hệ bất phương trình là phần mặt phẳng không tô màu (không kể các đường thẳng $3x+2y=6, x-y=0, x=1, x=4, y=-1, y=4$).",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -1148,7 +1148,7 @@
           "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "15",
-          "explanation": "Giải thích\nXét phép thử $T$: “Xếp $n$ học sinh vào $n$ ghế được đánh số từ 1 đến $n$, $n \\in \\mathbb{N}, n \\ge 3$.\nTa có $n(\\Omega) = n!$.\nBiến cố $D$: “Số ghi trên ghế của An bằng trung bình cộng số ghi trên ghế của Bình và Cường”.\nGọi $x; y; z$ lần lượt là số ghi trên ghế của ba học sinh An, Bình, Cường.\nVì $y + z = 2x$, do đó $y$ và $z$ cùng tính chẵn - lẻ.\nTrường hợp 1: $n = 2k; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_k^2 = 2.A_k^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 3)!$ cách.\nSuy ra $n(D) = 2.A_k^2.1.(2k - 3)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{2.A_k^2.1.(2k - 3)!}{(2k)!} = \\frac{7}{195} \\Rightarrow \\frac{2.k(k-1)}{2k(2k-1)(2k-2)} = \\frac{7}{195} \\Rightarrow k = \\frac{209}{28} (L)$.\nTrường hợp 2: $n = 2k + 1; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k + 1$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_{k+1}^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 2)!$ cách.\nSuy ra $n(D) = (A_k^2 + A_{k+1}^2).1.(2k - 2)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{(A_k^2 + A_{k+1}^2)(2k-2)!}{(2k+1)!} = \\frac{7}{195} \\Rightarrow \\frac{k(k-1) + (k+1)k}{(2k+1).2k.(2k-1)} = \\frac{7}{195} \\Rightarrow \\left",
+          "explanation": "Giải thích\nXét phép thử $T$: “Xếp $n$ học sinh vào $n$ ghế được đánh số từ 1 đến $n$, $n \\in \\mathbb{N}, n \\ge 3$.\nTa có $n(\\Omega) = n!$.\nBiến cố $D$: “Số ghi trên ghế của An bằng trung bình cộng số ghi trên ghế của Bình và Cường”.\nGọi $x; y; z$ lần lượt là số ghi trên ghế của ba học sinh An, Bình, Cường.\nVì $y + z = 2x$, do đó $y$ và $z$ cùng tính chẵn - lẻ.\nTrường hợp 1: $n = 2k; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_k^2 = 2.A_k^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 3)!$ cách.\nSuy ra $n(D) = 2.A_k^2.1.(2k - 3)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{2.A_k^2.1.(2k - 3)!}{(2k)!} = \\frac{7}{195} \\Rightarrow \\frac{2.k(k-1)}{2k(2k-1)(2k-2)} = \\frac{7}{195} \\Rightarrow k = \\frac{209}{28} (L)$.\nTrường hợp 2: $n = 2k + 1; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k + 1$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_{k+1}^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 2)!$ cách.\nSuy ra $n(D) = (A_k^2 + A_{k+1}^2).1.(2k - 2)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{(A_k^2 + A_{k+1}^2)(2k-2)!}{(2k+1)!} = \\frac{7}{195} \\Rightarrow \\frac{k(k-1) + (k+1)k}{(2k+1).2k.(2k-1)} = \\frac{7}{195} \\Rightarrow \\left$",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -1159,7 +1159,7 @@
           "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "18000",
-          "explanation": "![hình lập phương chứa khối chóp tứ giác đều](Images/fig_cau_0034_expl_0_f028a9.png)\n\nThể tích hộp quà lập phương là: $V_1 = 30^3 = 27000\\ (cm^3)$.\nXét đồ chơi có dạng hình chóp tứ giác đều, chiều cao của hình chóp bằng với một cạnh của hình lập phương, hay $h = 30\\ cm$, đáy của hình chóp có diện tích $S = 30^2 = 900\\ (cm^2)$.\nThể tích khối đồ chơi (khối chóp tứ giác đều) là: $V_2 = \\frac{1}{3}Sh = \\frac{1}{3} \\cdot 900 \\cdot 30 = 9000\\ (cm^3)$.\nThể tích phần không gian bên trong chiếc hộp không bị chiếm bởi mô hình đồ chơi dạng hình chóp:\n$V = V_1 - V_2 = 27000 - 9000 = 18000\\ (cm^3)$.",
+          "explanation": "![hình lập phương chứa khối chóp tứ giác đều](/Images/fig_cau_0034_expl_0_f028a9.png)\n\nThể tích hộp quà lập phương là: $V_1 = 30^3 = 27000\\ (cm^3)$.\nXét đồ chơi có dạng hình chóp tứ giác đều, chiều cao của hình chóp bằng với một cạnh của hình lập phương, hay $h = 30\\ cm$, đáy của hình chóp có diện tích $S = 30^2 = 900\\ (cm^2)$.\nThể tích khối đồ chơi (khối chóp tứ giác đều) là: $V_2 = \\frac{1}{3}Sh = \\frac{1}{3} \\cdot 900 \\cdot 30 = 9000\\ (cm^3)$.\nThể tích phần không gian bên trong chiếc hộp không bị chiếm bởi mô hình đồ chơi dạng hình chóp:\n$V = V_1 - V_2 = 27000 - 9000 = 18000\\ (cm^3)$.",
           "imageUrl": null,
           "subject": "Toán học"
         },

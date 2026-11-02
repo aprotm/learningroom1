@@ -494,22 +494,38 @@ export function LatexEditorialHero() {
                   </div>
                 )}
 
-                <div>
-                  <span className="font-bold text-slate-900 font-mono text-[11px] uppercase tracking-wider">Mấu chốt tư duy:</span>
-                  <p className="mt-1 text-slate-700">
-                    <MathText text={currentQ.reason} />
-                  </p>
-                </div>
-
-                <div>
-                  <span className="font-bold text-slate-900 font-mono text-[11px] uppercase tracking-wider">Các bước biến đổi:</span>
-                  <div className="mt-1 p-3 bg-white rounded-lg border border-slate-200 font-mono text-slate-800 space-y-1.5">
-                    {currentQ.steps.map((st, i) => (
-                      <div key={i} className="flex items-start gap-1.5">
-                        <span className="text-blue-600 font-bold">•</span>
-                        <MathText text={st} />
+                {/* Thinking Anchor - Only show when there is a distinct methodHint different from the full solution */}
+                {currentQ.methodHint &&
+                  currentQ.methodHint.trim().length > 0 &&
+                  currentQ.methodHint !== currentQ.reason && (
+                    <div className="bg-blue-50/70 p-3 rounded-lg border border-blue-200/80">
+                      <span className="font-bold text-slate-900 font-mono text-[11px] uppercase tracking-wider block mb-1">
+                        Mấu chốt tư duy:
+                      </span>
+                      <div className="text-slate-700 leading-relaxed font-sans text-xs">
+                        <MathText text={currentQ.methodHint} />
                       </div>
-                    ))}
+                    </div>
+                  )}
+
+                {/* Step-by-Step Derivation */}
+                <div>
+                  <span className="font-bold text-slate-900 font-mono text-[11px] uppercase tracking-wider">
+                    Các bước biến đổi:
+                  </span>
+                  <div className="mt-1 p-3 bg-white rounded-lg border border-slate-200 font-mono text-slate-800 space-y-1.5">
+                    {currentQ.steps && currentQ.steps.length > 1 ? (
+                      currentQ.steps.map((st, i) => (
+                        <div key={i} className="flex items-start gap-1.5">
+                          <span className="text-blue-600 font-bold">•</span>
+                          <MathText text={st} />
+                        </div>
+                      ))
+                    ) : (
+                      <div className="leading-relaxed">
+                        <MathText text={currentQ.reason || currentQ.steps?.[0] || ""} />
+                      </div>
+                    )}
                   </div>
                 </div>
 

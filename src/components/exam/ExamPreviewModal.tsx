@@ -26,7 +26,7 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import { preprocessLatex } from "@/lib/latexHelper";
+import { preprocessLatex, isImageEmbeddedInText } from "@/lib/latexHelper";
 import { normalizeImageSrc } from "@/lib/utils";
 
 interface ExamPreviewModalProps {
@@ -255,7 +255,7 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
                       </div>
 
                       {/* Question Image if exists */}
-                      {q.imageUrl && (
+                      {q.imageUrl && !isImageEmbeddedInText(processedText, q.imageUrl) && (
                         <div className="p-2 bg-slate-50 rounded-xl border border-slate-200 inline-block max-w-md">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={normalizeImageSrc(q.imageUrl)} alt="Hình minh họa câu hỏi" className="max-h-56 rounded-lg object-contain" />

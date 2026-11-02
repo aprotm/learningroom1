@@ -37,8 +37,13 @@ function MathTextComponent({
   const renderedContent = useMemo(() => {
     if (!rawText) return null;
 
+    // Chuẩn hóa khoảng trắng bên trong thẻ HTML định dạng văn bản (e.g. <u >, </u >, < / u >)
+    const normalizedRawText = String(rawText)
+      .replace(/<\s*(\/)?\s*(u|b|i|strong|em|mark)\s*>/gi, "<$1$2>")
+      .replace(/<\s*br\s*\/?\s*>/gi, "<br/>");
+
     // 1. Tự động chuyển đổi các ký tự toán học thô sang LaTeX & bọc công thức trần
-    const preparedText = preprocessLatex(autoConvertRawMathToLatex(autoEncloseNakedLatex(rawText)));
+    const preparedText = preprocessLatex(autoConvertRawMathToLatex(autoEncloseNakedLatex(normalizedRawText)));
 
     // 2. Tách chuỗi theo các khối toán học: $$...$$ (display) và $...$ (inline)
     const segments = preparedText.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);

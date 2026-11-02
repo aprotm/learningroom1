@@ -166,11 +166,11 @@
           "options": [
             {
               "id": "opt-6-a",
-              "text": "$\\frac{1}{3} ."
+              "text": "$\\frac{1}{3} .$"
             },
             {
               "id": "opt-6-b",
-              "text": "$\\frac{-3}{4} ."
+              "text": "$\\frac{-3}{4} .$"
             },
             {
               "id": "opt-6-c",
@@ -270,7 +270,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-9-d",
-          "explanation": "![đồ thị hàm số](Images/fig_cau_0009_expl_4_6f188a.png)\n\nTổng diện tích để trồng đậu và cà không quá $6\\text{ ha}$. Do đó $x + y \\le 6$ và $0 \\le x \\le 6, 0 \\le y \\le 6$.\nTổng số công sử dụng là $20x + 30y \\le 160$.\nVậy hệ bất phương trình biểu diễn mối liên hệ giữa $x, y$ là $\\begin{cases} 0 \\le x \\le 6 \\\\ 0 \\le y \\le 6 \\\\ x + y \\le 6 \\\\ 20x + 30y \\le 160 \\end{cases}$.\nMiền nghiệm của hệ bất phương trình là miền không tô màu (kể cả bờ).",
+          "explanation": "![đồ thị hàm số](/Images/fig_cau_0009_expl_4_6f188a.png)\n\nTổng diện tích để trồng đậu và cà không quá $6\\text{ ha}$. Do đó $x + y \\le 6$ và $0 \\le x \\le 6, 0 \\le y \\le 6$.\nTổng số công sử dụng là $20x + 30y \\le 160$.\nVậy hệ bất phương trình biểu diễn mối liên hệ giữa $x, y$ là $\\begin{cases} 0 \\le x \\le 6 \\\\ 0 \\le y \\le 6 \\\\ x + y \\le 6 \\\\ 20x + 30y \\le 160 \\end{cases}$.\nMiền nghiệm của hệ bất phương trình là miền không tô màu (kể cả bờ).",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT",
           "imageUrl": null
@@ -626,7 +626,7 @@
         {
           "id": "dinh-luong-05-q22",
           "questionNumber": 22,
-          "text": "Miền in đậm (không kể đường thẳng $d$) trong hình dưới đây là miền nghiệm của bất phương trình nào sau đây?\n\n![đồ thị hàm số](Images/fig_cau_0022_stem_0_540849.png)",
+          "text": "Miền in đậm (không kể đường thẳng $d$) trong hình dưới đây là miền nghiệm của bất phương trình nào sau đây?\n\n![đồ thị hàm số](/Images/fig_cau_0022_stem_0_540849.png)",
           "options": [
             {
               "id": "opt-22-a",
@@ -676,7 +676,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-23-c",
-          "explanation": "![đồ thị miền nghiệm](Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
+          "explanation": "![đồ thị miền nghiệm](/Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
           "subject": "Toán học",
           "topic": "Toán thực tế",
           "imageUrl": null
@@ -821,7 +821,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-28-a",
-          "explanation": "**Ta có:** $\\frac{r}{R} = \\frac{\\frac{S}{p}}{\\frac{abc}{4S}} = \\frac{4S^2}{p.abc} = \\frac{4.p.(p-a).(p-b).(p-c)}{p.abc}\n= \\frac{4.(p-a).(p-b).(p-c)}{abc} = \\frac{4.\\left(\\frac{a+b+c}{2} - a\\right).\\left(\\frac{a+b+c}{2} - b\\right).\\left(\\frac{a+b+c}{2} - c\\right)}{abc}\n= \\frac{4.\\left(\\frac{1}{2}\\right)^3.(b+c-a).(a+c-b).(a+b-c)}{abc} = \\frac{\\frac{1}{2}.(b+c-a).(a+c-b).(a+b-c)}{abc} (1)\nTheo bất đẳng thức Cauchy\n\n**ta có:**\n$\\begin{cases} \\sqrt{(c+a-b).(a+b-c)} \\le \\frac{c+a-b+a+b-c}{2} = a \\\\ \\sqrt{(a+b-c).(b+c-a)} \\le \\frac{a+b-c+b+c-a}{2} = b \\\\ \\sqrt{(b+c-a).(c+a-b)} \\le \\frac{b+c-a+c+a-b}{2} = c \\end{cases}$\nSuy ra $(b+c-a).(a+b-c).(c+a-b) \\le abc$ thay vào (1), ta suy ra $\\frac{r}{R} \\le \\frac{1}{2}$.\nĐẳng thức xảy ra khi và chỉ khi $b+c-a = c+a-b = a+b-c \\Leftrightarrow a = b = c$.\nTừ đó suy ra $\\Delta ABC$ là tam giác đều.",
+          "explanation": "**Ta có:** $\\frac{r}{R} = \\frac{\\frac{S}{p}}{\\frac{abc}{4S}} = \\frac{4S^2}{p.abc} = \\frac{4.p.(p-a).(p-b).(p-c)}{p.abc}$\n= \\frac{4.(p-a).(p-b).(p-c)}{abc} = \\frac{4.\\left(\\frac{a+b+c}{2} - a\\right).\\left(\\frac{a+b+c}{2} - b\\right).\\left(\\frac{a+b+c}{2} - c\\right)}{abc}\n= \\frac{4.\\left(\\frac{1}{2}\\right)^3.(b+c-a).(a+c-b).(a+b-c)}{abc} = \\frac{\\frac{1}{2}.(b+c-a).(a+c-b).(a+b-c)}{abc} (1)\nTheo bất đẳng thức Cauchy\n\n**ta có:**\n$\\begin{cases} \\sqrt{(c+a-b).(a+b-c)} \\le \\frac{c+a-b+a+b-c}{2} = a \\\\ \\sqrt{(a+b-c).(b+c-a)} \\le \\frac{a+b-c+b+c-a}{2} = b \\\\ \\sqrt{(b+c-a).(c+a-b)} \\le \\frac{b+c-a+c+a-b}{2} = c \\end{cases}$\nSuy ra $(b+c-a).(a+b-c).(c+a-b) \\le abc$ thay vào (1), ta suy ra $\\frac{r}{R} \\le \\frac{1}{2}$.\nĐẳng thức xảy ra khi và chỉ khi $b+c-a = c+a-b = a+b-c \\Leftrightarrow a = b = c$.\nTừ đó suy ra $\\Delta ABC$ là tam giác đều.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
           "imageUrl": null
@@ -879,7 +879,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-30-a",
-          "explanation": "![hình minh họa giao nhau của hai đường tròn](Images/fig_cau_0030_expl_0_224ce9.png)\n\nGọi $O_1, O_2$ lần lượt là tâm của hai đường tròn bán kính $20\\text{ m}$ và $15\\text{ m}$. $A, B$ là hai giao điểm của hai đường tròn.\nTa có $O_1A = O_1B = 20\\text{ m}; O_2A = O_2B = 15\\text{ m}; O_1O_2 = 30\\text{ m}$.\n$\\cos \\widehat{BO_1O_2} = \\frac{O_1B^2 + O_1O_2^2 - O_2B^2}{2O_1B \\cdot O_1O_2} = \\frac{43}{48} \\Rightarrow \\widehat{BO_1O_2} \\approx 26^\\circ 23'$.\nTheo tính chất hai đường tròn cắt nhau ta có $O_1O_2$ là tia phân giác $\\widehat{AO_1B}$\n$\\Rightarrow \\widehat{AO_1B} = 2\\widehat{BO_1O_2} = 52,77^\\circ$.\nSuy ra diện tích hình quạt tròn $O_1AB$ là $S_{O_1AB} = \\pi . 20^2 . \\frac{52,77}{360} \\approx 184,2\\text{ (m}^2\\text{)}$.\n$S_{\\triangle O_1AB} = \\frac{1}{2}O_1A . O_1B . \\sin \\widehat{AO_1B} \\approx 159,2\\text{ (m}^2\\text{)}$.\nGọi $S_1$ là diện tích hình giới hạn bởi dây $AB$ và cung $\\widehat{AmB}$ trong đường tròn $(O_1)$.\n$\\Rightarrow S_1 = S_{O_1AB} - S_{\\triangle O_1AB} = 25\\text{ (m}^2\\text{)}$.\nChứng minh tương tự ta được diện tích hình giới hạn bởi dây $AB$ và cung $\\widehat{AmB}$ trong đường tròn $(O_2)$ là $S_2 \\approx 35\\text{ (m}^2\\text{)}$.\nSuy ra diện tích phần giao nhau là $S = S_1 + S_2 = 60\\text{ (m}^2\\text{)}$.\n$\\Rightarrow$ Chi phí làm sân khấu phần giao nhau $60 \\cdot 300\\,000 = 18\\,000\\,000$.\nTổng diện tích của hai hình tròn là $S' = \\pi 20^2 + \\pi 15^2 \\approx 1963\\text{ (m}^2\\text{)}$.\nDiện tích phần không giao nhau là $S' - S = 1903\\text{ (m}^2\\text{)}$.\n$\\Rightarrow$ Chi phí làm sân khấu phần không giao nhau $1903 \\cdot 100\\,000 = 190\\,300\\,000$.\nSố tiền làm mặt sân là $18\\,000\\,000 + 190\\,300\\,000 = 208\\,300\\,000 \\approx 208$ triệu.",
+          "explanation": "![hình minh họa giao nhau của hai đường tròn](/Images/fig_cau_0030_expl_0_224ce9.png)\n\nGọi $O_1, O_2$ lần lượt là tâm của hai đường tròn bán kính $20\\text{ m}$ và $15\\text{ m}$. $A, B$ là hai giao điểm của hai đường tròn.\nTa có $O_1A = O_1B = 20\\text{ m}; O_2A = O_2B = 15\\text{ m}; O_1O_2 = 30\\text{ m}$.\n$\\cos \\widehat{BO_1O_2} = \\frac{O_1B^2 + O_1O_2^2 - O_2B^2}{2O_1B \\cdot O_1O_2} = \\frac{43}{48} \\Rightarrow \\widehat{BO_1O_2} \\approx 26^\\circ 23'$.\nTheo tính chất hai đường tròn cắt nhau ta có $O_1O_2$ là tia phân giác $\\widehat{AO_1B}$\n$\\Rightarrow \\widehat{AO_1B} = 2\\widehat{BO_1O_2} = 52,77^\\circ$.\nSuy ra diện tích hình quạt tròn $O_1AB$ là $S_{O_1AB} = \\pi . 20^2 . \\frac{52,77}{360} \\approx 184,2\\text{ (m}^2\\text{)}$.\n$S_{\\triangle O_1AB} = \\frac{1}{2}O_1A . O_1B . \\sin \\widehat{AO_1B} \\approx 159,2\\text{ (m}^2\\text{)}$.\nGọi $S_1$ là diện tích hình giới hạn bởi dây $AB$ và cung $\\widehat{AmB}$ trong đường tròn $(O_1)$.\n$\\Rightarrow S_1 = S_{O_1AB} - S_{\\triangle O_1AB} = 25\\text{ (m}^2\\text{)}$.\nChứng minh tương tự ta được diện tích hình giới hạn bởi dây $AB$ và cung $\\widehat{AmB}$ trong đường tròn $(O_2)$ là $S_2 \\approx 35\\text{ (m}^2\\text{)}$.\nSuy ra diện tích phần giao nhau là $S = S_1 + S_2 = 60\\text{ (m}^2\\text{)}$.\n$\\Rightarrow$ Chi phí làm sân khấu phần giao nhau $60 \\cdot 300\\,000 = 18\\,000\\,000$.\nTổng diện tích của hai hình tròn là $S' = \\pi 20^2 + \\pi 15^2 \\approx 1963\\text{ (m}^2\\text{)}$.\nDiện tích phần không giao nhau là $S' - S = 1903\\text{ (m}^2\\text{)}$.\n$\\Rightarrow$ Chi phí làm sân khấu phần không giao nhau $1903 \\cdot 100\\,000 = 190\\,300\\,000$.\nSố tiền làm mặt sân là $18\\,000\\,000 + 190\\,300\\,000 = 208\\,300\\,000 \\approx 208$ triệu.",
           "subject": "Toán học",
           "topic": "Toán thực tế",
           "imageUrl": null
@@ -932,7 +932,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "3",
-          "explanation": "![khối lăng trụ đứng](Images/fig_cau_0034_expl_0_86cd03.png)\n\nGọi $H$ là trung điểm của $B'C'$, khi đó góc giữa $(AB'C')$ và đáy là góc $\\widehat{AHA'} = 60^\\circ$.\nTa có $S_{\\Delta ABC} = \\frac{1}{2} AC.AB.\\sin 120^\\circ = \\sqrt{3}$.\n$B'C' = BC = \\sqrt{AB^2 + AC^2 - 2AB.AC.\\cos 120^\\circ} = \\sqrt{2^2 + 2^2 - 2.2.2.\\frac{-1}{2}} = 2\\sqrt{3}$\n$\\Rightarrow A'H = \\frac{2S_{\\Delta ABC}}{B'C'} = 1 \\Rightarrow AA' = A'H.\\tan 60^\\circ = \\sqrt{3}$.\nVậy $V = S_{\\Delta ACB}.AA' = 3$.",
+          "explanation": "![khối lăng trụ đứng](/Images/fig_cau_0034_expl_0_86cd03.png)\n\nGọi $H$ là trung điểm của $B'C'$, khi đó góc giữa $(AB'C')$ và đáy là góc $\\widehat{AHA'} = 60^\\circ$.\nTa có $S_{\\Delta ABC} = \\frac{1}{2} AC.AB.\\sin 120^\\circ = \\sqrt{3}$.\n$B'C' = BC = \\sqrt{AB^2 + AC^2 - 2AB.AC.\\cos 120^\\circ} = \\sqrt{2^2 + 2^2 - 2.2.2.\\frac{-1}{2}} = 2\\sqrt{3}$\n$\\Rightarrow A'H = \\frac{2S_{\\Delta ABC}}{B'C'} = 1 \\Rightarrow AA' = A'H.\\tan 60^\\circ = \\sqrt{3}$.\nVậy $V = S_{\\Delta ACB}.AA' = 3$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
           "imageUrl": null
@@ -968,7 +968,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "7",
-          "explanation": "![đồ thị Oxyz](Images/fig_cau_0037_expl_0_47f20a.png)\n\nChọn hệ trục $Oxyz$ (đơn vị trên mỗi trục là $dm$) như hình vẽ. Mỗi quả bóng xem là mặt cầu tâm $I(a; b; c)$.\nVì mỗi quả bóng đều tiếp xúc với hai bức tường và nền của nhà nên chúng tiếp xúc với ba mặt phẳng tọa độ\n$\\Leftrightarrow d(I,(xOy)) = d(I,(yOz)) = d(I,(zOx)) = R \\Leftrightarrow a = b = c > 0 \\Rightarrow I(a; a; a)$.\nGọi $M(x; y; z)$ là điểm nằm trên quả bóng có khoảng cách đến hai bức tường và nền nhà mà nó tiếp xúc bằng $1; 2; 4 \\Rightarrow M(1; 2; 4)$.\n$M$ nằm trên bề mặt quả bóng khi $IM = d(I,(xOy)) = a$\n$\\Leftrightarrow (a - 1)^2 + (a - 2)^2 + (a - 4)^2 = a^2 \\Leftrightarrow 2a^2 - 14a + 21 = 0 \\quad (*)$.\nVì $(*)$ có $\\Delta' = 7 > 0$ nên nó có hai nghiệm phân biệt $a_1, a_2$ và $a_1 + a_2 = 7$.\nKhi đó tổng bán kính của hai quả bóng là $7\\,(dm)$.",
+          "explanation": "![đồ thị Oxyz](/Images/fig_cau_0037_expl_0_47f20a.png)\n\nChọn hệ trục $Oxyz$ (đơn vị trên mỗi trục là $dm$) như hình vẽ. Mỗi quả bóng xem là mặt cầu tâm $I(a; b; c)$.\nVì mỗi quả bóng đều tiếp xúc với hai bức tường và nền của nhà nên chúng tiếp xúc với ba mặt phẳng tọa độ\n$\\Leftrightarrow d(I,(xOy)) = d(I,(yOz)) = d(I,(zOx)) = R \\Leftrightarrow a = b = c > 0 \\Rightarrow I(a; a; a)$.\nGọi $M(x; y; z)$ là điểm nằm trên quả bóng có khoảng cách đến hai bức tường và nền nhà mà nó tiếp xúc bằng $1; 2; 4 \\Rightarrow M(1; 2; 4)$.\n$M$ nằm trên bề mặt quả bóng khi $IM = d(I,(xOy)) = a$\n$\\Leftrightarrow (a - 1)^2 + (a - 2)^2 + (a - 4)^2 = a^2 \\Leftrightarrow 2a^2 - 14a + 21 = 0 \\quad (*)$.\nVì $(*)$ có $\\Delta' = 7 > 0$ nên nó có hai nghiệm phân biệt $a_1, a_2$ và $a_1 + a_2 = 7$.\nKhi đó tổng bán kính của hai quả bóng là $7\\,(dm)$.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
           "imageUrl": null
@@ -1004,7 +1004,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "2",
-          "explanation": "Miền biểu diễn $x^2 + (y - 2)^2 \\le 9$ là hình tròn $(C)$ có tâm $I(0, 2)$ và bán kính $R = 3$\n$\\log_{x^2+y^2+1} (2mx + 2y + m - 2) \\ge 1 \\Leftrightarrow 2mx + 2y + m - 2 \\ge x^2 + y^2 + 1$\n$\\Leftrightarrow (x - m)^2 + (y - 1)^2 \\le m^2 + m - 2$.\nMiền biểu diễn $(x - m)^2 + (y - 1)^2 \\le m^2 + m - 2$ là hình tròn $(C')$ có tâm $I'(m, 1)$ và bán kính $R' = \\sqrt{m^2 + m - 2}$\nĐể tồn tại bộ số thực $(x, y)$ thỏa mãn bài toán thì:\n$\\left[ \\begin{array}{l} m^2 + m - 2 < 0 \\\\ II' > R + R' \\end{array} \\right. \\Leftrightarrow \\left",
+          "explanation": "Miền biểu diễn $x^2 + (y - 2)^2 \\le 9$ là hình tròn $(C)$ có tâm $I(0, 2)$ và bán kính $R = 3$\n$\\log_{x^2+y^2+1} (2mx + 2y + m - 2) \\ge 1 \\Leftrightarrow 2mx + 2y + m - 2 \\ge x^2 + y^2 + 1$\n$\\Leftrightarrow (x - m)^2 + (y - 1)^2 \\le m^2 + m - 2$.\nMiền biểu diễn $(x - m)^2 + (y - 1)^2 \\le m^2 + m - 2$ là hình tròn $(C')$ có tâm $I'(m, 1)$ và bán kính $R' = \\sqrt{m^2 + m - 2}$\nĐể tồn tại bộ số thực $(x, y)$ thỏa mãn bài toán thì:\n$\\left[ \\begin{array}{l} m^2 + m - 2 < 0 \\\\ II' > R + R' \\end{array} \\right. \\Leftrightarrow \\left$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
           "imageUrl": null
@@ -1048,7 +1048,7 @@
         {
           "id": "dinh-luong-05-q44",
           "questionNumber": 43,
-          "text": "Cho tứ diện đều $ABCD$ có độ dài các cạnh bằng $4$. Gọi $M, N$ lần lượt là trung điểm các cạnh $AC, BC$; $P$ là trọng tâm tam giác $BCD$. Mặt phẳng $(MNP)$ cắt tứ diện theo một tam giác có diện tích bằng $\\sqrt{a}$. Giá trị của $a$ bằng bao nhiêu?\n\n![khối chóp tam giác và hình chiếu tam giác MND](Images/fig_cau_0044_stem_0_26ddad.png)",
+          "text": "Cho tứ diện đều $ABCD$ có độ dài các cạnh bằng $4$. Gọi $M, N$ lần lượt là trung điểm các cạnh $AC, BC$; $P$ là trọng tâm tam giác $BCD$. Mặt phẳng $(MNP)$ cắt tứ diện theo một tam giác có diện tích bằng $\\sqrt{a}$. Giá trị của $a$ bằng bao nhiêu?\n\n![khối chóp tam giác và hình chiếu tam giác MND](/Images/fig_cau_0044_stem_0_26ddad.png)",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "11",
@@ -1060,7 +1060,7 @@
         {
           "id": "dinh-luong-05-q45",
           "questionNumber": 44,
-          "text": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Góc giữa $(BA'C)$ và $(DA'C)$ bằng bao nhiêu độ?\n\n![hình lăng trụ đứng tam giác](Images/fig_cau_0045_stem_0_c841fa.png)",
+          "text": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Góc giữa $(BA'C)$ và $(DA'C)$ bằng bao nhiêu độ?\n\n![hình lăng trụ đứng tam giác](/Images/fig_cau_0045_stem_0_c841fa.png)",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "60",
@@ -1072,11 +1072,11 @@
         {
           "id": "dinh-luong-05-q46",
           "questionNumber": 45,
-          "text": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và có bảng biến thiên của đạo hàm như hình vẽ.\\nĐặt $g(x) = f\\left(\\frac{x^2+1}{x}\\right)$. Số điểm cực trị của hàm số $y = g(x)$ là bao nhiêu?\n\n![bảng biến thiên](Images/fig_cau_0046_stem_0_71f17d.png)",
+          "text": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và có bảng biến thiên của đạo hàm như hình vẽ.\\nĐặt $g(x) = f\\left(\\frac{x^2+1}{x}\\right)$. Số điểm cực trị của hàm số $y = g(x)$ là bao nhiêu?\n\n![bảng biến thiên](/Images/fig_cau_0046_stem_0_71f17d.png)",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "6",
-          "explanation": "Đặt $g'(x) = \\left(\\frac{x^2-1}{x^2}\\right) f'\\left(\\frac{x^2+1}{x}\\right)\\n\\n$$g'(x) = 0 \\Leftrightarrow \\begin{cases} \\left(\\frac{x^2-1}{x^2}\\right) = 0 \\\\ f'\\left(\\frac{x^2+1}{x}\\right) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\pm 1 \\\\ \\frac{x^2+1}{x} = a \\quad (a < -2) \\\\ \\frac{x^2+1}{x} = b \\quad (-2 < b < 2) \\\\ \\frac{x^2+1}{x} = c \\quad (c > 2) \\end{cases}$$\\n\\nXét hàm số $h(x) = \\frac{x^2+1}{x}$, $h'(x) = \\frac{x^2-1}{x^2}, h'(x) = 0 \\Leftrightarrow x = \\pm 1$\\nBảng biến thiên của hàm số $h(x) = \\frac{x^2+1}{x}$:\\n(Hình bảng biến thiên)\\n\\nDựa vào bảng biến thiên trên ta thấy phương trình $h(x) = a, h(x) = c$, mỗi phương trình có hai nghiệm phân biệt khác $\\pm 1$, mà $a \\neq c \\Rightarrow f'\\left(\\frac{x^2+1}{x}\\right) = 0$ có 4 nghiệm đơn phân biệt $x_1, x_2, x_3, x_4$ khác $\\pm 1$ và phương trình $h(x) = b$ vô nghiệm.\\nDo đó phương trình $g'(x) = 0$ có 6 nghiệm đơn phân biệt lần lượt theo thứ tự từ nhỏ đến lớn là $x_1, -1, x_2, x_3, 1, x_4$.\\nVậy hàm số $y = g(x) = f\\left(\\frac{x^2+1}{x}\\right)$ có 6 cực trị.",
+          "explanation": "Đặt $g'(x) = \\left(\\frac{x^2-1}{x^2}\\right) f'\\left(\\frac{x^2+1}{x}\\right)\\n\\n$$g'(x) = 0 \\Leftrightarrow \\begin{cases} \\left(\\frac{x^2-1}{x^2}\\right) = 0 \\\\ f'\\left(\\frac{x^2+1}{x}\\right) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\pm 1 \\\\ \\frac{x^2+1}{x} = a \\quad (a < -2) \\\\ \\frac{x^2+1}{x} = b \\quad (-2 < b < 2) \\\\ \\frac{x^2+1}{x} = c \\quad (c > 2) \\end{cases}$$\\n\\nXét hàm số $h(x) = \\frac{x^2+1}{x}$, $h'(x) = \\frac{x^2-1}{x^2}, h'(x) = 0 \\Leftrightarrow x = \\pm 1$\\nBảng biến thiên của hàm số $h(x) = \\frac{x^2+1}{x}$:\\n(Hình bảng biến thiên)\\n\\nDựa vào bảng biến thiên trên ta thấy phương trình $h(x) = a, h(x) = c$, mỗi phương trình có hai nghiệm phân biệt khác $\\pm 1$, mà $a \\neq c \\Rightarrow f'\\left(\\frac{x^2+1}{x}\\right) = 0$ có 4 nghiệm đơn phân biệt $x_1, x_2, x_3, x_4$ khác $\\pm 1$ và phương trình $h(x) = b$ vô nghiệm.\\nDo đó phương trình $g'(x) = 0$ có 6 nghiệm đơn phân biệt lần lượt theo thứ tự từ nhỏ đến lớn là $x_1, -1, x_2, x_3, 1, x_4$.\\nVậy hàm số $y = g(x) = f\\left(\\frac{x^2+1}{x}\\right)$ có 6 cực trị$.",
           "subject": "Toán học",
           "topic": "Hàm số",
           "imageUrl": "/Images/fig_cau_0046_stem_0_71f17d.png"
@@ -1084,7 +1084,7 @@
         {
           "id": "dinh-luong-05-q47",
           "questionNumber": 46,
-          "text": "Cho hàm số $y = f(x) = \\frac{ax^2 + bx + 3}{x + c}$ với $a \\neq 0$, có đồ thị là đường cong như hình vẽ bên dưới\\nGiá trị $S = a + b + c$ là bao nhiêu?\n\n![đồ thị hàm số](Images/fig_cau_0047_stem_0_6f8862.png)",
+          "text": "Cho hàm số $y = f(x) = \\frac{ax^2 + bx + 3}{x + c}$ với $a \\neq 0$, có đồ thị là đường cong như hình vẽ bên dưới\\nGiá trị $S = a + b + c$ là bao nhiêu?\n\n![đồ thị hàm số](/Images/fig_cau_0047_stem_0_6f8862.png)",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "7",

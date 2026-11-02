@@ -424,7 +424,7 @@
           "type": "short_answer",
           "options": [],
           "correctAnswerId": "7",
-          "explanation": "![đồ thị Oxyz](Images/fig_cau_0037_expl_0_47f20a.png)\n\nChọn hệ trục $Oxyz$ (đơn vị trên mỗi trục là $dm$) như hình vẽ. Mỗi quả bóng xem là mặt cầu tâm $I(a; b; c)$.\nVì mỗi quả bóng đều tiếp xúc với hai bức tường và nền của nhà nên chúng tiếp xúc với ba mặt phẳng tọa độ\n$\\Leftrightarrow d(I,(xOy)) = d(I,(yOz)) = d(I,(zOx)) = R \\Leftrightarrow a = b = c > 0 \\Rightarrow I(a; a; a)$.\nGọi $M(x; y; z)$ là điểm nằm trên quả bóng có khoảng cách đến hai bức tường và nền nhà mà nó tiếp xúc bằng $1; 2; 4 \\Rightarrow M(1; 2; 4)$.\n$M$ nằm trên bề mặt quả bóng khi $IM = d(I,(xOy)) = a$\n$\\Leftrightarrow (a - 1)^2 + (a - 2)^2 + (a - 4)^2 = a^2 \\Leftrightarrow 2a^2 - 14a + 21 = 0 \\quad (*)$.\nVì $(*)$ có $\\Delta' = 7 > 0$ nên nó có hai nghiệm phân biệt $a_1, a_2$ và $a_1 + a_2 = 7$.\nKhi đó tổng bán kính của hai quả bóng là $7\\,(dm)$.",
+          "explanation": "![đồ thị Oxyz](/Images/fig_cau_0037_expl_0_47f20a.png)\n\nChọn hệ trục $Oxyz$ (đơn vị trên mỗi trục là $dm$) như hình vẽ. Mỗi quả bóng xem là mặt cầu tâm $I(a; b; c)$.\nVì mỗi quả bóng đều tiếp xúc với hai bức tường và nền của nhà nên chúng tiếp xúc với ba mặt phẳng tọa độ\n$\\Leftrightarrow d(I,(xOy)) = d(I,(yOz)) = d(I,(zOx)) = R \\Leftrightarrow a = b = c > 0 \\Rightarrow I(a; a; a)$.\nGọi $M(x; y; z)$ là điểm nằm trên quả bóng có khoảng cách đến hai bức tường và nền nhà mà nó tiếp xúc bằng $1; 2; 4 \\Rightarrow M(1; 2; 4)$.\n$M$ nằm trên bề mặt quả bóng khi $IM = d(I,(xOy)) = a$\n$\\Leftrightarrow (a - 1)^2 + (a - 2)^2 + (a - 4)^2 = a^2 \\Leftrightarrow 2a^2 - 14a + 21 = 0 \\quad (*)$.\nVì $(*)$ có $\\Delta' = 7 > 0$ nên nó có hai nghiệm phân biệt $a_1, a_2$ và $a_1 + a_2 = 7$.\nKhi đó tổng bán kính của hai quả bóng là $7\\,(dm)$.",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -446,7 +446,7 @@
           "type": "short_answer",
           "options": [],
           "correctAnswerId": "15",
-          "explanation": "Giải thích\nXét phép thử $T$: “Xếp $n$ học sinh vào $n$ ghế được đánh số từ 1 đến $n$, $n \\in \\mathbb{N}, n \\ge 3$.\nTa có $n(\\Omega) = n!$.\nBiến cố $D$: “Số ghi trên ghế của An bằng trung bình cộng số ghi trên ghế của Bình và Cường”.\nGọi $x; y; z$ lần lượt là số ghi trên ghế của ba học sinh An, Bình, Cường.\nVì $y + z = 2x$, do đó $y$ và $z$ cùng tính chẵn - lẻ.\nTrường hợp 1: $n = 2k; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_k^2 = 2.A_k^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 3)!$ cách.\nSuy ra $n(D) = 2.A_k^2.1.(2k - 3)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{2.A_k^2.1.(2k - 3)!}{(2k)!} = \\frac{7}{195} \\Rightarrow \\frac{2.k(k-1)}{2k(2k-1)(2k-2)} = \\frac{7}{195} \\Rightarrow k = \\frac{209}{28} (L)$.\nTrường hợp 2: $n = 2k + 1; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k + 1$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_{k+1}^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 2)!$ cách.\nSuy ra $n(D) = (A_k^2 + A_{k+1}^2).1.(2k - 2)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{(A_k^2 + A_{k+1}^2)(2k-2)!}{(2k+1)!} = \\frac{7}{195} \\Rightarrow \\frac{k(k-1) + (k+1)k}{(2k+1).2k.(2k-1)} = \\frac{7}{195} \\Rightarrow \\left",
+          "explanation": "Giải thích\nXét phép thử $T$: “Xếp $n$ học sinh vào $n$ ghế được đánh số từ 1 đến $n$, $n \\in \\mathbb{N}, n \\ge 3$.\nTa có $n(\\Omega) = n!$.\nBiến cố $D$: “Số ghi trên ghế của An bằng trung bình cộng số ghi trên ghế của Bình và Cường”.\nGọi $x; y; z$ lần lượt là số ghi trên ghế của ba học sinh An, Bình, Cường.\nVì $y + z = 2x$, do đó $y$ và $z$ cùng tính chẵn - lẻ.\nTrường hợp 1: $n = 2k; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_k^2 = 2.A_k^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 3)!$ cách.\nSuy ra $n(D) = 2.A_k^2.1.(2k - 3)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{2.A_k^2.1.(2k - 3)!}{(2k)!} = \\frac{7}{195} \\Rightarrow \\frac{2.k(k-1)}{2k(2k-1)(2k-2)} = \\frac{7}{195} \\Rightarrow k = \\frac{209}{28} (L)$.\nTrường hợp 2: $n = 2k + 1; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k + 1$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_{k+1}^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 2)!$ cách.\nSuy ra $n(D) = (A_k^2 + A_{k+1}^2).1.(2k - 2)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{(A_k^2 + A_{k+1}^2)(2k-2)!}{(2k+1)!} = \\frac{7}{195} \\Rightarrow \\frac{k(k-1) + (k+1)k}{(2k+1).2k.(2k-1)} = \\frac{7}{195} \\Rightarrow \\left$",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -475,7 +475,7 @@
         {
           "id": "dinh-luong-11-q33",
           "questionNumber": 25,
-          "text": "Một bàn cờ vua gồm $8 \\times 8$ ô vuông đơn vị, mỗi ô vuông đơn vị có cạnh bằng $1$ đơn vị. Từ các ô vuông đơn vị trên bàn cờ, ta có thể tạo thành một hình vuông hoặc hình chữ nhật mới. Chọn ngẫu nhiên một hình chữ nhật trên bàn cờ. Xác suất để hình được chọn là một hình vuông có cạnh lớn hơn $4$ đơn vị là $\\frac{a}{b}$ với $\\frac{a}{b}$ là phân số tối giản và $a, b \\in \\mathbb{Z}$. Khi đó $T = 3a + b$ bằng bao nhiêu?\n\n![bàn cờ vua 8x8](Images/fig_cau_0033_stem_0_82fbc8.png)",
+          "text": "Một bàn cờ vua gồm $8 \\times 8$ ô vuông đơn vị, mỗi ô vuông đơn vị có cạnh bằng $1$ đơn vị. Từ các ô vuông đơn vị trên bàn cờ, ta có thể tạo thành một hình vuông hoặc hình chữ nhật mới. Chọn ngẫu nhiên một hình chữ nhật trên bàn cờ. Xác suất để hình được chọn là một hình vuông có cạnh lớn hơn $4$ đơn vị là $\\frac{a}{b}$ với $\\frac{a}{b}$ là phân số tối giản và $a, b \\in \\mathbb{Z}$. Khi đó $T = 3a + b$ bằng bao nhiêu?\n\n![bàn cờ vua 8x8](/Images/fig_cau_0033_stem_0_82fbc8.png)",
           "type": "short_answer",
           "options": [],
           "correctAnswerId": "231",
@@ -501,7 +501,7 @@
           "type": "short_answer",
           "options": [],
           "correctAnswerId": "9",
-          "explanation": "**Ta có:** $4 + 2x - x^2 = x^2 \\Leftrightarrow -2x^2 + 2x + 4 = 0\\Leftarrow\\left[ \\begin{align}\n& x=-1 \\\n& x=2 \\\n\\end{align} \\right.$.\nDiện tích hình phẳng giới hạn bởi các đường $y = 4 + 2x - x^2$, $y = x^2$, $x = -1$, $x = 2$ là\n$S = \\int\\limits_{-1}^{2}{|4 + 2x - x^2 - x^2|\\mathrm{d}x = \\int\\limits_{-1}^{2}(4 + 2x - 2x^2)\\mathrm{d}x= \\left. \\left(4x + x^2 - \\frac{2x^3}{3}\\right) \\right|_{-1}^{2} = 9}$ (đvdt).",
+          "explanation": "**Ta có:** $4 + 2x - x^2 = x^2 \\Leftrightarrow -2x^2 + 2x + 4 = 0\\Leftarrow\\left[ \\begin{align}$\n& x=-1 \\\n& x=2 \\\n\\end{align} \\right.$.\nDiện tích hình phẳng giới hạn bởi các đường $y = 4 + 2x - x^2$, $y = x^2$, $x = -1$, $x = 2$ là\n$S = \\int\\limits_{-1}^{2}{|4 + 2x - x^2 - x^2|\\mathrm{d}x = \\int\\limits_{-1}^{2}(4 + 2x - 2x^2)\\mathrm{d}x= \\left. \\left(4x + x^2 - \\frac{2x^3}{3}\\right) \\right|_{-1}^{2} = 9}$ (đvdt).",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -512,7 +512,7 @@
           "type": "short_answer",
           "options": [],
           "correctAnswerId": "1,68",
-          "explanation": "![hình chóp S.ABCD](Images/fig_cau_0034_expl_0_c25c8e.png)\n\nTa có $d(C, (SBD)) = d(A, (SBD))$.\nKẻ $AH \\perp BD, AK \\perp SH \\Rightarrow d(A, (SBD)) = AK$.\nDo $S_{SAD} = 12 = \\frac{1}{2} . SA . AD \\Rightarrow SA = 2\\sqrt{3}$.\n\n**Ta có:** $BD = \\sqrt{AB^2 + AD^2} = 2\\sqrt{13} \\Rightarrow AH = \\frac{AB . AD}{BD} = \\frac{4\\sqrt{39}}{13}$.\n$\\Rightarrow AK = \\frac{SA . AH}{\\sqrt{SA^2 + AH^2}} = \\frac{2\\sqrt{3} . \\frac{4\\sqrt{39}}{13}}{\\sqrt{\\left(2\\sqrt{3}\\right)^2 + \\left(\\frac{4\\sqrt{39}}{13}\\right)^2}} = \\frac{4\\sqrt{51}}{17}$.\nVậy $d(C, (SBD)) = d(A, (SBD)) = \\frac{4\\sqrt{51}}{17} \\approx 1,68$.",
+          "explanation": "![hình chóp S.ABCD](/Images/fig_cau_0034_expl_0_c25c8e.png)\n\nTa có $d(C, (SBD)) = d(A, (SBD))$.\nKẻ $AH \\perp BD, AK \\perp SH \\Rightarrow d(A, (SBD)) = AK$.\nDo $S_{SAD} = 12 = \\frac{1}{2} . SA . AD \\Rightarrow SA = 2\\sqrt{3}$.\n\n**Ta có:** $BD = \\sqrt{AB^2 + AD^2} = 2\\sqrt{13} \\Rightarrow AH = \\frac{AB . AD}{BD} = \\frac{4\\sqrt{39}}{13}$.\n$\\Rightarrow AK = \\frac{SA . AH}{\\sqrt{SA^2 + AH^2}} = \\frac{2\\sqrt{3} . \\frac{4\\sqrt{39}}{13}}{\\sqrt{\\left(2\\sqrt{3}\\right)^2 + \\left(\\frac{4\\sqrt{39}}{13}\\right)^2}} = \\frac{4\\sqrt{51}}{17}$.\nVậy $d(C, (SBD)) = d(A, (SBD)) = \\frac{4\\sqrt{51}}{17} \\approx 1,68$.",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -540,7 +540,7 @@
             }
           ],
           "correctAnswerId": "opt-2-d",
-          "explanation": "Giá trị đại diện của nhóm $",
+          "explanation": "Giá trị đại diện của nhóm",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -820,7 +820,7 @@
             }
           ],
           "correctAnswerId": "opt-5-c",
-          "explanation": "Với $m = 0$\n\n**ta có:** $y = -3x^2 + 5x \\Rightarrow y' = -6x + 5 < 0, \\forall x \\in (2; +\\infty)$.\nVới $m \\neq 0$ ta có $y' = 3mx^2 - 6x + 5 - m$.\nHàm số đã cho đồng biến trên $(2; +\\infty)$ khi và chỉ khi $y' \\ge 0, \\forall x \\in (2; +\\infty)$\n$\\Leftrightarrow 3mx^2 - 6x + 5 - m \\ge 0, \\forall x > 2 \\Leftrightarrow m \\ge \\frac{6x-5}{3x^2-1}, \\forall x > 2$\n$\\Leftrightarrow m \\ge \\max_{(2;+\\infty)} \\frac{6x-5}{3x^2-1}$.\nXét hàm số $f(x) = \\frac{6x-5}{3x^2-1}$ trên khoảng $(2; +\\infty)$.\n\n**Ta có:** $f'(x) = -\\frac{6(3x^2 - 5x + 1)}{(3x^2-1)^2} < 0; \\forall x \\in (2; +\\infty)$\n$\\Rightarrow$ Hàm số luôn nghịch biến trên $(2; +\\infty)$.\n$\\Rightarrow m \\ge \\max_{(2;+\\infty)} f(x) \\Leftrightarrow m \\ge f(2) = \\frac{7}{11}$.\nVậy $m \\in \\left",
+          "explanation": "Với $m = 0$\n\n**ta có:** $y = -3x^2 + 5x \\Rightarrow y' = -6x + 5 < 0, \\forall x \\in (2; +\\infty)$.\nVới $m \\neq 0$ ta có $y' = 3mx^2 - 6x + 5 - m$.\nHàm số đã cho đồng biến trên $(2; +\\infty)$ khi và chỉ khi $y' \\ge 0, \\forall x \\in (2; +\\infty)$\n$\\Leftrightarrow 3mx^2 - 6x + 5 - m \\ge 0, \\forall x > 2 \\Leftrightarrow m \\ge \\frac{6x-5}{3x^2-1}, \\forall x > 2$\n$\\Leftrightarrow m \\ge \\max_{(2;+\\infty)} \\frac{6x-5}{3x^2-1}$.\nXét hàm số $f(x) = \\frac{6x-5}{3x^2-1}$ trên khoảng $(2; +\\infty)$.\n\n**Ta có:** $f'(x) = -\\frac{6(3x^2 - 5x + 1)}{(3x^2-1)^2} < 0; \\forall x \\in (2; +\\infty)$\n$\\Rightarrow$ Hàm số luôn nghịch biến trên $(2; +\\infty)$.\n$\\Rightarrow m \\ge \\max_{(2;+\\infty)} f(x) \\Leftrightarrow m \\ge f(2) = \\frac{7}{11}$.\nVậy $m \\in \\left$",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -904,7 +904,7 @@
             }
           ],
           "correctAnswerId": "opt-23-c",
-          "explanation": "![đồ thị miền nghiệm](Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
+          "explanation": "![đồ thị miền nghiệm](/Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
           "imageUrl": null,
           "subject": "Toán học"
         },

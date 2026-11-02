@@ -7,7 +7,7 @@ import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { Question } from "@/types/exam";
-import { preprocessLatex } from "@/lib/latexHelper";
+import { preprocessLatex, isImageEmbeddedInText } from "@/lib/latexHelper";
 import { Flag, Check, HelpCircle, Copy } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { SolutionRenderer } from "./SolutionRenderer";
@@ -255,7 +255,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       </div>
 
       {/* Question Standalone Image (if not embedded in markdown) */}
-      {question.imageUrl && !effectiveText.includes(question.imageUrl) && (
+      {question.imageUrl && !isImageEmbeddedInText(effectiveText, question.imageUrl) && (
         <div className="mb-3.5 max-w-md">
           <button
             type="button"

@@ -220,7 +220,7 @@
         {
           "id": "dinh-luong-02-q8",
           "questionNumber": 8,
-          "text": "Biết hàm số $y = \\frac{x + a}{x + 1}$ ($a$ là số thực cho trước, $a \\neq 1$) có đồ thị như trong hình bên. Mệnh đề nào dưới đây đúng?\n\n![đồ thị hàm số](Images/fig_cau_0008_stem_0_431f8e.png)",
+          "text": "Biết hàm số $y = \\frac{x + a}{x + 1}$ ($a$ là số thực cho trước, $a \\neq 1$) có đồ thị như trong hình bên. Mệnh đề nào dưới đây đúng?\n\n![đồ thị hàm số](/Images/fig_cau_0008_stem_0_431f8e.png)",
           "options": [
             {
               "id": "opt-8-a",
@@ -253,15 +253,15 @@
           "options": [
             {
               "id": "opt-9-a",
-              "text": "$29,4\\text{ m}/\\text{s}."
+              "text": "$29,4\\text{ m}/\\text{s}.$"
             },
             {
               "id": "opt-9-b",
-              "text": "$44,1\\text{ m}/\\text{s}."
+              "text": "$44,1\\text{ m}/\\text{s}.$"
             },
             {
               "id": "opt-9-c",
-              "text": "$14,7\\text{ m}/\\text{s}."
+              "text": "$14,7\\text{ m}/\\text{s}.$"
             },
             {
               "id": "opt-9-d",
@@ -282,19 +282,19 @@
           "options": [
             {
               "id": "opt-10-a",
-              "text": "$13,43\\text{ m}."
+              "text": "$13,43\\text{ m}.$"
             },
             {
               "id": "opt-10-b",
-              "text": "$17,62\\text{ m}."
+              "text": "$17,62\\text{ m}.$"
             },
             {
               "id": "opt-10-c",
-              "text": "$15,34\\text{ m}."
+              "text": "$15,34\\text{ m}.$"
             },
             {
               "id": "opt-10-d",
-              "text": "$7,41\\text{ m}."
+              "text": "$7,41\\text{ m}.$"
             }
           ],
           "type": "multiple-choice",
@@ -618,7 +618,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-21-a",
-          "explanation": "Cách 1. Đặt $3^x = t, t > 0$.\nXét phương trình: $t^2 - 2(x + 5)t + 9(2x + 1) = 0 \\quad (1)$.\nTa có $\\Delta' = (x + 5)^2 - 9(2x + 1) = x^2 - 8x + 16 = (x - 4)^2$ nên phương trình $(1)$ luôn có nghiệm.\nNếu $x = 4 \\Rightarrow \\Delta' = 0$ thì phương trình $(1)$ có nghiệm kép $t = x + 5$.\nDo đó bất phương trình đã cho trở thành $3^x \\ge x + 5$ (luôn đúng khi $x = 4$).\nNếu $x \\neq 4 \\Rightarrow \\Delta' > 0$ thì phương trình $(1)$ có hai nghiệm phân biệt $\\begin{cases} t = 2x + 1 \\\\ t = 9 \\end{cases}$.\nXét các phương trình $3^x = 9 \\Leftrightarrow x = 2$\n- **(1)** và $3^x = 2x + 1 \\Leftrightarrow 3^x - 2x - 1 = 0 \\quad (2)$.\n\nĐặt $f(x) = 3^x - 2x - 1$; ta có $f'(x) = 3^x \\ln 3 - 2$ là hàm số đồng biến trên $\\mathbb{R}$.\nLại có $f(0) = f(1) = 0$ và $f'(0) < 0, f'(1) > 0$ nên $f'(x)$ đổi dấu một lần duy nhất trong khoảng $[0; 1]$.\nVậy phương trình $(2)$ có đúng hai nghiệm $x = 0, x = 1$.\nLập bảng xét dấu cho $(1)$ và $(2)$ ta được tập nghiệm của bất phương trình là $S = [0; 1] \\cup [2; +\\infty)$.\nCách 2. Nhập $9^X - 2(X + 5).3^X + 9(2X + 1)$\n$\\xrightarrow{CALC} X = 1$ ta được kết quả bằng $0$ nên loại phương án $(-\\infty; 0] \\cup [2; +\\infty)$.\n$\\xrightarrow{CALC} X = -1$ ta được kết quả bằng $-\\frac{104}{9} < 0$ nên loại phương án $(-\\infty; 1] \\cup [2; +\\infty)$.\n$\\xrightarrow{CALC} X = 3$ ta được kết quả bằng $360 > 0$ nên chọn phương án $[0; 1] \\cup",
+          "explanation": "Cách 1. Đặt $3^x = t, t > 0$.\nXét phương trình: $t^2 - 2(x + 5)t + 9(2x + 1) = 0 \\quad (1)$.\nTa có $\\Delta' = (x + 5)^2 - 9(2x + 1) = x^2 - 8x + 16 = (x - 4)^2$ nên phương trình $(1)$ luôn có nghiệm.\nNếu $x = 4 \\Rightarrow \\Delta' = 0$ thì phương trình $(1)$ có nghiệm kép $t = x + 5$.\nDo đó bất phương trình đã cho trở thành $3^x \\ge x + 5$ (luôn đúng khi $x = 4$).\nNếu $x \\neq 4 \\Rightarrow \\Delta' > 0$ thì phương trình $(1)$ có hai nghiệm phân biệt $\\begin{cases} t = 2x + 1 \\\\ t = 9 \\end{cases}$.\nXét các phương trình $3^x = 9 \\Leftrightarrow x = 2$\n- **(1)** và $3^x = 2x + 1 \\Leftrightarrow 3^x - 2x - 1 = 0 \\quad (2)$.\n\nĐặt $f(x) = 3^x - 2x - 1$; ta có $f'(x) = 3^x \\ln 3 - 2$ là hàm số đồng biến trên $\\mathbb{R}$.\nLại có $f(0) = f(1) = 0$ và $f'(0) < 0, f'(1) > 0$ nên $f'(x)$ đổi dấu một lần duy nhất trong khoảng $[0; 1]$.\nVậy phương trình $(2)$ có đúng hai nghiệm $x = 0, x = 1$.\nLập bảng xét dấu cho $(1)$ và $(2)$ ta được tập nghiệm của bất phương trình là $S = [0; 1] \\cup [2; +\\infty)$.\nCách 2. Nhập $9^X - 2(X + 5).3^X + 9(2X + 1)$\n$\\xrightarrow{CALC} X = 1$ ta được kết quả bằng $0$ nên loại phương án $(-\\infty; 0] \\cup [2; +\\infty)$.\n$\\xrightarrow{CALC} X = -1$ ta được kết quả bằng $-\\frac{104}{9} < 0$ nên loại phương án $(-\\infty; 1] \\cup [2; +\\infty)$.\n$\\xrightarrow{CALC} X = 3$ ta được kết quả bằng $360 > 0$ nên chọn phương án $[0; 1] \\cup$",
           "subject": "Toán học",
           "topic": "Mũ & Logarit",
           "imageUrl": null
@@ -647,7 +647,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-22-b",
-          "explanation": "Đếm số giá trị thuộc mỗi nhóm, ta có mẫu số liệu ghép nhóm như sau:\\nTần số lớn nhất là 10 nên nhóm chứa mốt là nhóm $",
+          "explanation": "Đếm số giá trị thuộc mỗi nhóm, ta có mẫu số liệu ghép nhóm như sau:\\nTần số lớn nhất là 10 nên nhóm chứa mốt là nhóm",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
           "imageUrl": null
@@ -676,7 +676,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-23-d",
-          "explanation": "Giá trị nhỏ nhất là 7 và giá trị lớn nhất là 53 . Khoảng biến thiên là $53 - 7 = 46$ . Để cho đối xứng, ta chọn đầu mút trái của nhóm đầu tiên là 1 và đầu mút phải của nhóm cuối cùng là 55 ta được các nhóm là $",
+          "explanation": "Giá trị nhỏ nhất là 7 và giá trị lớn nhất là 53 . Khoảng biến thiên là $53 - 7 = 46$ . Để cho đối xứng, ta chọn đầu mút trái của nhóm đầu tiên là 1 và đầu mút phải của nhóm cuối cùng là 55 ta được các nhóm là",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê",
           "imageUrl": null
@@ -775,19 +775,19 @@
           "options": [
             {
               "id": "opt-27-a",
-              "text": "$\\frac{5\\pi}{2}."
+              "text": "$\\frac{5\\pi}{2}.$"
             },
             {
               "id": "opt-27-b",
-              "text": "$2\\pi."
+              "text": "$2\\pi.$"
             },
             {
               "id": "opt-27-c",
-              "text": "$3\\pi."
+              "text": "$3\\pi.$"
             },
             {
               "id": "opt-27-d",
-              "text": "$5\\pi."
+              "text": "$5\\pi.$"
             }
           ],
           "type": "multiple-choice",
@@ -969,11 +969,11 @@
         {
           "id": "dinh-luong-02-q35",
           "questionNumber": 35,
-          "text": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-3; 6]$ và có đồ thị đường gấp khúc $ABCD$ như hình bên dưới.\nBiết $F(x)$ là nguyên hàm của $f(x)$ thoả mãn $F(4) = 6$. Giá trị của $F(-3) + 2F(1) - F(6)$ bằng bao nhiêu?\n\n![đồ thị hàm số](Images/fig_cau_0035_stem_0_4e3158.png)",
+          "text": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-3; 6]$ và có đồ thị đường gấp khúc $ABCD$ như hình bên dưới.\nBiết $F(x)$ là nguyên hàm của $f(x)$ thoả mãn $F(4) = 6$. Giá trị của $F(-3) + 2F(1) - F(6)$ bằng bao nhiêu?\n\n![đồ thị hàm số](/Images/fig_cau_0035_stem_0_4e3158.png)",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "10",
-          "explanation": "![đồ thị hàm số](Images/fig_cau_0035_expl_1_57bda2.png)\n\nTa có hình vẽ sau\n(Hình vẽ minh họa)\nDựa vào hình vẽ ta có\n$F(5) - F(4) = \\int_{4}^{5} f(x)dx = S_4 = \\frac{1.2}{2} = 1 \\Rightarrow F(5) = 7$.\n$F(6) - F(5) = \\int_{5}^{6} f(x)dx = S_5 = 1.2 = 2 \\Rightarrow F(6) = 9$.\n$F(4) - F(3) = \\int_{3}^{4} f(x)dx = -S_3 = -\\frac{1.2}{2} = -1 \\Rightarrow F(3) = 7$.\n$F(3) - F(1) = \\int_{1}^{3} f(x)dx = -S_2 = -\\frac{2.2}{2} = -2 \\Rightarrow F(1) = 9$.\n$F(1) - F(-3) = \\int_{-3}^{1} f(x)dx = S_1 = \\frac{4.4}{2} = 8 \\Rightarrow F(-3) = 1$.\nVậy $F(-3) + 2F(1) - F(6) = 10$.",
+          "explanation": "![đồ thị hàm số](/Images/fig_cau_0035_expl_1_57bda2.png)\n\nTa có hình vẽ sau\n(Hình vẽ minh họa)\nDựa vào hình vẽ ta có\n$F(5) - F(4) = \\int_{4}^{5} f(x)dx = S_4 = \\frac{1.2}{2} = 1 \\Rightarrow F(5) = 7$.\n$F(6) - F(5) = \\int_{5}^{6} f(x)dx = S_5 = 1.2 = 2 \\Rightarrow F(6) = 9$.\n$F(4) - F(3) = \\int_{3}^{4} f(x)dx = -S_3 = -\\frac{1.2}{2} = -1 \\Rightarrow F(3) = 7$.\n$F(3) - F(1) = \\int_{1}^{3} f(x)dx = -S_2 = -\\frac{2.2}{2} = -2 \\Rightarrow F(1) = 9$.\n$F(1) - F(-3) = \\int_{-3}^{1} f(x)dx = S_1 = \\frac{4.4}{2} = 8 \\Rightarrow F(-3) = 1$.\nVậy $F(-3) + 2F(1) - F(6) = 10$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
           "imageUrl": "/Images/fig_cau_0035_stem_0_4e3158.png"
@@ -1023,7 +1023,7 @@
         {
           "id": "dinh-luong-02-q39",
           "questionNumber": 39,
-          "text": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 5]$ và có đồ thị như hình vẽ gồm một phần parabol và một phần đường thẳng. Biết $F$ là nguyên hàm của $f$ thỏa mãn $F(-2) = 2$. Giá trị của $F(3) + F(5)$ bằng bao nhiêu?\n\n![đồ thị hàm số](Images/fig_cau_0039_stem_0_42211f.png)",
+          "text": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 5]$ và có đồ thị như hình vẽ gồm một phần parabol và một phần đường thẳng. Biết $F$ là nguyên hàm của $f$ thỏa mãn $F(-2) = 2$. Giá trị của $F(3) + F(5)$ bằng bao nhiêu?\n\n![đồ thị hàm số](/Images/fig_cau_0039_stem_0_42211f.png)",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "-3",
@@ -1095,7 +1095,7 @@
         {
           "id": "dinh-luong-02-q45",
           "questionNumber": 45,
-          "text": "Cho hàm số $y = f(x)$ có đồ thị như hình bên dưới.\\nCó tất cả bao nhiêu giá trị nguyên dương của tham số $m$ để phương trình $25^{f(x)} + 125m = m \\cdot 5^{f(x)} + 5^{f(x)+3}$ có đúng $5$ nghiệm thực phân biệt?\n\n![đồ thị hàm số](Images/fig_cau_0045_stem_0_8bdf27.png)",
+          "text": "Cho hàm số $y = f(x)$ có đồ thị như hình bên dưới.\\nCó tất cả bao nhiêu giá trị nguyên dương của tham số $m$ để phương trình $25^{f(x)} + 125m = m \\cdot 5^{f(x)} + 5^{f(x)+3}$ có đúng $5$ nghiệm thực phân biệt?\n\n![đồ thị hàm số](/Images/fig_cau_0045_stem_0_8bdf27.png)",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "124",
@@ -1111,7 +1111,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "15",
-          "explanation": "Giải thích\nXét phép thử $T$: “Xếp $n$ học sinh vào $n$ ghế được đánh số từ 1 đến $n$, $n \\in \\mathbb{N}, n \\ge 3$.\nTa có $n(\\Omega) = n!$.\nBiến cố $D$: “Số ghi trên ghế của An bằng trung bình cộng số ghi trên ghế của Bình và Cường”.\nGọi $x; y; z$ lần lượt là số ghi trên ghế của ba học sinh An, Bình, Cường.\nVì $y + z = 2x$, do đó $y$ và $z$ cùng tính chẵn - lẻ.\nTrường hợp 1: $n = 2k; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_k^2 = 2.A_k^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 3)!$ cách.\nSuy ra $n(D) = 2.A_k^2.1.(2k - 3)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{2.A_k^2.1.(2k - 3)!}{(2k)!} = \\frac{7}{195} \\Rightarrow \\frac{2.k(k-1)}{2k(2k-1)(2k-2)} = \\frac{7}{195} \\Rightarrow k = \\frac{209}{28} (L)$.\nTrường hợp 2: $n = 2k + 1; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k + 1$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_{k+1}^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 2)!$ cách.\nSuy ra $n(D) = (A_k^2 + A_{k+1}^2).1.(2k - 2)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{(A_k^2 + A_{k+1}^2)(2k-2)!}{(2k+1)!} = \\frac{7}{195} \\Rightarrow \\frac{k(k-1) + (k+1)k}{(2k+1).2k.(2k-1)} = \\frac{7}{195} \\Rightarrow \\left",
+          "explanation": "Giải thích\nXét phép thử $T$: “Xếp $n$ học sinh vào $n$ ghế được đánh số từ 1 đến $n$, $n \\in \\mathbb{N}, n \\ge 3$.\nTa có $n(\\Omega) = n!$.\nBiến cố $D$: “Số ghi trên ghế của An bằng trung bình cộng số ghi trên ghế của Bình và Cường”.\nGọi $x; y; z$ lần lượt là số ghi trên ghế của ba học sinh An, Bình, Cường.\nVì $y + z = 2x$, do đó $y$ và $z$ cùng tính chẵn - lẻ.\nTrường hợp 1: $n = 2k; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_k^2 = 2.A_k^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 3)!$ cách.\nSuy ra $n(D) = 2.A_k^2.1.(2k - 3)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{2.A_k^2.1.(2k - 3)!}{(2k)!} = \\frac{7}{195} \\Rightarrow \\frac{2.k(k-1)}{2k(2k-1)(2k-2)} = \\frac{7}{195} \\Rightarrow k = \\frac{209}{28} (L)$.\nTrường hợp 2: $n = 2k + 1; k \\in \\mathbb{N}^*$.\nKhi đó từ 1 đến $n$ gồm có $k$ số chẵn và $k + 1$ số lẻ.\nXếp hai học sinh Bình và Cường có $A_k^2 + A_{k+1}^2$ cách.\nXếp học sinh An có 1 cách.\nXếp các học sinh còn lại có $(2k - 2)!$ cách.\nSuy ra $n(D) = (A_k^2 + A_{k+1}^2).1.(2k - 2)!$.\nTheo đề $P(D) = \\frac{7}{195}$.\nSuy ra $\\frac{(A_k^2 + A_{k+1}^2)(2k-2)!}{(2k+1)!} = \\frac{7}{195} \\Rightarrow \\frac{k(k-1) + (k+1)k}{(2k+1).2k.(2k-1)} = \\frac{7}{195} \\Rightarrow \\left$",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy",
           "imageUrl": null
@@ -1131,7 +1131,7 @@
         {
           "id": "dinh-luong-02-q48",
           "questionNumber": 48,
-          "text": "Câu 48: Số giảng viên là tiến sĩ năm học 2016 – 2017 tăng lên bao nhiêu phần trăm so với năm học 2015 – 2016?\n\n![biểu đồ cột số lượng giảng viên phân theo trình độ](Images/fig_cau_0048_stem_0_403996.png)",
+          "text": "Câu 48: Số giảng viên là tiến sĩ năm học 2016 – 2017 tăng lên bao nhiêu phần trăm so với năm học 2015 – 2016?\n\n![biểu đồ cột số lượng giảng viên phân theo trình độ](/Images/fig_cau_0048_stem_0_403996.png)",
           "options": [
             {
               "id": "opt-48-a",
@@ -1152,7 +1152,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-48-c",
-          "explanation": "![biểu đồ cột số lượng giảng viên phân theo trình độ](Images/fig_cau_0048_expl_2_ef5f59.png)\n\n![biểu đồ cột số lượng giảng viên phân theo trình độ](Images/fig_cau_0048_expl_1_3c8257.png)\n\nSố giảng viên là tiến sĩ năm học 2016 – 2017 tăng lên $\\frac{11827 - 9731}{9731}.100\\% \\approx 21,54\\%$ so với năm học 2015 – 2016.",
+          "explanation": "![biểu đồ cột số lượng giảng viên phân theo trình độ](/Images/fig_cau_0048_expl_2_ef5f59.png)\n\n![biểu đồ cột số lượng giảng viên phân theo trình độ](/Images/fig_cau_0048_expl_1_3c8257.png)\n\nSố giảng viên là tiến sĩ năm học 2016 – 2017 tăng lên $\\frac{11827 - 9731}{9731}.100\\% \\approx 21,54\\%$ so với năm học 2015 – 2016.",
           "subject": "Toán học",
           "topic": "Toán thực tế",
           "imageUrl": "/Images/fig_cau_0048_stem_0_403996.png",

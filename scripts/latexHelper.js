@@ -1,3 +1,102 @@
+
+/**
+ * Tự động cân bằng và chữa lành các dấu $ bị thiếu cặp (Delimiter Parity Healing)
+ * Ngăn chặn triệt để hiện tượng Delimiter Parity Inversion khi một công thức bị thiếu dấu $ đóng
+ */
+function healUnclosedDelimiters(content) {
+  if (!content || typeof content !== "string") return content;
+
+  // Xử lý từng dòng nếu có xuống dòng
+  const lines = content.split("\n");
+  const healedLines = lines.map((line) => {
+    const trimmed = line.trim();
+    if (!trimmed) return line;
+
+    const matches = line.match(/(?<!\\)\$/g);
+    const count = matches ? matches.length : 0;
+    if (count % 2 === 0) return line;
+
+    // Case 1: Dấu $ đơn độc ở cuối dòng do OCR cắt cụt (e.g. "nhóm $")
+    if (/(?:\s|^)\$\s*$/.test(line)) {
+      return line.replace(/(?:\s|^)\$\s*$/, "");
+    }
+
+    // Case 2: Phương án hoặc dòng bắt đầu bằng $ nhưng thiếu $ đóng trước dấu chấm hoặc ở cuối
+    if (trimmed.startsWith("$") && count === 1) {
+      if (trimmed.endsWith(".")) {
+        return line.replace(/\.\s*$/, ".$");
+      }
+      return line + "$";
+    }
+
+    // Case 3: Dòng chứa lệnh TeX, kết thúc bằng $ nhưng rụng $ ở đầu
+    if (trimmed.endsWith("$") && count === 1) {
+      if (/^(?:\\|[=<>+\-*/])/.test(trimmed)) {
+        return "$" + line;
+      }
+    }
+
+    // Case 4: Dòng có số lẻ dấu $ và phần sau dấu $ cuối cùng chứa biểu thức toán học
+    const lastDollarIdx = line.lastIndexOf("$");
+    if (lastDollarIdx !== -1) {
+      const after = line.slice(lastDollarIdx + 1);
+      if (/\\[a-zA-Z]+|[=<>^_{}]|[0-9]/.test(after)) {
+        const matchPunct = after.match(/^([\s\S]*?)([.,;!?]?\s*)$/);
+        if (matchPunct) {
+          return line.slice(0, lastDollarIdx + 1) + matchPunct[1] + "$" + matchPunct[2];
+        }
+        return line + "$";
+      }
+    }
+
+    return line;
+  });
+
+  let result = healedLines.join("\n");
+
+  // Kiểm tra tổng thể toàn bộ chuỗi
+  const totalMatches = result.match(/(?<!\\)\$/g);
+  if (totalMatches && totalMatches.length % 2 !== 0) {
+    if (/(?:\s|^)\$\s*$/.test(result)) {
+      result = result.replace(/(?:\s|^)\$\s*$/, "");
+    } else {
+      const lastDollarIdx = result.lastIndexOf("$");
+      if (lastDollarIdx !== -1) {
+        const after = result.slice(lastDollarIdx + 1);
+        if (/\\[a-zA-Z]+|[=<>^_{}]|[0-9]/.test(after)) {
+          const matchPunct = after.match(/^([\s\S]*?)([.,;!?]?\s*)$/);
+          if (matchPunct) {
+            result = result.slice(0, lastDollarIdx + 1) + matchPunct[1] + "$" + matchPunct[2];
+          } else {
+            result = result + "$";
+          }
+        }
+      }
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Kiểm tra xem hình ảnh minh họa có đã được nhúng trong văn bản Markdown hay chưa.
+ * Tránh triệt để lỗi lặp đôi hình vẽ (1 hình do ReactMarkdown vẽ, 1 hình do <img> độc lập vẽ).
+ */
+function isImageEmbeddedInText(text, imageUrl) {
+  if (!text) return false;
+  if (/!\[.*?\]\([^)]+\)/.test(text)) return true;
+  if (!imageUrl) return false;
+
+  const cleanUrl = imageUrl.replace(/^\/+/, "").trim().toLowerCase();
+  const filename = cleanUrl.split("/").pop()?.split("?")[0];
+  const cleanText = text.toLowerCase();
+
+  if (cleanText.includes(cleanUrl)) return true;
+  if (filename && cleanText.includes(filename)) return true;
+
+  return false;
+}
+
 "use strict";
 /**
  * Utility helper to preprocess and sanitize LaTeX strings before rendering in KaTeX / ReactMarkdown
@@ -8,6 +107,8 @@ exports.autoWrapBareLatex = autoWrapBareLatex;
 exports.enhanceKatexHtml = enhanceKatexHtml;
 exports.normalizeFractions = normalizeFractions;
 exports.preprocessLatex = preprocessLatex;
+exports.healUnclosedDelimiters = healUnclosedDelimiters;
+exports.isImageEmbeddedInText = isImageEmbeddedInText;
 exports.decodeHtmlEntities = decodeHtmlEntities;
 exports.normalizeMarkdownQuotes = normalizeMarkdownQuotes;
 exports.compileMathInText = compileMathInText;
@@ -184,7 +285,7 @@ function normalizeMarkdownQuotes(content) {
 function preprocessLatex(content) {
     if (!content)
         return "";
-    var text = content;
+    var text = healUnclosedDelimiters(content);
     // 0000a. Chuẩn hóa khoảng trắng bên trong thẻ HTML định dạng văn bản (e.g. <u >, </u >, < / u >)
     text = text.replace(/<\s*(\/)?\s*(u|b|i|strong|em|mark)\s*>/gi, "<$1$2>");
     text = text.replace(/<\s*br\s*\/?\s*>/gi, "<br/>");

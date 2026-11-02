@@ -400,7 +400,7 @@
             }
           ],
           "correctAnswerId": "opt-14-b",
-          "explanation": "ĐK. $\\cos x \\neq 0 \\Leftrightarrow x \\neq \\frac{\\pi}{2} + k\\pi$\n$PT \\Leftrightarrow 2\\sin x \\cos x + m \\frac{\\sin x}{\\cos x} = (m + 1)$\n$\\Leftrightarrow 2\\sin x \\cos^2 x + m \\sin x = (m + 1)\\cos x$\n$\\Leftrightarrow m(\\sin x - \\cos x) = \\cos x(1 - 2\\sin x \\cos x) = \\cos x(\\sin x - \\cos x)^2$\n$\\Leftrightarrow (-\\sin x - \\cos x)(m - \\cos x(\\sin x - \\cos x)) = 0$\n$\\Leftrightarrow \\begin{cases} \\sin x - \\cos x = 0 \\\\ m - \\cos x \\sin x + \\cos^2 x = 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\tan x = 1 \\\\ \\frac{m}{\\cos^2 x} - \\tan x + 1 = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi \\\\ m(1 + \\tan^2 x) - \\tan x + 1 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi \\\n- **(1)** \\\\ m\\tan^2 x - \\tan x + m + 1 = 0 \\ (*) \\end{cases}$\n\nĐặt $t = \\tan x \\Rightarrow (*) \\Leftrightarrow mt^2 - t + m + 1 = 0 \\ (**)$\nNhư vậy để thỏa mãn YCBT thì $(**) $ chỉ có duy nhất nghiệm khác $1$ hoặc $(*)$ có $2$ nghiệm phân biệt trong đó có $1$ nghiệm $t = 1$\nNhận thấy $m = 0 \\Rightarrow t = 1$ không thỏa mãn\nKhi đó ta có $YCBT \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} \\Delta = 0 \\\\ -\\frac{b}{2a} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m - 1 + m + 1 = 0 \\end{cases} \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} 1 - 4m(m + 1) = 0 \\\\ \\frac{1}{m} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m = 0 \\text{ (Loại)} \\end{cases} \\end{array} \\right. \\Leftrightarrow m = \\frac{-1 \\pm \\sqrt{2}}{2}",
+          "explanation": "ĐK. $\\cos x \\neq 0 \\Leftrightarrow x \\neq \\frac{\\pi}{2} + k\\pi$\n$PT \\Leftrightarrow 2\\sin x \\cos x + m \\frac{\\sin x}{\\cos x} = (m + 1)$\n$\\Leftrightarrow 2\\sin x \\cos^2 x + m \\sin x = (m + 1)\\cos x$\n$\\Leftrightarrow m(\\sin x - \\cos x) = \\cos x(1 - 2\\sin x \\cos x) = \\cos x(\\sin x - \\cos x)^2$\n$\\Leftrightarrow (-\\sin x - \\cos x)(m - \\cos x(\\sin x - \\cos x)) = 0$\n$\\Leftrightarrow \\begin{cases} \\sin x - \\cos x = 0 \\\\ m - \\cos x \\sin x + \\cos^2 x = 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\tan x = 1 \\\\ \\frac{m}{\\cos^2 x} - \\tan x + 1 = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi \\\\ m(1 + \\tan^2 x) - \\tan x + 1 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi \\$\n$- **(1)** \\\\ m\\tan^2 x - \\tan x + m + 1 = 0 \\ (*) \\end{cases}$\n\nĐặt $t = \\tan x \\Rightarrow (*) \\Leftrightarrow mt^2 - t + m + 1 = 0 \\ (**)$\nNhư vậy để thỏa mãn YCBT thì $(**) $ chỉ có duy nhất nghiệm khác $1$ hoặc $(*)$ có $2$ nghiệm phân biệt trong đó có $1$ nghiệm $t = 1$\nNhận thấy $m = 0 \\Rightarrow t = 1$ không thỏa mãn\nKhi đó ta có $YCBT \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} \\Delta = 0 \\\\ -\\frac{b}{2a} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m - 1 + m + 1 = 0 \\end{cases} \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} 1 - 4m(m + 1) = 0 \\\\ \\frac{1}{m} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m = 0 \\text{ (Loại)} \\end{cases} \\end{array} \\right. \\Leftrightarrow m = \\frac{-1 \\pm \\sqrt{2}}{2}$",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -681,7 +681,7 @@
             }
           ],
           "correctAnswerId": "opt-24-c",
-          "explanation": "![đồ thị biểu diễn miền nghiệm của hệ bất phương trình bậc nhất hai ẩn](Images/fig_cau_0024_expl_0_fcb4f0.png)\n\nTrồng $600\\text{ m}^2$ đậu, $200\\text{ m}^2$ cà.\n\nGiải thích\nGọi $x$ là số $x100\\text{ m}^2$ đất trồng đậu, $y$ là số $y100\\text{ m}^2$ đất trồng cà. Điều kiện $x \\ge 0, y \\ge 0$.\nSố tiền thu được là $T = 3x + 4y$ triệu đồng.\nTheo bài ra ta có $\\begin{cases} x + y \\le 8 \\\\ 20x + 30y \\le 180 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{cases} \\Leftrightarrow \\begin{cases} x + y \\le 8 \\\\ 2x + 3y \\le 18 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{cases}$\nĐồ thị:\nDựa đồ thị ta có tọa độ các đỉnh $A(0; 6)$, $B(6; 2)$, $C(8; 0)$, $O(0; 0)$.\nThay vào $T = 3x + 4y$ ta được $T_{\\max} = 26$ triệu khi trồng $600\\text{ m}^2$ đậu và $200\\text{ m}^2$ cà.",
+          "explanation": "![đồ thị biểu diễn miền nghiệm của hệ bất phương trình bậc nhất hai ẩn](/Images/fig_cau_0024_expl_0_fcb4f0.png)\n\nTrồng $600\\text{ m}^2$ đậu, $200\\text{ m}^2$ cà.\n\nGiải thích\nGọi $x$ là số $x100\\text{ m}^2$ đất trồng đậu, $y$ là số $y100\\text{ m}^2$ đất trồng cà. Điều kiện $x \\ge 0, y \\ge 0$.\nSố tiền thu được là $T = 3x + 4y$ triệu đồng.\nTheo bài ra ta có $\\begin{cases} x + y \\le 8 \\\\ 20x + 30y \\le 180 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{cases} \\Leftrightarrow \\begin{cases} x + y \\le 8 \\\\ 2x + 3y \\le 18 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{cases}$\nĐồ thị:\nDựa đồ thị ta có tọa độ các đỉnh $A(0; 6)$, $B(6; 2)$, $C(8; 0)$, $O(0; 0)$.\nThay vào $T = 3x + 4y$ ta được $T_{\\max} = 26$ triệu khi trồng $600\\text{ m}^2$ đậu và $200\\text{ m}^2$ cà.",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -709,7 +709,7 @@
             }
           ],
           "correctAnswerId": "opt-25-d",
-          "explanation": "![đồ thị đáp án](Images/fig_cau_0025_expl_4_490bec.png)\n\nVẽ các đường thẳng $3x+2y=6, x-y=0, x=1, x=4, y=-1, y=4$. Ta có điểm $(1;0)$ không phải là nghiệm của bất phương trình $3x+2y>6$ nhưng là nghiệm của bất phương trình $x-y>0$; điểm $(2;0)$ là nghiệm của các bất phương trình $1<x<4, -1<y<4$. Miền nghiệm của hệ bất phương trình là phần mặt phẳng không tô màu (không kể các đường thẳng $3x+2y=6, x-y=0, x=1, x=4, y=-1, y=4$).",
+          "explanation": "![đồ thị đáp án](/Images/fig_cau_0025_expl_4_490bec.png)\n\nVẽ các đường thẳng $3x+2y=6, x-y=0, x=1, x=4, y=-1, y=4$. Ta có điểm $(1;0)$ không phải là nghiệm của bất phương trình $3x+2y>6$ nhưng là nghiệm của bất phương trình $x-y>0$; điểm $(2;0)$ là nghiệm của các bất phương trình $1<x<4, -1<y<4$. Miền nghiệm của hệ bất phương trình là phần mặt phẳng không tô màu (không kể các đường thẳng $3x+2y=6, x-y=0, x=1, x=4, y=-1, y=4$).",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -885,7 +885,7 @@
         {
           "id": "dinh-luong-10-q48",
           "questionNumber": 32,
-          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](Images/fig_cau_0048_stem_0_005e0a.png)",
+          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](/Images/fig_cau_0048_stem_0_005e0a.png)",
           "type": "multiple-choice",
           "options": [
             {
@@ -1067,7 +1067,7 @@
         {
           "id": "dinh-luong-16-q3",
           "questionNumber": 39,
-          "text": "Số lượt khách đến tham quan một điểm du lịch X trong 12 tháng được thống kê như ở bảng sau:\n\n| Tháng | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| Số khách | 430 | 550 | 430 | 520 | 550 | 515 | 550 | 110 | 520 | 430 | 550 | 880 |\n\nTrung bình mỗi tháng, điểm du lịch X đón bao nhiêu lượt khách?\n\n![bảng số liệu](Images/fig_cau_0003_stem_0_00ee94.png)",
+          "text": "Số lượt khách đến tham quan một điểm du lịch X trong 12 tháng được thống kê như ở bảng sau:\n\n| Tháng | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| Số khách | 430 | 550 | 430 | 520 | 550 | 515 | 550 | 110 | 520 | 430 | 550 | 880 |\n\nTrung bình mỗi tháng, điểm du lịch X đón bao nhiêu lượt khách?\n\n![bảng số liệu](/Images/fig_cau_0003_stem_0_00ee94.png)",
           "type": "multiple-choice",
           "options": [
             {
@@ -1100,19 +1100,19 @@
           "options": [
             {
               "id": "opt-5-a",
-              "text": "$x = \\pm \\frac{\\pi}{3} + k2\\pi, k \\in \\mathbb{Z}."
+              "text": "$x = \\pm \\frac{\\pi}{3} + k2\\pi, k \\in \\mathbb{Z}.$"
             },
             {
               "id": "opt-5-b",
-              "text": "$x = \\pm \\frac{\\pi}{6} + k2\\pi, k \\in \\mathbb{Z}."
+              "text": "$x = \\pm \\frac{\\pi}{6} + k2\\pi, k \\in \\mathbb{Z}.$"
             },
             {
               "id": "opt-5-c",
-              "text": "$x = \\pm \\frac{\\pi}{3} + k\\pi, k \\in \\mathbb{Z}."
+              "text": "$x = \\pm \\frac{\\pi}{3} + k\\pi, k \\in \\mathbb{Z}.$"
             },
             {
               "id": "opt-5-d",
-              "text": "$x = \\pm \\frac{\\pi}{6} + k\\pi, k \\in \\mathbb{Z}."
+              "text": "$x = \\pm \\frac{\\pi}{6} + k\\pi, k \\in \\mathbb{Z}.$"
             }
           ],
           "correctAnswerId": "opt-5-a",
