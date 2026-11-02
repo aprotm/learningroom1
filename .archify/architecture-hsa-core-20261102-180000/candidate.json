@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "HSA Practice Platform Architecture",
+    "subtitle": "Interactive Architecture Map with Source Evidence",
+    "output": "docs/architecture/hsa-platform-architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/aprotm/learningroom.git",
+      "revision": "275a30495693e2f37bf533d06d8bd8c3a446e84d",
+      "provider": "github"
+    }
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Thí Sinh (Students)",
+      "sublabel": "Browser / Mobile Web",
+      "pos": [40, 320],
+      "size": [140, 60]
+    },
+    {
+      "id": "homepage",
+      "type": "frontend",
+      "label": "CleanTechHomePage",
+      "sublabel": "Daily Quiz & Exam Catalog",
+      "pos": [250, 180],
+      "size": [160, 60],
+      "tag": "Client Component",
+      "sources": [
+        {
+          "path": "src/components/home/CleanTechHomePage.tsx",
+          "line": 172,
+          "end_line": 360,
+          "label": "HomePage State"
+        }
+      ]
+    },
+    {
+      "id": "mathtext",
+      "type": "frontend",
+      "label": "MathText Component",
+      "sublabel": "KaTeX DOM Sanitization",
+      "pos": [250, 320],
+      "size": [160, 60],
+      "sources": [
+        {
+          "path": "src/components/ui/MathText.tsx",
+          "line": 10,
+          "end_line": 80,
+          "label": "KaTeX Renderer"
+        }
+      ]
+    },
+    {
+      "id": "streak",
+      "type": "frontend",
+      "label": "Streak Activity Card",
+      "sublabel": "localStorage Event Bus",
+      "pos": [250, 460],
+      "size": [160, 60],
+      "sources": [
+        {
+          "path": "src/components/home/StudentActivityStreakCard.tsx",
+          "line": 11,
+          "end_line": 65,
+          "label": "Streak Activity"
+        }
+      ]
+    },
+    {
+      "id": "scoring",
+      "type": "backend",
+      "label": "Scoring Helper",
+      "sublabel": "MCQ & Short Answer Normalization",
+      "pos": [500, 180],
+      "size": [160, 60],
+      "sources": [
+        {
+          "path": "src/lib/scoringHelper.ts",
+          "line": 15,
+          "end_line": 85,
+          "label": "Scoring Engine"
+        }
+      ]
+    },
+    {
+      "id": "daily_service",
+      "type": "backend",
+      "label": "Daily Quiz Service",
+      "sublabel": "Calendar Rotation & Fallbacks",
+      "pos": [500, 320],
+      "size": [160, 60],
+      "sources": [
+        {
+          "path": "src/lib/dailyQuizService.ts",
+          "line": 40,
+          "end_line": 110,
+          "label": "Rotation Engine"
+        }
+      ]
+    },
+    {
+      "id": "latex",
+      "type": "backend",
+      "label": "LaTeX Helper",
+      "sublabel": "Tag Isolation & Math Compiler",
+      "pos": [500, 460],
+      "size": [160, 60],
+      "tag": "Anti-Collision",
+      "sources": [
+        {
+          "path": "src/lib/latexHelper.ts",
+          "line": 25,
+          "end_line": 120,
+          "label": "LaTeX Parser"
+        }
+      ]
+    },
+    {
+      "id": "quarantine_db",
+      "type": "database",
+      "label": "Quarantine Store",
+      "sublabel": "quarantined_questions.json",
+      "pos": [760, 180],
+      "size": [180, 60],
+      "tag": "Maintenance Pool",
+      "sources": [
+        {
+          "path": "src/data/quarantined_questions.json",
+          "line": 1,
+          "end_line": 30,
+          "label": "Quarantine Store"
+        }
+      ]
+    },
+    {
+      "id": "qbank_service",
+      "type": "backend",
+      "label": "Question Bank Service",
+      "sublabel": "Ingestion & Filter Logic",
+      "pos": [760, 320],
+      "size": [180, 60],
+      "sources": [
+        {
+          "path": "src/lib/questionBankService.ts",
+          "line": 15,
+          "end_line": 85,
+          "label": "Bank Service"
+        }
+      ]
+    },
+    {
+      "id": "qbank_db",
+      "type": "database",
+      "label": "Active Question Bank",
+      "sublabel": "question_bank.json (6000+)",
+      "pos": [760, 460],
+      "size": [180, 60],
+      "tag": "Exam Bank",
+      "sources": [
+        {
+          "path": "src/data/db/question_bank.json",
+          "line": 1,
+          "end_line": 50,
+          "label": "Exam Bank Store"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Client Presentation Layer (Next.js)",
+      "wraps": ["homepage", "mathtext", "streak"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Core Evaluation & Compiler Engine",
+      "wraps": ["scoring", "daily_service", "latex"]
+    },
+    {
+      "kind": "region",
+      "label": "Data Bank Persistence Layer",
+      "wraps": ["quarantine_db", "qbank_service", "qbank_db"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-home",
+      "from": "users",
+      "to": "homepage",
+      "label": "Tương tác làm bài",
+      "variant": "emphasis"
+    },
+    {
+      "id": "home-to-scoring",
+      "from": "homepage",
+      "to": "scoring",
+      "label": "Chấm điểm (MCQ/Fill-in)"
+    },
+    {
+      "id": "home-to-daily",
+      "from": "homepage",
+      "to": "daily_service",
+      "label": "Lấy đề theo lịch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "home-to-latex",
+      "from": "homepage",
+      "to": "latex",
+      "label": "Format chuỗi đề & giải"
+    },
+    {
+      "id": "latex-to-mathtext",
+      "from": "latex",
+      "to": "mathtext",
+      "label": "Render KaTeX an toàn",
+      "variant": "emphasis"
+    },
+    {
+      "id": "home-to-streak",
+      "from": "homepage",
+      "to": "streak",
+      "label": "hsa_streak_updated",
+      "variant": "dashed"
+    },
+    {
+      "id": "daily-to-qbank",
+      "from": "daily_service",
+      "to": "qbank_service",
+      "label": "Truy vấn môn học"
+    },
+    {
+      "id": "qbank-to-db",
+      "from": "qbank_service",
+      "to": "qbank_db",
+      "label": "Đọc câu hỏi hợp lệ"
+    },
+    {
+      "id": "qbank-to-quarantine",
+      "from": "qbank_service",
+      "to": "quarantine_db",
+      "label": "Cách ly câu lỗi",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Client Presentation Layer",
+      "items": [
+        "CleanTechHomePage: Quản lý toàn bộ state bài làm, chọn đáp án, nhập số và điểm danh hàng ngày.",
+        "MathText: Render công thức toán bằng KaTeX an toàn, chống va chạm với thẻ định dạng HTML.",
+        "StudentActivityStreakCard: Bắt sự kiện hsa_streak_updated để tăng chuỗi ngày và lưu XP tức thì."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Evaluation & Compiler Engine",
+      "items": [
+        "Scoring Helper: Chuẩn hóa phân số tối giản, số thập phân và xử lý sai số cho câu hỏi điền số ngắn.",
+        "Daily Quiz Service: Tự động xoay tua 5 môn Khoa học và nạp fallback an toàn khi thiếu dữ liệu.",
+        "LaTeX Helper: Tách token cô lập thẻ u, mark, br trước khi chạy pipeline chuyển đổi toán học."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Data Persistence & Quarantine",
+      "items": [
+        "quarantined_questions.json: Khu vực cách ly tuyệt đối, loại trừ hoàn toàn khỏi đề thi của học sinh.",
+        "question_bank.json: Ngân hàng hơn 6.000 câu hỏi chuẩn hóa HSA với đầy đủ phân loại ma trận."
+      ]
+    }
+  ]
+}
