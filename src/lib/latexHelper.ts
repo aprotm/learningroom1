@@ -468,7 +468,54 @@ export function normalizeMarkdownQuotes(content: string): string {
   return parts.join("");
 }
 
+
+/**
+ * Tự động chuyển đổi môi trường LaTeX tabular (\begin{tabular} ... \end{tabular})
+ * sang bảng chuẩn GitHub Flavored Markdown (GFM).
+ * KaTeX trên web không hỗ trợ \begin{tabular}, nên bảng dạng này sẽ bị vỡ hoặc không render được.
+ */
+export function convertTabularToMarkdown(content: string): string {
+  if (!content || !content.includes("\\begin{tabular}")) return content;
+  return content.replace(
+    /\\begin\{tabular\}\{[^}]*\}\s*([\s\S]*?)\\end\{tabular\}/g,
+    (match, inner) => {
+      const rows = inner
+        .split(/\\\\/)
+        .map((r: string) => r.replace(/\\hline/g, "").trim())
+        .filter((r: string) => r.length > 0);
+
+      if (rows.length === 0) return match;
+
+      const parsedRows = rows.map((r: string) =>
+        r.split("&").map((c: string) => {
+          let cell = c.trim();
+          cell = cell.replace(/\\textbf\{([^}]+)\}/g, "**$1**");
+          return cell;
+        })
+      );
+
+      const colCount = Math.max(...parsedRows.map((r: string[]) => r.length));
+      if (colCount === 0) return match;
+
+      let md = "\n\n";
+      const header = parsedRows[0];
+      while (header.length < colCount) header.push("");
+      md += "| " + header.join(" | ") + " |\n";
+      md += "| " + Array(colCount).fill(":---:").join(" | ") + " |\n";
+
+      for (let i = 1; i < parsedRows.length; i++) {
+        const row = parsedRows[i];
+        while (row.length < colCount) row.push("");
+        md += "| " + row.join(" | ") + " |\n";
+      }
+      md += "\n";
+      return md;
+    }
+  );
+}
+
 export function preprocessLatex(content: string): string {
+  if (!content) return "";
   if (!content) return "";
   let text = healUnclosedDelimiters(content);
 // 0000a. Chuẩn hóa khoảng trắng bên trong thẻ HTML định dạng văn bản (e.g. <u >, </u >, < / u >)

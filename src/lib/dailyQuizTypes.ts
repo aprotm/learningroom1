@@ -17,6 +17,8 @@ export interface SampleQuestionItem {
   mathIndex?: number;
   type: "mcq" | "fill-in";
   stem: string;
+  passage?: string;
+  passageTitle?: string;
   hasImage?: boolean;
   imageSrc?: string;
   imageCaption?: string;
@@ -35,6 +37,10 @@ export interface BankQuestionSubset {
   topic?: string;
   type?: string;
   text: string;
+  passage?: string;
+  passageTitle?: string;
+  sharedPassage?: string;
+  groupInstruction?: string;
   options?: Array<{ id?: string; text?: string; key?: string }>;
   correctAnswerId?: string;
   explanation?: string;

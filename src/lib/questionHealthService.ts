@@ -463,6 +463,11 @@ export const questionHealthService = {
       POOR_EXPLANATION: 0,
       MISSING_SKILL: 0,
       MISSING_VISUAL_ASSET: 0,
+      DUPLICATE_IMAGE_EMBEDDING: 0,
+      CORRUPTED_HTML_TAGS: 0,
+      SPLIT_VIETNAMESE_WORDS: 0,
+      OPTIONS_COUNT_INVALID: 0,
+      INVALID_SHORT_ANSWER: 0,
     };
 
     // 1. Kiểm tra câu trùng lặp

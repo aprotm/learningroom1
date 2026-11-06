@@ -135,6 +135,15 @@ export function HsaSectionExamHub({ className = "" }: HsaSectionExamHubProps) {
         {/* =================================================================== */}
         <div className="group rounded-2xl bg-slate-50/60 hover:bg-white border border-slate-200/90 hover:border-blue-500/70 p-6 flex flex-col justify-between space-y-6 transition-all duration-200 hover:shadow-md">
           <div className="space-y-4">
+            {/* Visual Illustrative Banner */}
+            <div className="w-full aspect-[8/3] bg-slate-900 overflow-hidden rounded-xl border border-slate-200/60">
+              <img
+                src="/banners/banner_hsa_quantitative.png"
+                alt="Tư Duy Định Lượng"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
             {/* Top Bar */}
             <div className="flex items-center justify-between gap-2">
               <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200/80 text-[11px] font-black uppercase tracking-wide">
@@ -193,6 +202,15 @@ export function HsaSectionExamHub({ className = "" }: HsaSectionExamHubProps) {
         {/* =================================================================== */}
         <div className="group rounded-2xl bg-slate-50/60 hover:bg-white border border-slate-200/90 hover:border-emerald-500/70 p-6 flex flex-col justify-between space-y-6 transition-all duration-200 hover:shadow-md">
           <div className="space-y-4">
+            {/* Visual Illustrative Banner */}
+            <div className="w-full aspect-[8/3] bg-slate-900 overflow-hidden rounded-xl border border-slate-200/60">
+              <img
+                src="/banners/banner_hsa_qualitative.png"
+                alt="Tư Duy Định Tính"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
             {/* Top Bar */}
             <div className="flex items-center justify-between gap-2">
               <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[11px] font-black uppercase tracking-wide">
@@ -251,6 +269,15 @@ export function HsaSectionExamHub({ className = "" }: HsaSectionExamHubProps) {
         {/* =================================================================== */}
         <div className="group rounded-2xl bg-slate-50/60 hover:bg-white border border-slate-200/90 hover:border-purple-500/70 p-6 flex flex-col justify-between space-y-6 transition-all duration-200 hover:shadow-md">
           <div className="space-y-4">
+            {/* Visual Illustrative Banner (Dynamic track switch) */}
+            <div className="w-full aspect-[8/3] bg-slate-900 overflow-hidden rounded-xl border border-slate-200/60">
+              <img
+                src={part3Track === "science" ? "/banners/banner_hsa_science.png" : "/banners/banner_hsa_english.png"}
+                alt={part3Track === "science" ? "Khoa Học Tự Nhiên & Xã Hội" : "Ngoại Ngữ Tiếng Anh"}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
             {/* Top Bar */}
             <div className="flex items-center justify-between gap-2">
               <span className="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200/80 text-[11px] font-black uppercase tracking-wide">

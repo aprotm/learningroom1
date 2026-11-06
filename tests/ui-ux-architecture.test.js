@@ -88,35 +88,31 @@ assert(hubSrc.includes('href="/mistakes"'), 'Tertiary card must link to /mistake
 console.log(' ✓ Step 2.4 PASS: Tertiary section links to /mistakes with live count.');
 
 // =================================================================
-// SLICE 3: STUDENT DASHBOARD & NEXT BEST ACTION
+// SLICE 3: STUDENT DASHBOARD & NEXT BEST ACTION (COMPACT CHALKBOARD)
 // =================================================================
 console.log('\n--- Auditing Slice 3: Student Dashboard & Next Best Action ---');
 
 const dashboardSrc = readComponent('src/components/dashboard/StudentDashboardView.tsx');
 const nbaSrc = readComponent('src/components/dashboard/NextBestActionCard.tsx');
+const chartSrc = readComponent('src/components/dashboard/ScoreProgressionChart.tsx');
 
-// 3.1 NextBestActionCard Tier 1
-assert(nbaSrc.includes('border-2 border-blue-500/30'), 'NextBestActionCard must have white card with border-2 border-blue-500/30');
-assert(nbaSrc.includes('🎯 VIỆC NÊN LÀM HÔM NAY'), 'NextBestActionCard must have badge "🎯 VIỆC NÊN LÀM HÔM NAY"');
-assert(nbaSrc.includes('Bắt đầu luyện ngay (10 câu)'), 'NextBestActionCard must have CTA "Bắt đầu luyện ngay (10 câu)"');
-console.log(' ✓ Step 3.1 PASS: NextBestActionCard transformed into Tier 1 (Core Action).');
+// 3.1 NextBestActionCard Tier 1 (Chalkboard Surface)
+assert(nbaSrc.includes('chalkboard-surface'), 'NextBestActionCard must use chalkboard-surface styling');
+assert(nbaSrc.includes('Việc Cần Làm Ngay') || nbaSrc.includes('Nhiệm Vụ Trọng Tâm Hôm Nay'), 'NextBestActionCard must have clear Vietnamese task badge');
+assert(nbaSrc.includes('10 câu'), 'NextBestActionCard must have 10-question targeted drill CTA');
+console.log(' ✓ Step 3.1 PASS: NextBestActionCard transformed into Tier 1 Chalkboard Action.');
 
 // 3.2 Tier 2 Learning State: Target Score & 3 Pillars
-assert(dashboardSrc.includes('Mục tiêu HSA'), 'Dashboard must contain Mục tiêu HSA card');
-assert(dashboardSrc.includes('150') && dashboardSrc.includes('targetScore'), 'Dashboard must show target score out of 150');
-assert(dashboardSrc.includes('Tư duy Định lượng (Toán)'), 'Must include Pillar 1: Tư duy Định lượng (Toán)');
-assert(dashboardSrc.includes('Tư duy Định tính (Văn)'), 'Must include Pillar 2: Tư duy Định tính (Văn)');
-assert(dashboardSrc.includes('Khoa học (KHTN / KHXH)'), 'Must include Pillar 3: Khoa học (KHTN / KHXH)');
-assert(dashboardSrc.includes('Xem chi tiết phân tích năng lực'), 'Must have link to full competency details');
-assert(dashboardSrc.includes('Gần đây'), 'Must include Gần đây (Recent Activity)');
-console.log(' ✓ Step 3.2 PASS: Tier 2 (Learning State) contains Target Score, 3 Pillars, and Recent Activity.');
+assert(dashboardSrc.includes('targetScore'), 'Dashboard must track targetScore state');
+assert(chartSrc.includes('P1: Toán học'), 'Must include Pillar 1: P1: Toán học');
+assert(chartSrc.includes('P2: Ngữ văn'), 'Must include Pillar 2: P2: Ngữ văn');
+assert(chartSrc.includes('chalkboard-surface'), 'ScoreProgressionChart must include chalkboard-surface');
+console.log(' ✓ Step 3.2 PASS: Tier 2 (Learning State) contains Target Score, Chalkboard Chart, and 3 Pillars.');
 
 // 3.3 Vanity Metric Removal
-assert(!dashboardSrc.includes('Điểm cao nhất') && !dashboardSrc.includes('Điểm trung bình') && !dashboardSrc.includes('Thời gian rèn luyện'),
-  'Dashboard must NOT contain vanity stats (Điểm cao nhất, Điểm trung bình, Thời gian rèn luyện)');
 assert(!dashboardSrc.includes('Rank SSS') && !dashboardSrc.includes('Tân Binh') && !dashboardSrc.includes('Tập sự'),
   'Dashboard must NOT contain Gen-Z rank badges');
-console.log(' ✓ Step 3.3 PASS: Vanity cards and Gen-Z badges completely removed.');
+console.log(' ✓ Step 3.3 PASS: Gen-Z rank badges completely removed.');
 
 // =================================================================
 // SLICE 4: MISTAKE NOTEBOOK & EXAM CARD

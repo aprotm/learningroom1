@@ -528,3 +528,113 @@
 
 
 
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-newsreader {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.chalkboard-surface {
+  background-color: #0B1528;
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(135deg, #070E1C 0%, #0B1528 55%, #0F1E38 100%);
+  background-size: 22px 22px, 100% 100%;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 20px 44px -12px rgba(7, 14, 28, 0.45);
+  color: #F8FAFC;
+}
+
+.exam-sheet-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), 0 18px 36px -18px rgba(15, 23, 42, 0.08);
+}
+
+/* ========================================================================== */
+/* "Trạm Khảo Thí Máy Tính ĐHQGHN" (HSA Digital CBT Terminal) Design System    */
+/* ========================================================================== */
+:root {
+  --bg-cbt-surface: #F8FAFC;
+  --bg-card-pure: #FFFFFF;
+  --bg-cbt-muted: #F1F5F9;
+  --bg-cbt-hero: #0B1528;
+  --border-cbt: #E2E8F0;
+  --text-cbt-primary: #0F172A;
+  --text-cbt-secondary: #475569;
+  --accent-vnu-emerald: #059669;
+  --accent-cbt-blue: #2563EB;
+  --accent-cbt-amber: #F59E0B;
+}
+
+.cbt-hero-bg {
+  background-color: #0B1528;
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, rgba(5, 150, 105, 0.16), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.18), transparent 50%),
+    linear-gradient(180deg, #070E1C 0%, #0B1528 60%, #0F1E38 100%);
+  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.cbt-grid-canvas {
+  background-color: #F8FAFC;
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.cbt-card {
+  background-color: #FFFFFF;
+  border-radius: 22px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 18px 36px -18px rgba(15, 23, 42, 0.08);
+}
+
+.cbt-card-muted {
+  background-color: #F1F5F9;
+  border-radius: 24px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+}
+
+.cbt-glass-dark {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 20px;
+  box-shadow: 0 22px 54px rgba(4, 9, 20, 0.45);
+}
+
+/* Legacy utility aliases mapped to Digital CBT tokens */
+.omr-hero-bg, .fervid-hero-bg {
+  background-color: #0B1528;
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(180deg, #070E1C 0%, #0B1528 60%, #0F1E38 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+.omr-card, .fervid-card {
+  background-color: #FFFFFF;
+  border-radius: 22px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 18px 36px -18px rgba(15, 23, 42, 0.08);
+}
+
+.omr-card-warm, .fervid-card-warm {
+  background-color: #F1F5F9;
+  border-radius: 24px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+}
+
+.omr-glass-dark, .fervid-glass-dark {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 20px;
+  box-shadow: 0 22px 54px rgba(4, 9, 20, 0.45);
+}

@@ -101,13 +101,14 @@ export function QuestionReportModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (description.trim().length < 3) {
-      setErrorMsg("Vui lòng nhập mô tả chi tiết lỗi (tối thiểu 3 ký tự).");
-      return;
-    }
 
     setIsSubmitting(true);
     setErrorMsg(null);
+
+    const effectiveDesc =
+      description.trim() ||
+      ISSUE_OPTIONS.find((opt) => opt.type === selectedIssue)?.label ||
+      "Báo lỗi nhanh";
 
     try {
       const res = await fetch("/api/exam/report-question", {
@@ -118,7 +119,7 @@ export function QuestionReportModal({
           examId,
           examTitle,
           issueType: selectedIssue,
-          description: description.trim(),
+          description: effectiveDesc,
           questionSnippet: question.text?.slice(0, 200),
         }),
       });
@@ -227,10 +228,10 @@ export function QuestionReportModal({
               </div>
             </div>
 
-            {/* Description Textarea */}
+            {/* Description Textarea (Optional) */}
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
-                <span>Chi tiết lỗi cụ thể:</span>
+                <span>Ghi chú thêm (Không bắt buộc):</span>
                 <span className="text-[11px] font-normal text-slate-400">
                   {description.length}/500 ký tự
                 </span>
@@ -238,10 +239,9 @@ export function QuestionReportModal({
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value.slice(0, 500))}
-                rows={3}
-                placeholder="Ví dụ: Phương án C bị gõ nhầm 12 thay vì 24, hình vẽ không hiển thị đồ thị..."
+                rows={2}
+                placeholder="(Tùy chọn) Gõ chi tiết nếu muốn hỗ trợ ban ra đề sửa nhanh hơn..."
                 className="w-full text-xs p-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-hidden resize-none text-slate-800 placeholder:text-slate-400"
-                required
               />
             </div>
 
@@ -264,8 +264,8 @@ export function QuestionReportModal({
               </button>
               <button
                 type="submit"
-                disabled={isSubmitting || description.trim().length < 3}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 rounded-xl shadow-xs transition-colors cursor-pointer"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -275,7 +275,7 @@ export function QuestionReportModal({
                 ) : (
                   <>
                     <Send className="w-3.5 h-3.5" />
-                    <span>Gửi báo lỗi</span>
+                    <span>Gửi Báo Lỗi Ngay</span>
                   </>
                 )}
               </button>

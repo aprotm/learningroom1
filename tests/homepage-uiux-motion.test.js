@@ -94,7 +94,7 @@ test("CleanTechHomePage UI/UX & Motion Integrity Suite", async (t) => {
     );
   });
 
-  await t.test("6. Keyboard focus rings and Neobrutalist CTAs", () => {
+  await t.test("6. Keyboard focus rings and Academic primary CTAs", () => {
     assert.match(
       content,
       /focus-visible:ring-2\s+focus-visible:ring-blue-600/,
@@ -102,8 +102,8 @@ test("CleanTechHomePage UI/UX & Motion Integrity Suite", async (t) => {
     );
     assert.match(
       content,
-      /border-2\s+border-slate-900\s+shadow-brutal/,
-      "Hero primary CTA must have brutalist border-2 border-slate-900 shadow-brutal"
+      /bg-blue-600\s+hover:bg-blue-700\s+text-white/,
+      "Hero primary CTA must have clean academic styling (bg-blue-600 hover:bg-blue-700 text-white)"
     );
   });
 });

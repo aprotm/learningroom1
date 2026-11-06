@@ -26,6 +26,7 @@ import {
   MessageSquare,
   ArrowRight,
   Sparkles,
+  ShieldAlert,
 } from "lucide-react";
 
 const ISSUE_TYPE_CONFIG: Record<
@@ -196,6 +197,45 @@ export default function AdminReportsPage() {
       setEditingQuestion(q);
     } catch (err) {
       console.error("Failed to open question edit modal:", err);
+    }
+  };
+
+  const handleQuarantineQuestion = async (report: QuestionReport) => {
+    if (
+      !window.confirm(
+        `Bạn có chắc chắn muốn CÔ LẬP câu hỏi [${report.questionId}]?\n\nCâu hỏi này sẽ bị ẩn ngay lập tức khỏi toàn bộ đề thi của thí sinh để phục vụ sửa lỗi.`
+      )
+    ) {
+      return;
+    }
+    try {
+      setUpdatingId(report.id);
+      const res = await fetch("/api/admin/studio/quarantine", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "quarantine",
+          questionId: report.questionId,
+          reason: "pending_review",
+          reasonText: report.description,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        await handleUpdateStatus(
+          report.id,
+          "IN_REVIEW",
+          `[ĐÃ CÔ LẬP] Tự động ẩn khỏi kho đề thi để thẩm định sửa chữa (${new Date().toLocaleTimeString("vi-VN")}).`
+        );
+        alert(`Đã cô lập thành công câu hỏi ${report.questionId}! Thí sinh sẽ không còn gặp câu hỏi này nữa.`);
+      } else {
+        alert(data.error || "Không thể cô lập câu hỏi.");
+      }
+    } catch (err) {
+      console.error("Failed to quarantine question:", err);
+      alert("Lỗi kết nối khi cô lập câu hỏi.");
+    } finally {
+      setUpdatingId(null);
     }
   };
 
@@ -547,6 +587,18 @@ export default function AdminReportsPage() {
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Sửa câu hỏi ngay</span>
+                    </button>
+
+                    {/* Quarantine / Isolate Question from Candidate Pools */}
+                    <button
+                      type="button"
+                      disabled={updatingId !== null}
+                      onClick={() => handleQuarantineQuestion(report)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs transition-colors cursor-pointer disabled:opacity-50"
+                      title="Ẩn ngay câu hỏi này khỏi toàn bộ kho đề thi của học sinh"
+                    >
+                      <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
+                      <span>Cô lập câu hỏi</span>
                     </button>
                   </div>
 

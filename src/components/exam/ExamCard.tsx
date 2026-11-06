@@ -9,15 +9,15 @@ interface ExamCardProps {
   exam: ExamSummary;
 }
 
-function getExamBannerSrc(exam: ExamSummary): string {
+export function getExamBannerSrc(exam: { category?: string; title: string; durationMinutes: number }): string {
   const cat = exam.category?.toLowerCase() || "";
   const title = exam.title.toLowerCase();
 
   if (title.includes("sprint") || exam.durationMinutes <= 20) {
-    return "/thumbnails/thumb_math.jpg";
+    return "/banners/banner_hsa_sprint.svg";
   }
   if (cat === "english" || title.includes("tiếng anh") || title.includes("ngoại ngữ")) {
-    return "/thumbnails/thumb_english.jpg";
+    return "/banners/banner_hsa_english.png";
   }
   if (
     cat === "science" ||
@@ -30,15 +30,15 @@ function getExamBannerSrc(exam: ExamSummary): string {
     title.includes("địa lý") ||
     title.includes("phần 3")
   ) {
-    return "/thumbnails/thumb_science.jpg";
+    return "/banners/banner_hsa_science.png";
   }
   if (cat === "quantitative" || title.includes("định lượng") || title.includes("toán")) {
-    return "/thumbnails/thumb_math.jpg";
+    return "/banners/banner_hsa_quantitative.png";
   }
   if (cat === "qualitative" || title.includes("định tính") || title.includes("ngữ văn") || title.includes("văn học")) {
-    return "/thumbnails/thumb_literature.jpg";
+    return "/banners/banner_hsa_qualitative.png";
   }
-  return "/thumbnails/thumb_full.jpg";
+  return "/banners/banner_hero_hsa_2026.png";
 }
 
 export function ExamCard({ exam }: ExamCardProps) {

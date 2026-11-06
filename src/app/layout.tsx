@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "katex/dist/katex.min.css";
 import "./globals.css";
@@ -7,17 +7,17 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { ViewAsStudentBanner } from "@/components/layout/ViewAsStudentBanner";
 
 
-const inter = Inter({
+const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-sans",
   subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -47,11 +47,17 @@ export default function RootLayout({
     <html
       lang="vi"
       translate="no"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased notranslate`}
+      className={`${beVietnamPro.variable} ${jetbrainsMono.variable} h-full antialiased notranslate`}
       suppressHydrationWarning
     >
       <head>
         <meta name="google" content="notranslate" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap"
+          rel="stylesheet"
+        />
 
         <Script
           id="bis-skin-cleaner"
@@ -134,7 +140,7 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="font-sans min-h-full flex flex-col bg-[#FAFAFA] text-[#0F1730] antialiased pb-16 md:pb-0 selection:bg-[#005fff] selection:text-white" suppressHydrationWarning>
+      <body className="font-sans min-h-full flex flex-col bg-[#F8FAFC] text-[#0F172A] antialiased pb-16 md:pb-0 selection:bg-[#2563EB] selection:text-white" suppressHydrationWarning>
         <ViewAsStudentBanner />
         {children}
         <MobileBottomNav />

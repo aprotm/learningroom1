@@ -48,17 +48,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Loại lỗi báo cáo không hợp lệ." }, { status: 400 });
     }
 
-    if (typeof description !== "string") {
-      return NextResponse.json({ error: "Mô tả lỗi không hợp lệ." }, { status: 400 });
+    // Description is optional for quick reporting during exam
+    let trimmedDesc = typeof description === "string" ? description.trim() : "";
+    if (trimmedDesc.length === 0) {
+      const DEFAULT_ISSUE_LABELS: Record<ReportIssueType, string> = {
+        WRONG_QUESTION: "Báo lỗi nhanh: Sai đề bài / Thiếu dữ kiện",
+        WRONG_ANSWER: "Báo lỗi nhanh: Sai đáp án / Không có key",
+        LATEX_OR_IMAGE_ERROR: "Báo lỗi nhanh: Lỗi công thức LaTeX / Mờ ảnh",
+        AMBIGUOUS: "Báo lỗi nhanh: Đề gây hiểu lầm / Trùng đáp án",
+        OTHER: "Báo lỗi nhanh: Vấn đề khác",
+      };
+      trimmedDesc = DEFAULT_ISSUE_LABELS[issueType as ReportIssueType] || "Báo lỗi nhanh từ thí sinh";
     }
 
-    const trimmedDesc = description.trim();
-    if (trimmedDesc.length < 3) {
-      return NextResponse.json(
-        { error: "Vui lòng mô tả chi tiết lỗi (ít nhất 3 ký tự)." },
-        { status: 400 }
-      );
-    }
     if (trimmedDesc.length > 1000) {
       return NextResponse.json(
         { error: "Mô tả lỗi vượt quá độ dài tối đa cho phép (tối đa 1000 ký tự)." },

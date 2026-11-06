@@ -20,6 +20,8 @@ export interface SampleQuestionItem {
   mathIndex?: number;
   type: "mcq" | "fill-in";
   stem: string;
+  passage?: string;
+  passageTitle?: string;
   hasImage?: boolean;
   imageSrc?: string;
   imageCaption?: string;
@@ -38,6 +40,10 @@ export interface BankQuestionSubset {
   topic?: string;
   type?: string;
   text: string;
+  passage?: string;
+  passageTitle?: string;
+  sharedPassage?: string;
+  groupInstruction?: string;
   options?: Array<{ id?: string; text?: string; key?: string }>;
   correctAnswerId?: string;
   explanation?: string;
@@ -290,6 +296,35 @@ export function loadQuestionBankFromDisk(): BankQuestionSubset[] {
 }
 
 /**
+ * Detects questions that explicitly refer to an excerpt, passage, or poem
+ * without possessing any shared or embedded reading passage context.
+ */
+export function isOrphanPassageQuestion(q: BankQuestionSubset): boolean {
+  const hasPassage = Boolean(
+    (q.passage && q.passage.trim().length > 0) ||
+    (q.sharedPassage && q.sharedPassage.trim().length > 0)
+  );
+  if (hasPassage) return false;
+
+  const text = (q.text || "").trim();
+  if (text.length >= 280) return false; // Long stem contains its own reading context
+
+  const lower = text.toLowerCase();
+  return (
+    lower.includes("đoạn trích") ||
+    lower.includes("đoạn văn trên") ||
+    lower.includes("bài thơ trên") ||
+    lower.includes("tác giả trong đoạn") ||
+    lower.includes("theo văn bản") ||
+    lower.includes("trong đoạn trích") ||
+    lower.includes("theo đoạn trích") ||
+    lower.includes("according to the passage") ||
+    lower.includes("in the passage") ||
+    lower.includes("the author implies in the passage")
+  );
+}
+
+/**
  * Maps a bank question item into the presentation-friendly SampleQuestionItem.
  */
 export function mapBankQuestionToSampleItem(
@@ -359,6 +394,9 @@ export function mapBankQuestionToSampleItem(
     q.topic ? ` · ${q.topic}` : ""
   } · ${isFillIn ? "Điền đáp án ngắn" : "Trắc nghiệm 4 lựa chọn"}`;
 
+  const passage = q.passage || q.sharedPassage || undefined;
+  const passageTitle = q.passageTitle || q.groupInstruction || (passage ? "Ngữ liệu đọc hiểu tham chiếu" : undefined);
+
   return {
     id: q.id,
     badge,
@@ -367,6 +405,8 @@ export function mapBankQuestionToSampleItem(
     scienceSubject,
     type: isFillIn ? "fill-in" : "mcq",
     stem: q.text,
+    passage,
+    passageTitle,
     hasImage: Boolean(q.imageUrl),
     imageSrc: q.imageUrl || undefined,
     options: options.length > 0 ? options : undefined,
@@ -389,7 +429,10 @@ export function getDailyScienceQuestion(
   const { subject, fallbackOccurred } = getScienceSubjectWithFallback(dateInput, bank);
 
   const subjectQuestions = bank.filter(
-    (q) => q.subject && q.subject.trim().toLowerCase() === subject.trim().toLowerCase()
+    (q) =>
+      q.subject &&
+      q.subject.trim().toLowerCase() === subject.trim().toLowerCase() &&
+      !isOrphanPassageQuestion(q)
   );
 
   if (subjectQuestions.length === 0) {
@@ -428,7 +471,8 @@ export function getDailyQuizQuestions(
       (q.subject.includes("Toán") || q.section === "quantitative") &&
       q.type !== "fill-in" &&
       q.type !== "fill-in-the-blank" &&
-      q.type !== "short_answer"
+      q.type !== "short_answer" &&
+      !isOrphanPassageQuestion(q)
   );
   let mathQuestion: SampleQuestionItem;
   if (mathPool.length > 0) {
@@ -461,7 +505,10 @@ export function getDailyQuizQuestions(
 
   // 3. Literature question (Ngữ văn)
   const litPool = bank.filter(
-    (q) => q.subject && (q.subject.includes("Văn") || q.subject === "van-hoc" || q.section === "qualitative")
+    (q) =>
+      q.subject &&
+      (q.subject.includes("Văn") || q.subject === "van-hoc" || q.section === "qualitative") &&
+      !isOrphanPassageQuestion(q)
   );
   let litQuestion: SampleQuestionItem;
   if (litPool.length > 0) {
@@ -494,7 +541,10 @@ export function getDailyQuizQuestions(
 
   // 4. English question (Tiếng Anh)
   const engPool = bank.filter(
-    (q) => q.subject && (q.subject.includes("Anh") || q.section === "english")
+    (q) =>
+      q.subject &&
+      (q.subject.includes("Anh") || q.section === "english") &&
+      !isOrphanPassageQuestion(q)
   );
   let engQuestion: SampleQuestionItem;
   if (engPool.length > 0) {
@@ -507,7 +557,9 @@ export function getDailyQuizQuestions(
       indexInfo: "Môn: Tiếng Anh · Đọc hiểu & Suy luận · Trắc nghiệm 4 lựa chọn",
       subjectTab: "eng",
       type: "mcq",
-      stem: 'Read the sentence and determine the valid inference:\n\n*"Although renewable energy has seen exponential growth, fossil fuels still account for over 70% of global energy consumption due to existing infrastructure inertia."*\n\nWhat can be inferred from the sentence?',
+      passageTitle: "Read the excerpt below to answer the question:",
+      passage: "Although renewable energy has seen exponential growth over the past decade, fossil fuels still account for over 70% of global energy consumption due to existing infrastructure inertia, capital lock-in, and intermittency management challenges across industrialized grids.",
+      stem: "What can be inferred from the passage regarding the global transition to renewable energy?",
       options: [
         { id: "A", label: "A", text: "Renewable energy has completely replaced traditional fuels." },
         { id: "B", label: "B", text: "Transitioning away from fossil fuels faces structural obstacles." },

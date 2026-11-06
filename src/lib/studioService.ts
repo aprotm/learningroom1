@@ -1,3 +1,4 @@
+import { healUnclosedDelimiters } from "./latexHelper";
 import fs from "fs";
 import path from "path";
 import { getTursoClient, isTursoActive, initTursoSchema } from "./turso";

@@ -30,14 +30,14 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] math-grid-paper flex flex-col font-sans selection:bg-[#1D4ED8] selection:text-white">
+    <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       {/* Global Header Navigation with Session & User Dropdown */}
       <Header />
 
       {/* Main Experience: Clean Tech Studio HomePage */}
       <div className="flex-1">
-        <CleanTechHomePage 
-          initialExams={publishedExams} 
+        <CleanTechHomePage
+          initialExams={publishedExams}
           session={session}
           dailyQuestions={dailyQuestions}
         />

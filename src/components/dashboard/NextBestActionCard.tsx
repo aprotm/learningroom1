@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Loader2, Play } from "lucide-react";
+import { ArrowRight, Loader2, Play, Crosshair } from "lucide-react";
 import Link from "next/link";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 
@@ -58,31 +58,30 @@ export function NextBestActionCard({
   // Cold start mode (Chưa có bài thi nào)
   if (!hasAttempts) {
     return (
-      <div className="bg-white border-2 border-blue-500/30 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
-            🎯 VIỆC NÊN LÀM HÔM NAY
+      <div className="chalkboard-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-[#FACC15] border border-white/15">
+            <Crosshair className="w-3.5 h-3.5" />
+            <span>Nhiệm Vụ Trọng Tâm Hôm Nay</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
             Thi Thử Chuẩn Hóa HSA để định vị năng lực
           </h2>
 
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Hệ thống cần dữ liệu bài làm đầu tiên để phân tích điểm mạnh, phát hiện điểm nghẽn kiến thức và thiết kế lộ trình luyện tập mục tiêu cho bạn.
+          <p className="text-xs text-white/80 leading-relaxed">
+            Hệ thống cần dữ liệu bài làm đầu tiên để bóc tách điểm nghẽn kiến thức và lập lộ trình luyện tập 10 câu trọng tâm.
           </p>
         </div>
 
-        <div className="shrink-0">
-          <Link
-            href={`/exam/${recommendedExamId}`}
-            className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Play className="w-4 h-4 fill-white" />
-            <span>Bắt đầu thi thử ngay (150 câu)</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+        <Link
+          href={`/exam/${recommendedExamId}`}
+          className="w-full px-4 py-2.5 rounded-xl bg-white hover:bg-[#FFF0F2] text-[#490012] font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+        >
+          <Play className="w-3.5 h-3.5 fill-[#821A2C] text-[#821A2C]" />
+          <span>Bắt đầu thi thử ngay (150 câu)</span>
+          <ArrowRight className="w-3.5 h-3.5 text-[#821A2C]" />
+        </Link>
       </div>
     );
   }
@@ -102,43 +101,47 @@ export function NextBestActionCard({
           fullScreen={true}
         />
       )}
-      <div className="bg-white border-2 border-blue-500/30 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-      <div className="space-y-2 max-w-2xl">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
-          🎯 VIỆC NÊN LÀM HÔM NAY
+      <div className="chalkboard-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-[#FACC15] border border-white/15">
+              <Crosshair className="w-3.5 h-3.5" />
+              <span>Việc Cần Làm Ngay</span>
+            </div>
+            <span className="text-xs font-mono font-bold text-[#FFD9DF]">
+              Sai {wrongCount}/{totalCount} câu gần nhất
+            </span>
+          </div>
+
+          <h2 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
+            Củng cố: {skillName}
+          </h2>
+
+          <p className="text-xs text-white/80 leading-relaxed">
+            {topWeakSkill?.reason ||
+              `Dựa trên các bài thi gần nhất, bạn đang mất điểm ở dạng câu hỏi này (${wrongCount} câu sai). Hoàn thành 10 câu mục tiêu để gỡ điểm.`}
+          </p>
         </div>
 
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-tight">
-          Củng cố: {skillName} — Bạn đang sai {wrongCount}/{totalCount} câu gần nhất
-        </h2>
-
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          {topWeakSkill?.reason ||
-            `Dựa trên các bài thi gần nhất, bạn đang gặp khó khăn ở dạng câu hỏi này (${wrongCount} câu sai). Hệ thống khuyến nghị làm bài luyện tập 10 câu trọng tâm để bồi đắp kiến thức.`}
-        </p>
-      </div>
-
-      <div className="shrink-0">
         <button
           type="button"
           onClick={handleStartTargetedDrill}
           disabled={isLoading}
-          className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-black text-sm shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full px-4 py-2.5 rounded-xl bg-white hover:bg-[#FFF0F2] disabled:opacity-50 text-[#490012] font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
         >
           {isLoading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#821A2C]" />
               <span>Đang chuẩn bị đề...</span>
             </>
           ) : (
             <>
-              <span>Bắt đầu luyện ngay (10 câu)</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Luyện ngay chuyên đề này (10 câu)</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#821A2C]" />
             </>
           )}
         </button>
       </div>
-    </div>
     </>
   );
 }
