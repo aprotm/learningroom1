@@ -50,7 +50,11 @@ deDirs.forEach((dir, dirIndex) => {
     });
 
     const rawCorrect = (q.correct_option || q.correctAnswerId || 'A').trim();
-    const correctKey = rawCorrect.replace(/^opt-(?:\d+-)?/i, '').toLowerCase() || 'a';
+    let correctKey = rawCorrect.replace(/^opt-(?:\d+-)?/i, '').toLowerCase() || 'a';
+    if (correctKey === '1') correctKey = 'a';
+    if (correctKey === '2') correctKey = 'b';
+    if (correctKey === '3') correctKey = 'c';
+    if (correctKey === '4') correctKey = 'd';
     const correctAnswerId = `opt-${qNum}-${correctKey}`;
 
     // Handle Context / Passage

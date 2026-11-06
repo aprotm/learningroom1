@@ -1,0 +1,1141 @@
+{
+  "id": "dinh-luong-101",
+  "title": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #101",
+  "description": "Đề thi chuẩn cấu trúc ĐGNL ĐHQGHN gồm 49 câu hỏi Toán học và Xử lý số liệu (34 câu trắc nghiệm, 15 câu điền đáp án ngắn).",
+  "category": "quantitative",
+  "durationMinutes": 75,
+  "totalQuestions": 49,
+  "isPublished": true,
+  "createdAt": "2026-10-13T18:46:00.000Z",
+  "sections": [
+    {
+      "id": "sec-dinh-luong-101-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học và Xử lý số liệu)",
+      "description": "75 phút | 49 câu hỏi trắc nghiệm và điền đáp án ngắn.",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "dinh-luong-101-q1",
+          "questionNumber": 1,
+          "text": "Nghiệm của phương trình $\\log_3(x + 2) = 2$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-1-a",
+              "text": "$x = 9$."
+            },
+            {
+              "id": "opt-1-b",
+              "text": "$x = 7$."
+            },
+            {
+              "id": "opt-1-c",
+              "text": "$x = 8$."
+            },
+            {
+              "id": "opt-1-d",
+              "text": "$x = 6$."
+            }
+          ],
+          "correctAnswerId": "opt-1-b",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Điều kiện:** $x > -2$\nCách 1.\n\n**Ta có:** $\\log_3(x + 2) = 2 \\Leftrightarrow x + 2 = 3^2$\n$\\Leftrightarrow x = 7 (tm)$.\nVậy phương trình có nghiệm $x = 7$.\nCách 2. Nhập $\\log_3(x + 2) - 2$\n$\\xrightarrow{CALC} X = 9$ ta được kết quả bằng $0, 182...$ nên loại phương án $x = 9$.\n$\\xrightarrow{CALC} X = 7$ ta được kết quả bằng $0$ nên chọn phương án $x = 7$.\nVậy phương trình có nghiệm $x = 7$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Mũ & Logarit"
+        },
+        {
+          "id": "dinh-luong-101-q2",
+          "questionNumber": 2,
+          "text": "Phát biểu nào sau đây là đúng nhất?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "Nếu 3 mặt phẳng phân biệt đôi một cắt nhau theo 3 giao tuyến phân biệt thì 3 giao tuyến đó hoặc đồng quy hoặc đôi một song song với nhau."
+            },
+            {
+              "id": "opt-2-b",
+              "text": "Nếu 3 mặt phẳng phân biệt đôi một cắt nhau theo 3 giao tuyến phân biệt thì 3 giao tuyến đó đồng quy."
+            },
+            {
+              "id": "opt-2-c",
+              "text": "Nếu 3 mặt phẳng phân biệt đôi một cắt nhau theo 3 giao tuyến phân biệt thì 3 giao tuyến đó song song"
+            },
+            {
+              "id": "opt-2-d",
+              "text": "Nếu 3 mặt phẳng đôi một cắt nhau theo 3 giao tuyến phân biệt thì 3 giao tuyến đó có thể song song hoặc đồng quy hoặc chéo nhau"
+            }
+          ],
+          "correctAnswerId": "opt-2-a",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Phát biểu đúng là:** “Nếu 3 mặt phẳng phân biệt đôi một cắt nhau theo 3 giao tuyến phân biệt thì 3 giao tuyến đó hoặc đồng quy hoặc đôi một song song với nhau”.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Tọa độ Oxyz"
+        },
+        {
+          "id": "dinh-luong-101-q3",
+          "questionNumber": 3,
+          "text": "Trong các khai triển nhị thức Newton sau, khai triển nào đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-3-a",
+              "text": "$(a + b)^4 = C_4^0 a^4 + C_4^1 a^3 b + C_4^2 a^2 b^2 + C_4^3 ab^3 + C_4^4 b^4$"
+            },
+            {
+              "id": "opt-3-b",
+              "text": "$(a + b)^4 = C_4^1 a^3 b + C_4^2 a^2 b^2 + C_4^3 ab^3 + C_4^4 b^4$"
+            },
+            {
+              "id": "opt-3-c",
+              "text": "$(a + b)^4 = C_4^0 a^4 - C_4^1 a^3 b + C_4^2 a^2 b^2 - C_4^3 ab^3 + C_4^4 b^4$"
+            },
+            {
+              "id": "opt-3-d",
+              "text": "$(a + b)^4 = C_4^0 a^4 + C_4^1 a^2 b^2 + C_4^2 a^3 b^3 + C_4^3 b^4$"
+            }
+          ],
+          "correctAnswerId": "opt-3-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nÁp dụng công thức ta được $(a + b)^4 = C_4^0 a^4 + C_4^1 a^3 b + C_4^2 a^2 b^2 + C_4^3 ab^3 + C_4^4 b^4$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Phương trình & Hệ PT"
+        },
+        {
+          "id": "dinh-luong-101-q4",
+          "questionNumber": 4,
+          "text": "Thể tích của khối tứ diện $OABC$ có $OA, OB, OC$ đôi một vuông góc và $OA = 2a, OB = 3a, OC = 4a$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-4-a",
+              "text": "$4a^3$"
+            },
+            {
+              "id": "opt-4-b",
+              "text": "$12a^3$"
+            },
+            {
+              "id": "opt-4-c",
+              "text": "$24a^3$"
+            },
+            {
+              "id": "opt-4-d",
+              "text": "$2a^3$"
+            }
+          ],
+          "correctAnswerId": "opt-4-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nThể tích khối tứ diện $V_{OABC} = \\frac{1}{6}OA.OB.OC = \\frac{1}{6}2a.3a.4a = 4a^3$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Hình học không gian"
+        },
+        {
+          "id": "dinh-luong-101-q5",
+          "questionNumber": 5,
+          "text": "Số nghiệm phương trình $\\tan\\left(3x + \\frac{3\\pi}{5}\\right) = 0$ trong khoảng $\\left(0; \\frac{3\\pi}{2}\\right)$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-5-a",
+              "text": "$6$"
+            },
+            {
+              "id": "opt-5-b",
+              "text": "$3$"
+            },
+            {
+              "id": "opt-5-c",
+              "text": "$5$"
+            },
+            {
+              "id": "opt-5-d",
+              "text": "$4$"
+            }
+          ],
+          "correctAnswerId": "opt-5-c",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Điều kiện:** $\\cos\\left(3x + \\frac{3\\pi}{5}\\right) \\neq 0$\n$PT \\Leftrightarrow 3x + \\frac{3\\pi}{5} = k\\pi$\n$\\Leftrightarrow x = -\\frac{\\pi}{5} + \\frac{k\\pi}{3}$\nXét $0 < -\\frac{1}{5} + \\frac{k}{3} < \\frac{3}{2} \\Leftrightarrow \\frac{3}{5} < \\frac{k}{3} < \\frac{51}{10}$\n$\\Leftrightarrow k = 1, 2, 3, 4, 5$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Lượng giác & Oxy"
+        },
+        {
+          "id": "dinh-luong-101-q6",
+          "questionNumber": 6,
+          "text": "Cho tích phân $\\int_{1}^{3} xf(x)dx=2$. Tính tích phân $I=\\int_{0}^{2} x^2f\\left(\\sqrt{x^3+1}\\right)dx$?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-6-a",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-6-b",
+              "text": "$\\dfrac{2}{3}$."
+            },
+            {
+              "id": "opt-6-c",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-6-d",
+              "text": "$\\dfrac{4}{3}$."
+            }
+          ],
+          "correctAnswerId": "opt-6-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCách 1. Đặt $t=\\sqrt{x^3+1} \\Leftrightarrow t^2=x^3+1$\n$\\Rightarrow 2tdt=3x^2dx$\n$\\Rightarrow x^2dx=\\dfrac{2t}{3}dt$.\n- **Đổi cận:** $x=0 \\Rightarrow t=1$; $x=2$\n$\\Rightarrow t=3$.\n\nKhi đó $I=\\int_{1}^{3} \\dfrac{2t}{3}f(t)dt=\\dfrac{2}{3}\\int_{1}^{3} tf(t)dt=\\dfrac{4}{3}$.\nCách 2. Đặt $f(x)=ax$.\n\n**Ta có:** $\\int_{1}^{3} xf(x)dx=2 \\Leftrightarrow \\int_{1}^{3} ax^2dx=2$\n$\\Rightarrow a=\\dfrac{2}{\\int_{1}^{3} x^2dx}=\\dfrac{2}{\\frac{26}{3}}...$\n$\\Rightarrow I=\\dots=\\dfrac{4}{3}$.\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q7",
+          "questionNumber": 7,
+          "text": "Cho hai mặt phẳng $(P) \\parallel (Q)$; hai đường thẳng $a$ và $b$ lần lượt nằm trên $(P)$ và $(Q)$. Trong các khẳng định sau, khẳng định nào đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-7-a",
+              "text": "$a$ và $b$ cùng nằm trên một mặt phẳng."
+            },
+            {
+              "id": "opt-7-b",
+              "text": "$a$ và $b$ cắt nhau."
+            },
+            {
+              "id": "opt-7-c",
+              "text": "$a$ và $(Q)$ không có điểm chung."
+            },
+            {
+              "id": "opt-7-d",
+              "text": "$a$ và $b$ song song."
+            }
+          ],
+          "correctAnswerId": "opt-7-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nChọn C đúng vì nếu $a \\cap (Q) = A \\Rightarrow A$ là điểm chung của hai mặt phẳng $(P)$ và $(Q)$. Mâu thuẫn giả thuyết $(P) \\parallel (Q)$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q8",
+          "questionNumber": 8,
+          "text": "$[2D2-0.0-2]$ Rút gọn biểu thức $P=\\sqrt{a.\\sqrt[3]{a^2.\\sqrt[4]{\\dfrac{1}{a}}}}: \\sqrt[24]{a^7}, (a>0)$ ta được biểu thức dưới dạng $a^{\\frac{m}{n}}$ trong đó $\\frac{m}{n}$ là phân số tối giản và $m, n \\in \\mathbb{N}^*$. Tính giá trị $m^2+n^2$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-8-a",
+              "text": "$5$."
+            },
+            {
+              "id": "opt-8-b",
+              "text": "$13$."
+            },
+            {
+              "id": "opt-8-c",
+              "text": "$10$."
+            },
+            {
+              "id": "opt-8-d",
+              "text": "$25$."
+            }
+          ],
+          "correctAnswerId": "opt-8-a",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Ta có $P=\\sqrt{a.\\sqrt[3]{a^2.\\sqrt[4]{\\dfrac{1}{a}}}}:** \\sqrt[24]{a^7} = \\sqrt{a.\\sqrt[3]{a^2.a^{-\\frac{1}{4}}}}: a^{\\frac{7}{24}} = \\sqrt{a.a^{\\frac{7}{12}}}: a^{\\frac{7}{24}} = a^{\\frac{19}{24}} : a^{\\frac{7}{24}} = a^{\\frac{1}{2}}$\n$\\Rightarrow \\begin{cases} m=1 \\\\ n=2 \\end{cases}$\n$\\Rightarrow m^2+n^2=5$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Mũ & Logarit"
+        },
+        {
+          "id": "dinh-luong-101-q9",
+          "questionNumber": 9,
+          "text": "Tìm tập xác định của hàm số $y=\\log_5 \\dfrac{x-3}{x+2}$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "$D=(-\\infty;-2) \\cup [3;+\\infty)$."
+            },
+            {
+              "id": "opt-9-b",
+              "text": "$D=(-2;3)$."
+            },
+            {
+              "id": "opt-9-c",
+              "text": "$D=(-\\infty;-2) \\cup (3;+\\infty)$."
+            },
+            {
+              "id": "opt-9-d",
+              "text": "$D=\\mathbb{R} \\setminus \\{-2\\}$."
+            }
+          ],
+          "correctAnswerId": "opt-9-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nHàm số $y=\\log_5 \\dfrac{x-3}{x+2}$ xác định khi và chỉ khi $\\dfrac{x-3}{x+2} > 0 \\Leftrightarrow \\left[\\begin{array}{l} x > 3 \\\\ x < -2 \\end{array}\\right.$.\nVậy tập xác định của hàm số là $D=(-\\infty;-2) \\cup (3;+\\infty)$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Mũ & Logarit"
+        },
+        {
+          "id": "dinh-luong-101-q10",
+          "questionNumber": 10,
+          "text": "Cho hình bình hành $ABCD$. Điểm $E$ đối xứng với $A$ qua $B$, điểm $F$ đối xứng với $A$ qua $D$. Khi đó, vecto nào sau đây bằng vecto $\\overrightarrow{CF}$?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-10-a",
+              "text": "$\\overrightarrow{CE}$."
+            },
+            {
+              "id": "opt-10-b",
+              "text": "$\\overrightarrow{EC}$."
+            },
+            {
+              "id": "opt-10-c",
+              "text": "$\\overrightarrow{CB}$."
+            },
+            {
+              "id": "opt-10-d",
+              "text": "$\\overrightarrow{DF}$."
+            }
+          ],
+          "correctAnswerId": "opt-10-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![hình học phẳng ABCD và các điểm E, F](/Images/fig_cau_0010_expl_0_802d00.png)\n\nVì $E$ là điểm đối xứng của $A$ qua $B$ nên $AB=BE$.\n$F$ là điểm đối xứng của $A$ qua $D$ nên $AD=DF$.\nVì $ABCD$ là hình bình hành nên $\\left\\{\\begin{matrix} AB \\parallel CD \\\\ AB=CD \\end{matrix}\\right.$.\nMà $AB=BE \\Rightarrow \\left\\{\\begin{matrix} BE \\parallel DC \\\\ BE=DC \\end{matrix}\\right.$\n$\\Rightarrow$ Tứ giác $BECD$ là hình bình hành\n$\\Rightarrow BD=CE$ và $BD \\parallel CE$. (1)\nChứng minh tương tự, ta được $BDFC$ là hình bình hành\n$\\Rightarrow \\left\\{\\begin{matrix} BD \\parallel CF \\\\ BD=CF \\end{matrix}\\right.$ (2)\nTừ\n- **(1)** và\n- **(2)** $\\Rightarrow C, F, E$ thẳng hàng (vì $CF$ và $CE$ cùng song song với $BD$)\n\nNhận thấy $\\left| \\overrightarrow{CE} \\right| = \\left| \\overrightarrow{CF} \\right|$ và $\\overrightarrow{CF}$, $\\overrightarrow{EC}$ cùng hướng.\n- **Do đó:** $\\overrightarrow{CF} = \\overrightarrow{EC}$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q11",
+          "questionNumber": 11,
+          "text": "Số nghiệm phương trình $(1 + \\sin^2 x) \\cos x + (1 + \\cos^2 x) \\sin x = 1 + \\sin 2x$ thuộc $(0; \\pi)$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-11-b",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-11-c",
+              "text": "$3$"
+            },
+            {
+              "id": "opt-11-d",
+              "text": "$4$"
+            }
+          ],
+          "correctAnswerId": "opt-11-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$PT \\Leftrightarrow \\cos x + \\sin^2 x \\cos x + \\sin x + \\cos^2 x \\sin x = (\\sin x + \\cos x)^2$\n$\\Leftrightarrow (\\sin x + \\cos x) + \\sin x \\cos x(\\sin x + \\cos x) - (\\sin x + \\cos x)^2 = 0$\n$\\Leftrightarrow (\\sin x + \\cos x) (1 + \\sin x \\cos x - \\sin x - \\cos x) = 0$\n$\\Leftrightarrow (\\sin x + \\cos x)(1 - \\sin x)(1 - \\cos x) = 0$\n$\\Leftrightarrow \\begin{cases} \\sin x + \\cos x = 0 \\\\ 1 - \\sin x = 0 \\\\ 1 - \\cos x = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} x = -\\frac{\\pi}{4} + k\\pi \\\\ x = \\frac{\\pi}{2} + k2\\pi \\; (k \\in \\mathbb{Z}) \\\\ x = k2\\pi \\end{cases}$\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q12",
+          "questionNumber": 12,
+          "text": "Tìm tất cả các giá trị thực của tham số $m$ để hàm số $y = (m - 1)x^4 - 2(m - 3)x^2 + 1$ không có cực đại?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-12-a",
+              "text": "$1 < m \\le 3$."
+            },
+            {
+              "id": "opt-12-b",
+              "text": "$m \\le 1$."
+            },
+            {
+              "id": "opt-12-c",
+              "text": "$m \\ge 1$."
+            },
+            {
+              "id": "opt-12-d",
+              "text": "$1 \\le m \\le 3$."
+            }
+          ],
+          "correctAnswerId": "opt-12-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTH1. Xét $m = 1 \\Rightarrow y = 4x^2 + 1$. Suy ra hàm số không có cực đại.\nTH2. Xét $m \\neq 1$\nĐể hàm số không có cực đại hay hàm số có duy nhất một điểm cực trị và là điểm cực tiểu thì\n$\\begin{cases} a > 0 \\\\ b \\ge 0 \\end{cases} \\Leftrightarrow \\begin{cases} m - 1 > 0 \\\\ -2(m - 3) \\ge 0 \\end{cases}$\n$\\Leftrightarrow 1 < m \\le 3$.\nVậy $1 \\le m \\le 3$.\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q13",
+          "questionNumber": 13,
+          "text": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$. Đồ thị $y = f(x)$ như hình vẽ.\nSố đường tiệm cận đứng của đồ thị hàm số $y = \\frac{x^2+x-2}{f^2(x)-f(x)}$ là\n\n![đồ thị hàm số](/Images/fig_cau_0013_stem_0_4cfd51.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-13-a",
+              "text": "4."
+            },
+            {
+              "id": "opt-13-b",
+              "text": "3"
+            },
+            {
+              "id": "opt-13-c",
+              "text": "2."
+            },
+            {
+              "id": "opt-13-d",
+              "text": "5."
+            }
+          ],
+          "correctAnswerId": "opt-13-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nXét hàm số $y = \\frac{x^2+x-2}{f^2(x)-f(x)} = \\frac{(x-1)(x+2)}{f(x)[f(x)-1]}$.\nXét phương trình $f(x)[f(x)-1] = 0 \\Leftrightarrow \\left[\\begin{array}{l} f(x) = 0 \\\\ f(x) = 1 \\end{array}\\right$.\nVới $f(x) = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 1 \\text{ (kép)} \\\\ x = -2 \\text{ (đơn)} \\end{array}\\right.$\n$\\Rightarrow x = 1$ là tiệm cận đứng, $x = -2$ không là tiệm cận đứng.\nVới $f(x) = 1 \\Leftrightarrow \\left[\\begin{array}{l} x = 0 \\\\ x = x_1 \\in (0; 1) \\\\ x = x_2 \\in (-2; -1) \\end{array}\\right.$\n$\\Rightarrow x = 0, x = x_1, x = x_2$ đều là các đường tiệm cận đứng.\nVậy đồ thị hàm số có 4 đường tiệm cận đứng.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng",
+          "imageUrl": "/Images/fig_cau_0013_stem_0_4cfd51.png"
+        },
+        {
+          "id": "dinh-luong-101-q14",
+          "questionNumber": 14,
+          "text": "Cho hàm số $y = f(x)$ có đồ thị trong hình vẽ bên.\nTìm tất cả các giá trị của $m$ để phương trình $|f(x)| = m$ có đúng hai nghiệm phân biệt.\n\n![đồ thị hàm số](/Images/fig_cau_0014_stem_0_9b3bba.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-14-a",
+              "text": "$m > 5, 0 < m < 1$."
+            },
+            {
+              "id": "opt-14-b",
+              "text": "$m < 1$."
+            },
+            {
+              "id": "opt-14-c",
+              "text": "$m = 1, m = 5$."
+            },
+            {
+              "id": "opt-14-d",
+              "text": "$1 < m < 5$."
+            }
+          ],
+          "correctAnswerId": "opt-14-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nSố nghiệm của phương trình $|f(x)| = m$ chính là số giao điểm của đồ thị $y = |f(x)|$ và đường thẳng $y = m$.\nVậy để phương trình $|f(x)| = m$ có đúng hai nghiệm phân biệt thì $m > 5, 0 < m < 1$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng",
+          "imageUrl": "/Images/fig_cau_0014_stem_0_9b3bba.png"
+        },
+        {
+          "id": "dinh-luong-101-q15",
+          "questionNumber": 15,
+          "text": "Cho lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông, $AB = BC = a$ , cạnh bên $AA' = a\\sqrt{2}$ . Gọi $M$ là trung điểm của $BC$. Khoảng cách giữa hai đường thẳng $AM, B'C$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-15-a",
+              "text": "$\\frac{a\\sqrt{21}}{7}$."
+            },
+            {
+              "id": "opt-15-b",
+              "text": "$\\frac{a\\sqrt{7}}{3}$."
+            },
+            {
+              "id": "opt-15-c",
+              "text": "$\\frac{a\\sqrt{3}}{6}$."
+            },
+            {
+              "id": "opt-15-d",
+              "text": "$\\frac{a\\sqrt{7}}{7}$."
+            }
+          ],
+          "correctAnswerId": "opt-15-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![hình lăng trụ đứng](/Images/fig_cau_0015_expl_0_20deb6.png)\n\nChọn hệ trục toạ độ $Oxyz$ như hình vẽ. Không mất tính tổng quát, giả sử $a=1$.\nKhi đó $B(0;0;0); A(0;1;0); C(1;0;0); B'(0;0;\\sqrt{2}); M\\left(\\frac{1}{2};0;0\\right)$.\n$\\Rightarrow \\vec{AM} = \\left(\\frac{1}{2};-1;0\\right); \\vec{B'C} = (1;0;-\\sqrt{2})$;\n$\\vec{AB'} = (0;-1;\\sqrt{2}), \\left[\\vec{AM}, \\vec{B'C}\\right] = \\left(\\sqrt{2}; \\frac{1}{\\sqrt{2}}; 1\\right)$\nVì $\\left[\\vec{AM}, \\vec{B'C}\\right] \\vec{AB'} = \\frac{1}{\\sqrt{2}}$ nên $AM$ và $B'C$ chéo nhau.\n$\\Rightarrow d(AM, B'C) = \\frac{\\left|\\left[\\vec{AM}, \\vec{B'C}\\right] \\vec{AB'}\\right|}{\\left|\\left[\\vec{AM}, \\vec{B'C}\\right]\\right|} = \\frac{\\frac{1}{\\sqrt{2}}}{\\sqrt{21+\\frac{1}{2}+1}} = \\frac{\\sqrt{7}}{7}$.\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q16",
+          "questionNumber": 16,
+          "text": "Cho tứ diện đều $ABCD$ có độ dài các cạnh bằng $2a$. Gọi $M, N$ lần lượt là trung điểm các cạnh $AC, BC$; $P$ là trọng tâm tam giác $BCD$. Mặt phẳng $(MNP)$ cắt tứ diện theo một thiết diện có diện tích là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-16-a",
+              "text": "$\\frac{a^2\\sqrt{11}}{2}$."
+            },
+            {
+              "id": "opt-16-b",
+              "text": "$\\frac{a^2\\sqrt{2}}{4}$."
+            },
+            {
+              "id": "opt-16-c",
+              "text": "$\\frac{a^2\\sqrt{11}}{4}$."
+            },
+            {
+              "id": "opt-16-d",
+              "text": "$\\frac{a^2\\sqrt{3}}{4}$."
+            }
+          ],
+          "correctAnswerId": "opt-16-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![hình chóp tam giác đều](/Images/fig_cau_0016_expl_0_1dc438.png)\n\n- **Trong tam giác $BCD$ có:** $P$ là trọng tâm, $N$ là trung điểm $BC$. Suy ra $N, P, D$ thẳng hàng. Vậy thiết diện là tam giác $MND$.\n\nXét tam giác $MND$, ta có $MN = \\frac{AB}{2} = a$;\n$DM = DN = \\frac{AD\\sqrt{3}}{2} = a\\sqrt{3}$.\nDo đó tam giác $MND$ cân tại $D$.\nGọi $H$ là trung điểm $MN$ suy ra $DH \\perp MN$.\nDiện tích tam giác\n$S_{\\Delta MND} = \\frac{1}{2}MN.DH = \\frac{1}{2}MN.\\sqrt{DM^2 - MH^2} = \\frac{a^2\\sqrt{11}}{4}$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q17",
+          "questionNumber": 17,
+          "text": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với $AD // BC; AD = 2BC$. Gọi $M$ là điểm trên cạnh $SD$ sao cho $SM = \\frac{1}{3}SD$. Gọi $N$ là giao điểm của cạnh bên $SC$ và mặt phẳng $(ABM)$. Tỉ số $\\frac{SN}{SC}$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-17-a",
+              "text": "$\\frac{2}{3}$."
+            },
+            {
+              "id": "opt-17-b",
+              "text": "$\\frac{3}{4}$."
+            },
+            {
+              "id": "opt-17-c",
+              "text": "$\\frac{1}{2}$."
+            },
+            {
+              "id": "opt-17-d",
+              "text": "$\\frac{4}{7}$."
+            }
+          ],
+          "correctAnswerId": "opt-17-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![hình chóp S.ABCD](/Images/fig_cau_0017_expl_0_ea58fe.png)\n\nGọi $F = AB \\cap CD; N = FM \\cap SC \\Rightarrow N = SC \\cap (ABM)$.\n- **$\\Delta ADF$ có:** $BC // AD; BC = \\frac{1}{2}AD \\Rightarrow C$ là trung điểm $DF$.\n- **Trong $(SCD)$:** kẻ $CE // NM \\ (E \\in SD) \\Rightarrow E$ là trung điểm của $MD$.\n\n$\\Rightarrow SM = ME = ED$\n$\\Rightarrow M$ là trung điểm $SE$. Mà $MN // CE$\n$\\Rightarrow MN$ là đường trung bình của $\\Delta SCE$.\n$\\Rightarrow N$ là trung điểm $SC$\n$\\Rightarrow \\frac{SN}{SC} = \\frac{1}{2}$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Hình học không gian"
+        },
+        {
+          "id": "dinh-luong-101-q18",
+          "questionNumber": 18,
+          "text": "Có bao nhiêu giá trị nguyên dương của $m$ không vượt quá $100$ để phương trình $4^{x+3} - m.2^{x+2} + 1 = 0$ có nghiệm?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-18-a",
+              "text": "$97$."
+            },
+            {
+              "id": "opt-18-b",
+              "text": "$96$."
+            },
+            {
+              "id": "opt-18-c",
+              "text": "$104$."
+            },
+            {
+              "id": "opt-18-d",
+              "text": "$103$."
+            }
+          ],
+          "correctAnswerId": "opt-18-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Ta có:** \\n$4^{x+3} - m.2^{x+2} + 1 = 0 \\Leftrightarrow \\frac{4^{x+3}+1}{2^{x+2}} = m$\\n$$\n$\\Leftrightarrow \\frac{2^{2x+6}}{2^{x+2}} + \\frac{1}{2^{x+2}} = m$\n$\\Leftrightarrow 2^{x+4} + \\frac{1}{2^{x+2}} = m \\quad (1)$\\nTa có: $2^{x+4} + \\frac{1}{2^{x+2}} = 2^2.2^{x+2} + \\frac{1}{2^{x+2}} \\geq 2\\sqrt{2^2.2^{x+2}.\\frac{1}{2^{x+2}}} = 2\\sqrt{2^2} = 4$\\nĐể phương trình $4^{x+3} - m.2^{x-2} + 1 = 0$ có nghiệm\\n$$\n$\\Leftrightarrow$ phương trình\n- **(1)** có nghiệm $\\Leftrightarrow m \\geq 4$\\nVì $m$ không vượt quá $100$ nên $m \\in [4; 100]$\n$\\Rightarrow$ Có $97$ số $m$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Mũ và Logarit"
+        },
+        {
+          "id": "dinh-luong-101-q19",
+          "questionNumber": 19,
+          "text": "Tổng các giá trị thực của tham số $m$ để hàm số $h(x) = \\begin{cases} \\frac{x^3+1}{x+1} \\text{ khi } x < -1 \\\\ mx^2 - x + m^2 \\text{ khi } x \\geq -1 \\end{cases}$ có giới hạn tại $x = -1$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-19-a",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-19-b",
+              "text": "$-3$."
+            },
+            {
+              "id": "opt-19-c",
+              "text": "$-1$."
+            },
+            {
+              "id": "opt-19-d",
+              "text": "$3$."
+            }
+          ],
+          "correctAnswerId": "opt-19-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa có $\\begin{cases} \\lim_{x \\to -1^-} h(x) = \\lim_{x$\n$\\to -1^-} \\frac{x^3+1}{x+1} = \\lim_{x$\n$\\to -1^-} (x^2 - x + 1) = 3 \\\\ \\lim_{x$\n$\\to -1^+} h(x) = \\lim_{x$\n$\\to -1^+} (mx^2 - x + m^2) = m^2 + m + 1 \\end{cases}$\\nHàm số có giới hạn tại $x = -1$ khi và chỉ khi $\\lim_{x$\n$\\to -1^-} h(x) = \\lim_{x$\n$\\to -1^+} h(x)$\\n$$\n$\\Leftrightarrow 3 = m^2 + m + 1$\n$\\Leftrightarrow m^2 + m - 2 = 0$\n$\\Leftrightarrow \\begin{bmatrix} m = 1 \\\\ m = -2 \\end{bmatrix}$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q20",
+          "questionNumber": 20,
+          "text": "Tìm các giá trị thực của tham số $m$ để hàm số $f(x) = \\begin{cases} m - 3 \\text{ khi } x < 1 \\\\ 1 - \\sqrt{7x^2 + 2} \\text{ khi } x \\geq 1 \\end{cases}$ để tồn tại $\\lim_{x \\to 1} f(x)$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-20-a",
+              "text": "$m = -1$."
+            },
+            {
+              "id": "opt-20-b",
+              "text": "$m = 1$."
+            },
+            {
+              "id": "opt-20-c",
+              "text": "$m = 5$."
+            },
+            {
+              "id": "opt-20-d",
+              "text": "$m = \\frac{11}{2}$."
+            }
+          ],
+          "correctAnswerId": "opt-20-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa có $\\begin{cases} \\lim_{x \\to 1^-} f(x) = \\lim_{x$\n$\\to 1^-} (m - 3) = m - 3 \\\\ \\lim_{x$\n$\\to 1^+} f(x) = \\lim_{x$\n$\\to 1^+} \\left(1 - \\sqrt{7x^2+2}\\right) = -2 \\end{cases}$\\nVậy ta có $\\lim_{x$\n$\\to 1^-} f(x) = \\lim_{x$\n$\\to 1^+} f(x)$\n$\\Leftrightarrow m - 3 = -2$\n$\\Leftrightarrow m = 1$\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-101-q21",
+          "questionNumber": 21,
+          "text": "Số nghiệm của phương trình $\\sqrt{x+9} + 2012\\sqrt{x+6} = 2012 + \\sqrt{(x+9)(x+6)}$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-21-a",
+              "text": "$2$."
+            },
+            {
+              "id": "opt-21-b",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-21-c",
+              "text": "$4$."
+            },
+            {
+              "id": "opt-21-d",
+              "text": "$3$."
+            }
+          ],
+          "correctAnswerId": "opt-21-a",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Điều kiện:** $x \\geq -6$.\\nPhương trình $\\Leftrightarrow 2012\\sqrt{x+6} - 2012 + \\sqrt{x+9} - \\sqrt{(x+9)(x+6)} = 0$\\n$$\n$\\Leftrightarrow 2012\\left(\\sqrt{x+6}-1\\right) - \\sqrt{x+9}\\left(\\sqrt{x+6}-1\\right) = 0$\\n$$\n$\\Leftrightarrow \\left(\\sqrt{x+6}-1\\right)\\left(\\sqrt{x+9}-2012\\right) = 0$\\n$$\n$\\Leftrightarrow x = -5, x = 4048135$ (thỏa mãn điều kiện).\\nVậy tập nghiệm của phương trình đã cho là: $S = \\{-5; 4048135\\}$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q22",
+          "questionNumber": 22,
+          "text": "Một siêu thị cho ra mắt thử nghiệm 1 loại bánh ngọt mới và thực hiện khảo sát ý kiến của khách hàng ăn thử như sau (thang điểm đánh giá là 10):\n| 10 | 8 | 6 | 9 | 7 | 5 |\n| 6 | 8 | 9 | 5 | 7 | 8 |\n| 10 | 10 | 6 | 7 | 9 | 9 |\nTheo tiêu chuẩn của siêu thị, nếu điểm trung bình lớn hơn 7 và độ lệch chuẩn nhỏ hơn 1,5 thì sản phẩm sẽ được đưa vào bán chính thức. Hỏi loại bánh này có đủ điều kiện bán chính thức hay không?\n\n![bảng số liệu](/Images/fig_cau_0023_stem_0_90e1fa.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-22-a",
+              "text": "Không đủ do cả điểm trung bình và độ lệch chuẩn đều không đạt điều kiện."
+            },
+            {
+              "id": "opt-22-b",
+              "text": "Đủ."
+            },
+            {
+              "id": "opt-22-c",
+              "text": "Không đủ do điểm trung bình nhỏ hơn 7"
+            },
+            {
+              "id": "opt-22-d",
+              "text": "Không đủ do độ lệch chuẩn lớn hơn 1,5."
+            }
+          ],
+          "correctAnswerId": "opt-22-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![bảng tần số](/Images/fig_cau_0023_expl_1_b6086b.png)\n\nTa có bảng tần số như sau:\n| Điểm | 5 | 6 | 7 | 8 | 9 | 10 |\n| Tần số | 2 | 3 | 3 | 3 | 4 | 3 |\n\nĐiểm trung bình là $\\bar{x} = \\frac{5.2 + 6.3 + \\dots + 10.3}{18} = \\frac{139}{18} \\approx 7,72 > 7$.\nPhương sai là $s^2 = \\frac{2.(5-\\bar{x})^2 + 3.(6-\\bar{x})^2 + \\dots + 3.(10-\\bar{x})^2}{18} \\approx 2,645$\n$\\Rightarrow$ Độ lệch chuẩn $s = \\sqrt{s^2} \\approx 1,63 > 1,5$.\nVậy loại bánh này không đủ điều kiện bán chính thức do độ lệch chuẩn lớn hơn 1,5.\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng",
+          "imageUrl": "/Images/fig_cau_0023_stem_0_90e1fa.png"
+        },
+        {
+          "id": "dinh-luong-101-q23",
+          "questionNumber": 23,
+          "text": "Cho hai đường thẳng song song $d_1$ và $d_2$. Trên $d_1$ có 12 điểm phân biệt được tô màu đỏ, trên $d_2$ có 5 điểm phân biệt được tô màu xanh. Xét tất cả các tam giác được tạo thành khi nối các điểm đó với nhau. Chọn ngẫu nhiên một tam giác, khi đó xác suất để thu được tam giác có hai đỉnh màu đỏ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-23-a",
+              "text": "$\\frac{60}{421}$."
+            },
+            {
+              "id": "opt-23-b",
+              "text": "$\\frac{4}{15}$."
+            },
+            {
+              "id": "opt-23-c",
+              "text": "$\\frac{165}{421}$."
+            },
+            {
+              "id": "opt-23-d",
+              "text": "$\\frac{11}{15}$."
+            }
+          ],
+          "correctAnswerId": "opt-23-d",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Số phần tử của không gian mẫu:** $n(\\Omega) = C_{12}^1 \\cdot C_5^2 + C_{12}^2 \\cdot C_5^1$.\nGọi $A$ là biến cố \"thu được tam giác có hai đỉnh màu đỏ\". Khi đó\n\n**ta có:** $n(A) = C_{12}^2 \\cdot C_5^1$\nVậy $P(A) = \\frac{C_{12}^2 \\cdot C_5^1}{C_{12}^1 \\cdot C_5^2 + C_{12}^2 \\cdot C_5^1} = \\frac{11}{15}$.\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q24",
+          "questionNumber": 24,
+          "text": "Gọi $S$ là tập hợp tất cả các số tự nhiên gồm 6 chữ số và các chữ số thuộc tập hợp $\\{1; 2; 3; 4\\}$. Chọn ngẫu nhiên một số thuộc $S$, xác suất để số đó có mặt số 1 ít nhất một lần bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-24-a",
+              "text": "$\\frac{5}{6}$."
+            },
+            {
+              "id": "opt-24-b",
+              "text": "$\\frac{91}{1024}$."
+            },
+            {
+              "id": "opt-24-c",
+              "text": "$\\frac{3367}{4096}$."
+            },
+            {
+              "id": "opt-24-d",
+              "text": "$\\frac{729}{2048}$."
+            }
+          ],
+          "correctAnswerId": "opt-24-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa có số các số tự nhiên có 6 chữ số và các chữ số thuộc tập hợp $\\{1; 2; 3; 4\\}$ là $4 \\times 4 \\times 4 \\times 4 \\times 4 \\times 4 = 4^6$, suy ra $n(\\Omega) = 4^6$.\n- **Gọi $A$ là biến cố:** \"Số lấy được có mặt số 1 ít nhất một lần\".\n- **$\\Rightarrow \\overline{A}$ là biến cố:** \"Số lấy được không có mặt số 1\".\n\nKhi đó $n(\\overline{A}) = 3^6$.\nVậy xác suất cần tìm là $P(A) = 1 - P(\\overline{A}) = 1 - \\frac{3^6}{4^6} = \\frac{3367}{4096}$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q25",
+          "questionNumber": 25,
+          "text": "Từ các chữ số $0, 1, 2, 3, 4, 5, 6$ có thể lập được bao nhiêu số tự nhiên có 6 chữ số khác nhau, trong đó chữ số 2 và 3 đứng cạnh nhau?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-25-a",
+              "text": "$1260$ số."
+            },
+            {
+              "id": "opt-25-b",
+              "text": "$1440$ số."
+            },
+            {
+              "id": "opt-25-c",
+              "text": "$1008$ số."
+            },
+            {
+              "id": "opt-25-d",
+              "text": "$4320$ số."
+            }
+          ],
+          "correctAnswerId": "opt-25-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTập hợp các chữ số là $S = \\{0, 1, 2, 3, 4, 5, 6\\}$.\nTa cần lập số có dạng $\\overline{abcdef} (a \\neq 0)$ sao cho 2 và 3 luôn đứng cạnh nhau.\nĐầu tiên, ta ghép số 2 và số 3 thành một khối thống nhất, gọi là $\\bar{X}$.\nBây giờ ta xếp khối $\\bar{X}$ và 4 chữ số nữa vào 5 vị trí. Do chữ số đầu tiên $a \\neq 0$, ta chia làm 2 trường hợp để dễ kiểm soát:\n- **Trường hợp 1:** Khối $\\bar{X}$ đứng ở vị trí đầu tiên (chiếm vị trí $a$ và $b$)\n\nVì $\\bar{X}$ không chứa số 0 nên số chắc chắn đã thỏa mãn điều kiện chữ số đầu khác 0.\nCó 2 cách sắp xếp nội bộ khối $\\bar{X}$ này (là 23 hoặc 32).\nCòn lại 4 vị trí $(c, d, e, f)$, ta chọn 4 chữ số từ 5 chữ số còn lại $\\{0, 1, 4, 5, 6\\}$ để xếp vào: có $A_5^4 = 120$ cách.\n- **Số lượng số lập được là:** $2 \\times 120 = 240$ (số).\n- **Trường hợp 2:** Khối $\\bar{X}$ không đứng ở vị trí đầu tiên\n- **Vị trí của khối $\\bar{X}$ có 4 cách đặt:** chiếm các vị trí $(b, c), (c, d), (d, e)$, hoặc $(e, f)$.\n\nCó 2 cách sắp xếp nội bộ khối $\\bar{X}$ này (là 23 hoặc 32).\n- **Chọn chữ số cho vị trí $a$:** Vì $a \\neq 0$ và $a$ không thể lấy các số trong khối $\\bar{X}$, nên $a$ chỉ có thể lấy từ tập $\\{1, 4, 5, 6\\}$. Suy ra $a$ có 4 cách chọn.\n\nLúc này ta còn đúng 3 vị trí trống. Tập hợp các số còn lại để điền vào có 4 số. Số cách xếp là: $A_4^3 = 24$ cách.\n- **Số lượng số ở lập được là:** $4 \\times 2 \\times 4 \\times 24 = 768$ (số).\n- **Tổng số các số tự nhiên thỏa mãn yêu cầu đề bài là:** $240 + 768 = 1008$ (số)\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Tổ hợp và Xác suất"
+        },
+        {
+          "id": "dinh-luong-101-q26",
+          "questionNumber": 26,
+          "text": "Giả sử $(1 + x)(1 + x + x^2) \\dots (1 + x + x^2 + \\dots + x^n) = a_0 + a_1x + a_2x^2 + \\dots + a_mx^m$. Tính $\\sum_{r=0}^m a_r$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-26-a",
+              "text": "$n$."
+            },
+            {
+              "id": "opt-26-b",
+              "text": "$n!$"
+            },
+            {
+              "id": "opt-26-c",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-26-d",
+              "text": "$(n + 1)!$"
+            }
+          ],
+          "correctAnswerId": "opt-26-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa có $\\sum_{r=0}^m a_r = (1 + 1)(1 + 1 + 1^2) \\dots (1 + 1 + 1^2 + \\dots + 1^n) = 2 \\cdot 3 \\cdot 4 \\dots (n + 1) = (n + 1)!$.\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Tổ hợp và Xác suất"
+        },
+        {
+          "id": "dinh-luong-101-q27",
+          "questionNumber": 27,
+          "text": "Có tất cả bao nhiêu bộ số nguyên dương $(n, k)$ biết $n < 20$ và các số $C_n^{k-1}, C_n^k, C_n^{k+1}$ theo thứ tự đó là số hạng thứ nhất, thứ năm, thứ chín của một cấp số cộng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-27-a",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-27-b",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-27-c",
+              "text": "$4$."
+            },
+            {
+              "id": "opt-27-d",
+              "text": "$2$."
+            }
+          ],
+          "correctAnswerId": "opt-27-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCác số $C_n^{k-1}, z_2 = b, C_n^{k+1}$ theo thứ tự đó là số hạng thứ nhất, thứ năm, thứ chín của một cấp số cộng nên\n\n**ta có:** $C_n^{k-1} + C_n^{k+1} = 2C_n^k \\Leftrightarrow \\frac{n!}{(k+1)!(n-k-1)!} + \\frac{n!}{(k-1)!(n-k+1)!} = 2 \\frac{n!}{k!(n-k)!}$\n$\\Leftrightarrow \\frac{1}{k(k+1)} + \\frac{1}{(n-k)(n-k+1)} = \\frac{2}{k(n-k)}$\n$\\Leftrightarrow (n-2k)^2 = n + 2$. Do $n < 20$\n$\\Rightarrow n + 2 < 22$\n- **$n + 2$ là số chính phương, $n, k$ nguyên dương nên có các trường hợp sau:** +) $n + 2 = 4 \\Rightarrow n = 2; k = 2$. +) $n + 2 = 9$\n$\\Rightarrow n = 7; k = 2$ hoặc $k = 5$. +) $n + 2 = 16$\n$\\Rightarrow n = 14; k = 5$ hoặc $n = 14; k = 9$. Mà $k + 1 \\le n$ nên chỉ có 4 bộ thỏa mãn.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q28",
+          "questionNumber": 28,
+          "text": "Phương trình $4\\sin^4 x + 12\\cos^2 x - 7 = 0$ có nghiệm là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-28-a",
+              "text": "$x = -\\frac{\\pi}{4} + k\\pi$."
+            },
+            {
+              "id": "opt-28-b",
+              "text": "$x = \\pm \\frac{\\pi}{4} + k2\\pi$."
+            },
+            {
+              "id": "opt-28-c",
+              "text": "$x = \\frac{\\pi}{4} + k\\frac{\\pi}{2}$."
+            },
+            {
+              "id": "opt-28-d",
+              "text": "$x = \\frac{\\pi}{4} + k\\pi$."
+            }
+          ],
+          "correctAnswerId": "opt-28-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$4\\sin^4 x + 12\\cos^2 x - 7 = 0$\n$\\Leftrightarrow 4\\sin^4 x + 12(1 - \\sin^2 x) - 7 = 0$\n$\\Leftrightarrow 4\\sin^4 x - 12\\sin^2 x + 5 = 0$\n$\\Leftrightarrow \\begin{cases} \\sin^2 x = \\frac{1}{2} \\\\ \\sin^2 x = \\frac{5}{2} (L) \\end{cases}$\n$\\Leftrightarrow \\sin x = \\pm \\frac{1}{\\sqrt{2}}$\n$\\Leftrightarrow x = \\frac{\\pi}{4} + k\\frac{\\pi}{2}$\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Hàm số và Đồ thị"
+        },
+        {
+          "id": "dinh-luong-101-q29",
+          "questionNumber": 29,
+          "text": "Có bao nhiêu số tự nhiên có 5 chữ số tận cùng là 1 và chia hết cho 7?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-29-a",
+              "text": "1286."
+            },
+            {
+              "id": "opt-29-b",
+              "text": "1285."
+            },
+            {
+              "id": "opt-29-c",
+              "text": "12855."
+            },
+            {
+              "id": "opt-29-d",
+              "text": "12856."
+            }
+          ],
+          "correctAnswerId": "opt-29-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGiả sử số tự nhiên thỏa mãn đề bài là \\(\\overline{abcd1}\\).\n\n**Ta có:** \\(\\overline{abcd1} = 10\\overline{abcd} + 1 = 3\\overline{abcd} + 7\\overline{abcd} + 1\\).\nSố này chia hết cho 7 khi \\(3\\overline{abcd} + 1\\) chia hết cho 7. Khi đó\n\\(3\\overline{abcd} + 1 = 7k \\Rightarrow \\overline{abcd} = 2k + \\frac{k - 1}{3}\\) là số nguyên (với \\(k \\in \\mathbb{N}\\)).\n\\(\\Rightarrow k = 3l + 1\\) (với \\(l \\in \\mathbb{N}\\))\n\\(\\Rightarrow \\overline{abcd} = 7l + 2\\)\n\\(\\Rightarrow 1000 \\le 7l + 2 \\le 9999\\)\n\\(\\Leftrightarrow \\frac{998}{7} \\le l \\le \\frac{9997}{7}\\)\n\\(\\Rightarrow 143 \\le l \\le 1428\\) (do \\(l \\in \\mathbb{N}\\)).\nSuy ra có \\(1428 - 143 + 1 = 1286\\) giá trị của \\(l\\).\nVậy có \\(1286\\) số thỏa mãn điều kiện bài toán.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Tổ hợp và Xác suất"
+        },
+        {
+          "id": "dinh-luong-101-q30",
+          "questionNumber": 30,
+          "text": "Câu 207. Cho hai số thực dương $x, y$ thay đổi thỏa mãn đẳng thức $(xy - 1). 2^{2xy - 1} = (x^2 + y). 2^{x^2 + y}$. Tìm giá trị nhỏ nhất $y_{\\min}$ của $y$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-30-a",
+              "text": "$y_{\\min} = 3$."
+            },
+            {
+              "id": "opt-30-b",
+              "text": "$y_{\\min} = 2$."
+            },
+            {
+              "id": "opt-30-c",
+              "text": "$y_{\\min} = 1$."
+            },
+            {
+              "id": "opt-30-d",
+              "text": "$y_{\\min} = \\sqrt{3}$."
+            }
+          ],
+          "correctAnswerId": "opt-30-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa có $(xy - 1)2^{2xy - 1} = (x^2 + y)2^{x^2 + y} \\Leftrightarrow (2xy - 1 - 1)2^{2xy - 1} = (x^2 + y)2^{x^2 + y + 1} \\quad (1)$\nXét hàm $f(t) = (t - 1). 2^t$ với $t \\geq 1$.\nKhi đó $f'(t) = 2^t + (t - 1). 2^t. \\ln 2 > 0$ với $\\forall t \\geq 1$.\nTừ $(1) \\Leftrightarrow 2xy - 1 = x^2 + y + 1$\n$\\Leftrightarrow y = \\frac{x^2 + 2}{2x - 1}$\n$y' = \\frac{2x^2 - 2x - 4}{(2x - 1)^2} = 0 \\Leftrightarrow 2x^2 - 2x - 4 = 0$\n$\\Leftrightarrow \\left$\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q31",
+          "questionNumber": 31,
+          "text": "Cho $x, y$ là các số thực dương. Xét các hình chóp $S.ABC$ có $SA = x$, $BC = y$, các cạnh còn lại đều bằng $1$. Khi $x, y$ thay đổi, thể tích khối chóp $S.ABC$ có giá trị lớn nhất là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-31-a",
+              "text": "$\\frac{2\\sqrt{3}}{27}$."
+            },
+            {
+              "id": "opt-31-b",
+              "text": "$\\frac{1}{8}$."
+            },
+            {
+              "id": "opt-31-c",
+              "text": "$\\frac{\\sqrt{3}}{8}$."
+            },
+            {
+              "id": "opt-31-d",
+              "text": "$\\frac{\\sqrt{2}}{12}$."
+            }
+          ],
+          "correctAnswerId": "opt-31-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![khối chóp tam giác](/Images/fig_cau_0032_expl_0_0a46ef.png)\n\nGọi $M, N$ lần lượt là trung điểm của $SA, BC$. Ta dễ dàng chứng minh được $MN$ là đoạn vuông góc chung của $SA$ và $BC$.\nSuy ra $V_{S.ABC} = 2V_{S.MBC}$.\nTa có $4MN^2 = 4MB^2 - y^2$; $MB^2 = 1 - \\frac{x^2}{4}$.\nThay vào ta được $4MN^2 = 4MB^2 - y^2 = 4 - x^2 - y^2 \\Rightarrow MN = \\frac{\\sqrt{4 - x^2 - y^2}}{2}$.\nVậy $V_{SABC} = 2V_{S.MBC} = \\frac{x}{3} \\cdot \\frac{1}{2}MN.BC = \\frac{1}{12}xy\\sqrt{4 - x^2 - y^2} = \\frac{1}{12}\\sqrt{x^2.y^2(4 - x^2 - y^2)}$.\nTheo bất đẳng thức trung bình cộng - trung bình nhân ta có $x^2.y^2(4 - x^2 - y^2) \\le \\left(\\frac{4}{3}\\right)^3 = \\frac{64}{27}$.\nVậy $V_{S.ABC} \\le \\frac{2\\sqrt{3}}{27}$. Dấu bằng đạt được khi $x = y = \\frac{2\\sqrt{3}}{3}$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q32",
+          "questionNumber": 32,
+          "text": "Biết $F(x)$ là một nguyên hàm của hàm số $f(x) = \\sin 2x$ và đồ thị hàm số $y = F(x)$ đi qua điểm $M(0; 2)$. Giá trị của $F\\left(\\frac{\\pi}{2}\\right)$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "3",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Ta có:** $F(x) = \\int \\sin 2x dx = -\\frac{1}{2}\\cos 2x + C$.\nĐồ thị hàm số $y = F(x)$ đi qua điểm $M(0; 2) \\Leftrightarrow 2 = -\\frac{1}{2}\\cos 0 + C$\n$\\Rightarrow C = \\frac{5}{2}$.\n$\\Rightarrow F(x) = -\\frac{1}{2}\\cos 2x + \\frac{5}{2}$\n$\\Rightarrow F\\left(\\frac{\\pi}{2}\\right) = 3$.\n\n**Kết luận:**\nĐáp số cần điền là 3.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q33",
+          "questionNumber": 33,
+          "text": "Một vật chuyển động trên đường thẳng có quãng đường di chuyển trong khoảng thời gian $t$ (giây) được cho bởi phương trình $s(t) = -\\frac{1}{3}t^3 + 6t^2 \\; (m)$, với $0 \\le t \\le 12$. Tính từ khi bắt đầu di chuyển đến thời điểm vận tốc của vật đạt giá trị lớn nhất thì vật di chuyển được quãng đường dài bao nhiêu mét?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "144",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![bảng biến thiên](/Images/fig_cau_0034_expl_0_cfb227.png)\n\n**Ta có:** $v(t) = s'(t) = -t^2 + 12t \\Rightarrow v'(t) = -2t + 12$; $v'(t) = 0$\n$\\Leftrightarrow t = 6$\\nBảng biến thiên của hàm số $v(t)$ trên $[0; 12]$:\\nVậy $\\max_{[0;12]} v(t) = 36$\n$\\Leftrightarrow t = 6$.\\nKhi $t = 6$ thì quãng đường vật di chuyển được là $s(6) = 144 \\; (m)$.\n\n**Kết luận:**\nĐáp số cần điền là 144.",
+          "subject": "Toán học",
+          "topic": "Toán thực tế"
+        },
+        {
+          "id": "dinh-luong-101-q34",
+          "questionNumber": 34,
+          "text": "Gọi $F(x)$ là nguyên hàm của hàm số $f(x) = (2x - 3)^2$ thỏa mãn $F(0) = \\frac{1}{2}$. Giá trị của biểu thức $\\log_2 [3F(2) - 2F(1)]$ bằng bao nhiêu (làm tròn đến hàng đơn vị)?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "3",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa có $F(x) = \\int (2x - 3)^2 dx = \\frac{1}{2} \\int (2x - 3)^2 d(2x - 3) = \\frac{1}{2} \\frac{(2x - 3)^3}{3} + C = \\frac{(2x - 3)^3}{6} + C$.\nKhi đó $F(0) = \\frac{1}{2} \\Leftrightarrow \\frac{-27}{6} + C = \\frac{1}{2}$\n$\\Leftrightarrow C = 5$\n$\\Rightarrow F(x) = \\frac{(2x - 3)^3}{6} + 5$.\nDo đó $\\log_2 [3F(2) - 2F(1)] = \\log_2 \\left[ 3 \\left( \\frac{1}{6} + 5 \\right) - 2 \\left( \\frac{-1}{6} + 5 \\right) \\right] = \\log_2 \\left( \\frac{5}{6} + 5 \\right) \\approx 3$\n\n**Kết luận:**\nĐáp số cần điền là 3.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q35",
+          "questionNumber": 35,
+          "text": "Một chiếc tàu ngầm có dạng hình cầu có phương trình là $x^2 + y^2 + z^2 - 40x - 30y - 100z + 3100 = 0$ trong không gian $Oxyz$ (đơn vị trên trục: $m$) đang ở độ sâu $50m$ so với mặt nước biển (tính đến tâm của tàu). Trên tàu có gắn một thiết bị đo thám ở vị trí cách xa mặt nước nhất có thể. Khoảng cách từ thiết bị đo thám đến bề mặt nước biển là bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "55",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![sơ đồ minh họa tàu ngầm](/Images/fig_cau_0036_expl_0_a51e35.png)\n\nBán kính của chiếc tàu ngầm là $R = \\sqrt{20^2 + 15^2 + 50^2 - 3100} = 5 \\ (m)$.\\nVậy khoảng cách từ thiết bị đo thám đến bề mặt nước biển là $50 + 5 = 55 \\ (m)$.\n\n**Kết luận:**\nĐáp số cần điền là 55.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q36",
+          "questionNumber": 36,
+          "text": "Từ các chữ số 0, 1, 2, 3, 4, 5 có thể lập được bao nhiêu số tự nhiên mà mỗi số có 6 chữ số khác nhau và chữ số 2 đứng cạnh chữ số 3?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "192",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa coi hai chữ số 2 và 3 liền nhau thành chữ số kép, ta đặt tên là $a$.\\nBài toán trở thành: “ Có 5 chữ số là 0, 1, 4, 5 và $a$. Có thể lập được bao nhiêu số tự nhiên mà mỗi số có 5 chữ số khác nhau?”\\nGợi chữ số thỏa mãn có dạng $\\overline{a_{1}a_{2}a_{3}a_{4}a_{5}}$\\nTa có $a_{1} \\in \\{1; 4; 5; a\\}$: có 4 cách chọn và $\\overline{a_{2}a_{3}a_{4}a_{5}}$ có $4! = 24$ cách\\nVậy số các số cần tìm của bài toán trên là: $4.24 = 96$ (số).\\nDo có 2 cách tạo ra chữ số $a$ là $23$ hoặc $32$.\\nVậy số các số thỏa mãn bài toán là: $96.2 = 192$ (số).\n\n**Kết luận:**\nĐáp số cần điền là 192.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q37",
+          "questionNumber": 37,
+          "text": "Người quản lí của một khu chung cư có 100 căn hộ cho thuê nhận thấy rằng tất cả các căn hộ sẽ có người thuê nếu giá thuê một căn hộ là 8 triệu đồng một tháng. Một cuộc khảo sát thị trường cho thấy rằng, trung bình cứ mỗi lần tăng giá thuê căn hộ thêm 100 nghìn đồng thì sẽ có thêm một căn hộ bị bỏ trống. Người quản lí nên đặt giá thuê(triệu) mỗi căn hộ là bao nhiêu để doanh thu là lớn nhất?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "9",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![bảng biến thiên](/Images/fig_cau_0038_expl_0_ca415a.png)\n\nGọi $x$ là số lần tăng giá ($0 < x < 100$).\nMỗi lần tăng giá thì số căn hộ cho thuê là $100 - x$ (căn).\n- **Số tiền thuê căn hộ sau mỗi lần tăng là:** $8000000 + 100000x$\n\nKhi đó tổng số tiền cho thuê căn hộ 1 tháng là:\n$y = (8000000 + 100000x)(100 - x) = 800000000 - 8000000x + 10000000x - 100000x^2$\n$= 800000000 + 2000000x - 100000x^2$\nBài toán trở thành tìm $x$ để $y$ lớn nhất. Ta có $y' = -200000x + 2000000$; $y' = 0 \\Leftrightarrow x = 10$.\nBảng biến thiên\nDựa vào bảng biến thiên ta thấy doanh thu lớn nhất khi người quản lí đặt giá thuê căn hộ là $8000000 + 100000.10 = 9000000$ (đồng).\n\n**Kết luận:**\nĐáp số cần điền là 9.",
+          "subject": "Toán học",
+          "topic": "Hàm số và Đồ thị"
+        },
+        {
+          "id": "dinh-luong-101-q38",
+          "questionNumber": 38,
+          "text": "Gọi $x_1, x_2$ là nghiệm của phương trình $(2-\\sqrt{3})^x + (2+\\sqrt{3})^x = 4$. Khi đó $x_1^2 + 2x_2^2$ bằng",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "3",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Ta có:** $(2-\\sqrt{3})^x . (2+\\sqrt{3})^x = 1$. Đặt $t = (2-\\sqrt{3})^x, t > 0 \\Rightarrow (2+\\sqrt{3})^x = \\frac{1}{t}$.\n- **Phương trình trở thành:** $t + \\frac{1}{t} = 4 \\Rightarrow t^2 - 4t + 1 = 0$\n$\\Leftrightarrow t = 2 \\pm \\sqrt{3}$.\n\nVới $t = 2-\\sqrt{3} \\Rightarrow (2-\\sqrt{3})^x = 2-\\sqrt{3}$\n$\\Leftrightarrow x = 1$.\nVới $t = 2+\\sqrt{3} \\Rightarrow (2-\\sqrt{3})^x = 2+\\sqrt{3}$\n$\\Leftrightarrow (2-\\sqrt{3})^x = (2-\\sqrt{3})^{-1}$\n$\\Leftrightarrow x = -1$.\nVậy $x_1^2 + 2x_2^2 = 3$.\n\n**Kết luận:**\nĐáp số cần điền là 3.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-101-q39",
+          "questionNumber": 39,
+          "text": "Cho một tấm nhôm hình vuông cạnh $12\\text{cm}$. Người ta cắt ở bốn góc của tấm nhôm đó bốn hình vuông bằng nhau, mỗi hình vuông có cạnh $x (cm)$, rồi gấp tấm nhôm lại như hình vẽ dưới đây để được cái hộp không nắp. Tìm $x$ để được một cái hộp có thể tích lớn nhất.",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![bảng biến thiên](/Images/fig_cau_0040_expl_2_510449.png)\n\n- **Khi cắt tấm nhôm hình vuông và gập thành một cái hộp thì độ dài cạnh của cái hộp là:** $12-2x$\n\n**Ta có:** $V = S.h = (12-2x)^{2}.x = 4x^{3}-48x+144x$ với $0 < x \\le 6$\nBài toán trở thành tìm $x$ để $V$ lớn nhất.\n\n**Ta có:** $V'=12x^{2}-96x+144 \\Rightarrow V'=0$\n$\\Leftrightarrow 12x^{2}-96x+144=0$\n$\\Leftrightarrow \\begin{bmatrix} x=2 \\\\ x=6 \\end{bmatrix}$\nBảng biến thiên:\nVậy để thể tích hộp lớn nhất thì $x=2\\text{cm}$\n\n**Kết luận:**\nĐáp số cần điền là 2.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q40",
+          "questionNumber": 40,
+          "text": "Cho biết tính đến ngày 31 tháng 12 năm 2023, dân số nước ta có khoảng 99186471 người và người ta dự đoán tỷ lệ tăng dân số trong vòng 21 năm, từ năm 2020 đến năm 2040 là khoảng $0.99\\%$ một năm. Như vậy, nếu tỉ lệ tăng dân số hằng năm không đổi thì đến năm nào dân số nước ta ở mức 115triệu người?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2038",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nChọn năm 2023 làm mốc tính, số dân hàng tỉ lệ tăng dân số trong vòng 21, từ năm 2020 đến năm 2040 năm là khoảng $0,99\\%$ một năm, nên dân số nước ta sau $N$ năm $(-3 \\le N \\le 17)$ là:\n$S_N = 99186471 . (1 + 0.99\\%)^N$ để dân số là 115 triệu người thì $N$ phải thỏa mãn:\n$115000000 = 99186471 . (1 + 0.99\\%)^N$\n$\\Leftrightarrow \\left(1 + \\frac{0.99}{100}\\right)^N = \\frac{115000000}{99186471}$\n$\\Leftrightarrow N.\\ln(1,0099) = \\ln\\left(\\frac{115000000}{99186471}\\right)$\n$\\Leftrightarrow N = \\frac{\\ln\\left(\\frac{115000000}{99186471}\\right)}{\\ln(1,0099)} \\approx 15,016 \\approx 15$\nNhư vậy sau 15 năm, tức là năm 2038 thì dân số nước ta ở mức khoảng 115 triệu người.\n\n**Kết luận:**\nĐáp số cần điền là 2038.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q41",
+          "questionNumber": 41,
+          "text": "Cho hình chóp tứ giác đều $S.ABCD$, có đáy $ABCD$ là hình vuông tâm $O$. Các cạnh bên và các cạnh đáy đều bằng $a$. Gọi $M$ là trung điểm của $SC$. Tính góc giữa hai mặt phẳng $(MBD)$ và $(ABCD)$.\n\n![khối chóp tứ giác đều S.ABCD](/Images/fig_cau_0042_stem_0_4f1382.png)",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "45",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nDo $S.ABCD$ là hình chóp đều nên $SO \\perp (ABCD)$.\\nTa có $(MBD) \\cap (ABCD) = BD$ và $(SAC) \\perp BD$ nên $((MBD); (ABCD)) = (MO; AC) = \\varphi$.\\nMặt khác $MO \\parallel SA$ nên $\\varphi = \\widehat{SAC}$.\\nXét tam giác $SAO$ vuông tại $O$ có $\\cos \\varphi = \\frac{AO}{SA} = \\frac{\\frac{a\\sqrt{2}}{2}}{a} = \\frac{\\sqrt{2}}{2} \\Rightarrow \\varphi = 45^0$.\\nVậy góc giữa hai mặt phẳng $(MBD)$ và $(ABCD)$ bằng $45^0$.\n\n**Kết luận:**\nĐáp số cần điền là 45.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng",
+          "imageUrl": "/Images/fig_cau_0042_stem_0_4f1382.png"
+        },
+        {
+          "id": "dinh-luong-101-q42",
+          "questionNumber": 42,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc $(-2025; 2025)$ để hàm số $y = \\frac{m \\log_2 x - 2}{\\log_2 x - m - 1}$ nghịch biến trên $(4; +\\infty)$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2022",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐặt $t = \\log_2 x$. Ta có $x \\in (4; +\\infty) \\Leftrightarrow t \\in (2; +\\infty)$.\\nHàm số được viết lại $y = \\frac{mt - 2}{t - m - 1} \\quad (1)$.\\nVì $t = \\log_2 x$ đồng biến trên $(0; +\\infty)$ nên yêu cầu bài toán $$\n$\\Leftrightarrow (1)$ nghịch biến trên $(2; +\\infty)$\\n$$\n$\\Leftrightarrow \\begin{cases} -m(m + 1) + 2 < 0 \\\\ m + 1 \\le 2 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} \\left[\\begin{array}{l} m < -2 \\\\ m > 1 \\end{array}\\right. \\\\ m \\le 1 \\end{cases}$\n$\\Leftrightarrow m < -2$\\nKết hợp điều kiện $m$ thuộc $(-2025; 2025)$ nên có $2022$ giá trị $m$ thỏa mãn\n\n**Kết luận:**\nĐáp số cần điền là 2022.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-101-q43",
+          "questionNumber": 43,
+          "text": "Biết đồ thị hàm số $y = \\frac{x^2 - 4x + 5}{x - 2}$ có điểm cực tiểu là $M(x_0; y_0)$, giá trị của biểu thức $T = x_0 + y_0$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "5",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![bảng biến thiên](/Images/fig_cau_0044_expl_0_1292ec.png)\n\nTập xác định $D = \\mathbb{R} \\setminus \\{2\\}$\nTa có $y' = \\frac{x^2 - 4x + 3}{x - 2} = 0 \\Leftrightarrow \\begin{bmatrix} x = 3 \\\\ x = 1 \\end{bmatrix}$\nBảng biến thiên:\n$x$ | $-\\infty$ | $1$ | $2$ | $3$ | $+\\infty$\n---|---|---|---|---|---\n\n$f'(x)$ | $+$ | $0$ | $-$ | $-$ | $0$ | $+$\n$f(x)$ | $-\\infty$ $\\rightarrow$ $-2$ $$\n$\\rightarrow$ $-\\infty$ | $||$ | $+\\infty$ $$\n$\\rightarrow$ $2$ $$\n$\\rightarrow$ $+\\infty$\nDo đó điểm cực tiểu là $M(3; 2) \\Rightarrow T = x_0 + y_0 = 3 + 2 = 5$.\n\n**Kết luận:**\nĐáp số cần điền là 5.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q44",
+          "questionNumber": 44,
+          "text": "Một hộp chứa 5 viên bi màu đỏ được đánh số từ 1 đến 5, 6 viên bi màu xanh được đánh số từ 1 đến 6, 7 viên bi màu vàng được đánh số từ 1 đến 7. Lấy ngẫu nhiên 3 viên bi trong hộp. Gọi $p$ là xác suất 3 viên bi lấy được vừa khác màu vừa khác số. Tính $8160p$.",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "1250",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$n (\\Omega) = C_{18}^3 = 816$.\nGọi $A$ là biến cố 3 viên bi lấy được vừa khác màu vừa khác số.\n- **Chọn 1 viên bi màu đỏ:** 5 cách.\n- Chọn 1 viên bi màu xanh được đánh số thứ tự khác số thứ tự của viên bi đỏ đã chọn: 5 cách.\n- Chọn 1 viên bi màu vàng được đánh số thứ tự khác số thứ tự của viên bi đỏ và xanh đã chọn: 5 cách.\n\nSuy ra $n$\n- **(A)** = 5.5.5 = 125$.$\n\nXác suất 3 viên bi lấy được vừa khác màu vừa khác số là $p = \\frac{125}{816}$.\nVậy $8160p = 1250$.\n\n**Kết luận:**\nĐáp số cần điền là 1250.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q45",
+          "questionNumber": 45,
+          "text": "Có bao nhiêu cấp số cộng có ít nhất 20 số hạng thỏa mãn các số hạng của cấp số cộng là các số tự nhiên, công sai của cấp số cộng bằng 2 và tổng tất cả các số hạng bằng 6300?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "14",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGọi số hạng đầu của cấp số cộng là $a$, công sai $d = 2$, số số hạng của cấp số cộng là $n$, ($n \\ge 20$).\nTheo đề bài,\n\n**ta có:** $S_n = 6300 \\Rightarrow \\frac{n}{2} [2a + 2 (n - 1)] = 6300$\n$\\Leftrightarrow n (a + n - 1) = 6300$.\nDo $a$ và $n$ là các số tự nhiên nên suy ra $n$ là ước nguyên dương của 6300 và $n \\ge 20$.\nMặt khác, do $a \\ge 1$ nên $a + n - 1 \\ge n \\Rightarrow 6300 \\ge n^2$\n$\\Rightarrow n \\le 79$.\nSuy ra $n \\in \\{20; 21; 25; 28; 30; 35; 36; 42; 45; 50; 60; 63; 70; 75\\}$.\nVậy có tất cả 14 cấp số cộng thỏa mãn yếu cầu đề bài.\n\n**Kết luận:**\nĐáp số cần điền là 14.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q46",
+          "questionNumber": 46,
+          "text": "Một bàn cờ vua gồm $8 \\times 8$ ô vuông đơn vị, mỗi ô vuông đơn vị có cạnh bằng $1$ đơn vị. Từ các ô vuông đơn vị trên bàn cờ, ta có thể tạo thành một hình vuông hoặc hình chữ nhật mới. Chọn ngẫu nhiên một hình chữ nhật trên bàn cờ. Xác suất để hình được chọn là một hình vuông có cạnh lớn hơn $4$ đơn vị là $\\frac{a}{b}$ với $\\frac{a}{b}$ là phân số tối giản và $a, b \\in \\mathbb{Z}$. Khi đó $T = 3a + b$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "231",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa thấy một bàn cờ vua gồm $8x8$ ô vuông gồm có $9$ đoạn thẳng nằm dọc và $9$ đoạn thẳng nằm ngang. Một hình chữ nhật được tạo bởi $2$ đoạn thẳng nằm dọc và $2$ đoạn thẳng nằm ngang. Vậy số hình chữ nhật là $C_9^2 \\cdot C_9^2 = 1296$.\n- **Suy ra số phần tử của không gian mẫu là:** $n(\\Omega) = 1296$.\n- **Gọi $A$ là biến cố:** “Hình được chọn là một hình vuông có cạnh lớn hơn $4$ đơn vị”.\n- **+, Trường hợp 1:** $a = 5$, suy ra mỗi hình vuông tạo thành từ $2$ đoạn thẳng nằm dọc cách nhau $5$ đơn vị và $2$ đoạn thẳng nằm ngang cách nhau $5$ đơn vị, có: $4 \\cdot 4 = 16$ (hình vuông).\n- **+, Trường hợp 2:** $a = 6$, suy ra mỗi hình vuông tạo thành từ $2$ đoạn thẳng nằm dọc cách nhau $6$ đơn vị và $2$ đoạn thẳng nằm ngang cách nhau $6$ đơn vị, có: $3 \\cdot 3 = 9$ (hình vuông).\n- **+, Trường hợp 3:** $a = 7$, suy ra mỗi hình vuông tạo thành từ $2$ đoạn thẳng nằm dọc cách nhau $7$ đơn vị và $2$ đoạn thẳng nằm ngang cách nhau $7$ đơn vị, có: $2 \\cdot 2 = 4$ (hình vuông).\n- **+, Trường hợp 4:** $a = 8$, suy ra mỗi hình vuông tạo thành từ $2$ đoạn thẳng nằm dọc cách nhau $8$ đơn vị và $2$ đoạn thẳng nằm ngang cách nhau $8$ đơn vị, có: $1 \\cdot 1 = 1$ (hình vuông).\n\nSuy ra $n(A) = 16 + 9 + 4 + 1 = 30$.\n- **Xác suất của biến cố $A$ là $P(A) = \\frac{30}{1296} = \\frac{5}{216} = \\frac{a}{b}$. Suy ra:** $a = 5, b = 216$.\n\nVậy $T = 3a + b = 3 \\cdot 5 + 216 = 231$.\n\n**Kết luận:**\nĐáp số cần điền là 231.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-101-q47",
+          "questionNumber": 47,
+          "text": "Nhà văn đọc tác phẩm gì?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-47-a",
+              "text": "Thơ."
+            },
+            {
+              "id": "opt-47-b",
+              "text": "Kịch."
+            },
+            {
+              "id": "opt-47-c",
+              "text": "Sử."
+            },
+            {
+              "id": "opt-47-d",
+              "text": "Không xác định được."
+            }
+          ],
+          "correctAnswerId": "opt-47-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nXét theo nghề nghiệp.\n\n**Ta có:**\nNhà văn không đọc tác phẩm sử nên chỉ có thể đọc thơ hoặc kịch.\nNhưng nhà thơ đã đọc kịch, suy ra nhà văn đọc thơ.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Toán thực tế"
+        },
+        {
+          "id": "dinh-luong-101-q48",
+          "questionNumber": 48,
+          "text": "Nhà văn tên là gì?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "An."
+            },
+            {
+              "id": "opt-48-b",
+              "text": "Vân."
+            },
+            {
+              "id": "opt-48-c",
+              "text": "Đạt."
+            },
+            {
+              "id": "opt-48-d",
+              "text": "Khoa."
+            }
+          ],
+          "correctAnswerId": "opt-48-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐể theo dõi, ta viết kết quả theo sơ đồ sau:\nTrong đó ký hiệu Văn $\\rightarrow$ Thơ với nghĩa nhà văn đọc tác phẩm thơ.\nVì An và Vân trước đây đã đọc tác phẩm của nhau và Nhà văn trẻ vừa mới ra đời tác phẩm đầu tiên nên An và Vân không phải là nhà Văn.\nĐạt không đọc thơ $\\Rightarrow$ Đạt không phải nhà thơ. Mà nhà Văn đọc thơ nên Đạt không phải là nhà Văn.\nVậy Khoa là nhà văn.\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Toán thực tế"
+        },
+        {
+          "id": "dinh-luong-101-q49",
+          "questionNumber": 49,
+          "text": "Ai là nhà sử học?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-49-a",
+              "text": "Vân"
+            },
+            {
+              "id": "opt-49-b",
+              "text": "An"
+            },
+            {
+              "id": "opt-49-c",
+              "text": "Đạt"
+            },
+            {
+              "id": "opt-49-d",
+              "text": "Khoa"
+            }
+          ],
+          "correctAnswerId": "opt-49-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐể theo dõi, ta viết kết quả theo sơ đồ sau:\nTheo giả thiết\n\n**ta có:** An và Vân trước đây đã đọc tác phẩm của nhau, nhưng giờ đây không có người nào mang theo tác phẩm của người kia và Vân đọc tác phẩm của Đạt $\\Rightarrow$ An đọc tác phẩm của Khoa và Vân đọc tác phẩm của Đạt.\nMà Khoa là nhà văn\n$\\Rightarrow$ An là nhà sử học.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Toán thực tế"
+        }
+      ]
+    }
+  ]
+}
