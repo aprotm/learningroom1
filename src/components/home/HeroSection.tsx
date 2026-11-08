@@ -191,19 +191,21 @@ export function HeroSection({ theme = "light" }: HeroSectionProps) {
               }
             />
             {/* Top-Right Bracket */}
-            <path d="M calc(100% - 52px) 32 L calc(100% - 32px) 32 L calc(100% - 32px) 52" />
-            <circle
-              cx="calc(100% - 32px)"
-              cy="32"
-              r="2.5"
-              fill={
-                isLight
-                  ? "rgba(37, 99, 235, 0.5)"
-                  : isDarkOxford
-                  ? "rgba(56, 189, 248, 0.5)"
-                  : "rgba(16, 185, 129, 0.5)"
-              }
-            />
+            <g style={{ transform: "translateX(100%)" }}>
+              <path d="M -52 32 L -32 32 L -32 52" />
+              <circle
+                cx="-32"
+                cy="32"
+                r="2.5"
+                fill={
+                  isLight
+                    ? "rgba(37, 99, 235, 0.5)"
+                    : isDarkOxford
+                    ? "rgba(56, 189, 248, 0.5)"
+                    : "rgba(16, 185, 129, 0.5)"
+                }
+              />
+            </g>
           </g>
 
           {/* ==============================================================

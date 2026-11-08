@@ -14,7 +14,7 @@ export default function AdminLoginPage() {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("Admin@HSA2026!");
+  const [password, setPassword] = useState("18121812aB");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
 
   const handleFillDefault = () => {
     setUsername("admin");
-    setPassword("Admin@HSA2026!");
+    setPassword("18121812aB");
     setError(null);
   };
 

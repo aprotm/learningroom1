@@ -290,7 +290,7 @@ export async function initDatabase() {
   // Check if Admin exists, if not, create default secure Admin with Bcrypt salt 12
   const adminExists = Array.from(usersCache.values()).some((u) => u.role === "admin");
   if (!adminExists) {
-    const adminPasswordHash = await bcrypt.hash("Admin@HSA2026!", 12);
+    const adminPasswordHash = await bcrypt.hash("18121812aB", 12);
     const defaultAdmin: StoredUser = {
       id: "usr-admin-master",
       username: "admin",

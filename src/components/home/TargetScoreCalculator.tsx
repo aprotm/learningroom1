@@ -17,6 +17,8 @@ import {
   ChevronUp,
   GraduationCap,
   TrendingUp,
+  Minus,
+  Plus,
 } from "lucide-react";
 import { UniversityLogoBadge } from "@/components/ui/UniversityLogoBadge";
 
@@ -159,6 +161,12 @@ export function TargetScoreCalculator() {
       applyDirectTotalScore(0);
     }
     setTotalInputRaw(null);
+  };
+
+  const handleStepTotal = (delta: number) => {
+    setTotalInputRaw(null);
+    const next = Math.max(0, Math.min(150, totalScore + delta));
+    applyDirectTotalScore(next);
   };
 
   const handleApplyPreset = (preset: Preset) => {
@@ -425,7 +433,15 @@ export function TargetScoreCalculator() {
             </label>
 
             <div className="flex items-center gap-3 flex-wrap">
-              <div className="relative flex items-center">
+              <div className="relative flex items-center bg-slate-900/90 rounded-xl border border-emerald-500/40 p-1 shadow-inner focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/30 transition-all">
+                <button
+                  type="button"
+                  onClick={() => handleStepTotal(-1)}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/15 active:scale-90 transition-all cursor-pointer bg-slate-800/80 border border-slate-700/80"
+                  aria-label="Giảm 1 điểm"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
                 <input
                   id={totalInputId}
                   type="number"
@@ -435,8 +451,16 @@ export function TargetScoreCalculator() {
                   onChange={(e) => handleTotalInputChange(e.target.value)}
                   onBlur={handleTotalInputBlur}
                   aria-label="Nhập tổng điểm HSA mục tiêu từ 0 đến 150"
-                  className="w-28 sm:w-32 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 focus:bg-white text-3xl sm:text-4xl font-mono font-extrabold text-[#34D399] focus:text-[#0F172A] text-center border-2 border-[#34D399]/50 focus:border-[#059669] focus:outline-none transition-all tabular-nums"
+                  className="w-16 sm:w-20 px-1 py-0.5 bg-transparent text-center text-2xl sm:text-3xl font-mono font-bold text-[#34D399] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none tabular-nums cursor-text"
                 />
+                <button
+                  type="button"
+                  onClick={() => handleStepTotal(1)}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/15 active:scale-90 transition-all cursor-pointer bg-slate-800/80 border border-slate-700/80"
+                  aria-label="Tăng 1 điểm"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
               </div>
 
               <div className="space-y-1">
@@ -494,12 +518,20 @@ export function TargetScoreCalculator() {
                   applyDirectTotalScore(parseInt(e.target.value, 10))
                 }
                 aria-label="Thanh kéo tổng điểm HSA từ 0 đến 150"
-                className="w-full h-2.5 bg-slate-700 rounded-lg accent-[#10B981] cursor-pointer"
+                className="w-full h-3 bg-slate-700 rounded-lg accent-[#10B981] cursor-pointer touch-none"
               />
 
-              {/* Segmented Visual Bar with Milestone Ticks (50%, 60%, 73.3%) */}
-              <div className="relative">
-                <div className="h-2.5 w-full bg-slate-900 border border-slate-700 rounded-full overflow-hidden flex">
+              {/* Segmented Visual Bar with Milestone Ticks (Clickable) */}
+              <div
+                className="relative cursor-pointer py-1 select-none"
+                title="Nhấp vào thanh để nhảy điểm nhanh"
+                onClick={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                  applyDirectTotalScore(Math.round(ratio * 150));
+                }}
+              >
+                <div className="h-3 w-full bg-slate-900 border border-slate-700 rounded-full overflow-hidden flex shadow-inner">
                   <div
                     style={{ width: `${(numQuant / 150) * 100}%` }}
                     className="bg-[#2563EB] h-full transition-all duration-200"
@@ -894,11 +926,15 @@ export function TargetScoreCalculator() {
                 onClick={() => {
                   setSelectedUniCode(uni.code);
                   setVisibleMajorCount(50);
+                  const el = document.getElementById("benchmark-major-table");
+                  if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                  }
                 }}
-                className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
                   isActive
-                    ? "bg-[#0B1528] text-white shadow-xs"
-                    : "bg-[#F8FAFC] text-[#0F172A] hover:border-[#059669] hover:text-[#059669] border border-[#E2E8F0]"
+                    ? "bg-[#059669] text-white shadow-md ring-2 ring-emerald-400 font-extrabold"
+                    : "bg-[#F8FAFC] text-[#0F172A] hover:border-[#059669] hover:text-[#059669] border border-[#CBD5E1]"
                 }`}
               >
                 <UniversityLogoBadge shortName={uni.shortName} fullName={uni.fullName} size="sm" />
@@ -906,7 +942,7 @@ export function TargetScoreCalculator() {
                 <span
                   className={`px-1.5 py-0.5 rounded font-mono text-xs ${
                     isActive
-                      ? "bg-white/15 text-white"
+                      ? "bg-white/25 text-white font-black"
                       : "bg-white text-[#475569]"
                   }`}
                 >

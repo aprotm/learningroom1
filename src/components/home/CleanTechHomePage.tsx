@@ -582,6 +582,17 @@ export function CleanTechHomePage({
                 </div>
 
                 <div className="flex items-center gap-2">
+                  {/* Tra cứu công thức nhanh */}
+                  <button
+                    type="button"
+                    onClick={() => setIsHandbookOpen(true)}
+                    className="min-h-[38px] px-3 py-1.5 rounded-xl font-sans text-xs font-bold border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9] hover:border-[#2563EB] flex items-center gap-1.5 transition-all cursor-pointer"
+                    title="Mở sổ tay công thức tra cứu nhanh Toán & Khoa học"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <span>Sổ tay công thức</span>
+                  </button>
+
                   {/* CBT Bookmark / Flag Button */}
                   <button
                     type="button"
@@ -1239,7 +1250,7 @@ export function CleanTechHomePage({
                 }`}
               >
                 <span>{pill.label}</span>
-                <span className={`px-2 py-0.5 rounded-full font-mono text-xs font-bold ${
+                <span className={`px-2 py-0.5 rounded-full font-sans text-[11px] font-bold tabular-nums ${
                   activeFilter === pill.id ? "bg-white/20 text-white" : "bg-[#F1F5F9] text-[#475569]"
                 }`}>
                   {pill.count}
@@ -1312,11 +1323,7 @@ export function CleanTechHomePage({
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                    <span className="text-xs font-mono text-[#475569] font-medium">
-                      Thi trên máy · 150đ
-                    </span>
-
+                  <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-end">
                     <Link
                       href={`/exam/${exam.id}`}
                       className="px-4 py-2 min-h-[38px] rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-sans font-bold text-xs shadow-2xs flex items-center gap-1 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
