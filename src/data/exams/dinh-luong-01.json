@@ -150,7 +150,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-5-c",
-          "explanation": "Với $m = 0$\n\n**ta có:** $y = -3x^2 + 5x \\Rightarrow y' = -6x + 5 < 0, \\forall x \\in (2; +\\infty)$.\nVới $m \\neq 0$ ta có $y' = 3mx^2 - 6x + 5 - m$.\nHàm số đã cho đồng biến trên $(2; +\\infty)$ khi và chỉ khi $y' \\ge 0, \\forall x \\in (2; +\\infty)$\n$\\Leftrightarrow 3mx^2 - 6x + 5 - m \\ge 0, \\forall x > 2 \\Leftrightarrow m \\ge \\frac{6x-5}{3x^2-1}, \\forall x > 2$\n$\\Leftrightarrow m \\ge \\max_{(2;+\\infty)} \\frac{6x-5}{3x^2-1}$.\nXét hàm số $f(x) = \\frac{6x-5}{3x^2-1}$ trên khoảng $(2; +\\infty)$.\n\n**Ta có:** $f'(x) = -\\frac{6(3x^2 - 5x + 1)}{(3x^2-1)^2} < 0; \\forall x \\in (2; +\\infty)$\n$\\Rightarrow$ Hàm số luôn nghịch biến trên $(2; +\\infty)$.\n$\\Rightarrow m \\ge \\max_{(2;+\\infty)} f(x) \\Leftrightarrow m \\ge f(2) = \\frac{7}{11}$.\nVậy $m \\in \\left$",
+          "explanation": "Với $m = 0$\n\n**ta có:** $y = -3x^2 + 5x \\Rightarrow y' = -6x + 5 < 0, \\forall x \\in (2; +\\infty)$.\nVới $m \\neq 0$ ta có $y' = 3mx^2 - 6x + 5 - m$.\nHàm số đã cho đồng biến trên $(2; +\\infty)$ khi và chỉ khi $y' \\ge 0, \\forall x \\in (2; +\\infty)$\n$\\Leftrightarrow 3mx^2 - 6x + 5 - m \\ge 0, \\forall x > 2 \\Leftrightarrow m \\ge \\frac{6x-5}{3x^2-1}, \\forall x > 2$\n$\\Leftrightarrow m \\ge \\max_{(2;+\\infty)} \\frac{6x-5}{3x^2-1}$.\nXét hàm số $f(x) = \\frac{6x-5}{3x^2-1}$ trên khoảng $(2; +\\infty)$.\n\n**Ta có:** $f'(x) = -\\frac{6(3x^2 - 5x + 1)}{(3x^2-1)^2} < 0; \\forall x \\in (2; +\\infty)$\n$\\Rightarrow$ Hàm số luôn nghịch biến trên $(2; +\\infty)$.\n$\\Rightarrow m \\ge \\max_{(2;+\\infty)} f(x) \\Leftrightarrow m \\ge f(2) = \\frac{7}{11}$.\nVậy $m \\in$",
           "subject": "Toán học",
           "topic": "Hàm số"
         },
@@ -374,7 +374,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-13-a",
-          "explanation": "Tập xác định: $D = \\mathbb{R} \\setminus \\{-m\\}$.\n\n**Ta có:** $y' = \\frac{m^2 - 4}{(x + m)^2}$.\nHàm số nghịch biến biến trên khoảng $(-1; 1) \\Leftrightarrow \\begin{cases} m^2 - 4 < 0 \\\\ -m \\ge 1 \\\\ -m \\le -1 \\end{cases} \\Leftrightarrow \\begin{cases} -2 < m < 2 \\\\ m \\le -1 \\\\ m \\ge 1 \\end{cases} \\Leftrightarrow \\begin{bmatrix} -2 < m \\le -1 \\\\ 1 \\le m < 2 \\end{bmatrix}$.\nVì $m$ nguyên nên $m \\in \\{-1; 1\\}$.",
+          "explanation": "Tập xác định: $D = \\mathbb{R} \\setminus \\{-m\\}$.\n\nTa có:\n$$y' = \\frac{m^2 - 4}{(x + m)^2}$$\n\nHàm số nghịch biến trên khoảng $(-1; 1)$ khi và chỉ khi:\n$$\\begin{cases} m^2 - 4 < 0 \\\\ \\left[ \\begin{array}{l} -m \\ge 1 \\\\ -m \\le -1 \\end{array} \\right. \\end{cases} \\Leftrightarrow \\begin{cases} -2 < m < 2 \\\\ \\left[ \\begin{array}{l} m \\le -1 \\\\ m \\ge 1 \\end{array} \\right. \\end{cases} \\Leftrightarrow \\left[ \\begin{array}{l} -2 < m \\le -1 \\\\ 1 \\le m < 2 \\end{array} \\right.$$\n\nVì $m$ là số nguyên nên $m \\in \\{-1; 1\\}$. Vậy có 2 giá trị nguyên của $m$ thỏa mãn.",
           "subject": "Toán học",
           "topic": "Hàm số"
         },
@@ -542,7 +542,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-19-a",
-          "explanation": "Gọi số cây ở hàng thứ $n$ là $u_n$.\n\n**Ta có:** $u_1 = 1, u_2 = 2, u_3 = 3, ...$ và $S = u_1 + u_2 + u_3 + ... + u_n = 3003$.\nNhận xét dãy số $(u_n)$ là cấp số cộng có $u_1 = 1$, công sai $d = 1$.\nKhi đó $S = \\frac{n[2u_1 + (n - 1)d]}{2} = 3003$.\nSuy ra $\\frac{n[2.1 + (n - 1)1]}{2} = 3003 \\Leftrightarrow n(n + 1) = 6006 \\Leftrightarrow n^2 + n - 6006 = 0 $$\\Leftrightarrow \\left[\\begin{array}{l} n = 77 \\text{ (thỏa mãn)} \\\\ n = -78 \\text{ (loại vì } n > 0) \\end{array}\\right.$$\nVậy số hàng cây được trồng là 77.\n\n**Kết luận:** Chọn đáp án A$.",
+          "explanation": "Gọi số cây ở hàng thứ $n$ là $u_n$.\n\n**Phương pháp:**\n- Dạng toán: Cấp số cộng và tổng số hạng.\n- Mấu chốt tư duy: Số cây mỗi hàng lập thành cấp số cộng với $u_1 = 1, d = 1$. Tổng số cây là $S_n = \\dfrac{n(2u_1 + (n - 1)d)}{2} = 3003$.\n\n**Lời giải chi tiết:**\n- Bước 1: Thiết lập phương trình tổng số cây:\n  $$\\dfrac{n[2 \\cdot 1 + (n - 1) \\cdot 1]}{2} = 3003$$\n  $$\\Leftrightarrow n(n + 1) = 6006$$\n  $$\\Leftrightarrow n^2 + n - 6006 = 0$$\n- Bước 2: Giải phương trình tìm $n$:\n  $$\\left[\\begin{array}{l} n = 77 \\text{ (thỏa mãn)} \\\\ n = -78 \\text{ (loại vì } n > 0) \\end{array}\\right.$$\n\n**Kết luận:**\n- Số hàng cây được trồng là 77 hàng.\n- Đáp án: A",
           "subject": "Toán học",
           "topic": "Dãy số & Cấp số"
         },
@@ -570,14 +570,14 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-20-b",
-          "explanation": "Điều kiện: $xy \\neq 0$.\n\n**Ta có:** $x - \\frac{1}{x} = y - \\frac{1}{y} \\Leftrightarrow x - y - \\frac{1}{x} + \\frac{1}{y} = 0 \\Leftrightarrow x - y + \\frac{x - y}{xy} = 0 \\Leftrightarrow (x - y)\\left(1 + \\frac{1}{xy}\\right) = 0$\n\nTH 1. $x = y$ thế vào $2y = x^3 + 1$ ta được:\n$$x^3 - 2x + 1 = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 1 \\\\ x = \\dfrac{-1 \\pm \\sqrt{5}}{2} \\text{ (thỏa mãn)} \\end{array}\\right.$$\n\nTH 2. $1 + \\frac{1}{xy} = 0 \\Leftrightarrow y = -\\frac{1}{x}$ thế vào $2y = x^3 + 1$ ta được:\n$$x^4 + x + 2 = 0 \\Leftrightarrow \\left(x^2 - \\frac{1}{2}\\right)^2 + \\left(x + \\frac{1}{2}\\right)^2 + \\frac{3}{2} = 0 \\text{ (vô nghiệm)}$$\n\nVậy tập nghiệm của hệ phương trình là $S = \\left\\{(1; 1); \\left(\\frac{-1 + \\sqrt{5}}{2}; \\frac{-1 + \\sqrt{5}}{2}\\right); \\left(\\frac{-1 - \\sqrt{5}}{2}; \\frac{-1 - \\sqrt{5}}{2}\\right)\\}$.\nTrong đó chỉ có $1$ nghiệm nguyên là $(1; 1)$.\n\n**Kết luận:** Hệ có 1 nghiệm nguyên. Chọn đáp án B.",
+          "explanation": "Điều kiện: $xy \\neq 0$.\n\n**Ta có:** $x - \\frac{1}{x} = y - \\frac{1}{y} \\Leftrightarrow x - y - \\frac{1}{x} + \\frac{1}{y} = 0 \\Leftrightarrow x - y + \\frac{x - y}{xy} = 0 \\Leftrightarrow (x - y)\\left(1 + \\frac{1}{xy}\\right) = 0$\n\nTH 1. $x = y$ thế vào $2y = x^3 + 1$ ta được:\n$$x^3 - 2x + 1 = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 1 \\\\ x = \\dfrac{-1 \\pm \\sqrt{5}}{2} \\text{ (thỏa mãn)} \\end{array}\\right.\n\nTH 2. 1 + \\frac{1}{xy} = 0 \\Leftrightarrow y = -\\frac{1}{x} thế vào 2y = x^3 + 1 ta được:$$$x^4 + x + 2 = 0 \\Leftrightarrow \\left(x^2 - \\frac{1}{2}\\right)^2 + \\left(x + \\frac{1}{2}\\right)^2 + \\frac{3}{2} = 0 \\text{ (vô nghiệm)}$\n\nVậy tập nghiệm của hệ phương trình là $S = \\left\\{(1; 1); \\left(\\frac{-1 + \\sqrt{5}}{2}; \\frac{-1 + \\sqrt{5}}{2}\\right); \\left(\\frac{-1 - \\sqrt{5}}{2}; \\frac{-1 - \\sqrt{5}}{2}\\right)\\} \\right.$.\nTrong đó chỉ có $1$ nghiệm nguyên là $(1; 1)$.\n\n$**Kết luận:** Hệ có 1 nghiệm nguyên. Chọn đáp án B.$",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT"
         },
         {
           "id": "dinh-luong-01-q21",
           "questionNumber": 21,
-          "text": "Miền không tô màu (không kể đường thẳng $m, n$) trong hình là miền nghiệm của hệ bất phương trình nào sau đây?\n\n![Đồ thị miền nghiệm bất phương trình](/Images/fig_cau_0021_stem_0_01d77c.png)",
+          "text": "Miền không tô màu (không kể đường thẳng $m, n$) trong hình là miền nghiệm của hệ bất phương trình nào sau đây?",
           "options": [
             {
               "id": "opt-21-a",
@@ -598,7 +598,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-21-b",
-          "explanation": "+) Giả sử đường thẳng $m$ có phương trình là $ax + by = c \\ (a^2 + b^2 > 0)$.\nĐường thẳng $m$ trong hình đi qua hai điểm $(0; 1), (1; 0)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $m$ ta được:\n$\\left\\{\\begin{array}{l}a.0 + b.1 = c\\\\a.1 + b.0 = c\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}b = c\\\\a = c\\end{array}\\right.$\nChọn $c = 1 \\Rightarrow b = 1; a = 1$.\nPhương trình đường thẳng $m: x + y = 1$.\nĐiểm $O (0; 0) \\notin m$ và $0 + 0 < 1$ nên nửa mặt phẳng bờ $m$ không chứa điểm $O (0; 0)$ là miền nghiệm của bất phương trình $x + y > 1$.\n+) Giả sử đường thẳng $n$ có phương trình là $px + qy = l \\ (p^2 + q^2 > 0)$.\nĐường thẳng $n$ trong hình đi qua hai điểm $(0; 0), (2; 0)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $n$ ta được:\n$\\left\\{\\begin{array}{l}p.0 + q.0 = l\\\\p.2 + q.1 = l\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}l = 0\\\\q = -2p\\end{array}\\right.$\nChọn $p = 1 \\Rightarrow q = -2$.\nPhương trình đường thẳng $n: x - 2y = 0$.\nĐiểm $(1; 0) \\notin n$ và $1 - 2.0 > 0$ nên nửa mặt phẳng bờ $n$ không chứa điểm $(1; 0)$ là miền nghiệm của bất phương trình $x - 2y < 0$.\nVậy miền không tô màu (không kể đường thẳng $m, n$) là miền nghiệm của hệ bất phương trình $\\left\\{\\begin{array}{l}x + y > 1\\\\x - 2y < 0\\end{array}\\right.$.",
+          "explanation": "+) Giả sử đường thẳng $m$ có phương trình là $ax + by = c \\ (a^2 + b^2 > 0)$.\nĐường thẳng $m$ trong hình đi qua hai điểm $(0; 1), (1; 0)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $m$ ta được:\n$\\left\\{\\begin{array}{l}a.0 + b.1 = c\\\\a.1 + b.0 = c\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}b = c\\\\\\ a = c\\end{array}\\right.$\nChọn $c = 1 \\Rightarrow b = 1; a = 1$.\nPhương trình đường thẳng $m: x + y = 1$.\nĐiểm $O (0; 0) \\notin m$ và $0 + 0 < 1$ nên nửa mặt phẳng bờ $m$ không chứa điểm $O (0; 0)$ là miền nghiệm của bất phương trình $x + y > 1$.\n+) Giả sử đường thẳng $n$ có phương trình là $px + qy = l \\ (p^2 + q^2 > 0)$.\nĐường thẳng $n$ trong hình đi qua hai điểm $(0; 0), (2; 0)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $n$ ta được:\n$\\left\\{\\begin{array}{l}p.0 + q.0 = l\\\\p.2 + q.1 = l\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}l = 0\\\\\\ q = -2p\\end{array}\\right.$\nChọn $p = 1 \\Rightarrow q = -2$.\nPhương trình đường thẳng $n: x - 2y = 0$.\nĐiểm $(1; 0) \\notin n$ và $1 - 2.0 > 0$ nên nửa mặt phẳng bờ $n$ không chứa điểm $(1; 0)$ là miền nghiệm của bất phương trình $x - 2y < 0$.\nVậy miền không tô màu (không kể đường thẳng $m, n$) là miền nghiệm của hệ bất phương trình $\\left\\{\\begin{array}{l}x + y > 1\\\\x - 2y < 0\\end{array}\\right.$.",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT",
           "imageUrl": "/Images/fig_cau_0021_stem_0_01d77c.png",
@@ -740,7 +740,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-26-d",
-          "explanation": "Vì bắt buộc phải có môn Toán nên có $C_{8}^{5}$ cách chọn thêm 5 môn thi nữa.\\nSau đó xếp 6 môn vào 6 buổi có $6!$ cách xếp.\\nTheo quy tắc nhân\n\n**ta có:** $C_{8}^{5}.6! = 40320$ (cách xếp).",
+          "explanation": "Vì bắt buộc phải có môn Toán nên có $C_{8}^{5}$ cách chọn thêm 5 môn thi nữa.\nSau đó xếp 6 môn vào 6 buổi có $6!$ cách xếp.\nTheo quy tắc nhân\n\n**ta có:** $C_{8}^{5}.6! = 40320$ (cách xếp).",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy"
         },
@@ -824,7 +824,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-29-b",
-          "explanation": "$x^4 - 2(m + 1)x^2 + 2m + 1 = 0$\n- **(1)** Đặt $t = x^2, t \\ge 0$. Phương trình trở thành\n\n$t^2 - 2(m + 1)t + 2m + 1 = 0$\n- **(2)** Phương trình\n- **(1)** có bốn nghiệm phân biệt khi và chỉ khi\n- **(2)** có hai nghiệm\n\n$\\text{dương phân biệt } t_2 > t_1 > 0 \\iff \\begin{cases} \\Delta' > 0 \\\\ P > 0 \\\\ S > 0 \\end{cases} \\iff \\begin{cases} (m + 1)^2 - (2m + 1) > 0 \\\\ 2m + 1 > 0 \\\\ 2(m + 1) > 0 \\end{cases} \\iff -\\frac{1}{2} < m \\neq 0 \\text{ (I)} \\text{ (Chú ý: ta}$\n\\text{không cần phải xét điều kiện (I), nhưng khi tìm được giá trị } m \\text{ cần phải thử ngược lại) Khi đó phương trình (1)}\n\\text{có bốn nghiệm là } -\\sqrt{t_2}; -\\sqrt{t_1}; \\sqrt{t_1}; \\sqrt{t_2} \\text{ Bốn nghiệm này lập thành cấp số cộng khi}\n\\begin{cases} -\\sqrt{t_2} + \\sqrt{t_1} = -2\\sqrt{t_1} \\\\ -\\sqrt{t_1} + \\sqrt{t_2} = 2\\sqrt{t_1} \\end{cases} \\iff \\sqrt{t_2} = 3\\sqrt{t_1} \\iff t_2 = 9t_1 \\text{ Theo định lý Viet thì } \\begin{cases} t_1 + t_2 = 2(m + 1) \\\\ t_1t_2 = 2m + 1 \\end{cases}\n\\Rightarrow \\begin{cases} t_1 + 9t_1 = 2(m + 1) \\\\ t_19t_1 = 2m + 1 \\end{cases} \\Rightarrow 9m^2 - 32m - 16 = 0 \\iff \\begin{cases} m = 4 \\\\ m = -\\frac{4}{9} \\end{cases} (tmdk). \\text{ Vậy } m = 4 \\text{ hoặc } m = -\\frac{4}{9} \\text{ là}\n\\text{những giá trị cần tìm.}",
+          "explanation": "$x^4 - 2(m + 1)x^2 + 2m + 1 = 0$\n- **(1)** Đặt $t = x^2, t \\ge 0$. Phương trình trở thành\n\n$t^2 - 2(m + 1)t + 2m + 1 = 0$\n- **(2)** Phương trình\n- **(1)** có bốn nghiệm phân biệt khi và chỉ khi\n- **(2)** có hai nghiệm\n\n$\\text{dương phân biệt } t_2 > t_1 > 0 \\iff \\begin{cases} \\Delta' > 0 \\\\ P > 0 \\\\ S > 0 \\end{cases} \\iff \\begin{cases} (m + 1)^2 - (2m + 1) > 0 \\\\ 2m + 1 > 0 \\\\ 2(m + 1) > 0 \\end{cases} \\iff -\\frac{1}{2} < m \\neq 0 \\text{ (I)} \\text{ (Chú ý: ta}$\n\\text{không cần phải xét điều kiện (I), nhưng khi tìm được giá trị } m \\text{ cần phải thử ngược lại) Khi đó phương trình (1)}\n\\text{có bốn nghiệm là } $-\\sqrt{t_2}$; $-\\sqrt{t_1}$; $\\sqrt{t_1}$; $\\sqrt{t_2}$ \\text{ Bốn nghiệm này lập thành cấp số cộng khi}\n\n$$\\begin{cases} -\\sqrt{t_2} + \\sqrt{t_1} = -2\\sqrt{t_1} \\\\ -\\sqrt{t_1} + \\sqrt{t_2} = 2\\sqrt{t_1} \\end{cases}\n \\iff \\sqrt{t_2} = 3\\sqrt{t_1} \\iff t_2 = 9t_1 \\text{ Theo định lý Viet thì }$$\n$$\\begin{cases} t_1 + t_2 = 2(m + 1) \\\\ t_1t_2 = 2m + 1 \\end{cases}$$\n\n\n\\Rightarrow \n$$\\begin{cases} t_1 + 9t_1 = 2(m + 1) \\\\ t_19t_1 = 2m + 1 \\end{cases}\n \\Rightarrow 9m^2 - 32m - 16 = 0 \\iff$$\n$$\\begin{cases} m = 4 \\\\ m = -\\frac{4}{9} \\end{cases}$$\n\n (tmdk). \\text{ Vậy } m = 4 \\text{ hoặc } m = $-\\frac{4}{9}$ \\text{ là}\n\\text{những giá trị cần tìm.}",
           "subject": "Toán học",
           "topic": "Dãy số & Cấp số"
         },
@@ -937,7 +937,7 @@
         {
           "id": "dinh-luong-01-q35",
           "questionNumber": 35,
-          "text": "Kết quả khảo sát 50 khán giả đã xem một phim điện ảnh và cho điểm phim theo thang điểm 100 được thống kê dưới bảng sau đây:\n\\begin{tabular}{|l|l|l|l|l|l|}\n\\hline\n\\textbf{Số điểm} & $[50; 60)$ & $[60; 70)$ & $[70; 80)$ & $[80; 90)$ & $[90; 100)$ \\\\ \\hline\n\\textbf{Số người} & 4 & 7 & 9 & 18 & 12 \\\\ \\hline\n\\end{tabular}\nKhoảng tứ phân vị của mẫu số liệu ghép nhóm trên bằng bao nhiêu? Kết quả làm tròn đến hàng đơn vị.",
+          "text": "Kết quả khảo sát 50 khán giả đã xem một phim điện ảnh và cho điểm phim theo thang điểm 100 được thống kê dưới bảng sau đây:\n\n\n\n$$\\begin{array}{|c|c|c|c|c|c|} \\\\  \\\\ \\hline \\text{Số điểm} & [50; 60) & [60; 70) & [70; 80) & [80; 90) & [90; 100) \\\\  \\\\  \\\\ \\hline \\text{Số người} & 4 & 7 & 9 & 18 & 12 \\\\  \\\\  \\\\ \\hline \\end{array}$$\n\n\n\nKhoảng tứ phân vị của mẫu số liệu ghép nhóm trên bằng bao nhiêu? Kết quả làm tròn đến hàng đơn vị.",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "18",
@@ -981,7 +981,7 @@
         {
           "id": "dinh-luong-01-q39",
           "questionNumber": 39,
-          "text": "Một phần mềm 3D mô phỏng quá trình xây dựng một ngôi nhà đang thực hiện bước xây gạch thành bức tường như hình vẽ. Mặt trên của bức tường có phương trình $(P_1): x - y - z - 3 = 0$, mặt bên của bức tường có phương trình $(P_2): 2x + y + z = 0$, mặt trước của bức tường có phương trình $(P_3): ax + by + z + 2 = 0$. Giá trị của biểu thức $S = a + b$ bằng bao nhiêu để bức tường đảm bảo tính vuông vắn thẩm mỹ?\n\n![minh hoa hinh hoc khong gian 3D tuong gach va cac mat phang](/Images/fig_cau_0039_stem_0_5d911d.png)",
+          "text": "Một phần mềm 3D mô phỏng quá trình xây dựng một ngôi nhà đang thực hiện bước xây gạch thành bức tường như hình vẽ. Mặt trên của bức tường có phương trình $(P_1): x - y - z - 3 = 0$, mặt bên của bức tường có phương trình $(P_2): 2x + y + z = 0$, mặt trước của bức tường có phương trình $(P_3): ax + by + z + 2 = 0$. Giá trị của biểu thức $S = a + b$ bằng bao nhiêu để bức tường đảm bảo tính vuông vắn thẩm mỹ?",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "-1",
@@ -1009,7 +1009,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "21",
-          "explanation": "Giải thích\\nĐặt $t = 4^x, t > 0$. Ta có\\n$16^x - 5 \\cdot 4^x + 4 \\ge 0$ trở thành $t^2 - 5t + 4 \\ge 0 \\Leftrightarrow \\begin{bmatrix} t \\ge 4 \\\\ t \\le 1 \\end{bmatrix} \\Leftrightarrow \\begin{bmatrix} t \\ge 4 \\\\ 0 < t \\le 1 \\end{bmatrix} \\Leftrightarrow \\begin{bmatrix} 4^x \\ge 4 \\\\ 0 < 4^x \\le 1 \\end{bmatrix} \\Leftrightarrow \\begin{bmatrix} x \\ge 1 \\\\ x \\le 0 \\end{bmatrix}$.\\nVậy $T = (-\\infty; 0] \\cup$",
+          "explanation": "Giải thích\nĐặt $t = 4^x, t > 0$. Ta có\n$16^x - 5 \\cdot 4^x + 4 \\ge 0$ trở thành $t^2 - 5t + 4 \\ge 0 \\Leftrightarrow \\begin{bmatrix} t \\ge 4 \\\\ t \\le 1 \\end{bmatrix} \\Leftrightarrow \\begin{bmatrix} t \\ge 4 \\\\ 0 < t \\le 1 \\end{bmatrix} \\Leftrightarrow \\begin{bmatrix} 4^x \\ge 4 \\\\ 0 < 4^x \\le 1 \\end{bmatrix} \\Leftrightarrow \\begin{bmatrix} x \\ge 1 \\\\ x \\le 0 \\end{bmatrix}$.\nVậy $T = (-\\infty; 0] \\cup$",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất"
         },
@@ -1038,14 +1038,17 @@
         {
           "id": "dinh-luong-01-q44",
           "questionNumber": 44,
-          "text": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$. Hàm số $y = f'(x)$ có bảng biến thiên như hình vẽ dưới. Số điểm cực trị của hàm số $g(x) = f(2x) - x$ bằng bao nhiêu?\n\n![bảng biến thiên](/Images/fig_cau_0044_stem_0_ddb84f.png)",
+          "text": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$. Hàm số $y = f'(x)$ có bảng biến thiên như hình vẽ dưới. Số điểm cực trị của hàm số $g(x) = f(2x) - x$ bằng bao nhiêu?",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "3",
           "explanation": "Ta có $g'(x) = 2f'(2x) - 1 = 0 \\Rightarrow f'(2x) = \\frac{1}{2}$\nĐặt $2x = t \\Rightarrow f'(t) = \\frac{1}{2}$, quan sát bảng biến thiên ta thấy\n$f'(t) = \\frac{1}{2} \\Rightarrow \\left[ \\begin{array}{l} t = a \\, (a < -1) \\\\ t = b \\, (-1 < b < 1) \\\\ t = c \\, (c > 1) \\end{array} \\right.$\nSuy ra phương trình $g'(x) = 0$ có ba nghiệm phân biệt $\\Rightarrow$ Số điểm cực trị của hàm số $g(x) = f(2x) - x$ là $3$.",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất",
-          "imageUrl": "/Images/fig_cau_0044_stem_0_ddb84f.png"
+          "imageUrl": "/Images/fig_cau_0044_stem_0_ddb84f.png",
+          "is_quarantined": true,
+          "quarantine_reason": "pending_review",
+          "quarantine_notes": "Cách ly thủ công từ Admin Studio"
         },
         {
           "id": "dinh-luong-01-q45",
@@ -1065,21 +1068,24 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "-22",
-          "explanation": "Giải thích\\nTa có $\\overrightarrow{NI} = \\left(a - \\frac{3}{2} ; b - 2 ; c - 6\\right)$; $\\overrightarrow{OM} = \\left(0 ; 0 ; 4\\right)$.\\n$IN \\perp OM \\iff \\overrightarrow{NI} . \\overrightarrow{OM} = 0 \\iff 4\\left(c - 6\\right) = 0 \\iff c = 6$.\\nTa thấy $M, O \\in Oz \\implies S_{\\Delta IMO} = \\frac{1}{2} . OM . d\\left(I, Oz\\right) = \\frac{1}{2} . 4.\\sqrt{a^2 + b^2} = 2\\sqrt{a^2 + b^2}$.\\nTừ giả thiết suy ra $2\\sqrt{a^2 + b^2} = 8 \\iff a^2 + b^2 = 16$.\\nSuy ra $IN^2 = \\left(a - \\frac{3}{2}\\right)^2 + \\left(b - 2\\right)^2 = a^2 + b^2 - 3a - 4b + \\frac{25}{4} = 16 - 3a - 4b + \\frac{25}{4} = -3a - 4b + \\frac{89}{4}$.\\nTa có $\\left(3a + 4b\\right)^2 \\le \\left(9 + 16\\right).\\left(a^2 + b^2\\right) \\iff \\left(3a + 4b\\right)^2 \\le 400 \\iff -20 \\le 3a + 4b \\le 20 \\iff -20 \\le -3a - 4b \\le 20$.\\n$\\implies IN^2 \\le \\frac{169}{4} \\iff IN \\le \\frac{13}{2}$.\\nDấu \"=\" xảy ra $\\iff \\begin{cases} \\frac{a}{3} = \\frac{b}{4} \\\\ -3a - 4b = 20 \\end{cases} \\iff \\begin{cases} a = -\\frac{12}{5} \\\\ b = -\\frac{16}{5} \\end{cases}$.\\n$\\implies 5a + 5b + c = -12 - 16 + 6 = -22$.",
+          "explanation": "Giải thích\nTa có $\\overrightarrow{NI} = \\left(a - \\frac{3}{2} ; b - 2 ; c - 6\\right)$; $\\overrightarrow{OM} = \\left(0 ; 0 ; 4\\right)$.\n$IN \\perp OM \\iff \\overrightarrow{NI} . \\overrightarrow{OM} = 0 \\iff 4\\left(c - 6\\right) = 0 \\iff c = 6$.\nTa thấy $M, O \\in Oz \\implies S_{\\Delta IMO} = \\frac{1}{2} . OM . d\\left(I, Oz\\right) = \\frac{1}{2} . 4.\\sqrt{a^2 + b^2} = 2\\sqrt{a^2 + b^2}$.\nTừ giả thiết suy ra $2\\sqrt{a^2 + b^2} = 8 \\iff a^2 + b^2 = 16$.\nSuy ra $IN^2 = \\left(a - \\frac{3}{2}\\right)^2 + \\left(b - 2\\right)^2 = a^2 + b^2 - 3a - 4b + \\frac{25}{4} = 16 - 3a - 4b + \\frac{25}{4} = -3a - 4b + \\frac{89}{4}$.\nTa có $\\left(3a + 4b\\right)^2 \\le \\left(9 + 16\\right).\\left(a^2 + b^2\\right) \\iff \\left(3a + 4b\\right)^2 \\le 400 \\iff -20 \\le 3a + 4b \\le 20 \\iff -20 \\le -3a - 4b \\le 20$.\n$\\implies IN^2 \\le \\frac{169}{4} \\iff IN \\le \\frac{13}{2}$.\nDấu \"=\" xảy ra $\\iff \\begin{cases} \\frac{a}{3} = \\frac{b}{4} \\\\ -3a - 4b = 20 \\end{cases} \\iff \\begin{cases} a = -\\frac{12}{5} \\\\ b = -\\frac{16}{5} \\end{cases}$.\n$\\implies 5a + 5b + c = -12 - 16 + 6 = -22$.",
           "subject": "Toán học",
           "topic": "Tọa độ Oxyz"
         },
         {
           "id": "dinh-luong-01-q47",
           "questionNumber": 47,
-          "text": "Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$, $B(7;10;6)$. Hai điểm $M, N$ thay đổi trên mặt phẳng $(Oxy)$ sao cho $MN = 4$. Khi $AM + BN$ nhỏ nhất, tổng hoành độ của $M$ và tung độ của $N$ bằng bao nhiêu?\n\n![hình học không gian mặt phẳng Oxy](/Images/fig_cau_0047_stem_0_68fb7d.png)",
+          "text": "Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$, $B(7;10;6)$. Hai điểm $M, N$ thay đổi trên mặt phẳng $(Oxy)$ sao cho $MN = 4$. Khi $AM + BN$ nhỏ nhất, tổng hoành độ của $M$ và tung độ của $N$ bằng bao nhiêu?",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "9",
           "explanation": "![bảng biến thiên](/Images/fig_cau_0047_expl_1_2f320a.png)\n\nGọi $C, D$ lần lượt là hình chiếu vuông góc của $A, B$ trên mặt phẳng $(Oxy)$. Suy ra tọa độ $C(1;2;0)$, $D(7;10;0)$. Khi đó $CD = \\sqrt{(7 - 1)^2 + (10 - 2)^2 + 0^2} = 10$.\n\n**Ta có:** $AM + BN = \\sqrt{AC^2 + CM^2} + \\sqrt{BD^2 + DN^2} = \\sqrt{9 + CM^2} + \\sqrt{36 + DN^2}$. Khi đó $AM + BN$ nhỏ nhất khi $C, M, N, D$ thẳng hàng. Đặt $CM = x$ với $0 < x < 6$. Suy ra $ND = 6 - x$.\n\n**Ta có:** $AM + BN = \\sqrt{9 + x^2} + \\sqrt{36 + (6 - x)^2} = \\sqrt{9 + x^2} + \\sqrt{x^2 - 12x + 72}$. Xét hàm số $f(x) = \\sqrt{9 + x^2} + \\sqrt{x^2 - 12x + 72}$ với $0 < x < 6$.\n\n**Ta có:** $f'(x) = \\frac{x}{\\sqrt{9 + x^2}} + \\frac{x - 6}{\\sqrt{x^2 - 12x + 72}}$. Khi đó $f'(x) = 0 \\Leftrightarrow \\frac{x}{\\sqrt{9 + x^2}} + \\frac{x - 6}{\\sqrt{x^2 - 12x + 72}} = 0 \\Leftrightarrow x = 2$. Bảng biến thiên: (x từ 0 đến 6, f'(x) âm từ 0 đến 2, dương từ 2 đến 6, f(x) giảm rồi tăng, đạt cực tiểu $3\\sqrt{13}$ tại $x = 2$). Vậy $\\min(AM + BN) = 3\\sqrt{13}$ khi $CM = x = 2$. Khi đó $\\vec{CM} = \\frac{1}{5}\\vec{CD}$. Suy ra $x_M = x_C + \\frac{1}{5}(x_D - x_C) = \\frac{11}{5}$. Mặt khác $\\vec{CN} = \\frac{3}{5}\\vec{CD}$. Suy ra $y_N = y_C + \\frac{3}{5}(y_D - y_C) = \\frac{34}{5}$. Vậy tổng hoành độ của $M$ và tung độ của $N$ là $x_M + y_N = \\frac{11}{5} + \\frac{34}{5} = 9$.",
           "subject": "Toán học",
           "topic": "Tổ hợp và Xác suất",
-          "imageUrl": "/Images/fig_cau_0047_stem_0_68fb7d.png"
+          "imageUrl": "/Images/fig_cau_0047_stem_0_68fb7d.png",
+          "is_quarantined": true,
+          "quarantine_reason": "pending_review",
+          "quarantine_notes": "Cách ly thủ công từ Admin Studio"
         },
         {
           "id": "dinh-luong-01-q48",

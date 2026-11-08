@@ -282,7 +282,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         <div className="space-y-1.5 mt-2">
           {question.options.map((option, idx) => {
             const isSelected = selectedAnswerId === option.id;
-            const isCorrectOption = option.id === question.correctAnswerId;
+            const isCorrectOption = option.id === effectiveCorrectAnswerId;
             const optionLabel = String.fromCharCode(65 + idx); // A, B, C, D
 
             let labelClass = "text-slate-500";
@@ -424,7 +424,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
           <div className="prose prose-slate prose-sm max-w-none text-slate-700 leading-relaxed whitespace-pre-line">
             {renderedExplanation}
           </div>
-          {effectiveKeyImageUrl && (
+          {effectiveKeyImageUrl && !isImageEmbeddedInText(effectiveExplanation, effectiveKeyImageUrl) && (
             <div className="mt-2 inline-block max-w-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

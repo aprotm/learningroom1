@@ -150,7 +150,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-5-d",
-          "explanation": "Đặt $3^x = t, (t > 0)$ thì phương trình trở thành $t^2 - 3t + 2 = 0 \\Leftrightarrow \\left[\\begin{array}{l}t = 1\\\\t = 2\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}3^x = 1\\\\3^x = 2\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x = 0\\\\x = \\log_3 2\\end{array}\\right.$.\nVì $x_1 < x_2$ nên $x_1 = 0; x_2 = \\log_3 2$. Do đó $A = 2x_1 + 3x_2 = 2.0 + 3.\\log_3 2 = 3\\log_3 2$.",
+          "explanation": "Đặt $3^x = t, (t > 0)$ thì phương trình trở thành $t^2 - 3t + 2 = 0 \\Leftrightarrow \\left[\\begin{array}{l}t = 1\\\\\\ t = 2\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}3^x = 1\\\\3^x = 2\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x = 0\\\\\\ x = \\log_3 2\\end{array}\\right.$.\nVì $x_1 < x_2$ nên $x_1 = 0; x_2 = \\log_3 2$. Do đó $A = 2x_1 + 3x_2 = 2.0 + 3.\\log_3 2 = 3\\log_3 2$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -290,7 +290,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-10-d",
-          "explanation": "Mỗi phần tử của không gian mẫu $\\Omega$ là một tổ hợp chập 2 của 30 phần tử.\\nSố phần tử của không gian mẫu là: $n(\\Omega) = C_{30}^2 = 435$ .\\nGọi $A$ là biến cố: “Tích các số ghi trên hai quả cầu là một số chia hết cho 10 \".\\nTrường hợp 1. Có ít nhất một quả cần được chọn ghi một số chia hết cho 10.\\n+ Số cách chọn sao cho có một số chia hết cho 10 từ tập $\\{10; 20; 30\\}$ là $C_3^1$ cách.\\n+ Số cách chọn một quả cầu còn lại từ 29 quả cầu là $C_{29}^1$ cách.\\nVậy trường hợp 1 có $C_3^1 \\cdot C_{29}^1 = 87$ cách chọn.\\nTrường hợp 2. Một quả cầu được chọn ghi một số chia hết cho 5 (mà không chia hết cho 10) và quả cầu còn lại ghi một số chẵn (không có số nào được chọn chia hết cho 10).\\n+ Số cách chọn sao cho có một số chia hết cho 5 từ tập $\\{5; 15; 25\\}$ là $C_3^1$ cách.\\n+ Số cách chọn sao cho có một số chẵn (không có số nào được chọn chia hết cho 10 ) là $C_{12}^1$ cách.\\nVậy trường hợp 2 có $C_3^1 \\cdot C_{12}^1 = 36$ cách chọn.\\nKhi đó, xác suất để tích nhận được là một số chia hết cho 10 là $P(A) = \\frac{87 + 36}{435} = \\frac{41}{145}$.",
+          "explanation": "Mỗi phần tử của không gian mẫu $\\Omega$ là một tổ hợp chập 2 của 30 phần tử.\nSố phần tử của không gian mẫu là: $n(\\Omega) = C_{30}^2 = 435$ .\nGọi $A$ là biến cố: “Tích các số ghi trên hai quả cầu là một số chia hết cho 10 \".\nTrường hợp 1. Có ít nhất một quả cần được chọn ghi một số chia hết cho 10.\n+ Số cách chọn sao cho có một số chia hết cho 10 từ tập $\\{10; 20; 30\\}$ là $C_3^1$ cách.\n+ Số cách chọn một quả cầu còn lại từ 29 quả cầu là $C_{29}^1$ cách.\nVậy trường hợp 1 có $C_3^1 \\cdot C_{29}^1 = 87$ cách chọn.\nTrường hợp 2. Một quả cầu được chọn ghi một số chia hết cho 5 (mà không chia hết cho 10) và quả cầu còn lại ghi một số chẵn (không có số nào được chọn chia hết cho 10).\n+ Số cách chọn sao cho có một số chia hết cho 5 từ tập $\\{5; 15; 25\\}$ là $C_3^1$ cách.\n+ Số cách chọn sao cho có một số chẵn (không có số nào được chọn chia hết cho 10 ) là $C_{12}^1$ cách.\nVậy trường hợp 2 có $C_3^1 \\cdot C_{12}^1 = 36$ cách chọn.\nKhi đó, xác suất để tích nhận được là một số chia hết cho 10 là $P(A) = \\frac{87 + 36}{435} = \\frac{41}{145}$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -346,7 +346,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-12-d",
-          "explanation": "$3\\sin 3x + \\sqrt{3}\\cos 9x = 2\\cos x + 4\\sin^3 3x$\n$\\Leftrightarrow 3\\sin 3x - 4\\sin^3 3x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\sin 9x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\cos \\left(9x - \\frac{\\pi}{6}\\right) = \\cos x$\n$\\Leftrightarrow \\left[\\begin{array}{l}9x - \\frac{\\pi}{6} = x + k2\\pi\\\\ 9x - \\frac{\\pi}{6} = -x + k2\\pi\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}x = \\frac{\\pi}{48} + k\\frac{\\pi}{4}\\\\ x = \\frac{\\pi}{60} + k\\frac{\\pi}{5}\\end{array}\\right.$\nTrên $\\left[0; \\frac{\\pi}{2}\\right]$\n\n**ta có:** $x = \\left\\{\\frac{\\pi}{48}; \\frac{13\\pi}{48}; \\frac{\\pi}{60}; \\frac{13\\pi}{60}; \\frac{5\\pi}{12}\\}$",
+          "explanation": "$3\\sin 3x + \\sqrt{3}\\cos 9x = 2\\cos x + 4\\sin^3 3x$\n$\\Leftrightarrow 3\\sin 3x - 4\\sin^3 3x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\sin 9x + \\sqrt{3}\\cos 9x = 2\\cos x$\n$\\Leftrightarrow \\cos \\left(9x - \\frac{\\pi}{6}\\right) = \\cos x$\n$\\Leftrightarrow \\left[\\begin{array}{l}9x - \\frac{\\pi}{6} = x + k2\\pi\\\\ 9x - \\frac{\\pi}{6} = -x + k2\\pi\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}x = \\frac{\\pi}{48} + k\\frac{\\pi}{4}\\\\ x = \\frac{\\pi}{60} + k\\frac{\\pi}{5}\\end{array}\\right.$\nTrên $\\left[0; \\frac{\\pi}{2}\\right]$\n\n**ta có:** $x = \\left\\{\\frac{\\pi}{48}; \\frac{13\\pi}{48}; \\frac{\\pi}{60}; \\frac{13\\pi}{60}; \\frac{5\\pi}{12}\\} \\right.$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -605,7 +605,7 @@
         {
           "id": "dinh-luong-05-q22",
           "questionNumber": 22,
-          "text": "Miền in đậm (không kể đường thẳng $d$) trong hình dưới đây là miền nghiệm của bất phương trình nào sau đây?\n\n![đồ thị hàm số](/Images/fig_cau_0022_stem_0_540849.png)",
+          "text": "Miền in đậm (không kể đường thẳng $d$) trong hình dưới đây là miền nghiệm của bất phương trình nào sau đây?",
           "options": [
             {
               "id": "opt-22-a",
@@ -655,7 +655,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-23-c",
-          "explanation": "![đồ thị miền nghiệm](/Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$$\\left\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
+          "explanation": "![đồ thị miền nghiệm](/Images/fig_cau_0023_expl_0_f27ffe.png)\n\nGọi số tấn mía cần dùng là $x$ và số tấn củ cải cần dùng là $y$, theo đề bài ta có giả thiết sau\n$\\left\\{\\begin{matrix} 0 \\le x \\le 10; 0 \\le y \\le 9\\\\ 20x + 10y \\ge 140\\\\ 0,6x + 1,5y \\ge 9\\end{matrix}\\right.$.\nTìm $x, y$ để $T(x; y) = 4x + 3y$ nhỏ nhất.\nTa có $T(5; 4) = 32$; $T(2,5; 9) = 37$; $T(10; 2) = 46$; $T(10; 9) = 67$.\n$\\Rightarrow T_{\\text{min}} = T(5; 4) = 32$",
           "subject": "Toán học",
           "topic": "Toán thực tế"
         },
@@ -795,7 +795,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-28-a",
-          "explanation": "**Ta có:** $\\frac{r}{R} = \\frac{\\frac{S}{p}}{\\frac{abc}{4S}} = \\frac{4S^2}{p.abc} = \\frac{4.p.(p-a).(p-b).(p-c)}{p.abc}$\n= \\frac{4.(p-a).(p-b).(p-c)}{abc} = \\frac{4.\\left(\\frac{a+b+c}{2} - a\\right).\\left(\\frac{a+b+c}{2} - b\\right).\\left(\\frac{a+b+c}{2} - c\\right)}{abc}\n= \\frac{4.\\left(\\frac{1}{2}\\right)^3.(b+c-a).(a+c-b).(a+b-c)}{abc} = \\frac{\\frac{1}{2}.(b+c-a).(a+c-b).(a+b-c)}{abc} (1)\nTheo bất đẳng thức Cauchy\n\n**ta có:**\n$\\begin{cases} \\sqrt{(c+a-b).(a+b-c)} \\le \\frac{c+a-b+a+b-c}{2} = a \\\\ \\sqrt{(a+b-c).(b+c-a)} \\le \\frac{a+b-c+b+c-a}{2} = b \\\\ \\sqrt{(b+c-a).(c+a-b)} \\le \\frac{b+c-a+c+a-b}{2} = c \\end{cases}$\nSuy ra $(b+c-a).(a+b-c).(c+a-b) \\le abc$ thay vào (1), ta suy ra $\\frac{r}{R} \\le \\frac{1}{2}$.\nĐẳng thức xảy ra khi và chỉ khi $b+c-a = c+a-b = a+b-c \\Leftrightarrow a = b = c$.\nTừ đó suy ra $\\Delta ABC$ là tam giác đều.",
+          "explanation": "**Ta có:** $\\frac{r}{R} = \\frac{\\frac{S}{p}}{\\frac{abc}{4S}} = \\frac{4S^2}{p.abc} = \\frac{4.p.(p-a).(p-b).(p-c)}{p.abc}$\n$= \\frac{4.(p-a).(p-b).(p-c)}{abc} = \\frac{4.\\left(\\frac{a+b+c}{2} - a\\right).\\left(\\frac{a+b+c}{2} - b\\right).\\left(\\frac{a+b+c}{2} - c\\right)}{abc}$\n= $\\frac{4.\\left(\\frac{1}{2}\\right)^3.(b+c-a).(a+c-b).(a+b-c)}{abc} = \\frac{\\frac{1}{2}.(b+c-a).(a+c-b).(a+b-c)}{abc}$ (1)\nTheo bất đẳng thức Cauchy\n\n**ta có:**\n$\\begin{cases} \\sqrt{(c+a-b).(a+b-c)} \\le \\frac{c+a-b+a+b-c}{2} = a \\\\ \\sqrt{(a+b-c).(b+c-a)} \\le \\frac{a+b-c+b+c-a}{2} = b \\\\ \\sqrt{(b+c-a).(c+a-b)} \\le \\frac{b+c-a+c+a-b}{2} = c \\end{cases}$\nSuy ra $(b+c-a).(a+b-c).(c+a-b) \\le abc$ thay vào (1), ta suy ra $\\frac{r}{R} \\le \\frac{1}{2}$.\nĐẳng thức xảy ra khi và chỉ khi $b+c-a = c+a-b = a+b-c \\Leftrightarrow a = b = c$.\nTừ đó suy ra $\\Delta ABC$ là tam giác đều.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -823,7 +823,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-29-c",
-          "explanation": "Giải thích\\n$PT \\Leftrightarrow 3 \\sin x - 4 \\sin^3 x - 2\\sqrt{3} \\cos x - 2 \\sin x - 3 = 0$\\n$\\Leftrightarrow 4 \\sin^3 x + 2\\sqrt{3} \\cos x - \\sin x + 3 = 0$\\n$\\Leftrightarrow \\sin x \\left(4 \\sin^2 x - 1\\right) + 2\\sqrt{3} \\cos x + 3 = 0$\\nNhận thấy $\\cos x = \\frac{\\sqrt{3}}{2} \\Leftrightarrow x = \\pm \\frac{\\pi}{6} + k2\\pi$, không là nghiệm, vậy ta có\\n$PT \\Leftrightarrow \\sin x \\left(4 \\sin^2 x - 1\\right) + \\sqrt{3} \\cdot \\frac{4\\cos^2 x - 3}{2 \\cos x - \\sqrt{3}} = 0$\\n$\\Leftrightarrow \\sin x \\left(4 \\sin^2 x - 1\\right) + \\sqrt{3} \\cdot \\frac{1 - 4 \\sin^2 x}{2 \\cos x - \\sqrt{3}} = 0$\\n$\\Leftrightarrow \\left(4 \\sin^2 x - 1\\right) \\left(\\sin x - \\frac{\\sqrt{3}}{2 \\cos x - \\sqrt{3}}\\right) = 0$\\n$\\Leftrightarrow \\begin{cases} \\sin x = \\pm \\frac{1}{2} \\\\ 2 \\sin x \\cos x - \\sqrt{3} \\sin x - \\sqrt{3} = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{7\\pi}{6} + k2\\pi \\\\ x = \\frac{5\\pi}{6} + k2\\pi \\\\ \\sin 2x - \\sqrt{3} = \\sqrt{3} \\sin x \\quad (*)\\end{cases}$\\nGiải $(*)$ bình phương 2 vế ta được\\n$PT \\Rightarrow 4 \\sin^2 x \\cos^2 x - 4\\sqrt{3} \\sin x \\cos x + 3 \\cos^2 x = 0 \\Leftrightarrow \\begin{cases} \\cos x = 0 \\\\ 4 \\sin^2 x \\cos x - 4\\sqrt{3} \\sin x + 3 \\cos x = 0 \\quad (**) \\end{cases}^+)$\\n$\\cos x = 0 \\Leftrightarrow x = \\frac{\\pi}{2} + k\\pi$, thử lại $(*)$ thấy $x = -\\frac{\\pi}{2} + k2\\pi$ thỏa mãn\\n$+)$ Giải $(**)$ chia hai vế cho $\\cos^3 x$ ta được $4 \\tan^2 x - 4\\sqrt{3} \\tan x \\left(1 + \\tan^2 x\\right) + 3 \\left(1 + \\tan^2 x\\right) = 0$\\n$\\Leftrightarrow -4\\sqrt{3} \\tan^3 x + 7 \\tan^2 x - 4\\sqrt{3} \\tan x + 3 = 0 \\Leftrightarrow \\tan x = \\frac{1}{\\sqrt{3}} \\Leftrightarrow x = \\frac{\\pi}{6} + k\\pi \\quad (Loai)$\\nVậy phương trình có nghiệm là $\\begin{cases} x = \\frac{7\\pi}{6} + k2\\pi \\\\ x = \\frac{5\\pi}{6} + k2\\pi \\\\ x = -\\frac{\\pi}{2} + k2\\pi \\end{cases}$",
+          "explanation": "Giải thích\n$PT \\Leftrightarrow 3 \\sin x - 4 \\sin^3 x - 2\\sqrt{3} \\cos x - 2 \\sin x - 3 = 0$\n$\\Leftrightarrow 4 \\sin^3 x + 2\\sqrt{3} \\cos x - \\sin x + 3 = 0$\n$\\Leftrightarrow \\sin x \\left(4 \\sin^2 x - 1\\right) + 2\\sqrt{3} \\cos x + 3 = 0$\nNhận thấy $\\cos x = \\frac{\\sqrt{3}}{2} \\Leftrightarrow x = \\pm \\frac{\\pi}{6} + k2\\pi$, không là nghiệm, vậy ta có\n$PT \\Leftrightarrow \\sin x \\left(4 \\sin^2 x - 1\\right) + \\sqrt{3} \\cdot \\frac{4\\cos^2 x - 3}{2 \\cos x - \\sqrt{3}} = 0$\n$\\Leftrightarrow \\sin x \\left(4 \\sin^2 x - 1\\right) + \\sqrt{3} \\cdot \\frac{1 - 4 \\sin^2 x}{2 \\cos x - \\sqrt{3}} = 0$\n$\\Leftrightarrow \\left(4 \\sin^2 x - 1\\right) \\left(\\sin x - \\frac{\\sqrt{3}}{2 \\cos x - \\sqrt{3}}\\right) = 0$\n$\\Leftrightarrow \\begin{cases} \\sin x = \\pm \\frac{1}{2} \\\\ 2 \\sin x \\cos x - \\sqrt{3} \\sin x - \\sqrt{3} = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{7\\pi}{6} + k2\\pi \\\\ x = \\frac{5\\pi}{6} + k2\\pi \\\\ \\sin 2x - \\sqrt{3} = \\sqrt{3} \\sin x \\quad (*)\\end{cases}$\nGiải $(*)$ bình phương 2 vế ta được\n$PT \\Rightarrow 4 \\sin^2 x \\cos^2 x - 4\\sqrt{3} \\sin x \\cos x + 3 \\cos^2 x = 0 \\Leftrightarrow \\begin{cases} \\cos x = 0 \\\\ 4 \\sin^2 x \\cos x - 4\\sqrt{3} \\sin x + 3 \\cos x = 0 \\quad () \\end{cases}^+)$\n$\\cos x = 0 \\Leftrightarrow x = \\frac{\\pi}{2} + k\\pi$, thử lại $(*)$ thấy $x = -\\frac{\\pi}{2} + k2\\pi$ thỏa mãn\n$+)$ Giải $(**)$ chia hai vế cho $\\cos^3 x$ ta được $4 \\tan^2 x - 4\\sqrt{3} \\tan x \\left(1 + \\tan^2 x\\right) + 3 \\left(1 + \\tan^2 x\\right) = 0$\n$\\Leftrightarrow -4\\sqrt{3} \\tan^3 x + 7 \\tan^2 x - 4\\sqrt{3} \\tan x + 3 = 0 \\Leftrightarrow \\tan x = \\frac{1}{\\sqrt{3}} \\Leftrightarrow x = \\frac{\\pi}{6} + k\\pi \\quad (Loai)$\nVậy phương trình có nghiệm là $\\begin{cases} x = \\frac{7\\pi}{6} + k2\\pi \\\\ x = \\frac{5\\pi}{6} + k2\\pi \\\\ x = -\\frac{\\pi}{2} + k2\\pi \\end{cases}$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -967,7 +967,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "2",
-          "explanation": "Miền biểu diễn $x^2 + (y - 2)^2 \\le 9$ là hình tròn $(C)$ có tâm $I(0, 2)$ và bán kính $R = 3$\n$\\log_{x^2+y^2+1} (2mx + 2y + m - 2) \\ge 1 \\Leftrightarrow 2mx + 2y + m - 2 \\ge x^2 + y^2 + 1$\n$\\Leftrightarrow (x - m)^2 + (y - 1)^2 \\le m^2 + m - 2$.\nMiền biểu diễn $(x - m)^2 + (y - 1)^2 \\le m^2 + m - 2$ là hình tròn $(C')$ có tâm $I'(m, 1)$ và bán kính $R' = \\sqrt{m^2 + m - 2}$\nĐể tồn tại bộ số thực $(x, y)$ thỏa mãn bài toán thì:\n$\\left[ \\begin{array}{l} m^2 + m - 2 < 0 \\\\ II' > R + R' \\end{array} \\right. \\Leftrightarrow \\left$",
+          "explanation": "Miền biểu diễn $x^2 + (y - 2)^2 \\le 9$ là hình tròn $(C)$ có tâm $I(0, 2)$ và bán kính $R = 3$.\n\nTa có:\n$$\\log_{x^2 + y^2 + 1} (2mx + 2y + m - 2) \\ge 1 \\Leftrightarrow 2mx + 2y + m - 2 \\ge x^2 + y^2 + 1$$\n$$\\Leftrightarrow (x - m)^2 + (y - 1)^2 \\le m^2 + m - 2$$\n\nMiền biểu diễn $(x - m)^2 + (y - 1)^2 \\le m^2 + m - 2$ là hình tròn $(C')$ có tâm $I'(m, 1)$ và bán kính $R' = \\sqrt{m^2 + m - 2}$.\n\nĐể tồn tại bộ số thực $(x, y)$ thỏa mãn bài toán thì hai hình tròn $(C)$ và $(C')$ không giao nhau hoặc không tồn tại $(C')$:\n$$\\left[ \\begin{array}{l} m^2 + m - 2 < 0 \\\\ II' > R + R' \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} -2 < m < 1 \\\\ \\sqrt{m^2 + 1} > 3 + \\sqrt{m^2 + m - 2} \\end{array} \\right.$$\n$$\\Rightarrow m \\in \\{-1; 0\\}$$\n\n**Kết luận:**\nCó 2 giá trị nguyên của $m$ thỏa mãn.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -1007,11 +1007,11 @@
         {
           "id": "dinh-luong-05-q44",
           "questionNumber": 43,
-          "text": "Cho tứ diện đều $ABCD$ có độ dài các cạnh bằng $4$. Gọi $M, N$ lần lượt là trung điểm các cạnh $AC, BC$; $P$ là trọng tâm tam giác $BCD$. Mặt phẳng $(MNP)$ cắt tứ diện theo một tam giác có diện tích bằng $\\sqrt{a}$. Giá trị của $a$ bằng bao nhiêu?\n\n![khối chóp tam giác và hình chiếu tam giác MND](/Images/fig_cau_0044_stem_0_26ddad.png)",
+          "text": "Cho tứ diện đều $ABCD$ có độ dài các cạnh bằng $4$. Gọi $M, N$ lần lượt là trung điểm các cạnh $AC, BC$; $P$ là trọng tâm tam giác $BCD$. Mặt phẳng $(MNP)$ cắt tứ diện theo một tam giác có diện tích bằng $\\sqrt{a}$. Giá trị của $a$ bằng bao nhiêu?",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "11",
-          "explanation": "Trong tam giác $BCD$ có: $P$ là trọng tâm, $N$ là trung điểm $BC$. Suy ra $N, P, D$ thẳng hàng.\\nVậy thiết diện là tam giác $MND$.\\nXét tam giác $MND$, ta có $MN = \\frac{AB}{2} = 2; DM = DN = \\frac{AD\\sqrt{3}}{2} = 2\\sqrt{3}$.\\nDo đó tam giác $MND$ cân tại $D$.\\nGọi $H$ là trung điểm $MN$ suy ra $DH \\perp MN$.\\nDiện tích tam giác $S_{\\Delta MND} = \\frac{1}{2}MN.DH = \\frac{1}{2}MN.\\sqrt{DM^2 - MH^2} = \\sqrt{11}$",
+          "explanation": "Trong tam giác $BCD$ có: $P$ là trọng tâm, $N$ là trung điểm $BC$. Suy ra $N, P, D$ thẳng hàng.\nVậy thiết diện là tam giác $MND$.\nXét tam giác $MND$, ta có $MN = \\frac{AB}{2} = 2; DM = DN = \\frac{AD\\sqrt{3}}{2} = 2\\sqrt{3}$.\nDo đó tam giác $MND$ cân tại $D$.\nGọi $H$ là trung điểm $MN$ suy ra $DH \\perp MN$.\nDiện tích tam giác $S_{\\Delta MND} = \\frac{1}{2}MN.DH = \\frac{1}{2}MN.\\sqrt{DM^2 - MH^2} = \\sqrt{11}$",
           "subject": "Toán học",
           "topic": "Hình học không gian",
           "imageUrl": "/Images/fig_cau_0044_stem_0_26ddad.png"
@@ -1019,7 +1019,7 @@
         {
           "id": "dinh-luong-05-q45",
           "questionNumber": 44,
-          "text": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Góc giữa $(BA'C)$ và $(DA'C)$ bằng bao nhiêu độ?\n\n![hình lăng trụ đứng tam giác](/Images/fig_cau_0045_stem_0_c841fa.png)",
+          "text": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Góc giữa $(BA'C)$ và $(DA'C)$ bằng bao nhiêu độ?",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "60",
@@ -1031,11 +1031,11 @@
         {
           "id": "dinh-luong-05-q46",
           "questionNumber": 45,
-          "text": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và có bảng biến thiên của đạo hàm như hình vẽ.\\nĐặt $g(x) = f\\left(\\frac{x^2+1}{x}\\right)$. Số điểm cực trị của hàm số $y = g(x)$ là bao nhiêu?\n\n![bảng biến thiên](/Images/fig_cau_0046_stem_0_71f17d.png)",
+          "text": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và có bảng biến thiên của đạo hàm như hình vẽ.\nĐặt $g(x) = f\\left(\\frac{x^2+1}{x}\\right)$. Số điểm cực trị của hàm số $y = g(x)$ là bao nhiêu?",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "6",
-          "explanation": "Đặt $g'(x) = \\left(\\frac{x^2-1}{x^2}\\right) f'\\left(\\frac{x^2+1}{x}\\right)\\n\\n$$g'(x) = 0 \\Leftrightarrow \\begin{cases} \\left(\\frac{x^2-1}{x^2}\\right) = 0 \\\\ f'\\left(\\frac{x^2+1}{x}\\right) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\pm 1 \\\\ \\frac{x^2+1}{x} = a \\quad (a < -2) \\\\ \\frac{x^2+1}{x} = b \\quad (-2 < b < 2) \\\\ \\frac{x^2+1}{x} = c \\quad (c > 2) \\end{cases}$$\\n\\nXét hàm số $h(x) = \\frac{x^2+1}{x}$, $h'(x) = \\frac{x^2-1}{x^2}, h'(x) = 0 \\Leftrightarrow x = \\pm 1$\\nBảng biến thiên của hàm số $h(x) = \\frac{x^2+1}{x}$:\\n(Hình bảng biến thiên)\\n\\nDựa vào bảng biến thiên trên ta thấy phương trình $h(x) = a, h(x) = c$, mỗi phương trình có hai nghiệm phân biệt khác $\\pm 1$, mà $a \\neq c \\Rightarrow f'\\left(\\frac{x^2+1}{x}\\right) = 0$ có 4 nghiệm đơn phân biệt $x_1, x_2, x_3, x_4$ khác $\\pm 1$ và phương trình $h(x) = b$ vô nghiệm.\\nDo đó phương trình $g'(x) = 0$ có 6 nghiệm đơn phân biệt lần lượt theo thứ tự từ nhỏ đến lớn là $x_1, -1, x_2, x_3, 1, x_4$.\\nVậy hàm số $y = g(x) = f\\left(\\frac{x^2+1}{x}\\right)$ có 6 cực trị$.",
+          "explanation": "Đặt $g'(x) = \\left(\\frac{x^2-1}{x^2}\\right) f'\\left(\\frac{x^2+1}{x}\\right)$\n\n$g'(x) = 0 \\Leftrightarrow \\begin{cases} \\left(\\frac{x^2-1}{x^2}\\right) = 0 \\\\ f'\\left(\\frac{x^2+1}{x}\\right) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\pm 1 \\\\ \\frac{x^2+1}{x} = a \\quad (a < -2) \\\\ \\frac{x^2+1}{x} = b \\quad (-2 < b < 2) \\\\ \\frac{x^2+1}{x} = c \\quad (c > 2) \\end{cases}$\n\nXét hàm số $h(x) = \\frac{x^2+1}{x}$, $h'(x) = \\frac{x^2-1}{x^2}, h'(x) = 0 \\Leftrightarrow x = \\pm 1$\nBảng biến thiên của hàm số $h(x) = \\frac{x^2+1}{x}$:\n(Hình bảng biến thiên)\n\nDựa vào bảng biến thiên trên ta thấy phương trình $h(x) = a, h(x) = c$, mỗi phương trình có hai nghiệm phân biệt khác $\\pm 1$, mà $a \\neq c \\Rightarrow f'\\left(\\frac{x^2+1}{x}\\right) = 0$ có 4 nghiệm đơn phân biệt $x_1, x_2, x_3, x_4$ khác $\\pm 1$ và phương trình $h(x) = b$ vô nghiệm.\nDo đó phương trình $g'(x) = 0$ có 6 nghiệm đơn phân biệt lần lượt theo thứ tự từ nhỏ đến lớn là $x_1, -1, x_2, x_3, 1, x_4$.\nVậy hàm số $y = g(x) = f\\left(\\frac{x^2+1}{x}\\right)$ có 6 cực trị$.$",
           "subject": "Toán học",
           "topic": "Hàm số",
           "imageUrl": "/Images/fig_cau_0046_stem_0_71f17d.png"
@@ -1043,11 +1043,11 @@
         {
           "id": "dinh-luong-05-q47",
           "questionNumber": 46,
-          "text": "Cho hàm số $y = f(x) = \\frac{ax^2 + bx + 3}{x + c}$ với $a \\neq 0$, có đồ thị là đường cong như hình vẽ bên dưới\\nGiá trị $S = a + b + c$ là bao nhiêu?\n\n![đồ thị hàm số](/Images/fig_cau_0047_stem_0_6f8862.png)",
+          "text": "Cho hàm số $y = f(x) = \\frac{ax^2 + bx + 3}{x + c}$ với $a \\neq 0$, có đồ thị là đường cong như hình vẽ bên dưới\nGiá trị $S = a + b + c$ là bao nhiêu?",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "7",
-          "explanation": "Dựa vào hình vẽ ta thấy đồ thị hàm số có tiệm cận đứng $x = -2$ và tiệm cận xiên $y = x + 2$.\\nTừ $x = -2$ là tiệm cận đứng của đồ thị hàm số $\\Rightarrow c = 2$.\\nTa có $y = \\frac{ax^2 + bx + 3}{x + 2} = ax + b - 2a + \\frac{4a - 2b + 3}{x + 2}$\\nTừ $y = x + 2$ là tiệm cận xiên là tiệm cận xiên của đồ thị hàm số $\\Rightarrow \\begin{cases} a = 1 \\\\ b - 2a = 2 \\end{cases} \\Leftrightarrow \\begin{cases} a = 1 \\\\ b = 4 \\end{cases}$\\nHàm số có đồ thị như hình vẽ là $y = \\frac{x^2 + 4x + 3}{x + 2}$.\\nVậy $a = 1, b = 4, c = 2 \\Rightarrow S = a + b + c = 7$.",
+          "explanation": "Dựa vào hình vẽ ta thấy đồ thị hàm số có tiệm cận đứng $x = -2$ và tiệm cận xiên $y = x + 2$.\nTừ $x = -2$ là tiệm cận đứng của đồ thị hàm số $\\Rightarrow c = 2$.\nTa có $y = \\frac{ax^2 + bx + 3}{x + 2} = ax + b - 2a + \\frac{4a - 2b + 3}{x + 2}$\nTừ $y = x + 2$ là tiệm cận xiên là tiệm cận xiên của đồ thị hàm số $\\Rightarrow \\begin{cases} a = 1 \\\\ b - 2a = 2 \\end{cases} \\Leftrightarrow \\begin{cases} a = 1 \\\\ b = 4 \\end{cases}$\nHàm số có đồ thị như hình vẽ là $y = \\frac{x^2 + 4x + 3}{x + 2}$.\nVậy $a = 1, b = 4, c = 2 \\Rightarrow S = a + b + c = 7$.",
           "subject": "Toán học",
           "topic": "Hàm số",
           "imageUrl": "/Images/fig_cau_0047_stem_0_6f8862.png"

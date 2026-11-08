@@ -112,13 +112,37 @@ function MathTextComponent({
         }
       }
 
-      // Prose segment (hỗ trợ phân tách xuống dòng \n, thẻ HTML <u>, <strong>, <em>, <b>, <i>, <mark>, <br> và Markdown ***...***, **...**, *...*)
-      const textParts = seg.split(/(<u>[\s\S]*?<\/u>|<strong>[\s\S]*?<\/strong>|<em>[\s\S]*?<\/em>|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|<mark>[\s\S]*?<\/mark>|<br\s*\/?>|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|\n)/gi);
+      // Prose segment (hỗ trợ phân tách ảnh Markdown ![alt](url), xuống dòng \n, thẻ HTML <u>, <strong>, <em>, <b>, <i>, <mark>, <br> và Markdown ***...***, **...**, *...*)
+      const textParts = seg.split(/(!\[[^\]]*\]\([^)]+\)|<u>[\s\S]*?<\/u>|<strong>[\s\S]*?<\/strong>|<em>[\s\S]*?<\/em>|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|<mark>[\s\S]*?<\/mark>|<br\s*\/?>|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|\n)/gi);
       return (
         <span key={idx} suppressHydrationWarning>
           {textParts.map((sub, sIdx) => {
             if (!sub) return null;
             if (sub === "\n" || /^<br\s*\/?>$/i.test(sub)) return <br key={sIdx} />;
+
+            // Inline Markdown image: ![alt](url)
+            const imgMatch = sub.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+            if (imgMatch) {
+              const altText = imgMatch[1] || "Hình minh họa";
+              const rawUrl = imgMatch[2].trim();
+              const normalizedSrc = rawUrl.startsWith("/")
+                ? rawUrl
+                : rawUrl.startsWith("Images/")
+                ? `/${rawUrl}`
+                : rawUrl.startsWith("http")
+                ? rawUrl
+                : `/Images/${rawUrl}`;
+              return (
+                <span key={sIdx} className="my-2 block">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={normalizedSrc}
+                    alt={altText}
+                    className="max-h-56 w-auto object-contain rounded-lg border border-slate-200/80 bg-white p-1.5"
+                  />
+                </span>
+              );
+            }
 
             // Underline: <u>...</u> (phổ biến trong đề tiếng Anh và xác định lỗi sai tiếng Việt)
             if (sub.toLowerCase().startsWith("<u>") && sub.toLowerCase().endsWith("</u>")) {

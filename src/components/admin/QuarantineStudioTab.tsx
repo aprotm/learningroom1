@@ -136,8 +136,8 @@ export function QuarantineStudioTab({ onShowToast }: QuarantineStudioTabProps) {
       const data = await res.json();
       if (data.success) {
         onShowToast(`Đã khôi phục câu ${resolvingItem.id} thành công!`);
+        setItems((prev) => prev.filter((q) => q.id !== resolvingItem.id));
         setResolvingItem(null);
-        fetchQuarantinedItems();
       } else {
         onShowToast(data.error || "Lỗi khi khôi phục câu hỏi");
       }

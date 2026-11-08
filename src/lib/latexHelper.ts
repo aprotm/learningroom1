@@ -384,6 +384,300 @@ export function normalizeFractions(text: string): string {
 }
 
 /**
+ * Tự động cân bằng môi trường \begin{...} và \end{...} sử dụng ngăn xếp (stack-based matching).
+ * Thay thế triệt để các regex không an toàn bắt chéo qua các cặp môi trường lồng nhau.
+ */
+export function alignBeginEndEnvironments(s: string): string {
+  const tokenRegex = /\\(begin|end)\{([a-zA-Z*]+)\}/g;
+  const stack: Array<{ env: string; index: number; length: number }> = [];
+  const replacements: Array<{ start: number; end: number; text: string }> = [];
+  let m: RegExpExecArray | null;
+  while ((m = tokenRegex.exec(s)) !== null) {
+    const type = m[1];
+    let env = m[2];
+    if (env === "align" || env === "align*") {
+      replacements.push({
+        start: m.index,
+        end: m.index + m[0].length,
+        text: `\\${type}{aligned}`,
+      });
+      env = "aligned";
+    }
+    if (type === "begin") {
+      stack.push({ env, index: m.index, length: m[0].length });
+    } else {
+      if (stack.length > 0) {
+        const top = stack.pop()!;
+        if (top.env !== env) {
+          replacements.push({
+            start: m.index,
+            end: m.index + m[0].length,
+            text: `\\end{${top.env}}`,
+          });
+        }
+      } else {
+        replacements.push({
+          start: m.index,
+          end: m.index + m[0].length,
+          text: "",
+        });
+      }
+    }
+  }
+  replacements.sort((a, b) => b.start - a.start);
+  let out = s;
+  for (const r of replacements) {
+    out = out.slice(0, r.start) + r.text + out.slice(r.end);
+  }
+  while (stack.length > 0) {
+    const top = stack.pop()!;
+    out = out + ` \\end{${top.env}}`;
+  }
+  return out;
+}
+
+/**
+ * Cân bằng số lượng dấu ngoặc nhọn { và } trong công thức toán.
+ */
+export function balanceBracesStrict(str: string): string {
+  let out = "";
+  let d = 0;
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === "\\" && (str[i + 1] === "{" || str[i + 1] === "}")) {
+      out += str[i] + str[i + 1];
+      i++;
+      continue;
+    }
+    if (str[i] === "{") {
+      d++;
+      out += "{";
+    } else if (str[i] === "}") {
+      if (d > 0) {
+        d--;
+        out += "}";
+      }
+    } else {
+      out += str[i];
+    }
+  }
+  if (d > 0) {
+    out += "}".repeat(d);
+  }
+  return out;
+}
+
+export function matchNestedBraces(str: string, startIdx: number): number {
+  if (str[startIdx] !== "{") return -1;
+  let depth = 0;
+  for (let i = startIdx; i < str.length; i++) {
+    if (str[i] === "\\" && (str[i + 1] === "{" || str[i + 1] === "}")) {
+      i++;
+      continue;
+    }
+    if (str[i] === "{") depth++;
+    else if (str[i] === "}") {
+      depth--;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+/**
+ * Tự động làm sạch các phân số dị tật (\frac thiếu đối số hoặc rỗng)
+ */
+export function cleanMalformedFractions(str: string): string {
+  let s = str;
+  const rx = /\\(d?frac)\b/g;
+  let m: RegExpExecArray | null;
+  let out = "";
+  let last = 0;
+  while ((m = rx.exec(s)) !== null) {
+    if (m.index < last) continue;
+    out += s.slice(last, m.index);
+    const afterCmd = m.index + m[0].length;
+    const ws1 = (s.slice(afterCmd).match(/^\s*/) || [""])[0].length;
+    const arg1Start = afterCmd + ws1;
+    if (s[arg1Start] !== "{") {
+      last = afterCmd;
+      rx.lastIndex = last;
+      continue;
+    }
+    const arg1End = matchNestedBraces(s, arg1Start);
+    if (arg1End === -1) {
+      last = afterCmd;
+      rx.lastIndex = last;
+      continue;
+    }
+    const arg1Content = s.slice(arg1Start + 1, arg1End);
+    const ws2 = (s.slice(arg1End + 1).match(/^\s*/) || [""])[0].length;
+    const arg2Start = arg1End + 1 + ws2;
+    if (s[arg2Start] !== "{") {
+      out += arg1Content;
+      last = arg1End + 1;
+      rx.lastIndex = last;
+      continue;
+    }
+    const arg2End = matchNestedBraces(s, arg2Start);
+    if (arg2End === -1) {
+      out += arg1Content;
+      last = arg1End + 1;
+      rx.lastIndex = last;
+      continue;
+    }
+    const arg2Content = s.slice(arg2Start + 1, arg2End);
+    if (!arg1Content.trim() && !arg2Content.trim()) {
+      last = arg2End + 1;
+      rx.lastIndex = last;
+      continue;
+    }
+    if (!arg1Content.trim()) {
+      out += arg2Content;
+      last = arg2End + 1;
+      rx.lastIndex = last;
+      continue;
+    }
+    if (!arg2Content.trim()) {
+      out += arg1Content;
+      last = arg2End + 1;
+      rx.lastIndex = last;
+      continue;
+    }
+    out += `\\${m[1]}{${cleanMalformedFractions(arg1Content)}}{${cleanMalformedFractions(arg2Content)}}`;
+    last = arg2End + 1;
+    rx.lastIndex = last;
+  }
+  out += s.slice(last);
+  return out;
+}
+
+/**
+ * Tự động chữa lành toàn diện cú pháp cho một khối công thức toán đơn lẻ (Inline hoặc Display)
+ */
+export function healSingleMathBlock(inner: string, isDisplay: boolean = false): string {
+  let s = inner.trim();
+  if (!s) return s;
+
+  s = s.normalize("NFC");
+
+  // Loại bỏ các dấu $ hoặc \$ bị lọt vào bên trong khối toán học
+  s = s.replace(/\\+\$/g, "");
+  s = s.replace(/(?<!\\)\$/g, "");
+
+  // 1. Thoát dấu % trong chế độ toán học để tránh nuốt nửa sau công thức
+  s = s.replace(/(?<!\\)%/g, "\\%");
+
+  // 2. Chữa lành \\\n và \\begin trước khi xử lý \n
+  s = s.replace(/\\\\begin\{/g, "\\\\ \\begin{");
+  s = s.replace(/\\\\\\n(?![a-zA-Z])/g, "\\\\\n");
+
+  // 3. Thay thế \n ký tự không phải TeX hợp lệ
+  s = s.replace(
+    /\\n(?!(?:eq|e\b|u\b|abla|otin|ot\b|atural|eg\b|i\b|oindent|ewline|ewpage|mid|parallel|vdash|vDash|cong|sim|prec|succ|subset|supset|leq|geq|less|gtr|leftarrow|rightarrow|leftrightarrow|Leftarrow|Rightarrow|Leftrightarrow))/g,
+    "\n"
+  );
+
+  // 4. Khắc phục lỗi unescaped JSON control character / OCR
+  s = s.replace(/\r(?=ight\b)/g, "\\r");
+  s = s.replace(/\r(?=rightarrow\b)/g, "\\r");
+  s = s.replace(/\f(?=rac\{)/g, "\\f");
+  s = s.replace(/\\nightarrow\b/g, "\\rightarrow");
+  s = s.replace(/\\night([\)\|\.|\]\}])/g, "\\right$1");
+  s = s.replace(/\\night\b/g, "\\right");
+  s = s.replace(/\\neft\b/g, "\\left");
+  s = s.replace(/(?<![a-zA-Z\\])rac\{/g, "\\frac{");
+  s = s.replace(/(?<![\\a-zA-Z])ightarrow/g, "\\rightarrow");
+  s = s.replace(/(?<![\\a-zA-Z])ight\)/g, "\\right)");
+  s = s.replace(/\\left\\\\\{/g, "\\left\\{");
+  s = s.replace(/\\right\\\\\}/g, "\\right\\}");
+  s = s.replace(/\/begin\{/g, "\\begin{");
+  s = s.replace(/\/end\{/g, "\\end{");
+  s = s.replace(/\\dấu/g, "\\text{dấu}");
+  s = s.replace(/\\\\left(?![a-zA-Z])/g, "\\\\ \\left");
+  s = s.replace(/\\\\right(?![a-zA-Z])/g, "\\right");
+
+  // Sửa môi trường rỗng: \begin{} và \end{}
+  s = s.replace(/\\begin\{\}\s*(?=\\begin\{)/g, "");
+  s = s.replace(/\\begin\{\}/g, "\\begin{cases}");
+  s = s.replace(/\\end\{\}/g, "\\end{cases}");
+
+  // Sửa chỉ số dưới đơn độc trước \begin{cases}
+  s = s.replace(/^_(?:\\[,;!:>\s]+|\s*)+(?=\\begin\{|$)/g, "");
+  s = s.replace(/\\,\\!\s*(?=\\begin\{)/g, "");
+
+  // Sửa \left trực tiếp theo sau bởi \begin mà thiếu dấu ngoặc
+  s = s.replace(/\\left\s*(?=\\begin\{)/g, "\\left\\{");
+
+  // Sửa \right trực tiếp theo sau bởi \Rightarrow / \Leftarrow / \Leftrightarrow mà thiếu '.'
+  s = s.replace(/\\right\s*(?=\\(?:Rightarrow|Leftarrow|Leftrightarrow|iff|to|rightarrow)\b)/g, "\\right. ");
+
+  // Sửa \left(\begin{cases}
+  s = s.replace(/\\left\(\\begin\{cases\}/g, "\\left.\\begin{cases}");
+  s = s.replace(/d\\left\(A,\s*BD'\\\)/g, "d\\left(A, BD'\\right)");
+
+  // Sửa dấu \ đơn độc thay vì \\ trong cases
+  s = s.replace(/\\(?=-|\b[a-zA-Z]\s*=)/g, "\\\\ ");
+
+  // Sửa \text{ chưa đóng ngoặc
+  s = s.replace(/\\text\{\s*([A-Za-z0-9]+(?:\s+[A-Za-z0-9]+)?)(?=\s*(?:\.|\\\\|\\(?:\n|$)|$))/g, "\\text{$1}");
+
+  // Sửa dấu \ đơn độc ở cuối dòng
+  s = s.replace(/(?<!\\)\\\s*\n/g, "\\\\\n");
+
+  // Sửa \hline không có \\ đứng trước trong array
+  s = s.replace(/(?<!\\\\)\s*\\hline/g, " \\\\ \\hline");
+
+  // Sửa \ lơ lửng ở cuối chuỗi
+  s = s.replace(/(?<!\\)\\\s*$/g, "");
+  s = s.replace(/[_^]\s*\{\s*(?=\\end\{)/g, "{");
+  s = s.replace(/[_^]\s*(?=\\end\{|$)/g, "");
+
+  // 5. Cân bằng \begin{...} và \end{...} bằng ngăn xếp
+  s = alignBeginEndEnvironments(s);
+
+  // 6. Xử lý \left và \right lơ lửng ở cuối
+  s = s.replace(/\\left\s*$/g, "");
+  s = s.replace(/\\right\s*$/g, "\\right.");
+
+  // 7. Cân bằng số lượng \left và \right
+  s = s.replace(/\\left\\\{([^{}]*?)(?<!\\right)\\\}/g, (_m, g1) => `\\left\\{${g1}\\right\\}`);
+
+  const leftCount = (s.match(/\\left(?![a-zA-Z])/g) || []).length;
+  const rightCount = (s.match(/\\right(?![a-zA-Z])/g) || []).length;
+  if (leftCount > rightCount) {
+    let diff = leftCount - rightCount;
+    while (diff > 0) {
+      if (/\\left\([^()]*\)$/.test(s) && !/\\right\)$/.test(s)) {
+        s = s.replace(/\)$/, "\\right)");
+      } else {
+        s = s + " \\right.";
+      }
+      diff--;
+    }
+  } else if (rightCount > leftCount) {
+    let diff = rightCount - leftCount;
+    while (diff > 0) {
+      s = "\\left. " + s;
+      diff--;
+    }
+  }
+
+  // 8. Cân bằng ngoặc nhọn { }
+  s = s.replace(
+    /(\\begin\{[a-zA-Z*]+\}(?:\{[^}]*\})?)([\s\S]*?)(\\end\{[a-zA-Z*]+\})/g,
+    (_m, open, body, close) => `${open}${balanceBracesStrict(body)}${close}`
+  );
+  s = balanceBracesStrict(s);
+
+  // 9. Dọn dẹp phân số dị tật
+  s = cleanMalformedFractions(s);
+  s = s.replace(/\\sqrt\{\s*\}/g, "");
+  if (/^[_^\\\s]*$/.test(s)) return "";
+
+  return s;
+}
+
+/**
  * Chuẩn hóa khoảng trắng an toàn giữa các khối toán ($...$ và $$...$$) và văn bản tiếng Việt.
  * Sử dụng cơ chế tokenization thay vì regex bắt chéo delimiter gây nuốt mất từ nối.
  */
@@ -394,12 +688,14 @@ export function cleanMathAndProseSpacing(content: string): string {
 
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) {
-      // Khối công thức toán: Chuẩn hóa khoảng trắng bên trong delimiter
+      // Khối công thức toán: Chuẩn hóa khoảng trắng và chữa lành bên trong delimiter
       const seg = parts[i];
       if (seg.startsWith("$$") && seg.endsWith("$$")) {
-        parts[i] = "\n$$\n" + seg.slice(2, -2).trim() + "\n$$\n";
+        const inner = seg.slice(2, -2).trim();
+        parts[i] = "\n$$\n" + healSingleMathBlock(inner, true) + "\n$$\n";
       } else if (seg.startsWith("$") && seg.endsWith("$")) {
-        parts[i] = "$" + seg.slice(1, -1).trim() + "$";
+        const inner = seg.slice(1, -1).trim();
+        parts[i] = "$" + healSingleMathBlock(inner, false) + "$";
       }
     } else {
       // Đoạn văn bản xuôi: Đảm bảo có khoảng cách tự nhiên tại ranh giới với công thức
@@ -539,8 +835,15 @@ export function preprocessLatex(content: string): string {
   // 0000b. Tự chữa lành các dị tật cú pháp LaTeX phổ biến trong dữ liệu trích xuất OCR cũ
   text = text.replace(/\\left\\\\\{/g, "\\left\\{");
   text = text.replace(/\\right\\\\\}/g, "\\right\\}");
-  text = text.replace(/\\begin\{bmatrix\}([\s\S]*?)\\end\{cases\}/g, "\\begin{cases}$1\\end{cases}");
+  text = alignBeginEndEnvironments(text);
+  // safe aligned
+  // safe aligned
+  // safe aligned
   text = text.replace(/(\\left\[[\s\S]*?\\end\{matrix\})(?!\s*\\right)/g, "$1\\right.");
+  text = text.replace(/\\lim_\{([^}$\n]*)\$\s*\n\s*\$\s*(\\to[^}$\n]*)\}/g, "\\lim_{$1 $2}");
+  text = text.replace(/\\left\\\{([^{}$]*?)(?<!\\right)\\\}/g, "\\left\\{$1\\right\\}");
+  text = text.replace(/\\Leftrightarrow\s*\\left\$/g, "\\Leftrightarrow$");
+  text = text.replace(/\\left\$(?=\s*(?:[.,;]|$))/g, "$");
   text = text.replace(/d\\left\(A,\s*BD'\\\)/g, "d\\left(A, BD'\\right)");
   text = text.replace(/g\\left\(\\log_6\s*\\left\(\\dfrac\{3\}\{\\ln 6\}\\right\)(?!\\right)/g, "g\\left(\\log_6 \\left(\\dfrac{3}{\\ln 6}\\right)\\right)");
   text = text.replace(/(?<![\\a-zA-Z])ightarrow\$/g, "\\rightarrow$");
@@ -672,7 +975,7 @@ export function preprocessLatex(content: string): string {
   text = autoWrapBareLatex(text);
 
   // 4. Clean isolated dollar artifacts
-  text = text.replace(/\$\$\s*\$\$/g, "$$");
+  text = text.replace(/\$\$\s*\$\$/g, () => "\n\n");
 
   // 5. Chuẩn hóa ký hiệu Tổ hợp / Chỉnh hợp
   text = text.replace(

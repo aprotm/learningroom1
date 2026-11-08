@@ -22,6 +22,7 @@ export interface SampleQuestionItem {
   stem: string;
   passage?: string;
   passageTitle?: string;
+  instruction?: string;
   hasImage?: boolean;
   imageSrc?: string;
   imageCaption?: string;
@@ -42,8 +43,12 @@ export interface BankQuestionSubset {
   text: string;
   passage?: string;
   passageTitle?: string;
+  instruction?: string;
   sharedPassage?: string;
   groupInstruction?: string;
+  groupRange?: string;
+  isGroup?: boolean;
+  contextId?: string;
   options?: Array<{ id?: string; text?: string; key?: string }>;
   correctAnswerId?: string;
   explanation?: string;
@@ -327,6 +332,69 @@ export function isOrphanPassageQuestion(q: BankQuestionSubset): boolean {
 /**
  * Maps a bank question item into the presentation-friendly SampleQuestionItem.
  */
+/**
+ * Extracts clean, non-duplicated passage, title, and instruction from question data.
+ * Eliminates awkward duplicates and full-passage headers.
+ */
+export function extractPassageData(q: BankQuestionSubset): {
+  passage?: string;
+  passageTitle?: string;
+  instruction?: string;
+} {
+  let rawPassage = (q.passage || q.sharedPassage || "").trim();
+  let rawInstruction = (q.groupInstruction || "").trim();
+  let instruction: string | undefined = undefined;
+  let passage: string | undefined = undefined;
+  let passageTitle: string | undefined = undefined;
+
+  const instRegex = /^(Dựa vào thông tin[^:\n]*[:\n]?|Đọc đoạn trích[^:\n]*[:\n]?|Read the following[^:\n]*[:\n]?)/i;
+
+  if (rawInstruction) {
+    const m = rawInstruction.match(instRegex);
+    if (m) {
+      instruction = m[0].trim();
+      const afterInst = rawInstruction.slice(m[0].length).trim();
+      if (!rawPassage && afterInst.length > 30) {
+        rawPassage = afterInst;
+      }
+    } else if (rawInstruction.length <= 120 && !rawInstruction.includes("\n")) {
+      instruction = rawInstruction;
+    } else if (!rawPassage && rawInstruction.length > 120) {
+      rawPassage = rawInstruction;
+    }
+  }
+
+  if (rawPassage) {
+    const m = rawPassage.match(instRegex);
+    if (m) {
+      if (!instruction) instruction = m[0].trim();
+      rawPassage = rawPassage.slice(m[0].length).trim();
+    }
+  }
+
+  passage = rawPassage || undefined;
+
+  // Never allow passageTitle to be a long paragraph or identical to passage
+  if (
+    q.passageTitle &&
+    q.passageTitle.trim().length <= 80 &&
+    !q.passageTitle.includes("\n") &&
+    q.passageTitle.trim() !== passage
+  ) {
+    passageTitle = q.passageTitle.trim();
+  } else if ((q as any).groupRange) {
+    passageTitle = "Ngữ liệu đọc hiểu (Câu " + (q as any).groupRange + ")";
+  } else if (passage) {
+    passageTitle = "Ngữ liệu đọc hiểu tham chiếu";
+  }
+
+  return {
+    passage,
+    passageTitle,
+    instruction,
+  };
+}
+
 export function mapBankQuestionToSampleItem(
   q: BankQuestionSubset,
   subjectTab: "math" | "lit" | "science" | "eng",
@@ -394,8 +462,7 @@ export function mapBankQuestionToSampleItem(
     q.topic ? ` · ${q.topic}` : ""
   } · ${isFillIn ? "Điền đáp án ngắn" : "Trắc nghiệm 4 lựa chọn"}`;
 
-  const passage = q.passage || q.sharedPassage || undefined;
-  const passageTitle = q.passageTitle || q.groupInstruction || (passage ? "Ngữ liệu đọc hiểu tham chiếu" : undefined);
+  const { passage, passageTitle, instruction } = extractPassageData(q);
 
   return {
     id: q.id,
@@ -407,6 +474,7 @@ export function mapBankQuestionToSampleItem(
     stem: q.text,
     passage,
     passageTitle,
+    instruction,
     hasImage: Boolean(q.imageUrl),
     imageSrc: q.imageUrl || undefined,
     options: options.length > 0 ? options : undefined,

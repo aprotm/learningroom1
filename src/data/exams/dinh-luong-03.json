@@ -301,24 +301,24 @@
           "options": [
             {
               "id": "opt-11-a",
-              "text": "$$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 132x + 24y \\le 700 \\\\ x + y \\le 44 \\end{cases}$$"
+              "text": "$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 132x + 24y \\le 700 \\\\ x + y \\le 44 \\end{cases}$"
             },
             {
               "id": "opt-11-b",
-              "text": "$$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$$"
+              "text": "$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$"
             },
             {
               "id": "opt-11-c",
-              "text": "$$\\begin{cases} 132x + 24y \\ge 700 \\\\ x + y \\ge 44 \\end{cases}$$"
+              "text": "$\\begin{cases} 132x + 24y \\ge 700 \\\\ x + y \\ge 44 \\end{cases}$"
             },
             {
               "id": "opt-11-d",
-              "text": "$$\\begin{cases} 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$$"
+              "text": "$\\begin{cases} 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$"
             }
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-11-b",
-          "explanation": "Vì $x, y$ là số lượng TV mỗi loại mà cửa hàng nhập nên $x \\ge 0, y \\ge 0$.\nSố vốn không quá $840$ triệu đồng nên $13,2x + 24y \\le 840$ hay $11x + 20y \\le 700$.\nCửa hàng nhập không quá $44$ chiếc TV, tức là $x + y \\le 44$.\nHệ bất phương trình biểu diễn mối liên hệ giữa $x, y$ là $$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$$.",
+          "explanation": "Vì $x, y$ là số lượng TV mỗi loại mà cửa hàng nhập nên $x \\ge 0, y \\ge 0$.\nSố vốn không quá $840$ triệu đồng nên $13,2x + 24y \\le 840$ hay $11x + 20y \\le 700$.\nCửa hàng nhập không quá $44$ chiếc TV, tức là $x + y \\le 44$.\nHệ bất phương trình biểu diễn mối liên hệ giữa $x, y$ là \n$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 11x + 20y \\le 700 \\\\ x + y \\le 44 \\end{cases}$\n.",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT"
         },
@@ -402,7 +402,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-14-b",
-          "explanation": "ĐK. $\\cos x \\neq 0 \\Leftrightarrow x \\neq \\frac{\\pi}{2} + k\\pi$\n$PT \\Leftrightarrow 2\\sin x \\cos x + m \\frac{\\sin x}{\\cos x} = (m + 1)$\n$\\Leftrightarrow 2\\sin x \\cos^2 x + m \\sin x = (m + 1)\\cos x$\n$\\Leftrightarrow m(\\sin x - \\cos x) = \\cos x(1 - 2\\sin x \\cos x) = \\cos x(\\sin x - \\cos x)^2$\n$\\Leftrightarrow (-\\sin x - \\cos x)(m - \\cos x(\\sin x - \\cos x)) = 0$\n$\\Leftrightarrow \\begin{cases} \\sin x - \\cos x = 0 \\\\ m - \\cos x \\sin x + \\cos^2 x = 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\tan x = 1 \\\\ \\frac{m}{\\cos^2 x} - \\tan x + 1 = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi \\\\ m(1 + \\tan^2 x) - \\tan x + 1 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi \\$\n$- **(1)** \\\\ m\\tan^2 x - \\tan x + m + 1 = 0 \\ (*) \\end{cases}$\n\nĐặt $t = \\tan x \\Rightarrow (*) \\Leftrightarrow mt^2 - t + m + 1 = 0 \\ (**)$\nNhư vậy để thỏa mãn YCBT thì $(**) $ chỉ có duy nhất nghiệm khác $1$ hoặc $(*)$ có $2$ nghiệm phân biệt trong đó có $1$ nghiệm $t = 1$\nNhận thấy $m = 0 \\Rightarrow t = 1$ không thỏa mãn\nKhi đó ta có $YCBT \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} \\Delta = 0 \\\\ -\\frac{b}{2a} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m - 1 + m + 1 = 0 \\end{cases} \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} 1 - 4m(m + 1) = 0 \\\\ \\frac{1}{m} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m = 0 \\text{ (Loại)} \\end{cases} \\end{array} \\right. \\Leftrightarrow m = \\frac{-1 \\pm \\sqrt{2}}{2}$",
+          "explanation": "ĐK. $\\cos x \\neq 0 \\Leftrightarrow x \\neq \\frac{\\pi}{2} + k\\pi$\n$PT \\Leftrightarrow 2\\sin x \\cos x + m \\frac{\\sin x}{\\cos x} = (m + 1)$\n$\\Leftrightarrow 2\\sin x \\cos^2 x + m \\sin x = (m + 1)\\cos x$\n$\\Leftrightarrow m(\\sin x - \\cos x) = \\cos x(1 - 2\\sin x \\cos x) = \\cos x(\\sin x - \\cos x)^2$\n$\\Leftrightarrow (-\\sin x - \\cos x)(m - \\cos x(\\sin x - \\cos x)) = 0$\n$\\Leftrightarrow \\begin{cases} \\sin x - \\cos x = 0 \\\\ m - \\cos x \\sin x + \\cos^2 x = 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\tan x = 1 \\\\ \\frac{m}{\\cos^2 x} - \\tan x + 1 = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi \\\\ m(1 + \\tan^2 x) - \\tan x + 1 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{\\pi}{4} + k\\pi  (1) \\\\ m\\tan^2 x - \\tan x + m + 1 = 0 \\ (*) \\end{cases}$\n\nĐặt $t = \\tan x \\Rightarrow (*) \\Leftrightarrow mt^2 - t + m + 1 = 0 \\ (**)$\nNhư vậy để thỏa mãn YCBT thì $(**)$ chỉ có duy nhất nghiệm khác $1$ hoặc $(*)$ có $2$ nghiệm phân biệt trong đó có $1$ nghiệm $t = 1$\nNhận thấy $m = 0 \\Rightarrow t = 1$ không thỏa mãn\nKhi đó ta có $YCBT \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} \\Delta = 0 \\\\ -\\frac{b}{2a} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m - 1 + m + 1 = 0 \\end{cases} \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} \\begin{cases} 1 - 4m(m + 1) = 0 \\\\ \\frac{1}{m} \\neq 1 \\end{cases} \\\\ \\begin{cases} \\Delta > 0 \\\\ m = 0 \\text{ (Loại)} \\end{cases} \\end{array} \\right. \\Leftrightarrow m = \\frac{-1 \\pm \\sqrt{2}}{2}$",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy"
         },
@@ -430,7 +430,7 @@
             }
           ],
           "correctAnswerId": "opt-5-c",
-          "explanation": "Với $m = 0$\n\n**ta có:** $y = -3x^2 + 5x \\Rightarrow y' = -6x + 5 < 0, \\forall x \\in (2; +\\infty)$.\nVới $m \\neq 0$ ta có $y' = 3mx^2 - 6x + 5 - m$.\nHàm số đã cho đồng biến trên $(2; +\\infty)$ khi và chỉ khi $y' \\ge 0, \\forall x \\in (2; +\\infty)$\n$\\Leftrightarrow 3mx^2 - 6x + 5 - m \\ge 0, \\forall x > 2 \\Leftrightarrow m \\ge \\frac{6x-5}{3x^2-1}, \\forall x > 2$\n$\\Leftrightarrow m \\ge \\max_{(2;+\\infty)} \\frac{6x-5}{3x^2-1}$.\nXét hàm số $f(x) = \\frac{6x-5}{3x^2-1}$ trên khoảng $(2; +\\infty)$.\n\n**Ta có:** $f'(x) = -\\frac{6(3x^2 - 5x + 1)}{(3x^2-1)^2} < 0; \\forall x \\in (2; +\\infty)$\n$\\Rightarrow$ Hàm số luôn nghịch biến trên $(2; +\\infty)$.\n$\\Rightarrow m \\ge \\max_{(2;+\\infty)} f(x) \\Leftrightarrow m \\ge f(2) = \\frac{7}{11}$.\nVậy $m \\in \\left$",
+          "explanation": "Với $m = 0$\n\n**ta có:** $y = -3x^2 + 5x \\Rightarrow y' = -6x + 5 < 0, \\forall x \\in (2; +\\infty)$.\nVới $m \\neq 0$ ta có $y' = 3mx^2 - 6x + 5 - m$.\nHàm số đã cho đồng biến trên $(2; +\\infty)$ khi và chỉ khi $y' \\ge 0, \\forall x \\in (2; +\\infty)$\n$\\Leftrightarrow 3mx^2 - 6x + 5 - m \\ge 0, \\forall x > 2 \\Leftrightarrow m \\ge \\frac{6x-5}{3x^2-1}, \\forall x > 2$\n$\\Leftrightarrow m \\ge \\max_{(2;+\\infty)} \\frac{6x-5}{3x^2-1}$.\nXét hàm số $f(x) = \\frac{6x-5}{3x^2-1}$ trên khoảng $(2; +\\infty)$.\n\n**Ta có:** $f'(x) = -\\frac{6(3x^2 - 5x + 1)}{(3x^2-1)^2} < 0; \\forall x \\in (2; +\\infty)$\n$\\Rightarrow$ Hàm số luôn nghịch biến trên $(2; +\\infty)$.\n$\\Rightarrow m \\ge \\max_{(2;+\\infty)} f(x) \\Leftrightarrow m \\ge f(2) = \\frac{7}{11}$.\nVậy $m \\in$",
           "subject": "Toán học",
           "topic": "Hàm số"
         },
@@ -605,7 +605,7 @@
         {
           "id": "dinh-luong-03-q22",
           "questionNumber": 22,
-          "text": "Số nghiệm của hệ phương trình $\\left\\{\\begin{array}{l}\\frac{1}{\\sqrt{x}}+\\sqrt{2-\\frac{1}{y}}=2\\\\\\frac{1}{\\sqrt{y}}+\\sqrt{2-\\frac{1}{x}}=2\\end{array}\\right.$ là",
+          "text": "Số nghiệm của hệ phương trình $\\left\\{\\begin{array}{l}\\frac{1}{\\sqrt{x}}+\\sqrt{2-\\frac{1}{y}}=2\\frac{1}{\\sqrt{y}}+\\sqrt{2-\\frac{1}{x}}=2\\end{array}\\right.$ là",
           "options": [
             {
               "id": "opt-22-a",
@@ -689,7 +689,7 @@
         {
           "id": "dinh-luong-03-q25",
           "questionNumber": 25,
-          "text": "Miền nghiệm của bất phương trình $\\left\\{\\begin{array}{l}3x+2y>6\\\\x-y>0\\\\1<x<4\\\\-1<y<4\\end{array}\\right.$ là phần không tô màu của hình nào sau đây?",
+          "text": "Miền nghiệm của bất phương trình $\\left\\{\\begin{array}{l}3x+2y>6\\\\x-y>0\\\\1<x<4\\\\\\ -1<y<4\\end{array}\\right.$ là phần không tô màu của hình nào sau đây?",
           "options": [
             {
               "id": "opt-25-a",
@@ -766,7 +766,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-27-a",
-          "explanation": "Mỗi phần tử của không gian mẫu $\\Omega$ là một tổ hợp chập 2 của 30 phần tử.\\nSố phần tử của không gian mẫu là: $n(\\Omega) = C_{30}^2 = 435$.\\nGọi $A$ là biến cố: “Tích các số ghi trên hai quả cầu là một số chia hết cho 10”.\\nTrường hợp 1. Có ít nhất một quả cầu được chọn ghi một số chia hết cho 10.\\n+ Số cách chọn sao cho có một số chia hết cho 10 từ tập $\\{10; 20; 30\\}$ là $C_3^1$ cách.\\n+ Số cách chọn một quả cầu còn lại từ 29 quả cầu là $C_{29}^1$ cách.\\nVậy trường hợp 1 có $C_3^1 \\cdot C_{29}^1 = 87$ cách chọn.\\nTrường hợp 2. Một quả cầu được chọn ghi một số chia hết cho 5 (mà không chia hết cho 10) và quả cầu còn lại ghi một số chẵn (không có số nào được chọn chia hết cho 10).\\n+ Số cách chọn sao cho có một số chia hết cho 5 từ tập $\\{5; 15; 25\\}$ là $C_3^1$ cách.\\n+ Số cách chọn sao cho có một số chẵn (không có số nào được chọn chia hết cho 10) là $C_{12}^1$ cách.\\nVậy trường hợp 2 có $C_3^1 \\cdot C_{12}^1 = 36$ cách chọn.\\nKhi đó, xác suất để tích nhận được là một số chia hết cho 10 là $P(A) = \\frac{87 + 36}{435} = \\frac{41}{145}$.",
+          "explanation": "Mỗi phần tử của không gian mẫu $\\Omega$ là một tổ hợp chập 2 của 30 phần tử.\nSố phần tử của không gian mẫu là: $n(\\Omega) = C_{30}^2 = 435$.\nGọi $A$ là biến cố: “Tích các số ghi trên hai quả cầu là một số chia hết cho 10”.\nTrường hợp 1. Có ít nhất một quả cầu được chọn ghi một số chia hết cho 10.\n+ Số cách chọn sao cho có một số chia hết cho 10 từ tập $\\{10; 20; 30\\}$ là $C_3^1$ cách.\n+ Số cách chọn một quả cầu còn lại từ 29 quả cầu là $C_{29}^1$ cách.\nVậy trường hợp 1 có $C_3^1 \\cdot C_{29}^1 = 87$ cách chọn.\nTrường hợp 2. Một quả cầu được chọn ghi một số chia hết cho 5 (mà không chia hết cho 10) và quả cầu còn lại ghi một số chẵn (không có số nào được chọn chia hết cho 10).\n+ Số cách chọn sao cho có một số chia hết cho 5 từ tập $\\{5; 15; 25\\}$ là $C_3^1$ cách.\n+ Số cách chọn sao cho có một số chẵn (không có số nào được chọn chia hết cho 10) là $C_{12}^1$ cách.\nVậy trường hợp 2 có $C_3^1 \\cdot C_{12}^1 = 36$ cách chọn.\nKhi đó, xác suất để tích nhận được là một số chia hết cho 10 là $P(A) = \\frac{87 + 36}{435} = \\frac{41}{145}$.",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê"
         },
@@ -906,7 +906,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-32-a",
-          "explanation": "**Ta có:** $\\left\\{\\begin{array}{l}x^{2}+y^{2}+xy+1=4y \\\\ y(x+y)^{2}=2x^{2}+7y+2\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}x^{2}+1=4y-y^{2}-xy \\\\ y\\left(x^{2}+2xy+y^{2}\\right)=2\\left(x^{2}+1\\right)+7y\\end{array}\\right.$\n$\\Leftrightarrow \\left\\{\\begin{array}{l}x^{2}+1=4y-y^{2}-xy \\\\ y\\left(x^{2}+2xy+y^{2}\\right)=2\\left(4y-y^{2}-xy\\right)+7y\\end{array}\\right. \\quad(*)$\nXét $(*) \\Leftrightarrow y\\left(x^{2}+2xy+y^{2}\\right)=2y(4-y-x)+7y$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ x^{2}+2xy+y^{2}=2(4-y-x)+7\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ x^{2}+2xy+2x+y^{2}+2y-15=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ \\left(x^{2}+xy+5x\\right)+\\left(xy+y^{2}+3y\\right)-(3x+3y+15)=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ x(x+y+5)+y(x+y+5)-3(x+y+5)=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ (x+y+5)(x+y-3)=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ y=-x-5 \\\\ y=3-x\\end{array}\\right.$\n+, Với $y=0 \\Rightarrow x^{2}+1=0$ (vô nghiệm)\n+, Với $y=-x-5 \\Rightarrow x^{2}+1=4(-x-5)-(-x-5)^{2}-x(-x-5) \\Leftrightarrow x^{2}+9x+46=0$ (vô nghiệm)\n+, Với $y=3-x \\Rightarrow x^{2}+1=4(3-x)-(3-x)^{2}-x(3-x) \\Leftrightarrow x^{2}+x-2=0 \\Leftrightarrow \\left$",
+          "explanation": "**Ta có:** $\\left\\{\\begin{array}{l}x^{2}+y^{2}+xy+1=4y \\\\ y(x+y)^{2}=2x^{2}+7y+2\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}x^{2}+1=4y-y^{2}-xy \\\\ y\\left(x^{2}+2xy+y^{2}\\right)=2\\left(x^{2}+1\\right)+7y\\end{array}\\right.$\n$\\Leftrightarrow \\left\\{\\begin{array}{l}x^{2}+1=4y-y^{2}-xy \\\\ y\\left(x^{2}+2xy+y^{2}\\right)=2\\left(4y-y^{2}-xy\\right)+7y\\end{array}\\right. \\quad(*)$\nXét $(*) \\Leftrightarrow y\\left(x^{2}+2xy+y^{2}\\right)=2y(4-y-x)+7y$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ x^{2}+2xy+y^{2}=2(4-y-x)+7\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ x^{2}+2xy+2x+y^{2}+2y-15=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ \\left(x^{2}+xy+5x\\right)+\\left(xy+y^{2}+3y\\right)-(3x+3y+15)=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ x(x+y+5)+y(x+y+5)-3(x+y+5)=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ (x+y+5)(x+y-3)=0\\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l}y=0 \\\\ y=-x-5 \\\\ y=3-x\\end{array}\\right.$\n+, Với $y=0 \\Rightarrow x^{2}+1=0$ (vô nghiệm)\n+, Với $y=-x-5 \\Rightarrow x^{2}+1=4(-x-5)-(-x-5)^{2}-x(-x-5) \\Leftrightarrow x^{2}+9x+46=0$ (vô nghiệm)\n+, Với $y=3-x \\Rightarrow x^{2}+1=4(3-x)-(3-x)^{2}-x(3-x) \\Leftrightarrow x^{2}+x-2=0 \\Leftrightarrow$",
           "subject": "Toán học",
           "topic": "Hàm số"
         },
@@ -1034,7 +1034,7 @@
         {
           "id": "dinh-luong-03-q44",
           "questionNumber": 44,
-          "text": "Cho khối chóp $S.ABCD$ có đáy là hình bình hành, $AB = 3, AD = 4, \\widehat{BAD} = 120^{\\circ}$. Cạnh bên $SA = 2\\sqrt{3}$ vuông góc với mặt đáy. Gọi $M, N, P$ lần lượt là trung điểm các cạnh $SA, AD, BC$. Góc giữa hai mặt phẳng $(SBC)$ và $(MNP)$ bằng bao nhiêu độ?\n\n![hình khối chóp S.ABCD](/Images/fig_cau_0044_stem_0_25a551.png)",
+          "text": "Cho khối chóp $S.ABCD$ có đáy là hình bình hành, $AB = 3, AD = 4, \\widehat{BAD} = 120^{\\circ}$. Cạnh bên $SA = 2\\sqrt{3}$ vuông góc với mặt đáy. Gọi $M, N, P$ lần lượt là trung điểm các cạnh $SA, AD, BC$. Góc giữa hai mặt phẳng $(SBC)$ và $(MNP)$ bằng bao nhiêu độ?",
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "45",
@@ -1072,7 +1072,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "-1",
-          "explanation": "Với mọi điểm $I$ bất kì\n\n**ta có:** \\n$S = \\left(\\overrightarrow{MI} + \\overrightarrow{IA}\\right).\\left(\\overrightarrow{MI} + \\overrightarrow{IB}\\right) + 3\\left(\\overrightarrow{MI} + \\overrightarrow{IB}\\right).\\left(\\overrightarrow{MI} + \\overrightarrow{IC}\\right) + 4\\left(\\overrightarrow{MI} + \\overrightarrow{IC}\\right).\\left(\\overrightarrow{MI} + \\overrightarrow{IA}\\right).\\n= 8MI^2 + \\overrightarrow{MI}\\left(5\\overrightarrow{IA} + 4\\overrightarrow{IB} + 7\\overrightarrow{IC}\\right) + \\overrightarrow{IA}.\\overrightarrow{IB} + 3\\overrightarrow{IB}.\\overrightarrow{IC} + 4\\overrightarrow{IA}.\\overrightarrow{IC}$.\\nChọn điểm $I$ sao cho:\\n$\\begin{cases} 5(1-x) + 4(-2-x) + 7(0-x) = 0 \\\\ 5(-1-y) + 4(0-y) + 7(1-y) = 0 \\\\ 5(2-z) + 4(3-z) + 7(-2-z) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = -\\frac{3}{16} \\\\ y = \\frac{1}{8} \\\\ z = \\frac{1}{2} \\end{cases} \\Rightarrow I\\left(-\\frac{3}{16}; \\frac{1}{8}; \\frac{1}{2}\\right)$.\\nKhi đó: $S = 8MI^2 + \\overrightarrow{IA}.\\overrightarrow{IB} + 3\\overrightarrow{IB}.\\overrightarrow{IC} + 4\\overrightarrow{IA}.\\overrightarrow{IC}$.\\nS đạt giá trị nhỏ nhất khi và chỉ khi $MI$ nhỏ nhất. Khi đó $M$ là hình chiếu của $I$ lên mặt phẳng $Oxy$.\\nSuy ra: $M\\left(-\\frac{3}{16}; \\frac{1}{8}; 0\\right) \\Rightarrow T = 16\\left(-\\frac{3}{16}\\right) + 16.\\frac{1}{8} + 3.0 = -1$.",
+          "explanation": "Với mọi điểm $I$ bất kì, ta có:\n$$S = \\left(\\overrightarrow{MI} + \\overrightarrow{IA}\\right) \\cdot \\left(\\overrightarrow{MI} + \\overrightarrow{IB}\\right) + 3\\left(\\overrightarrow{MI} + \\overrightarrow{IB}\\right) \\cdot \\left(\\overrightarrow{MI} + \\overrightarrow{IC}\\right) + 4\\left(\\overrightarrow{MI} + \\overrightarrow{IC}\\right) \\cdot \\left(\\overrightarrow{MI} + \\overrightarrow{IA}\\right)$$\n$$= 8MI^2 + \\overrightarrow{MI} \\cdot \\left(5\\overrightarrow{IA} + 4\\overrightarrow{IB} + 7\\overrightarrow{IC}\\right) + \\overrightarrow{IA} \\cdot \\overrightarrow{IB} + 3\\overrightarrow{IB} \\cdot \\overrightarrow{IC} + 4\\overrightarrow{IA} \\cdot \\overrightarrow{IC}$$\n\nChọn điểm $I(x; y; z)$ sao cho $5\\overrightarrow{IA} + 4\\overrightarrow{IB} + 7\\overrightarrow{IC} = \\vec{0}$:\n$$\\begin{cases} 5(1-x) + 4(-2-x) + 7(0-x) = 0 \\\\ 5(-1-y) + 4(0-y) + 7(1-y) = 0 \\\\ 5(2-z) + 4(3-z) + 7(-2-z) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = -\\dfrac{3}{16} \\\\ y = \\dfrac{1}{8} \\\\ z = \\dfrac{1}{2} \\end{cases} \\Rightarrow I\\left(-\\dfrac{3}{16}; \\dfrac{1}{8}; \\dfrac{1}{2}\r\\right)$$\n\nKhi đó:\n$$S = 8MI^2 + \\overrightarrow{IA} \\cdot \\overrightarrow{IB} + 3\\overrightarrow{IB} \\cdot \\overrightarrow{IC} + 4\\overrightarrow{IA} \\cdot \\overrightarrow{IC}$$\n\nVì các điểm $A, B, C, I$ cố định nên $\\overrightarrow{IA} \\cdot \\overrightarrow{IB} + 3\\overrightarrow{IB} \\cdot \\overrightarrow{IC} + 4\\overrightarrow{IA} \\cdot \\overrightarrow{IC}$ là hằng số. Do đó, $S$ đạt giá trị nhỏ nhất khi và chỉ khi $MI$ nhỏ nhất $\\Leftrightarrow M$ là hình chiếu vuông góc của $I$ lên mặt phẳng $(Oxy)$.\n$$\\Rightarrow M\\left(-\\dfrac{3}{16}; \\dfrac{1}{8}; 0\r\\right) \\Rightarrow T = 16\\left(-\\dfrac{3}{16}\r\\right) + 16 \\cdot \\dfrac{1}{8} + 3 \\cdot 0 = -1$$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },

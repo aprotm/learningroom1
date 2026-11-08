@@ -384,17 +384,18 @@ export function CleanTechHomePage({
     let full = 0;
 
     initialExams.forEach((e) => {
-      const isQuant = e.category === "quantitative" || e.title.toLowerCase().includes("định lượng");
-      const isQual = e.category === "qualitative" || e.title.toLowerCase().includes("định tính");
-      const isEng = e.category === "english" || e.title.toLowerCase().includes("tiếng anh");
-      const isSci = e.category === "science" || e.title.toLowerCase().includes("khoa học");
-      const isFull = e.category === "full" || (e.durationMinutes > 60 && !isQuant && !isQual && !isEng && !isSci);
-
-      if (isQuant) quant++;
-      if (isQual) qual++;
-      if (isEng) eng++;
-      if (isSci) sci++;
-      if (isFull) full++;
+      const isFull = e.category === "full" || (e.sectionsCount && e.sectionsCount >= 3) || e.durationMinutes >= 180;
+      if (isFull) {
+        full++;
+      } else if (e.category === "quantitative" || e.title.toLowerCase().includes("định lượng")) {
+        quant++;
+      } else if (e.category === "qualitative" || e.title.toLowerCase().includes("định tính")) {
+        qual++;
+      } else if (e.category === "english" || e.title.toLowerCase().includes("tiếng anh")) {
+        eng++;
+      } else if (e.category === "science" || e.title.toLowerCase().includes("khoa học")) {
+        sci++;
+      }
     });
 
     const filtered = initialExams.filter((exam) => {
@@ -642,11 +643,21 @@ export function CleanTechHomePage({
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Left Column: Reading Passage (CBT Split Screen) */}
                   <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 space-y-3.5 max-h-[580px] overflow-y-auto">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#2563EB] uppercase tracking-wider pb-2 border-b border-[#E2E8F0]">
-                      <FileText className="w-4 h-4 text-[#2563EB] shrink-0" />
-                      <span>{currentQ.passageTitle || "Cửa sổ ngữ liệu đọc hiểu (Màn hình trái CBT)"}</span>
+                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E2E8F0]">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#2563EB] uppercase tracking-wider">
+                        <FileText className="w-4 h-4 text-[#2563EB] shrink-0" />
+                        <span>{currentQ.passageTitle || "Ngữ liệu đọc hiểu tham chiếu"}</span>
+                      </div>
+                      <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                        Giao diện chùm CBT
+                      </span>
                     </div>
-                    <div className="text-sm text-[#0F172A] leading-relaxed font-sans prose prose-slate max-w-none">
+                    {currentQ.instruction && (
+                      <div className="text-xs font-medium text-slate-700 bg-blue-50/70 border border-blue-100 rounded-lg px-3 py-2 italic leading-relaxed">
+                        <MathText text={currentQ.instruction} />
+                      </div>
+                    )}
+                    <div className="text-sm text-[#0F172A] leading-relaxed font-sans prose prose-slate max-w-none whitespace-pre-line">
                       <MathText text={currentQ.passage} />
                     </div>
                   </div>

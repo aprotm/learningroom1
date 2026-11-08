@@ -19,6 +19,7 @@ export interface SampleQuestionItem {
   stem: string;
   passage?: string;
   passageTitle?: string;
+  instruction?: string;
   hasImage?: boolean;
   imageSrc?: string;
   imageCaption?: string;
@@ -41,6 +42,9 @@ export interface BankQuestionSubset {
   passageTitle?: string;
   sharedPassage?: string;
   groupInstruction?: string;
+  groupRange?: string;
+  isGroup?: boolean;
+  contextId?: string;
   options?: Array<{ id?: string; text?: string; key?: string }>;
   correctAnswerId?: string;
   explanation?: string;

@@ -603,7 +603,7 @@
       }
     ],
     "correctAnswerId": "opt-19-a",
-    "explanation": "Gọi số cây ở hàng thứ $n$ là $u_n$.\n\n**Ta có:** $u_1 = 1, u_2 = 2, u_3 = 3, ...$ và $S = u_1 + u_2 + u_3 + ... + u_n = 3003$.\nNhận xét dãy số $(u_n)$ là cấp số cộng có $u_1 = 1$, công sai $d = 1$.\nKhi đó $S = \\frac{n[2u_1 + (n - 1)d]}{2} = 3003$.\nSuy ra $\\frac{n[2.1 + (n - 1)1]}{2} = 3003 \\Leftrightarrow n(n + 1) = 6006 \\Leftrightarrow n^2 + n - 6006 = 0 $$\\Leftrightarrow \\left[\\begin{array}{l} n = 77 \\text{ (thỏa mãn)} \\\\ n = -78 \\text{ (loại vì } n > 0) \\end{array}\\right.$$\nVậy số hàng cây được trồng là 77.\n\n**Kết luận:** Chọn đáp án A$.",
+    "explanation": "Gọi số cây ở hàng thứ $n$ là $u_n$.\n\n**Phương pháp:**\n- Dạng toán: Cấp số cộng và tổng số hạng.\n- Mấu chốt tư duy: Số cây mỗi hàng lập thành cấp số cộng với $u_1 = 1, d = 1$. Tổng số cây là $S_n = \\dfrac{n(2u_1 + (n - 1)d)}{2} = 3003$.\n\n**Lời giải chi tiết:**\n- Bước 1: Thiết lập phương trình tổng số cây:\n  $$\\dfrac{n[2 \\cdot 1 + (n - 1) \\cdot 1]}{2} = 3003$$\n  $$\\Leftrightarrow n(n + 1) = 6006$$\n  $$\\Leftrightarrow n^2 + n - 6006 = 0$$\n- Bước 2: Giải phương trình tìm $n$:\n  $$\\left[\\begin{array}{l} n = 77 \\text{ (thỏa mãn)} \\\\ n = -78 \\text{ (loại vì } n > 0) \\end{array}\\right.$$\n\n**Kết luận:**\n- Số hàng cây được trồng là 77 hàng.\n- Đáp án: A",
     "imageUrl": null,
     "difficulty": 3,
     "validationStatus": "validated",

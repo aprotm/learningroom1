@@ -1,0 +1,1143 @@
+{
+  "id": "dinh-luong-47",
+  "title": "Đề Luyện Thi Chuẩn HSA: Tư Duy Định Lượng #47",
+  "description": "Đề thi chuẩn cấu trúc ĐGNL ĐHQGHN gồm 49 câu hỏi Toán học và Xử lý số liệu (34 câu trắc nghiệm, 15 câu điền đáp án ngắn).",
+  "category": "quantitative",
+  "durationMinutes": 75,
+  "totalQuestions": 49,
+  "isPublished": true,
+  "createdAt": "2026-10-13T18:46:00.000Z",
+  "sections": [
+    {
+      "id": "sec-dinh-luong-47-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học và Xử lý số liệu)",
+      "description": "75 phút | 49 câu hỏi trắc nghiệm và điền đáp án ngắn.",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "dinh-luong-47-q1",
+          "questionNumber": 1,
+          "text": "Cho $a$ là số thực dương. Giá trị rút gọn của biểu thức $P = a^{\\frac{1}{3}}.\\sqrt{a}$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-1-a",
+              "text": "$a^{\\frac{5}{6}}$."
+            },
+            {
+              "id": "opt-1-b",
+              "text": "$a^{\\frac{2}{3}}$."
+            },
+            {
+              "id": "opt-1-c",
+              "text": "$a^{\\frac{1}{6}}$."
+            },
+            {
+              "id": "opt-1-d",
+              "text": "$a^5$."
+            }
+          ],
+          "correctAnswerId": "opt-1-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCách 1.\n\n**Ta có:** $P = a^{\\frac{1}{3}}.a^{\\frac{1}{2}} = a^{\\frac{1}{3} + \\frac{1}{2}} = a^{\\frac{5}{6}}$.\nCách 2. Vì $a > 0$ nên chọn $a = 4$. Dùng Casio tính $4^{\\frac{1}{3}}. \\sqrt{4} \\approx 3,178\\dots$\nThay $a = 4$ vào các phương án ta thấy $4^{\\frac{5}{6}} \\approx 3,178\\dots$\nVậy $P = a^{\\frac{5}{6}}$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Mũ & Logarit"
+        },
+        {
+          "id": "dinh-luong-47-q2",
+          "questionNumber": 2,
+          "text": "Gieo một con xúc xắc cân đối, đồng chất 6 mặt và quan sát số chấm xuất hiện trên con xúc xắc. Tính xác suất của biến cố: “Số chấm xuất hiện trên con xúc xắc là 5”.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "$\\frac{1}{6}$."
+            },
+            {
+              "id": "opt-2-b",
+              "text": "$\\frac{5}{6}$."
+            },
+            {
+              "id": "opt-2-c",
+              "text": "$\\frac{1}{2}$."
+            },
+            {
+              "id": "opt-2-d",
+              "text": "$\\frac{1}{3}$."
+            }
+          ],
+          "correctAnswerId": "opt-2-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nSố phần tử của không gian mẫu $n(\\Omega) = 6$\n- **Gọi $A$:** “Số chấm xuất hiện trên con xúc xắc là 5” $\\Rightarrow n(A) = 1$\n\nXác suất của biến cố $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{1}{6}$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Xác suất & Thống kê"
+        },
+        {
+          "id": "dinh-luong-47-q3",
+          "questionNumber": 3,
+          "text": "Có $5$ quyển sách toán khác nhau và $7$ quyển sách lý khác nhau. Hỏi có bao nhiêu cách chọn $1$ quyển sách toán và $1$ quyển sách lý?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-3-a",
+              "text": "$31$."
+            },
+            {
+              "id": "opt-3-b",
+              "text": "$12$."
+            },
+            {
+              "id": "opt-3-c",
+              "text": "$35$."
+            },
+            {
+              "id": "opt-3-d",
+              "text": "$66$."
+            }
+          ],
+          "correctAnswerId": "opt-3-c",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Số cách chọn là:** $5.7 = 35$ cách.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Xác suất & Thống kê"
+        },
+        {
+          "id": "dinh-luong-47-q4",
+          "questionNumber": 4,
+          "text": "Tập xác định của hàm số $y = \\frac{1}{\\cos x}$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-4-a",
+              "text": "$\\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2} + k2\\pi, k \\in \\mathbb{Z}\\right\\}$."
+            },
+            {
+              "id": "opt-4-b",
+              "text": "$\\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}\\right\\}$."
+            },
+            {
+              "id": "opt-4-c",
+              "text": "$\\mathbb{R} \\setminus \\left\\{k\\pi, k \\in \\mathbb{Z}\\right\\}$."
+            },
+            {
+              "id": "opt-4-d",
+              "text": "$\\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2}\\right\\}$."
+            }
+          ],
+          "correctAnswerId": "opt-4-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nHàm số $y = \\frac{1}{\\cos x}$ xác định khi và chỉ khi $\\cos x \\neq 0 \\Leftrightarrow x \\neq \\frac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}$.\nVậy tập xác định của hàm số đã cho là $\\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}\\right\\}$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-47-q5",
+          "questionNumber": 5,
+          "text": "Cho $3$ số dương $a, b, c$. Điều kiện cần và đủ để dãy số $a^2; b^2; c^2$ lập thành một cấp số cộng có công sai dương là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-5-a",
+              "text": "Dãy số $\\frac{1}{c + a}; \\frac{1}{a + b}; \\frac{1}{b + c}$ là một cấp số cộng."
+            },
+            {
+              "id": "opt-5-b",
+              "text": "Dãy số $\\frac{1}{a + b}; \\frac{1}{b + c}; \\frac{1}{c + a}$ là một cấp số cộng."
+            },
+            {
+              "id": "opt-5-c",
+              "text": "Dãy số $\\frac{1}{b + c}; \\frac{1}{c + a}; \\frac{1}{a + b}$ là một cấp số cộng."
+            },
+            {
+              "id": "opt-5-d",
+              "text": "Dãy số $\\frac{1}{c + a}; \\frac{1}{b + c}; \\frac{1}{a + b}$ là một cấp số cộng."
+            }
+          ],
+          "correctAnswerId": "opt-5-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa có $a^2; b^2; c^2$ lập thành một cấp số cộng $\\Leftrightarrow 2b^2 = a^2 + c^2$\n$\\Leftrightarrow b^2 - a^2 = c^2 - b^2$\n$\\Leftrightarrow \\frac{(b - a)(b + a)}{(a + b)(c + a)(b + c)} = \\frac{(c - b)(c + b)}{(a + b)(c + a)(b + c)}$\n$\\Leftrightarrow \\frac{b - a}{(c + a)(b + c)} = \\frac{c - b}{(a + b)(c + a)}$\n$\\Leftrightarrow \\frac{1}{c + a} - \\frac{1}{b + c} = \\frac{1}{a + b} - \\frac{1}{c + a}$\nVậy số $\\frac{1}{b + c}; \\frac{1}{c + a}; \\frac{1}{a + b}$ là một cấp số cộng.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q6",
+          "questionNumber": 6,
+          "text": "Nghiệm của phương trình $\\cos 2x - 5 \\sin x - 4 = 0$ trong khoảng $(-\\pi; \\pi)$ là:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-6-a",
+              "text": "$\\frac{\\pi}{4}$"
+            },
+            {
+              "id": "opt-6-b",
+              "text": "$-\\frac{\\pi}{2}$"
+            },
+            {
+              "id": "opt-6-c",
+              "text": "$\\frac{\\pi}{2}$"
+            },
+            {
+              "id": "opt-6-d",
+              "text": "$-\\frac{\\pi}{4}$"
+            }
+          ],
+          "correctAnswerId": "opt-6-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$\\cos 2x - 5 \\sin x - 4 = 0 \\Leftrightarrow -2\\sin^2 x - 5\\sin x - 3 = 0$\n$\\Leftrightarrow \\begin{cases} \\sin x = -1 \\\\ \\sin x = -\\frac{3}{2} (L) \\end{cases}$\n$\\Leftrightarrow x = -\\frac{\\pi}{2} + k2\\pi$\nXét $-\\pi < -\\frac{\\pi}{2} + k2\\pi < \\pi \\Leftrightarrow -\\frac{1}{4} < k < \\frac{3}{4} \\xrightarrow{k \\in \\mathbb{Z}} k = 0$\n$\\Rightarrow x = -\\frac{\\pi}{2}$\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Lượng giác & Oxy"
+        },
+        {
+          "id": "dinh-luong-47-q7",
+          "questionNumber": 7,
+          "text": "Số nghiệm của hệ phương trình $\\begin{cases} 3x^3 + (6 - y)^2 - 2xy = 81 \\\\ x^2 - x + y = -3 \\end{cases}$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-7-a",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-7-b",
+              "text": "$2$."
+            },
+            {
+              "id": "opt-7-c",
+              "text": "$0$."
+            },
+            {
+              "id": "opt-7-d",
+              "text": "$4$."
+            }
+          ],
+          "correctAnswerId": "opt-7-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Ta có:** $\\begin{cases} 3x^3 + (6 - y)^2 - 2xy = 81 \\\\ x^2 - x + y = -3 \\end{cases} \\Leftrightarrow \\begin{cases} y = -3 - x^2 + x \\\\ 3x^3 + (6 + 3 + x^2 - x)^2 - 2x(-3 - x^2 + x) = 81 \\quad (*) \\end{cases}$\nXét $(*)$ $\\Leftrightarrow x^4 + 3x^3 + 17x^2 - 12x = 0$\n$\\Leftrightarrow \\begin{cases} x = 0 \\\\ x^3 + 3x^2 + 17x - 12 = 0 \\quad (*) \\end{cases}$\nSử dụng Casio ta thấy phương trình $(*)$ có nghiệm duy nhất.\nVậy hệ phương trình có hai nghiệm.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-47-q8",
+          "questionNumber": 8,
+          "text": "Cho $n$ là số tự nhiên chẵn, $a$ là số thực thỏa mãn $0 < a < 3$, hàm số $f(x) = \\left|(n+1)x^{n+2} - 3(n+2)x^{n+1} + a^{n+2}\\right|$ có bao nhiêu điểm cực trị?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-8-a",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-8-b",
+              "text": "$2$."
+            },
+            {
+              "id": "opt-8-c",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-8-d",
+              "text": "$5$."
+            }
+          ],
+          "correctAnswerId": "opt-8-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![bảng biến thiên](/Images/fig_cau_0008_expl_1_f78aa5.png)\n\n![bảng xét dấu](/Images/fig_cau_0008_expl_0_772852.png)\n\nĐáp án\n3.\n\nGiải thích\nXét $g(x) = (n+1)x^{n+2} - 3(n+2)x^{n+1} + a^{n+2}$\n$g'(x) = (n+1)(n+2)x^{n+1} - 3(n+1)(n+2)x^n$\n$= (n+1)(n+2)x^n(x - 3)$\n\n**Ta có:** $g(3) = a^{n+2} - 3^{n+2} < 0$ (do $0 < a < 3$)\nTừ đó suy ra $f(x) = |g(x)|$ có bảng biến thiên:\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-47-q9",
+          "questionNumber": 9,
+          "text": "Trong không gian $Oxyz$, cho hình bình hành $ABCD$ có $A(-3; 1; 2)$, $B(-2; 4; -1)$, $C(1; -3; 3)$. Tọa độ điểm $D$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "$(0; -6; 6)$."
+            },
+            {
+              "id": "opt-9-b",
+              "text": "$(-6; 7; -2)$."
+            },
+            {
+              "id": "opt-9-c",
+              "text": "$(2; 0; 0)$."
+            },
+            {
+              "id": "opt-9-d",
+              "text": "$(-4; 2; 5)$."
+            }
+          ],
+          "correctAnswerId": "opt-9-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$**Ta có:**  \\overrightarrow{CD} = \\overrightarrow{BA}$\\Leftrightarrow $\\{ & x-1=-1 \\\\ & y+3=-3 \\\\ & z-3=3 \\\\ \\Leftrightarrow \\{ & x=0 \\\\ & y=-6 \\\\ & z=6 \\\\ \\Rightarrow D( 0;-6;6 ) .  $\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Tọa độ Oxyz"
+        },
+        {
+          "id": "dinh-luong-47-q10",
+          "questionNumber": 10,
+          "text": "Một người trên máy bay trực thăng $A$ đang quan sát hai tòa nhà $B$ và $C$ . Tòa nhà $B$ cách trực thăng $24\\text{ }km$ và tòa nhà $C$ cách trực thăng $30\\text{ }km$ . Góc nhìn từ trực thăng đến tòa nhà $B$ và tòa nhà $C$ là $55^{\\circ}$ . Khoảng cách của hai tòa nhà $B$ và tòa nhà $C$ là (làm tròn đến chữ số thập phân thứ hai)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-10-a",
+              "text": "$650,05\\text{ }km$ ."
+            },
+            {
+              "id": "opt-10-b",
+              "text": "$25,50\\text{ }km$ ."
+            },
+            {
+              "id": "opt-10-c",
+              "text": "$29,05\\text{ }km$ ."
+            },
+            {
+              "id": "opt-10-d",
+              "text": "$30,49\\text{ }km$ ."
+            }
+          ],
+          "correctAnswerId": "opt-10-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nÁp dụng định lí côsin trong tam giác $ABC$,\n\n**ta có:**\n$BC^{2} = AC^{2} + AB^{2} - 2AC \\cdot AB \\cdot \\cos A$\n$\\Rightarrow BC^{2} = 30^{2} + 24^{2} - 2 \\cdot 30 \\cdot 24 \\cdot \\cos 55^{\\circ}$\n$\\Rightarrow BC^{2} \\approx 650,05$\n$\\Rightarrow BC \\approx 25,50\\text{ }(km)$ .\nVậy khoảng cách của hai tòa nhà $B$ và tòa nhà $C$ là $25,5\\text{ }km$ .\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Lượng giác & Oxy",
+          "imageUrl": "/Images/fig_cau_0010_stem_0_be4231.png"
+        },
+        {
+          "id": "dinh-luong-47-q11",
+          "questionNumber": 11,
+          "text": "Có bao nhiêu giá trị của $n$ thoả mãn $A_n^3 + C_n^{n-2} = 14n$?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "0"
+            },
+            {
+              "id": "opt-11-b",
+              "text": "1."
+            },
+            {
+              "id": "opt-11-c",
+              "text": "2."
+            },
+            {
+              "id": "opt-11-d",
+              "text": "3."
+            }
+          ],
+          "correctAnswerId": "opt-11-b",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Điều kiện:** $\\begin{cases} n \\in \\mathbb{N} \\\\ n \\ge 3 \\end{cases}$.\n$A_n^3 + C_n^{n-2} = 14n$\n$\\Leftrightarrow \\frac{n!}{(n-3)!} + \\frac{n!}{(n-2)!2!} = 14n$\n$\\Leftrightarrow n(n-1)(n-2) + \\frac{n(n-1)}{2} = 14n$\n$\\Leftrightarrow n \\left[2(n^2 - 3n + 2) + n - 1 - 2.14\\right] = 0$\n$\\Leftrightarrow 2n^2 - 5n - 25 = 0$ (do $n \\ge 3$)\n$\\Rightarrow \\begin{cases} n = 5 \\text{ (TM)} \\\\ n = -2, 5 \\text{ (L)} \\end{cases}$\nVậy có 1 giá trị của $n$ thỏa mãn phương trình là $n = 5$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Phương trình & Hệ PT"
+        },
+        {
+          "id": "dinh-luong-47-q12",
+          "questionNumber": 12,
+          "text": "Cho hai lực $\\vec{F}_1 = \\vec{MA}$ và $\\vec{F}_2 = \\vec{MB}$ cùng tác động vào một vật tại điểm $M$. Cường độ của hai lực lần lượt là $300\\text{ }N$ và $400\\text{ }N$. Biết $\\widehat{AMB} = 90^\\circ$. Tính cường độ của lực tổng hợp tác động vào vật.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-12-a",
+              "text": "$300\\text{ }N$."
+            },
+            {
+              "id": "opt-12-b",
+              "text": "$400\\text{ }N$."
+            },
+            {
+              "id": "opt-12-c",
+              "text": "$500\\text{ }N$."
+            },
+            {
+              "id": "opt-12-d",
+              "text": "$600\\text{ }N$."
+            }
+          ],
+          "correctAnswerId": "opt-12-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![sơ đồ lực tác dụng tam giác vuông](/Images/fig_cau_0012_expl_0_b51a7e.png)\n\nGọi $I$ là trung điểm của $AB$,\n\n**ta có:**\n$\\vec{MA} + \\vec{MB} = 2\\vec{MI}$\nCường độ của lực tổng hợp là:\n$\\left|\\vec{F}\\right| = \\left|\\vec{F}_1 + \\vec{F}_2\\right| = \\left|\\vec{MA} + \\vec{MB}\\right| = \\left|2\\vec{MI}\\right| = 2.MI = AB$\nÁp dụng định lý Pythagore vào $\\Delta MAB$ vuông tại $M$,\n\n**ta có:**\n$AB^2 = MA^2 + MB^2$\n$\\Rightarrow AB = \\sqrt{MA^2 + MB^2} = \\sqrt{300^2 + 400^2} = 500$.\nVậy $\\left|\\vec{F}\\right| = 500\\text{ }N$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Lượng giác & Oxy"
+        },
+        {
+          "id": "dinh-luong-47-q13",
+          "questionNumber": 13,
+          "text": "Số giá trị nguyên của $m$ để phương trình $m \\sin 3x - 4\\cos^3 x + 3\\cos x = \\sqrt{2} \\left[ 2 + \\sin \\left( 3x + \\frac{\\pi}{4} \\right) \\right]$ vô nghiệm là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-13-a",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-13-b",
+              "text": "$3$"
+            },
+            {
+              "id": "opt-13-c",
+              "text": "$5$"
+            },
+            {
+              "id": "opt-13-d",
+              "text": "$1$"
+            }
+          ],
+          "correctAnswerId": "opt-13-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$PT \\Leftrightarrow m\\sin 3x - \\cos 3x = 2\\sqrt{2} + \\sin 3x + \\cos 3x$\n$\\Leftrightarrow (m-1)\\sin 3x - 2\\cos 3x = 2$\nĐể phương trình vô nghiệm thì $(m-1)^2 + 2^2 < \\left(2\\sqrt{2}\\right)^2 \\Leftrightarrow -1 < m < 3$\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Lượng giác & Oxy"
+        },
+        {
+          "id": "dinh-luong-47-q14",
+          "questionNumber": 14,
+          "text": "Gọi $S$ là tập hợp các giá trị nguyên dương của tham số $m$ để hàm số $y = \\frac{x + m}{\\sqrt{x^2 + 6}}$ đồng biến trên $(1; 2)$. Tổng các phần tử của $S$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-14-a",
+              "text": "$6$."
+            },
+            {
+              "id": "opt-14-b",
+              "text": "$9$."
+            },
+            {
+              "id": "opt-14-c",
+              "text": "$21$."
+            },
+            {
+              "id": "opt-14-d",
+              "text": "$15$."
+            }
+          ],
+          "correctAnswerId": "opt-14-a",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **TXĐ:** $D = \\mathbb{R}$.\n\n**Ta có:** $y' = \\frac{\\frac{x}{\\sqrt{x^2 + 6}}(x + m)\\sqrt{x^2 + 6}}{x^2 + 6} = \\frac{x^2 + 6 - x^2 - mx}{(x^2 + 6)\\sqrt{x^2 + 6}} = \\frac{6 - mx}{(x^2 + 6)\\sqrt{x^2 + 6}}$.\nĐể hàm số đồng biến trên khoảng $(1; 2)$ thì $y' \\ge 0, \\forall x \\in (1; 2)$\nhay $6 - mx \\ge 0 \\Rightarrow m \\le \\frac{6}{x}, \\forall x \\in (1; 2)$\n$\\Leftrightarrow m \\le \\min_{[1; 2]} \\frac{6}{x} = 3$.\nVậy $S = \\{1; 2; 3\\}$, suy ra tổng các phần tử của $S$ là $6$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-47-q15",
+          "questionNumber": 15,
+          "text": "Cho các số thực không âm $a, b, c$ thoả mãn $2^a + 4^b + 8^c = 4$. Gọi $M, m$ lần lượt là giá trị lớn nhất, giá trị nhỏ nhất của biểu thức $S = a + 2b + 3c$. Giá trị của biểu thức $4^M + \\log_m m$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-15-a",
+              "text": "$\\frac{2809}{500}$."
+            },
+            {
+              "id": "opt-15-b",
+              "text": "$\\frac{4096}{729}$."
+            },
+            {
+              "id": "opt-15-c",
+              "text": "$\\frac{281}{50}$."
+            },
+            {
+              "id": "opt-15-d",
+              "text": "$\\frac{14}{25}$."
+            }
+          ],
+          "correctAnswerId": "opt-15-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐặt $a = \\log_2 x, 2b = \\log_2 y, 3c = \\log_2 z$.\nTa có $S = a + 2b + 3c = \\log_2 x + \\log_2 y + \\log_2 z = \\log_2 (xyz)$.\nMà $2^a + 4^b + 8^c = 4 \\Leftrightarrow x + y + z = 4$.\nSuy ra $4 = x + y + z \\ge 3\\sqrt[3]{xyz} \\Rightarrow xyz \\le \\left(\\frac{4}{3}\\right)^3$\n$\\Rightarrow S = \\log_2 (xyz) \\le \\log_2 \\left(\\frac{4}{3}\\right)^3 = 3\\log_2 \\left(\\frac{4}{3}\\right)$.\nDo đó $M = \\max S = 3\\log_2 \\left(\\frac{4}{3}\\right)$ khi $x = y = z = \\frac{4}{3}$.\nMặt khác, ta có $(x - 1)(y - 1) \\ge 0 \\Rightarrow xy \\ge x + y - 1 = 3 - z$\n$\\Rightarrow xyz \\ge z(3 - z) \\ge 2$ (vì $z \\in \\left[1; \\frac{4}{3}\\right]$).\nSuy ra $S \\ge 1$, do đó $m = \\min S = 1$ khi $x = z = 1, y = 2$.\nVậy $4^M + \\log_m m = 4^{3\\log_2 \\left(\\frac{4}{3}\\right)} + \\log_3\\log_2 \\left(\\frac{4}{3}\\right)^1 = \\left(2^{\\log_2 \\left(\\frac{4}{3}\\right)}\\right)^6 = \\left(\\frac{4}{3}\\right)^6 = \\frac{4096}{729}$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q16",
+          "questionNumber": 16,
+          "text": "Cho $\\int \\limits_0^{2021} f(x)\\mathrm{d}x = 2$. Tính tích phân $I = \\int \\limits_0^{\\sqrt{e^{2021} - 1}} \\frac{x}{x^2 + 1} \\cdot f[\\ln (x^2 + 1)]\\mathrm{d}x$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-16-a",
+              "text": "$I = 2$."
+            },
+            {
+              "id": "opt-16-b",
+              "text": "$I = 1$."
+            },
+            {
+              "id": "opt-16-c",
+              "text": "$I = 5$."
+            },
+            {
+              "id": "opt-16-d",
+              "text": "$I = 4$."
+            }
+          ],
+          "correctAnswerId": "opt-16-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐặt $t = \\ln (x^2 + 1) \\Rightarrow \\mathrm{d}t = \\frac{2x}{x^2 + 1}\\mathrm{d}x$\nVới $x = 0$ thì $t = 0$ và $x = \\sqrt{e^{2021} - 1}$ thì $t = 2021$.\nKhi đó, $I = \\int \\limits_0^{\\sqrt{e^{2021} - 1}} \\frac{x}{x^2 + 1} \\cdot f[\\ln (x^2 + 1)]\\mathrm{d}x = \\frac{1}{2} \\int \\limits_0^{2021} f(t)\\mathrm{d}t = \\frac{1}{2} \\int \\limits_0^{2021} f(x)\\mathrm{d}x = \\frac{1}{2} \\cdot 2 = 1$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q17",
+          "questionNumber": 17,
+          "text": "Cho phương trình $\\log_2 3^{x} \\cdot \\log_2 (2^m \\cdot 3^x) = 2$, với $m$ là tham số thực. Tính giá trị của tham số $m$ để phương trình đã cho có hai nghiệm $x_1, x_2$ thỏa mãn $3^{x_1 + x_2} = 0, 5$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-17-a",
+              "text": "$m = 1$."
+            },
+            {
+              "id": "opt-17-b",
+              "text": "$m = 2$."
+            },
+            {
+              "id": "opt-17-c",
+              "text": "$m = 3$."
+            },
+            {
+              "id": "opt-17-d",
+              "text": "$m = 0$."
+            }
+          ],
+          "correctAnswerId": "opt-17-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Ta có:** $\\log_2 3^x \\cdot \\log_2 (2^m \\cdot 3^x) = 2 \\Leftrightarrow \\log_2 3^x \\cdot [\\log_2 2^m + \\log_2 3^x] = 2$\n$\\Leftrightarrow \\log_2^2 3^x + m \\cdot \\log_2 3^x - 2 = 0 \\quad (*)$\nPhương trình $(*)$ là phương trình bậc hai ẩn $\\log_2 3^x$ có $ac < 0$ nên luôn có hai nghiệm trái dấu. Theo định lý Vi-ét\n\n**ta có:** $\\log_2 3^{x_1} + \\log_2 3^{x_2} = -m$.\nMặt khác, $3^{x_1 + x_2} = 0,5 \\Leftrightarrow 3^{x_1} \\cdot 3^{x_2} = \\frac{1}{2}$\n$\\Leftrightarrow \\log_2 3^{x_1} + \\log_2 3^{x_2} = \\log_2 \\frac{1}{2}$\n$\\Leftrightarrow \\log_2 3^{x_1} + \\log_2 3^{x_2} = -1$.\nVậy $-m = -1 \\Leftrightarrow m = 1$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Mũ & Logarit"
+        },
+        {
+          "id": "dinh-luong-47-q18",
+          "questionNumber": 18,
+          "text": "Số sản phẩm một công nhân làm được trong một ngày được cho như sau:\n$18\\quad 25\\quad 39\\quad 12\\quad 54\\quad 27\\quad 46\\quad 25\\quad 19\\quad 8\\quad 36\\quad 22$\n$20\\quad 19\\quad 17\\quad 44\\quad 5\\quad 18\\quad 23\\quad 28\\quad 25\\quad 34\\quad 46\\quad 27\\quad 16$.\n\nSau khi chuyển mẫu số liệu sang dạng ghép nhóm với sáu nhóm là $[1;10), [10;19), [19;28), [28;37), [37;46)$ và $[46;55)$, thì mốt của mẫu số liệu ghép nhóm trên là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-18-a",
+              "text": "24."
+            },
+            {
+              "id": "opt-18-b",
+              "text": "22,75."
+            },
+            {
+              "id": "opt-18-c",
+              "text": "19."
+            },
+            {
+              "id": "opt-18-d",
+              "text": "23,5."
+            }
+          ],
+          "correctAnswerId": "opt-18-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐếm số giá trị thuộc mỗi nhóm, ta có mẫu số liệu ghép nhóm như sau:\n- **Số sản phẩm:** $[1;10)\\quad [10;19)\\quad [19;28)\\quad [28;37)\\quad [37;46)\\quad [46;55)$\n- **Số ngày:** $2\\quad 5\\quad 10\\quad 3\\quad 2\\quad 3$\n\nTần số lớn nhất là $10$ nên nhóm chứa mốt là nhóm $[19;28)$. Ta có $j = 3, a_3 = 19, m_3 = 10, m_2 = 5, m_4 = 3, h = 9$. Do đó $M_o = 19 + \\frac{10 - 5}{(10 - 5) + (10 - 3)} \\cdot 9 = 22,75$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q19",
+          "questionNumber": 19,
+          "text": "Số sản phẩm một công nhân làm được trong một ngày được cho như sau:\n$24\\quad 26\\quad 38\\quad 13\\quad 53\\quad 26\\quad 48\\quad 26\\quad 20\\quad 9\\quad 34\\quad 26$\n$18\\quad 20\\quad 16\\quad 45\\quad 7\\quad 19\\quad 21\\quad 27\\quad 26\\quad 35\\quad 47\\quad 27\\quad 15$.\n\nHãy chuyển mẫu số liệu sang dạng ghép nhóm với sáu nhóm có độ dài bằng nhau. Khi đó trong nhóm số 6, có bao nhiêu ngày?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-19-a",
+              "text": "12."
+            },
+            {
+              "id": "opt-19-b",
+              "text": "4."
+            },
+            {
+              "id": "opt-19-c",
+              "text": "2."
+            },
+            {
+              "id": "opt-19-d",
+              "text": "3."
+            }
+          ],
+          "correctAnswerId": "opt-19-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGiá trị nhỏ nhất là $7$ và giá trị lớn nhất là $53$. Khoảng biến thiên là $53 - 7 = 46$. Để cho đối xứng, ta chọn đầu mút trái của nhóm đầu tiên là $1$ và đầu mút phải của nhóm cuối cùng là $55$ ta được các nhóm $[1;10), [10;19), [19;28), [28;37), [37;46)$ và $[46;55)$. Đếm số giá trị thuộc mỗi nhóm, ta có mẫu số liệu ghép nhóm như sau:\n- **Số sản phẩm:** $[1;10)\\quad [10;19)\\quad [19;28)\\quad [28;37)\\quad [37;46)\\quad [46;55)$\n- **Số ngày:** $2\\quad 4\\quad 12\\quad 2\\quad 2\\quad 3$\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q20",
+          "questionNumber": 20,
+          "text": "Tìm giá trị lớn nhất của biểu thức $P = \\frac{x - 3y}{4}$ trên miền xác định bởi hệ $\\left\\{\\begin{matrix}-2 \\le x \\le 2\\\\ -1 \\le y \\le 3\\end{matrix}\\right.$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-20-a",
+              "text": "$\\frac{1}{4}$."
+            },
+            {
+              "id": "opt-20-b",
+              "text": "$\\frac{-11}{4}$."
+            },
+            {
+              "id": "opt-20-c",
+              "text": "$\\frac{5}{4}$."
+            },
+            {
+              "id": "opt-20-d",
+              "text": "$\\frac{-7}{4}$."
+            }
+          ],
+          "correctAnswerId": "opt-20-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![miền nghiệm](/Images/fig_cau_0020_expl_0_71647f.png)\n\nMiền nghiệm của hệ $\\left\\{\\begin{matrix}-2 \\le x \\le 2\\\\ -1 \\le y \\le 3\\end{matrix}\\right.$ là miền tứ giác $ABCD$ (kể cả các cạnh) với $A(-2;3), B(2;3), C(2,-1), D(-2,-1)$.\nGiá trị lớn nhất của biểu thức $P = \\frac{x - 3y}{4}$ đạt được tại một trong các đỉnh của tứ giác $ABCD$.\n$P(-2;3) = \\frac{-2 - 3.3}{4} = \\frac{-11}{4}$;\n$P(2;3) = \\frac{2 - 3.3}{4} = \\frac{-7}{4}$;\n$P(2;-1) = \\frac{2 - 3.(-1)}{4} = \\frac{5}{4}$;\n$P(-2;-1) = \\frac{-2 - 3.(-1)}{4} = \\frac{1}{4}$.\nVậy $F_{\\max} = \\frac{5}{4}$ tại $x = 2, y = -1$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-47-q21",
+          "questionNumber": 21,
+          "text": "Cho tam giác $ABC$ và các khẳng định sau:\n(I) $\\cos \\frac{A}{2} = \\sin \\left(\\frac{B}{2} + \\frac{C}{2}\\right)$;\n(II) $\\cos (A + B - 2C) = -\\cos (3C)$;\n(III) $\\tan \\left(\\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2}\\right) > 1$;\n(IV) $\\tan \\frac{A}{2} + \\tan \\frac{B}{2} + \\tan \\frac{C}{2} > 0$.\nTrong số các khẳng định trên, có bao nhiêu khẳng định đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-21-a",
+              "text": "$1$"
+            },
+            {
+              "id": "opt-21-b",
+              "text": "$2$"
+            },
+            {
+              "id": "opt-21-c",
+              "text": "$3$"
+            },
+            {
+              "id": "opt-21-d",
+              "text": "$0$"
+            }
+          ],
+          "correctAnswerId": "opt-21-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Ta có:**\n$\\cos \\frac{A}{2} = \\cos \\left(90^\\circ - \\left(\\frac{B}{2} + \\frac{C}{2}\\right)\\right) = \\sin \\left(\\frac{B}{2} + \\frac{C}{2}\\right) \\Rightarrow$ Khẳng định (I) đúng.\n$\\cos (A + B - 2C) = \\cos (180^\\circ - C - 2C) = \\cos (180^\\circ - 3C) = -\\cos (3C) \\Rightarrow$ Khẳng định (II) đúng.\n$\\tan \\left(\\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2}\\right) = \\tan \\left(\\frac{A + B + C}{2}\\right) = \\tan 90^\\circ$ không xác định do $\\cos 90^\\circ = 0 \\Rightarrow$ Khẳng định (III) sai.\n$0^\\circ < \\widehat{A}, \\widehat{B}, \\widehat{C} < 180^\\circ \\Rightarrow 0^\\circ < \\frac{\\widehat{A}}{2}, \\frac{\\widehat{B}}{2}, \\frac{\\widehat{C}}{2} < 90^\\circ$\n$\\Rightarrow \\tan \\frac{A}{2} > 0, \\tan \\frac{B}{2} > 0, \\tan \\frac{C}{2} > 0$\n$\\Rightarrow$ khẳng định (IV) đúng.\nVậy có 3 khẳng định đúng.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q22",
+          "questionNumber": 22,
+          "text": "Cho tam giác $ABC$ có $a = 12, c = 10, \\cos B = \\frac{3}{4}$. Đường cao $h_b$ của tam giác $ABC$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-22-a",
+              "text": "$h_b = \\frac{5\\sqrt{7}}{4}$"
+            },
+            {
+              "id": "opt-22-b",
+              "text": "$h_b = \\frac{15\\sqrt{7}}{4}$"
+            },
+            {
+              "id": "opt-22-c",
+              "text": "$h_b = \\frac{45}{4}$"
+            },
+            {
+              "id": "opt-22-d",
+              "text": "$h_b = \\frac{7\\sqrt{15}}{4}$"
+            }
+          ],
+          "correctAnswerId": "opt-22-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTheo định lí hàm cos ta có $b^2 = a^2 + c^2 - 2ac \\cos B = 144 + 100 - 2.12.10.\\frac{3}{4} = 64 \\Rightarrow b = 8$.\nMặt khác $\\cos B = \\frac{3}{4} \\Rightarrow \\sin B = \\frac{\\sqrt{7}}{4}$.\nDiện tích tam giác $ABC$ là $S_{\\triangle ABC} = \\frac{1}{2}ac \\sin B = \\frac{1}{2}.10.12.\\frac{\\sqrt{7}}{4} = 15\\sqrt{7}$.\nVì $S_{\\triangle ABC} = \\frac{1}{2}b.h_b$ nên $h_b = \\frac{2S_{\\triangle ABC}}{b} = \\frac{15\\sqrt{7}}{4}$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Lượng giác & Oxy"
+        },
+        {
+          "id": "dinh-luong-47-q23",
+          "questionNumber": 23,
+          "text": "Cho biết $\\sqrt{2} = 1,4142135...$ Viết gần đúng số $\\sqrt{2}$ theo quy tắc làm tròn đến hàng phần nghìn. Hãy ước lượng sai số tuyệt đối mắc phải?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-23-a",
+              "text": "$0,02$"
+            },
+            {
+              "id": "opt-23-b",
+              "text": "$0,004$"
+            },
+            {
+              "id": "opt-23-c",
+              "text": "$0,001$"
+            },
+            {
+              "id": "opt-23-d",
+              "text": "$0,01$"
+            }
+          ],
+          "correctAnswerId": "opt-23-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nQuy tròn số $\\sqrt{2}$ đến hàng phần nghìn, ta được $\\sqrt{2} \\approx 1,414$.\nVì $\\sqrt{2} < 1,414$ nên ta có $|\\sqrt{2} - 1,414| < |1,415 - 1,414| = 0,001$.\nVậy sai số tuyệt đối mắc phải không vượt quá $0,001$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Xác suất & Thống kê"
+        },
+        {
+          "id": "dinh-luong-47-q24",
+          "questionNumber": 24,
+          "text": "Một người bỏ ngẫu nhiên 4 lá thư vào 4 bì thư đã sẵn địa chỉ. Tính xác suất để ít nhất có 1 lá thư bỏ đúng địa chỉ.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-24-a",
+              "text": "$\\frac{3}{5}$"
+            },
+            {
+              "id": "opt-24-b",
+              "text": "$\\frac{5}{7}$"
+            },
+            {
+              "id": "opt-24-c",
+              "text": "$\\frac{5}{8}$"
+            },
+            {
+              "id": "opt-24-d",
+              "text": "$\\frac{3}{8}$"
+            }
+          ],
+          "correctAnswerId": "opt-24-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nBỏ 4 lá thư vào 4 phong bì ta có số cách bỏ là $4! = 24$ cách.\n- **Gọi $A$ là biến cố:** \"Có ít nhất 1 lá thư bỏ đúng địa chỉ\".\n\nTa xét các trường hợp sau:\nTH1. Chỉ có một lá thư bỏ đúng bì thư.\nChọn 1 trong 4 lá để bỏ đúng bì thư có 4 cách.\nChọn một lá thư để bỏ sai bì thư có 2 cách (trừ bì thư đúng địa chỉ với lá thư đã chọn).\nKhi đó 2 lá thư còn lại thiết là sai có 1 cách.\nVậy trong TH1 này có $4.2.1 = 8$ cách.\nTH2. Có đúng 2 lá thư bỏ đúng bì thư.\nChọn 2 lá thư bỏ đúng bì thư có $C_4^2 = 6$ cách.\nKhi đó, 2 lá thư còn lại nhất thiết sai có 1 cách.\nVậy trong TH2 này có 6 cách.\nTH3. Có 3 lá thư bỏ đúng bì thư.\nTa thấy khi 3 lá đã bỏ đúng thì đương nhiên là cả 4 lá đều đúng, vậy có 1 cách.\n$\\Rightarrow$ Có $8 + 6 + 1 = 15$ cách bỏ ít nhất 1 lá thư vào đúng địa chỉ.\n$\\Rightarrow$ Xác suất cần tìm là $P(A) = \\frac{15}{24} = \\frac{5}{8}$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q25",
+          "questionNumber": 25,
+          "text": "Trong một bài thi trắc nghiệm khách quan có 15 câu hỏi. Mỗi câu có bốn phương án trả lời, trong đó chỉ có một phương án đúng. Mỗi câu trả lời đúng thì được 2 điểm, trả lời sai thì bị trừ 1 điểm. Một thí sinh do không học bài nên làm bài bằng cách với mỗi câu đều chọn ngẫu nhiên một phương án trả lời. Xác suất để thí sinh đó làm bài được số điểm không nhỏ hơn 27",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-25-a",
+              "text": "$C_{15}^{14}\\left(\\frac{1}{4}\\right)^{14} + \\left(\\frac{1}{4}\\right)^{15}$"
+            },
+            {
+              "id": "opt-25-b",
+              "text": "$\\frac{46}{4^{15}}$"
+            },
+            {
+              "id": "opt-25-c",
+              "text": "$C_{15}^{14}\\left(\\frac{1}{4}\\right)^{14}\\left(\\frac{3}{4}\\right)$"
+            },
+            {
+              "id": "opt-25-d",
+              "text": "$A_{15}^{14}\\left(\\frac{1}{4}\\right)^{14}\\left(\\frac{3}{4}\\right)$"
+            }
+          ],
+          "correctAnswerId": "opt-25-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nChọn ngẫu nhiên phương án trả lời cho 15 câu hỏi ta được không gian mẫu có số phần tử là $n(\\Omega) = 4^{15}$.\n- **Gọi biến cố $A$:** \"Thí sinh làm bài được số điểm không nhỏ hơn 27\".\n\nThí sinh làm bài được số điểm không nhỏ hơn 27 thuộc một trong các trường hợp sau:\n- **TH1:** Đúng 15 câu (được 30 điểm) có $1^{15} = 1$ cách chọn.\n- **TH2:** Đúng 14 câu và sai 1 câu (được 27 điểm):\n- **Làm đúng 14 câu có:** $C_{15}^{14}$ cách chọn.\n- **Làm sai câu còn lại có:** 3 cách chọn\n\n$\\Rightarrow n(A) = 1 + 3.C_{15}^{14} = 46$.\nVậy xác suất để thí sinh làm bài được số điểm không nhỏ hơn 27 là $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{46}{4^{15}}$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q26",
+          "questionNumber": 26,
+          "text": "Trong một cuộc thi vẽ tranh, cô giáo đưa ra các đề tài về một số lĩnh vực bao gồm 5 đề tài về lịch sử, 7 đề tài về thiên nhiên và 4 đề tài về con người. Mỗi học sinh phải chọn 2 đề tài từ 2 lĩnh vực khác nhau. Hỏi mỗi bạn có bao nhiêu cách chọn để tài?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-26-a",
+              "text": "140."
+            },
+            {
+              "id": "opt-26-b",
+              "text": "32."
+            },
+            {
+              "id": "opt-26-c",
+              "text": "83."
+            },
+            {
+              "id": "opt-26-d",
+              "text": "16."
+            }
+          ],
+          "correctAnswerId": "opt-26-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa xét các trường hợp sau.\n+) Trường hợp 1. Chọn đề tài về lịch sử và thiên nhiên\nTa có 5 cách chọn đề tài về lịch sử và 7 cách chọn đề tài về thiên nhiên.\nTheo quy tắc nhân có 5.7 = 35 cách chọn.\n+) Trường hợp 2. Chọn đề tài về thiên nhiên và con người\nTương tự, áp dụng quy tắc nhân có 7.4 = 28 cách chọn.\n+) Trường hợp 3. Chọn đề tài về lịch sử và con người\nÁp dụng quy tắc nhân có 5.4 = 20 cách chọn.\nVậy theo quy tắc cộng, mỗi học sinh có 35 + 28 + 20 = 83 cách chọn đề tài.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Lượng giác & Oxy"
+        },
+        {
+          "id": "dinh-luong-47-q27",
+          "questionNumber": 27,
+          "text": "Từ các chữ số 0, 1, 2, 3, 4 có thể lập được bao nhiêu số tự nhiên chẵn có ba chữ số khác nhau và nhỏ hơn 400?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-27-a",
+              "text": "24."
+            },
+            {
+              "id": "opt-27-b",
+              "text": "60."
+            },
+            {
+              "id": "opt-27-c",
+              "text": "48."
+            },
+            {
+              "id": "opt-27-d",
+              "text": "27."
+            }
+          ],
+          "correctAnswerId": "opt-27-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nVì số cần lập là số chẵn nên ta xét ba trường hợp.\n- **TH1:** Số có dạng $\\overline{ab0}$ ($a \\neq b$).\n\n$a$ có 3 cách chọn (Vì số cần lập nhỏ hơn 400 nên $a$ có ba cách là chọn 1; 2 hoặc 3).\n$b$ có 3 cách chọn.\n- **Nên trường hợp này có:** $3.3 = 9$ (số).\n- **TH2:** Số có dạng $\\overline{ab2}$ ($a \\neq b$).\n\n$a$ có 2 cách chọn (Vì số cần lập nhỏ hơn 400 nên $a$ có hai cách là chọn 1 hoặc 3).\n$b$ có 3 cách chọn.\n- **Nên trường hợp này có:** $2.3 = 6$ (số).\n- **TH3:** Xét số có dạng $\\overline{ab4}$ ($a \\neq b$).\n\n$a$ có 3 cách chọn (chọn 1; 2 hoặc 3).\n$b$ có 3 cách chọn.\n- **Nên trường hợp này có:** $3.3 = 9$(số).\n\nVậy có $9 + 6 + 9 = 24$ số.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Xác suất & Thống kê"
+        },
+        {
+          "id": "dinh-luong-47-q28",
+          "questionNumber": 28,
+          "text": "Biết nghiệm dương nhỏ nhất của phương trình $\\cot x - 1 = \\frac{\\cos 2x}{1+\\tan x} + \\sin^2 x - \\frac{1}{2}\\sin 2x$ có dạng $x = \\frac{a\\pi}{b}$; $\\frac{a}{b}$ là phân số tối giản. Khi đó $a^2 + b^2$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-28-a",
+              "text": "$10$"
+            },
+            {
+              "id": "opt-28-b",
+              "text": "$17$"
+            },
+            {
+              "id": "opt-28-c",
+              "text": "$29$"
+            },
+            {
+              "id": "opt-28-d",
+              "text": "$13$"
+            }
+          ],
+          "correctAnswerId": "opt-28-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐiều kiện. $\\begin{cases} \\sin 2x \\neq 0 \\\\ \\tan x \\neq -1 \\end{cases}$\n$(1) \\Leftrightarrow \\frac{\\cos x}{\\sin x} - 1 = \\frac{\\cos^2 x - \\sin^2 x}{1+\\frac{\\sin x}{\\cos x}} + \\sin x \\left(\\sin x - \\cos x\\right)$\n$\\Leftrightarrow \\frac{\\cos x - \\sin x}{\\sin x} = \\frac{\\cos x \\left(\\cos^2 x - \\sin^2 x\\right)}{\\sin x + \\cos x} + \\sin x \\left(\\sin x - \\cos x\\right)$\n$\\Leftrightarrow \\frac{\\cos x - \\sin x}{\\sin x} = \\cos x \\left(\\cos x - \\sin x\\right) + \\sin x \\left(\\sin x - \\cos x\\right)$\n$\\Leftrightarrow \\left(\\cos x - \\sin x\\right) \\left(\\sin^2 x - \\sin x \\cos x + 1\\right) = 0$\n$\\Leftrightarrow \\begin{cases} \\cos x - \\sin x = 0 \\\\ \\sin^2 x - \\sin x \\cos x + 1 = 0 \\end{cases}$\nXét $\\cos x - \\sin x = 0 \\Leftrightarrow \\tan x = 1$\n$\\Leftrightarrow x = \\frac{\\pi}{4} + k\\pi; k \\in \\mathbb{Z}$\nXét $\\sin^2 x - \\sin x \\cos x + 1 = 0 \\Leftrightarrow \\frac{1-\\cos 2x}{2} - \\frac{\\sin 2x}{2} + 1 = 0$\n$\\Leftrightarrow \\sin 2x + \\cos 2x - 3 = 0$ (vô nghiệm)\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Lượng giác & Oxy"
+        },
+        {
+          "id": "dinh-luong-47-q29",
+          "questionNumber": 29,
+          "text": "Ông Trung vay ngân hàng 800 triệu đồng theo hình thức trả góp hàng tháng trong 60 tháng. Lãi suất ngân hàng cố định 0, 5%/tháng. Mỗi tháng ông Trung phải trả số tiền gốc là số tiền vay ban đầu chia cho 60 và số tiền lãi sinh ra từ số tiền gốc còn nợ ngân hàng. Tổng số tiền lãi mà ông Trung phải trả trong toàn bộ quá trình trả nợ là bao nhiêu?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-29-a",
+              "text": "118.000.000 đồng."
+            },
+            {
+              "id": "opt-29-b",
+              "text": "126.066.666 đồng."
+            },
+            {
+              "id": "opt-29-c",
+              "text": "122.000.000 đồng."
+            },
+            {
+              "id": "opt-29-d",
+              "text": "135. 500. 000 đồng."
+            }
+          ],
+          "correctAnswerId": "opt-29-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGọi số tiền gốc ban đầu là $N$ và phần trăm lãi là $r$ (%).\nTháng thứ nhất ông Trung phải trả số tiền lãi là $N.r$.\nTháng thứ hai ông Trung phải trả số tiền lãi là $\\frac{59}{60} N.r$.\nTháng thứ ba ông Trung phải trả số tiền lãi là $\\frac{58}{60} N.r$.\n...\nTháng thứ sáu mươi ông Trung phải trả số tiền lãi là $\\frac{1}{60} N.r$.\nTổng số tiền lãi mà ông Trung phải trả trong suốt quá trình lãi là\n$N.r + \\frac{59}{60} N.r + \\frac{58}{60} N.r + \\ldots + \\frac{1}{60} N.r = \\left(1 + \\frac{59}{60} + \\frac{58}{60} + \\ldots + \\frac{1}{60}\\right) N.r$\n$= \\left(1 + \\frac{60.(60 + 1)}{2.60}\\right) N.r$\n$= \\frac{61}{2} . 800,0 . 5\\% = 122$ triệu đồng.\nVậy tổng số tiền lãi mà ông Trung phải trả trong toàn bộ quá trình trả nợ là 122.000.000 đồng.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Toán thực tế"
+        },
+        {
+          "id": "dinh-luong-47-q30",
+          "questionNumber": 30,
+          "text": "Hàng tháng, ông A gửi tiết kiệm ngân hàng với số tiền là $m$ đồng. Gửi trong $n$ tháng với lãi suất hàng tháng là $r$. Tính số tiền cả vốn lẫn lãi $T$ mà ông A nhận được sau cuối tháng thứ $n$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-30-a",
+              "text": "$T = m(1 + nr)$"
+            },
+            {
+              "id": "opt-30-b",
+              "text": "$T = m(1 + r)^n$"
+            },
+            {
+              "id": "opt-30-c",
+              "text": "$T = \\frac{m}{r} \\left[(r + 1)^{n-1} - 1\\right]$"
+            },
+            {
+              "id": "opt-30-d",
+              "text": "$T = \\frac{m}{r} \\left[(r + 1)^{n+1} - (r + 1)\\right]$"
+            }
+          ],
+          "correctAnswerId": "opt-30-c",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGọi số tiền lãi sau $N$ tháng gửi tiết kiệm của ông A là $T_N$.\n- **Sau tháng thứ nhất, số tiền trong tài khoản của ông A là ($N = 1$):** $T_1 = m(r + 1)$\n- **Sau tháng thứ hai, số tiền trong tài khoản của ông A ($N = 2$):** $T_2 = m + m(r + 1)^2 = m\\left(1 + (1 + r)^2\\right)$\n\n...\nSau tháng thứ $n$, số tiền trong tài khoản của ông A là ($N = n$):\n$T = T_n = m + m(r + 1) + ... + m(r + 1)^{n-1}$\n$T = m\\left(1 + (r + 1) + (r + 1)^2 + ... + (r + 1)^{n-1}\\right)$\n$T = m\\left(\\frac{(1+r)^n - 1}{(r+1) - 1}\\right)$\n$T = m\\left(\\frac{(1+r)^n - 1}{r}\\right)$\n$T = \\frac{m}{r}\\left((1+r)^{n-1} - 1\\right)$.\n\n**Kết luận:**\nChọn đáp án C.",
+          "subject": "Toán học",
+          "topic": "Toán thực tế"
+        },
+        {
+          "id": "dinh-luong-47-q31",
+          "questionNumber": 31,
+          "text": "Cho các số thực dương $a, b$ thỏa mãn $\\log_2^2 a - 2\\log_2 a + 2 + 2(\\log_2 a - 1).\\sin(\\log_2 a + b) = 0$. Giá trị nhỏ nhất của biểu thức $T = 2a + 3b$ bằng.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-31-a",
+              "text": "$\\pi - 1$"
+            },
+            {
+              "id": "opt-31-b",
+              "text": "$\\pi$"
+            },
+            {
+              "id": "opt-31-c",
+              "text": "$\\frac{9\\pi}{2} - 2$"
+            },
+            {
+              "id": "opt-31-d",
+              "text": "$\\frac{3\\pi}{2} - 1$"
+            }
+          ],
+          "correctAnswerId": "opt-31-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa có\n$\\log_2^2 a - 2\\log_2 a + 2 + 2(\\log_2 a - 1)\\sin(\\log_2 a + b) = 0$\n$\\Leftrightarrow \\log_2^2 a - 2\\log_2 a + 1 + 2(\\log_2 a - 1)\\sin(\\log_2 a + b) + 1 = 0$\n$\\Leftrightarrow (\\log_2 a - 1)^2 + 2(\\log_2 a - 1)\\sin(\\log_2 a + b) + \\sin^2(\\log_2 a + b) + \\cos^2(\\log_2 a + b) = 0$\n$\\Leftrightarrow \\left[(\\log_2 a - 1) + \\sin(\\log_2 a + b)\\right]^2 + \\cos^2(\\log_2 a + b) = 0$\n$\\Leftrightarrow \\begin{cases} \\log_2 a - 1 + \\sin(\\log_2 a + b) = 0 \\\\ \\cos^2(\\log_2 a + b) = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} \\log_2 a - 1 + 1 = 0 \\\\ \\log_2 a - 1 - 1 = 0 \\\\ \\log_2 a + b = \\frac{\\pi}{2} + k\\pi \\end{cases}$\n$\\Leftrightarrow \\begin{cases} \\begin{cases} a = 1 \\\\ b = \\frac{\\pi}{2} - 1 + k\\pi \\end{cases} \\\\ \\begin{cases} a = 4 \\\\ b = \\frac{3\\pi}{2} - 2 + k\\pi \\end{cases} \\end{cases}$\n- TH1. Nếu $a = 1 \\Rightarrow b \\ge \\frac{\\pi}{2} - 1$\n$\\Rightarrow T \\ge \\frac{3\\pi}{2} - 1$\n- TH2. Nếu $a = 4 \\Rightarrow b \\ge \\frac{3\\pi}{2} - 2$\n$\\Rightarrow T \\ge \\frac{9\\pi}{2} + 1$\n\nVậy $T_{min} = \\frac{3\\pi}{2} - 1$\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Mũ & Logarit"
+        },
+        {
+          "id": "dinh-luong-47-q32",
+          "questionNumber": 32,
+          "text": "Một ô tô bắt đầu chuyển động nhanh dần đều với vận tốc $v_1(t) = 2t (m/s)$. Đi được 12 giây, người lái xe gặp chướng ngại vật và phanh gấp, ô tô tiếp tục chuyển động chậm dần đều với gia tốc $a = -12 (m/s)$. Tính quãng đường $s (m)$ đi được của ô tô từ lúc bắt đầu chuyển động đến khi dừng hẳn?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "168",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Giai đoạn 1:** Xe bắt đầu chuyển động đến khi gặp chướng ngại vật thì quãng đường xe đi được là:\n$S_1 = \\int_{0}^{12} v_1(t) dt = \\int_{0}^{12} 2t dt = t^2 \\Big|_{0}^{12} = 144(m)$.\n- **Giai đoạn 2:** Xe gặp chướng ngại vật đến khi dừng hẳn. Ô tô chuyển động chậm dần đều với vận tốc\n\n$v_2(t) = \\int a(t) dt = \\int (-12) dt = -12t + C$. Vận tốc của xe khi gặp chướng ngại vật là:\n$v_2(0) = v_1(12) = 2.12 = 24 (m/s) \\Rightarrow -12.0 + C = 24$\n$\\Rightarrow C = 24$\n$\\Rightarrow v_2(t) = -12t + 24$.\n- **Thời gian khi xe gặp chướng ngại vật đến khi dừng hẳn là nghiệm của phương trình:** $-12t + 24 = 0 \\Leftrightarrow t = 2$.\n\nKhi đó quãng đường xe đi được là:\n$S_2 = \\int_{0}^{2} v_2(t) dt = \\int_{0}^{2} (-12t + 24) dt = (-6t^2 + 24t) \\Big|_{0}^{2} = 24(m)$.\n- **Vậy tổng quãng đường xe đi được là:** $S = S_1 + S_2 = 144m + 24m = 168(m)$.\n\n**Kết luận:**\nĐáp số cần điền là 168.",
+          "subject": "Toán học",
+          "topic": "Toán thực tế"
+        },
+        {
+          "id": "dinh-luong-47-q33",
+          "questionNumber": 33,
+          "text": "Từ các số $7, 8, 9$ lập được bao nhiêu số tự nhiên gồm 6 chữ số thỏa mãn đồng thời điều kiện sau: Mỗi chữ số xuất hiện đúng hai lần và hai chữ số giống nhau không đứng cạnh nhau?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "30",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐặt $A = \\{7, 8, 9\\}$. Gọi $S$ là tập các số thỏa yêu cầu thứ nhất của bài toán\nTa có số các số thỏa điều kiện thứ nhất của bài toán là $\\frac{6!}{2^3} = 90$.\nGọi $S_1, S_2, S_3$ là tập các số thuộc $S$ mà có $7, 8, 9$ cặp chữ số giống nhau đứng cạnh nhau.\n• Số phần tử của $S_3$ chính bằng số hoán vị của 3 cặp $77, 88, 99$ nên $|S_3| = 6$.\n- **• Xét $S_2$:** Có đúng hai cặp đứng cạnh nhau. Chọn 2 chữ số tạo cặp có $C_3^2$ cách.\n\n$\\Rightarrow |S_2| = C_3^2 \\left(\\frac{4!}{2!1!2!} - 3!\\right) = 18$.\n- **• Xét $S_1$:** Có đúng một cặp đứng cạnh nhau. Chọn 1 chữ số tạo cặp có $C_3^1$ cách.\n\n$\\Rightarrow |S_1| = C_3^1 \\left(\\frac{5!}{2!1!1!} - \\frac{4!}{2!} - 3!\\right) = 36$.\nVậy số các số thỏa mãn yêu cầu bài toán là $90 - (6 + 18 + 36) = 30$ số.\n\n**Kết luận:**\nĐáp số cần điền là 30.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q34",
+          "questionNumber": 34,
+          "text": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 5]$ và có đồ thị như hình vẽ gồm một phần parabol và một phần đường thẳng. Biết $F$ là nguyên hàm của $f$ thỏa mãn $F(-2) = 2$. Giá trị của $F(3) + F(5)$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "-3",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTừ đồ thị của hàm số $f(x)$ ta xác định được công thức $f(x) = \\begin{cases} x^2 - 2 & \\text{khi } -2 \\le x < 1 \\\\ \\frac{1}{2}x - \\frac{3}{2} & \\text{khi } 1 \\le x \\le 5 \\end{cases}$.\nVì $F(x)$ là nguyên hàm của $f(x)$ nên $F(x) = \\begin{cases} \\frac{x^3}{3} - 2x + c_1 & \\text{khi } -2 \\le x < 1 \\\\ \\frac{x^2}{4} - \\frac{3}{2}x + c_2 & \\text{khi } 1 \\le x \\le 5 \\end{cases}$.\nMà $F(-2) = 2 \\iff -\\frac{8}{3} + 4 + c_1 = 2$\n$\\iff c_1 = \\frac{2}{3}$.\nVì $F(x)$ là nguyên hàm của $f(x)$ mà $f(x)$ liên tục trên $[-2; 5]$ nên $F(x)$ liên tục trên $[-2; 5]$, suy ra $F(x)$ liên tục tại $x = 1$\n$\\Rightarrow \\lim_{x \\to 1^+} F(x) = \\lim_{x \\to 1^-} F(x)$\n$\\iff -\\frac{5}{4} + c_2 = -\\frac{5}{3} + c_1$\n$\\iff c_2 = -\\frac{5}{3} + \\frac{2}{3} + \\frac{5}{4}$\n$\\Rightarrow c_2 = \\frac{1}{4}$.\nDo đó $F(x) = \\begin{cases} \\frac{x^3}{3} - 2x + \\frac{2}{3} & \\text{khi } -2 \\le x < 1 \\\\ \\frac{x^2}{4} - \\frac{3}{2}x + \\frac{1}{4} & \\text{khi } 1 \\le x \\le 5 \\end{cases}$.\nVậy $F(3) + F(5) = -2 + (-1) = -3$.\n\n**Kết luận:**\nĐáp số cần điền là -3.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng",
+          "imageUrl": "/Images/fig_cau_0035_stem_0_e97bd0.png"
+        },
+        {
+          "id": "dinh-luong-47-q35",
+          "questionNumber": 35,
+          "text": "Một phần mềm 3D mô phỏng quá trình xây dựng một ngôi nhà đang thực hiện bước xây gạch thành bức tường như hình vẽ. Mặt trên của bức tường có phương trình $(P_1): x - y - z - 3 = 0$, mặt bên của bức tường có phương trình $(P_2): 2x + y + z = 0$, mặt trước của bức tường có phương trình $(P_3): ax + by + z + 2 = 0$. Giá trị của biểu thức $S = a + b$ bằng bao nhiêu để bức tường đảm bảo tính vuông vắn thẩm mỹ?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "-1",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$(P_1)$ có vecto pháp tuyến $\\vec{n_1} = (1; -1; -1)$, $(P_2)$ có vecto pháp tuyến $\\vec{n_2} = (2; 1; 1)$, $(P_3)$ có vecto pháp tuyến $\\vec{n_3} = (a; b; 1)$.\n\n**Ta có:** $\\vec{n_1}.\\vec{n_2} = 1.2 - 1.1 - 1.1 = 0 \\Rightarrow \\vec{n_1} \\perp \\vec{n_2}$\n$\\Leftrightarrow (P_1) \\perp (P_2)$ do đó mặt trên và mặt bên của bức tường đã đảm bảo vuông góc với nhau.\nBài toán quy về tìm điều kiện để $(P_3) \\perp (P_1)$ đồng thời $(P_3) \\perp (P_2)$\n$\\Leftrightarrow \\begin{cases} \\vec{n_3}.\\vec{n_1} = 0 \\\\ \\vec{n_3}.\\vec{n_2} = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} a - b - 1 = 0 \\\\ 2a + b + 1 = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} a = 0 \\\\ b = -1 \\end{cases}$\n$\\Rightarrow S = a + b = -1$.\n\n**Kết luận:**\nĐáp số cần điền là -1.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng",
+          "imageUrl": "/Images/fig_cau_0036_stem_0_f07140.png"
+        },
+        {
+          "id": "dinh-luong-47-q36",
+          "questionNumber": 36,
+          "text": "Bất phương trình $(2^x - 2)^2 < (2^x + 2)(1 - \\sqrt{2^x - 1})^2$ có tập nghiệm là $S = [a; b)$. Tổng $a + b$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "1",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Điều kiện xác định:** $2^x - 1 \\ge 0 \\iff 2^x \\ge 1$\n$\\iff x \\ge 0$.\nĐặt $\\sqrt{2^x - 1} = t, (t \\ge 0) \\Rightarrow 2^x - 1 = t^2$\n$\\iff 2^x = t^2 + 1$\nBất phương trình trở thành:\n$(t^2 + 1 - 2)^2 < (t^2 + 1 + 2)(1 - t^2)^2 \\iff (t^2 - 1) < (t^2 + 3)(1 - t)^2$\n$\\iff (t - 1)^2 (t + 1) < (t^2 + 3)(t - 1)^2$\n$\\iff  egin{cases} (t + 1)^2 < t^2 + 3 \\ t$\neq 1  \\iff  egin{cases} t < 1 \\ t\n$eq 1  \\iff t < 1$\nDo đó $\\sqrt{2^x - 1} < 1 \\iff 2^x - 1 < 1$\n$\\iff 2^x < 2$\n$\\iff x < 1$.\n- **Kết hợp điều kiện:** $0 \\le x < 1$.\n- **Vậy bất phương trình có tập nghiệm là:** $S = [0; 1)$ suy ra $a + b = 1$.\n\n**Kết luận:**\nĐáp số cần điền là 1.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q37",
+          "questionNumber": 37,
+          "text": "Gọi $S$ là tập nghiệm của bất phương trình $\\frac{\\log_2 \\frac{x}{2}}{\\log_2 x} - \\frac{\\log_2 x^2}{\\log_2 x - 1} \\le 1$. Tập $S$ có bao nhiêu giá trị nguyên nhỏ hơn 10?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "7",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$\\frac{\\log_2 \\frac{x}{2}}{\\log_2 x} - \\frac{\\log_2 x^2}{\\log_2 x - 1} \\le 1 \\quad (1)$\n- **ĐK:** $\\begin{cases} x > 0 \\\\ \\log_2 x \\neq 0 \\\\ \\log_2 x - 1 \\neq 0 \\end{cases} \\iff \\begin{cases} x > 0 \\\\ \\log_2 x \\neq 0 \\\\ \\log_2 x \\neq 1 \\end{cases}$\n$\\iff \\begin{cases} x > 0 \\\\ x \\neq 1 \\\\ x \\neq 2 \\end{cases}$\n\n$(1) \\iff \\frac{\\log_2 x - 1}{\\log_2 x} - \\frac{2 \\log_2 x}{\\log_2 x - 1} \\le 1$\n- **Đặt $t = \\log_2 x$. Bất phương trình trở thành:** $\\frac{t - 1}{t} - \\frac{2t}{t - 1} \\le 1 \\iff \\frac{-2t^2 - t + 1}{t(t - 1)} \\le 0$\n$\\iff \\begin{bmatrix} t > 1 \\\\ 0 < t \\le \\frac{1}{2} \\\\ t \\le -1 \\end{bmatrix}$.\n\n$t > 1 \\iff \\log_2 x > 1$\n$\\iff x > 2$\n$0 < t \\le \\frac{1}{2} \\iff 0 < \\log_2 x \\le \\frac{1}{2}$\n$\\iff 1 < x \\le \\sqrt{2}$\n$t \\le -1 \\iff \\log_2 x \\le -1$\n$\\iff 0 < x \\le \\frac{1}{2}$\nKết hợp với điều kiện, ta có tập nghiệm của bất phương trình là $S = \\left(0; \\frac{1}{2}\\right] \\cup (1; \\sqrt{2}] \\cup (2; +\\infty)$.\nVậy số nghiệm nguyên nhỏ hơn 10 là 7.\n\n**Kết luận:**\nĐáp số cần điền là 7.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q38",
+          "questionNumber": 38,
+          "text": "Cho biết tính đến ngày 31 tháng 12 năm 2023, dân số nước ta có khoảng 99186471 người và người ta dự đoán tỷ lệ tăng dân số trong vòng 21 năm, từ năm 2020 đến năm 2040 là khoảng 0.99% một năm. Như vậy, nếu tỉ lệ tăng dân số hằng năm không đổi thì đến năm nào dân số nước ta ở mức 115triệu người?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2038",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nChọn năm 2023 làm mốc tính, số dân hàng tỉ lệ tăng dân số trong vòng 21, từ năm 2020 đến năm 2040 là khoảng 0.99% một năm, nên dân số nước ta sau $N$ năm ($-3 \\le N \\le 17$) là:\n$S_N = 99186471 \\cdot (1 + 0.99\\%)^N$ để dân số là 115 triệu người thì $N$ phải thỏa mãn:\n$115000000 = 99186471 \\cdot (1 + 0.99\\%)^N$\n$\\iff \\left(1 + \\frac{0.99}{100}\\right)^N = \\frac{115000000}{99186471}$\n$\\iff N \\cdot \\ln(1,0099) = \\ln\\left(\\frac{115000000}{99186471}\\right)$\n$\\iff N = \\frac{\\ln\\left(\\frac{115000000}{99186471}\\right)}{\\ln(1,0099)} \\approx 15,016 \\approx 15$\nNhư vậy sau 15 năm, tức là năm 2038 thì dân số nước ta ở mức khoảng 115 triệu người.\n\n**Kết luận:**\nĐáp số cần điền là 2038.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q39",
+          "questionNumber": 39,
+          "text": "Cho hai số thực $x, y$ thỏa mãn $e^{x - 4y + \\sqrt{1 - x^2}} - e^{y^2 + \\sqrt{1 - x^2}} - y = \\frac{y^2 - x}{4}$. Giá trị lớn nhất của biểu thức $P = x^3 + 2y^2 - 2x^2 + 8y - x + 2$ bằng",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "58/27",
+          "explanation": "**Phương pháp:**\n- Áp dụng các tính chất, công thức trọng tâm và phương pháp giải nhanh.\n\n**Lời giải chi tiết:**\n- **Điều kiện:** $-1 \\le x \\le 1$.\nTừ giả thiết ta có $4e^{x - 4y + \\sqrt{1 - x^2}} - e^{y^2 + \\sqrt{1 - x^2}} - y = \\frac{y^2 - x}{4} \\iff 4e^{x - 4y + \\sqrt{1 - x^2}} + x - 4y + \\sqrt{1 - x^2} = 4e^{y^2 + \\sqrt{1 - x^2}} + y^2 + \\sqrt{1 - x^2}$.\nXét hàm số $f(t) = 4e^t + t$ trên $(0; +\\infty)$.\n$\\Rightarrow f'(t) = 4e^t + 1 > 0, \\forall t > 0$\n$\\Rightarrow$ Hàm số $f(t)$ luôn đồng biến trên $(0; +\\infty)$.\nSuy ra $x - 4y + \\sqrt{1 - x^2} = y^2 + \\sqrt{1 - x^2} \\iff x = y^2 + 4y$.\nKhi đó $P = x^3 - 2x^2 + x + 2 = f(x) = \\max_{[-1; 1]} f(x) = f\\left(\\frac{1}{3}\\right) = \\frac{58}{27}$.\n\n**Kết luận:**\nĐáp số cần điền là 58/27.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q40",
+          "questionNumber": 40,
+          "text": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên $SA = 2a$ và vuông góc với mặt phẳng đáy. Gọi $F$ là trung điểm cạnh $AB$ và $G$ là trung điểm của $SF$. Gọi $\\alpha$ là góc tạo bởi hai đường thẳng $CG$ và $BD$. Giá trị của $\\cos \\alpha$ là $\\frac{\\sqrt{82}}{k}$ với $k$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "82",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGọi $I$ là trung điểm $AD$ và $H$ là trung điểm $SI$. Dễ thấy $GH \\parallel FI$ và $DI \\parallel FI$ nên $GH \\parallel BD$ suy ra $(CG, BD) = (CG, GH)$.\nTa có $CI = \\sqrt{CD^2 + DI^2} = \\sqrt{a^2 + \\left(\\frac{a}{2}\\right)^2} = \\frac{a\\sqrt{5}}{2} \\Rightarrow CF = CI = \\frac{a\\sqrt{5}}{2}$;\n$SF = SI = \\sqrt{SA^2 + AF^2} = \\sqrt{(2a)^2 + \\left(\\frac{a}{2}\\right)^2} = \\frac{a\\sqrt{17}}{2}$;\n$SC = \\sqrt{SA^2 + AC^2} = \\sqrt{(2a)^2 + (a\\sqrt{2})^2} = a\\sqrt{6}$.\nKhi đó $CG^2 = \\frac{CF^2 + CS^2}{2} - \\frac{SF^2}{4} = \\frac{\\frac{5a^2}{4} + 6a^2}{2} - \\frac{\\frac{17a^2}{4}}{4} = \\frac{41a^2}{16} \\Rightarrow CH = CG = \\frac{a\\sqrt{41}}{4}$;\n$GH = \\frac{1}{2}FI = \\frac{1}{2} \\cdot \\frac{1}{2}BD = \\frac{a\\sqrt{2}}{4}$.\nTa có $\\cos \\widehat{CGH} = \\frac{GC^2 + GH^2 - HC^2}{2.GC.GH} = \\frac{\\left(\\frac{a\\sqrt{41}}{4}\\right)^2 + \\left(\\frac{a\\sqrt{2}}{4}\\right)^2 - \\left(\\frac{a\\sqrt{41}}{4}\\right)^2}{2.\\frac{a\\sqrt{41}}{4}.\\frac{a\\sqrt{2}}{4}} = \\frac{\\sqrt{82}}{82}$.\nVậy $\\cos \\alpha = \\frac{\\sqrt{82}}{82}$. Vậy $k = 82$.\n\n**Kết luận:**\nĐáp số cần điền là 82.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng",
+          "imageUrl": "/Images/fig_cau_0041_stem_0_e92771.png"
+        },
+        {
+          "id": "dinh-luong-47-q41",
+          "questionNumber": 41,
+          "text": "Cho hàm số $f(x) = x^2 - 4x + m$ với $m$ là tham số và $g(x) = (x^2 + 1)(x^2 + 2)^2(x^2 + 3)^3$. Có bao nhiêu giá trị nguyên của $m \\in [3; 10]$ để hàm số $g(f(x))$ đồng biến trên khoảng $(3; +\\infty)$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "8",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![bảng biến thiên](/Images/fig_cau_0042_expl_2_d7039f.png)\n\n![bảng biến thiên](/Images/fig_cau_0042_expl_1_490ae8.png)\n\n![bảng biến thiên](/Images/fig_cau_0042_expl_0_c1967d.png)\n\nTa có $g'(x) = 2x(x^2 + 2)(x^2 + 3)^2(6x^4 + 22x^2 + 18)$ và $g'(x) = 0 \\Leftrightarrow x = 0$\nĐặt $y = g(f(x))$.\nKhi đó $y' = (g(f(x)))' = g'(f(x)) \\cdot f'(x)$ và $y' = 0 \\Leftrightarrow \\left[\\begin{array}{l} f(x) = 0 \\\\ f'(x) = 0 \\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l} x^2 - 4x + m = 0 \\\\ 2x - 4 = 0 \\end{array}\\right.$\n$\\Leftrightarrow \\left[\\begin{array}{l} x^2 - 4x + m = 0 \\\\ x = 2 \\end{array}\\right.$\nTa xét các trường hợp sau:\n- **TH1:** $m > 4$\n\nKhi đó phương trình $x^2 - 4x + m = 0$ có $\\Delta' = 4 - m < 0$ nên phương trình vô nghiệm.\nBảng biến thiên:\n[Bảng biến thiên của hàm số]\nTừ bảng biến thiên ta thấy hàm số $y$ đồng biến trên khoảng $(2; +\\infty)$ nên hàm số đồng biến trên khoảng $(3; +\\infty)$ hay $m > 4$ thỏa mãn yêu cầu.\n- **TH2:** $m = 4$\n\nKhi đó phương trình $x^2 - 4x + 4 = 0 \\Leftrightarrow x = 2$ (nghiệm kép)\nBảng biến thiên:\n[Bảng biến thiên của hàm số]\nTừ bảng biến thiên ta thấy hàm số $y$ đồng biến trên khoảng $(2; +\\infty)$ nên hàm số đồng biến trên khoảng $(3; +\\infty)$ hay $m = 4$ thỏa mãn yêu cầu.\n- **TH3:** $m = 3$\n- **Khi đó phương trình:** $x^2 - 4x + 3 = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 1 \\\\ x = 3 \\end{array}\\right.$\n\nBảng biến thiên:\n[Bảng biến thiên của hàm số]\nTừ bảng biến thiên ta thấy hàm số $y$ đồng biến trên khoảng $(3; +\\infty)$ hay $m = 3$ thỏa mãn yêu cầu.\nSo với điều kiện $m \\in \\mathbb{Z}$ và $m \\in [3; 10]$ ta được $m \\in \\{3; 4; 5; 6; 7; 8; 9; 10\\}$ hay có 8 giá trị nguyên của tham số $m$ thỏa mãn yêu cầu bài toán.\n\n**Kết luận:**\nĐáp số cần điền là 8.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q42",
+          "questionNumber": 42,
+          "text": "Cho hình chóp $S.ABC$ với $SA = 3, SB = 4, SC = 5$. Một mặt phẳng $(\\alpha)$ thay đổi luôn đi qua trọng tâm của $S.ABC$ cắt các cạnh $SA, SB, SC$ tại các điểm $A_1, B_1, C_1$. Giá trị nhỏ nhất của biểu thức $P = \\frac{1}{SA_1^2} + \\frac{1}{SB_1^2} + \\frac{1}{SC_1^2}$ có dạng $P = \\frac{a}{b}$, $a, b \\in \\mathbb{Z}, b \\neq 0$; $a, b$ nguyên tố cùng nhau. Tính $a + 2b$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "58",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGọi $G$ là trọng tâm của $S.ABC$ khi đó $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GS} = \\overrightarrow{0}$.\nTừ đó $\\overrightarrow{SG} = \\frac{1}{4}(\\overrightarrow{SA} + \\overrightarrow{SB} + \\overrightarrow{SC})$ (1).\nDo $A_1, B_1, C_1$ thuộc các tia $SA, SB, SC$ nên $\\overrightarrow{SA}, \\overrightarrow{SA_1}$ cùng hướng, $\\overrightarrow{SB}, \\overrightarrow{SB_1}$ cùng hướng, $\\overrightarrow{SC}, \\overrightarrow{SC_1}$ cùng hướng, từ đó $\\overrightarrow{SA} = \\frac{SA}{SA_1}\\overrightarrow{SA_1}$; $\\overrightarrow{SB} = \\frac{SB}{SB_1}\\overrightarrow{SB_1}$; $\\overrightarrow{SC} = \\frac{SC}{SC_1}\\overrightarrow{SC_1}$.\nVậy\n- **(1)** tương đương với $\\overrightarrow{SG} = \\frac{1}{4}\\left(\\frac{SA}{SA_1}\\overrightarrow{SA_1} + \\frac{SB}{SB_1}\\overrightarrow{SB_1} + \\frac{SC}{SC_1}\\overrightarrow{SC_1}\\right)$ (2).\n\nDo $G, A_1, B_1, C_1$ thuộc một mặt phẳng nên từ\n- **(2)** ta có $\\frac{1}{4}\\left(\\frac{SA}{SA_1} + \\frac{SB}{SB_1} + \\frac{SC}{SC_1}\\right) = 1$.\n\nHay $\\frac{3}{x} + \\frac{4}{y} + \\frac{5}{z} = 4$ trong đó $x = SA_1, y = SB_1, z = SC_1$.\nVậy bài toán quy về tìm giá trị nhỏ nhất của $P = \\frac{1}{x^2} + \\frac{1}{y^2} + \\frac{1}{z^2}$ trong điều kiện $\\frac{3}{x} + \\frac{4}{y} + \\frac{5}{z} = 4$ và $0 < x < 3; 0 < x < 4; 0 < \\frac{z}{2} < 5$.\nTa có $16 = \\left(\\frac{3}{x} + \\frac{4}{y} + \\frac{5}{z}\\right)^2 \\le (3^2 + 4^2 + 5^2)\\left(\\frac{1}{x^2} + \\frac{1}{y^2} + \\frac{1}{z^2}\\right)$.\nSuy ra $P = \\frac{1}{x^2} + \\frac{1}{y^2} + \\frac{1}{z^2} \\ge \\frac{16}{25}$.\nVậy GTNN của $P = \\frac{8}{25}$ khi $x = \\frac{25}{6}; y = \\frac{25}{8}; z = \\frac{15}{6}$.\nSuy ra $a = 8; b = 25 \\Rightarrow a + 2b = 58$.\n\n**Kết luận:**\nĐáp số cần điền là 58.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng",
+          "imageUrl": "/Images/fig_cau_0043_stem_0_6eb3fc.png"
+        },
+        {
+          "id": "dinh-luong-47-q43",
+          "questionNumber": 43,
+          "text": "Trong không gian $Oxyz$, cho hai điểm $A(2; 3; 4)$ và $B(1; 1; 2)$. Gọi $M(m; n; 0)$ là điểm thuộc mặt phẳng $(Oxy)$ sao cho tổng khoảng cách $MA + MB$ nhỏ nhất. Giá trị $T = 2m - n$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "1",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa thấy hai điểm $A; B$ nằm cùng phía so với mặt phẳng $(Oxy)$. Lấy điểm $A'$ đối xứng với điểm $A$ qua mặt phẳng $(Oxy)$ thì $A'(2; 3; -4)$ và $MA = MA'$. Khi đó $MA + MB = MA' + MB \\geq A'B$. Tổng khoảng cách $MA + MB$ ngắn nhất bằng $A'B$. Dấu \"=\" xảy ra $\\Leftrightarrow M, A', B$ thẳng hàng hay $M$ là giao của $A'B$ với mặt phẳng $(Oxy)$.\nMà $\\dfrac{MA'}{MB} = \\dfrac{d(A', (Oxy))}{d(B, (Oxy))} = \\dfrac{4}{2} = 2$ nên $\\overrightarrow{A'M} = 2\\overrightarrow{MB}$\n$\\Leftrightarrow \\begin{cases} x_M - 2 = 2(1 - x_M) \\\\ y_M - 3 = 2(1 - y_M) \\\\ z_M + 4 = 2(2 - z_M) \\end{cases}$\n$\\Leftrightarrow \\begin{cases} x_M = \\dfrac{4}{3} \\\\ y_M = \\dfrac{5}{3} \\\\ z_M = 0 \\end{cases}$.\nSuy ra $M\\left(\\dfrac{4}{3}; \\dfrac{5}{3}; 0\\right)$.\nVậy $T = 2m - n = 2 \\cdot \\dfrac{4}{3} - \\dfrac{5}{3} = 1$.\n\n**Kết luận:**\nĐáp số cần điền là 1.",
+          "subject": "Toán học",
+          "topic": "Tọa độ Oxyz"
+        },
+        {
+          "id": "dinh-luong-47-q44",
+          "questionNumber": 44,
+          "text": "Trong không gian $Oxyz$, cho $\\vec{a}, \\vec{b}$ thỏa mãn $|\\vec{a}| = 1, |\\vec{b}| = 4, (\\vec{a}, \\vec{b}) = 60^\\circ$. Tính $|3\\vec{a} - 2\\vec{b}|^2$.",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "49",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Ta có:** $|3\\vec{a} - 2\\vec{b}|^2 = (3\\vec{a} - 2\\vec{b})^2 = 9\\vec{a}^2 + 4\\vec{b}^2 - 12\\vec{a} \\cdot \\vec{b}$\n$= 9|\\vec{a}|^2 + 4|\\vec{b}|^2 - 12 \\cdot |\\vec{a}| \\cdot |\\vec{b}| \\cdot \\cos(\\vec{a}, \\vec{b}) = 9 \\cdot 1^2 + 4 \\cdot 4^2 - 12 \\cdot 1 \\cdot 4 \\cdot \\cos 60^\\circ = 49$.\n\n**Kết luận:**\nĐáp số cần điền là 49.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q45",
+          "questionNumber": 45,
+          "text": "Trong không gian $Oxyz$, cho ba điểm $A(1; 2; -1), B(2; -1; 3), C(-4; 7; 5)$. Tọa độ chân đường phân giác trong góc $B$ của tam giác $ABC$ là $(a; b; c)$. Giá trị $T = a + b + c$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "4",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n**Ta có:** $BA = \\sqrt{(-1)^2 + 3^2 + (-4)^2} = \\sqrt{26}$, $BC = \\sqrt{6^2 + (-8)^2 + (-2)^2} = 2\\sqrt{26}$.\nGọi $D(a; b; c)$ là chân đường vuông góc trong góc $B$.\nKhi đó\n\n**ta có:** $\\dfrac{DA}{DC} = \\dfrac{BA}{BC} = \\dfrac{1}{2} \\Leftrightarrow \\vec{DC} = 2\\vec{DA}$\n$\\Leftrightarrow \\vec{DC} = -2\\vec{DA} (*)$\n$\\vec{DC} = (-4 - a; 7 - b; 5 - c), \\vec{DA} = (1 - a; 2 - b; -1 - c)$.\n$(*)$\n$\\Leftrightarrow \\begin{cases} -4 - a = -2(1 - a) \\\\ 7 - b = -2(2 - b) \\\\ 5 - c = -2(-1 - c) \\end{cases}$\n$\\Leftrightarrow \\begin{cases} a = \\dfrac{-2}{3} \\\\ b = \\dfrac{11}{3} \\\\ c = 1 \\end{cases}$\n\n$\\Rightarrow T = a + b + c = \\dfrac{-2}{3} + \\dfrac{11}{3} + 1 = 4$.\n\n**Kết luận:**\nĐáp số cần điền là 4.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng"
+        },
+        {
+          "id": "dinh-luong-47-q46",
+          "questionNumber": 46,
+          "text": "Trong không gian $Oxyz$, cho hai điểm $A(3;2;2), B(5;6;0)$. Đường thẳng $AB$ cắt mặt phẳng $(Oxy)$ tại điểm $M(a;b;c)$. Giá trị $P = 3a + 2b - c$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "3",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n![bảng biến thiên](/Images/fig_cau_0047_expl_1_b9612a.png)\n\n**Ta có:** $\\overrightarrow{AB} = (2;4;-2)$. Chọn $\\overrightarrow{u_{AB}} = (1;2;-1)$.\nPhương trình đường thẳng $AB$ là $\\begin{cases} x = 3 + t \\\\ y = 2 + 2t, t \\in \\mathbb{R} \\\\ z = 2 - t \\end{cases}$.\nMà $M \\in AB$ nên $M(3+t; 2+2t; 2-t)$.\nMặt khác $M \\in (Oxy)$ nên $2 + 2t = 0 \\Rightarrow t = -1$.\nSuy ra $M(2; 0; 3)$.\nVậy $P = 3a + 2b - c = 3.2 + 2.0 - 3 = 3$.\n\n**Kết luận:**\nĐáp số cần điền là 3.",
+          "subject": "Toán học",
+          "topic": "Tư duy định lượng",
+          "imageUrl": "/Images/fig_cau_0047_stem_0_26ddf0.png"
+        },
+        {
+          "id": "dinh-luong-47-q47",
+          "questionNumber": 47,
+          "text": "Hàm số $y = f(x)$ có dạng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-47-a",
+              "text": "$y = x^3 + 3x^2 + 4$"
+            },
+            {
+              "id": "opt-47-b",
+              "text": "$y = x^3 - 3x^2 + 4$"
+            },
+            {
+              "id": "opt-47-c",
+              "text": "$y = x^3 - 3x^2 - 4$"
+            },
+            {
+              "id": "opt-47-d",
+              "text": "$y = x^3 + 3x^2 - 4$"
+            }
+          ],
+          "correctAnswerId": "opt-47-b",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nHàm số $y = f(x) = ax^3 + bx^2 + cx + d$; $f'(x) = 3ax^2 + 2bx + c$, có đồ thị như hình vẽ.\nDo đồ thị cắt $x = 0 \\Rightarrow d = 4$; $x = 2$\n$\\Rightarrow 8a + 4b + 2c + d = 0$; $f'(2) = 0$\n$\\Rightarrow 12a + 4b + c = 0$; $f'(0) = 0$\n$\\Rightarrow c = 0$. Tìm được $a = 1; b = -3; c = 0; d = 4$ và hàm số $y = x^3 - 3x^2 + 4$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-47-q48",
+          "questionNumber": 48,
+          "text": "Hàm số $y = g(x)$ nghịch biến trên khoảng nào dưới đây?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "$\\left(-2; \\frac{-1}{2}\\right)$."
+            },
+            {
+              "id": "opt-48-b",
+              "text": "$(0;+\\infty)$."
+            },
+            {
+              "id": "opt-48-c",
+              "text": "$\\left(-\\infty; \\frac{-1}{2}\\right)$."
+            },
+            {
+              "id": "opt-48-d",
+              "text": "$\\left(\\frac{-1}{2}; 0\\right)$."
+            }
+          ],
+          "correctAnswerId": "opt-48-d",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTa có $g(x) = f\\left(\\sqrt{x^2+x+2}\\right) = \\left(\\sqrt{x^2+x+2}\\right)^3 - 3\\left(x^2+x+2\\right) + 4$\n$\\Rightarrow g'(x) = \\frac{3}{2}(2x+1)\\sqrt{x^2+x+2} - 3(2x+1) = 3(2x+1)\\left(\\frac{1}{2}\\sqrt{x^2+x+2}-1\\right)$\n; $g'(x) = 0 \\Leftrightarrow \\begin{cases} x = \\frac{-1}{2} \\\\ x = 1 \\\\ x = -2 \\end{cases}$.\nBảng xét dấu của hàm $y = g(x)$...\nVậy $g(x)$ nghịch biến trên khoảng $\\left(\\frac{-1}{2}; 0\\right)$.\n\n**Kết luận:**\nChọn đáp án D.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        },
+        {
+          "id": "dinh-luong-47-q49",
+          "questionNumber": 49,
+          "text": "Hàm số $y = g(x)$ đồng biến trên khoảng nào dưới đây?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-49-a",
+              "text": "$\\left(-2; \\frac{-1}{2}\\right)$."
+            },
+            {
+              "id": "opt-49-b",
+              "text": "$(0;+\\infty)$."
+            },
+            {
+              "id": "opt-49-c",
+              "text": "$\\left(-\\infty; \\frac{-1}{2}\\right)$."
+            },
+            {
+              "id": "opt-49-d",
+              "text": "$\\left(\\frac{-1}{2}; 0\\right)$."
+            }
+          ],
+          "correctAnswerId": "opt-49-a",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nHàm số $g(x)$ đồng biến trên các khoảng $\\left(-2; \\frac{-1}{2}\\right)$ và $(1;+\\infty)$.\n\n**Kết luận:**\nChọn đáp án A.",
+          "subject": "Toán học",
+          "topic": "Hàm số"
+        }
+      ]
+    }
+  ]
+}

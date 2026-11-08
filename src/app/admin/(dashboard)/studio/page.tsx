@@ -1126,7 +1126,7 @@ export default function AdminStudioPage() {
                         <div className="font-semibold text-[11px] text-slate-400 uppercase tracking-wider">Hình minh họa</div>
                         <div className="flex flex-wrap gap-3">
                           {q.images.map((imgName, imgIdx) => {
-                            const imgSrc = imgName.startsWith("/") ? imgName : `/Images/${imgName}`;
+                            const imgSrc = imgName.startsWith("/") ? imgName : imgName.startsWith("Images/") ? `/${imgName}` : `/Images/${imgName}`;
                             return (
                               <div 
                                 key={imgIdx} 
@@ -1198,6 +1198,36 @@ export default function AdminStudioPage() {
                           <span className="text-slate-400 italic">
                             Chưa có lời giải chi tiết. Bấm nút Sửa để nhập hoặc sao chép lô câu hỏi gửi AI giải.
                           </span>
+                        )}
+                        {q.solution_images && q.solution_images.length > 0 && (
+                          <div className="pt-3 mt-3 border-t border-slate-200/70 space-y-1.5">
+                            <div className="font-semibold text-[11px] text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                              <ImageIcon className="w-3.5 h-3.5 text-indigo-600" />
+                              <span>Hình minh họa lời giải ({q.solution_images.length})</span>
+                            </div>
+                            <div className="flex flex-wrap gap-3">
+                              {q.solution_images.map((solImg, sIdx) => {
+                                const solImgSrc = solImg.startsWith("/") ? solImg : solImg.startsWith("Images/") ? `/${solImg}` : `/Images/${solImg}`;
+                                return (
+                                  <div
+                                    key={sIdx}
+                                    className="relative group border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs hover:border-indigo-400 cursor-pointer"
+                                    onClick={() => setLightboxImg(solImgSrc)}
+                                  >
+                                    <img
+                                      src={solImgSrc}
+                                      alt={`Solution diagram ${sIdx + 1} for ${q.id}`}
+                                      className="h-44 w-auto object-contain p-2"
+                                    />
+                                    <div className="absolute inset-0 bg-slate-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold gap-1">
+                                      <Maximize2 className="w-4 h-4" />
+                                      <span>Xem lớn</span>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
                         )}
                       </div>
                     </div>

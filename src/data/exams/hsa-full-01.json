@@ -1,6 +1,6 @@
 {
   "id": "hsa-full-01",
-  "title": "Đề Thi Thử Toàn Diện Chuẩn HSA (Đề Số 01)",
+  "title": "Đề Thi Thử Toàn Phần Chuẩn HSA #01 (KHTN)",
   "description": "Đề thi chuẩn cấu trúc 3 phần (150 câu · 195 phút). Đầy đủ lời giải chi tiết, minh họa đồ thị & công thức KaTeX.",
   "category": "full",
   "durationMinutes": 195,
@@ -199,9 +199,9 @@
         },
         {
           "id": "dinh-luong-10-q43",
-          "questionNumber": 9,
+          "questionNumber": 38,
           "text": "Cho hình lăng trụ $ABC.A'B'C'$ có đáy là tam giác đều cạnh $a$. $A'A = A'B = A'C = 2a$. Gọi $M, N$ lần lượt là trung điểm của $BB', CC'$. Côsin của góc giữa $(A'BC)$ và $(A'MN)$ bằng bao nhiêu lần của $\\sqrt{3}$?",
-          "type": "short_answer",
+          "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "\\frac{8}{15}",
           "explanation": "Gọi $K$ là trung điểm của $BC$. Do tam giác $ABC$ đều và tam giác $A'BC$ cân tại $A'$ nên $AK \\perp BC$; $A'K \\perp BC$.\nGọi $I$ là trung điểm $MN$. Ta có $A'I \\perp MN$ (do tam giác $A'MN$ cân tại $A'$).\n\n**Ta có:** $\\begin{cases} MN \\parallel BC \\\\ A'I \\subset (A'MN), A'I \\perp MN \\\\ A'K \\subset (A'BC), A'K \\perp BC \\end{cases}$\n$\\Rightarrow \\cos\\varphi = \\cos\\left((A'MN), (A'BC)\\right) = \\left| \\cos\\widehat{K A' I} \\right|$\nTa có $A'K = \\sqrt{A'B^2 - BK^2} = \\sqrt{4a^2 - \\frac{a^2}{4}} = \\frac{a\\sqrt{15}}{2}$ và $IK = \\frac{1}{2}BB' = a$.\n$A'M^2 = \\frac{A'B^2 + A'B'^2}{2} - \\frac{BB'^2}{4} = \\frac{3a^2}{2} \\Rightarrow A'I = \\sqrt{A'M^2 - MI^2} = \\frac{a\\sqrt{5}}{2}$.\n$\\cos\\widehat{K A' I} = \\frac{A'K^2 + A'I^2 - KI^2}{2A'K \\cdot A'I} = \\frac{8\\sqrt{3}}{15} \\Rightarrow \\cos\\varphi = \\frac{8\\sqrt{3}}{15}$.",
@@ -210,9 +210,9 @@
         },
         {
           "id": "dinh-luong-12-q38",
-          "questionNumber": 10,
+          "questionNumber": 36,
           "text": "Cho phương trình $\\log^2_3 x - \\log_3 x^2 + 2 - m = 0$. Có bao nhiêu giá trị nguyên của $m$ để phương trình có nghiệm $x \\in [1; 9]$?",
-          "type": "short_answer",
+          "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "2",
           "explanation": "Với $x > 0$, đặt $t = \\log_3 x$ do $x \\in [1; 9] \\Rightarrow t \\in [0; 2]$\nPhương trình đã cho trở thành $t^2 - 2t + 2 - m = 0$ (1)\nPhương trình\n- **(1)** $\\Leftrightarrow t^2 - 2t + 2 = m$, xét hàm số $f(t) = t^2 - 2t + 2$\n\nVậy để phương trình có nghiệm thì $m \\in [1; 2], m \\in \\mathbb{Z} \\Rightarrow m = \\{1; 2\\}$.",
@@ -221,9 +221,9 @@
         },
         {
           "id": "dinh-luong-02-q44",
-          "questionNumber": 11,
+          "questionNumber": 43,
           "text": "Cho hàm số $f(x) = \\frac{\\sqrt{ax^2 + 1} - bx - 2}{-x^3 + 3x - 2}$ (với $a, b$ là các hằng số). Biết rằng $f(x)$ liên tục tại điểm $x = 1$.\nGiá trị của $f(1)$ bằng bao nhiêu?",
-          "type": "short_answer",
+          "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "1",
           "explanation": "Giải thích\nTa có\n$f(x) = \\frac{\\sqrt{ax^2+1}-(bx+2)}{-x^3+3x-2} = \\frac{ax^2+1-(bx+2)^2}{-(x-1)^2(x+2)\\left(\\sqrt{ax^2+1}+bx+2\\right)}$\n$= \\frac{(a-b^2)x^2-4bx-3}{-(x-1)^2(x+2)\\left(\\sqrt{ax^2+1}+bx+2\\right)} = \\frac{-3\\left[\\frac{b^2-a}{3}x^2+\\frac{4b}{3}x+1\\right]}{-(x-1)^2(x+2)\\left(\\sqrt{ax^2+1}+bx+2\\right)}$.\nHàm số $f(x)$ liên tục tại điểm $x = 1 \\Leftrightarrow \\lim_{x \\to 1} f(x) = f(1)$ (hữu hạn), suy ra\n$\\frac{b^2-a}{3}x^2 + \\frac{4b}{3}x + 1 = (x-1)^2 \\Leftrightarrow \\begin{cases} \\frac{b^2-a}{3} = 1 \\\\ \\frac{4b}{3} = -2 \\end{cases} \\Leftrightarrow \\begin{cases} a = -\\frac{3}{4} \\\\ b = -\\frac{3}{2} \\end{cases}$.\nKhi đó $\\lim_{x \\to 1} f(x) = \\lim_{x \\to 1} \\frac{3}{(x+2)\\left(\\sqrt{-\\frac{3}{4}x^2+1}-\\frac{3}{2}x+2\\right)} = 1$.\nGiá trị của $f(1) = 1$.\nCách 2: Đặt $g(x) = \\sqrt{ax^2 + 1} - bx - 2 \\Rightarrow g'(x) = \\frac{ax}{\\sqrt{ax^2+1}} - b$\nHàm số $f(x)$ liên tục tại điểm $x = 1 \\Leftrightarrow \\lim_{x \\to 1} f(x) = f(1)$ (hữu hạn).\nDo $x = 1$ là nghiệm kép của mẫu nên $\\begin{cases} g(x) = 0 \\\\ g'(x) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\sqrt{a+1} - b - 2 = 0 \\\\ \\frac{a}{\\sqrt{a+1}} - b = 0 \\end{cases}$. Giải được $a = -\\frac{3}{4}, b = -\\frac{3}{2}$.",
@@ -265,9 +265,9 @@
         },
         {
           "id": "dinh-luong-12-q37",
-          "questionNumber": 15,
+          "questionNumber": 47,
           "text": "Gọi $S$ là tập hợp tất cả giá trị nguyên của tham số $m$ sao cho phương trình $16^{x} - m.4^{x+1} + 5m^{2} - 45 = 0$ có hai nghiệm phân biệt. Hỏi $S$ có bao nhiêu phần tử?",
-          "type": "short_answer",
+          "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "3",
           "explanation": "Đặt $t = 4^{x}$, $(t > 0)$. Phương trình trở thành: $t^{2} - 4mt + 5m^{2} - 45 = 0$.\nPhương trình đã cho có hai nghiệm phân biệt khi và chỉ khi phương trình có hai nghiệm phân biệt $t > 0$.\n$\\Leftrightarrow \\begin{cases} \\Delta' > 0 \\\\ P > 0 \\\\ S > 0 \\end{cases} \\Leftrightarrow \\begin{cases} -m^{2} + 45 > 0 \\\\ 5m^{2} - 45 > 0 \\\\ 4m > 0 \\end{cases} \\Leftrightarrow \\begin{cases} -3\\sqrt{5} < m < 3\\sqrt{5} \\\\ m < -3 \\lor m > 3 \\\\ m > 0 \\end{cases} \\Leftrightarrow 3 < m < 3\\sqrt{5}$.\nVì $m$ nguyên nên $m \\in \\{4; 5; 6\\}$. Vậy $S$ có $3$ phần tử.",
@@ -276,9 +276,9 @@
         },
         {
           "id": "dinh-luong-06-q41",
-          "questionNumber": 16,
+          "questionNumber": 48,
           "text": "Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $4^x - m.2^{x+1} + 2m^2 - 5 = 0$ có hai nghiệm phân biệt?",
-          "type": "short_answer",
+          "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "1",
           "explanation": "**Ta có:** $4^x - m.2^{x+1} + 2m^2 - 5 = 0 \\Leftrightarrow 4^x - 2m.2^x + 2m^2 - 5 = 0$.\n\nĐặt $t = 2^x, t > 0$, ta được phương trình: $t^2 - 2mt + 2m^2 - 5 = 0$ (1).\nPhương trình đã cho có hai nghiệm phân biệt khi phương trình\n- **(1)** có hai nghiệm dương phân biệt\n\n$\\Leftrightarrow \\begin{cases} \\Delta' > 0 \\\\ S > 0 \\\\ P > 0 \\end{cases} \\Leftrightarrow \\begin{cases} -m^2 + 5 > 0 \\\\ 2m > 0 \\\\ 2m^2 - 5 > 0 \\end{cases} \\Leftrightarrow \\begin{cases} -\\sqrt{5} < m < \\sqrt{5} \\\\ \\left[ \\begin{aligned} m < -\\frac{\\sqrt{10}}{2} \\\\ m > \\frac{\\sqrt{10}}{2} \\end{aligned} \\right. \\\\ m > 0 \\end{cases} \\Leftrightarrow \\frac{\\sqrt{10}}{2} < m < \\sqrt{5}$.\n\nVậy $m = 2$ là giá trị nguyên của $m$ để phương trình đã cho có hai nghiệm phân biệt.",
@@ -287,9 +287,9 @@
         },
         {
           "id": "dinh-luong-02-q43",
-          "questionNumber": 17,
+          "questionNumber": 37,
           "text": "Cho hàm số $y = \\frac{3x - 3}{\\sqrt{x^2 - 1}}$. Gọi $a$ là số đường tiệm cận đứng và $b$ là số đường tiệm cận ngang của đồ thị hàm số đã cho. Giá trị $20a + 10b^2$ bằng bao nhiêu?",
-          "type": "short_answer",
+          "type": "fill-in-the-blank",
           "options": [],
           "correctAnswerId": "60",
           "explanation": "Điều kiện xác định: $\\begin{cases} x \\ge 1 \\\\ x \\le -1 \\end{cases}$\n$\\lim_{x \\to -1^-} \\frac{3x - 3}{\\sqrt{x^2 - 1}} = -\\infty$ nên đồ thị hàm số có 1 tiệm cận đứng là $x = -1$.\n$\\lim_{x \\to 1^+} \\frac{3x - 3}{\\sqrt{x^2 - 1}} = \\lim_{x \\to 1^+} \\frac{3(x - 1)}{\\sqrt{(x - 1)(x + 1)}} = \\lim_{x \\to 1^+} \\frac{3\\sqrt{x - 1}}{\\sqrt{x + 1}} = 0$ nên $x = 1$ không là tiệm cận đứng của đồ thị hàm số.\n$\\lim_{x \\to +\\infty} \\frac{3x - 3}{\\sqrt{x^2 - 1}} = \\lim_{x \\to +\\infty} \\frac{3 - \\frac{3}{x}}{\\sqrt{1 - \\frac{1}{x^2}}} = 3$ và $\\lim_{x \\to -\\infty} \\frac{3x - 3}{\\sqrt{x^2 - 1}} = \\lim_{x \\to -\\infty} \\frac{3 - \\frac{3}{x}}{-\\sqrt{1 - \\frac{1}{x^2}}} = -3$ nên đồ thị hàm số có 2 tiệm cận ngang là $y = 3$ và $y = -3$.\nVậy $a = 1$ và $b = 2$, suy ra $20a + 10b^2 = 60$.",
@@ -321,11 +321,11 @@
         {
           "id": "dinh-luong-08-q36",
           "questionNumber": 20,
-          "text": "Trong không gian Oxyz, cho ba điểm A(1; -2; 1), B(0; 3; 3), C(2; -1; 5) và điểm M thuộc mặt phẳng (\\alpha) : x + 2y + 2z + 1 = 0.\nBiểu thức P = \\left|2\\overrightarrow{MA} + 5\\overrightarrow{MB} - \\overrightarrow{MC}\\right| đạt giá trị nhỏ nhất bằng bao nhiêu?",
+          "text": "Trong không gian Oxyz, cho ba điểm A(1; -2; 1), B(0; 3; 3), C(2; -1; 5) và điểm M thuộc mặt phẳng ($\\alpha$) : x + 2y + 2z + 1 = 0.\nBiểu thức P = $\\left|2\\overrightarrow{MA} + 5\\overrightarrow{MB} - \\overrightarrow{MC}\\right|$ đạt giá trị nhỏ nhất bằng bao nhiêu?",
           "type": "short_answer",
           "options": [],
           "correctAnswerId": "18",
-          "explanation": "Gọi điểm I(x_I; y_I; z_I) thỏa mãn: 2\\overrightarrow{IA} + 5\\overrightarrow{IB} - \\overrightarrow{IC} = \\vec{0}\n\\Leftrightarrow \\begin{cases} 2(x_I - 1) + 5(x_I - 0) - (x_I - 2) = 0 \\\\ 2(y_I + 2) + 5(y_I - 3) - (y_I + 1) = 0 \\\\ 2(z_I - 1) + 5(z_I - 3) - (z_I - 5) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x_I = 0 \\\\ y_I = 2 \\\\ z_I = 2 \\end{cases} \\Rightarrow I(0; 2; 2).\nP = \\left|2\\overrightarrow{MA} + 5\\overrightarrow{MB} - \\overrightarrow{MC}\\right| = \\left|2(\\overrightarrow{MI} + \\overrightarrow{IA}) + 5(\\overrightarrow{MI} + \\overrightarrow{IB}) - (\\overrightarrow{MI} + \\overrightarrow{IC})\\right| = \\left|6\\overrightarrow{MI} + 2\\overrightarrow{IA} + 5\\overrightarrow{IB} - \\overrightarrow{IC}\\right| = \\left|6\\overrightarrow{MI}\\right| = 6MI.\nVậy P đạt giá trị nhỏ nhất khi MI đạt giá trị nhỏ nhất \\Leftrightarrow M là hình chiếu của I trên (\\alpha)\n\\Leftrightarrow MI = d(I, (\\alpha)) = \\frac{|0 + 2.2 + 2.2 + 1|}{\\sqrt{1^2 + 2^2 + 2^2}} = 3 \\Rightarrow P_{\\min} = 18.",
+          "explanation": "Gọi điểm I(x_I; y_I; z_I) thỏa mãn: 2$\\overrightarrow{IA}$ + 5$\\overrightarrow{IB} - \\overrightarrow{IC}$ = \\vec{0}\n\\Leftrightarrow \n$$\\begin{cases} 2(x_I - 1) + 5(x_I - 0) - (x_I - 2) = 0 \\\\ 2(y_I + 2) + 5(y_I - 3) - (y_I + 1) = 0 \\\\ 2(z_I - 1) + 5(z_I - 3) - (z_I - 5) = 0 \\end{cases}$$\n \\Leftrightarrow \n$$\\begin{cases} x_I = 0 \\\\ y_I = 2 \\\\ z_I = 2 \\end{cases}$$\n \\Rightarrow I(0; 2; 2).\nP = $\\left|2\\overrightarrow{MA} + 5\\overrightarrow{MB} - \\overrightarrow{MC}\\right| = \\left|2(\\overrightarrow{MI} + \\overrightarrow{IA}) + 5(\\overrightarrow{MI} + \\overrightarrow{IB}) - (\\overrightarrow{MI} + \\overrightarrow{IC})\\right| = \\left|6\\overrightarrow{MI} + 2\\overrightarrow{IA} + 5\\overrightarrow{IB} - \\overrightarrow{IC}\\right| = \\left|6\\overrightarrow{MI}\\right|$ = 6MI.\nVậy P đạt giá trị nhỏ nhất khi MI đạt giá trị nhỏ nhất \\Leftrightarrow M là hình chiếu của I trên ($\\alpha$)\n\\Leftrightarrow MI = d(I, ($\\alpha$)) = $\\frac{|0 + 2.2 + 2.2 + 1|}{\\sqrt{1^2 + 2^2 + 2^2}}$ = 3 \\Rightarrow P_{\\min} = 18.",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -370,7 +370,7 @@
         },
         {
           "id": "dinh-luong-03-q17",
-          "questionNumber": 23,
+          "questionNumber": 17,
           "text": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và thỏa mãn điều kiện $x^6\\left[f'(x)\\right]^3 + 27[f(x) - 1]^4 = 0, \\forall x \\in \\mathbb{R}$ và $f(1) = 0$. Giá trị của $f(2)$ bằng",
           "type": "multiple-choice",
           "options": [
@@ -398,7 +398,7 @@
         },
         {
           "id": "dinh-luong-07-q27",
-          "questionNumber": 24,
+          "questionNumber": 8,
           "text": "Độ dài cạnh một hình vuông là $5 \\pm 0,2\\text{ cm}$ thì chu vi hình vuông đó bằng",
           "type": "multiple-choice",
           "options": [
@@ -426,7 +426,7 @@
         },
         {
           "id": "dinh-luong-12-q27",
-          "questionNumber": 25,
+          "questionNumber": 12,
           "text": "Cho hai đường thẳng song song $d_1$ và $d_2$. Trên $d_1$ có 13 điểm phân biệt được tô màu đỏ, trên $d_2$ có 7 điểm phân biệt được tô màu xanh. Xét tất cả các tam giác được tạo thành khi nối các điểm đó với nhau. Chọn ngẫu nhiên một tam giác, khi đó xác suất để thu được tam giác có hai đỉnh màu đỏ là",
           "type": "multiple-choice",
           "options": [
@@ -455,7 +455,7 @@
         {
           "id": "dinh-luong-06-q22",
           "questionNumber": 26,
-          "text": "Phần tô đậm của hình sau (không kể đường thẳng $d$) biểu diễn miền nghiệm của bất phương trình nào?\n\n![đồ thị biểu diễn miền nghiệm](/Images/fig_cau_0022_stem_0_fec283.png)",
+          "text": "Phần tô đậm của hình sau (không kể đường thẳng $d$) biểu diễn miền nghiệm của bất phương trình nào?",
           "type": "multiple-choice",
           "options": [
             {
@@ -567,7 +567,7 @@
         },
         {
           "id": "dinh-luong-12-q18",
-          "questionNumber": 30,
+          "questionNumber": 13,
           "text": "Có bao nhiêu số nguyên $x$ sao cho tồn tại số thực $y$ thỏa mãn $3^{x^2+y^2} = 4^{x+y}$?",
           "type": "multiple-choice",
           "options": [
@@ -595,7 +595,7 @@
         },
         {
           "id": "dinh-luong-18-q50",
-          "questionNumber": 31,
+          "questionNumber": 25,
           "text": "Tổng các giá trị nguyên của $m$ để hàm (id: 494684) số nghịch biến trên $(10; +\\infty)$ bằng",
           "type": "multiple-choice",
           "options": [
@@ -619,11 +619,12 @@
           "correctAnswerId": "opt-50-c",
           "explanation": "Tập xác định: $D = \\mathbb{R} \\setminus \\{-3m\\}$.\nTa có $y' = \\frac{3m - 2}{(x + 3m)^2}$.\nHàm số đã cho nghịch biến trên $(10; +\\infty)$\n$\\Leftrightarrow \\begin{cases} y' < 0, \\forall x \\in (10; +\\infty) \\\\ -3m \\notin (10; +\\infty) \\end{cases}$\n$\\Leftrightarrow \\begin{cases} 3m - 2 < 0 \\\\ -3m \\le 10 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} m < \\frac{2}{3} \\\\ m \\ge -\\frac{10}{3} \\end{cases} \\Leftrightarrow -\\frac{10}{3} \\le m < \\frac{2}{3}$.\nCác giá trị của $m$ thỏa mãn yêu cầu bài toán là $m \\in \\left[ -\\frac{10}{3}; \\frac{2}{3} \\right)$, mà $m \\in \\mathbb{Z}$ nên $m \\in \\{-3; -2; -1; 0\\}$.\nVậy tổng các giá trị $m$ bằng $-6$.",
           "imageUrl": null,
+          "contextId": "ctx_grp_De_0018_q48_q50",
           "subject": "Toán học"
         },
         {
           "id": "dinh-luong-06-q1",
-          "questionNumber": 32,
+          "questionNumber": 28,
           "text": "Từ một đội văn nghệ gồm 5 nam và 8 nữ cần lập một nhóm gồm 4 người hát tốp ca. Tính xác suất để 4 người được chọn đều là nam.",
           "type": "multiple-choice",
           "options": [
@@ -651,7 +652,7 @@
         },
         {
           "id": "dinh-luong-08-q31",
-          "questionNumber": 33,
+          "questionNumber": 40,
           "text": "Cho hàm số $f(x) = ax^4 + bx^3 + cx^2 + 3x$ và hàm số $g(x) = mx^3 + nx^2 - x$; với $a, b, c, m, n \\in \\mathbb{R}$. Biết hàm số $y = f(x) - g(x)$ có ba điểm cực trị là $-1; 2$ và $3$ . Diện tích hình phẳng giới hạn bởi $y = f'(x)$ và $y = g'(x)$ bằng",
           "type": "multiple-choice",
           "options": [
@@ -679,8 +680,8 @@
         },
         {
           "id": "dinh-luong-20-q8",
-          "questionNumber": 34,
-          "text": "Cho mẫu số liệu ở bảng sau:\n\n\\begin{tabular}{|c|c|c|c|c|c|c|}\n\\hline\n8 & 4 & 7 & 6 & 5 & 10 & 9 \\\\\n\\hline\n\\end{tabular}\n\nPhương sai của mẫu số liệu trên là:\n\n![bảng số liệu](/Images/fig_cau_0008_stem_0_a719e2.png)",
+          "questionNumber": 16,
+          "text": "Cho mẫu số liệu ở bảng sau:\n\n\n\n$$\\begin{array}{|c|c|c|c|c|c|c|} \\\\ \\hline\n8 & 4 & 7 & 6 & 5 & 10 & 9 \\\\\n \\\\ \\hline\n\\end{array}$$\n\n\n\nPhương sai của mẫu số liệu trên là:",
           "type": "multiple-choice",
           "options": [
             {
@@ -707,8 +708,8 @@
         },
         {
           "id": "dinh-luong-10-q48",
-          "questionNumber": 35,
-          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](/Images/fig_cau_0048_stem_0_005e0a.png)",
+          "questionNumber": 9,
+          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?",
           "type": "multiple-choice",
           "options": [
             {
@@ -731,6 +732,7 @@
           "correctAnswerId": "opt-48-a",
           "explanation": "Bảng số liệu:\n\n| | Giờ bình thường | Giờ thấp điểm | Giờ cao điểm | Bình quân giá bán lẻ 1 kWh |\n|---|---|---|---|---|\n| Điện áp từ 110 kV trở lên | 1649 | 1044 | 2973 | 1888,67 |\n| Điện áp từ 22 kV đến dưới 110 kV | 1669 | 1084 | 3093 | 1948,67 |\n| Điện áp từ 6 kV đến dưới 22 kV | 1729 | 1124 | 3194 | 2015,67 |\n| Điện áp dưới 6 kV | 1809 | 1184 | 3314 | 2102,33 |\n\nVậy bình quân giá bán lẻ điện của 1 kWh của điện áp từ 110 kV trở lên là thấp nhất.",
           "imageUrl": "/Images/fig_cau_0048_stem_0_005e0a.png",
+          "contextId": "ctx_grp_De_0010_q48_q50",
           "subject": "Toán học"
         },
         {
@@ -763,7 +765,7 @@
         },
         {
           "id": "dinh-luong-08-q21",
-          "questionNumber": 37,
+          "questionNumber": 38,
           "text": "Cho biết $F(x) = \\frac{1}{3}x^3 + 2x - \\frac{1}{x}$ là một nguyên hàm của $f(x) = \\frac{(x^2 + a)^2}{x^2}$. Tìm nguyên hàm của $g(x) = x \\cos ax$.",
           "type": "multiple-choice",
           "options": [
@@ -792,7 +794,7 @@
         {
           "id": "dinh-luong-13-q6",
           "questionNumber": 38,
-          "text": "Muốn đo chiều cao của một tòa nhà, người ta lấy hai điểm $A, B$ trên mặt đất cách nhau $10 m$ cùng thẳng hàng với chân $C$ của tòa nhà để đặt hai giác kế. Chân của hai giác kế có cùng chiều cao là $1\\text{ m}$. Gọi $D$ là đỉnh tòa nhà và hai điểm $A_1, B_1$ cùng thẳng hàng với $C_1$ thuộc đường cao $CD$ của tòa nhà. Người ta đo được $\\widehat{DA_1C_1} = 48^\\circ$, $\\widehat{DB_1C_1} = 36^\\circ$. Tính chiều cao $CD$ của tòa nhà.\n\n![hình minh họa thực tế](/Images/fig_cau_0006_stem_0_b83eb9.png)",
+          "text": "Muốn đo chiều cao của một tòa nhà, người ta lấy hai điểm $A, B$ trên mặt đất cách nhau $10 m$ cùng thẳng hàng với chân $C$ của tòa nhà để đặt hai giác kế. Chân của hai giác kế có cùng chiều cao là $1\\text{ m}$. Gọi $D$ là đỉnh tòa nhà và hai điểm $A_1, B_1$ cùng thẳng hàng với $C_1$ thuộc đường cao $CD$ của tòa nhà. Người ta đo được $\\widehat{DA_1C_1} = 48^\\circ$, $\\widehat{DB_1C_1} = 36^\\circ$. Tính chiều cao $CD$ của tòa nhà.",
           "type": "multiple-choice",
           "options": [
             {
@@ -841,7 +843,7 @@
             }
           ],
           "correctAnswerId": "opt-31-a",
-          "explanation": "**Ta có:** $x^2+y+(x^2-x).2020^{x+y}=(2x^2-x+y).2020^{x-x^2}$\n$\\Leftrightarrow (x^2+y).2020^{x^2-x}+(x^2-x).2020^{x+y}=2x^2-x+y$\n$\\Leftrightarrow (x^2+y).\\left(2020^{x^2-x}-1\\right)+(x^2-x).\\left(2020^{x+y}-1\\right)=0$ (1)\nNếu $(x^2+y)(x^2-x)\\neq 0$ thì $(1) \\Leftrightarrow \\frac{2020^{x^2-x}-1}{x^2-x}+\\frac{2020^{x+y}-1}{x^2+y}=0$ (2)\nDễ thấy vế trái của\n- **(2)** luôn dương nên suy ra\n- **(1)** không xảy ra\n\nDo đó $(1) \\Leftrightarrow \\left[\\begin{array}{l}x^2-x=0\\\\x^2+y=0\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x=0\\\\x=1\\\\x^2=-y\\end{array}\\right.$\nVới $y=-1$ thì có ba giá trị $x$ thỏa mãn đề bài.\nYêu cầu bài toán $\\Leftrightarrow -y>0 \\Leftrightarrow y<0$\nDo $y$ nguyên nằm trong khoảng $(-2021;+\\infty)$ nên $y \\in \\{-2020;-2019;...;-1\\}$.\nVậy có $2020$ số nguyên $y$ thỏa mãn yêu cầu bài toán.",
+          "explanation": "**Ta có:** $x^2+y+(x^2-x).2020^{x+y}=(2x^2-x+y).2020^{x-x^2}$\n$\\Leftrightarrow (x^2+y).2020^{x^2-x}+(x^2-x).2020^{x+y}=2x^2-x+y$\n$\\Leftrightarrow (x^2+y).\\left(2020^{x^2-x}-1\\right)+(x^2-x).\\left(2020^{x+y}-1\\right)=0$ (1)\nNếu $(x^2+y)(x^2-x)\\neq 0$ thì $(1) \\Leftrightarrow \\frac{2020^{x^2-x}-1}{x^2-x}+\\frac{2020^{x+y}-1}{x^2+y}=0$ (2)\nDễ thấy vế trái của\n- **(2)** luôn dương nên suy ra\n- **(1)** không xảy ra\n\nDo đó $(1) \\Leftrightarrow \\left[\\begin{array}{l}x^2-x=0\\\\x^2+y=0\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x=0\\\\\\ x=1\\\\x^2=-y\\end{array}\\right.$\nVới $y=-1$ thì có ba giá trị $x$ thỏa mãn đề bài.\nYêu cầu bài toán $\\Leftrightarrow -y>0 \\Leftrightarrow y<0$\nDo $y$ nguyên nằm trong khoảng $(-2021;+\\infty)$ nên $y \\in \\{-2020;-2019;...;-1\\}$.\nVậy có $2020$ số nguyên $y$ thỏa mãn yêu cầu bài toán.",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -869,7 +871,7 @@
             }
           ],
           "correctAnswerId": "opt-29-a",
-          "explanation": "Điều kiện. $m - 2\\cos x \\neq 0; m - 2\\sin x \\neq 0$, khi đó\n$PT \\Leftrightarrow (m\\sin x - 2)(m - 2\\sin x) = (m - 2\\cos x)(m\\cos x - 2)$\n$\\Leftrightarrow m^2\\sin x - 2m\\sin^2 x - 2m + 4\\sin x = m^2\\cos x - 2m\\cos^2 x + 4\\cos x - 2$\n$\\Leftrightarrow (m^2 + 4)(\\sin x - \\cos x) = 2m(\\sin^2 x - \\cos^2 x)$\n$\\Leftrightarrow (m^2 + 4)(\\sin x - \\cos x) = 2m(\\sin x - \\cos x)(\\sin x + \\cos x)$\n$\\Leftrightarrow \\begin{cases} \\sin x = \\cos x \\$\n- **(1)** \\\\ m^2 + 4 = 2m(\\sin x + \\cos x) = 2m\\sqrt{2}\\sin\\left(x + \\frac{\\pi}{4}\\right) \\\n$- **(2)** \\end{cases}$\n\n+) Với $m = 0$ thì\n- **(2)** vô nghiệm nên từ\n- **(1)** chỉ có 2 điểm biểu diễn trên đường tròn\n\n+) Với $m \\neq 0 \\Leftrightarrow$\n$- **(2)** \\Leftrightarrow \\frac{m^2 + 4}{2\\sqrt{2}m} = \\sin\\left(x + \\frac{\\pi}{4}\\right)$\n\nTa có $m^2 + 4 \\ge 2\\sqrt{m^2 \\cdot 4} = 4|m| \\Rightarrow \\begin{cases} \\frac{m^2+4}{2\\sqrt{2}m} \\ge \\sqrt{2} \\\\ \\frac{m^2+4}{2\\sqrt{2}m} \\le -\\sqrt{2} \\end{cases}$\nNên phương trình\n- **(2)** vô nghiệm với mọi $m$\n\nVậy để phương trình có 2 điểm biểu diễn nghiệm trên đường tròn lượng giác thì\n- **(1)** luôn có 2 nghiệm thuộc tập xác định\n\nCó nghiệm của\n- **(1)** là $x = \\frac{\\pi}{4} + k\\pi$\n\n$\\Rightarrow m - 2\\cos\\left(\\frac{\\pi}{4} + k\\pi\\right) \\neq 0 \\Leftrightarrow \\begin{cases} m - \\sqrt{2} \\neq 0 \\\\ m + \\sqrt{2} \\neq 0 \\end{cases} \\Leftrightarrow m \\neq \\pm\\sqrt{2}$",
+          "explanation": "Điều kiện. $m - 2\\cos x \\neq 0; m - 2\\sin x \\neq 0$, khi đó\n$PT \\Leftrightarrow (m\\sin x - 2)(m - 2\\sin x) = (m - 2\\cos x)(m\\cos x - 2)$\n$\\Leftrightarrow m^2\\sin x - 2m\\sin^2 x - 2m + 4\\sin x = m^2\\cos x - 2m\\cos^2 x + 4\\cos x - 2$\n$\\Leftrightarrow (m^2 + 4)(\\sin x - \\cos x) = 2m(\\sin^2 x - \\cos^2 x)$\n$\\Leftrightarrow (m^2 + 4)(\\sin x - \\cos x) = 2m(\\sin x - \\cos x)(\\sin x + \\cos x)$\n$\\Leftrightarrow$\n$$\\begin{cases} \\sin x = \\cos x  (1) \\\\ m^2 + 4 = 2m(\\sin x + \\cos x) = 2m\\sqrt{2}\\sin\\left(x + \\frac{\\pi}{4}\\right) \\\\ (2) \\end{cases}$$\n\n\n+) Với $m = 0$ thì\n- **(2)** vô nghiệm nên từ\n- **(1)** chỉ có 2 điểm biểu diễn trên đường tròn\n\n+) Với $m \\neq 0 \\Leftrightarrow$\n$- **(2)** \\Leftrightarrow \\frac{m^2 + 4}{2\\sqrt{2}m} = \\sin\\left(x + \\frac{\\pi}{4}\\right)$\n\nTa có $m^2 + 4 \\ge 2\\sqrt{m^2 \\cdot 4} = 4|m| \\Rightarrow \\begin{cases} \\frac{m^2+4}{2\\sqrt{2}m} \\ge \\sqrt{2} \\\\ \\frac{m^2+4}{2\\sqrt{2}m} \\le -\\sqrt{2} \\end{cases}$\nNên phương trình\n- **(2)** vô nghiệm với mọi $m$\n\nVậy để phương trình có 2 điểm biểu diễn nghiệm trên đường tròn lượng giác thì\n- **(1)** luôn có 2 nghiệm thuộc tập xác định\n\nCó nghiệm của\n- **(1)** là $x = \\frac{\\pi}{4} + k\\pi$\n\n$\\Rightarrow m - 2\\cos\\left(\\frac{\\pi}{4} + k\\pi\\right) \\neq 0 \\Leftrightarrow \\begin{cases} m - \\sqrt{2} \\neq 0 \\\\ m + \\sqrt{2} \\neq 0 \\end{cases} \\Leftrightarrow m \\neq \\pm\\sqrt{2}$",
           "imageUrl": null,
           "subject": "Toán học"
         },
@@ -897,14 +899,14 @@
             }
           ],
           "correctAnswerId": "opt-28-a",
-          "explanation": "**Ta có:** $\\frac{r}{R} = \\frac{\\frac{S}{p}}{\\frac{abc}{4S}} = \\frac{4S^2}{p.abc} = \\frac{4.p.(p-a).(p-b).(p-c)}{p.abc}$\n= \\frac{4.(p-a).(p-b).(p-c)}{abc} = \\frac{4.\\left(\\frac{a+b+c}{2} - a\\right).\\left(\\frac{a+b+c}{2} - b\\right).\\left(\\frac{a+b+c}{2} - c\\right)}{abc}\n= \\frac{4.\\left(\\frac{1}{2}\\right)^3.(b+c-a).(a+c-b).(a+b-c)}{abc} = \\frac{\\frac{1}{2}.(b+c-a).(a+c-b).(a+b-c)}{abc} (1)\nTheo bất đẳng thức Cauchy\n\n**ta có:**\n$\\begin{cases} \\sqrt{(c+a-b).(a+b-c)} \\le \\frac{c+a-b+a+b-c}{2} = a \\\\ \\sqrt{(a+b-c).(b+c-a)} \\le \\frac{a+b-c+b+c-a}{2} = b \\\\ \\sqrt{(b+c-a).(c+a-b)} \\le \\frac{b+c-a+c+a-b}{2} = c \\end{cases}$\nSuy ra $(b+c-a).(a+b-c).(c+a-b) \\le abc$ thay vào (1), ta suy ra $\\frac{r}{R} \\le \\frac{1}{2}$.\nĐẳng thức xảy ra khi và chỉ khi $b+c-a = c+a-b = a+b-c \\Leftrightarrow a = b = c$.\nTừ đó suy ra $\\Delta ABC$ là tam giác đều.",
+          "explanation": "**Ta có:** $\\frac{r}{R} = \\frac{\\frac{S}{p}}{\\frac{abc}{4S}} = \\frac{4S^2}{p.abc} = \\frac{4.p.(p-a).(p-b).(p-c)}{p.abc}$\n$= \\frac{4.(p-a).(p-b).(p-c)}{abc} = \\frac{4.\\left(\\frac{a+b+c}{2} - a\\right).\\left(\\frac{a+b+c}{2} - b\\right).\\left(\\frac{a+b+c}{2} - c\\right)}{abc}$\n= $\\frac{4.\\left(\\frac{1}{2}\\right)^3.(b+c-a).(a+c-b).(a+b-c)}{abc} = \\frac{\\frac{1}{2}.(b+c-a).(a+c-b).(a+b-c)}{abc}$ (1)\nTheo bất đẳng thức Cauchy\n\n**ta có:**\n$\\begin{cases} \\sqrt{(c+a-b).(a+b-c)} \\le \\frac{c+a-b+a+b-c}{2} = a \\\\ \\sqrt{(a+b-c).(b+c-a)} \\le \\frac{a+b-c+b+c-a}{2} = b \\\\ \\sqrt{(b+c-a).(c+a-b)} \\le \\frac{b+c-a+c+a-b}{2} = c \\end{cases}$\nSuy ra $(b+c-a).(a+b-c).(c+a-b) \\le abc$ thay vào (1), ta suy ra $\\frac{r}{R} \\le \\frac{1}{2}$.\nĐẳng thức xảy ra khi và chỉ khi $b+c-a = c+a-b = a+b-c \\Leftrightarrow a = b = c$.\nTừ đó suy ra $\\Delta ABC$ là tam giác đều.",
           "imageUrl": null,
           "subject": "Toán học"
         },
         {
           "id": "dinh-luong-11-q10",
-          "questionNumber": 42,
-          "text": "Tập đoàn X có 6 công ty con A, B, C, D, E, F. Trong năm 2020, tỷ lệ doanh thu của các công ty này được biểu thị như biểu đồ sau:\\nNếu doanh thu của công ty E tăng 20% vào năm 2021 và doanh thu của các công ty khác không thay đổi thì doanh thu của tập đoàn X tăng bao nhiêu phần trăm?",
+          "questionNumber": 3,
+          "text": "Tập đoàn X có 6 công ty con A, B, C, D, E, F. Trong năm 2020, tỷ lệ doanh thu của các công ty này được biểu thị như biểu đồ sau:\nNếu doanh thu của công ty E tăng 20% vào năm 2021 và doanh thu của các công ty khác không thay đổi thì doanh thu của tập đoàn X tăng bao nhiêu phần trăm?",
           "type": "multiple-choice",
           "options": [
             {
@@ -925,13 +927,13 @@
             }
           ],
           "correctAnswerId": "opt-10-a",
-          "explanation": "Gọi doanh thu của công ty E năm 2020 là $a$ .\\nTổng doanh thu của tập đoàn X năm 2020 là $\\frac{100a}{14} = \\frac{50a}{7}$ .\\nDoanh thu của công ty E năm 2021 tăng 20% .\\nSuy ra doanh thu của công ty E năm 2021 tăng $0,2a$ so với năm 2020.\\nTổng doanh thu của tập đoàn X năm 2021 là $\\frac{50a}{7} + 0,2a = \\frac{257a}{35}$ .\\nSuy ra tổng doanh thu của tập đoàn X tăng $\\frac{\\frac{257a}{35} - \\frac{50a}{7}}{\\frac{50a}{7}} \\cdot 100\\% = 2,8\\%$.",
+          "explanation": "Gọi doanh thu của công ty E năm 2020 là $a$ .\nTổng doanh thu của tập đoàn X năm 2020 là $\\frac{100a}{14} = \\frac{50a}{7}$ .\nDoanh thu của công ty E năm 2021 tăng 20% .\nSuy ra doanh thu của công ty E năm 2021 tăng $0,2a$ so với năm 2020.\nTổng doanh thu của tập đoàn X năm 2021 là $\\frac{50a}{7} + 0,2a = \\frac{257a}{35}$ .\nSuy ra tổng doanh thu của tập đoàn X tăng $\\frac{\\frac{257a}{35} - \\frac{50a}{7}}{\\frac{50a}{7}} \\cdot 100\\% = 2,8\\%$.",
           "imageUrl": null,
           "subject": "Toán học"
         },
         {
           "id": "dinh-luong-17-q49",
-          "questionNumber": 43,
+          "questionNumber": 17,
           "text": "Đường vuông góc chung của hai đường thẳng $AD'$ và $B'C$ là",
           "type": "multiple-choice",
           "options": [
@@ -955,6 +957,7 @@
           "correctAnswerId": "opt-49-a",
           "explanation": "Vì $ABCD \\cdot A'B'C'D'$ là hình hộp chữ nhật nên $\\begin{cases} AB // C'D' \\\\ AB = C'D' \\end{cases}$\n$\\Rightarrow ABC'D'$ là hình bình hành.\nDễ thấy $I, J$ lần lượt là trung điểm của $AD'$ và $B'C$ suy ra $IJ$ là đường trung bình của hình bình hành $ABC'D' \\Rightarrow IJ // AB$, mà $AB \\perp AD'$ nên $IJ \\perp AD'$ (1).\n\n**Ta có:** $AB \\perp \\left(BCC'B'\\right) \\Rightarrow AB \\perp B'C \\Rightarrow IJ \\perp B'C$ (2).\nMặt khác $IJ$ cắt cả hai đường thẳng $AD', B'C$. (3)\nTừ (1), (2),\n- **(3)** suy ra $IJ$ là đường vuông góc chung của hai đường thẳng $AD'$ và $B'C$.",
           "imageUrl": null,
+          "contextId": "ctx_grp_De_0017_q48_q50",
           "subject": "Toán học"
         },
         {
@@ -981,13 +984,13 @@
             }
           ],
           "correctAnswerId": "opt-28-b",
-          "explanation": "Mỗi cách lấy 3 đỉnh từ 30 đỉnh của đa giác là một tổ hợp chập 3 của 30 phần tử.\\nVậy số phần tử của không gian mẫu là $n(\\Omega) = C_{30}^3 = 4060$.\\nGọi $A$ là biến cố: \"3 đỉnh lấy được tạo thành một tam giác tù\".\\nGọi $(C)$ là đường tròn ngoại tiếp đa giác đều $(H)$ có các đỉnh $A_1, A_2, ..., A_{30}$.\\nTam giác tạo thành là tam giác tù khi có 3 đỉnh cùng thuộc nửa đường tròn.\\nTa có đoạn thẳng $A_1A_{16}$ chia đường tròn thành hai nửa. Tam giác tù có đỉnh là $A_1$ thì hai đỉnh còn lại nằm cùng một phía so với $A_1A_{16}$.\\nCó $C_{14}^2$ cách chọn 2 đỉnh còn lại trong một nửa đường tròn (trừ điểm $A_1, A_{16}$).\\nTa có 2 nửa đường tròn nên có $2.C_{14}^2$ cách chọn tam giác tù có đỉnh là $A_1$.\\nLàm tương tự với các đỉnh còn lại $A_2; A_3; ...; A_{30}$ tuy nhiên số tam giác bị tính hai lần.\\nVì vậy, số tam giác tù của đa giác đều là: $\\frac{30.2.C_{14}^2}{2} = 30.C_{14}^2 = 2730$.\\nHay số phần tử của biến cố là $n(A) = 2730$.\\nXác suất cần tìm là $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{2730}{4060} = \\frac{39}{58}$.",
+          "explanation": "Mỗi cách lấy 3 đỉnh từ 30 đỉnh của đa giác là một tổ hợp chập 3 của 30 phần tử.\nVậy số phần tử của không gian mẫu là $n(\\Omega) = C_{30}^3 = 4060$.\nGọi $A$ là biến cố: \"3 đỉnh lấy được tạo thành một tam giác tù\".\nGọi $(C)$ là đường tròn ngoại tiếp đa giác đều $(H)$ có các đỉnh $A_1, A_2, ..., A_{30}$.\nTam giác tạo thành là tam giác tù khi có 3 đỉnh cùng thuộc nửa đường tròn.\nTa có đoạn thẳng $A_1A_{16}$ chia đường tròn thành hai nửa. Tam giác tù có đỉnh là $A_1$ thì hai đỉnh còn lại nằm cùng một phía so với $A_1A_{16}$.\nCó $C_{14}^2$ cách chọn 2 đỉnh còn lại trong một nửa đường tròn (trừ điểm $A_1, A_{16}$).\nTa có 2 nửa đường tròn nên có $2.C_{14}^2$ cách chọn tam giác tù có đỉnh là $A_1$.\nLàm tương tự với các đỉnh còn lại $A_2; A_3; ...; A_{30}$ tuy nhiên số tam giác bị tính hai lần.\nVì vậy, số tam giác tù của đa giác đều là: $\\frac{30.2.C_{14}^2}{2} = 30.C_{14}^2 = 2730$.\nHay số phần tử của biến cố là $n(A) = 2730$.\nXác suất cần tìm là $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{2730}{4060} = \\frac{39}{58}$.",
           "imageUrl": null,
           "subject": "Toán học"
         },
         {
           "id": "dinh-luong-12-q1",
-          "questionNumber": 45,
+          "questionNumber": 26,
           "text": "Biết $\\int_{1}^{8} f(x)\\mathrm{d}x = -2$; $\\int_{1}^{4} f(x)\\mathrm{d}x = 3$; $\\int_{1}^{4} g(x)\\mathrm{d}x = 7$. Mệnh đề nào sau đây sai?",
           "type": "multiple-choice",
           "options": [
@@ -1071,7 +1074,7 @@
         },
         {
           "id": "dinh-luong-09-q20",
-          "questionNumber": 48,
+          "questionNumber": 44,
           "text": "Tập nghiệm của bất phương trình $2\\sqrt{x^3} + \\frac{5-4x}{\\sqrt{x}} \\ge \\sqrt{x + \\frac{10}{x} - 2}$ là",
           "type": "multiple-choice",
           "options": [
@@ -1121,13 +1124,13 @@
             }
           ],
           "correctAnswerId": "opt-15-d",
-          "explanation": "Gọi $I = PN \\cap AC; Q = IM \\cap SC \\Rightarrow Q = SC \\cap (MNP)$.\nÁp dụng định lí Menelaus trong $\\Delta SAC$\n\n**ta có:** $\\dfrac{QS}{QC} \\cdot \\dfrac{IC}{IA} \\cdot \\dfrac{MA}{MS} = 1 \\Rightarrow \\dfrac{QS}{QC} = \\dfrac{IA}{IC}$ (1).\nÁp dụng định lí Menelaus trong $\\Delta ABC$\n\n**ta có:** $\\dfrac{IA}{IC} \\cdot \\dfrac{NC}{NB} \\cdot \\dfrac{PB}{PA} = 1 \\Rightarrow \\dfrac{IA}{IC} = \\dfrac{PA}{PB} = \\dfrac{1}{2}$ (2).\nTừ $(1)$,\n- **(2)** \\Rightarrow \\dfrac{QS}{QC} = \\dfrac{1}{2} \\Rightarrow \\dfrac{SQ}{SC} = \\dfrac{1}{3}$.",
+          "explanation": "Gọi $I = PN \\cap AC; Q = IM \\cap SC \\Rightarrow Q = SC \\cap (MNP)$.\nÁp dụng định lí Menelaus trong $\\Delta SAC$\n\n**ta có:** $\\dfrac{QS}{QC} \\cdot \\dfrac{IC}{IA} \\cdot \\dfrac{MA}{MS} = 1 \\Rightarrow \\dfrac{QS}{QC} = \\dfrac{IA}{IC}$ (1).\nÁp dụng định lí Menelaus trong $\\Delta ABC$\n\n**ta có:** $\\dfrac{IA}{IC} \\cdot \\dfrac{NC}{NB} \\cdot \\dfrac{PB}{PA} = 1 \\Rightarrow \\dfrac{IA}{IC} = \\dfrac{PA}{PB} = \\dfrac{1}{2}$ (2).\nTừ $(1)$,\n- **(2)** \\Rightarrow $\\dfrac{QS}{QC} = \\dfrac{1}{2}$ \\Rightarrow $\\dfrac{SQ}{SC} = \\dfrac{1}{3} .$",
           "imageUrl": null,
           "subject": "Toán học"
         },
         {
           "id": "dinh-luong-08-q4",
-          "questionNumber": 50,
+          "questionNumber": 21,
           "text": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều, $SA \\perp (ABC)$. Gọi $(P)$ là mặt phẳng qua B và vuông góc với $SC$ . Thiết diện của $(P)$ và hình chóp $S.ABC$ là",
           "type": "multiple-choice",
           "options": [
@@ -1151,6 +1154,7 @@
           "correctAnswerId": "opt-4-d",
           "explanation": "Trong $\\Delta SBC$ dựng $BN \\perp SC \\Rightarrow BN = (P) \\cap (SBC)$\nVà $AN = (P) \\cap (SAC) \\Rightarrow$ Thiết diện cần tìm là tam giác ABN",
           "imageUrl": null,
+          "contextId": "ctx_grp_De_0008_q02_q05",
           "subject": "Toán học"
         }
       ],
@@ -1419,7 +1423,7 @@
         },
         {
           "id": "bq-dinh-tinh-15-q26",
-          "questionNumber": 59,
+          "questionNumber": 61,
           "text": "Hình ảnh chị Thắm hiện lên trong ký ức của nhân vật \"tôi\" như thế nào?",
           "type": "multiple-choice",
           "options": [
@@ -1443,12 +1447,12 @@
           "correctAnswerId": "opt-26-d",
           "explanation": "**Phương pháp:**\n- Phân tích ngữ cảnh, đặc điểm ngữ nghĩa và cấu trúc ngữ pháp tiếng Việt.\n\n**Lời giải chi tiết:**\nChị Thắm nghèo (\"nhà chị nghèo lắm\"), bí ẩn (\"tấm khăn vuông đen trùm kín mặt\") và giàu lòng nhân hậu (cứu nhiều người). Các phương án còn lại đều sai, vì không phù hợp với miêu tả trong ngữ liệu.\n\n**Kết luận:**\nChọn đáp án D.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g1",
+          "contextId": "ctx_hsa-full-en-9040_s2_g3",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-15-q27",
-          "questionNumber": 60,
+          "questionNumber": 62,
           "text": "Câu chuyện về \"con trâu đen\" thể hiện điều gì trong tuổi thơ nhân vật \"tôi\"?",
           "type": "multiple-choice",
           "options": [
@@ -1472,12 +1476,12 @@
           "correctAnswerId": "opt-27-c",
           "explanation": "**Phương pháp:**\n- Phân tích ngữ cảnh, đặc điểm ngữ nghĩa và cấu trúc ngữ pháp tiếng Việt.\n\n**Lời giải chi tiết:**\nNhân vật tin rằng chỉ người tốt mới được trâu đen ban điều kỳ diệu, thể hiện niềm tin vào cái thiện và phép màu của đời sống.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g1",
+          "contextId": "ctx_hsa-full-en-9040_s2_g3",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-15-q28",
-          "questionNumber": 61,
+          "questionNumber": 63,
           "text": "Biện pháp tu từ nổi bật trong câu: \"Cây gạo vẫn đứng cô đơn chỗn cũ, màu hoa rực đỏ xao xuyến bốn chốn.\" là gì?",
           "type": "multiple-choice",
           "options": [
@@ -1501,12 +1505,12 @@
           "correctAnswerId": "opt-28-b",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Cây gạo và hoa được gán tình cảm, tâm trạng con người:** ** ** ** \"cô đơn\", \"xao xuyến bốn chốn\". Đây là nhân hóa, làm thiên nhiên đồng điệu với cảm xúc nhân vật, tăng sức biểu cảm.\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g1",
+          "contextId": "ctx_hsa-full-en-9040_s2_g3",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-15-q29",
-          "questionNumber": 62,
+          "questionNumber": 64,
           "text": "Cái chết của chị Thắm khiến nhân vật \"tôi\" cảm thấy như thế nào?",
           "type": "multiple-choice",
           "options": [
@@ -1530,12 +1534,12 @@
           "correctAnswerId": "opt-29-a",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Dựa vào ngữ liệu:** ** ** ** \"Tôi oà lên khóc nức nở. Tôi muốn gào lên chua xót. Tôi bỗng nhiên thấy cuộc sống hiện giữa của tôi vô nghĩa xiết bao.\" qua đó có thể thấy nhân vật \"tôi\" rất đau đớn, xót xa và cảm thấy cuộc sống vật chất hiện tại bỗng vô nghĩa vì mất đi một \"điểm tựa\" tinh thần.\n-\n- **Phương án B:** ** ** ** ** chưa chính xác. Nhân vật không thể đau đớn khi biết tin chị Thắm mất nhưng không phải vì thế mà muốn xóa bỏ ký ức tuổi thơ.\n-\n- **Phương án C:** ** ** ** ** chưa chính xác. Nhân vật không thể hiện sự phẫn nộ hay trách móc ai. Cảm xúc chủ yếu là đau xót, tiếc thương, day dứt.\n-\n- **Phương án D:** ** ** ** ** chưa chính xác. Nhân vật không tuyên bố mất niềm tin vào con người nói chung, mà là cảm thấy cuộc sống của chính mình trở nên vô nghĩa.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g1",
+          "contextId": "ctx_hsa-full-en-9040_s2_g3",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-15-q30",
-          "questionNumber": 63,
+          "questionNumber": 65,
           "text": "Yếu tố nghệ thuật nổi bật trong đoạn trích là gì?",
           "type": "multiple-choice",
           "options": [
@@ -1559,7 +1563,7 @@
           "correctAnswerId": "opt-30-a",
           "explanation": "**Phương pháp:**\n- Phân tích ngữ cảnh, đặc điểm ngữ nghĩa và cấu trúc ngữ pháp tiếng Việt.\n\n**Lời giải chi tiết:**\n- Đoạn văn vừa tả thực (bến Cốc, cây gạo, đò), vừa có yếu tố kỳ ảo (trâu đen) và biểu tượng (niềm tin, điều thiện), tạo chiều sâu biểu cảm.\n- **Phương án B sai:** ** ** ** Đây là một truyện ngắn nên không có yếu tố nghị luận trực tiếp về giá trị con người, đoạn văn chủ yếu kể chuyện và gợi cảm xúc.\n- **Phương án C sai:** ** ** ** Đối thoại có, nhưng không phải biện pháp chủ yếu và không mang tính triết lý tổng quát.\n- **Phương án D sai:** ** ** ** Đoạn trích hoàn toàn không có yếu tố trào phúng, châm biếm.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g1",
+          "contextId": "ctx_hsa-full-en-9040_s2_g3",
           "subject": "van-hoc"
         },
         {
@@ -1709,7 +1713,7 @@
         },
         {
           "id": "bq-dinh-tinh-57-q26",
-          "questionNumber": 69,
+          "questionNumber": 76,
           "text": "Theo đoạn trích, tác giả đã khẳng định giá trị thật sự của một đôi giày Nike là gì?",
           "type": "multiple-choice",
           "options": [
@@ -1733,12 +1737,12 @@
           "correctAnswerId": "opt-26-a",
           "explanation": "**Phương pháp:**\n- Phân tích ngữ cảnh, đặc điểm ngữ nghĩa và cấu trúc ngữ pháp tiếng Việt.\n\n**Lời giải chi tiết:**\nĐọc và xác định thông tin trong đoạn trích, lưu ý đến nội dung hỏi “giá trị thật sự” tức là giá trị lí, chi phí tạo nên một đôi giày: đôi giày Nike khi xuất khẩu chỉ có giá 22 USD, còn 100 USD là giá bán ra ở các siêu thị, cửa hàng ở Mỹ. 22 USD cho một đôi giày chính là chi phí nhân công, vật liệu sản xuất mà chưa cộng gộp các khoản thuế, phí hay chi phí thương hiệu, quảng bá...\nDựa vào thông tin được cung cấp về phần của Việt Nam trong ngành giày da, hãy chọn\n- **Phương án A:** ** ** **\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g3",
+          "contextId": "ctx_hsa-full-en-9040_s2_g6",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-57-q27",
-          "questionNumber": 70,
+          "questionNumber": 77,
           "text": "Trong đoạn trích, tác giả đã chỉ ra nguyên nhân của việc tính sai giá trị xuất khẩu là gì?",
           "type": "multiple-choice",
           "options": [
@@ -1762,12 +1766,12 @@
           "correctAnswerId": "opt-27-a",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Đọc và xác định thông tin trong đoạn trích:** ** ** Trong 22 USD giá khi xuất khẩu, phần chi cho lương công nhân, điện, nước, văn phòng, bao bì, tức phần của Việt Nam tôi tính gần 10 USD (tức gần 10%). Thế nên gần 10 USD trên 22 USD phải là hơn 43%, không thể là 5% được (chẳng ai tính 10 USD trên 100 USD, bởi vì tính tổng giá trị xuất khẩu chúng ta chỉ tính có 22 USD mà thôi). Từ đó có thể thấy, tác giả đưa ra yêu cầu của việc tính tỉ trong giá trị xuất khẩu dựa trên giá trị thực của mặt hàng chứ không phải giá bán của sản phẩm trên thị trường.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g3",
+          "contextId": "ctx_hsa-full-en-9040_s2_g6",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-57-q28",
-          "questionNumber": 71,
+          "questionNumber": 78,
           "text": "Theo đoạn trích, chi phí lớn nhất để đưa một đôi giày Nike tới tay khách hàng là gì?",
           "type": "multiple-choice",
           "options": [
@@ -1791,12 +1795,12 @@
           "correctAnswerId": "opt-28-b",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Đọc và xác định thông tin trong đoạn trích:** ** ** Vậy 78 USD còn lại ai hưởng, xin thưa rằng hãng Nike hưởng, trong đó có 5 USD là phí vận chuyển, bảo hiểm và thuế hải quan, 8 USD là tiền marketing, 1 USD là tiền thuế thu nhập, 50 USD là chi phí bán hàng. Từ đó có thể thấy, chi phí bán hàng (cần được hiểu là bao gồm cả quảng cáo, địa điểm trưng bày... gọi chung là tiếp thị) chiếm tới 50% giá trị của sản phẩm được bán tới cho khách hàng.\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g3",
+          "contextId": "ctx_hsa-full-en-9040_s2_g6",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-57-q29",
-          "questionNumber": 72,
+          "questionNumber": 79,
           "text": "Việc tác giả nhắc tới ngành dệt may trong đoạn trích có ý nghĩa gì?",
           "type": "multiple-choice",
           "options": [
@@ -1820,12 +1824,12 @@
           "correctAnswerId": "opt-29-a",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Đọc lại thông tin trong đoạn trích:** ** ** hơn 43% giá trị của đôi giày Nike khi xuất khẩu liên quan đến đóng góp của ngành dệt may vào GDP của Việt Nam, thế nên phải nói chính xác. Và Thế nên gần 10 USD trên 22 USD phải là hơn 43%, không thể là 5% được (chẳng ai tính 10 USD trên 100 USD, bởi khi tính tổng giá trị xuất khẩu chúng ta chỉ tính có 22 USD mà thôi). Từ đó có thể thấy, đóng góp của ngành đối với nền kinh tế là rất đúng, việc tính toán một cách chính xác giúp chúng ta nhìn nhận đúng vai trò của ngành dệt may. Đoạn trích không nói tới hoạt động đào tạo, chỉ tiêu hay gọi vốn nên loại B, C, D.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g3",
+          "contextId": "ctx_hsa-full-en-9040_s2_g6",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-57-q30",
-          "questionNumber": 73,
+          "questionNumber": 80,
           "text": "Theo đoạn trích, tại sao Nike không trực tiếp sản xuất nhưng lại được hưởng lợi lớn?",
           "type": "multiple-choice",
           "options": [
@@ -1849,7 +1853,7 @@
           "correctAnswerId": "opt-30-c",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Xác định thông tin trong đoạn trích:** ** ** Tại sao Nike được hưởng nhiều thế, bởi họ làm sản phẩm, họ xây dựng được một thương hiệu và quy trình sản xuất đồ thể thao đứng đầu thế giới. Từ đó có thể thấy, tác giả khẳng định đây là một thương hiệu phát triển bền vững, cam kết được nhiều giá trị với khách hàng và đứng vững trên thị trường.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g3",
+          "contextId": "ctx_hsa-full-en-9040_s2_g6",
           "subject": "van-hoc"
         },
         {
@@ -1999,7 +2003,7 @@
         },
         {
           "id": "bq-dinh-tinh-03-q16",
-          "questionNumber": 79,
+          "questionNumber": 91,
           "text": "Xét trong văn bản, từ nào sau đây được sử dụng với nghĩa chuyển?",
           "type": "multiple-choice",
           "options": [
@@ -2023,12 +2027,12 @@
           "correctAnswerId": "opt-16-d",
           "explanation": "**Phương pháp:**\n- Phân tích ngữ cảnh, đặc điểm ngữ nghĩa và cấu trúc ngữ pháp tiếng Việt.\n\n**Lời giải chi tiết:**\nNghĩa chuyển là nghĩa được hình thành dựa trên cơ sở của nghĩa gốc (những nghĩa ban đầu của từ). Xét trong văn bản, chỉ có từ: \"nhem nhuốc\" được dùng với nghĩa chuyển nên cần chọn\n- **Phương án D:** ** ** ** **\n- **Từ \"nhem nhuốc\" có nghĩa gốc:** ** ** ** (người, quần áo) bị dấy bẩn nhiều chỗ, vị trí khác nhau.\n\nCòn trong đoạn trích trên, từ \"nhem nhuốc\" được dùng để chỉ con người (quản ngục) sẽ đánh mất sự lương thiện, con người trở nên thấp hèn, xấu xa do ở lâu trong nơi tù ngục.\n\n**Kết luận:**\nChọn đáp án D.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g5",
+          "contextId": "ctx_hsa-full-en-5655_s2_g9",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-03-q17",
-          "questionNumber": 80,
+          "questionNumber": 92,
           "text": "Dòng nào sau đây giải thích đúng nghĩa của từ **\"thiên lương\"** (gạch chân, in đậm) trong đoạn trích trên?",
           "type": "multiple-choice",
           "options": [
@@ -2052,12 +2056,12 @@
           "correctAnswerId": "opt-17-c",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Căn cứ vào việc giải nghĩa từ:** ** ** ** \"Thiên lương\": Phần tốt đẹp sẵn có trong một con người mà trời ban cho (thiên là trời).\nCăn cứ vào nội dung đoạn trích và sử dụng phương pháp loại trừ.\n- **Lời thoại của Huấn Cao với viên quản ngục:** ** ** ** khuyên quản ngục chuyển công việc để giữ được sự tốt đẹp vốn có trong tính cách, nhân cách của mình nên loại phương án B, D do không tương ứng với nội dung. Phương án A mâu thuẫn nội dung với đoạn trích: nếu nhân cách tự hình thành trong quá trình sống thì không cần lo về môi trường xung quanh.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g5",
+          "contextId": "ctx_hsa-full-en-5655_s2_g9",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-03-q18",
-          "questionNumber": 81,
+          "questionNumber": 93,
           "text": "Trong đoạn văn trên, tác giả đã miêu tả nhân vật Huấn Cao gắn liền với",
           "type": "multiple-choice",
           "options": [
@@ -2081,12 +2085,12 @@
           "correctAnswerId": "opt-18-c",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **Căn cứ vào lời khuyên của Huấn Cao dành cho viên quản ngục:** ** ** ** \"Tôi bảo thực đấy: thầy Quản nên tìm về nhà quê mà ở đã, thấy hãy thoát khỏi cái nghệ đã đi, rồi hãy nghĩ đến chuyện chơi chữ...\" thể hiện, đây là con người có cách ứng xử rõ ràng, không chấp nhận sự lẫn lộn giữa cái xấu xa và tốt đẹp, mong muốn người trò chuyện giữ gìn được sự lương thiện vốn cónên C là đáp án chính xác nhất.\nCác ý A, B, D đều đúng trong toàn tác phẩm nhưng xét ở nội dung đoạn trích thì thiếu căn cứ.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g5",
+          "contextId": "ctx_hsa-full-en-5655_s2_g9",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-03-q19",
-          "questionNumber": 82,
+          "questionNumber": 94,
           "text": "Bối cảnh giao tiếp hẹp xuất hiện trong văn bản là",
           "type": "multiple-choice",
           "options": [
@@ -2110,12 +2114,12 @@
           "correctAnswerId": "opt-19-c",
           "explanation": "**Phương pháp:**\n- Phân tích ngữ cảnh, đặc điểm ngữ nghĩa và cấu trúc ngữ pháp tiếng Việt.\n\n**Lời giải chi tiết:**\nHS cần hiểu bối cảnh giao tiếp hẹp là hoàn cảnh được nói đến/mô tả trực tiếp trong tác phẩm, từ đó căn cứ vào thông tin văn bản để xác định\n\n**đáp án:**\n- **Căn cứ vào hành động của nhân vật:** ** ** ** \"đậm tô nét chữ trên tấm lụa trắng căng phẳng trên mảnh ván\", \"thay bút con\", \"để xong lạc khoản\"... để loại phương án B do các hành động diễn ra từ tốn, cẩn trọng, không phù hợp với người bị hành hình.\n- Trong đoạn trích, nhân vật viên quản ngục được người tù \"đỡ dậy\", khuyên bảo, thấy lại thì \"khúm núm\" chứng tỏ đây không phải ngày đầu tiên gặp gỡ của các nhân vật nên lựa\n- **Phương án D:** ** ** ** **\n- Xét logic thực tế, ban ngày nhiều người qua thì không thể xuất hiện tình huống trên. Căn cứ vào cách gọi tên, xác định không gian không phù hợp với bối cảnh. -> Loại\n- **Phương án A:** ** ** ** **\n\nVậy,\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g5",
+          "contextId": "ctx_hsa-full-en-5655_s2_g9",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-03-q20",
-          "questionNumber": 83,
+          "questionNumber": 95,
           "text": "Dòng nào sau đây nói KHÔNG đúng về đặc sắc nghệ thuật trong đoạn văn trên?",
           "type": "multiple-choice",
           "options": [
@@ -2139,12 +2143,12 @@
           "correctAnswerId": "opt-20-a",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **HS đọc kĩ đoạn trích, chú ý về nội dung đề bài:** ** ** ** KHÔNG đúng về đặc sắc nghệ thuật.\nĐoạn trích xuất hiện:\n- **Nghệ thuật tương phản:** ** ** ** Không gian chứa đầy bóng tối, nhà bán chốn ngục - tấm lụa trắng tinh; việc sáng tạo nghệ thuật...\n- **Bút pháp lãng mạn:** ** ** ** Xây dựng cảnh cho chữ, ca ngợi vẻ đẹp, nhân cách của con người...\n- **Nghệ thuật miêu tả:** ** ** ** Tái hiện không gian tù ngục, cảnh cho chữ kỳ lạ và hành động của nhân vật.\n\nVậy loại phương án B, C, D và chọn\n- **Phương án A:** ** ** ** **\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g5",
+          "contextId": "ctx_hsa-full-en-5655_s2_g9",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-45-q36",
-          "questionNumber": 84,
+          "questionNumber": 96,
           "text": "Thực trạng của đất nước Nam Phi được đề cập trong văn bản là gì?",
           "type": "multiple-choice",
           "options": [
@@ -2168,12 +2172,12 @@
           "correctAnswerId": "opt-36-a",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **• Dịch nghĩa câu văn / Đoạn trích văn học:** ** ** ** Văn bản nêu rõ: Nam Phi là quốc gia giàu nhưng tồn tại sự đối lập rất lớn. Người da trắng có mức sống cao, trong khi người châu Phi nghèo đói, suy dinh dưỡng và bệnh tật. Vì vậy trạng được nhấn mạnh là sự trái ngược giàu - nghèo giữa hai nhóm người.\n\n• Cấu trúc ngữ pháp /\n\n**Kiến thức áp dụng:** Đọc hiểu văn bản.\n\n• Phân tích chi tiết từng phương án:\n-\n- **Phương án A:** ** ** ** ** Đúng, vì văn bản nêu Nam Phi là \"vùng đất của những trái ngược quá rõ... mức sống cao nhất... trong khi người Châu Phi chim trong nghèo đói và khốn khổ... luật do người da trắng tạo ra để duy trì tình trạng này\".\n-\n- **Phương án B:** ** ** ** ** Chưa đủ ý (bỏ qua sự giàu có và phân biệt đối xử).\n-\n- **Phương án C:** ** ** ** ** Sai hoàn toàn so với văn bản.\n-\n- **Phương án D:** ** ** ** ** Sai vì người da trắng có mức sống cao.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g6",
+          "contextId": "ctx_hsa-full-en-8691_s2_g10",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-45-q37",
-          "questionNumber": 85,
+          "questionNumber": 97,
           "text": "Theo tác giả, người châu Phi mong muốn điều gì?",
           "type": "multiple-choice",
           "options": [
@@ -2197,12 +2201,12 @@
           "correctAnswerId": "opt-37-d",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **• Dịch nghĩa câu văn / Đoạn trích văn học:** ** ** ** Trong văn bản có câu: \"Người châu Phi muốn có một phần công bằng trong toàn bộ đất nước Nam Phi trọn vẹn; họ muốn an ninh và đóng góp vào xã hội.\" [...]\n\"Trên tất cả, chúng tôi muốn có các quyền chính trị bình đẳng, bởi vì nếu không có, chúng tôi sẽ mãi bất lực.\"\n\n• Cấu trúc ngữ pháp /\n\n**Kiến thức áp dụng:** Kỹ năng đọc hiểu, tìm ý chính.\n\n• Phân tích chi tiết từng phương án:\n-\n- **Phương án A:** ** ** ** ** Sai, không phải muốn làm việc giống người da trắng mà là đòi quyền bình đẳng cơ bản.\n-\n- **Phương án B:** ** ** ** ** Sai ở chi tiết \"nhiều giờ nghỉ ngơi\".\n-\n- **Phương án C:** ** ** ** ** Chưa đủ ý (thiếu quyền chính trị bình đẳng và an ninh).\n-\n- **Phương án D:** ** ** ** ** Đúng, tổng hợp đúng các mong muốn được nêu trong văn bản (công bằng, an ninh, đóng góp xã hội, quyền chính trị bình đẳng).\n\n**Kết luận:**\nChọn đáp án D.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g6",
+          "contextId": "ctx_hsa-full-en-8691_s2_g10",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-45-q38",
-          "questionNumber": 86,
+          "questionNumber": 98,
           "text": "Văn bản được viết nhằm mục đích nào sau đây?",
           "type": "multiple-choice",
           "options": [
@@ -2226,12 +2230,12 @@
           "correctAnswerId": "opt-38-b",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **• Dịch nghĩa câu văn / Đoạn trích văn học:** ** ** ** Toàn bộ văn bản là lời phát biểu của Nelson Mandela nhằm tố cáo chế độ phân biệt chủng tộc ở Nam Phi và khẳng định cuộc đấu tranh của người châu Phi vì quyền sống, tự do và dân chủ.\n\n• Cấu trúc ngữ pháp /\n\n**Kiến thức áp dụng:** Xác định mục đích văn bản.\n\n• Phân tích chi tiết từng phương án:\n-\n- **Phương án A:** ** ** ** ** Sai hoàn toàn (ngược lại với nội dung bài phát biểu).\n-\n- **Phương án B:** ** ** ** ** Đúng, văn bản chỉ trích luật pháp phân biệt chủng tộc và khẳng định cuộc đấu tranh chính nghĩa của người da đen.\n-\n- **Phương án C:** ** ** ** ** Sai, kinh tế chỉ là bối cảnh làm nổi bật sự bất bình đẳng.\n-\n- **Phương án D:** ** ** ** ** Sai, không phải kêu gọi viện trợ mà là đòi quyền lợi chính trị và sự công bằng.\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g6",
+          "contextId": "ctx_hsa-full-en-8691_s2_g10",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-45-q39",
-          "questionNumber": 87,
+          "questionNumber": 99,
           "text": "Từ “đó” trong câu văn số (2) dùng để thay thế cho điều gì?\n“(1) Cuộc đấu tranh của họ là một cuộc đấu tranh dân tộc thực sự. (2) <u>Đó</u> là một cuộc đấu tranh của người dân châu Phi, được truyền cảm hứng từ nỗi đau của chính họ và kinh nghiệm của chính họ.”",
           "type": "multiple-choice",
           "options": [
@@ -2255,12 +2259,12 @@
           "correctAnswerId": "opt-39-a",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **• Dịch nghĩa câu văn / Đoạn trích văn học:** ** ** ** Câu (1): “Cuộc đấu tranh của họ là một cuộc đấu tranh dân tộc thực sự.”\n- **Câu (2):** ** ** ** “(2) <u>Đó</u> là một cuộc đấu tranh của người dân châu Phi...”\n\nTừ “đó” là đại từ dùng để thay thế cho nội dung đã được nhắc ở câu trước, cụ thể là “cuộc đấu tranh của họ”.\n\n• Cấu trúc ngữ pháp /\n\n**Kiến thức áp dụng:** Đại từ thay thế trong văn bản.\n\n• Phân tích chi tiết từng phương án:\n-\n- **Phương án A:** ** ** ** ** Đúng, “Đó” thay thế cho cụm từ “Cuộc đấu tranh của họ” ở câu (1).\n- **Phương án B, C, D:** ** ** ** Sai vì không phản ánh đầy đủ ngữ nghĩa liên kết câu.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g6",
+          "contextId": "ctx_hsa-full-en-8691_s2_g10",
           "subject": "van-hoc"
         },
         {
           "id": "bq-dinh-tinh-45-q40",
-          "questionNumber": 88,
+          "questionNumber": 100,
           "text": "Xác định những cách thoát nghèo của người châu Phi được nêu ra trong văn bản.",
           "type": "multiple-choice",
           "options": [
@@ -2284,7 +2288,7 @@
           "correctAnswerId": "opt-40-c",
           "explanation": "**Phương pháp:**\n- Vận dụng kiến thức văn học, biện pháp tu từ và kỹ năng đọc hiểu văn bản.\n\n**Lời giải chi tiết:**\n- **• Dịch nghĩa câu văn / Đoạn trích văn học:** ** ** ** Văn bản nêu rõ hai con đường thoát nghèo:\n1. Bằng giáo dục chính quy.\n2. Người lao động có kỹ năng tốt hơn để được trả lương cao hơn.\n\n• Cấu trúc ngữ pháp /\n\n**Kiến thức áp dụng:** Đọc hiểu thông tin chi tiết.\n\n• Phân tích chi tiết từng phương án:\n-\n- **Phương án A:** ** ** ** ** Đúng (được nêu trong bài: \"Thứ nhất là bằng giáo dục chính quy\").\n-\n- **Phương án B:** ** ** ** ** Đúng (được nêu trong bài: \"thứ hai là do người lao động có được kỹ năng tốt hơn trong công việc của mình, từ đó hưởng mức lương cao hơn\").\n-\n- **Phương án C:** ** ** ** ** Đúng vì cả A và B đều được đề cập.\n-\n- **Phương án D:** ** ** ** ** Sai.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
-          "contextId": "ctx_hsa-full-01_s2_g6",
+          "contextId": "ctx_hsa-full-en-8691_s2_g10",
           "subject": "van-hoc"
         },
         {
@@ -2877,9 +2881,8 @@
         },
         {
           "id": "khoa-hoc-02-q7",
-          "questionNumber": 110,
+          "questionNumber": 7,
           "text": "Đặc điểm nào sau đây là đúng với hoạt động của hệ tuần hoàn hở?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-7-a",
@@ -2898,6 +2901,7 @@
               "text": "Máu di chuyển tốc độ nhanh với áp lực mạnh."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-7-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐối với hệ tuần hoàn hở, máu chảy trong hệ mạch với tốc độ chậm và áp lực yếu.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
@@ -2905,9 +2909,8 @@
         },
         {
           "id": "khoa-hoc-01-q46",
-          "questionNumber": 111,
+          "questionNumber": 46,
           "text": "Có ba tế bào sinh tinh của một cơ thể có kiểu gene $Aa\\frac{DE}{de}$ thực hiện quá trình giảm phân bình thường, trong đó chỉ có một tế bào có xảy ra hiện tượng hoán vị gene. Theo lý thuyết, tỉ lệ các loại giao tử nào sau đây có thể xuất hiện?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-46-a",
@@ -2926,6 +2929,7 @@
               "text": "$5: 5: 1: 1$"
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-46-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n- Cơ thể có kiểu gene $Aa\\frac{DE}{de}$ giảm phân không có hoán vị gene cho 4 loại giao tử liên kết ADE, aDE, Ade, ade.\n- 3 tế bào sinh tinh của cơ thể này có 1 tế bào xảy ra hiện tượng hoán vị gene có các trường hợp sau có thể xảy ra:\n- 1 tế bào của cơ thể có kiểu gene $Aa\\frac{DE}{de}$ giảm phân có hoán vị gene cho 4 loại giao tử với 2 trường hợp sau:\n\nTH1: ADE, ADe, ade, adE với tỉ lệ là 1: 1: 1: 1.\nTH2: Ade, AdE, aDE, aDe với tỉ lệ là 1: 1: 1: 1.\n+ 2 tế bào còn lại không xảy ra hoán vị gene cùng tạo ra 2 loại giao tử liên kết giống nhau với tỉ lệ 4: 4 và giống với 2 loại giao tử liên kết mà tế bào xảy ra hoán vị trên tạo ra.\n-> Tỉ lệ giao tử tạo ra có thể là: 5: 5: 1: 1.\n\n**Kết luận:**\nĐáp số cần điền là 5: 5: 1: 1..",
           "imageUrl": null,
@@ -2933,9 +2937,8 @@
         },
         {
           "id": "khoa-hoc-01-q48",
-          "questionNumber": 112,
-          "text": "Mô tả nào sau đây về hệ tuần hoàn ở người là chính xác?\n\n![sơ đồ giải phẫu tuần hoàn người](/Images/fig_cau_0048_passage_0_6cae22.png)",
-          "type": "multiple-choice",
+          "questionNumber": 48,
+          "text": "Mô tả nào sau đây về hệ tuần hoàn ở người là chính xác?",
           "options": [
             {
               "id": "opt-48-a",
@@ -2954,6 +2957,7 @@
               "text": "Trong cấu trúc số (6) có van khiến máu chỉ đi theo 1 chiều."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-48-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nA Đúng vì vị trí số (5) là nơi tim co bóp mạnh nhất để đẩy máu đi nuôi cơ thể\nB Sai vì vận tốc máu thấp nhất ở các mao mạch (7)(8).\nC Sai vì ở vị trí số\n- **(3)** máu giàu Oxy sẽ chảy về tim.\n\nD Sai vì không có van ở vị trí số (6).\n\n**Kết luận:**\nĐáp số cần điền là Cơ tim ở vị trí số (5) dày nhất và khỏe nhất..",
           "imageUrl": "/Images/fig_cau_0048_passage_0_6cae22.png",
@@ -2961,9 +2965,8 @@
         },
         {
           "id": "khoa-hoc-02-q19",
-          "questionNumber": 113,
+          "questionNumber": 19,
           "text": "Từ thành công của công cuộc cải cách mở cửa của Trung Quốc, Đảng Cộng sản Việt Nam có thể vận dụng bài học kinh nghiệm nào vào quá trình đổi mới phát triển đất nước ngày nay?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-19-a",
@@ -2982,6 +2985,7 @@
               "text": "Tích cực trong việc đổi mới tư tưởng."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-19-c",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCuộc cải cách mở cửa của Trung Quốc từ năm 1978 chủ trương: lấy phát triển kinh tế làm trung tâm, tiến hành cải cách, mở cửa, chuyển nền kinh tế kế hoạch hóa tập trung sang nền kinh tế thị trường xã hội chủ nghĩa linh hoạt hơn.\nTrung Quốc đã đạt được nhiều thành tựu nổi bật, là quốc gia trong thập kỉ 80 có tốc độ phát triển kinh tế cao nhất thế giới.\nViệt Nam có thể học tập được bài học lấy phát triển kinh tế làm trung tâm vì kinh tế là nội dung căn bản trong quan hệ quốc tế, là yếu tố quan trọng để xây dựng thực lực quốc gia. Như vậy, đáp án đúng là lấy đổi mới kinh tế làm trọng tâm.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
@@ -2989,9 +2993,8 @@
         },
         {
           "id": "khoa-hoc-02-q45",
-          "questionNumber": 114,
+          "questionNumber": 45,
           "text": "Sự khác nhau về mưa giữa vùng núi Tây Bắc và vùng núi Đông Bắc chủ yếu do tác động kết hợp của",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-45-a",
@@ -3010,6 +3013,7 @@
               "text": "gió theo hướng tây nam, gió theo hướng đông bắc và địa hình vùng núi."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-45-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nVùng Đông Bắc chịu ảnh hưởng mạnh từ gió mùa Đông Bắc và có các dãy núi hướng vòng cung, chắn gió và gây mưa nhiều. Trong khi đó, vùng Tây Bắc chịu ảnh hưởng của gió mùa Tây Nam khi vượt qua dãy Hoàng Liên Sơn, tạo hiệu ứng phơn khô nóng, ít mưa hơn so với Đông Bắc.\n\n**Kết luận:**\nĐáp số cần điền là gió theo hướng tây nam, gió theo hướng đông bắc và địa hình vùng núi..",
           "imageUrl": null,
@@ -3017,9 +3021,8 @@
         },
         {
           "id": "khoa-hoc-01-q19",
-          "questionNumber": 115,
+          "questionNumber": 19,
           "text": "Phân tử $Na_2O$ được hình thành do",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-19-a",
@@ -3038,6 +3041,7 @@
               "text": "sự kết hợp giữa 1 ion $Na^{2+}$ và ion $O^{2-}$."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-19-c",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nPhân tử $Na_2O$ được hình thành do sự kết hợp giữa 2 ion $Na^+$ và ion $O^{2-}$.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
@@ -3045,9 +3049,8 @@
         },
         {
           "id": "khoa-hoc-01-q44",
-          "questionNumber": 116,
+          "questionNumber": 44,
           "text": "Thể đa bội thường gặp ở thực vật. Đặc điểm không đúng đối với thực vật đa bội là",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-44-a",
@@ -3066,6 +3069,7 @@
               "text": "sinh tổng hợp các chất hữu cơ diễn ra mạnh mẽ."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-44-c",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nThể đa bội lẻ vẫn có khả năng sinh sản sinh dưỡng, thể đa bội chẵn vẫn có khả năng sinh sản hữu tính và sinh dưỡng.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
@@ -3073,9 +3077,8 @@
         },
         {
           "id": "khoa-hoc-01-q23",
-          "questionNumber": 117,
+          "questionNumber": 23,
           "text": "Trong số các dung dịch cho dưới đây: Na2SO3, K2SO4, NH4NO3, (CH3COO)2Ca, NaHSO4, Na2S, Na3PO4, K2CO3. Có bao nhiêu dung dịch làm quỳ tím chuyển sang màu xanh?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-23-a",
@@ -3094,6 +3097,7 @@
               "text": "6."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-23-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nDung dịch làm quỳ tím chuyển sang màu xanh là dung dịch có môi trường base: Na2SO3, (CH3COO)2Ca, Na2S, Na3PO4, K2CO3.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
@@ -3101,9 +3105,8 @@
         },
         {
           "id": "khoa-hoc-01-q38",
-          "questionNumber": 118,
+          "questionNumber": 38,
           "text": "Bệnh nào sau đây không phải bệnh về đường tiêu hóa?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-38-a",
@@ -3122,6 +3125,7 @@
               "text": "Bệnh động kinh."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-38-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐộng kinh là bệnh về hệ thần kinh, không phải hệ tiêu hóa.\n\n**Kết luận:**\nChọn đáp án D.",
           "imageUrl": null,
@@ -3129,9 +3133,8 @@
         },
         {
           "id": "khoa-hoc-02-q6",
-          "questionNumber": 119,
+          "questionNumber": 6,
           "text": "Cây không ưa mặn mất khả năng hấp thu nước trên đất có độ mặn cao chủ yếu là do",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-6-a",
@@ -3150,6 +3153,7 @@
               "text": "hàm lượng nước trong đất quá thấp."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-6-b",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐất mặn có nồng độ muối cao so với cây bình thường thì dung dịch đất là dung dịch ưu trương. Trên đất có độ mặn cao thì hàm lượng chất khoáng, muối cao, hàm lượng nước thấp, do đó thế năng nước của đất là thấp, chính vì vậy cây khó hấp thu được nước mà ngược lại do thế năng nước ở cây cao hơn ở đất nên nước từ cây sẽ di chuyển ra ngoài, do đó cây bị thiếu nước, mất khả năng sinh trưởng.\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": null,
@@ -3157,9 +3161,8 @@
         },
         {
           "id": "khoa-hoc-02-q14",
-          "questionNumber": 120,
+          "questionNumber": 14,
           "text": "Diễn thế nguyên sinh là diễn thế",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-14-a",
@@ -3178,6 +3181,7 @@
               "text": "khởi đầu từ môi trường chứa các sinh vật, phủ du và sau đó là hình thành nên quần xã suy thoái."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-14-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nDiễn thế nguyên sinh là diễn thế khởi đầu từ môi trường chưa có sinh vật và kết quả là hình thành nên quần xã tương đối ổn định. Quá trình: môi trường chưa có sinh vật -> quần xã tiên phong\n-> các quần xã biến đổi tuần tự\n-> quần xã ổn định.\n\n**Kết luận:**\nĐáp số cần điền là khởi đầu từ môi trường chưa có sinh vật và kết quả là hình thành nên quần xã tương đối ổn định..",
           "imageUrl": null,
@@ -3185,9 +3189,8 @@
         },
         {
           "id": "khoa-hoc-01-q1",
-          "questionNumber": 121,
+          "questionNumber": 1,
           "text": "Trong môn quay tạ, một vận động viên quay dây sao cho cả dây và tạ chuyển động gần như tròn đều trong mặt phẳng nằm ngang. Muốn tạ chuyển động trên đường tròn bán kính $1\\text{ m}$ với tốc độ dài $2\\text{ m/s}$ thì người ấy phải giữ dây với một lực tối thiểu có độ lớn bằng $16\\text{ N}$. Khối lượng của tạ là",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-1-a",
@@ -3206,16 +3209,16 @@
               "text": "10 kg."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-1-b",
-          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nLực căng dây đóng vai trò là lực hướng tâm\n$\\rightarrow F_{ht} = T$\n$\\Rightarrow \\frac{mv^2}{r} = 10$\n$\\rightarrow m = \\frac{16.1}{2^2} = 4\\text{ kg}$.\n\n**Kết luận:**\nChọn đáp án B.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nLực căng dây đóng vai trò là lực hướng tâm\n$\\rightarrow F_{ht} = T$\n$\\Rightarrow \\frac{mv^2}{r} = 10 \\rightarrow m = \\frac{16.1}{2^2} = 4\\text{ kg}$.\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": null,
           "subject": "Khoa học"
         },
         {
           "id": "khoa-hoc-01-q34",
-          "questionNumber": 122,
+          "questionNumber": 34,
           "text": "Dựa vào thông tin bài viết, chọn phát biểu đúng khi so sánh tính các nguyên tố trong bảng.",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-34-a",
@@ -3234,6 +3237,7 @@
               "text": "Nếu không tính các nguyên tố nhóm VIIIA và các nguyên tố chu kì 1 thì Na là phi kim mạnh nhất."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-34-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nXét các nguyên tố thuộc chu kì 2 và chu kì 3, nhóm IA đến nhóm VIIIA.\nTừ trái sang phải tính phi kim tăng. Từ trên xuống dưới tính phi kim giảm. Vậy nguyên tố ở góc trên bên phải có tính phi kim mạnh nhất là nguyên tố F.\n\n**Kết luận:**\nĐáp số cần điền là Nếu không tính các nguyên tố nhóm VIIIA và các nguyên tố chu kì 1 thì F là phi kim mạnh nhất..",
           "imageUrl": null,
@@ -3241,9 +3245,8 @@
         },
         {
           "id": "khoa-hoc-01-q33",
-          "questionNumber": 123,
+          "questionNumber": 33,
           "text": "Dựa vào thông tin bài viết, chọn phát biểu đúng khi so sánh các nguyên tố từ Na, Mg và Be.",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-33-a",
@@ -3262,6 +3265,7 @@
               "text": "Nguyên tử Be có độ âm điện lớn hơn nguyên tử Mg."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-33-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n(a) Sai. Trong cùng chu kì, tính kim loại giảm nên Na > Mg. Trong cùng nhóm, tính kim loại tăng nên Na > Be.\n(b) Sai. Trong cùng chu kì, tính phi kim tăng nên Mg > Na. Trong cùng nhóm, tính phi kim giảm nên Be > Mg.\n(c) Sai. Trong cùng chu kì, bán kính nguyên tử giảm nên Na > Mg.\n(d) Đúng. Trong cùng nhóm, độ âm điện giảm nên Be > Mg.\n\n**Kết luận:**\nĐáp số cần điền là Nguyên tử Be có độ âm điện lớn hơn nguyên tử Mg..",
           "imageUrl": null,
@@ -3269,9 +3273,8 @@
         },
         {
           "id": "khoa-hoc-01-q28",
-          "questionNumber": 124,
+          "questionNumber": 28,
           "text": "Cho dung dịch chứa amino acid X tồn tại ở dạng anion: H₂N-CH(CH₃)-COO⁻\nĐật dung dịch này trong một điện trường. Khi đó",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-28-a",
@@ -3290,6 +3293,7 @@
               "text": "Chất X chuyển hoàn toàn về dạng H₂NCH(R)COOH."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-28-b",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐặt dung dịch chứa amino acid X tồn tại ở dạng cation trong một điện trường. Khi đó chất X sẽ di chuyển về phía cực dương của điện trường.\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": null,
@@ -3297,9 +3301,8 @@
         },
         {
           "id": "khoa-hoc-01-q9",
-          "questionNumber": 125,
+          "questionNumber": 9,
           "text": "Bản chất của ánh sáng là",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-9-a",
@@ -3318,6 +3321,7 @@
               "text": "sóng điện từ lan truyền với bước sóng trong khoảng từ 300 nm đến 700 nm."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-9-b",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nBản chất của ánh sáng là sóng điện từ lan truyền với bước sóng trong khoảng từ 380 nm đến 760 nm.\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": null,
@@ -3325,9 +3329,8 @@
         },
         {
           "id": "khoa-hoc-01-q24",
-          "questionNumber": 126,
+          "questionNumber": 24,
           "text": "Một hỗn hợp gồm $\\text{C}_2\\text{H}_2$ và đồng đẳng A của acetylene có tỉ lệ mol 1: 1. Chia hỗn hợp thành 2 phần bằng nhau:\n+ Phần 1 tác dụng vừa đủ với $9,916\\text{ lít } \\text{H}_2$ (đkc) tạo hydrocarbon no.\n+ Phần 2 tác dụng với $300\\text{ml}$ dung dịch $\\text{AgNO}_3\\text{ 1M/NH}_3$ thu được $40,1\\text{ gam}$ kết tủa.\nTên gọi của A là",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-24-a",
@@ -3346,16 +3349,16 @@
               "text": "propyne"
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-24-c",
-          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐáp án\nbut-1-yne.\n\nGiải thích\n- Xét phần 1:\n\nHỗn hợp gồm các alkyne $\\rightarrow n_{hh} = \\frac{1}{2}n_{\\text{H}_2} = 0,2\\text{ mol}$\n$\\rightarrow n_{\\text{C}_2\\text{H}_2} = n_A = 0,1\\text{ mol}$\n- Xét phần 2:\n\n$n_{\\text{AgNO}_3} = 0,3\\text{ mol}$\n$n_{\\text{C}_2\\text{Ag}_2} = n_{\\text{C}_2\\text{H}_2} = 0,1\\text{ mol} \\rightarrow m_{\\text{C}_2\\text{Ag}_2} = 24\\text{ gam} < 40,1\\text{ gam}$\n$\\Rightarrow$Alkyne A có dạng alk-1-yne: $CH \\equiv C - R$\n$CH \\equiv C - R \\xrightarrow{+\\text{AgNO}_3/\\text{NH}_3} CAg \\equiv C - R \\downarrow$\n$\\rightarrow m_{CAg \\equiv C - R} = 40,1 - 24 = 16,1\\text{ gam}$\n$\\rightarrow M_{CAg \\equiv C - R} = \\frac{16,1}{0,1} = 161\\text{ g/mol}$\n$\\rightarrow M_R = 29\\text{ } (\\text{C}_2\\text{H}_5)$\nVậy A là but-1-yne.\n\n**Kết luận:**\nChọn đáp án C.",
+          "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐáp án\nbut-1-yne.\n\nGiải thích\n- Xét phần 1:\n\nHỗn hợp gồm các alkyne $\\rightarrow n_{hh} = \\frac{1}{2}n_{\\text{H}_2} = 0,2\\text{ mol} \\rightarrow n_{\\text{C}_2\\text{H}_2} = n_A = 0,1\\text{ mol}$\n- Xét phần 2:\n\n$n_{\\text{AgNO}_3} = 0,3\\text{ mol}$\n$n_{\\text{C}_2\\text{Ag}_2} = n_{\\text{C}_2\\text{H}_2} = 0,1\\text{ mol} \\rightarrow m_{\\text{C}_2\\text{Ag}_2} = 24\\text{ gam} < 40,1\\text{ gam}$\n$\\Rightarrow$Alkyne A có dạng alk-1-yne: $CH \\equiv C - R$\n$CH \\equiv C - R \\xrightarrow{+\\text{AgNO}_3/\\text{NH}_3} CAg \\equiv C - R \\downarrow \\rightarrow m_{CAg \\equiv C - R} = 40,1 - 24 = 16,1\\text{ gam} \\rightarrow M_{CAg \\equiv C - R} = \\frac{16,1}{0,1} = 161\\text{ g/mol} \\rightarrow M_R = 29\\text{ } (\\text{C}_2\\text{H}_5)$\nVậy A là but-1-yne.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
           "subject": "Khoa học"
         },
         {
           "id": "khoa-hoc-01-q18",
-          "questionNumber": 127,
+          "questionNumber": 18,
           "text": "Liên kết hóa học trong phân tử nào sau đây là liên kết ion?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-18-a",
@@ -3374,6 +3377,7 @@
               "text": "KI."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-18-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nLiên kết ion được tạo thành khi kim loại điển hình phản ứng với phi kim điển hình tạo nên hợp chất ion. Do đó, phân tử chứa liên kết ion là KI.\n\n**Kết luận:**\nĐáp số cần điền là KI..",
           "imageUrl": null,
@@ -3381,9 +3385,8 @@
         },
         {
           "id": "khoa-hoc-01-q35",
-          "questionNumber": 128,
+          "questionNumber": 35,
           "text": "Cho các bào quan dưới đây:\n(1) Lưới nội chất; (2) Golgi; (3) Nhân; (4) Lysosome.\nCó bao nhiêu bào quan được bao ngoài bởi 1 lớp màng kép phospholipid?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-35-a",
@@ -3402,6 +3405,7 @@
               "text": "4."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-35-c",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nBào gian được bao ngoài bởi 1 lớp màng kép phospholipid là (1), (2), (4).\n- **(3)** Nhân được bao ngoài bởi 2 lớp màng kép phospholipid.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
@@ -3409,9 +3413,8 @@
         },
         {
           "id": "khoa-hoc-01-q5",
-          "questionNumber": 129,
+          "questionNumber": 5,
           "text": "Một electron di chuyển từ bản kim loại tích điện dương sang bản kim loại tích điện âm theo một đoạn thẳng MN dài $2\\text{ cm}$, MN có phương làm với đường sức điện góc $60^\\circ$. Biết cường độ điện trường giữa hai bản kim loại là $1000\\text{ V/m}$. Công của lực điện trong dịch chuyển này là",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-5-a",
@@ -3430,6 +3433,7 @@
               "text": "$-1,6.10^{-18}\\text{ J}.$"
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-5-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCông của lực điện trong dịch chuyển này là:\nA = qEd = q. E. MN. $\\cos 60^\\circ = -1,6.10^{-19}. 1000. 0,02. \\cos 60^\\circ = -1,6.10^{-18}\\text{ J}.$\n\n**Kết luận:**\nĐáp số cần điền là -1,6.10^{-18} J..",
           "imageUrl": null,
@@ -3437,9 +3441,8 @@
         },
         {
           "id": "khoa-hoc-02-q22",
-          "questionNumber": 130,
+          "questionNumber": 22,
           "text": "Trật tự thế giới hai cực I-an-ta bị sụp đổ là do nguyên nhân nào sau đây?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-22-a",
@@ -3458,6 +3461,7 @@
               "text": "Hệ thống xã hội chủ nghĩa sụp đổ."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-22-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nSự sụp đổ của Liên Xô và các nước xã hội chủ nghĩa Đông Âu đã làm xói mòn và chấm dứt cục diện hai cực I-an-ta. Khi một cực sụp đổ thì trật tự hai cực I-an-ta cũng sẽ sụp đổ theo.\n\n**Kết luận:**\nChọn đáp án D.",
           "imageUrl": null,
@@ -3465,9 +3469,8 @@
         },
         {
           "id": "khoa-hoc-01-q42",
-          "questionNumber": 131,
+          "questionNumber": 42,
           "text": "Người ta xếp quả chín xen kẽ với quả xanh nhằm mục đích gì?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-42-a",
@@ -3486,6 +3489,7 @@
               "text": "Do quả xanh sản sinh nhiều ethylene giúp bảo quản các quả chín tránh sự xâm nhập của vi sinh vật gây hại làm thối, hỏng."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-42-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nEthylene là loại hormone giúp kích thích sự chín của quả, được sản sinh ra nhiều ở quả chín. Nên người ta xếp những quả chín cạnh những quả xanh để kích thích quả xanh nhanh chín.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": null,
@@ -3493,9 +3497,8 @@
         },
         {
           "id": "khoa-hoc-01-q4",
-          "questionNumber": 132,
+          "questionNumber": 4,
           "text": "Trong trường hợp nào dưới đây sẽ không xảy ra hiện tượng nhiễm điện do hưởng ứng?\nĐặt một quả cầu mang điện ở gần một",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-4-a",
@@ -3514,17 +3517,16 @@
               "text": "thanh nhựa mang điện âm."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-4-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nNhiễm điện do hưởng ứng xảy ra với một vật tích điện đặt gần một vật dẫn điện.\nDo nhựa không phải vật dẫn điện nên trường hợp đặt quả cầu mang điện gần thanh nhựa sẽ không xảy ra hiện tượng hưởng ứng.\n\n**Kết luận:**\nChọn đáp án D.",
           "imageUrl": null,
-          "subject": "Khoa học",
-          "topic": "Khoa học tổng hợp"
+          "subject": "Khoa học"
         },
         {
           "id": "khoa-hoc-02-q28",
-          "questionNumber": 133,
+          "questionNumber": 28,
           "text": "Quân Mông - Nguyên đã không thể phát huy được sở trường của mình khi tấn công Đại Việt vì nguyên nhân nào sau đây?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-28-a",
@@ -3543,6 +3545,7 @@
               "text": "Truyền thống thủy chiến của Đại Việt."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-28-b",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTheo đoạn tư liệu “Tuy nhiên, khi xâm lược Đại Việt, điểm mạnh của chúng đã không thể được phát huy, bởi địa hình phức tạp, gồm nhiều sông ngòi, đầm lầy,... của nước ta”. Như vậy, đáp án đúng là địa hình phức tạp, nhiều sông ngòi.\n\n**Kết luận:**\nĐáp số cần điền là Địa hình phức tạp, nhiều sông ngòi..",
           "imageUrl": null,
@@ -3550,9 +3553,8 @@
         },
         {
           "id": "khoa-hoc-01-q41",
-          "questionNumber": 134,
+          "questionNumber": 41,
           "text": "Đặc điểm nào sau đây là đặc điểm cảm ứng ở thực vật?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-41-a",
@@ -3571,6 +3573,7 @@
               "text": "Tính chính xác cao."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-41-c",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCảm ứng ở thực vật thường diễn ra chậm, khó nhận thấy, biểu hiện bằng các cử động dinh dưỡng.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
@@ -3578,9 +3581,8 @@
         },
         {
           "id": "khoa-hoc-02-q32",
-          "questionNumber": 135,
+          "questionNumber": 32,
           "text": "“Thời cơ ngàn năm có một” để giành chính quyền trong Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam diễn ra trong khoảng thời gian nào?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-32-a",
@@ -3599,6 +3601,7 @@
               "text": "Từ khi Hội nghị Pốt-xđam kết thúc đến sau khi quân Đồng minh tiến vào Đông Dương."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-32-b",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nThời cơ ngàn năm có một trong Tổng khởi nghĩa tháng Tám được xác định từ khi Nhật đầu hàng Đồng minh đến trước khi quân Đồng minh vào giải giáp quân Nhật. Lúc này quân Nhật trong nước rệu rã, chính phủ thân Nhật hoang mang, lực lượng cách mạng và quần chúng đã có giai đoạn chuẩn bị lâu dài sẵn sàng đứng lên khởi nghĩa giành chính quyền, lực lượng trung gian cũng ngả hẳn về cách mạng. Khi quân Đồng minh vào giải giáp quân Nhật, thời cơ sẽ qua đi, do lúc này chúng ta có thêm kẻ địch đe dọa nền độc lập. Như vậy, thời cơ là từ khi Nhật đầu hàng Đồng minh đến trước khi quân Đồng minh vào giải giáp quân Nhật.\n\n**Kết luận:**\nĐáp số cần điền là Từ khi Nhật đầu hàng Đồng minh đến trước khi quân Đồng minh vào giải giáp quân Nhật..",
           "imageUrl": null,
@@ -3606,9 +3609,8 @@
         },
         {
           "id": "khoa-hoc-02-q47",
-          "questionNumber": 136,
+          "questionNumber": 47,
           "text": "Theo bảng số liệu và kiến thức đã học, cho biết Cà Mau có mưa nhiều vào mùa hạ chủ yếu do tác động của",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-47-a",
@@ -3627,6 +3629,7 @@
               "text": "gió Tây Nam từ Bắc Ấn Độ Dương đến, Tín phong bán cầu Bắc và dải hội tụ."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-47-c",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCà Mau nói riêng và khu vực Nam Bộ nói chung có mưa nhiều vào mùa hạ chủ yếu do tác động của gió mùa Tây Nam, dải hội tụ nhiệt đới, gió Tây Nam từ Bắc Ấn Độ Dương đến.\n- Gió mùa Tây Nam: vào mùa hạ (khoảng tháng 5 đến tháng 10), gió mùa Tây Nam hoạt động mạnh, mang theo lượng hơi nước lớn từ Ấn Độ Dương và vịnh Thái Lan, gây mưa lớn ở khu vực Nam Bộ, đặc biệt là Cà Mau.\n- Dải hội tụ nhiệt đới là khu vực mà các khối không khí nóng ẩm từ hai bán cầu gặp nhau, gây ra sự hội tụ mạnh, làm không khí bốc lên cao và tạo ra mưa lớn. Dải hội tụ nhiệt đới di chuyển lên phía bắc vào mùa hạ, ảnh hưởng trực tiếp đến thời tiết ở Nam Bộ.\n- Gió Tây Nam từ Bắc Ấn Độ Dương: Gió Tây Nam từ Bắc Ấn Độ Dương cũng là một trong những nhân tố mang hơi nước từ đại dương vào, làm tăng độ ẩm và gây mưa cho Nam Bộ vào mùa hạ.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
@@ -3634,10 +3637,10 @@
         },
         {
           "id": "khoa-hoc-01-q47",
-          "questionNumber": 137,
+          "questionNumber": 47,
           "text": "Một cá thể có kiểu gene $\\frac{AB}{ab}\\frac{DE}{de}$. Nếu các gene liên kết hoàn toàn thì qua tự thụ phấn có thể tạo ra tối đa ___ loại kiểu gene ở thế hệ sau.",
-          "type": "short_answer",
           "options": [],
+          "type": "short_answer",
           "correctAnswerId": "9",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\n$\\frac{AB}{ab} \\times \\frac{AB}{ab} \\rightarrow$ tối đa 3 kiểu gene\n$\\frac{DE}{de} \\times \\frac{DE}{de} \\rightarrow$ tối đa 3 kiểu gene\nVậy cá thể trên tự thụ tạo ra tối đa $3 \\times 3 = 9$ loại kiểu gene ở thế hệ sau.\n\n**Kết luận:**\nĐáp số cần điền là 9.",
           "imageUrl": null,
@@ -3645,9 +3648,8 @@
         },
         {
           "id": "khoa-hoc-01-q50",
-          "questionNumber": 138,
+          "questionNumber": 50,
           "text": "Khi nói về tương quan huyết áp và vận tốc máu ở các vị trí khác nhau trong hệ mạch, phát biểu nào sau đây không chính xác?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-50-a",
@@ -3666,6 +3668,7 @@
               "text": "Tính từ vị trí (6) đến (8), càng xa tim, huyết áp và vận tốc máu càng giảm."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-50-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nA Sai, vận tốc máu ở (7) và (8) thấp nhất vì ở đó thiết diện ở mao mạch là lớn nhất.\nB Đúng, vì khi tim có máu ở động mạch chủ sẽ có vận tốc cao nhất.\nC Đúng, khi tim co là tâm thất co tạo áp lực cao nhất để đẩy máu đi nuôi cơ thể.\nD Đúng, do quãng đường xa và không có áp lực liên tục nên vận tốc máu sẽ chậm dần từ động mạch đến mao mạch.\n\n**Kết luận:**\nĐáp số cần điền là Vận tốc máu trong (7) và (8) là thấp nhất vì thiết diện của mao mạch là nhỏ nhất..",
           "imageUrl": null,
@@ -3673,9 +3676,8 @@
         },
         {
           "id": "khoa-hoc-01-q20",
-          "questionNumber": 139,
+          "questionNumber": 20,
           "text": "Số proton, electron và neutron trong nguyên tử của một đồng vị tự nhiên phổ biến nhất của oxygen tương ứng là:",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-20-a",
@@ -3694,6 +3696,7 @@
               "text": "8; 8 và 10."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-20-b",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐồng vị tự nhiên phổ biến nhất của oxygen là $\\mathbf{_{8}^{16}O}$, trong đó:\nSố khối A = 16, số proton = số electron = 8 và số neutron = 16 – 8 = 8.\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": null,
@@ -3701,9 +3704,8 @@
         },
         {
           "id": "khoa-hoc-02-q31",
-          "questionNumber": 140,
+          "questionNumber": 31,
           "text": "Phương án nào sau đây phản ánh đúng về thời gian và sự kiện tương ứng bối cảnh lịch sử của Tổng khởi nghĩa tháng Tám năm 1945?",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-31-a",
@@ -3722,6 +3724,7 @@
               "text": "1-d; 2-c; 3-a; 4-b."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-31-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nThời gian\tNội dung sự kiện\n1. 17 - 7 đến 2 - 8 - 1945\ta. Hội nghị Pốt-xđam quyết định giao cho Trung Hoa Dân quốc làm nhiệm vụ giải giáp quân Nhật ở Đông Dương.\n2. Tháng 3 - tháng 8 - 1945\td. Cao trào kháng Nhật cứu nước diễn ra trên cả nước.\n3. 13 - 8 - 1945\tc. Trung ương Đảng và Tổng bộ Việt Minh thành lập Ủy ban Khởi nghĩa toàn quốc, ban bố Quân lệnh số 1, chính thức phát động Tổng khởi nghĩa trong cả nước.\n4. 15 - 8 - 1945\tb. Nhật Bản tuyên bố bắt đầu hàng Đồng minh không điều kiện.\nNhư vậy, đáp án đúng là 1-a; 2-d; 3-c; 4-b.\n\n**Kết luận:**\nĐáp số cần điền là 1-a; 2-d; 3-c; 4-b..",
           "imageUrl": null,
@@ -3729,9 +3732,8 @@
         },
         {
           "id": "khoa-hoc-01-q2",
-          "questionNumber": 141,
-          "text": "Một chiếc thuyền đang chuyển động trên sông như hình. Xét một khoảng thời gian nào đó, thuyền đang chuyển động thẳng đều và giả sử rằng trên phương nằm ngang thuyền chỉ chịu tác dụng bởi lực đẩy của động cơ lực cản của nước. Nhận xét nào sau đây là đúng?\n\n![hình minh họa thực tế](/Images/fig_cau_0002_stem_0_86c84b.png)",
-          "type": "multiple-choice",
+          "questionNumber": 2,
+          "text": "Một chiếc thuyền đang chuyển động trên sông như hình. Xét một khoảng thời gian nào đó, thuyền đang chuyển động thẳng đều và giả sử rằng trên phương nằm ngang thuyền chỉ chịu tác dụng bởi lực đẩy của động cơ lực cản của nước. Nhận xét nào sau đây là đúng?",
           "options": [
             {
               "id": "opt-2-a",
@@ -3750,6 +3752,7 @@
               "text": "Lực đẩy của động cơ và lực cản của nước là hai lực trực đối."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-2-c",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nVì thuyền chuyển động thẳng đều nên theo định luật I Newton các lực tác dụng lên vậy phải có hợp lực bằng nhau, do vậy lực đẩy của động cơ và lực cản của nước cân bằng nhau.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": "/Images/fig_cau_0002_stem_0_86c84b.png",
@@ -3757,9 +3760,8 @@
         },
         {
           "id": "khoa-hoc-02-q12",
-          "questionNumber": 142,
+          "questionNumber": 12,
           "text": "Cơ chế tạo ra trạng thái cân bằng của quần thể là",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-12-a",
@@ -3778,6 +3780,7 @@
               "text": "do sự tác động của kẻ thù trong trường hợp mật độ cá thể tăng quá cao."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-12-b",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nCơ chế tạo ra trạng thái cân bằng của quần thể khi số lượng quần thể ổn định là sự cân bằng giữa tỉ lệ sinh + nhập cư với tỉ lệ tử + xuất cư.\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": null,
@@ -3785,9 +3788,8 @@
         },
         {
           "id": "khoa-hoc-01-q12",
-          "questionNumber": 143,
-          "text": "Một chùm hạt $\\alpha$ hẹp được bắn vào một lá vàng mỏng, hướng của các hạt $\\alpha$ khi xuyên qua lá vàng được biểu diễn như hình vẽ. Hướng của hầu hết các hạt $\\alpha$ khi xuyên qua lá vàng là\n\n![sơ đồ thí nghiệm bắn phá hạt alpha vào lá vàng mỏng](/Images/fig_cau_0012_stem_0_c5a828.png)",
-          "type": "multiple-choice",
+          "questionNumber": 12,
+          "text": "Một chùm hạt $\\alpha$ hẹp được bắn vào một lá vàng mỏng, hướng của các hạt $\\alpha$ khi xuyên qua lá vàng được biểu diễn như hình vẽ. Hướng của hầu hết các hạt $\\alpha$ khi xuyên qua lá vàng là",
           "options": [
             {
               "id": "opt-12-a",
@@ -3806,6 +3808,7 @@
               "text": "hướng D."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-12-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nKết quả thí nghiệm tán xạ hạt $\\alpha$ của Rutherford cho thấy:\nHầu hết các hạt $\\alpha$ đi thẳng.\nMột số hạt $\\alpha$ bị lệch so với hướng truyền ban đầu (bị tán xạ) với các góc lệch khác nhau.\nMột số hạt $\\alpha$ bị lệch ở góc lớn hơn $90^\\circ$.\n\n**Kết luận:**\nChọn đáp án A.",
           "imageUrl": "/Images/fig_cau_0012_stem_0_c5a828.png",
@@ -3813,9 +3816,8 @@
         },
         {
           "id": "khoa-hoc-01-q43",
-          "questionNumber": 144,
+          "questionNumber": 43,
           "text": "Giai đoạn trước sinh bao gồm",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-43-a",
@@ -3834,6 +3836,7 @@
               "text": "sự thụ tinh, giai đoạn phát triển phôi, giai đoạn phát triển thai."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-43-d",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nGiai đoạn trước sinh bao gồm sự thụ tinh, giai đoạn phát triển phôi và giai đoạn phát triển thai.\n\n**Kết luận:**\nChọn đáp án D.",
           "imageUrl": null,
@@ -3841,9 +3844,8 @@
         },
         {
           "id": "khoa-hoc-02-q10",
-          "questionNumber": 145,
+          "questionNumber": 10,
           "text": "Để kiểm tra giả thuyết của mình, Mendel đã sử dụng phương pháp",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-10-a",
@@ -3862,6 +3864,7 @@
               "text": "lai thuận nghịch."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-10-c",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nMendel thực hiện phép lai phân tích để kiểm chứng giả thuyết.\n\n**Kết luận:**\nChọn đáp án C.",
           "imageUrl": null,
@@ -3869,9 +3872,8 @@
         },
         {
           "id": "khoa-hoc-02-q37",
-          "questionNumber": 146,
+          "questionNumber": 37,
           "text": "Khu vực Mậu dịch Tự do ASEAN (AFTA) là biểu hiện sự hợp tác của các quốc gia thành viên trên lĩnh vực",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-37-a",
@@ -3890,6 +3892,7 @@
               "text": "chính trị."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-37-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nTrong lĩnh vực kinh tế, các thành viên ASEAN, các thành viên ASEAN đã đẩy mạnh hợp tác toàn diện kinh tế thông qua các hiệp định, xây dựng các khu vực thương mại, đầu tư,... Một trong số đó là Khu vực Mậu dịch Tự do ASEAN (AFTA).\n\n**Kết luận:**\nĐáp số cần điền là văn hóa..",
           "imageUrl": null,
@@ -3897,9 +3900,8 @@
         },
         {
           "id": "khoa-hoc-02-q44",
-          "questionNumber": 147,
+          "questionNumber": 44,
           "text": "Nguyên nhân của sự thay đổi nhiệt độ từ bắc và nam ở nước ta là",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-44-a",
@@ -3918,6 +3920,7 @@
               "text": "mặt trời lên thiên đỉnh và gió mùa đông bắc."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-44-b",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nVĩ độ địa lí: Miền Bắc nằm ở vĩ độ cao hơn nên chịu ảnh hưởng của khí hậu ôn đới hơn so với miền Nam.\nGió mùa Đông Bắc: Thổi xuống từ lục địa Á-Âu vào mùa đông, làm giảm nhiệt độ miền Bắc rõ rệt, trong khi miền Nam không chịu tác động lớn do nằm xa hơn về phía Nam.\n\n**Kết luận:**\nĐáp số cần điền là gió mùa đông bắc và vĩ độ địa lí..",
           "imageUrl": null,
@@ -3925,9 +3928,8 @@
         },
         {
           "id": "khoa-hoc-01-q3",
-          "questionNumber": 148,
-          "text": "Một vật di chuyển từ A đến F theo quỹ đạo giống hình vẽ. Khẳng định nào dưới đây là không đúng?\n\n![sơ đồ quỹ đạo chuyển động](/Images/fig_cau_0003_stem_0_2c1893.png)",
-          "type": "multiple-choice",
+          "questionNumber": 3,
+          "text": "Một vật di chuyển từ A đến F theo quỹ đạo giống hình vẽ. Khẳng định nào dưới đây là không đúng?",
           "options": [
             {
               "id": "opt-3-a",
@@ -3946,6 +3948,7 @@
               "text": "Độ lớn độ dịch chuyển của vật từ A đến F là 45 m ."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-3-b",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nĐộ lớn độ dịch chuyển của vật từ A đến F là 115 m .\n\nQuãng đường vật đi được từ A đến F là:\n$s_{AF} = AB + BC + CD + DE + EF = 20 + 30 + 35 + 15 + 15 = 115\\text{ m}$\nĐộ dịch chuyển của vật từ A đến F có độ lớn là: $d = AF = 30 + 15 = 45\\text{ m}$ .\n\n**Kết luận:**\nChọn đáp án B.",
           "imageUrl": "/Images/fig_cau_0003_stem_0_2c1893.png",
@@ -3953,9 +3956,8 @@
         },
         {
           "id": "khoa-hoc-01-q29",
-          "questionNumber": 149,
+          "questionNumber": 29,
           "text": "Cho 4,5 gam amine X (no, đơn chức, mạch hở) tác dụng hết với dung dịch HCl dư, thu được 8,15 gam muối. Số nguyên tử hydrogen trong phân tử X là",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-29-a",
@@ -3974,6 +3976,7 @@
               "text": "C₄H₁₁N."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-29-a",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nm_{HCl} = 8,15 - 4,5 = 3,65 g => n_{HCl} = 0,1mol = n_X\n=> M_X = 4,5 : 0,1 = 45 = 14n + 17\n=> n = 2, C₂H₇N.\n\n**Kết luận:**\nĐáp số cần điền là C₂H₇N..",
           "imageUrl": null,
@@ -3981,9 +3984,8 @@
         },
         {
           "id": "khoa-hoc-02-q4",
-          "questionNumber": 150,
+          "questionNumber": 4,
           "text": "Chu trình sinh tan là",
-          "type": "multiple-choice",
           "options": [
             {
               "id": "opt-4-a",
@@ -4002,6 +4004,7 @@
               "text": "chu trình virus xâm nhập vào tế bào chủ."
             }
           ],
+          "type": "multiple-choice",
           "correctAnswerId": "opt-4-c",
           "explanation": "**Phương pháp:**\n- Phân tích dữ kiện đề bài, áp dụng định lí và công thức liên quan.\n\n**Lời giải chi tiết:**\nChu trình sinh tan là chu trình nhân lên của virus kết thúc bằng sự làm tan và giết chết tế bào vật chủ. Virus nhân lên theo chu trình này được gọi là virus độc.\n\n**Kết luận:**\nĐáp số cần điền là chu trình nhân lên của virus làm tan tế bào chủ..",
           "imageUrl": null,

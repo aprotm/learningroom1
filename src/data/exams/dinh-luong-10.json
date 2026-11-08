@@ -109,20 +109,20 @@
             },
             {
               "id": "opt-4-b",
-              "text": "Nếu hai đường thẳng a và b chéo nhau và vuông góc với nhau thì đường vuông góc chung của chúng nằm trong mặt phẳng (\\alpha) chứa đường này và (\\alpha) vuông góc với đường kia."
+              "text": "Nếu hai đường thẳng a và b chéo nhau và vuông góc với nhau thì đường vuông góc chung của chúng nằm trong mặt phẳng ($\\alpha$) chứa đường này và ($\\alpha$) vuông góc với đường kia."
             },
             {
               "id": "opt-4-c",
-              "text": "Khoảng cách giữa hai đường thẳng chéo nhau a và b là khoảng cách từ một điểm M thuộc (\\alpha) chứa a và song song với b đến một điểm N bất kỳ trên b ."
+              "text": "Khoảng cách giữa hai đường thẳng chéo nhau a và b là khoảng cách từ một điểm M thuộc ($\\alpha$) chứa a và song song với b đến một điểm N bất kỳ trên b ."
             },
             {
               "id": "opt-4-d",
-              "text": "Khoảng cách giữa đường thẳng a và mặt phẳng (\\alpha) song song với a là khoảng cách từ một điểm A bất kì thuộc a tới mặt phẳng (\\alpha) ."
+              "text": "Khoảng cách giữa đường thẳng a và mặt phẳng ($\\alpha$) song song với a là khoảng cách từ một điểm A bất kì thuộc a tới mặt phẳng ($\\alpha$) ."
             }
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-4-c",
-          "explanation": "Khoảng cách giữa hai đường thẳng chéo nhau a và b là khoảng cách từ một điểm N bất kì trên b đến mặt phẳng (\\alpha) chứa a và song song với b .",
+          "explanation": "Khoảng cách giữa hai đường thẳng chéo nhau a và b là khoảng cách từ một điểm N bất kì trên b đến mặt phẳng ($\\alpha$) chứa a và song song với b .",
           "subject": "Toán học",
           "topic": "Tọa độ Oxyz"
         },
@@ -318,7 +318,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-11-b",
-          "explanation": "Hướng dẫn giải:\\nTXĐ. $D = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2} + k\\pi\\right\\}$\\nTa có $y = \\tan x - 2\\left(m^2 - 1\\right)\\sin\\left(x + \\frac{\\pi}{2}\\right) = \\tan x - 2\\left(m^2 - 1\\right)\\cos x$\\nXét $f(-x) = \\tan(-x) - 2\\left(m^2 - 1\\right)\\cos(-x) = -\\tan x - 2\\left(m^2 - 1\\right)\\cos x$\\nHàm số trên là hàm số lẻ $\\Leftrightarrow f(x) = -f(-x) \\forall x \\in D$\\n$\\Leftrightarrow \\tan x - 2\\left(m^2 - 1\\right)\\cos x = -\\left(-\\tan x - 2\\left(m^2 - 1\\right)\\cos x\\right) \\forall x \\in D$\\n$\\Leftrightarrow -2\\left(m^2 - 1\\right)\\cos x = 2\\left(m^2 - 1\\right)\\cos x \\forall x \\in D$\\n$\\Leftrightarrow m = 1, m = -1$",
+          "explanation": "Hướng dẫn giải:\nTXĐ. $D = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2} + k\\pi\\right\\}$\nTa có $y = \\tan x - 2\\left(m^2 - 1\\right)\\sin\\left(x + \\frac{\\pi}{2}\\right) = \\tan x - 2\\left(m^2 - 1\\right)\\cos x$\nXét $f(-x) = \\tan(-x) - 2\\left(m^2 - 1\\right)\\cos(-x) = -\\tan x - 2\\left(m^2 - 1\\right)\\cos x$\nHàm số trên là hàm số lẻ $\\Leftrightarrow f(x) = -f(-x) \\forall x \\in D$\n$\\Leftrightarrow \\tan x - 2\\left(m^2 - 1\\right)\\cos x = -\\left(-\\tan x - 2\\left(m^2 - 1\\right)\\cos x\\right) \\forall x \\in D$\n$\\Leftrightarrow -2\\left(m^2 - 1\\right)\\cos x = 2\\left(m^2 - 1\\right)\\cos x \\forall x \\in D$\n$\\Leftrightarrow m = 1, m = -1$",
           "subject": "Toán học",
           "topic": "Hàm số"
         },
@@ -374,7 +374,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-13-d",
-          "explanation": "Điều kiện $\\sin 2x \\neq 0 \\Leftrightarrow x \\neq \\frac{k\\pi}{2} \\quad k \\in \\mathbb{Z}$\n$PT \\Leftrightarrow \\tan x - \\sin x - \\sqrt{3}(\\cot x - \\cos x) + 1 - \\sqrt{3} = 0$\n$\\Leftrightarrow \\frac{1}{\\cos x}(\\sin x - \\sin x \\cos x + \\cos x) - \\frac{\\sqrt{3}}{\\sin x}(\\sin x - \\sin x \\cos x + \\cos x) = 0$\n$\\Leftrightarrow \\left(\\frac{1}{\\cos x} - \\frac{\\sqrt{3}}{\\sin x}\\right)(\\sin x - \\sin x \\cos x + \\cos x) = 0$\n$\\Leftrightarrow \\begin{cases} \\frac{1}{\\cos x} - \\frac{\\sqrt{3}}{\\sin x} = 0 \\quad$\n- **(1)** \\\\ \\sin x - \\sin x \\cos x + \\cos x = 0 \\quad\n$- **(2)** \\end{cases}$\n\n$(1) \\Leftrightarrow \\tan x = \\sqrt{3} \\Leftrightarrow x = \\frac{\\pi}{3} + k\\pi \\quad k \\in \\mathbb{Z} \\to$ có $2$ điểm biểu diễn trên đường tròn lượng giác\nGiải (2). Đặt $t = \\sin x + \\cos x = \\sqrt{2}\\cos\\left(\\frac{\\pi}{4} - x\\right) \\quad |t| \\le \\sqrt{2}$\nPhương trình $(2)$ trở thành $t - \\frac{t^2 - 1}{2} = 0 \\Leftrightarrow t^2 - 2t - 1 = 0 \\Leftrightarrow \\begin{cases} t = 1 - \\sqrt{2} \\\\ t = 1 + \\sqrt{2} \\text{ (L)} \\end{cases}$\nVới $t = 1 - \\sqrt{2}$ ta có $\\sqrt{2}\\cos\\left(\\frac{\\pi}{4} - x\\right) = 1 - \\sqrt{2} \\Leftrightarrow \\cos\\left(\\frac{\\pi}{4} - x\\right) = \\frac{1 - \\sqrt{2}}{\\sqrt{2}} = \\cos \\alpha$\ncó $2$ điểm biểu diễn trên đường tròn lượng giác khác với (1)",
+          "explanation": "Điều kiện $\\sin 2x \\neq 0 \\Leftrightarrow x \\neq \\frac{k\\pi}{2} \\quad k \\in \\mathbb{Z}$\n$PT \\Leftrightarrow \\tan x - \\sin x - \\sqrt{3}(\\cot x - \\cos x) + 1 - \\sqrt{3} = 0$\n$\\Leftrightarrow \\frac{1}{\\cos x}(\\sin x - \\sin x \\cos x + \\cos x) - \\frac{\\sqrt{3}}{\\sin x}(\\sin x - \\sin x \\cos x + \\cos x) = 0$\n$\\Leftrightarrow \\left(\\frac{1}{\\cos x} - \\frac{\\sqrt{3}}{\\sin x}\\right)(\\sin x - \\sin x \\cos x + \\cos x) = 0$\n$\\Leftrightarrow$\n$\\begin{cases} \\frac{1}{\\cos x} - \\frac{\\sqrt{3}}{\\sin x} = 0 \\quad (1) \\\\ \\sin x - \\sin x \\cos x + \\cos x = 0 \\quad (2) \\end{cases}$\n\n\n$(1) \\Leftrightarrow \\tan x = \\sqrt{3} \\Leftrightarrow x = \\frac{\\pi}{3} + k\\pi \\quad k \\in \\mathbb{Z} \\to$ có $2$ điểm biểu diễn trên đường tròn lượng giác\nGiải (2). Đặt $t = \\sin x + \\cos x = \\sqrt{2}\\cos\\left(\\frac{\\pi}{4} - x\\right) \\quad |t| \\le \\sqrt{2}$\nPhương trình $(2)$ trở thành $t - \\frac{t^2 - 1}{2} = 0 \\Leftrightarrow t^2 - 2t - 1 = 0 \\Leftrightarrow \\begin{cases} t = 1 - \\sqrt{2} \\\\ t = 1 + \\sqrt{2} \\text{ (L)} \\end{cases}$\nVới $t = 1 - \\sqrt{2}$ ta có $\\sqrt{2}\\cos\\left(\\frac{\\pi}{4} - x\\right) = 1 - \\sqrt{2} \\Leftrightarrow \\cos\\left(\\frac{\\pi}{4} - x\\right) = \\frac{1 - \\sqrt{2}}{\\sqrt{2}} = \\cos \\alpha$\ncó $2$ điểm biểu diễn trên đường tròn lượng giác khác với (1)",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -458,7 +458,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-16-a",
-          "explanation": "Phương trình hoành độ giao điểm là $\\frac{2x + 2}{x - 1} = -x + m \\Leftrightarrow \\begin{cases} x \\neq 1 \\\\ x^2 + (1 - m)x + 2 + m = 0 \\quad$\n- **(1)** \\end{cases}$.\n\nĐường thẳng $d$ cắt đồ thị $(C)$ tại hai điểm phân biệt khi và chỉ khi phương trình $(1)$ có hai nghiệm phân biệt khác $1 \\Leftrightarrow \\begin{cases} \\Delta = m^2 - 6m - 7 > 0 \\\\ 1^2 + (1 - m)1 + 2 + m \\neq 0 \\end{cases} \\Leftrightarrow$",
+          "explanation": "Phương trình hoành độ giao điểm là $\\frac{2x + 2}{x - 1} = -x + m \\Leftrightarrow$\n$\\begin{cases} x \\neq 1 \\\\ x^2 + (1 - m)x + 2 + m = 0 \\quad (1) \\end{cases}$\n.\n\nĐường thẳng $d$ cắt đồ thị $(C)$ tại hai điểm phân biệt khi và chỉ khi phương trình $(1)$ có hai nghiệm phân biệt khác $1 \\Leftrightarrow \\begin{cases} \\Delta = m^2 - 6m - 7 > 0 \\\\ 1^2 + (1 - m)1 + 2 + m \\neq 0 \\end{cases} \\Leftrightarrow$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -598,7 +598,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-21-d",
-          "explanation": "**Ta có:** $\\left.\\begin{cases}(x-1)\\left(y^{2}+6\\right)=y\\left(x^{2}+1\\right)\\\\(y-1)\\left(x^{2}+6\\right)=x\\left(y^{2}+1\\right)\\end{cases}\\right.\\Leftrightarrow\\left.\\begin{cases}xy^{2}+6x-y^{2}-6=x^{2}y+y\\\\x^{2}y+6y-x^{2}-6=xy^{2}+x\\end{cases}\\right.$\nTrừ vế với vế của hệ phương trình\n\n**ta có:**\n$2xy(y-x)+7(x-y)+(x-y)(x+y)=0$\n$\\Leftrightarrow(x-y)\\left(x+y-2xy+7\\right)=0$\n$\\Leftrightarrow\\left[\\begin{array}{l}x=y\\\\x+y-2xy+7=0\\end{array}\\right.$\n+, Với $x=y$,\n\n**ta có:** $x^{2}-5x+6=0\\Leftrightarrow\\left[\\begin{array}{l}x=2\\\\x=3\\end{array}\\right.\\Rightarrow\\left[\\begin{array}{l}x=y=2\\\\x=y=3\\end{array}\\right.$\n+, Với $x+y-2xy+7=0$ ta xét $\\left.\\begin{cases}xy^{2}+6x-y^{2}-6=x^{2}y+y\\\\x^{2}y+6y-x^{2}-6=xy^{2}+x\\\\x+y-2xy+7=0\\end{cases}\\right.\\Leftrightarrow\\left.\\begin{cases}x^{2}+y^{2}-5x-5y+12=0\\\\x+y-2xy+7=0\\end{cases}\\right.$\nĐặt $\\left.\\begin{cases}S=x+y\\\\P=xy\\end{cases}\\right.\\left(S^{2}-4P\\ge0\\right)$, hệ phương trình trở thành:\n$\\left.\\begin{cases}S-2P+7=0\\\\S^{2}-5S-2P+12=0\\end{cases}\\right.\\Leftrightarrow\\left.\\begin{cases}P=\\frac{S+7}{2}\\\\S^{2}-6S+5=0\\end{cases}\\right.\\Leftrightarrow\\left[\\begin{array}{l}\\left.\\begin{cases}S=1\\\\P=4\\end{cases}\\right.(L)\\\\n\\left.\\begin{cases}S=5\\\\P=6\\end{cases}\\right.(t/m)\\end{array}\\right.$\n$\\Rightarrow x,y$ là nghiệm của phương trình $X^{2}-5X+6=0\\Leftrightarrow\\left[\\begin{array}{l}X=2\\\\X=3\\end{array}\\right.\\Rightarrow(x;y)\\in\\{(2;3);(3;2)\\}$.\nVậy hệ phương trình có tập nghiệm $S=\\{(2;2);(3;3);(2;3);(3;2)\\}$.",
+          "explanation": "**Ta có:** $\\left.\\begin{cases}(x-1)\\left(y^{2}+6\\right)=y\\left(x^{2}+1\\right)\\\\(y-1)\\left(x^{2}+6\\right)=x\\left(y^{2}+1\\right)\\end{cases}\\right.\\Leftrightarrow\\left.\\begin{cases}xy^{2}+6x-y^{2}-6=x^{2}y+y\\\\x^{2}y+6y-x^{2}-6=xy^{2}+x\\end{cases}\\right.$\nTrừ vế với vế của hệ phương trình\n\n**ta có:**\n$2xy(y-x)+7(x-y)+(x-y)(x+y)=0$\n$\\Leftrightarrow(x-y)\\left(x+y-2xy+7\\right)=0$\n$\\Leftrightarrow\\left[\\begin{array}{l}x=y\\\\x+y-2xy+7=0\\end{array}\\right.$\n+, Với $x=y$,\n\n**ta có:** $x^{2}-5x+6=0\\Leftrightarrow\\left[\\begin{array}{l}x=2\\\\\\ x=3\\end{array}\\right.\\Rightarrow\\left[\\begin{array}{l}x=y=2\\\\\\ x=y=3\\end{array}\\right.$\n+, Với $x+y-2xy+7=0$ ta xét $\\left.\\begin{cases}xy^{2}+6x-y^{2}-6=x^{2}y+y\\\\x^{2}y+6y-x^{2}-6=xy^{2}+x\\\\x+y-2xy+7=0\\end{cases}\\right.\\Leftrightarrow\\left.\\begin{cases}x^{2}+y^{2}-5x-5y+12=0\\\\x+y-2xy+7=0\\end{cases}\\right.$\nĐặt $\\left.\\begin{cases}S=x+y\\\\\\ P=xy\\end{cases}\\right.\\left(S^{2}-4P\\ge0\\right)$, hệ phương trình trở thành:\n$\\left.\\begin{cases}S-2P+7=0\\\\S^{2}-5S-2P+12=0\\end{cases}\\right.\\Leftrightarrow\\left.\\begin{cases}P=\\frac{S+7}{2}\\\\S^{2}-6S+5=0\\end{cases}\\right.\\Leftrightarrow\\left[\\begin{array}{l}\\left.\\begin{cases}S=1\\\\\\ P=4\\end{cases}\\right.(L)\\\\ \\left.\\begin{cases}S=5\\\\\\ P=6\\end{cases}\\right.(t/m)\\end{array}\\right.$\n$\\Rightarrow x,y$ là nghiệm của phương trình $X^{2}-5X+6=0\\Leftrightarrow\\left[\\begin{array}{l}X=2\\\\\\ X=3\\end{array}\\right.\\Rightarrow(x;y)\\in\\{(2;3);(3;2)\\}$.\nVậy hệ phương trình có tập nghiệm $S=\\{(2;2);(3;3);(2;3);(3;2)\\}$.",
           "subject": "Toán học",
           "topic": "Phương trình & Hệ PT"
         },
@@ -633,7 +633,7 @@
         {
           "id": "dinh-luong-10-q23",
           "questionNumber": 23,
-          "text": "Cho tam giác $ABC$ và các khẳng định sau:\\n(I) $\\cos \\frac{A}{2} = \\sin \\left( \\frac{B}{2} + \\frac{C}{2} \\right)$;\\n(II) $\\cos (A + B - 2C) = -\\cos (3C)$;\\n(III) $\\tan \\left( \\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2} \\right) > 1$;\\n(IV) $\\tan \\frac{A}{2} + \\tan \\frac{B}{2} + \\tan \\frac{C}{2} > 0$.\\nTrong số các khẳng định trên, có bao nhiêu khẳng định đúng?",
+          "text": "Cho tam giác $ABC$ và các khẳng định sau:\n(I) $\\cos \\frac{A}{2} = \\sin \\left( \\frac{B}{2} + \\frac{C}{2} \\right)$;\n(II) $\\cos (A + B - 2C) = -\\cos (3C)$;\n(III) $\\tan \\left( \\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2} \\right) > 1$;\n(IV) $\\tan \\frac{A}{2} + \\tan \\frac{B}{2} + \\tan \\frac{C}{2} > 0$.\nTrong số các khẳng định trên, có bao nhiêu khẳng định đúng?",
           "options": [
             {
               "id": "opt-23-a",
@@ -654,7 +654,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-23-c",
-          "explanation": "**Ta có:** \\n$\\cos \\frac{A}{2} = \\cos \\left( 90^\\circ - \\left( \\frac{B}{2} + \\frac{C}{2} \\right) \\right) = \\sin \\left( \\frac{B}{2} + \\frac{C}{2} \\right) \\Rightarrow$ Khẳng định (I) đúng.\\n$\\cos (A + B - 2C) = \\cos (180^\\circ - C - 2C) = \\cos (180^\\circ - 3C) = -\\cos (3C) \\Rightarrow$ Khẳng định (II) đúng.\\n$\\tan \\left( \\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2} \\right) = \\tan \\left( \\frac{A + B + C}{2} \\right) = \\tan 90^\\circ$ không xác định do $\\cos 90^\\circ = 0 \\Rightarrow$ Khẳng định (III) sai.\\n$0^\\circ < \\widehat{A}, \\widehat{B}, \\widehat{C} < 180^\\circ \\Rightarrow 0^\\circ < \\frac{\\widehat{A}}{2}, \\frac{\\widehat{B}}{2}, \\frac{\\widehat{C}}{2} < 90^\\circ \\Rightarrow \\tan \\frac{A}{2} > 0, \\tan \\frac{B}{2} > 0, \\tan \\frac{C}{2} > 0 \\Rightarrow$ khẳng định (IV) đúng.\\nVậy có 3 khẳng định đúng.",
+          "explanation": "**Ta có:** \n$\\cos \\frac{A}{2} = \\cos \\left( 90^\\circ - \\left( \\frac{B}{2} + \\frac{C}{2} \\right) \\right) = \\sin \\left( \\frac{B}{2} + \\frac{C}{2} \\right) \\Rightarrow$ Khẳng định (I) đúng.\n$\\cos (A + B - 2C) = \\cos (180^\\circ - C - 2C) = \\cos (180^\\circ - 3C) = -\\cos (3C) \\Rightarrow$ Khẳng định (II) đúng.\n$\\tan \\left( \\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2} \\right) = \\tan \\left( \\frac{A + B + C}{2} \\right) = \\tan 90^\\circ$ không xác định do $\\cos 90^\\circ = 0 \\Rightarrow$ Khẳng định (III) sai.\n$0^\\circ < \\widehat{A}, \\widehat{B}, \\widehat{C} < 180^\\circ \\Rightarrow 0^\\circ < \\frac{\\widehat{A}}{2}, \\frac{\\widehat{B}}{2}, \\frac{\\widehat{C}}{2} < 90^\\circ \\Rightarrow \\tan \\frac{A}{2} > 0, \\tan \\frac{B}{2} > 0, \\tan \\frac{C}{2} > 0 \\Rightarrow$ khẳng định (IV) đúng.\nVậy có 3 khẳng định đúng.",
           "subject": "Toán học",
           "topic": "Lượng giác & Oxy"
         },
@@ -766,7 +766,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-27-a",
-          "explanation": "Số phần tử không gian mẫu: $n (\\Omega) = 52.51.50.49$.\n+ Số cách chọn 2 lá màu đỏ: $C_{26}^2$\n+ Số cách chọn 2 lá màu đen: $C_{26}^2$\n- Số cách sắp xếp 4 lá được chọn là $4!$\n\nVậy số phần tử của biến cố “rút được 2 lá màu đen và 2 lá màu đỏ” là $n\n- **(A)** = 4!. C_{26}^2. C_{26}^2$.\n\nSuy ra $P\n- **(A)** = \\frac{n (A)}{n (\\Omega)} = \\frac{4!. C_{26}^2. C_{26}^2}{52.51.50.49} = \\frac{325}{833}$.",
+          "explanation": "Số phần tử không gian mẫu: $n (\\Omega) = 52.51.50.49$.\n+ Số cách chọn 2 lá màu đỏ: $C_{26}^2$\n+ Số cách chọn 2 lá màu đen: $C_{26}^2$\n- Số cách sắp xếp 4 lá được chọn là $4!$\n\nVậy số phần tử của biến cố “rút được 2 lá màu đen và 2 lá màu đỏ” là $n$\n- **(A)** = 4!. C_{26}^2. C_{26}^2$.$\n\nSuy ra $P$\n- **(A)** = $\\frac{n (A)}{n (\\Omega)} = \\frac{4!. C_{26}^2. C_{26}^2}{52.51.50.49} = \\frac{325}{833} .$",
           "subject": "Toán học",
           "topic": "Xác suất & Thống kê"
         },
@@ -829,7 +829,7 @@
         {
           "id": "dinh-luong-10-q30",
           "questionNumber": 30,
-          "text": "Hệ phương trình $\\left\\{\\begin{array}{l}x+y-\\sqrt{xy}=3\\\\\\sqrt{x+1}+\\sqrt{y+1}=4\\end{array}\\right.$ có nghiệm thuộc đường thẳng nào trong các đường thẳng sau đây?",
+          "text": "Hệ phương trình $\\left\\{\\begin{array}{l}x+y-\\sqrt{xy}=3\\sqrt{x+1}+\\sqrt{y+1}=4\\end{array}\\right.$ có nghiệm thuộc đường thẳng nào trong các đường thẳng sau đây?",
           "options": [
             {
               "id": "opt-30-a",
@@ -850,7 +850,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-30-b",
-          "explanation": "Điều kiện: $x \\ge -1, y \\ge -1, xy \\ge 0$\n\n**Ta có:** $\\left\\{\\begin{array}{l}x+y-\\sqrt{xy}=3\\\\\\sqrt{x+1}+\\sqrt{y+1}=4\\end{array}\\right.$\n$\\Leftrightarrow \\left\\{\\begin{array}{l}x+y-\\sqrt{xy}=3\\\\x+y+2+2\\sqrt{(x+1)(y+1)}=16\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}x+y-\\sqrt{xy}=3\\\\x+y+2\\sqrt{x+y+xy+1}=14\\end{array}\\right.$\nĐặt $\\left\\{\\begin{array}{l}x+y=a \\quad (a \\ge -2)\\\\\\sqrt{xy}=b \\quad (b \\ge 0)\\end{array}\\right.$ ($a^2 \\ge 4b^2$) ta được hệ phương trình\n$\\left\\{\\begin{array}{l}a-b=3\\\\a+2\\sqrt{a+b^2+1}=14\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}a=3+b\\\\2\\sqrt{b^2+b+4}=11-b\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}a=3+b\\\\3b^2+26b-105=0\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}b=3\\\\a=6\\end{array}\\right.$\n$\\Rightarrow \\left\\{\\begin{array}{l}x+y=6\\\\\\sqrt{xy}=3\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}x+y=6\\\\xy=9\\end{array}\\right.$\n$\\Rightarrow x, y$ là nghiệm của phương trình $X^2 - 6X + 9 = 0 \\Leftrightarrow X = 3$\n$\\Rightarrow \\left\\{\\begin{array}{l}x=3\\\\y=3\\end{array}\\right.$ (thỏa mãn đk)\nVậy hệ phương trình có nghiệm duy nhất là $(3; 3)$.",
+          "explanation": "Điều kiện: $x \\ge -1, y \\ge -1, xy \\ge 0$\n\n**Ta có:** $\\left\\{\\begin{array}{l}x+y-\\sqrt{xy}=3\\sqrt{x+1}+\\sqrt{y+1}=4\\end{array}\\right.$\n$\\Leftrightarrow \\left\\{\\begin{array}{l}x+y-\\sqrt{xy}=3\\\\x+y+2+2\\sqrt{(x+1)(y+1)}=16\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}x+y-\\sqrt{xy}=3\\\\x+y+2\\sqrt{x+y+xy+1}=14\\end{array}\\right.$\nĐặt $\\left\\{\\begin{array}{l}x+y=a \\quad (a \\ge -2)\\sqrt{xy}=b \\quad (b \\ge 0)\\end{array}\\right.$ ($a^2 \\ge 4b^2$) ta được hệ phương trình\n$\\left\\{\\begin{array}{l}a-b=3\\\\a+2\\sqrt{a+b^2+1}=14\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}a=3+b\\\\2\\sqrt{b^2+b+4}=11-b\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}a=3+b\\\\3b^2+26b-105=0\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}b=3\\\\\\ a=6\\end{array}\\right.$\n$\\Rightarrow \\left\\{\\begin{array}{l}x+y=6\\sqrt{xy}=3\\end{array}\\right. \\Leftrightarrow \\left\\{\\begin{array}{l}x+y=6\\\\xy=9\\end{array}\\right.$\n$\\Rightarrow x, y$ là nghiệm của phương trình $X^2 - 6X + 9 = 0 \\Leftrightarrow X = 3$\n$\\Rightarrow \\left\\{\\begin{array}{l}x=3\\\\\\ y=3\\end{array}\\right.$ (thỏa mãn đk)\nVậy hệ phương trình có nghiệm duy nhất là $(3; 3)$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -994,7 +994,7 @@
           "options": [],
           "type": "fill-in-the-blank",
           "correctAnswerId": "21",
-          "explanation": "Số lượng bèo ban đầu chiếm $0,04$ diện tích mặt hồ.\\nSau $1$ tuần số lượng bèo là $0,04 \\times 3$ diện tích mặt hồ.\\nSau $2$ tuần số lượng bèo là $0,04 \\times 3^2$ diện tích mặt hồ.\\nSau $n$ tuần số lượng bèo là $0,04 \\times 3^n$ diện tích mặt hồ.\\nĐể bèo phủ kín mặt hồ thì: $0,04 \\times 3^n = 1 \\Rightarrow 3^n = 25 \\Rightarrow n = \\log_3 25$ (tuần).\\nSố ngày tương ứng là $7n = 7\\log_3 25 \\approx 20,51$ (ngày).\\nVậy sau ít nhất $21$ ngày thì bèo hoa dâu sẽ phủ kín mặt hồ.",
+          "explanation": "Số lượng bèo ban đầu chiếm $0,04$ diện tích mặt hồ.\nSau $1$ tuần số lượng bèo là $0,04 \\times 3$ diện tích mặt hồ.\nSau $2$ tuần số lượng bèo là $0,04 \\times 3^2$ diện tích mặt hồ.\nSau $n$ tuần số lượng bèo là $0,04 \\times 3^n$ diện tích mặt hồ.\nĐể bèo phủ kín mặt hồ thì: $0,04 \\times 3^n = 1 \\Rightarrow 3^n = 25 \\Rightarrow n = \\log_3 25$ (tuần).\nSố ngày tương ứng là $7n = 7\\log_3 25 \\approx 20,51$ (ngày).\nVậy sau ít nhất $21$ ngày thì bèo hoa dâu sẽ phủ kín mặt hồ.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -1078,7 +1078,7 @@
         {
           "id": "dinh-luong-10-q48",
           "questionNumber": 48,
-          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](/Images/fig_cau_0048_stem_0_005e0a.png)",
+          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?",
           "options": [
             {
               "id": "opt-48-a",

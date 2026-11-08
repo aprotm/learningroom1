@@ -6,6 +6,7 @@ import { firestore, isFirebaseConfigured } from "./firebase";
 import { tursoDb, isTursoActive } from "./turso";
 
 const EXAMS_DIR = path.join(process.cwd(), "src", "data", "exams");
+const ARCHIVE_EXAMS_DIR = path.join(process.cwd(), "src", "data", "exams_archive");
 const TMP_EXAMS_DIR = path.join(os.tmpdir(), "hsa_exams");
 
 // Global memory cache persistent across serverless invocations in the same container
@@ -217,6 +218,20 @@ export async function getExamById(id: string): Promise<Exam | null> {
     }
   } catch {
     // Not found in static files, fallback to remote
+  }
+
+  // 2b. Check Static Archive Files in src/data/exams_archive (Archived Exams fallback)
+  try {
+    const archiveResolved = path.resolve(ARCHIVE_EXAMS_DIR);
+    const archiveFilePath = path.resolve(archiveResolved, `${sanitizedId}.json`);
+    if (archiveFilePath.startsWith(archiveResolved + path.sep)) {
+      const fileContent = await fs.readFile(archiveFilePath, "utf-8");
+      const exam: Exam = JSON.parse(fileContent);
+      setCache(exam);
+      return exam;
+    }
+  } catch {
+    // Not found in archive
   }
 
   // 3. Check Firestore

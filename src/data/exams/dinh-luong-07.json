@@ -150,7 +150,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-5-a",
-          "explanation": "Điều kiện: \\begin{cases} x \\neq -\\frac{\\pi}{12} + k\\pi \\\\ x \\neq -\\frac{5\\pi}{12} + k\\pi \\end{cases}\n$5\\left(\\sin x + \\frac{4\\cos^3 x - 4\\sin^3 x - 3\\cos x + 3\\sin x}{1 + 2\\sin 2x}\\right) = \\cos 2x + 3$\n$\\Leftrightarrow 5\\left[\\sin x + \\frac{(\\cos x - \\sin x)(1 + 2\\sin 2x)}{1 + 2\\sin 2x}\\right] = \\cos 2x + 3$\n$\\Leftrightarrow 5\\cos x = \\cos 2x + 3$\n$\\Leftrightarrow 2\\cos^2 x - 5\\cos x + 2 = 0$\n$\\Leftrightarrow \\begin{cases} \\cos x = 2 \\text{ (L)} \\\\ \\cos x = \\frac{1}{2} \\end{cases} \\Leftrightarrow x = \\pm \\frac{\\pi}{3} + k2\\pi$",
+          "explanation": "Điều kiện: \n$\\begin{cases} x \\neq -\\frac{\\pi}{12} + k\\pi \\\\ x \\neq -\\frac{5\\pi}{12} + k\\pi \\end{cases}$\n\n$5\\left(\\sin x + \\frac{4\\cos^3 x - 4\\sin^3 x - 3\\cos x + 3\\sin x}{1 + 2\\sin 2x}\\right) = \\cos 2x + 3$\n$\\Leftrightarrow 5\\left[\\sin x + \\frac{(\\cos x - \\sin x)(1 + 2\\sin 2x)}{1 + 2\\sin 2x}\\right] = \\cos 2x + 3$\n$\\Leftrightarrow 5\\cos x = \\cos 2x + 3$\n$\\Leftrightarrow 2\\cos^2 x - 5\\cos x + 2 = 0$\n$\\Leftrightarrow \\begin{cases} \\cos x = 2 \\text{ (L)} \\\\ \\cos x = \\frac{1}{2} \\end{cases} \\Leftrightarrow x = \\pm \\frac{\\pi}{3} + k2\\pi$",
           "subject": "Toán học",
           "topic": "Tư duy định lượng"
         },
@@ -241,7 +241,7 @@
         {
           "id": "dinh-luong-07-q9",
           "questionNumber": 9,
-          "text": "Cho hàm số $y = x^3 + 3x^2 - 2$ có đồ thị như hình 1 . Đồ thị ở hình 2 là đồ thị của hàm số nào sau đây?\n\n![đồ thị](/Images/fig_cau_0009_stem_0_31d438.png)\n\n![đồ thị](/Images/fig_cau_0009_stem_1_1757d3.png)",
+          "text": "Cho hàm số $y = x^3 + 3x^2 - 2$ có đồ thị như hình 1 . Đồ thị ở hình 2 là đồ thị của hàm số nào sau đây?",
           "options": [
             {
               "id": "opt-9-a",
@@ -265,7 +265,10 @@
           "explanation": "Ta có\n$y = f(x) = |x^3 + 3x^2 - 2| = \\begin{cases} x^3 + 3x^2 - 2 &, x^3 + 3x^2 - 2 \\ge 0 \\\\ -(x^3 + 3x^2 - 2) &, x^3 + 3x^2 - 2 < 0 \\end{cases}$\nDo đó đồ thị của hàm số $y = f(x) = |x^3 + 3x^2 - 2|$ có được bằng cách giữ nguyên phần đồ thị $(C)$ bên trên trục hoành $Ox$ và lấy đối xứng qua trục $Ox$ phần đồ thị bên dưới trục $Ox$ của đồ thị $(C)$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": "/Images/fig_cau_0009_stem_0_31d438.png"
+          "imageUrl": "/Images/fig_cau_0009_stem_0_31d438.png",
+          "is_quarantined": true,
+          "quarantine_reason": "pending_review",
+          "quarantine_notes": "Cách ly thủ công từ Admin Studio"
         },
         {
           "id": "dinh-luong-07-q10",
@@ -522,7 +525,7 @@
         {
           "id": "dinh-luong-07-q19",
           "questionNumber": 19,
-          "text": "Cho hàm số $f(x)$ liên tục và là hàm số chẵn trên $\\mathbb{R}$ thỏa mãn $I=\\int\\limits_{0}^{3} f(x) \\mathrm{d}x=6$. Tính tích phân\n$$J=\\int\\limits_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x . f(3 \\sin x) \\mathrm{d}x.$$",
+          "text": "Cho hàm số $f(x)$ liên tục và là hàm số chẵn trên $\\mathbb{R}$ thỏa mãn $I=\\int\\limits_{0}^{3} f(x) \\mathrm{d}x=6$. Tính tích phân\n$J=\\int\\limits_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x . f(3 \\sin x) \\mathrm{d}x.$",
           "options": [
             {
               "id": "opt-19-a",
@@ -879,7 +882,7 @@
           ],
           "type": "multiple-choice",
           "correctAnswerId": "opt-31-a",
-          "explanation": "**Ta có:** $x^2+y+(x^2-x).2020^{x+y}=(2x^2-x+y).2020^{x-x^2}$\n$\\Leftrightarrow (x^2+y).2020^{x^2-x}+(x^2-x).2020^{x+y}=2x^2-x+y$\n$\\Leftrightarrow (x^2+y).\\left(2020^{x^2-x}-1\\right)+(x^2-x).\\left(2020^{x+y}-1\\right)=0$ (1)\nNếu $(x^2+y)(x^2-x)\\neq 0$ thì $(1) \\Leftrightarrow \\frac{2020^{x^2-x}-1}{x^2-x}+\\frac{2020^{x+y}-1}{x^2+y}=0$ (2)\nDễ thấy vế trái của\n- **(2)** luôn dương nên suy ra\n- **(1)** không xảy ra\n\nDo đó $(1) \\Leftrightarrow \\left[\\begin{array}{l}x^2-x=0\\\\x^2+y=0\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x=0\\\\x=1\\\\x^2=-y\\end{array}\\right.$\nVới $y=-1$ thì có ba giá trị $x$ thỏa mãn đề bài.\nYêu cầu bài toán $\\Leftrightarrow -y>0 \\Leftrightarrow y<0$\nDo $y$ nguyên nằm trong khoảng $(-2021;+\\infty)$ nên $y \\in \\{-2020;-2019;...;-1\\}$.\nVậy có $2020$ số nguyên $y$ thỏa mãn yêu cầu bài toán.",
+          "explanation": "**Ta có:** $x^2+y+(x^2-x).2020^{x+y}=(2x^2-x+y).2020^{x-x^2}$\n$\\Leftrightarrow (x^2+y).2020^{x^2-x}+(x^2-x).2020^{x+y}=2x^2-x+y$\n$\\Leftrightarrow (x^2+y).\\left(2020^{x^2-x}-1\\right)+(x^2-x).\\left(2020^{x+y}-1\\right)=0$ (1)\nNếu $(x^2+y)(x^2-x)\\neq 0$ thì $(1) \\Leftrightarrow \\frac{2020^{x^2-x}-1}{x^2-x}+\\frac{2020^{x+y}-1}{x^2+y}=0$ (2)\nDễ thấy vế trái của\n- **(2)** luôn dương nên suy ra\n- **(1)** không xảy ra\n\nDo đó $(1) \\Leftrightarrow \\left[\\begin{array}{l}x^2-x=0\\\\x^2+y=0\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x=0\\\\\\ x=1\\\\x^2=-y\\end{array}\\right.$\nVới $y=-1$ thì có ba giá trị $x$ thỏa mãn đề bài.\nYêu cầu bài toán $\\Leftrightarrow -y>0 \\Leftrightarrow y<0$\nDo $y$ nguyên nằm trong khoảng $(-2021;+\\infty)$ nên $y \\in \\{-2020;-2019;...;-1\\}$.\nVậy có $2020$ số nguyên $y$ thỏa mãn yêu cầu bài toán.",
           "subject": "Toán học",
           "topic": "Mũ & Logarit"
         },
@@ -987,7 +990,10 @@
           "explanation": "Vì $AD, KJ$ cùng thuộc mặt phẳng $(ABD)$ nên $E$ là giao điểm của $KJ$ và $AD$ (do $E = AD \\cap (IJK)$).\n$\\Rightarrow E \\in (ABD)$.\nMặt khác, $\\begin{cases} CD \\subset (BCD) \\\\ CD \\cap (ABD) = D \\end{cases} \\Rightarrow E \\notin CD$.\nTrong mặt phẳng $(ABC)$, gọi $F = IK \\cap BC$.\n$\\Rightarrow \\begin{cases} F \\in IK \\subset (IJK) \\\\ F \\in BC \\subset (BCD) \\end{cases} \\Rightarrow F \\in (IJK) \\cap (BCD)$\nVậy $d = FJ = (IJK) \\cap (BCD)$. Khi đó, $d$ và $AB$ chéo nhau.\nGọi $O$ là giao điểm của $d$ với $CD$.\n\n**Ta có:**\n$\\begin{cases} I \\in (IJK) \\\\ I \\in AC \\subset (ACD) \\end{cases} \\Rightarrow I \\in (IJK) \\cap (ACD)$\n$\\begin{cases} O \\in FJ \\subset (IJK) \\\\ O \\in CD \\subset (ACD) \\end{cases} \\Rightarrow O \\in (IJK) \\cap (ACD)$\n$\\begin{cases} E \\in KJ \\subset (IJK) \\\\ E \\in AD \\subset (ACD) \\end{cases} \\Rightarrow E \\in (IJK) \\cap (ACD)$\nVậy $I, O, E$ thẳng hàng.\nÁp dụng định lý Menelaus trong tam giác $ABC$ với ba điểm thẳng hàng $K, I, F$\n\n**ta có:**\n$\\frac{KA}{KB} \\cdot \\frac{FB}{FC} \\cdot \\frac{IC}{IA} = 1 \\Rightarrow \\frac{FB}{FC} = 2$.\nÁp dụng định lý Menelaus trong tam giác $DBC$ với ba điểm thẳng hàng $J, O, F$\n\n**ta có:**\n$\\frac{JD}{JB} \\cdot \\frac{FB}{FC} \\cdot \\frac{OC}{OD} = 1 \\Rightarrow \\frac{OC}{OD} = \\frac{3}{2}$.\nVậy $\\frac{OC}{OD} = \\frac{3}{2}$.\nÁp dụng định lý Menelaus trong tam giác $ABD$ với ba điểm thẳng hàng $K, J, E$\n\n**ta có:**\n$\\frac{KB}{KA} \\cdot \\frac{EA}{ED} \\cdot \\frac{JD}{JB} = 1 \\Rightarrow \\frac{EA}{ED} = 3$.\nÁp dụng định lý Menelaus trong tam giác $AIE$ với ba điểm thẳng hàng $C, O, D$\n\n**ta có:**\n$\\frac{DE}{DA} \\cdot \\frac{CA}{CI} \\cdot \\frac{OI}{OE} = 1 \\Rightarrow \\frac{OI}{OE} = \\frac{2}{3}$.\nVậy $\\frac{OI}{OE} = \\frac{2}{3}$.\nVậy $\\frac{OI}{OE} \\cdot \\frac{OC}{OD} = \\frac{2}{3} \\cdot \\frac{3}{2} = 1$.",
           "subject": "Toán học",
           "topic": "Tọa độ Oxyz",
-          "imageUrl": "/Images/fig_cau_0042_stem_0_ffbf50.png"
+          "imageUrl": "/Images/fig_cau_0042_stem_0_ffbf50.png",
+          "is_quarantined": true,
+          "quarantine_reason": "pending_review",
+          "quarantine_notes": "Cách ly thủ công từ Admin Studio"
         },
         {
           "id": "dinh-luong-07-q43",
