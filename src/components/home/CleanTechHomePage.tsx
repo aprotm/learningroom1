@@ -1250,7 +1250,7 @@ export function CleanTechHomePage({
                 }`}
               >
                 <span>{pill.label}</span>
-                <span className={`px-2 py-0.5 rounded-full font-sans text-[11px] font-bold tabular-nums ${
+                <span className={`px-2 py-0.5 rounded-full font-sans text-xs font-bold tabular-nums ${
                   activeFilter === pill.id ? "bg-white/20 text-white" : "bg-[#F1F5F9] text-[#475569]"
                 }`}>
                   {pill.count}
