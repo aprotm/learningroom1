@@ -71,6 +71,33 @@ function validateQuestionConstraints(q) {
             autoFixable: true,
         });
     }
+    // Check malformed \r\right or ight) escape defects (Group 1 defect)
+    const rightEscapeRegex = /(?:\\r\\right|\r\\?right|(?<!\\r)(?<!r)ight(?=[)\]}|.]))/i;
+    if (rightEscapeRegex.test(text)) {
+        violations.push({
+            code: "MALFORMED_RIGHT_DELIMITER",
+            field: "text",
+            message: "Đề bài chứa lỗi escape KaTeX: '\\r\\right)' hoặc 'ight)', gây vỡ KaTeX hiển thị chữ đỏ",
+            severity: "blocking",
+            autoFixable: true,
+        });
+    }
+    // Check nested single $ inside display math $$...$$ (Group 1 defect)
+    const hasNestedDollar = (str) => {
+        if (!str || !str.includes("$$")) return false;
+        const blocks = str.match(/\$\$[\s\S]+?\$\$/g);
+        if (!blocks) return false;
+        return blocks.some((b) => /(?<!\\)\$/.test(b.slice(2, -2)));
+    };
+    if (hasNestedDollar(text)) {
+        violations.push({
+            code: "NESTED_LATEX_DELIMITERS",
+            field: "text",
+            message: "Phát hiện dấu '$' đơn lẻ bị lồng bên trong khối '$$...$$', làm vỡ bộ phân tích KaTeX",
+            severity: "blocking",
+            autoFixable: true,
+        });
+    }
     // Check unclosed LaTeX environments
     const beginMatches = text.match(/\\begin\{([a-zA-Z*]+)\}/g) || [];
     const endMatches = text.match(/\\end\{([a-zA-Z*]+)\}/g) || [];
@@ -168,6 +195,24 @@ function validateQuestionConstraints(q) {
                 });
             }
             checkDollarParity(optText, "options", `Phương án ${optLabel}`);
+            if (rightEscapeRegex.test(optText)) {
+                violations.push({
+                    code: "MALFORMED_RIGHT_DELIMITER",
+                    field: "options",
+                    message: `Phương án ${optLabel} chứa lỗi escape KaTeX: '\\r\\right)' hoặc 'ight)'`,
+                    severity: "blocking",
+                    autoFixable: true,
+                });
+            }
+            if ((0, latexHelper_1.detectBareLatex)(optText)) {
+                violations.push({
+                    code: "BARE_LATEX_COMMANDS",
+                    field: "options",
+                    message: `Phương án ${optLabel} chứa ký hiệu LaTeX trần chưa được bọc bởi dấu $`,
+                    severity: "blocking",
+                    autoFixable: true,
+                });
+            }
             if (malformedTagRegex.test(optText)) {
                 violations.push({
                     code: "MALFORMED_HTML_IN_OPTION",
@@ -243,9 +288,65 @@ function validateQuestionConstraints(q) {
             }
         }
     }
-    // 8. Explanation Validation
+    // 8. Group Instruction & Passage Structure Constraints (Group 2 defect)
+    const gi = q.groupInstruction;
+    if (gi && typeof gi === "string") {
+        if (gi.includes("\n\n") || gi.length > 250) {
+            violations.push({
+                code: "PASSAGE_IN_GROUP_INSTRUCTION",
+                field: "structure",
+                message: "Trường groupInstruction chứa cả bài đọc (> 250 ký tự hoặc nhiều đoạn) thay vì câu chỉ dẫn 1 dòng",
+                severity: "blocking",
+                autoFixable: false,
+            });
+        }
+    }
+    const passageTitle = q.passageTitle;
+    if (passageTitle && typeof passageTitle === "string" && passageTitle.length > 80) {
+        violations.push({
+            code: "PASSAGE_TITLE_TOO_LONG",
+            field: "structure",
+            message: `passageTitle dài ${passageTitle.length} ký tự (vượt ngưỡng 80 ký tự), có nguy cơ vỡ layout tiêu đề`,
+            severity: "warning",
+            autoFixable: false,
+        });
+    }
+    // Orphan Passage Question Constraint (Group 2 defect)
+    const passageRefRegex = /(?:đoạn trích|văn bản trên|bài thơ trên|theo tác giả trong đoạn|đoạn \(\d+\))/i;
+    if (passageRefRegex.test(text)) {
+        const hasSharedPassage = Boolean(q.sharedPassage || q.passage || q.contextId);
+        const hasLongGi = gi && typeof gi === "string" && gi.length > 50;
+        if (!hasSharedPassage && !hasLongGi) {
+            violations.push({
+                code: "ORPHAN_PASSAGE_QUESTION",
+                field: "text",
+                message: "Câu hỏi tham chiếu đoạn trích/văn bản nhưng thiếu sharedPassage/passage đính kèm (câu hỏi mồ côi)",
+                severity: "blocking",
+                autoFixable: false,
+            });
+        }
+    }
+    // 9. Explanation Validation
     if (q.explanation) {
         checkDollarParity(q.explanation, "explanation", "Lời giải chi tiết");
+        if (rightEscapeRegex.test(q.explanation)) {
+            violations.push({
+                code: "MALFORMED_RIGHT_DELIMITER",
+                field: "explanation",
+                message: "Lời giải chứa lỗi escape KaTeX: '\\r\\right)' hoặc 'ight)'",
+                severity: "blocking",
+                autoFixable: true,
+            });
+        }
+        if (hasNestedDollar(q.explanation)) {
+            violations.push({
+                code: "NESTED_LATEX_DELIMITERS",
+                field: "explanation",
+                message: "Lời giải có dấu '$' đơn lẻ bị lồng bên trong khối '$$...$$'",
+                severity: "blocking",
+                autoFixable: true,
+            });
+        }
     }
     const blockingErrors = violations.filter((v) => v.severity === "blocking").map((v) => `[${v.code}] ${v.message}`);
     const warnings = violations.filter((v) => v.severity === "warning").map((v) => `[${v.code}] ${v.message}`);
@@ -266,6 +367,11 @@ function autoRemediateQuestion(q) {
     // 1. Heal unclosed delimiters in text
     if (typeof clone.text === "string" && clone.text) {
         let t = (0, latexHelper_1.healUnclosedDelimiters)(clone.text);
+        // Fix TeX escape defects (\r\right and ight)
+        t = t.replace(/(?:\\r|\r)\\?right/g, "\\right");
+        t = t.replace(/(?<!r)ight([)\]}|.])/g, "\\right$1");
+        // Normalize nested $ inside $$...$$
+        t = t.replace(/\$\$([\s\S]*?)\$\$/g, (_m, inner) => "$$" + inner.replace(/(?<!\\)\$/g, "") + "$$");
         // Normalize image paths
         t = t.replace(/!\[([^\]]*)\]\(Images\/([^)]+)\)/g, "![$1](/Images/$2)");
         // Normalize malformed HTML tag whitespace
@@ -280,8 +386,14 @@ function autoRemediateQuestion(q) {
         for (const opt of clone.options) {
             if (typeof opt.text === "string" && opt.text) {
                 let ot = (0, latexHelper_1.healUnclosedDelimiters)(opt.text);
+                ot = ot.replace(/(?:\\r|\r)\\?right/g, "\\right");
+                ot = ot.replace(/(?<!r)ight([)\]}|.])/g, "\\right$1");
                 ot = ot.replace(/<\s*(\/)?\s*(u|b|i|strong|em|mark)\s*>/gi, "<$1$2>");
                 ot = ot.replace(/!\[([^\]]*)\]\(Images\/([^)]+)\)/g, "![$1](/Images/$2)");
+                // Auto-wrap bare LaTeX in options if not already wrapped
+                if ((0, latexHelper_1.detectBareLatex)(ot) && !ot.includes("$")) {
+                    ot = `$${ot}$`;
+                }
                 opt.text = ot;
             }
             if (typeof opt.imageUrl === "string" && opt.imageUrl.startsWith("Images/")) {
@@ -305,6 +417,9 @@ function autoRemediateQuestion(q) {
     // 4. Heal explanation
     if (typeof clone.explanation === "string" && clone.explanation) {
         let exp = (0, latexHelper_1.healUnclosedDelimiters)(clone.explanation);
+        exp = exp.replace(/(?:\\r|\r)\\?right/g, "\\right");
+        exp = exp.replace(/(?<!r)ight([)\]}|.])/g, "\\right$1");
+        exp = exp.replace(/\$\$([\s\S]*?)\$\$/g, (_m, inner) => "$$" + inner.replace(/(?<!\\)\$/g, "") + "$$");
         exp = exp.replace(/!\[([^\]]*)\]\(Images\/([^)]+)\)/g, "![$1](/Images/$2)");
         exp = exp.replace(/<\s*(\/)?\s*(u|b|i|strong|em|mark)\s*>/gi, "<$1$2>");
         clone.explanation = exp;

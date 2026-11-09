@@ -648,7 +648,7 @@ export function CleanTechHomePage({
                         <FileText className="w-4 h-4 text-[#2563EB] shrink-0" />
                         <span>{currentQ.passageTitle || "Ngữ liệu đọc hiểu tham chiếu"}</span>
                       </div>
-                      <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                      <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
                         Giao diện chùm CBT
                       </span>
                     </div>

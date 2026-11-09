@@ -1,4 +1,4 @@
-﻿const test = require("node:test");
+const test = require("node:test");
 const assert = require("node:assert");
 const {
   validateQuestionConstraints,
@@ -325,5 +325,92 @@ test("HSA Exam Authoring, Extraction & Assembly Constraints Suite", async (t) =>
     const res = validateExamAssemblyConstraints(compliantExam);
     assert.strictEqual(res.valid, true, "Compliant Section 1 exam must pass with zero blocking errors");
     assert.strictEqual(res.blockingErrors.length, 0);
+  });
+
+  // -------------------------------------------------------------
+  // PART 3: Quy chuẩn theo HSA_QUESTION_AUTHORING_DEFECT_SPECIFICATION
+  // -------------------------------------------------------------
+
+  await t.test("12. Blocks question with malformed TeX escape (\\r\\right or ight) and auto-heals it", () => {
+    const brokenEscapeQ = {
+      id: "q-test-escape",
+      text: "Cho điểm $I\\left(-\\dfrac{3}{16}; \\dfrac{1}{8}; \\dfrac{1}{2}ight)$ và biểu thức $S = \\left(\\vec{a}\\r\\right)$.",
+      options: [
+        { id: "A", text: "$1$" },
+        { id: "B", text: "$2$" },
+        { id: "C", text: "$3$" },
+        { id: "D", text: "$4$" },
+      ],
+      correctAnswerId: "A",
+      type: "multiple-choice",
+    };
+    const res = validateQuestionConstraints(brokenEscapeQ);
+    assert.strictEqual(res.valid, false, "Must fail due to malformed right delimiter");
+    assert.ok(res.violations.some((v) => v.code === "MALFORMED_RIGHT_DELIMITER"));
+
+    const healed = autoRemediateQuestion(brokenEscapeQ);
+    assert.ok(!healed.text.includes("\\r\\right"), "Must eliminate \\r\\right");
+    assert.ok(!healed.text.includes("2ight)"), "Must eliminate ight)");
+    assert.ok(healed.text.includes("\\right)"), "Must normalize to \\right)");
+  });
+
+  await t.test("13. Blocks question with nested $ inside $$...$$ and auto-heals it", () => {
+    const nestedQ = {
+      id: "q-test-nested",
+      text: "Biểu thức biến đổi như sau:\n$$S = 8MI^2 + $a$ + $b$$",
+      options: [
+        { id: "A", text: "$1$" },
+        { id: "B", text: "$2$" },
+        { id: "C", text: "$3$" },
+        { id: "D", text: "$4$" },
+      ],
+      correctAnswerId: "A",
+      type: "multiple-choice",
+    };
+    const res = validateQuestionConstraints(nestedQ);
+    assert.strictEqual(res.valid, false, "Must fail due to nested $");
+    assert.ok(res.violations.some((v) => v.code === "NESTED_LATEX_DELIMITERS"));
+
+    const healed = autoRemediateQuestion(nestedQ);
+    assert.ok(!healed.text.includes("$a$"), "Must strip nested $ from within $$...$$");
+    assert.ok(healed.text.includes("$$S = 8MI^2 + a + b$$"), "Display math must be preserved without inner $");
+  });
+
+  await t.test("14. Blocks question with entire passage crammed into groupInstruction", () => {
+    const crammedGiQ = {
+      id: "q-test-crammed-gi",
+      text: "Xác định phong cách ngôn ngữ của văn bản trên.",
+      groupInstruction: "Dựa vào thông tin dưới đây để trả lời:\n\n(1) Pháp chạy, Nhật hàng, vua Bảo Đại thoái vị. Dân ta đã đánh đổ các xiềng xích thực dân gần một trăm năm nay để gây dựng nên nước Việt Nam Dân chủ Cộng hòa...\n(Hồ Chí Minh, Tuyên ngôn Độc lập, Ngữ văn 12)",
+      options: [
+        { id: "A", text: "Chính luận" },
+        { id: "B", text: "Nghệ thuật" },
+        { id: "C", text: "Báo chí" },
+        { id: "D", text: "Khoa học" },
+      ],
+      correctAnswerId: "A",
+      type: "multiple-choice",
+    };
+    const res = validateQuestionConstraints(crammedGiQ);
+    assert.strictEqual(res.valid, false, "Must fail because groupInstruction contains multiple paragraphs");
+    assert.ok(res.violations.some((v) => v.code === "PASSAGE_IN_GROUP_INSTRUCTION"));
+  });
+
+  await t.test("15. Blocks orphan passage question referencing text without sharedPassage", () => {
+    const orphanQ = {
+      id: "q-test-orphan",
+      text: "Xác định phép liên kết về hình thức được sử dụng trong đoạn trích của văn bản trên.",
+      options: [
+        { id: "A", text: "Phép nối" },
+        { id: "B", text: "Phép lặp" },
+        { id: "C", text: "Phép thế" },
+        { id: "D", text: "Phép liên tưởng" },
+      ],
+      correctAnswerId: "A",
+      type: "multiple-choice",
+      // No sharedPassage, passage, or contextId!
+    };
+    const res = validateQuestionConstraints(orphanQ);
+    assert.strictEqual(res.valid, false, "Must fail because passage question has no reference text");
+    assert.ok(res.violations.some((v) => v.code === "ORPHAN_PASSAGE_QUESTION"));
   });
 });
