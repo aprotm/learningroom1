@@ -113,3 +113,59 @@ Agent tự động nhận diện tag này để sinh cặp hình: màn hình b�
      git push origin main
      git push anti main
      ```
+
+---
+
+## 7. ĐẶC TẢ DUNG LƯỢNG LƯU TRỮ & HẠN MỨC (STORAGE & LIMIT BENCHMARKS)
+
+### 7.1. Hạn mức trên GitHub (`learningroom` & `learningroom1`)
+* **Giới hạn từng file đơn lẻ:**
+  * File $< 50\text{ MB}$: Tải lên bình thường.
+  * File $50\text{ MB} - 100\text{ MB}$: GitHub kích hoạt cảnh báo vàng (Warning).
+  * File $> 100\text{ MB}$: **GitHub chặn hoàn toàn (Push bị Reject)**. Bắt buộc cấu hình Git LFS (Large File Storage) nếu bắt buộc lưu trữ.
+* **Giới hạn dung lượng Repository:**
+  * Khuyến nghị: $< 1\text{ GB}$.
+  * Hạn mức trần (Hard cap): $5\text{ GB}$.
+* **Hiện trạng dự án thực tế:**
+  * Thư mục `.git`: **130 MB** (chỉ chiếm xấp xỉ **2.6%** hạn mức 5 GB của GitHub).
+  * File nặng nhất: Ảnh mockup tablet `cbt-hero-tablet-mockup.jpg` chỉ **0.5 MB**.
+  * Toàn bộ thư mục nặng: `node_modules` (968 MB) và `.next` (438 MB) đã được chặn an toàn trong `.gitignore`, không bao giờ bị push lên remote.
+
+### 7.2. Hạn mức trên Cloud Linux VM
+* **Dung lượng đĩa:** Phân vùng `/home/antigravity` có tổng cộng 19 GB, hiện đang dùng 2.5 GB, còn trống **16 GB (86% dung lượng trống)**.
+* **RAM & CPU:** 8 GB RAM, 2 vCPU.
+* **Quy chuẩn chạy nền:** Dev server Next.js chạy qua `run_command` với cờ `IsDaemon: true` trên cổng `3000`.
+* **Cơ chế làm nóng (Pre-warming):** Sau khi khởi động server, dùng lệnh `curl` gọi trước các route `/`, `/exams`, `/exam/dinh-luong-01` để nạp cache, giảm thời gian phản hồi từ 15 giây xuống **~160 ms**.
+
+---
+
+## 8. NHẬT KÝ THAY ĐỔI & TRÍCH XUẤT QUYẾT ĐỊNH (CHANGE LOG & MEMORY EXTRACT)
+
+### 8.1. Các thay đổi đã đồng bộ
+* **Mật khẩu Quản trị viên (Admin Account):** Mật khẩu chính thức cập nhật thành `18121812aB` (đã mã hóa bcrypt trong `src/data/db/users.json`, xác thực qua `src/lib/db.ts` và `src/app/admin/login/page.tsx`).
+* **Cấu hình nhúng Webview:** Gỡ bỏ header `X-Frame-Options: SAMEORIGIN` trong `next.config.ts` để iframe preview IDE không bị chặn cross-origin.
+* **Tối ưu trải nghiệm bộ tính điểm (`TargetScoreCalculator.tsx`):**
+  * Mở rộng kích thước nút stepper `[ - ]` và `[ + ]` thành 36x36px (`w-9 h-9`), icon `w-4 h-4`, hiệu ứng nảy tactile `active:scale-90`.
+  * Hỗ trợ click trực tiếp trên thanh tiến trình phân khúc 3 phần (Toán / Văn / Tự chọn) để chuyển điểm mục tiêu ngay lập tức.
+  * Active pill của 14 trường đại học hiển thị viền nổi `ring-2 ring-emerald-400 font-extrabold` và kích hoạt hiệu ứng cuộn mượt xuống bảng điểm chuẩn.
+* **Khôi phục tài nguyên ảnh:** Thay thế đường dẫn hỏng bằng symlink tương đối trong `public/images/`.
+
+### 8.2. Đặc tả nâng cấp UI/UX Pro Max cho Admin Studio (`src/app/admin/(dashboard)/reports/page.tsx`)
+* **Vấn đề phản ánh từ Lead:** Khi thao tác "Đã khắc phục" hoặc "Cô lập", trang web bị reload, DOM co về 0, mất vị trí cuộn chuột; hộp thoại xác nhận là `window.confirm` mặc định gây gián đoạn trải nghiệm; thiếu chức năng chọn nhiều câu để xử lý hàng loạt.
+* **Quy chuẩn giải pháp đã thống nhất:**
+  1. **Optimistic In-Place Update (Bảo toàn Scroll 100%):**
+     * Tuyệt đối không bật cờ `loading = true` khi thao tác trên từng thẻ báo cáo (vì `loading = true` sẽ unmount toàn bộ danh sách, làm sụt chiều cao trang về 0 và giật scroll về đỉnh).
+     * Cập nhật trực tiếp trạng thái thẻ trong bộ nhớ React State trong vòng 16ms (đổi huy hiệu màu, tăng/giảm thẻ KPI).
+     * Gọi API đồng bộ ngầm. Thay thế toàn bộ `window.alert` bằng Toast thông báo nổi góc màn hình.
+  2. **Quarantine Modal (Screen xác nhận cô lập chuyên nghiệp):**
+     * Header cảnh báo khiên bảo vệ `ShieldAlert` màu hổ phách.
+     * Thẻ tóm tắt hiển thị rõ: ID câu hỏi, tên đề thi, nội dung đề bài và phản ánh của thí sinh.
+     * Bảng minh bạch tác động (Impact Summary): Ẩn câu hỏi khỏi phòng thi học sinh, chuyển trạng thái vé sang "Đang xem xét (Đã cô lập)".
+     * Chip chọn lý do nhanh: *Sai đề/thiếu dữ kiện*, *Lệch đáp án*, *Lỗi LaTeX/mờ hình*, *Khác*.
+  3. **Multi-Choice & Floating Bulk Action Bar:**
+     * Checkbox tròn ở từng thẻ báo cáo + checkbox "Chọn tất cả" trên thanh lọc.
+     * Khi chọn $\ge 1$ câu, thanh tác vụ nổi bo tròn kính mờ xuất hiện ở đáy màn hình (`fixed bottom-6 z-50 backdrop-blur-md`):
+       * `[Cô lập tất cả đã chọn]`
+       * `[Đánh dấu đã khắc phục hàng loạt]`
+       * `[Chuyển trạng thái Đang xem xét]`
+       * `[Bác bỏ hàng loạt]`
