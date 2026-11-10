@@ -1,102 +1,110 @@
-# QUY CHUẨN KỸ THUẬT HÌNH VẼ SVG VECTOR THUẦN ĐEN TRẮNG (HSA MONOCHROME SVG)
+# QUY CHUẨN KỸ THUẬT HÌNH VẼ SVG VECTOR THUẦN ĐEN TRẮNG (HSA MONOCHROME SVG STANDARD)
 
-> Áp dụng bắt buộc cho: Toàn bộ hình vẽ minh họa, hình học không gian, đồ thị hàm số, sơ đồ tư duy toán học khi nạp vào ngân hàng câu hỏi (JSON) và render trên nền tảng HSARoom.
+> [!IMPORTANT]
+> **QUAN TRỌNG: TÀI LIỆU QUY CHUẨN KỸ THUẬT NỀN TẢNG (CORE SPECIFICATION)**
+> Tài liệu này tóm lược các nguyên lý thiết kế đồ họa hình học. Bộ quy chuẩn chi tiết đầy đủ với 10 cổng kiểm tra tự động G1–G10, công thức cỡ chữ theo tỉ lệ viewBox, và biểu mẫu nghiệm thu bắt buộc xem tại: [SVG_RENDER_RULES.md](./SVG_RENDER_RULES.md) (Nguồn sự thật tối cao).
+
+> Áp dụng bắt buộc cho: Toàn bộ hình vẽ minh họa, hình học không gian, đồ thị hàm số, sơ đồ số liệu khi nạp vào ngân hàng câu hỏi (JSON) và render trên nền tảng HSA.
+> Phương châm: **Toán học chính xác – Nhị phân đen trắng 100% – Chống đè nét – Không lộ đáp án – Sinh hình từ tham số giải tích, cấm vẽ tay.**
 
 ---
 
-## 1. KỶ LUẬT BẢNG MÀU THUẦN ĐEN TRẮNG (PURE MONOCHROME)
+## 1. NGUYÊN TẮC BẮT BUỘC VỀ NGUỒN GỐC HÌNH VẼ (FIGURE SPEC & GENERATION)
 
-1. **Tuyệt đối không dùng màu sắc:**
-   - ❌ **CẤM:** Dùng mực đỏ, xanh dương, xanh lá, vàng, cam hoặc các dải màu gradient.
-   - ✅ **BẮT BUỘC:** Chỉ sử dụng các giá trị màu đơn sắc chuẩn mực:
-     - Nét vẽ / Chữ: `#000000` (đen tuyệt đối).
-     - Nền: Trong suốt (`fill="none"`) hoặc `#FFFFFF` (trắng).
-     - Miền nghiệm / bóng kỹ thuật (nếu có): `#F1F5F9` (Slate-100) kết hợp mẫu gạch sọc đen/xám nhạt `#CBD5E1` (`patterns`).
+1. **CẤM tuyệt đối tự gõ tọa độ Bézier và tọa độ điểm theo cảm tính:**
+   - ❌ **CẤM:** Dùng lệnh Bézier `C x1,y1 x2,y2 x,y` hoặc `S/Q` tự bịa làm phẳng đáy parabol, méo đồ thị bậc ba, gãy khúc cực trị.
+   - ❌ **CẤM:** Tự đoán tọa độ điểm 3D trong không gian dẫn đến lệch tỉ lệ cạnh, sai góc, ba điểm thẳng hàng bị gãy.
+   - ✅ **BẮT BUỘC:** Mỗi hình vẽ phải được định nghĩa bằng một cấu trúc đặc tả toán học (`figure_spec` JSON hoặc dataclass Python):
+     - Đồ thị giải tích ($y = f(x)$, $y = g(x)$): Lấy mẫu liên tục tối thiểu **200 điểm** $(x_i, y_i = f(x_i))$ với bước nhảy đều $dx \le 0.02$. Dựng đường cong bằng polyline `<path d="M x0,y0 L x1,y1 ... L xn,yn" />`.
+     - Tọa độ các điểm đặc biệt (cực trị, giao điểm, điểm thuộc đồ thị): Phải được tính toán trực tiếp từ phương trình hàm số, không được ước lượng.
+     - Hình không gian 3D: Tính toán tọa độ không gian 3 chiều thực tế $(x, y, z)$, sau đó áp dụng **một ma trận chiếu cố định** (phối cảnh hoặc trục đo xiên cân/cavalier) để chuyển sang tọa độ phẳng $(X, Y)$ trên canvas.
+     - Miền diện tích hình phẳng: Bắt buộc tạo từ danh sách điểm lấy mẫu khép kín của hai đường cong biên (`M ... L ... L ... Z`), cấm vẽ hình thấu kính hoặc hình đa giác xấp xỉ tự do.
+
+2. **Kỷ luật kiểm định "Đề bài vs Hình vẽ" (Verification Table Invariant):**
+   - Trước khi vẽ: Trích xuất toàn bộ ràng buộc từ đề bài (góc $\alpha$, tỉ lệ cạnh $AB:CD$, giá trị tại gốc $f(0), g(0)$, vị trí điểm chia tỉ lệ, nghiệm giao điểm).
+   - Sau khi vẽ: Script Python phải tính toán đo ngược lại từ chính tọa độ trong chuỗi SVG sinh ra và xuất bảng đối chiếu.
+   - **Dung sai tối đa cho phép:**
+     + Sai số góc: $\le 1^\circ$.
+     + Sai số tỉ lệ độ dài: $\le 2\%$.
+     + Điểm thuộc đường cong: Sai số khoảng cách $\le 1\text{ px}$.
+
+---
+
+## 2. KỶ LUẬT BẢNG MÀU THUẦN NHỊ PHÂN ĐEN TRẮNG (100% PURE MONOCHROME)
+
+1. **Tuyệt đối chỉ dùng 2 giá trị màu:**
+   - ✅ Mực nét vẽ / Chữ / Điểm: `#000000` (đen tuyệt đối).
+   - ✅ Nền canvas / Nền che chữ: `#ffffff` (trắng tuyệt đối) hoặc trong suốt (`fill="none"`).
+   - ❌ **CẤM TOÀN BỘ CÁC MÀU XÁM VÀ MÀU ĐƠN SẮC NGOÀI:** Cấm tuyệt đối `#cbd5e1`, `#f1f5f9`, `#64748b`, `#f8fafc`, `#cccccc`, `#e2e8f0` và các màu xanh/đỏ/vàng.
+   - Miền gạch sọc / Miền diện tích: BẮT BUỘC dùng thẻ `<pattern>` chuẩn với các nét gạch đen `#000000` (`stroke-width="1.0"` hoặc `1.2"`) trên nền trắng `#ffffff`.
 
 2. **Phân cấp độ dày nét vẽ (Stroke Hierarchy - 4 cấp độ chuẩn):**
-   - **Cấp 1 - Đường bao ngoài & Cạnh nhìn thấy:** `stroke-width="1.8"`, nét liền (`solid`).
+   - **Cấp 1 - Đường bao ngoài & Cạnh nhìn thấy & Đồ thị chính:** `stroke-width="1.8"`, nét liền (`solid`).
    - **Cấp 2 - Cạnh khuất & Đường gióng phụ:** `stroke-width="1.2"`, nét đứt (`stroke-dasharray="6,4"`).
    - **Cấp 3 - Trục tọa độ Oxy & Mũi tên vectơ:** `stroke-width="1.4"`, đầu mũi tên đặc (`stealth`).
-   - **Cấp 4 - Ký hiệu góc vuông & Cung góc:** `stroke-width="1.0"`.
-
-3. **Quy tắc thể hiện Miền nghiệm & Miền gạch sọc (Hatching & Shading):**
-   - Đối với bài toán hệ bất phương trình hoặc tích phân có "miền không tô màu / miền tô màu":
-     - ❌ **CẤM:** Để trắng toàn bộ đồ thị khi bài toán nói về miền nghiệm tô màu/không tô màu.
-     - ✅ **BẮT BUỘC:** Miền bị loại bỏ (không thỏa mãn) PHẢI được phủ lớp nền `#F1F5F9` (Slate-100) kết hợp pattern gạch sọc đen/xám nhạt `#CBD5E1` (`stroke-width="1.2" stroke-linecap="round"`).
-     - Miền nghiệm cần chọn giữ nguyên màu nền trắng (`#FFFFFF`) hoặc trong suốt để tạo độ tương phản tối đa.
+   - **Cấp 4 - Ký hiệu góc vuông & Đường lưới phụ:** `stroke-width="1.0"`.
 
 ---
 
-## 2. KỸ THUẬT HÌNH HỌC, ĐỒ THỊ GIẢI TÍCH & PHÉP CHIẾU 3D CHÍNH XÁC
+## 3. TYPOGRAPHY, NHÃN & KỸ THUẬT CHỐNG ĐÈ NÉT (ANTI-COLLISION)
 
-1. **CẤM tuyệt đối vẽ đồ thị hàm số bằng điểm điều khiển Bezier đoán mò (`C x1,y1 x2,y2 x,y`):**
-   - ❌ **CẤM:** Tự bịa tọa độ điều khiển Bezier làm biến dạng đa thức, gãy khúc cực trị, tạo hình gậy khúc côn cầu hoặc nhọn hoắt như chữ V.
-   - ✅ **BẮT BUỘC:** Mọi đồ thị hàm số ($y = ax^3+bx^2+cx+d$, parabol $y = ax^2+bx+c$, sóng hình sin, phân thức) PHẢI được tính toán tọa độ giải tích thực tế qua thuật toán lấy mẫu tối thiểu **60 đến 100 điểm** $(x_i, y_i = f(x_i))$ với bước nhảy đều $dx \le 0.05$:
-     `<path d="M x0,y0 L x1,y1 L x2,y2 ... L xn,yn" stroke-width="1.8" />`
-   - Đảm bảo điểm cực trị, điểm uốn và các giao điểm tương giao khớp chính xác 100% với nghiệm của phương trình đại số.
+1. **Bảo vệ nhãn chống nét vẽ chém ngang (Halo / Paint-Order Stroke):**
+   - Mọi thẻ `<text>` chứa nhãn đỉnh, tên biến, số đo, biểu thức BẮT BUỘC phải có thuộc tính:
+     ```xml
+     paint-order="stroke fill" stroke="#ffffff" stroke-width="3px" stroke-linejoin="round"
+     ```
+   - Lớp viền trắng dày `3px` sẽ tự động xóa sạch các nét đè qua thân chữ mà không làm biến dạng font chữ toán.
 
-2. **Ký hiệu góc vuông trong không gian 3D:**
-   - Hai nhánh của góc vuông bắt buộc phải **song song chính xác** với hai vectơ chỉ phương của hai cạnh tạo nên góc vuông đó theo góc nhìn phối cảnh trục đo.
-   - ❌ **CẤM:** Vẽ góc vuông phẳng 2D góc 90° bằng hai nét vuông góc đứng/ngang làm sai lệch hình chiếu không gian.
+2. **Quy chuẩn ký tự toán học & Font chữ:**
+   - **Font chữ:** Duy nhất 1 họ font serif toán học trên toàn bộ hệ thống:
+     `font-family="'Times New Roman', 'KaTeX_Main', serif"`
+     Cấm pha trộn font sans-serif vào các hình toán.
+   - **Dấu trừ chuẩn:** Bắt buộc dùng ký tự Unicode `−` (`U+2212`), cấm dùng dấu gạch nối hyphen `-`.
+   - **Chỉ số dưới:** Bắt buộc dùng `<tspan baseline-shift="sub" font-size="0.75em">` (hoặc `dy="3"`), cấm viết dồn ngang hàng như `t1`, `u6`, `A1`.
 
-3. **Quy tắc phân tách nét tại giao điểm (Intersections):**
-   - Tuyệt đối không vẽ một nét liền hoặc một nét đứt dài xuyên suốt khi cạnh bị che khuất một phần.
-   - Bắt buộc chia thành hai đoạn riêng biệt:
-     - Đoạn nằm sau mặt phẳng: Nét đứt `stroke-dasharray="6,4"`, `stroke-width="1.2"`.
-     - Đoạn lộ ra ngoài khối: Nét liền `stroke-width="1.8"`.
-
-4. **Chống gai nhọn vỡ nét (Corner Rounding):**
-   - Thẻ `<svg>` hoặc nhóm `<g>` bắt buộc phải khai báo:
-     `stroke-linecap="round"` và `stroke-linejoin="round"`.
-
-5. **Giới hạn biên đồ thị & Vùng đệm an toàn viền khung (Safety Padding Invariant):**
-   - Mọi phần tử hình học, đường thẳng, và chữ viết PHẢI nằm cách biên `viewBox="0 0 W H"` tối thiểu `45px` ở 4 cạnh:
-     $x \ge 45$, $x \le W - 45$, $y \ge 35$, $y \le H - 35$.
-   - Các nhãn nằm sát biên phải bắt buộc dùng `text-anchor="end"` để chữ trải ngược vào lòng khung hình, tuyệt đối không dùng `text-anchor="start"` khiến chữ tràn ra ngoài màn hình và bị chém cụt.
+3. **Chấm tròn điểm (Point Dot):**
+   - Bán kính chuẩn `r="2.0"` (tối đa `r="2.5"`), `fill="#000000"`, `stroke="#ffffff" stroke-width="0.5"`.
+   - Cấm vẽ chấm to thô kệch `r="3.5"` hay `r="4.0"`.
 
 ---
 
-## 3. KIỂU CHỮ & NHÃN ĐỈNH (TYPOGRAPHY & LABELS)
+## 4. KỶ LUẬT BẢO MẬT ĐỀ BÀI (ANTI-SOLUTION-LEAK)
 
-1. **Font chữ chuẩn toán học có chân (Serif Math Typography):**
-   - Thẻ `<svg>` gốc bắt buộc khai báo thuộc tính:
-     `font-family="Times New Roman, KaTeX_Math, Cambria Math, serif"`
-   - Toàn bộ nhãn đỉnh, tên biến, chữ số trên trục phải in nghiêng có chân (`font-style="italic"`), tạo cảm giác chỉn chu, đồng nhất với sách giáo khoa và KaTeX.
-   - Cỡ chữ đỉnh chính ($S, A, B, C, M, N$): `font-size="14px"`.
-   - Cỡ chữ chỉ số phụ và giá trị trục ($x, y, O, 1, 2$): `font-size="12px"`.
-
-2. **Kích thước Chấm tròn Đỉnh (Point Dot Radius):**
-   - BẮT BUỘC dùng bán kính `r="2.0"` (tối đa `r="2.5"`), tuyệt đối không dùng `r="3.5"` hay `r="4.0"` tạo đốm mực đen thô kệch che lấp đường nét.
-
-3. **Vị trí nhãn đỉnh & Khoảng cách an toàn (Label Offsets & Clearances):**
-   - Nhãn chữ cái PHẢI cách tâm điểm tối thiểu `12px - 14px`, căn lề theo đúng hướng vector:
-     - Đỉnh trên: `text-anchor="middle"`, vị trí $y - 10$.
-     - Đỉnh dưới: `text-anchor="middle"`, vị trí $y + 16$.
-     - Đỉnh bên trái: `text-anchor="end"`, vị trí $x - 10$.
-     - Đỉnh bên phải: `text-anchor="start"`, vị trí $x + 10$.
-   - Các chữ số tọa độ ($O, 1, 2, -1...$) PHẢI cách trục tọa độ và vạch chia tối thiểu `12px`, tuyệt đối không để số tọa độ chạm hoặc đè lên đường nét vẽ của đồ thị hàm số hay đường đứt nét.
-
-4. **Giản lược thông số kích thước trên hình vẽ:**
-   - Trên hình vẽ chỉ ghi tên các đỉnh ($A, B, C...$), các nhãn trục ($x, y, O$), và tên đường cong ($y = f(x)$).
-   - ❌ **CẤM:** Chú thích thông số đo đạc ($12\text{ cm}, 6\text{ cm}, 380\text{ m}, h = 25/3\text{ m}$) chằng chịt trực tiếp lên hình vẽ. Toàn bộ số liệu đưa vào phần văn bản lời giải bên dưới để hình vẽ luôn tinh giản, thoáng đãng.
+1. **Tuyệt đối không lộ đáp án và dữ kiện suy luận trên hình của đề bài:**
+   - ❌ **CẤM:** Vẽ sẵn nghiệm phương trình (ví dụ: vẽ đường $y = -1$ và đánh dấu $t_1 = -2, t_2 = 1$).
+   - ❌ **CẤM:** Đánh dấu sẵn các điểm gặp nhau (ví dụ: $A_1, A_2, A_3, A_4$).
+   - ❌ **CẤM:** Vẽ sẵn tiếp tuyến nằm ngang ($f'(2) = 0$).
+   - ❌ **CẤM:** Ghi tiêu đề hay ký hiệu nhóm trùng với phát biểu cần chọn.
+   - ❌ **CẤM:** Ghi sẵn độ lệch pha $\Delta x = 3/4\lambda$ hoặc đường tiệm cận/cắt phụ của bước giải.
+2. **Quy tắc Single Source Figure ID:**
+   - Mỗi hình vẽ gốc chỉ mang đúng 1 `figure_id` duy nhất.
+   - Câu hỏi và lời giải tham chiếu chung 1 ID đó, không nhân bản hình trùng lặp gây phình dữ liệu.
 
 ---
 
-## 4. QUY CHUẨN THẺ SVG TRÊN NỀN TẢNG WEB
+## 5. QUY CHUẨN KỸ THUẬT WEB & RESPONSIVE
 
-1. **Thẻ gốc `<svg>` chuẩn responsive:**
+1. **Cấu trúc thẻ `<svg>` gốc:**
    ```xml
-   <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" 
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 W H" width="100%" 
         stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round"
-        font-family="Times New Roman, KaTeX_Math, Cambria Math, serif"
-        class="w-full max-h-[360px] h-auto mx-auto select-none">
+        font-family="Times New Roman, KaTeX_Math, Cambria Math, serif">
+     <defs>...</defs>
      ...
    </svg>
    ```
+2. **CẤM thuộc tính `height="auto"` trực tiếp trên thẻ `<svg>`:**
+   - Thuộc tính `height="auto"` trên thẻ SVG không hợp lệ theo chuẩn SVG specification và sẽ làm hình bị phình cao tới `800px` trên các trình duyệt thiếu CSS reset Tailwind.
+   - Chỉ dùng thuộc tính `viewBox="0 0 W H"` và `width="100%"`. Tỉ lệ khung hình (aspect ratio) sẽ do trình duyệt tự nội suy chính xác.
 
-2. **Bắt buộc dùng `viewBox`, cấm hardcode kích thước pixel cố định:**
-   - Dùng `viewBox="0 0 W H"` để hình tự co giãn theo tỷ lệ trên mọi thiết bị mà không vỡ hạt hay tràn lề.
+---
 
-3. **Làm sạch mã SVG (Clean SVG):**
-   - Loại bỏ toàn bộ thẻ metadata, comment, thuộc tính rác từ các phần mềm đồ họa.
-   - Chỉ giữ các thẻ hình học cơ bản: `<path>`, `<line>`, `<circle>`, `<polygon>`, `<text>`, `<defs>`.
+## 6. QUY TRÌNH NGHIỆM THU 5 BƯỚC BẮT BUỘC (KARPATHY GATE)
+
+Trước khi đóng gói hoặc báo hoàn thành bất kỳ bộ hình nào, BẮT BUỘC phải chạy qua script kiểm thử tự động với 5 chốt chặn:
+
+1. **Chốt 1 - Kiểm tra số học (Math Verification):** Đo lại trực tiếp từ tọa độ SVG: các góc lệch $\le 1^\circ$, các tỉ lệ lệch $\le 2\%$, các điểm nằm trên đường cong lệch $\le 1\text{ px}$.
+2. **Chốt 2 - Đo va chạm nhãn (Label Collision):** Không có tâm chữ hoặc bounding box nhãn nằm đè lên giao điểm hoặc đường stroke chính khi chưa có viền bảo vệ `paint-order`.
+3. **Chốt 3 - Lọc lộ đáp án (Solution Token Filter):** Quét toàn bộ nội dung `<text>` trong SVG đề bài để đảm bảo không xuất hiện bất kỳ từ khóa nào trong danh sách `solution_tokens` của bài toán.
+4. **Chốt 4 - Lọc kỹ thuật (Technical Lint):** Không có `height="auto"`, không có mã màu ngoài `#000000` và `#ffffff`, cấu trúc `<svg>...</svg>` hợp lệ.
+5. **Chốt 5 - Render kiểm chứng bằng Chromium (Visual Contact Sheet):** Sử dụng headless Chromium chụp ảnh render thực tế của từng hình và ghép ảnh tổng hợp để người duyệt đối soát.
