@@ -52,6 +52,12 @@ Mỗi loại hình có tỉ lệ `viewBox` và giới hạn `max-width` tương 
 * **Kỷ luật nếp gấp di động (Fold Discipline):** Chiều cao hiển thị của hình luôn $\le 320\text{px}$ trên màn hình di động $385\text{px}$ để đảm bảo **Thân đề + Hình vẽ + Cả 4 phương án [A], [B], [C], [D]** cùng hiển thị trên 1 màn hình đầu tiên mà không bị trôi trang.
 * **Công thức cỡ chữ toán học:** $\text{font-size} \ge 11 \times \dfrac{W_{\text{viewBox}}}{340}$ (chữ không nhỏ dưới $11\text{px}$ khi co về điện thoại).
 * **Bảo vệ nhãn (Halo anti-collision):** Mọi `<text>` bắt buộc có `paint-order="stroke fill" stroke="#ffffff" stroke-width="3px" stroke-linejoin="round"`.
+* **Khoảng cách nhãn tọa độ (Coordinate Clearance):** Số đo tọa độ ($O, 1, 2$) và vạch chia phải cách xa trục và đường kẻ đồ thị tối thiểu **$14\text{px}$** để tránh dính nét.
+* **Quy tắc Miền nghiệm Bất phương trình (Shading & Hatching):**
+  * Miền bị loại bỏ (không thỏa mãn): Bắt buộc phủ nền vàng nhạt `#FEF9C3` kết hợp kẻ sọc xám `#CBD5E1` (`stroke-width="1.2"`).
+  * Miền nghiệm khả thi: Giữ nguyên màu nền trắng `#ffffff`.
+* **Giới hạn biên đồ thị (Containment):** Nét vẽ đường thẳng hay parabol phải kết thúc trước khi chạm biên `viewBox` tối thiểu `20px`, tuyệt đối không để nét vẽ chém tràn ra ngoài khung.
+* **Vị trí nhãn đường thẳng ($m, n, d$):** Đặt in đậm nghiêng ở **đầu mút tự do** ngoài cùng của đường thẳng, không đặt ở đoạn giữa thân hay tại giao điểm.
 * **Chấm đỉnh:** Bán kính cố định $r = 2.0$ (tối đa $2.5$), cấm vẽ chấm to thô $r=3.5-4.0$.
 * **Font duy nhất:** `'Times New Roman', 'KaTeX_Main', serif`.
 * **CẤM:** Thuộc tính `height="auto"` trực tiếp trên thẻ `<svg>` (gây lỗi phình 800px). Bắt buộc dùng `style="height: auto; max-width: ...;"`.
@@ -82,13 +88,33 @@ Agent tự động nhận diện tag này để sinh cặp hình: màn hình b�
 
 ## 5. PHÒNG NGỪA 6 NHÓM DỊ TẬT KATEX & MA TRẬN ĐỀ THI
 
-1. **Dị tật TeX Escape:** Ký hiệu `\right)` trong chuỗi JSON phải luôn có 2 gạch chéo `\\right)`. Quét regex `/(^|[^a-zA-Z\\])ight[)\]}|.]/` phải luôn trả về 0 kết quả (chống mã điều khiển Carriage Return `\r\right)`).
-2. **Dị tật Công thức nhiều dòng:** Mọi khối `$$...$$` có dấu xuống dòng `\\` bắt buộc bọc trong `\begin{aligned} ... \end{aligned}`.
+1. **Dị tật TeX Escape & Bẫy Regex Hoàn Nguyên:**
+   * Ký hiệu `\right)` trong chuỗi JSON phải luôn có 2 gạch chéo `\\right)`. Quét regex `rightEscapeRegex` phải luôn trả về 0 kết quả (chống mã điều khiển Carriage Return `\r\right)` và biến thể mất nét `ight)`).
+   * **Bẫy Regex nghiêm trọng:** Tuyệt đối không dùng `replace(/(^|[^\\])ight([)\]}|.])/g, "$1\\right$2")` vì ký tự đứng trước `ight` trong `\right)` là `r`, khớp với `[^\\]` và biến ngược lại thành `r\right)` (gây chữ đỏ KaTeX).
+   * **Công thức chuẩn tắc bắt buộc:**
+     ```javascript
+     const rightEscapeRegex = /(?:\\r\\right|\r\\?right|(?<!\\r)(?<!r)ight(?=[)\]}|.]))/i;
+     t = t.replace(/(?:\\r|\r)\\?right/g, "\\right");
+     t = t.replace(/(?<!r)ight([)\]}|.])/g, "\\right$1");
+     ```
+2. **Dị tật Lồng Dấu `$` & Công thức nhiều dòng:**
+   * Tuyệt đối không lồng dấu `$` đơn lẻ bên trong khối `$$...$$`. Khi tự sửa lỗi, strip toàn bộ `$` nằm trong `$$...$$`.
+   * Mọi khối `$$...$$` có dấu xuống dòng `\\` bắt buộc bọc trong `\begin{aligned} ... \end{aligned}`.
 3. **Dị tật Ngữ liệu Đọc hiểu:** Cấm nhồi toàn bộ bài trích vào `groupInstruction`. Bắt buộc phân tách 3 trường:
    * `passageTitle`: Nhãn ngắn $\le 60$ ký tự (ví dụ: `"Tuyên ngôn Độc lập - Hồ Chí Minh"`).
    * `groupInstruction`: 1 câu chỉ dẫn duy nhất (ví dụ: `"Dựa vào thông tin dưới đây để trả lời các câu hỏi từ 16 đến 20:"`).
    * `sharedPassage`: Chứa nội dung văn bản thuần túy.
-4. **Dị tật Ma trận Đề:** Phần 1 Tư duy Định lượng bắt buộc có đúng 35 câu trắc nghiệm 4 lựa chọn + 15 câu điền số ngắn.
+   * Chặn hoàn toàn câu hỏi mồ côi (*orphan passage question*) nhắc tới bài trích nhưng thiếu `sharedPassage`.
+4. **Dị tật Ma trận Đề:** Phần 1 Tư duy Định lượng bắt buộc có đúng 35 câu trắc nghiệm 4 lựa chọn + 15 câu điền số ngắn, đồng hồ độc lập 75 phút.
+5. **Dị tật Phương án & Khóa đáp án:**
+   * Mọi biểu thức toán trong options bắt buộc bọc trong `$...$`, cấm để lệnh LaTeX trần.
+   * `correctAnswerId` phải khớp 1-1 với `id` của một trong các phần tử trong `options`.
+6. **Kỷ luật Đối soát Ground-Truth & Phân định Stem vs Explanation:**
+   * Cấm tạo vector SVG từ ảnh crop lẻ loi nếu chưa đối chiếu với file gốc `_SLICE_DE0001_VERIFIED/chunk_xxx.png` để tránh hallucination (như crop nhầm options thành BBT hay chèn công thức rác).
+   * `imageUrl`: Chỉ dành cho hình vẽ thuộc về đề bài gốc.
+   * Toàn bộ hình dựng thêm, hình học 3D giải thích, bảng xét dấu đạo hàm thuộc về bài giải bắt buộc chuyển vào `explanation`.
+7. **Chốt chặn Typography WCAG AA:**
+   * Cấm sử dụng class micro-text dưới 12px (như `text-[11px]`, `text-[10px]`) trên toàn bộ component giao diện. Kích thước chữ nhỏ nhất cho phép là `text-xs` (12px).
 
 ---
 
@@ -104,12 +130,17 @@ Agent tự động nhận diện tag này để sinh cặp hình: màn hình b�
      Start-Process "C:\Program Files\Google\Chrome\Application\chrome.exe" `
        -ArgumentList "--headless", "--disable-gpu", "--screenshot=path\to\shot.png", "--window-size=1280,2400", "file:///path/to/page.html" -Wait
      ```
-3. **Cơ chế Đồng bộ 2 Remote Git:**
+3. **Quy trình Vận hành Git 2 Tầng Remote (Dev Test vs Product):**
    * Repository `hsa-practice-platform` kết nối với 2 remote đồng thời:
-     * `origin`: `https://github.com/aprotm/learningroom.git`
-     * `anti`: `https://github.com/aprotm/learningroom1.git`
-   * Bất kỳ commit nào cũng phải đẩy lên cả hai:
+     * `anti`: `https://github.com/aprotm/learningroom1.git` (Môi trường Dev Test - Thử nghiệm tính năng, sửa bug, kiểm thử)
+     * `origin`: `https://github.com/aprotm/learningroom.git` (Môi trường Product - Triển khai sản phẩm chính thức)
+   * **Quy tắc phân tầng:** Mọi thay đổi chưa được nghiệm thu phải đẩy lên `anti`. Chỉ đẩy vào `origin` khi:
+     1. `tests/exam-assembly-constraints.test.js` đạt 15/15 subtests PASS.
+     2. `tests/homepage-uiux-motion.test.js` đạt 6/6 tests PASS.
+     3. `tsc --noEmit` đạt 0 lỗi biên dịch.
+     4. Người dùng kiểm tra và phê duyệt.
+   * **Lệnh chuẩn:**
      ```bash
-     git push origin main
-     git push anti main
+     git push anti main     # Thử nghiệm trên Dev Test
+     git push origin main   # Đóng gói đưa vào Product chính thức
      ```

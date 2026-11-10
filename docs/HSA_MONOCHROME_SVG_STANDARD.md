@@ -66,6 +66,24 @@
    - Bán kính chuẩn `r="2.0"` (tối đa `r="2.5"`), `fill="#000000"`, `stroke="#ffffff" stroke-width="0.5"`.
    - Cấm vẽ chấm to thô kệch `r="3.5"` hay `r="4.0"`.
 
+4. **Khoảng cách nhãn tọa độ (Coordinate Clearance):**
+   - Các chữ số tọa độ ($O, 1, 2, -1...$) và vạch chia PHẢI có khoảng cách an toàn tối thiểu **`14px`** so với trục tọa độ và đường kẻ đồ thị.
+   - Tuyệt đối không để số tọa độ chạm hoặc đè lên đường nét vẽ của hàm số.
+
+5. **Giới hạn biên đồ thị trong khung (Bounding Box Containment):**
+   - Mọi đường thẳng hàm số $y = ax + b$, parabol hay đồ thị hàm số PHẢI nằm gọn bên trong phạm vi của hệ trục tọa độ hoặc vùng `clipPath`.
+   - Đầu mút của đường thẳng đồ thị phải cách biên `viewBox` tối thiểu `20px`, cấm vẽ đường thẳng thò dài vượt ra ngoài khung làm tràn viền giao diện.
+
+6. **Định vị nhãn tên đường thẳng ($m, n, d, \Delta$):**
+   - Tên đường thẳng phải được đặt ở **đầu mút tự do** ngoài cùng của đường thẳng, lệch ra ngoài `10px - 15px`.
+   - In đậm nghiêng (`font-style="italic" font-weight="bold"`), cỡ chữ `15px` để dễ nhận diện từ xa.
+   - Tuyệt đối không đặt nhãn ở đoạn thân giữa đường hoặc gần các giao điểm.
+
+7. **Quy tắc đặc thù Miền nghiệm Bất phương trình (Hatching & Shading):**
+   - Đối với bài toán hệ bất phương trình đề cập tới "miền không tô màu / miền tô màu":
+     - Miền bị loại bỏ (không thỏa mãn): Bắt buộc phủ lớp nền `#FEF9C3` kết hợp pattern gạch sọc `#CBD5E1` (`stroke-width="1.2"`).
+     - Miền nghiệm khả thi: Giữ nguyên màu nền trắng `#ffffff` hoặc trong suốt để học sinh nhận diện ngay lập tức.
+
 ---
 
 ## 4. KỶ LUẬT BẢO MẬT ĐỀ BÀI (ANTI-SOLUTION-LEAK)
@@ -108,3 +126,42 @@ Trước khi đóng gói hoặc báo hoàn thành bất kỳ bộ hình nào, B�
 3. **Chốt 3 - Lọc lộ đáp án (Solution Token Filter):** Quét toàn bộ nội dung `<text>` trong SVG đề bài để đảm bảo không xuất hiện bất kỳ từ khóa nào trong danh sách `solution_tokens` của bài toán.
 4. **Chốt 4 - Lọc kỹ thuật (Technical Lint):** Không có `height="auto"`, không có mã màu ngoài `#000000` và `#ffffff`, cấu trúc `<svg>...</svg>` hợp lệ.
 5. **Chốt 5 - Render kiểm chứng bằng Chromium (Visual Contact Sheet):** Sử dụng headless Chromium chụp ảnh render thực tế của từng hình và ghép ảnh tổng hợp để người duyệt đối soát.
+
+
+---
+
+## 7. QUY CHUẨN ĐỊNH VỊ VÀ KIỂM THỬ SỐ ĐO GÓC (ANGLE MEASUREMENT & ARCS STANDARD)
+
+1. **Toán học hóa tọa độ số đo góc bằng tọa độ cực (Polar Coordinate Calculation):**
+   - ❌ **CẤM:** Gán tọa độ tĩnh bằng tay (hardcoded pixel offset) cho số đo góc (ví dụ: `(x0 - 52, y0 - 16)`).
+   - ✅ **BẮT BUỘC:** Mọi số đo góc ($\alpha^\circ$) phải được tính toán tự động bằng lượng giác tọa độ cực từ tọa độ đỉnh góc $(x_0, y_0)$, góc phân giác $\theta_{\text{bisector}}$, và bán kính đặt nhãn $R$:
+     $$x = x_0 \pm R \cos(\theta_{\text{bisector}}), \quad y = y_0 \mp R \sin(\theta_{\text{bisector}})$$
+
+2. **Quy tắc phân vùng góc và hành lang tia (Angle Sector & Corridor Rules):**
+   - **Cung đơn / Góc độc lập:** Nhãn số đo góc phải nằm bên trong lòng cung, dọc theo đúng tia phân giác $\theta_{\text{bisector}} = \frac{\theta_{\text{start}} + \theta_{\text{end}}}{2}$ với bán kính an toàn $R \approx 0.6 \cdot r_{\text{arc}}$.
+   - **Cung đồng tâm lồng nhau (Concentric Arcs - ví dụ $50^\circ$ và $65^\circ$):**
+     + Cung nhỏ hơn: Đặt trong lòng cung nhỏ dọc theo phân giác của cung nhỏ.
+     + Cung lớn hơn bị tia khác cắt qua: BẮT BUỘC đặt nhãn trong **hành lang thông thoáng giữa 2 tia** ($\theta = \frac{\theta_1 + \theta_2}{2}$), tại bán kính ngoài $R > r_{\text{arc2}}$ (ngay ngoài đỉnh cung lớn).
+     + ❌ **CẤM TUYỆT ĐỐI:** Để góc cực của nhãn $\theta_{\text{text}}$ bị rơi vào miền của góc nhỏ hơn ($\theta_{\text{text}} < \theta_{\text{tia ngăn cách}}$), tránh làm biến dạng trực quan khiến góc lớn trông như nằm bên dưới góc nhỏ.
+
+3. **Chốt kiểm định số đo góc tự động (Angle Placement Verification Assertion):**
+   - Đối với mọi thẻ `<text>` chứa ký hiệu `°`:
+     + Trích xuất tọa độ $(x, y)$ và tính góc cực thực tế so với đỉnh góc: $\theta_{\text{calc}} = \text{atan2}(\Delta y, \Delta x)$.
+     + **Bất biến miền góc (Angle Invariant):** Bắt buộc $\theta_{\text{start}} \le \theta_{\text{calc}} \le \theta_{\text{end}}$ (nhãn phải nằm chính xác trong sector góc của nó).
+     + **Bất biến khoảng cách (Clearance Invariant):** Nhãn không được đè lên các tia cạnh góc và đường cung tròn.
+
+
+---
+
+## 8. QUY CHUẨN ĐƯỜNG KÍCH THƯỚC VÀ CHIỀU CAO (DIMENSION LINES & HEIGHT NOTATION)
+
+1. **Ký hiệu kích thước bằng mũi tên 2 chiều (Double-Headed Vector Arrow):**
+   - ❌ **CẤM:** Dùng đoạn thẳng trần hoặc chỉ có vạch gạch đơn giản không có mũi tên để chỉ chiều cao/khoảng cách, dễ gây hiểu lầm là cạnh của hình học.
+   - ✅ **BẮT BUỘC:** Mọi ký hiệu biểu diễn kích thước, chiều cao, khoảng cách vật lý ($h = 7\text{ m}$, $5\text{ m}$, $12\text{ m}$, $d = 380\text{ m}$) phải sử dụng **đường kích thước có mũi tên 2 chiều** (`add_double_arrow`):
+     + Hai đầu mũi tên đặc (`stealth arrowhead`) hướng về hai đầu mút giới hạn khoảng cách.
+     + Có hai vạch chặn vuông góc (`boundary ticks`) ở hai đầu mút để xác định ranh giới đo lường.
+     + Độ dày nét đường gióng: `stroke-width="1.0"` hoặc `1.1"`.
+
+2. **Vị trí nhãn kích thước:**
+   - Đối với chiều cao thẳng đứng: Đặt nhãn số liệu nằm cạnh mũi tên 2 chiều hoặc ở vị trí thông thoáng, không đè lên thân mũi tên.
+   - Đối với khoảng cách nằm ngang: Đặt nhãn số liệu ngay phía trên hoặc phía dưới đường mũi tên 2 chiều, căn lề giữa (`text-anchor="middle"`).
