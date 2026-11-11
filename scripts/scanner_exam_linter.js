@@ -33,7 +33,7 @@ function scanQuestion(q, idx) {
     while ((match = mathRegex.exec(text)) !== null) {
       const expr = match[1] || match[2];
       try {
-        katex.renderToString(expr.trim(), { throwOnError: true });
+        katex.renderToString(expr.trim(), { throwOnError: true, strict: 'ignore' });
       } catch (err) {
         errors.push(`[Gate 2 - KaTeX] Lỗi parse trong "${field}": "${expr}" -> ${err.message}`);
       }

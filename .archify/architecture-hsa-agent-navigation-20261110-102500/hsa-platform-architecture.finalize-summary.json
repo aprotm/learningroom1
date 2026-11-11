@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "E:\\hsa-practice-platform\\.archify\\architecture-hsa-agent-navigation-20261110-102500\\candidate.json",
+    "sha256": "a27def95c190e9668829fbaf90f51dda6cca462b12086b846699f59eefc2a673",
+    "bytes": 10821
+  },
+  "artifact": {
+    "path": "E:\\hsa-practice-platform\\.archify\\architecture-hsa-agent-navigation-20261110-102500\\hsa-platform-architecture.html",
+    "sha256": "299106f51eb6e9ce30a179582b89fb1764db4c5c5775583d616c41b39920d7b7",
+    "bytes": 875216
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "E:\\hsa-practice-platform\\.archify\\architecture-hsa-agent-navigation-20261110-102500\\hsa-platform-architecture.finalize.json",
+    "summaryReceipt": "E:\\hsa-practice-platform\\.archify\\architecture-hsa-agent-navigation-20261110-102500\\hsa-platform-architecture.finalize-summary.json",
+    "browserCheckReceipt": "E:\\hsa-practice-platform\\.archify\\architecture-hsa-agent-navigation-20261110-102500\\hsa-platform-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-10T03:26:12.052Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 8567,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 1,
+      "routesOverSuggestedBends": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "conn-gates-sizing",
+            "from": "svg_gates",
+            "to": "sizing_fold",
+            "label": "monochrome check",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "conn-gate-cache",
+            "from": "latex_defense",
+            "to": "global_cache",
+            "label": "clean exam feed",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "point": [
+            395,
+            353.99999999999994
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "conn-gate-cache",
+            "from": "latex_defense",
+            "to": "global_cache",
+            "label": "clean exam feed",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "bends": 3,
+          "stretch": 1.089
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "svg_gates → sizing_fold crosses latex_defense → global_cache: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "latex_defense → global_cache needs 3 bends: move node latex_defense or global_cache so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}
