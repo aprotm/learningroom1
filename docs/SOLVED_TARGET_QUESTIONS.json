@@ -848,27 +848,27 @@
     "text": "Cho hàm số $y = f(x)$ có bảng xét dấu đạo hàm như sau:\n\n[FIG_1]\n\nHàm số đã cho đạt cực đại tại điểm nào?",
     "options": [
       {
-        "id": "opt-1-a",
+        "id": "A",
         "text": "$x = -1$",
         "label": "A"
       },
       {
-        "id": "opt-1-b",
+        "id": "B",
         "text": "$x = 2$",
         "label": "B"
       },
       {
-        "id": "opt-1-c",
+        "id": "C",
         "text": "$x = 0$",
         "label": "C"
       },
       {
-        "id": "opt-1-d",
+        "id": "D",
         "text": "$y = -1$",
         "label": "D"
       }
     ],
-    "correctAnswerId": "opt-1-a",
+    "correctAnswerId": "A",
     "type": "multiple-choice",
     "explanation": "**Phương pháp:**\n- Dạng toán: Xác định điểm cực trị của hàm số dựa vào bảng xét dấu đạo hàm.\n- Mấu chốt tư duy: Hàm số $y = f(x)$ đạt cực đại tại điểm $x_0$ khi và chỉ khi đạo hàm $f'(x)$ đổi dấu từ dương sang âm khi đi qua điểm $x_0$.\n\n**Lời giải chi tiết:**\n- Bước 1: Quan sát sự đổi dấu của $f'(x)$ trên các khoảng:\n  $$f'(x) > 0 \\text{ trên khoảng } (-\\infty; -1)$$\n  $$f'(x) < 0 \\text{ trên khoảng } (-1; 2)$$\n  $$f'(x) > 0 \\text{ trên khoảng } (2; +\\infty)$$\n- Bước 2: Xác định điểm cực trị:\n  Khi đi qua điểm $x = -1$, đạo hàm $f'(x)$ đổi dấu từ dương sang âm, do đó hàm số đạt cực đại tại điểm:\n  $$x = -1$$\n  Khi đi qua điểm $x = 2$, đạo hàm $f'(x)$ đổi dấu từ âm sang dương, do đó hàm số đạt cực tiểu tại điểm:\n  $$x = 2$$\n\n**Kết luận:**\n- Điểm cực đại của hàm số là $x = -1$.\n- Đáp án: A",
     "figures": [
@@ -979,27 +979,27 @@
     "text": "Nghiệm của phương trình $5\\left(\\sin x + \\frac{\\sin 3x + \\cos 3x}{1 + 2\\sin 2x}\\right) = \\cos 2x + 3$ là:",
     "options": [
       {
-        "id": "opt-5-a",
+        "id": "A",
         "text": "$x = \\pm \\frac{\\pi}{3} + k2\\pi, \\quad k \\in \\mathbb{Z}$",
         "label": "A"
       },
       {
-        "id": "opt-5-b",
+        "id": "B",
         "text": "$x = \\pm \\frac{\\pi}{6} + k2\\pi, \\quad k \\in \\mathbb{Z}$",
         "label": "B"
       },
       {
-        "id": "opt-5-c",
+        "id": "C",
         "text": "$x = \\pm \\frac{\\pi}{3} + k\\pi, \\quad k \\in \\mathbb{Z}$",
         "label": "C"
       },
       {
-        "id": "opt-5-d",
+        "id": "D",
         "text": "$x = \\pm \\frac{\\pi}{6} + k\\pi, \\quad k \\in \\mathbb{Z}$",
         "label": "D"
       }
     ],
-    "correctAnswerId": "opt-5-a",
+    "correctAnswerId": "A",
     "type": "multiple-choice",
     "explanation": "**Phương pháp:**\n- Dạng toán: Phương trình lượng giác quy về phương trình bậc hai đối với $\\cos x$.\n- Mấu chốt tư duy: Rút gọn biểu thức phân thức lượng giác bằng công thức nhân ba:\n  $$\\sin 3x = 3\\sin x - 4\\sin^3 x$$\n  $$\\cos 3x = 4\\cos^3 x - 3\\cos x$$\n  Kết hợp nhóm nhân tử chung $(\\cos x - \\sin x)$ với biểu thức mẫu số $1 + 2\\sin 2x$.\n\n**Lời giải chi tiết:**\n- Bước 1: Điều kiện xác định của phương trình:\n  $$1 + 2\\sin 2x \\neq 0 \\Leftrightarrow \\sin 2x \\neq -\\frac{1}{2}$$\n  $$\\Leftrightarrow \\begin{cases} x \\neq -\\dfrac{\\pi}{12} + k\\pi \\\\ x \\neq -\\dfrac{5\\pi}{12} + k\\pi \\end{cases} \\quad (k \\in \\mathbb{Z})$$\n- Bước 2: Biến đổi biểu thức tử số:\n  $$\\sin 3x + \\cos 3x = (3\\sin x - 4\\sin^3 x) + (4\\cos^3 x - 3\\cos x)$$\n  $$= 4(\\cos^3 x - \\sin^3 x) - 3(\\cos x - \\sin x)$$\n  $$= (\\cos x - \\sin x)[4(1 + \\sin x \\cos x) - 3]$$\n  $$= (\\cos x - \\sin x)(1 + 4\\sin x \\cos x)$$\n  $$= (\\cos x - \\sin x)(1 + 2\\sin 2x)$$\n- Bước 3: Rút gọn vế trái của phương trình:\n  $$\\frac{\\sin 3x + \\cos 3x}{1 + 2\\sin 2x} = \\cos x - \\sin x$$\n  Phương trình đã cho trở thành:\n  $$5[\\sin x + (\\cos x - \\sin x)] = \\cos 2x + 3$$\n  $$\\Leftrightarrow 5\\cos x = (2\\cos^2 x - 1) + 3$$\n  $$\\Leftrightarrow 2\\cos^2 x - 5\\cos x + 2 = 0$$\n- Bước 4: Giải phương trình bậc hai theo $\\cos x$:\n  $$(2\\cos x - 1)(\\cos x - 2) = 0$$\n  Vì $-1 \\le \\cos x \\le 1$ nên $\\cos x = 2$ vô nghiệm.\n  Do đó:\n  $$\\cos x = \\frac{1}{2} \\Leftrightarrow x = \\pm \\frac{\\pi}{3} + k2\\pi \\quad (k \\in \\mathbb{Z})$$\n- Bước 5: Đối chiếu điều kiện xác định:\n  Các nghiệm $x = \\pm \\dfrac{\\pi}{3} + k2\\pi$ đều thỏa mãn điều kiện $1 + 2\\sin 2x \\neq 0$.\n\n**Kết luận:**\n- Tập nghiệm của phương trình là $x = \\pm \\dfrac{\\pi}{3} + k2\\pi$ với $k \\in \\mathbb{Z}$.\n- Đáp án: A",
     "figures": [],
@@ -1059,27 +1059,27 @@
     "text": "Người ta trồng 3003 cây theo dạng một hình tam giác như sau: hàng thứ nhất trồng 1 cây, hàng thứ hai trồng 2 cây, hàng thứ ba trồng 3 cây, ... cứ tiếp tục trồng như thế cho đến khi hết số cây. Số hàng cây được trồng là",
     "options": [
       {
-        "id": "opt-19-a",
+        "id": "A",
         "text": "77",
         "label": "A"
       },
       {
-        "id": "opt-19-b",
+        "id": "B",
         "text": "79",
         "label": "B"
       },
       {
-        "id": "opt-19-c",
+        "id": "C",
         "text": "76",
         "label": "C"
       },
       {
-        "id": "opt-19-d",
+        "id": "D",
         "text": "78",
         "label": "D"
       }
     ],
-    "correctAnswerId": "opt-19-a",
+    "correctAnswerId": "A",
     "type": "multiple-choice",
     "explanation": "**Phương pháp:**\n- Dạng toán: Cấp số cộng và tổng của $n$ số hạng đầu tiên.\n- Mấu chốt tư duy: Số cây ở mỗi hàng lập thành một cấp số cộng với số hạng đầu $u_1 = 1$, công sai $d = 1$. Tổng số cây của $n$ hàng là:\n  $$S_n = \\frac{n(n + 1)}{2} = 3003$$\n\n**Lời giải chi tiết:**\n- Bước 1: Thiết lập phương trình tổng số cây:\n  $$\\frac{n(n + 1)}{2} = 3003$$\n  $$\\Leftrightarrow n(n + 1) = 6006$$\n  $$\\Leftrightarrow n^2 + n - 6006 = 0$$\n- Bước 2: Giải phương trình bậc hai tìm $n$:\n  $$\\Delta = 1^2 - 4 \\cdot 1 \\cdot (-6006) = 1 + 24024 = 24025 = 155^2$$\n  $$\\left[\\begin{array}{l} n = \\dfrac{-1 + 155}{2} = 77 \\quad (\\text{thỏa mãn vì } n \\in \\mathbb{N}^*) \\\\[6pt] n = \\dfrac{-1 - 155}{2} = -78 \\quad (\\text{loại}) \\end{array}\\right.$$\n\n**Kết luận:**\n- Số hàng cây được trồng là 77 hàng.\n- Đáp án: A",
     "figures": [],
@@ -1095,27 +1095,27 @@
     "text": "Gọi $S$ là tập hợp các giá trị nguyên dương của tham số $m$ để hàm số $y = \\frac{x + m}{\\sqrt{x^2 + 6}}$ đồng biến trên $(1; 2)$. Tổng các phần tử của $S$ bằng",
     "options": [
       {
-        "id": "opt-12-a",
+        "id": "A",
         "text": "6",
         "label": "A"
       },
       {
-        "id": "opt-12-b",
+        "id": "B",
         "text": "9",
         "label": "B"
       },
       {
-        "id": "opt-12-c",
+        "id": "C",
         "text": "21",
         "label": "C"
       },
       {
-        "id": "opt-12-d",
+        "id": "D",
         "text": "15",
         "label": "D"
       }
     ],
-    "correctAnswerId": "opt-12-a",
+    "correctAnswerId": "A",
     "type": "multiple-choice",
     "explanation": "**Phương pháp:**\n- Dạng toán: Tìm tham số để hàm số đơn điệu trên khoảng cho trước.\n- Mấu chốt tư duy: Hàm số $y = f(x)$ đồng biến trên $(1; 2)$ khi và chỉ khi đạo hàm $y' \\ge 0$ với mọi $x \\in (1; 2)$, dấu bằng chỉ xảy ra tại hữu hạn điểm. Cô lập tham số $m$ đưa về dạng $m \\le g(x)$ với mọi $x \\in (1; 2)$, từ đó $m \\le \\min_{[1; 2]} g(x)$.\n\n**Lời giải chi tiết:**\n- Bước 1: Tính đạo hàm của hàm số:\n  Tập xác định: $D = \\mathbb{R}$ vì $x^2 + 6 > 0$ với mọi $x$.\n  Áp dụng quy tắc đạo hàm của thương $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$:\n  $$y' = \\frac{1 \\cdot \\sqrt{x^2 + 6} - (x + m) \\cdot \\dfrac{x}{\\sqrt{x^2 + 6}}}{x^2 + 6}$$\n  $$y' = \\frac{(x^2 + 6) - x(x + m)}{(x^2 + 6)\\sqrt{x^2 + 6}} = \\frac{6 - mx}{(x^2 + 6)\\sqrt{x^2 + 6}}$$\n- Bước 2: Thiết lập điều kiện đồng biến trên khoảng $(1; 2)$:\n  Vì $(x^2 + 6)\\sqrt{x^2 + 6} > 0$ với mọi $x$ nên:\n  $$y' \\ge 0, \\forall x \\in (1; 2) \\Leftrightarrow 6 - mx \\ge 0, \\forall x \\in (1; 2)$$\n  $$\\Leftrightarrow mx \\le 6, \\forall x \\in (1; 2)$$\n  Vì $x \\in (1; 2)$ nên $x > 0$, chia cả hai vế cho $x$:\n  $$m \\le \\frac{6}{x}, \\forall x \\in (1; 2)$$\n- Bước 3: Tìm giá trị nhỏ nhất của hàm số $g(x) = \\dfrac{6}{x}$ trên đoạn $[1; 2]$:\n  Hàm số $g(x) = \\dfrac{6}{x}$ nghịch biến trên khoảng $(1; 2)$, do đó:\n  $$\\min_{[1; 2]} g(x) = g(2) = \\frac{6}{2} = 3$$\n  Từ đó suy ra:\n  $$m \\le 3$$\n- Bước 4: Liệt kê các giá trị nguyên dương của $m$:\n  Vì $m$ là số nguyên dương ($m \\in \\mathbb{Z}^+$) nên:\n  $$S = \\{1; 2; 3\\}$$\n- Bước 5: Tính tổng các phần tử của $S$:\n  $$T = 1 + 2 + 3 = 6$$\n\n**Kết luận:**\n- Tổng các phần tử của tập hợp $S$ bằng 6.\n- Đáp án: A",
     "figures": [],
@@ -1131,27 +1131,27 @@
     "text": "Một lớp có 12 bạn nam và 10 bạn nữ đạt học lực giỏi trong tổng số 30 bạn nam và 20 bạn nữ. Chọn ngẫu nhiên 2 học sinh trong lớp. Khi đó số phần tử của biến cố “Chọn được hai học sinh giỏi trong đó có một bạn nam và một bạn nữ” là",
     "options": [
       {
-        "id": "opt-1-a",
+        "id": "A",
         "text": "50",
         "label": "A"
       },
       {
-        "id": "opt-1-b",
+        "id": "B",
         "text": "18",
         "label": "B"
       },
       {
-        "id": "opt-1-c",
+        "id": "C",
         "text": "120",
         "label": "C"
       },
       {
-        "id": "opt-1-d",
+        "id": "D",
         "text": "600",
         "label": "D"
       }
     ],
-    "correctAnswerId": "opt-1-c",
+    "correctAnswerId": "C",
     "type": "multiple-choice",
     "explanation": "**Phương pháp:**\n- Dạng toán: Quy tắc nhân và xác định số phần tử của biến cố tổ hợp.\n- Mấu chốt tư duy: Công việc chọn 2 học sinh giỏi gồm 1 nam và 1 nữ được chia thành 2 công đoạn độc lập:\n  + Công đoạn 1: Chọn 1 bạn nam từ tập hợp các bạn nam đạt học lực giỏi.\n  + Công đoạn 2: Chọn 1 bạn nữ từ tập hợp các bạn nữ đạt học lực giỏi.\n\n**Lời giải chi tiết:**\n- Bước 1: Xác định số cách chọn từng đối tượng:\n  + Số cách chọn 1 bạn nam học sinh giỏi từ 12 bạn nam giỏi là:\n    $$C_{12}^1 = 12 \\text{ (cách)}$$\n  + Số cách chọn 1 bạn nữ học sinh giỏi từ 10 bạn nữ giỏi là:\n    $$C_{10}^1 = 10 \\text{ (cách)}$$\n- Bước 2: Áp dụng quy tắc nhân tính số phần tử của biến cố:\n  $$n(A) = 12 \\cdot 10 = 120 \\text{ (cách)}$$\n\n**Kết luận:**\n- Số phần tử của biến cố là 120.\n- Đáp án: C",
     "figures": [],
@@ -1167,27 +1167,27 @@
     "text": "Dựa vào biểu đồ chi phí và doanh thu của 5 công ty con (đơn vị: triệu USD):\n\n[FIG_1]\n\nCông ty con nào có tỉ lệ phần trăm lợi nhuận so với chi phí cao nhất?",
     "options": [
       {
-        "id": "opt-49-a",
+        "id": "A",
         "text": "N.",
         "label": "A"
       },
       {
-        "id": "opt-49-b",
+        "id": "B",
         "text": "P.",
         "label": "B"
       },
       {
-        "id": "opt-49-c",
+        "id": "C",
         "text": "Q.",
         "label": "C"
       },
       {
-        "id": "opt-49-d",
+        "id": "D",
         "text": "R.",
         "label": "D"
       }
     ],
-    "correctAnswerId": "opt-49-c",
+    "correctAnswerId": "C",
     "type": "multiple-choice",
     "explanation": "**Phương pháp:**\n- Dạng toán: Phân tích tỉ số phần trăm lợi nhuận từ số liệu biểu đồ.\n- Mấu chốt tư duy: Tỉ lệ phần trăm lợi nhuận của mỗi công ty con được tính bằng công thức:\n  $$\\text{Tỉ lệ \\% lợi nhuận} = \\frac{\\text{Doanh thu} - \\text{Chi phí}}{\\text{Chi phí}} \\times 100\\%$$\n\n**Lời giải chi tiết:**\n- Bước 1: Tính tỉ lệ phần trăm lợi nhuận của từng công ty con:\n  + Công ty $M$:\n    $$P_M = \\frac{35 - 45}{45} \\times 100\\% \\approx -22{,}22\\%$$\n  + Công ty $N$:\n    $$P_N = \\frac{50 - 40}{40} \\times 100\\% = 25\\%$$\n  + Công ty $P$:\n    $$P_P = \\frac{40 - 45}{45} \\times 100\\% \\approx -11{,}11\\%$$\n  + Công ty $Q$:\n    $$P_Q = \\frac{40 - 30}{30} \\times 100\\% \\approx 33{,}33\\%$$\n  + Công ty $R$:\n    $$P_R = \\frac{50 - 45}{45} \\times 100\\% \\approx 11{,}11\\%$$\n- Bước 2: So sánh các tỉ lệ phần trăm:\n  $$33{,}33\\% > 25\\% > 11{,}11\\% > -11{,}11\\% > -22{,}22\\%$$\n  Như vậy, công ty $Q$ có tỉ lệ phần trăm lợi nhuận cao nhất (đạt khoảng $33{,}33\\%$).\n\n**Kết luận:**\n- Công ty con có tỉ lệ phần trăm lợi nhuận cao nhất là công ty Q.\n- Đáp án: C",
     "figures": [
@@ -1214,27 +1214,27 @@
     "text": "Dựa vào biểu đồ dưới đây cho biết chi phí và doanh thu của 5 công ty con của một tập đoàn đa quốc gia vào năm 2023 (đơn vị: triệu USD):\n\n[FIG_1]\n\nTính chung 5 công ty con thì tập đoàn lãi lỗ bao nhiêu triệu USD?",
     "options": [
       {
-        "id": "opt-48-a",
+        "id": "A",
         "text": "Lãi 10 triệu USD.",
         "label": "A"
       },
       {
-        "id": "opt-48-b",
+        "id": "B",
         "text": "Lỗ 10 triệu USD.",
         "label": "B"
       },
       {
-        "id": "opt-48-c",
+        "id": "C",
         "text": "Lãi 15 triệu USD.",
         "label": "C"
       },
       {
-        "id": "opt-48-d",
+        "id": "D",
         "text": "Lỗ 15 triệu USD.",
         "label": "D"
       }
     ],
-    "correctAnswerId": "opt-48-a",
+    "correctAnswerId": "A",
     "type": "multiple-choice",
     "explanation": "**Phương pháp:**\n- Dạng toán: Phân tích và xử lí số liệu từ biểu đồ cột kép.\n- Mấu chốt tư duy: Lợi nhuận của tập đoàn bằng tổng doanh thu trừ đi tổng chi phí của cả 5 công ty con:\n  $$\\text{Lợi nhuận} = \\sum \\text{Doanh thu} - \\sum \\text{Chi phí}$$\n  Nếu kết quả dương thì tập đoàn có lãi; nếu kết quả âm thì tập đoàn bị lỗ.\n\n**Lời giải chi tiết:**\n- Bước 1: Tính tổng chi phí của 5 công ty con $M, N, P, Q, R$:\n  $$C = 45 + 40 + 45 + 30 + 45 = 205 \\text{ (triệu USD)}$$\n- Bước 2: Tính tổng doanh thu của 5 công ty con $M, N, P, Q, R$:\n  $$R = 35 + 50 + 40 + 40 + 50 = 215 \\text{ (triệu USD)}$$\n- Bước 3: Tính chênh lệch lợi nhuận của toàn tập đoàn:\n  $$L = R - C = 215 - 205 = 10 \\text{ (triệu USD)}$$\n  Vì $L = 10 > 0$ nên tập đoàn lãi 10 triệu USD.\n\n**Kết luận:**\n- Tính chung cả 5 công ty con, tập đoàn lãi 10 triệu USD.\n- Đáp án: A",
     "figures": [
@@ -1333,27 +1333,27 @@
     "text": "Trường THPT Kim Bôi, khi muốn tổ chức kiểm tra học kì II cho học sinh. Người ta muốn chọn 6 môn trong 9 môn: Toán học, Ngữ Văn, Tiếng Anh, Vật lí, Hoá học, Sinh học, Lịch sử, Địa lí, Giáo dục công dân, để tổ chức thi trong 3 ngày liên tiếp. Mỗi ngày thi hai môn trong hai buổi sáng, chiều. Có bao nhiêu cách xếp lịch thi nếu trong 6 môn, bắt buộc phải có môn Toán?",
     "options": [
       {
-        "id": "opt-26-a",
+        "id": "A",
         "text": "6721",
         "label": "A"
       },
       {
-        "id": "opt-26-b",
+        "id": "B",
         "text": "6720",
         "label": "B"
       },
       {
-        "id": "opt-26-c",
+        "id": "C",
         "text": "40321",
         "label": "C"
       },
       {
-        "id": "opt-26-d",
+        "id": "D",
         "text": "40320",
         "label": "D"
       }
     ],
-    "correctAnswerId": "opt-26-d",
+    "correctAnswerId": "D",
     "type": "multiple-choice",
     "explanation": "**Phương pháp:**\n- Dạng toán: Bài toán tổ hợp và chỉnh hợp - xếp lịch thi có điều kiện bắt buộc.\n- Mấu chốt tư duy: Phân rã quá trình xếp lịch thành hai giai đoạn độc lập:\n  + Giai đoạn 1: Chọn đủ 6 môn thi từ 9 môn đã cho sao cho luôn có môn Toán.\n  + Giai đoạn 2: Sắp xếp thứ tự 6 môn thi vào 6 buổi thi (3 ngày $\\times$ 2 buổi/ngày).\n\n**Lời giải chi tiết:**\n- Bước 1: Chọn các môn thi:\n  Vì môn Toán bắt buộc phải có mặt, ta chọn 1 cách cho môn Toán.\n  Cần chọn thêm 5 môn thi từ $9 - 1 = 8$ môn còn lại:\n  $$C_8^5 = \\frac{8!}{5! \\cdot 3!} = \\frac{8 \\cdot 7 \\cdot 6}{6} = 56 \\text{ (cách)}$$\n- Bước 2: Sắp xếp lịch thi cho 6 môn đã chọn:\n  Thi trong 3 ngày liên tiếp, mỗi ngày có 2 buổi sáng và chiều, tổng cộng có:\n  $$3 \\times 2 = 6 \\text{ (buổi thi)}$$\n  Số cách sắp xếp 6 môn thi vào 6 buổi thi khác nhau là một hoán vị của 6 phần tử:\n  $$6! = 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 720 \\text{ (cách)}$$\n- Bước 3: Áp dụng quy tắc nhân tính tổng số cách xếp lịch thi:\n  $$N = C_8^5 \\cdot 6! = 56 \\cdot 720 = 40320 \\text{ (cách)}$$\n\n**Kết luận:**\n- Số cách xếp lịch thi thỏa mãn yêu cầu là 40320 cách.\n- Đáp án: D",
     "figures": [],
