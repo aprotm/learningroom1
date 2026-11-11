@@ -8,6 +8,15 @@ const fs = require('fs');
 const path = require('path');
 const katex = require('katex');
 
+// Tắt cảnh báo font metrics nội bộ của KaTeX đối với chữ tiếng Việt trong \text{...}
+const _origWarn = console.warn;
+console.warn = function (...args) {
+  if (typeof args[0] === 'string' && args[0].includes('No character metrics for')) {
+    return;
+  }
+  _origWarn.apply(console, args);
+};
+
 function scanQuestion(q, idx) {
   const errors = [];
   const warnings = [];
@@ -44,13 +53,16 @@ function scanQuestion(q, idx) {
   testMath('explanation', q.explanation);
 
   // Gate 3: Check Dị tật TeX \r\right) hoặc ight)
-  const fullText = JSON.stringify(q);
-  if (/(^|[^a-zA-Z\\])ight[)\]}|.]/.test(fullText)) {
-    errors.push(`[Gate 3 - TeX Escape] Phát hiện dị tật rụng gạch chéo "ight)"`);
-  }
-  if (/\\r\\right\)/.test(fullText)) {
-    errors.push(`[Gate 3 - TeX Escape] Phát hiện ký tự điều khiển "\\r\\right)"`);
-  }
+  const rightEscapeRegex = /(?:\\r\\right|\r\\?right|(?<!\\r)(?<!r)ight(?=[)\]}|.]))/i;
+  const checkRightEscape = (field, text) => {
+    if (!text) return;
+    if (rightEscapeRegex.test(text)) {
+      errors.push(`[Gate 3 - TeX Escape] Trường "${field}" chứa dị tật escape "\\r\\right)" hoặc "ight)"`);
+    }
+  };
+  checkRightEscape('text', q.text);
+  (q.options || []).forEach(o => checkRightEscape(`option_${o.id}`, o.text));
+  checkRightEscape('explanation', q.explanation);
 
   // Gate 4: Check Multi-line Math ngoài \begin{aligned}
   const displayRegex = /\$\$([\s\S]*?)\$\$/g;
@@ -139,8 +151,8 @@ function scanExamFile(filePath) {
     const res = scanQuestion(q, idx);
     if (res.errors.length > 0 || res.warnings.length > 0) {
       console.log(`\n[${idx + 1}] ID: ${res.id}`);
-      res.errors.forEach(e => console.log(`   ❌ ERROR: ${e}`));
-      res.warnings.forEach(w => console.log(`   ⚠️ WARN:  ${w}`));
+      res.errors.forEach(e => console.log(`   [ERROR] ${e}`));
+      res.warnings.forEach(w => console.log(`   [WARN]  ${w}`));
       totalErrors += res.errors.length;
       totalWarnings += res.warnings.length;
     }
@@ -149,9 +161,9 @@ function scanExamFile(filePath) {
   console.log(`\n=======================================================`);
   console.log(`TỔNG KẾT: ${totalErrors} LỖI | ${totalWarnings} CẢNH BÁO`);
   if (totalErrors === 0) {
-    console.log(`KẾT LUẬN: ✅ ĐẠT CHUẨN 100% (PASS PRE-FLIGHT VALIDATION)`);
+    console.log(`KẾT LUẬN: [PASS] ĐẠT CHUẨN 100% (PRE-FLIGHT VALIDATION PASSED)`);
   } else {
-    console.log(`KẾT LUẬN: ⛔ KHÔNG ĐẠT (CẦN SỬA LỖI TRƯỚC KHI NẠP HỆ THỐNG)`);
+    console.log(`KẾT LUẬN: [FAIL] KHÔNG ĐẠT (CẦN SỬA LỖI TRƯỚC KHI NẠP HỆ THỐNG)`);
   }
   console.log(`=======================================================`);
 

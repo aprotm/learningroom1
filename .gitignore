@@ -48,5 +48,9 @@ next-env.d.ts
 
 __pycache__/
 *.pyc
+
+# pipeline backups & cache
+*.bak
+.pipeline_cache.json
 src/data/exams/.backup/
 

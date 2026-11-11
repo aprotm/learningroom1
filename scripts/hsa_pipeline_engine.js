@@ -10,6 +10,16 @@
 
 const fs = require('fs');
 const path = require('path');
+
+// Tắt cảnh báo font metrics nội bộ của KaTeX đối với chữ tiếng Việt trong \text{...}
+const _origWarn = console.warn;
+console.warn = function (...args) {
+  if (typeof args[0] === 'string' && args[0].includes('No character metrics for')) {
+    return;
+  }
+  _origWarn.apply(console, args);
+};
+
 const { scanQuestion, scanExamFile } = require('./scanner_exam_linter');
 const { KeyPoolManager } = require('./engine/key_pool_manager');
 const { generateVariationTableSvg, wrapSvg, SVG_PRESETS, makeHaloText } = require('./engine/svg_render_engine');
@@ -76,7 +86,7 @@ async function processExamFile(filePath, options, keyPool) {
   }
 
   console.log(`\n=======================================================`);
-  console.log(`🚀 HSA PIPELINE ENGINE: ĐANG XỬ LÝ [${path.basename(resolvedPath)}]`);
+  console.log(`[RUN] HSA PIPELINE ENGINE: ĐANG XỬ LÝ [${path.basename(resolvedPath)}]`);
   console.log(`   Chế độ (Mode): ${options.mode.toUpperCase()} | Dry-run: ${options.dryRun ? 'BẬT' : 'TẮT'}`);
   console.log(`=======================================================`);
 
@@ -299,9 +309,9 @@ async function main() {
 
   console.log(`\n=======================================================`);
   if (allSuccess) {
-    console.log(`🎉 TẤT CẢ CÁC ĐỀ THI ĐÃ HOÀN TẤT & ĐẠT 100% KIỂM ĐỊNH!`);
+    console.log(`[PASS] TẤT CẢ CÁC ĐỀ THI ĐÃ HOÀN TẤT & ĐẠT 100% KIỂM ĐỊNH!`);
   } else {
-    console.log(`⚠️ MỘT SỐ CÂU HỎI CÒN CÓ LỖI CẦN RÀ SOÁT LẠI.`);
+    console.log(`[WARN] MỘT SỐ CÂU HỎI CÒN CÓ LỖI CẦN RÀ SOÁT LẠI.`);
   }
   console.log(`=======================================================\n`);
 

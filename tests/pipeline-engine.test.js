@@ -4,62 +4,150 @@ const path = require('path');
 const fs = require('fs');
 
 const { KeyPoolManager } = require('../scripts/engine/key_pool_manager');
-const { generateVariationTableSvg, wrapSvg, makeHaloText, SVG_PRESETS } = require('../scripts/engine/svg_render_engine');
-const { postProcessExplanation, extractAnswerKey } = require('../scripts/engine/pedagogical_solver_engine');
+const { 
+  generateVariationTableSvg, 
+  wrapSvg, 
+  makeHaloText, 
+  plotMathCurve,
+  SVG_PRESETS,
+  buildSvgPromptForGemini 
+} = require('../scripts/engine/svg_render_engine');
+const { 
+  postProcessExplanation, 
+  extractAnswerKey, 
+  buildFewShotUserPrompt,
+  SYSTEM_PROMPT 
+} = require('../scripts/engine/pedagogical_solver_engine');
 const { generateContactSheetHtml } = require('../scripts/engine/contact_sheet_generator');
-const { scanQuestion } = require('../scripts/scanner_exam_linter');
+const { scanQuestion, scanExamFile } = require('../scripts/scanner_exam_linter');
 
-test('HSA Pipeline Engine Integration Suite', async (t) => {
+test('HSA Pipeline Engine Integration & Pedagogical Test Suite', async (t) => {
 
-  await t.test('1. KeyPoolManager initializes and supports key rotation', () => {
+  await t.test('1. KeyPoolManager initializes, rotates and tracks exhausted keys', () => {
     const manager = new KeyPoolManager();
     assert.ok(Array.isArray(manager.keys), 'Keys must be an array');
-    const initialIndex = manager.currentIndex;
+    
+    // Simulate multi-key rotation
+    manager.keys = ['DUMMY_KEY_1_0123456789012345', 'DUMMY_KEY_2_0123456789012345', 'DUMMY_KEY_3_0123456789012345'];
+    manager.currentIndex = 0;
+
+    assert.strictEqual(manager.getCurrentKey(), 'DUMMY_KEY_1_0123456789012345');
     manager.rotateKey();
-    if (manager.keys.length > 1) {
-      assert.notStrictEqual(manager.currentIndex, initialIndex, 'Must advance index on rotation');
-    }
+    assert.strictEqual(manager.getCurrentKey(), 'DUMMY_KEY_2_0123456789012345');
+    manager.rotateKey();
+    assert.strictEqual(manager.getCurrentKey(), 'DUMMY_KEY_3_0123456789012345');
+    manager.rotateKey();
+    assert.strictEqual(manager.getCurrentKey(), 'DUMMY_KEY_1_0123456789012345', 'Must wrap around cycle');
+
+    manager.markExhausted('DUMMY_KEY_1_0123456789012345');
+    assert.ok(manager.exhaustedKeys.has('DUMMY_KEY_1_0123456789012345'), 'Must mark key exhausted');
   });
 
-  await t.test('2. svg_render_engine generates valid monochrome SVG without height="auto"', () => {
+  await t.test('2. svg_render_engine presets and wrapper enforce strict monochrome guidelines', () => {
+    // Check all 5 presets
+    const expectedPresets = ['FUNCTION_PLOT', 'GEOMETRY_3D', 'VARIATION_TAB', 'STATISTICS', 'PHYSICS_CIRCUIT'];
+    expectedPresets.forEach(presetName => {
+      const preset = SVG_PRESETS[presetName];
+      assert.ok(preset, `Preset ${presetName} must exist`);
+      assert.ok(preset.viewBox, `Preset ${presetName} must have viewBox`);
+      assert.ok(preset.maxWidth, `Preset ${presetName} must have maxWidth`);
+      assert.ok(typeof preset.width === 'number' && typeof preset.height === 'number', 'Dimensions must be numbers');
+    });
+
     const sampleTable = generateVariationTableSvg();
     assert.ok(sampleTable.includes('<svg xmlns="http://www.w3.org/2000/svg"'), 'Must contain valid svg tag');
     assert.ok(sampleTable.includes('viewBox="0 0 560 180"'), 'Must use standard variation table viewBox');
     assert.ok(!sampleTable.includes('height="auto"'), 'Must NOT have forbidden height="auto" attribute');
     assert.ok(sampleTable.includes('style="max-width: 540px; height: auto;'), 'Must use responsive CSS style');
     assert.ok(sampleTable.includes('paint-order="stroke fill"'), 'Must contain halo protection');
+    assert.ok(sampleTable.includes('stroke="#ffffff" stroke-width="3px"'), 'Halo stroke must be white 3px');
   });
 
-  await t.test('3. pedagogical_solver_engine normalizes KaTeX and extracts deterministic answers', () => {
-    const rawExplanation = `**1. Phương pháp:**
-Đặt ẩn phụ.
+  await t.test('3. plotMathCurve performs analytical sampling without NaN or Infinity', () => {
+    // Test cubic polynomial: y = x^3 - 3x
+    const fn = (x) => Math.pow(x, 3) - 3 * x;
+    const toSvgCoords = (x, y) => [230 + x * 40, 160 - y * 40];
+    const pathData = plotMathCurve(fn, -2.2, 2.2, 100, toSvgCoords);
+
+    assert.ok(pathData.startsWith('M '), 'Path must begin with M');
+    assert.ok(pathData.includes(' L '), 'Path must chain with L');
+    assert.ok(!pathData.includes('NaN'), 'Path must not contain NaN');
+    assert.ok(!pathData.includes('Infinity'), 'Path must not contain Infinity');
+
+    // Test function with vertical asymptote: y = 1 / x
+    const fnAsymptote = (x) => (Math.abs(x) < 0.05 ? Infinity : 1 / x);
+    const pathAsymptote = plotMathCurve(fnAsymptote, -2, 2, 50, toSvgCoords);
+    assert.ok(!pathAsymptote.includes('Infinity'), 'Must filter out non-finite points');
+  });
+
+  await t.test('4. makeHaloText formats text elements with halo and typography options', () => {
+    const textNode = makeHaloText(100, 200, 'M(1; 2)', {
+      fontSize: 16,
+      fontStyle: 'italic',
+      textAnchor: 'start',
+      fontWeight: 'bold'
+    });
+    assert.ok(textNode.includes('x="100" y="200"'));
+    assert.ok(textNode.includes('font-size="16"'));
+    assert.ok(textNode.includes('font-style="italic"'));
+    assert.ok(textNode.includes('text-anchor="start"'));
+    assert.ok(textNode.includes('font-weight="bold"'));
+    assert.ok(textNode.includes('paint-order="stroke fill"'));
+    assert.ok(textNode.includes('M(1; 2)'));
+  });
+
+  await t.test('5. pedagogical_solver_engine normalizes KaTeX and fixes syntax defects', () => {
+    const rawExplanation = `\`\`\`markdown
+**1. Phương pháp & Mấu chốt tư duy:**
+Đặt ẩn phụ $t = \\sqrt{x^2 + 1}$.
 
 **2. Lời giải chi tiết:**
-- Bước 1:
-  $$f(x) = 0 \\\\ g(x) = 1$$
-- Bước 2: Ta có:
+- Bước 1: Khảo sát đạo hàm:
+  $$f'(x) = 3x^2 - 6x \\\\ g'(x) = 2x - 2$$
+- Bước 2: Tọa độ điểm uốn:
   $$I\\left(-\\dfrac{1}{2}ight)$$
+- Bước 3: Lồng đô la sai quy chuẩn:
+  $$S = \\int_0^1 $f(x)$ dx = \\dfrac{1}{2}$$
 
 **3. Thực chiến Casio & Cảnh báo bẫy thi:**
-- Casio: Bấm máy tính 1 dòng.
+- Casio: Bấm máy tính 1 dòng d/dx.
+- Cảnh báo bẫy: Nhầm lẫn dấu âm.
 
 **4. Kết luận:**
-- Đáp án: Chọn B.`;
+- Đáp án: Chọn B.
+\`\`\``;
 
     const processed = postProcessExplanation(rawExplanation);
+    assert.ok(!processed.startsWith('```'), 'Must strip markdown code block fences');
+    assert.ok(!processed.endsWith('```'), 'Must strip closing code fence');
     assert.ok(!/(^|[^a-zA-Z\\])ight[)\]}|.]/.test(processed), 'Must eliminate malformed ight)');
     assert.ok(processed.includes('\\right)'), 'Must convert to \\right)');
     assert.ok(processed.includes('\\begin{aligned}'), 'Must wrap multi-line $$ in \\begin{aligned}');
+    assert.ok(!processed.includes('$\\int'), 'Must eliminate nested dollars within $$');
 
     const mcqKey = extractAnswerKey(processed, 'mcq');
     assert.strictEqual(mcqKey, 'B', 'Must extract single-letter MCQ key');
-
-    const fillInExplanation = `**4. Kết luận:**\n- Đáp số: 360.`;
-    const numKey = extractAnswerKey(fillInExplanation, 'short_answer');
-    assert.strictEqual(numKey, '360', 'Must extract numeric key');
   });
 
-  await t.test('4. contact_sheet_generator produces valid HTML contact sheet with KaTeX', () => {
+  await t.test('6. extractAnswerKey accurately parses MCQ letters and Numeric entries', () => {
+    // MCQ variants
+    assert.strictEqual(extractAnswerKey('**4. Kết luận:**\n- Đáp án: Chọn A.', 'mcq'), 'A');
+    assert.strictEqual(extractAnswerKey('**4. Kết luận:**\n- Đáp án: B', 'mcq'), 'B');
+    assert.strictEqual(extractAnswerKey('**4. Kết luận:**\n- Đáp số: Chọn C (đúng).', 'mcq'), 'C');
+    assert.strictEqual(extractAnswerKey('**4. Kết luận:**\n- Đáp án: d', 'mcq'), 'D');
+
+    // Short answer variants
+    assert.strictEqual(extractAnswerKey('**4. Kết luận:**\n- Đáp án: 360', 'short_answer'), '360');
+    assert.strictEqual(extractAnswerKey('**4. Kết luận:**\n- Đáp án: -15', 'short_answer'), '-15');
+    assert.strictEqual(extractAnswerKey('**4. Kết luận:**\n- Đáp số: 12,5', 'short_answer'), '12,5');
+    assert.strictEqual(extractAnswerKey('**4. Kết luận:**\n- Đáp án: 12.5', 'short_answer'), '12,5', 'Dot must normalize to comma');
+    assert.strictEqual(extractAnswerKey('**4. Kết luận:**\n- Đáp án: 3/4', 'short_answer'), '3/4');
+
+    // Missing conclusion
+    assert.strictEqual(extractAnswerKey('Chỉ có phần phân tích không có kết luận.', 'mcq'), null);
+  });
+
+  await t.test('7. contact_sheet_generator produces valid HTML contact sheet with KaTeX', () => {
     const sampleQuestions = [
       {
         id: 'test-q1',
@@ -72,44 +160,81 @@ test('HSA Pipeline Engine Integration Suite', async (t) => {
           { id: 'D', text: '$2$' }
         ],
         correctAnswerId: 'A',
-        explanation: '**1. Phương pháp:** Giải phương trình bậc nhất.\n\n**2. Lời giải chi tiết:**\n$$x = -1$$\n\n**3. Thực chiến Casio:** Nhẩm trực tiếp.\n\n**4. Kết luận:**\n- Đáp án: Chọn A.'
+        explanation: '**1. Phương pháp & Mấu chốt tư duy:**\nGiải phương trình bậc nhất.\n\n**2. Lời giải chi tiết:**\n$$x = -1$$\n\n**3. Thực chiến Casio & Cảnh báo bẫy thi:**\nNhẩm trực tiếp.\n\n**4. Kết luận:**\n- Đáp án: Chọn A.'
+      },
+      {
+        id: 'test-q2',
+        text: 'Hình chóp có đáy là hình vuông cạnh $a$.',
+        type: 'short_answer',
+        correctAnswerId: '12',
+        figures: [
+          {
+            key: 'FIG_1',
+            type: 'svg',
+            caption: 'Hình chóp SABCD',
+            svg_code: generateVariationTableSvg()
+          }
+        ],
+        explanation: '**1. Phương pháp & Mấu chốt tư duy:**\nTọa độ hóa Oxyz.\n\n**2. Lời giải chi tiết:**\n$$V = 12$$\n\n**3. Thực chiến Casio:** Không có.\n\n**4. Kết luận:**\n- Đáp án: 12.'
       }
     ];
 
-    const html = generateContactSheetHtml(sampleQuestions, { title: 'Test Sheet' });
-    assert.ok(html.includes('Test Sheet'), 'HTML must include title');
+    const html = generateContactSheetHtml(sampleQuestions, { title: 'Test Comprehensive Sheet' });
+    assert.ok(html.includes('Test Comprehensive Sheet'), 'HTML must include title');
     assert.ok(html.includes('katex.min.css'), 'HTML must link KaTeX CSS');
     assert.ok(html.includes('PASS 8 CỔNG'), 'Valid question must pass 8 gates');
+    assert.ok(html.includes('viewBox="0 0 560 180"'), 'HTML must render figure SVG');
+    assert.ok(html.includes('Điền số ngắn'), 'Must render short answer indicator');
   });
 
-  await t.test('5. scanner_exam_linter passes valid question and flags violations', () => {
-    const validQ = {
-      id: 'valid-q',
-      text: 'Cho hàm số $y = f(x)$.',
+  await t.test('8. scanner_exam_linter rigorously verifies 8 Quality Gates', () => {
+    // Gate 1: Delimiters
+    const badDelim = { id: 'g1', text: 'Lẻ dấu đô la $x = 1', type: 'short_answer', correctAnswerId: '1' };
+    const res1 = scanQuestion(badDelim, 0);
+    assert.ok(res1.errors.some(e => e.includes('Gate 1')), 'Must fail Gate 1');
+
+    // Gate 2: KaTeX compilation
+    const badKatex = { id: 'g2', text: 'Công thức vỡ $\\frac{1}$', type: 'short_answer', correctAnswerId: '1' };
+    const res2 = scanQuestion(badKatex, 0);
+    assert.ok(res2.errors.some(e => e.includes('Gate 2')), 'Must fail Gate 2');
+
+    // Gate 3: LaTeX syntax escapes
+    const badEscape = { id: 'g3', text: 'Biểu thức $I\\r\\right)$', type: 'short_answer', correctAnswerId: '1' };
+    const res3 = scanQuestion(badEscape, 0);
+    assert.ok(res3.errors.some(e => e.includes('Gate 3')), 'Must fail Gate 3');
+
+    // Gate 4: Multiline \\ outside begin{aligned}
+    const badMultiline = { id: 'g4', text: 'Hệ phương trình:', explanation: '$$x = 1 \\\\ y = 2$$', type: 'short_answer', correctAnswerId: '1' };
+    const res4 = scanQuestion(badMultiline, 0);
+    assert.ok(res4.errors.some(e => e.includes('Gate 4')), 'Must fail Gate 4');
+
+    // Gate 6: MCQ options invalid or non-matching correctAnswerId
+    const badMcq = {
+      id: 'g6',
+      text: 'Chọn câu đúng:',
       type: 'mcq',
       options: [
-        { id: 'A', text: '$1$' },
-        { id: 'B', text: '$2$' },
-        { id: 'C', text: '$3$' },
-        { id: 'D', text: '$4$' }
+        { id: '1', text: 'Option 1' },
+        { id: '2', text: 'Option 2' }
       ],
-      correctAnswerId: 'A',
-      explanation: '$$x = 1$$'
-    };
-
-    const validRes = scanQuestion(validQ, 0);
-    assert.strictEqual(validRes.errors.length, 0, 'Valid question must have 0 errors');
-
-    const invalidQ = {
-      id: 'invalid-q',
-      text: 'Lỗi lẻ dấu đô la $x = 1',
-      type: 'mcq',
-      options: [{ id: 'A', text: '1' }],
       correctAnswerId: 'Z'
     };
+    const res6 = scanQuestion(badMcq, 0);
+    assert.ok(res6.errors.some(e => e.includes('Gate 6')), 'Must fail Gate 6 for non-standard IDs and missing options');
 
-    const invalidRes = scanQuestion(invalidQ, 1);
-    assert.ok(invalidRes.errors.length >= 2, 'Invalid question must be flagged by gates');
+    // Gate 7: SVG vector validation (height="auto" forbidden attribute)
+    const badSvg = {
+      id: 'g7',
+      text: 'Xem hình:',
+      type: 'short_answer',
+      correctAnswerId: '1',
+      figures: [{
+        key: 'F1',
+        svg_code: '<svg viewBox="0 0 100 100" height="auto"><circle cx="50" cy="50" r="10" stroke="red"/></svg>'
+      }]
+    };
+    const res7 = scanQuestion(badSvg, 0);
+    assert.ok(res7.errors.some(e => e.includes('Gate 7')), 'Must fail Gate 7 for height="auto" and non-monochrome stroke');
   });
 
 });

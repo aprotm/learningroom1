@@ -8,6 +8,15 @@ const path = require('path');
 const katex = require('katex');
 const { scanQuestion } = require('../scanner_exam_linter');
 
+// Tắt cảnh báo font metrics nội bộ của KaTeX đối với chữ tiếng Việt trong \text{...}
+const _origWarn = console.warn;
+console.warn = function (...args) {
+  if (typeof args[0] === 'string' && args[0].includes('No character metrics for')) {
+    return;
+  }
+  _origWarn.apply(console, args);
+};
+
 function renderMathText(text) {
   if (!text) return '';
   let processed = text;
