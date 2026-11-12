@@ -20,5 +20,5 @@ test('không cảnh báo khi lời giải gọn', () => {
 });
 
 test('SYSTEM_PROMPT có giới hạn độ dài lời giải', () => {
-  assert.ok(/TỐI ĐA 5 khối/i.test(SYSTEM_PROMPT));
+  assert.ok(/TỐI ĐA [0-9\-]+ KHỐI/i.test(SYSTEM_PROMPT));
 });

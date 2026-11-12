@@ -1,0 +1,3206 @@
+{
+  "timestamp": "2026-11-12T03:16:56.184Z",
+  "target_id": "SOLVED_TARGET_QUESTIONS",
+  "status": "PASS",
+  "total_gates_checked": 312,
+  "gates_passed": 312,
+  "gates_failed": 0,
+  "summary": {
+    "total_questions": 39,
+    "questions_passed": 39,
+    "questions_failed": 0,
+    "total_gates_checked": 312,
+    "gates_passed": 312,
+    "gates_failed": 0,
+    "defect_breakdown": {}
+  },
+  "assertions": [
+    {
+      "gate": "GATE_1",
+      "name": "GATE 1 - Delimiter Integrity",
+      "passed": true,
+      "defect_code": null,
+      "details": "Passed: 39, Failed: 0",
+      "offset_or_target": "SOLVED_TARGET_QUESTIONS"
+    },
+    {
+      "gate": "GATE_2",
+      "name": "GATE 2 - KaTeX Compiler Crash Check",
+      "passed": true,
+      "defect_code": null,
+      "details": "Passed: 39, Failed: 0",
+      "offset_or_target": "SOLVED_TARGET_QUESTIONS"
+    },
+    {
+      "gate": "GATE_3",
+      "name": "GATE 3 - Regex & Escape Artifacts",
+      "passed": true,
+      "defect_code": null,
+      "details": "Passed: 39, Failed: 0",
+      "offset_or_target": "SOLVED_TARGET_QUESTIONS"
+    },
+    {
+      "gate": "GATE_4",
+      "name": "GATE 4 - Multiline KaTeX Alignment",
+      "passed": true,
+      "defect_code": null,
+      "details": "Passed: 39, Failed: 0",
+      "offset_or_target": "SOLVED_TARGET_QUESTIONS"
+    },
+    {
+      "gate": "GATE_5",
+      "name": "GATE 5 - Cluster Context Specification",
+      "passed": true,
+      "defect_code": null,
+      "details": "Passed: 39, Failed: 0",
+      "offset_or_target": "SOLVED_TARGET_QUESTIONS"
+    },
+    {
+      "gate": "GATE_6",
+      "name": "GATE 6 - Option IDs & Answer Key Determinism",
+      "passed": true,
+      "defect_code": null,
+      "details": "Passed: 39, Failed: 0",
+      "offset_or_target": "SOLVED_TARGET_QUESTIONS"
+    },
+    {
+      "gate": "GATE_7",
+      "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+      "passed": true,
+      "defect_code": null,
+      "details": "Passed: 39, Failed: 0",
+      "offset_or_target": "SOLVED_TARGET_QUESTIONS"
+    },
+    {
+      "gate": "GATE_8",
+      "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+      "passed": true,
+      "defect_code": null,
+      "details": "Passed: 39, Failed: 0",
+      "offset_or_target": "SOLVED_TARGET_QUESTIONS"
+    }
+  ],
+  "questions": [
+    {
+      "timestamp": "2026-11-12T03:16:56.184Z",
+      "target_id": "dinh-luong-02-q11",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.201Z",
+      "target_id": "dinh-luong-02-q15",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.207Z",
+      "target_id": "dinh-luong-02-q32",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.211Z",
+      "target_id": "dinh-luong-02-q37",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.214Z",
+      "target_id": "dinh-luong-03-q15",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.218Z",
+      "target_id": "dinh-luong-03-q29",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.225Z",
+      "target_id": "dinh-luong-07-q32",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.230Z",
+      "target_id": "dinh-luong-09-q15",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.234Z",
+      "target_id": "dinh-luong-09-q27",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.235Z",
+      "target_id": "dinh-luong-11-q13",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.246Z",
+      "target_id": "full-q1",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.247Z",
+      "target_id": "khoa-hoc-01-q32",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.247Z",
+      "target_id": "bq-hsa-full-01-full-q1",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.248Z",
+      "target_id": "khoa-hoc-01-q14",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.250Z",
+      "target_id": "bq-ocr-quan-240057",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.255Z",
+      "target_id": "dinh-luong-01-q47",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.261Z",
+      "target_id": "dinh-luong-01-q44",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.265Z",
+      "target_id": "dinh-luong-07-q9",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.268Z",
+      "target_id": "dinh-luong-103-q20",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "No SVG resources in question; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.270Z",
+      "target_id": "BEMPK0074",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.273Z",
+      "target_id": "dinh-luong-07-q42",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.276Z",
+      "target_id": "dinh-luong-103-q20",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "No SVG resources in question; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.279Z",
+      "target_id": "BEMPK0074",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.281Z",
+      "target_id": "dl-q1",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.283Z",
+      "target_id": "dl-q4",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "No SVG resources in question; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.284Z",
+      "target_id": "dinh-luong-01-q47",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.290Z",
+      "target_id": "dinh-luong-01-q44",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.294Z",
+      "target_id": "dinh-luong-07-q42",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.297Z",
+      "target_id": "dinh-luong-07-q5",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "No SVG resources in question; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.301Z",
+      "target_id": "dinh-luong-07-q9",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.303Z",
+      "target_id": "dinh-luong-01-q19",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "No SVG resources in question; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.305Z",
+      "target_id": "dinh-luong-01-q12",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "No SVG resources in question; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.308Z",
+      "target_id": "dinh-luong-01-q1",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "No SVG resources in question; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.308Z",
+      "target_id": "dinh-luong-01-q49",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.309Z",
+      "target_id": "dinh-luong-01-q48",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.311Z",
+      "target_id": "dinh-luong-01-q47",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.316Z",
+      "target_id": "dinh-luong-01-q44",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.321Z",
+      "target_id": "dinh-luong-01-q35",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "All SVG vector graphic constraints verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    },
+    {
+      "timestamp": "2026-11-12T03:16:56.325Z",
+      "target_id": "dinh-luong-01-q26",
+      "status": "PASS",
+      "total_gates_checked": 8,
+      "gates_passed": 8,
+      "gates_failed": 0,
+      "summary": {
+        "total_gates_checked": 8,
+        "gates_passed": 8,
+        "gates_failed": 0
+      },
+      "assertions": [
+        {
+          "gate": "GATE_1",
+          "name": "GATE 1 - Delimiter Integrity",
+          "passed": true,
+          "defect_code": null,
+          "details": "All delimiter pairs ($) are balanced across all fields.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_2",
+          "name": "GATE 2 - KaTeX Compiler Crash Check",
+          "passed": true,
+          "defect_code": null,
+          "details": "All mathematical expressions compiled successfully with KaTeX strict:error.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_3",
+          "name": "GATE 3 - Regex & Escape Artifacts",
+          "passed": true,
+          "defect_code": null,
+          "details": "No TeX escape defects or truncated ight) artifacts found.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_4",
+          "name": "GATE 4 - Multiline KaTeX Alignment",
+          "passed": true,
+          "defect_code": null,
+          "details": "All multiline display math blocks are properly wrapped in valid environments.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_5",
+          "name": "GATE 5 - Cluster Context Specification",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question is not a passage cluster; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_6",
+          "name": "GATE 6 - Option IDs & Answer Key Determinism",
+          "passed": true,
+          "defect_code": null,
+          "details": "Question option IDs and answer key determinism verified.",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_7",
+          "name": "GATE 7 - SVG Vector Monochrome & Layout Constraints",
+          "passed": true,
+          "defect_code": null,
+          "details": "No SVG resources in question; gate passed (N/A).",
+          "offset_or_target": null
+        },
+        {
+          "gate": "GATE_8",
+          "name": "GATE 8 - Pedagogical Macro-Structure & Slop Ban",
+          "passed": true,
+          "defect_code": null,
+          "details": "Pedagogical 4-block macro-structure and anti-slop guidelines satisfied.",
+          "offset_or_target": null
+        }
+      ],
+      "reproduction_test_code": null
+    }
+  ],
+  "reproduction_test_code": null
+}

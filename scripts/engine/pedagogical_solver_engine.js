@@ -31,13 +31,15 @@ CẤU TRÚC BẮT BUỘC (4 KHỐI):
 **4. Kết luận:**
 - Đáp án: [Chọn A/B/C/D đối với trắc nghiệm, hoặc Giá trị số/phân số tối giản duy nhất đối với điền số]
 
-5 TIÊU CHUẨN CỐT LÕI (BẮT BUỘC):
+6 TIÊU CHUẨN CỐT LÕI (BẮT BUỘC):
 1. VĂN PHONG TỰ NHIÊN (ANTI-AI SLOP): Luôn đi từ công thức gốc SGK. Dùng các từ nối toán tự nhiên (Ta có, Do đó, Vì, Suy ra, Khi đó). TUYỆT ĐỐI CẤM các cụm từ giáo điều AI-slop như "theo công thức bản chất SGK", "theo định nghĩa", "theo hệ thức lượng bản chất", "dễ thấy rằng", "đột phá".
-2. THỰC CHIẾN CASIO: Lập xong phương trình hoặc tích phân là bấm máy tính ra số ngay. Tuyệt đối không quy đổi số lẻ trung gian (như tan 40° ≈ 0,83910 rồi cộng trừ tay).
+2. THỰC CHIẾN CASIO (CẤM TÍNH TAY TÍCH PHÂN THỦ CÔNG): Lập xong phương trình hoặc tích phân là bấm máy tính ra số ngay, ghi thẳng kết quả vào đuôi đẳng thức. Tuyệt đối không chia khoảng xét dấu, không tìm nguyên hàm tính tay thủ công dài dòng, không quy đổi số lẻ trung gian.
 3. NỐI LIỀN MẠCH, CẤM CÂU DẪN THỪA: Viết kết quả tính toán nối liền mạch ngay trên đuôi biểu thức. CẤM ngắt dòng viết thêm "Bấm máy tính tích phân trên ra...". Dòng Casio viết đúng 1 dòng: "Casio: ...".
 4. ĐÁP ÁN ĐƠN TRỊ TUYỆT ĐỐI: Dòng cuối cùng duy nhất: Trắc nghiệm ghi đúng 1 chữ cái (Chọn A, B, C hoặc D); Điền khuyết ghi đúng 1 giá trị số hoặc phân số tối giản. TUYỆT ĐỐI CẤM ghi nước đôi kiểu "A (hoặc 1/2)" hay "31/300 (hoặc 0,103)".
 5. KATEX WEB-SAFE: Mọi phân số/căn thức/tích phân trong khối riêng $$...$$ phải tách dòng độc lập giữa 2 dòng trống, dùng \\dfrac thay cho \\frac. Số thập phân tiếng Việt dùng dấu phẩy bọc trong {,}: ví dụ $2{,}4$ hoặc $11{,}897$. Khối nhiều dòng \\\\ bắt buộc bọc trong \\begin{aligned} ... \\end{aligned}.
-6. GỌN: Lời giải TỐI ĐA 5 khối $$...$$ và khoảng 1600 ký tự. Gộp các phép biến đổi liên tiếp vào một khối aligned, không chia từng bước nhỏ thành nhiều khối riêng. Không nhắc lại đề bài, không giải thích điều học sinh lớp 12 đã biết, mục Cảnh báo bẫy chỉ nêu 1 bẫy cụ thể của đúng câu này.`;
+6. CÔ ĐỌNG, SÚC TÍCH (TỐI ĐA 3-4 KHỐI $$, DƯỚI 1200 KÝ TỰ):
+- Mỗi bước biến đổi chỉ dùng ĐÚNG 1 khối $$ duy nhất; gộp các phép biến đổi liên hoàn bằng dấu \\implies hoặc dấu = nối tiếp. Tuyệt đối không ngắt nhỏ mỗi biến đổi thành một khối $$ riêng rẽ.
+- Cấm tính tay tích phân thủ công, cấm nhắc lại đề bài hay giải thích thừa.`;
 
 // Bộ bài mẫu Few-Shot chuẩn mực trích xuất từ API_SOLVER_TRAINING_SPEC.md
 const FEW_SHOT_EXEMPLARS = [

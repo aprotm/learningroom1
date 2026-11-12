@@ -82,8 +82,8 @@ class KeyPoolManager {
     this.rotateKey();
   }
 
-  async callGeminiWithRetry(options, maxAttempts = 6) {
-    const { prompt, systemInstruction, candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-2.5-pro'] } = options;
+  async callGeminiWithRetry(options, maxAttempts = 8) {
+    const { prompt, systemInstruction, candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'] } = options;
     
     if (!this.hasKeys()) {
       throw new Error('Không tìm thấy GEMINI_API_KEY nào trong hệ thống hoặc file .env!');
@@ -97,12 +97,20 @@ class KeyPoolManager {
       for (const model of candidateModels) {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
         
+        const generationConfig = {
+          temperature: 0.1,
+          maxOutputTokens: 8192,
+        };
+
+        if (model.includes('2.5')) {
+          generationConfig.thinkingConfig = {
+            thinkingBudget: 1024
+          };
+        }
+
         const payload = {
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.1,
-            maxOutputTokens: 3072,
-          }
+          generationConfig
         };
 
         if (systemInstruction) {
@@ -125,10 +133,9 @@ class KeyPoolManager {
           }
 
           if (res.status === 429) {
-            // Hết quota / rate limit
             this.markExhausted(apiKey);
-            lastError = new Error(`HTTP 429 Quota Exceeded trên model ${model}`);
-            break; // Đổi key ở vòng attempt tiếp theo
+            lastError = new Error(`HTTP 429 Quota Exceeded trên key [${apiKey.slice(0, 8)}...]`);
+            break;
           }
 
           const errBody = await res.text();
@@ -138,7 +145,6 @@ class KeyPoolManager {
         }
       }
 
-      // Exponential backoff trước khi thử lại
       this.rotateKey();
       const delay = Math.min(2000 * Math.pow(1.5, attempt - 1), 10000);
       await new Promise(r => setTimeout(r, delay));

@@ -14,11 +14,21 @@ const path = require('path');
 // Tắt cảnh báo font metrics nội bộ của KaTeX đối với chữ tiếng Việt trong \text{...}
 const _origWarn = console.warn;
 console.warn = function (...args) {
-  if (typeof args[0] === 'string' && args[0].includes('No character metrics for')) {
+  const msg = args.map(a => (typeof a === 'string' ? a : (a && a.message) || '')).join(' ');
+  if (msg.includes('No character metrics for') || msg.includes('unknownSymbol')) {
     return;
   }
   _origWarn.apply(console, args);
 };
+if (process.stderr && process.stderr.write) {
+  const _origStderr = process.stderr.write.bind(process.stderr);
+  process.stderr.write = function (chunk, ...args) {
+    if (typeof chunk === 'string' && (chunk.includes('No character metrics for') || chunk.includes('LaTeX-incompatible input'))) {
+      return true;
+    }
+    return _origStderr(chunk, ...args);
+  };
+}
 
 const { scanQuestion, scanExamFile } = require('./scanner_exam_linter');
 const { KeyPoolManager } = require('./engine/key_pool_manager');
