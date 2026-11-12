@@ -36,7 +36,8 @@ CẤU TRÚC BẮT BUỘC (4 KHỐI):
 2. THỰC CHIẾN CASIO: Lập xong phương trình hoặc tích phân là bấm máy tính ra số ngay. Tuyệt đối không quy đổi số lẻ trung gian (như tan 40° ≈ 0,83910 rồi cộng trừ tay).
 3. NỐI LIỀN MẠCH, CẤM CÂU DẪN THỪA: Viết kết quả tính toán nối liền mạch ngay trên đuôi biểu thức. CẤM ngắt dòng viết thêm "Bấm máy tính tích phân trên ra...". Dòng Casio viết đúng 1 dòng: "Casio: ...".
 4. ĐÁP ÁN ĐƠN TRỊ TUYỆT ĐỐI: Dòng cuối cùng duy nhất: Trắc nghiệm ghi đúng 1 chữ cái (Chọn A, B, C hoặc D); Điền khuyết ghi đúng 1 giá trị số hoặc phân số tối giản. TUYỆT ĐỐI CẤM ghi nước đôi kiểu "A (hoặc 1/2)" hay "31/300 (hoặc 0,103)".
-5. KATEX WEB-SAFE: Mọi phân số/căn thức/tích phân trong khối riêng $$...$$ phải tách dòng độc lập giữa 2 dòng trống, dùng \\dfrac thay cho \\frac. Số thập phân tiếng Việt dùng dấu phẩy bọc trong {,}: ví dụ $2{,}4$ hoặc $11{,}897$. Khối nhiều dòng \\\\ bắt buộc bọc trong \\begin{aligned} ... \\end{aligned}.`;
+5. KATEX WEB-SAFE: Mọi phân số/căn thức/tích phân trong khối riêng $$...$$ phải tách dòng độc lập giữa 2 dòng trống, dùng \\dfrac thay cho \\frac. Số thập phân tiếng Việt dùng dấu phẩy bọc trong {,}: ví dụ $2{,}4$ hoặc $11{,}897$. Khối nhiều dòng \\\\ bắt buộc bọc trong \\begin{aligned} ... \\end{aligned}.
+6. GỌN: Lời giải TỐI ĐA 5 khối $$...$$ và khoảng 1600 ký tự. Gộp các phép biến đổi liên tiếp vào một khối aligned, không chia từng bước nhỏ thành nhiều khối riêng. Không nhắc lại đề bài, không giải thích điều học sinh lớp 12 đã biết, mục Cảnh báo bẫy chỉ nêu 1 bẫy cụ thể của đúng câu này.`;
 
 // Bộ bài mẫu Few-Shot chuẩn mực trích xuất từ API_SOLVER_TRAINING_SPEC.md
 const FEW_SHOT_EXEMPLARS = [
@@ -332,10 +333,19 @@ function validatePedagogicalSolution(explanation, question = {}) {
   }
 
   const score = Math.max(0, 100 - violations.length * 20);
+
+  // 6. Độ gọn: cảnh báo (không chặn) khi lời giải rườm rà
+  const warnings = [];
+  const displayBlocks = (exp.match(/\$\$/g) || []).length / 2;
+  if (displayBlocks > 5 || exp.length > 1600) {
+    warnings.push(`Lời giải rườm rà: ${displayBlocks} khối $$, ${exp.length} ký tự (giới hạn 5 khối, 1600 ký tự)`);
+  }
+
   return {
     valid: violations.length === 0,
     score,
-    violations
+    violations,
+    warnings
   };
 }
 

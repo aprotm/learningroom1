@@ -7,6 +7,12 @@ const fs = require('fs');
 const path = require('path');
 const katex = require('katex');
 const { scanQuestion } = require('../scanner_exam_linter');
+const { evaluateQuestion } = require('./hsa_qa_tester_engine');
+
+/** Bỏ placeholder [FIG_n]: hình đã được render thành khung riêng bên dưới đề. */
+function stripFigureTokens(text) {
+  return String(text || '').replace(/\n?\s*\[FIG_\d+\]\s*\n?/gi, '\n').trim();
+}
 
 // Tắt cảnh báo font metrics nội bộ của KaTeX đối với chữ tiếng Việt trong \text{...}
 const _origWarn = console.warn;
@@ -63,6 +69,11 @@ function generateContactSheetHtml(questions, options = {}) {
 
   questions.forEach((q, idx) => {
     const scan = scanQuestion(q, idx);
+    // Đủ 8 cổng: linter (cổng 1-7) + QA engine (gồm cổng 8 sư phạm)
+    const qa = evaluateQuestion(q, idx);
+    const qaFails = (qa.assertions || []).filter(a => !a.passed).map(a => `[${a.gate}] ${a.details}`);
+    const allErrors = [...scan.errors, ...qaFails.filter(f => !scan.errors.some(e => e.includes(f.slice(0, 20))))];
+    scan.errors = allErrors;
     const isPass = scan.errors.length === 0;
     if (isPass) {
       if (scan.warnings.length === 0) passCount++;
@@ -113,9 +124,11 @@ function generateContactSheetHtml(questions, options = {}) {
     }
 
     // Badge kiểm định
-    const statusBadge = isPass
-      ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✅ PASS 8 CỔNG</span>`
-      : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">❌ CÓ ${scan.errors.length} LỖI</span>`;
+    const statusBadge = !isPass
+      ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">LỖI: ${scan.errors.length}</span>`
+      : scan.warnings.length > 0
+        ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800" title="${scan.warnings.join(' | ').replace(/"/g, "'")}">CẢNH BÁO: ${scan.warnings.length}</span>`
+        : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">PASS 8 CỔNG</span>`;
 
     // Render lời giải
     const renderedExplanation = q.explanation ? renderMathText(q.explanation) : '<em class="text-slate-400">Chưa có lời giải chi tiết.</em>';
@@ -136,7 +149,7 @@ function generateContactSheetHtml(questions, options = {}) {
           <!-- Cột trái: Đề bài & Hình vẽ -->
           <div class="lg:col-span-5 space-y-3">
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">ĐỀ BÀI</h4>
-            <div class="text-sm text-slate-900 leading-relaxed">${renderMathText(q.text)}</div>
+            <div class="text-sm text-slate-900 leading-relaxed">${renderMathText(stripFigureTokens(q.text))}</div>
             ${figureHtml}
             ${optionsHtml}
           </div>
@@ -229,6 +242,7 @@ function exportContactSheetFile(questions, outputPath, options = {}) {
 
 module.exports = {
   renderMathText,
+  stripFigureTokens,
   generateContactSheetHtml,
   exportContactSheetFile
 };

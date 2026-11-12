@@ -806,6 +806,14 @@ function evaluateGate7(q) {
       });
     }
 
+    // Check 7: Path hỏng (lệnh L/M liền nhau, thiếu tọa độ) khiến trình duyệt bỏ vẽ cả path
+    if (/\sd="[^"]*[LMHVCSQTA]\s+[LMHVCSQTA]/i.test(code) || /\sd="[^"]*[LM]\s*"/i.test(code)) {
+      failures.push({
+        source,
+        message: `${source}: <path> hỏng, lệnh vẽ thiếu tọa độ (dạng "L L L"); trình duyệt sẽ không vẽ đường này.`
+      });
+    }
+
     // Check 6: All <text> tags must contain paint-order="stroke fill"
     const textTags = code.match(/<text\b[^>]*>/gi) || [];
     for (const tTag of textTags) {

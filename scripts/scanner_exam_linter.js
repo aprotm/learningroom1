@@ -17,6 +17,28 @@ console.warn = function (...args) {
   _origWarn.apply(console, args);
 };
 
+const { findBrokenPaths } = require('./svg_path_utils');
+
+function countOutOfViewBox(code) {
+  const vb = code.match(/viewBox\s*=\s*["']\s*0[\s,]+0[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+  if (!vb) return 0;
+  const W = Number(vb[1]);
+  const H = Number(vb[2]);
+  let count = 0;
+  const dRe = /\sd="([^"]*)"/g;
+  let dm;
+  while ((dm = dRe.exec(code)) !== null) {
+    const pRe = /[ML]\s*(-?\d*\.?\d+)\s*,\s*(-?\d*\.?\d+)/g;
+    let pm;
+    while ((pm = pRe.exec(dm[1])) !== null) {
+      const x = Number(pm[1]);
+      const y = Number(pm[2]);
+      if (x < -1 || x > W + 1 || y < -1 || y > H + 1) count++;
+    }
+  }
+  return count;
+}
+
 function scanQuestion(q, idx) {
   const errors = [];
   const warnings = [];
@@ -85,7 +107,9 @@ function scanQuestion(q, idx) {
   }
 
   // Gate 6: Check Hình thức & Options
-  if (q.type === 'mcq' || q.type === 'multiple-choice') {
+  // Suy ra loại câu khi thiếu `type` để không lọt Cổng 6
+  const effType = q.type || ((q.options && q.options.length > 0) ? 'mcq' : 'short_answer');
+  if (effType === 'mcq' || effType === 'multiple-choice') {
     if (!q.options || q.options.length !== 4) {
       errors.push(`[Gate 6 - Format] Câu trắc nghiệm MCQ bắt buộc có đúng 4 phương án A, B, C, D`);
     }
@@ -93,7 +117,7 @@ function scanQuestion(q, idx) {
     if (!['A', 'B', 'C', 'D'].includes(cid)) {
       errors.push(`[Gate 6 - Format] correctAnswerId của câu MCQ phải là A, B, C hoặc D (nhận được: "${q.correctAnswerId}")`);
     }
-  } else if (q.type === 'short_answer' || q.type === 'fill-in') {
+  } else if (effType === 'short_answer' || effType === 'fill-in' || effType === 'fill-in-the-blank') {
     if (!q.correctAnswerId || String(q.correctAnswerId).trim() === '') {
       errors.push(`[Gate 6 - Format] Câu điền số khuyết correctAnswerId`);
     }
@@ -111,6 +135,13 @@ function scanQuestion(q, idx) {
       }
       if (/#(?!000000|ffffff|fff|000)[0-9a-fA-F]{3,6}/.test(code)) {
         errors.push(`[Gate 7 - SVG] Hình ${fIdx + 1}: Vi phạm đơn sắc (chứa mã màu ngoài #000/#fff)`);
+      }
+      if (findBrokenPaths(code).length > 0) {
+        errors.push(`[Gate 7 - SVG] Hình ${fIdx + 1}: <path> hỏng, thiếu tọa độ sau lệnh L/M (dạng "L L L"), trình duyệt sẽ không vẽ đường này`);
+      }
+      const oob = countOutOfViewBox(code);
+      if (oob > 0) {
+        warnings.push(`[Gate 7 - SVG] Hình ${fIdx + 1}: ${oob} điểm path nằm ngoài viewBox, nét vẽ bị cắt cụt`);
       }
       const sizeKb = Buffer.byteLength(code, 'utf8') / 1024;
       if (sizeKb > 12) {

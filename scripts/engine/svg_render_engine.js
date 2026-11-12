@@ -4,14 +4,16 @@
  */
 
 // Lấy mẫu giải tích 90-200 điểm cho hàm số
-function plotMathCurve(fn, xMin, xMax, steps, toSvgCoords) {
+// clamp (tùy chọn) { minY, maxY }: kẹp tọa độ SVG theo trục dọc để nét không tràn ra ngoài viewBox
+function plotMathCurve(fn, xMin, xMax, steps, toSvgCoords, clamp) {
   const pts = [];
   const dx = (xMax - xMin) / steps;
   for (let i = 0; i <= steps; i++) {
     const x = xMin + i * dx;
     const y = fn(x);
     if (!Number.isFinite(y)) continue;
-    const [sx, sy] = toSvgCoords(x, y);
+    let [sx, sy] = toSvgCoords(x, y);
+    if (clamp) sy = Math.max(clamp.minY, Math.min(clamp.maxY, sy));
     pts.push(`${sx.toFixed(1)},${sy.toFixed(1)}`);
   }
   return 'M ' + pts.join(' L ');
