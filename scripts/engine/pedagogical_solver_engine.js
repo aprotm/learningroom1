@@ -13,9 +13,13 @@ Nhiệm vụ: Giải các câu hỏi trắc nghiệm và điền khuyết theo p
 
 QUY TẮC BẮT BUỘC:
 1. VĂN PHONG TỰ NHIÊN, ĐI THẲNG VÀO TOÁN: Dùng từ nối toán thông thường (Ta có, Do đó, Vì, Suy ra). Cấm dùng các cụm từ AI-slop như "theo công thức bản chất SGK", "theo định nghĩa". TUYỆT ĐỐI KHÔNG chia các tiêu đề hành chính 1 2 3 4 hay phân mảnh Bước 1, Bước 2, Bước 3 vụn vặt. Lời giải ngắn gọn từ 5–10 dòng.
-2. PHẢN XẠ TRẮC NGHIỆM THỰC CHIẾN (CẤM TỰ LUẬN DÀI DÒNG): Nhận diện nhanh qua dáng đồ thị và nghiệm (ví dụ: hàm bậc ba $a > 0$ thì nghiệm nhỏ của $y'=0$ là điểm cực đại, nghiệm lớn là cực tiểu). Tuyệt đối không tính đạo hàm cấp hai $y''$ hoặc vẽ bảng biến thiên rườm rà khi bài toán đã rõ tính chất.
-3. KHÔNG TÁCH DÒNG BẤM MÁY THỪA: Viết kết quả tính toán hoặc tích phân thẳng vào biểu thức biến đổi. Không viết thêm câu dẫn "Bấm máy tính tích phân trên ra...".
-4. BẤM MÁY CASIO NGẮN GỌN: Nếu có cách bấm máy nhanh, chỉ viết đúng 1 dòng: "Casio: [biểu thức bấm máy] = [kết quả]".
+2. TUYỆT ĐỐI BÃI BỎ TIÊU ĐỀ KHỐI 3: Không xuất hiện tiêu đề "3. Thực chiến Casio & Cảnh báo bẫy thi" trên 100% các câu hỏi.
+3. KỶ LUẬT CASIO:
+   - CHỈ DÙNG CASIO KHI THỰC SỰ CÓ CÚ PHÁP TÍNH TOÁN: (ví dụ: Casio: SHIFT SOLVE phương trình ra x = 11,897 hoặc Casio: CALC x = 10^6).
+   - Khi tính tích phân hay phép tính đại số: Viết thẳng kết quả vào đuôi đẳng thức (ví dụ: $$S = \\int_{-1}^2 |x^3 - 2x^2 - x + 2|\\mathrm{d}x = \\dfrac{37}{12}$$). Tuyệt đối không gắn mác "Casio:" cho các phép chia hay phép tính số học đơn giản.
+   - Nếu bài toán là suy luận hình học, đọc đồ thị, định tính, lý thuyết: TUYỆT ĐỐI KHÔNG XUẤT HIỆN TỪ CASIO NÀO.
+   - CẤM MỌI CÂU "CASIO TỰ THÚ" ("dạng bài này không sử dụng Casio...", "không áp dụng Casio trực tiếp...").
+4. PHẢN XẠ TRẮC NGHIỆM THỰC CHIẾN (CẤM TỰ LUẬN DÀI DÒNG): Nhận diện nhanh qua dáng đồ thị và nghiệm (ví dụ: hàm bậc ba $a > 0$ thì nghiệm nhỏ của $y'=0$ là điểm cực đại, nghiệm lớn là cực tiểu). Tuyệt đối không tính đạo hàm cấp hai $y''$ hoặc vẽ bảng biến thiên rườm rà khi bài toán đã rõ tính chất.
 5. ĐÁP ÁN ĐƠN TRỊ CHO GRADER: Dòng cuối cùng luôn là một dòng độc lập: **Đáp án:** [Giá trị].
    - Trắc nghiệm ghi đúng 1 chữ cái: **Đáp án:** A (không có từ "Chọn", không có dấu gạch đầu dòng, không kẹp trong tiêu đề Kết luận).
    - Điền khuyết ghi đúng 1 phân số tối giản hoặc số nguyên/thập phân: **Đáp án:** 1513 hoặc **Đáp án:** 31/300. Cấm ghi dạng nước đôi kiểu "A (hoặc 1/2)".
@@ -207,22 +211,35 @@ function postProcessExplanation(rawText) {
   text = text.replace(/^[ \t]*[Bb]ấm máy tính (?:tích phân trên|phương trình trên|hệ trên)?\s*ra (?:kết quả:?)?\s*$/gm, '');
   text = text.replace(/[Bb]ấm máy tính tích phân trên ra kết quả:?\s*/g, '');
 
-  // 9. Chuẩn hóa tiêu đề 4 khối legacy (nếu là dữ liệu cũ 3 khối thiếu số thứ tự)
-  if (text.includes('**Phương pháp:**') && !text.includes('**1. Phương pháp & Mấu chốt tư duy:**')) {
-    text = text.replace('**Phương pháp:**', '**1. Phương pháp & Mấu chốt tư duy:**');
+  // 9. Bãi bỏ hoàn toàn các tiêu đề khối hành chính (1 2 3 4) và chuẩn hóa lời giải tự nhiên
+  text = text.replace(/\*\*[1234]\.\s*[^\n]*\*\*\s*\n?/gi, '');
+  text = text.replace(/\*\*(?:Phương pháp|Lời giải chi tiết|Thực chiến[^\n]*|Kết luận):\*\*\s*\n?/gi, '');
+  text = text.replace(/^[-\*]\s*Dạng toán:[^\n]*\n+/gmi, '');
+
+  // Bỏ đoạn "Mấu chốt: ..." thừa thãi trước Bước 1 nếu có
+  if (/[-*]\s*Bước 1:/i.test(text)) {
+    text = text.replace(/^[\s\S]*?(?=[-*]\s*Bước 1:)/i, '');
   }
-  if (text.includes('**Lời giải chi tiết:**') && !text.includes('**2. Lời giải chi tiết:**')) {
-    text = text.replace('**Lời giải chi tiết:**', '**2. Lời giải chi tiết:**');
+  text = text.replace(/^[-\*]\s*Mấu chốt(?: tư duy)?:\s*/gmi, '');
+  text = text.replace(/^[-\*]\s*Bước\s*\d+\s*:\s*/gmi, '');
+
+  // Lọc bỏ dòng Casio nhảm nhí / tự thú / phép tính cấp 1 và boilerplate rác
+  const rawLines = text.split('\n');
+  const cleanLines = [];
+  for (const rawLine of rawLines) {
+    const l = rawLine.trim();
+    if (/^Casio:/i.test(l)) {
+      const hasRealCasio = /SHIFT SOLVE|CALC/i.test(l) && !/0\.09|\(80|tỉ số|trực tiếp/i.test(l);
+      if (!hasRealCasio || /\\?int|tích phân/i.test(l)) {
+        continue;
+      }
+    }
+    if (/Nhẩm nghiệm hoặc áp dụng công thức|Cẩn trọng điều kiện xác định|Tránh nhầm lẫn|Đọc kĩ đề bài|không sử dụng Casio|Không áp dụng Casio/i.test(l)) {
+      continue;
+    }
+    cleanLines.append ? cleanLines.push(rawLine) : cleanLines.push(rawLine);
   }
-  if (text.includes('**1. Phương pháp & Mấu chốt tư duy:**') &&
-      text.includes('**2. Lời giải chi tiết:**') &&
-      !text.includes('**3. Thực chiến Casio & Cảnh báo bẫy thi:**') &&
-      !text.includes('**3. Kỹ thuật loại trừ') &&
-      !text.includes('**3. Dấu hiệu nhận biết') &&
-      !text.includes('**3. Từ khóa then chốt') &&
-      (text.includes('**Kết luận:**') || text.includes('**4. Kết luận:**') || /(?:^|\n)[-*]\s*Đáp án:/i.test(text))) {
-    text = text.replace(/(?=\*\*(?:4\.\s*)?Kết luận:\*\*|(?:^|\n)[-*]\s*Đáp án:)/, '**3. Thực chiến Casio & Cảnh báo bẫy thi:**\n- Mẹo giải nhanh: Nhập trực tiếp biểu thức vào máy tính để kiểm tra lại kết quả.\n- Cảnh báo bẫy thi: Chú ý điều kiện xác định và đối chiếu nghiệm sau khi giải.\n\n');
-  }
+  text = cleanLines.join('\n');
 
   // 10. Tiêu chuẩn 4: Chuẩn hóa dòng đáp án cuối cùng thành dòng đơn trị sạch sẽ cho Grader: **Đáp án:** <val>
   // Chuyển "- Đáp án: Chọn A." hoặc "**4. Kết luận:**\n- Đáp án: Chọn A" -> "**Đáp án:** A"

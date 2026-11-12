@@ -104,7 +104,7 @@ Khảo sát số học.
     assert.ok(healed.includes('11{,}897'), 'Must wrap decimal comma in {,}');
   });
 
-  await t.test('Macro-Structure: Normalizes legacy 3-block to standard 4-block format', () => {
+  await t.test('Macro-Structure: Strips administrative headings and normalizes clean answer', () => {
     const legacy3Block = `**Phương pháp:**
 Biện luận nghiệm.
 
@@ -116,9 +116,10 @@ Biện luận nghiệm.
 - Đáp án: Chọn C.`;
 
     const healed = postProcessExplanation(legacy3Block);
-    assert.ok(healed.includes('**1. Phương pháp & Mấu chốt tư duy:**'), 'Must normalize block 1 heading');
-    assert.ok(healed.includes('**2. Lời giải chi tiết:**'), 'Must normalize block 2 heading');
-    assert.ok(healed.includes('**3. Thực chiến Casio & Cảnh báo bẫy thi:**'), 'Must synthesize missing block 3');
+    assert.ok(!healed.includes('**1. Phương pháp'), 'Must remove block 1 heading');
+    assert.ok(!healed.includes('**2. Lời giải'), 'Must remove block 2 heading');
+    assert.ok(!healed.includes('**3. Thực chiến'), 'Must not contain block 3 heading');
+    assert.ok(!healed.includes('**4. Kết luận'), 'Must not contain block 4 heading');
     assert.ok(healed.includes('**Đáp án:** C'), 'Must normalize answer to clean **Đáp án:** C');
   });
 
