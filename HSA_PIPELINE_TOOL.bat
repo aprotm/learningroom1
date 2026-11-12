@@ -21,18 +21,21 @@ echo  Thu muc goc: %PLATFORM_DIR%
 echo.
 
 if "%~1"=="" (
-    echo [1] Chay kiem dinh toan bo de thi (Scan All)
+    echo [1] Chay kiem dinh toan bo de thi cu trong src/data/exams (Scan All)
     echo [2] Chay tron goi Pipeline tren SOLVED_TARGET_QUESTIONS.json
     echo [3] Mo xem truoc Contact Sheet tren trinh duyet
     echo [4] Chay kiem tra 8 Cong chat luong (QA Tester Engine)
+    echo [5] Quet va Xu ly sach tu QII_PDF_EXTRACTOR (Chon sach, mon, so luong)
     echo.
-    set /p choice="Nhap lua chon [1-4] (Mac dinh 2): "
+    set /p choice="Nhap lua chon [1-5] (Mac dinh 2): "
     if "%choice%"=="1" (
         node scripts/hsa_pipeline_engine.js --all --mode scan
     ) else if "%choice%"=="3" (
         start "" "public\preview_pipeline_output.html"
     ) else if "%choice%"=="4" (
         node scripts/engine/hsa_qa_tester_engine.js docs/SOLVED_TARGET_QUESTIONS.json
+    ) else if "%choice%"=="5" (
+        node scripts/hsa_pipeline_engine.js --interactive-book
     ) else (
         node scripts/hsa_pipeline_engine.js --file docs/SOLVED_TARGET_QUESTIONS.json --mode all
     )

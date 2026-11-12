@@ -35,6 +35,14 @@ const { KeyPoolManager } = require('./engine/key_pool_manager');
 const { generateVariationTableSvg, wrapSvg, SVG_PRESETS, makeHaloText, postProcessSvgCode } = require('./engine/svg_render_engine');
 const { solveQuestionWithAI, postProcessExplanation, extractAnswerKey, validatePedagogicalSolution } = require('./engine/pedagogical_solver_engine');
 const { exportContactSheetFile } = require('./engine/contact_sheet_generator');
+const {
+  DEFAULT_EXTRACTOR_DIR,
+  discoverBooks,
+  formatBookSummary,
+  collectBookQuestions,
+  syncBookOutputs,
+  runInteractiveBookCli
+} = require('./engine/book_pipeline_manager');
 
 // 1. Phân tích tham số dòng lệnh
 function parseCliArgs() {
@@ -45,6 +53,10 @@ function parseCliArgs() {
     mode: 'all', // all | scan | render | solve
     dryRun: false,
     preview: true,
+    interactiveBook: false,
+    book: null,
+    subject: null,
+    limit: 0
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -59,6 +71,14 @@ function parseCliArgs() {
       options.dryRun = true;
     } else if (arg === '--no-preview') {
       options.preview = false;
+    } else if (arg === '--interactive-book') {
+      options.interactiveBook = true;
+    } else if (arg === '--book' && args[i + 1]) {
+      options.book = args[++i];
+    } else if (arg === '--subject' && args[i + 1]) {
+      options.subject = args[++i];
+    } else if (arg === '--limit' && args[i + 1]) {
+      options.limit = parseInt(args[++i], 10) || 0;
     }
   }
 
@@ -87,33 +107,8 @@ function saveCache(cacheData) {
   }
 }
 
-// 3. Xử lý một tệp đề thi
-async function processExamFile(filePath, options, keyPool) {
-  const resolvedPath = path.resolve(process.cwd(), filePath);
-  if (!fs.existsSync(resolvedPath)) {
-    console.error(`[!] Không tìm thấy tệp: ${resolvedPath}`);
-    return false;
-  }
-
-  console.log(`\n=======================================================`);
-  console.log(`[RUN] HSA PIPELINE ENGINE: ĐANG XỬ LÝ [${path.basename(resolvedPath)}]`);
-  console.log(`   Chế độ (Mode): ${options.mode.toUpperCase()} | Dry-run: ${options.dryRun ? 'BẬT' : 'TẮT'}`);
-  console.log(`=======================================================`);
-
-  const rawContent = fs.readFileSync(resolvedPath, 'utf8');
-  let data;
-  try {
-    data = JSON.parse(rawContent);
-  } catch (err) {
-    console.error(`[!] Lỗi phân tích cú pháp JSON: ${err.message}`);
-    return false;
-  }
-
-  const isArray = Array.isArray(data);
-  const questions = isArray ? data : (data.questions || [data]);
-  console.log(`[*] Tổng số câu hỏi: ${questions.length} câu`);
-
-  // PHA 0: CHUẨN HÓA SCHEMA ĐẦU VÀO (Hỗ trợ cả schema QII_PDF_EXTRACTOR / EMP và schema HSA chuẩn)
+// 2b. Chuẩn hóa Schema câu hỏi (Hỗ trợ cả QII_PDF_EXTRACTOR / EMP và HSA chuẩn)
+function normalizeQuestionsSchema(questions) {
   questions.forEach((q) => {
     // 1. Đồng bộ trường đề bài (question -> text) và chuẩn hóa ký hiệu vectơ/góc
     if (!q.text && q.question) {
@@ -168,6 +163,8 @@ async function processExamFile(filePath, options, keyPool) {
       if (q.correctAnswerId && !/\*\*Đáp án:\*\*/i.test(q.explanation)) {
         q.explanation = `${q.explanation.trim()}\n\n**Đáp án:** ${q.correctAnswerId}`;
       }
+      q.solution = q.explanation;
+      q.answer = q.correctAnswerId;
     }
     // 6. Hậu xử lý toàn bộ SVG hiện có qua postProcessSvgCode (chữ số đứng normal, cắt điểm tràn viewBox)
     if (Array.isArray(q.figures)) {
@@ -182,6 +179,36 @@ async function processExamFile(filePath, options, keyPool) {
         }));
     }
   });
+}
+
+// 3. Xử lý một tệp đề thi
+async function processExamFile(filePath, options, keyPool) {
+  const resolvedPath = path.resolve(process.cwd(), filePath);
+  if (!fs.existsSync(resolvedPath)) {
+    console.error(`[!] Không tìm thấy tệp: ${resolvedPath}`);
+    return false;
+  }
+
+  console.log(`\n=======================================================`);
+  console.log(`[RUN] HSA PIPELINE ENGINE: ĐANG XỬ LÝ [${path.basename(resolvedPath)}]`);
+  console.log(`   Chế độ (Mode): ${options.mode.toUpperCase()} | Dry-run: ${options.dryRun ? 'BẬT' : 'TẮT'}`);
+  console.log(`=======================================================`);
+
+  const rawContent = fs.readFileSync(resolvedPath, 'utf8');
+  let data;
+  try {
+    data = JSON.parse(rawContent);
+  } catch (err) {
+    console.error(`[!] Lỗi phân tích cú pháp JSON: ${err.message}`);
+    return false;
+  }
+
+  const isArray = Array.isArray(data);
+  const questions = isArray ? data : (data.questions || [data]);
+  console.log(`[*] Tổng số câu hỏi: ${questions.length} câu`);
+
+  // PHA 0: CHUẨN HÓA SCHEMA ĐẦU VÀO
+  normalizeQuestionsSchema(questions);
 
   // Tạo file sao lưu .bak nếu không phải dry-run
   if (!options.dryRun && (options.mode === 'all' || options.mode === 'render' || options.mode === 'solve')) {
@@ -367,6 +394,187 @@ async function processExamFile(filePath, options, keyPool) {
   return finalPass;
 }
 
+// 3b. Xử lý quét và giải sách từ QII_PDF_EXTRACTOR
+async function processBookSubject(bookTarget, subjectName, options, keyPool) {
+  const extractorDir = DEFAULT_EXTRACTOR_DIR;
+  let bookPath = bookTarget;
+  if (!fs.existsSync(bookPath)) {
+    const potential = path.join(extractorDir, bookTarget);
+    if (fs.existsSync(potential)) {
+      bookPath = potential;
+    } else {
+      console.error(`[!] Không tìm thấy thư mục sách: ${bookTarget}`);
+      return false;
+    }
+  }
+
+  const bookId = path.basename(bookPath);
+  console.log(`\n=======================================================`);
+  console.log(`[BOOK RUN] HSA PIPELINE: ĐANG XỬ LÝ SÁCH [${bookId}] - MÔN [${subjectName}]`);
+  console.log(`   Chế độ (Mode): ${options.mode.toUpperCase()} | Giới hạn (Limit): ${options.limit > 0 ? options.limit : 'Toàn bộ'}`);
+  console.log(`=======================================================`);
+
+  const { questions, summary } = collectBookQuestions(bookPath, subjectName, {
+    limit: options.limit,
+    filterUnsolvedOnly: options.mode !== 'scan'
+  });
+
+  console.log(`[*] Tìm thấy tổng cộng: ${summary.totalFound} câu trong Needs_Solution/${subjectName}`);
+  console.log(`[*] Số câu được chọn xử lý: ${questions.length} câu`);
+
+  if (questions.length === 0) {
+    console.log(`[+] Không có câu hỏi nào cần xử lý trong môn này.`);
+    return true;
+  }
+
+  // PHA 0: CHUẨN HÓA SCHEMA
+  normalizeQuestionsSchema(questions);
+
+  // PHA 1: QUÉT & PHÂN LOẠI
+  console.log(`\n--- [PHA 1: QUÉT & PHÂN LOẠI CÂU HỎI] ---`);
+  const queueRender = [];
+  const queueSolve = [];
+  let scanErrors = 0;
+
+  questions.forEach((q, idx) => {
+    const res = scanQuestion(q, idx);
+    if (res.errors.length > 0) scanErrors += res.errors.length;
+
+    const hasFigRef = /(?:hình vẽ|đồ thị|bảng biến thiên|hình dưới|bên dưới)/i.test(q.text || '');
+    const hasValidFigure = (q.figures && q.figures.length > 0 && q.figures[0].svg_code) || q.imageUrl;
+    if (hasFigRef && !hasValidFigure) queueRender.push({ q, idx });
+    if (!q.explanation || q.explanation.trim().length < 50) queueSolve.push({ q, idx });
+  });
+
+  console.log(`[*] Kết quả quét: ${scanErrors} lỗi`);
+  console.log(`[*] Hàng đợi cần Render hình: ${queueRender.length} câu`);
+  console.log(`[*] Hàng đợi cần Giải AI:     ${queueSolve.length} câu`);
+
+  if (options.mode === 'scan') {
+    return scanErrors === 0;
+  }
+
+  // PHA 2: RENDER HÌNH ẢNH
+  if (options.mode === 'all' || options.mode === 'render') {
+    if (queueRender.length > 0) {
+      console.log(`\n--- [PHA 2: RENDER ĐỒ HỌA VECTOR SVG] ---`);
+      for (const item of queueRender) {
+        const { q, idx } = item;
+        const qId = q.id || `q_${idx + 1}`;
+        console.log(`   [Render] Đang tạo hình cho câu [${qId}]...`);
+        if (/bảng biến thiên/i.test(q.text)) {
+          q.figures = [{
+            key: 'FIG_1',
+            type: 'svg',
+            caption: 'Bảng biến thiên',
+            svg_code: generateVariationTableSvg()
+          }];
+        } else if (keyPool.hasKeys()) {
+          try {
+            const svgPrompt = `Tạo mã SVG đơn sắc chuẩn HSA cho bài toán sau:\n${q.text}\nChỉ trả về mã <svg>...</svg>`;
+            const svgCode = await keyPool.callGeminiWithRetry({ prompt: svgPrompt });
+            if (svgCode && svgCode.includes('<svg')) {
+              const rawSvgMatch = svgCode.match(/<svg[\s\S]*?<\/svg>/i);
+              const cleanSvg = postProcessSvgCode(rawSvgMatch ? rawSvgMatch[0] : svgCode);
+              q.figures = [{
+                key: 'FIG_1',
+                type: 'svg',
+                caption: 'Hình vẽ minh họa',
+                svg_code: cleanSvg
+              }];
+              console.log(`     ✓ AI đã sinh và chuẩn hóa SVG thành công`);
+            }
+          } catch (err) {
+            console.warn(`     [!] Không thể sinh SVG qua AI: ${err.message}`);
+          }
+        }
+      }
+    }
+  }
+
+  // PHA 3: GIẢI ĐỀ CHUẨN SƯ PHẠM
+  const cache = loadCache();
+  if (options.mode === 'all' || options.mode === 'solve') {
+    if (queueSolve.length > 0) {
+      console.log(`\n--- [PHA 3: GIẢI ĐỀ CHUẨN SƯ PHẠM] ---`);
+      if (!keyPool.hasKeys()) {
+        console.warn(`[!] Không có API Key trong hệ thống. Bỏ qua bước gọi AI giải đề.`);
+      } else {
+        for (const item of queueSolve) {
+          const { q, idx } = item;
+          const qId = q.id || `q_${idx + 1}`;
+
+          if (cache[qId] && cache[qId].explanation) {
+            const candidateExp = postProcessExplanation(cache[qId].explanation);
+            const cachedKey = cache[qId].inferredKey || extractAnswerKey(candidateExp, q.type);
+            const checkVal = validatePedagogicalSolution(candidateExp, q);
+            if (cachedKey && checkVal.valid) {
+              console.log(`   [Solve] Lấy lời giải từ Cache cho câu [${qId}] và ép chuẩn đầu ra`);
+              q.explanation = candidateExp;
+              q.correctAnswerId = cachedKey;
+              if (q.correctAnswerId && !/\*\*Đáp án:\*\*/i.test(q.explanation)) {
+                q.explanation = `${q.explanation.trim()}\n\n**Đáp án:** ${q.correctAnswerId}`;
+              }
+              q.solution = q.explanation;
+              q.answer = q.correctAnswerId;
+              continue;
+            } else {
+              delete cache[qId];
+            }
+          }
+
+          console.log(`   [Solve] Đang gọi AI giải câu [${qId}]...`);
+          try {
+            const solResult = await solveQuestionWithAI(q, keyPool);
+            q.explanation = solResult.explanation;
+            if (solResult.inferredKey) {
+              q.correctAnswerId = solResult.inferredKey;
+            }
+            if (q.correctAnswerId && !/\*\*Đáp án:\*\*/i.test(q.explanation)) {
+              q.explanation = `${q.explanation.trim()}\n\n**Đáp án:** ${q.correctAnswerId}`;
+            }
+            q.solution = q.explanation;
+            q.answer = q.correctAnswerId;
+            cache[qId] = {
+              explanation: solResult.explanation,
+              inferredKey: solResult.inferredKey,
+              timestamp: new Date().toISOString()
+            };
+            saveCache(cache);
+            console.log(`     ✓ Đã giải xong [Đáp án suy luận: ${solResult.inferredKey || 'N/A'}]`);
+          } catch (err) {
+            console.error(`     ✗ Lỗi khi giải câu [${qId}]: ${err.message}`);
+          }
+        }
+      }
+    }
+  }
+
+  // PHA 4: ĐỒNG BỘ ĐẦU RA KÉP (DUAL-SYNC)
+  if (!options.dryRun && options.mode !== 'scan') {
+    console.log(`\n--- [PHA 4: ĐỒNG BỘ ĐẦU RA KÉP (DUAL-SYNC)] ---`);
+    const syncRes = syncBookOutputs(bookPath, subjectName, questions);
+    console.log(`[+] Đã cập nhật in-place: ${syncRes.inPlaceCount} câu trong Needs_Solution/${subjectName}`);
+    console.log(`[+] Đã sao chép sang Ready: ${syncRes.readyCopiedCount} câu`);
+    console.log(`[+] Tệp tổng hợp Ready: ${syncRes.mergedReadyPath} (Tổng: ${syncRes.totalReadyInSubject} câu)`);
+
+    console.log(`\n--- [NGHIỆM THU: CHẠY LẠI 8 CỔNG KIỂM ĐỊNH TRÊN TỆP GỘP] ---`);
+    scanExamFile(syncRes.mergedReadyPath);
+  }
+
+  // PHA 5: XUẤT TRANG PREVIEW
+  if (options.preview) {
+    const previewOut = path.join(process.cwd(), 'public/preview_pipeline_output.html');
+    exportContactSheetFile(questions, previewOut, {
+      title: `HSA PIPELINE PREVIEW — SÁCH ${bookId} [${subjectName}] (${questions.length} CÂU)`
+    });
+    console.log(`\n[+] Đã xuất file HTML xem trước: ${previewOut}`);
+    console.log(`    Xem trực tiếp tại: file:///${previewOut.replace(/\\/g, '/')}`);
+  }
+
+  return true;
+}
+
 // 4. Hàm main điều phối
 async function main() {
   const options = parseCliArgs();
@@ -377,6 +585,36 @@ async function main() {
   console.log(`│    Tự Động Quét — Render Đồ Họa SVG — Giải Đề 4 Khối  │`);
   console.log(`└────────────────────────────────────────────────────────┘`);
   console.log(`[*] API Key Pool: Đã nạp ${keyPool.keys.length} Gemini API Key(s)`);
+
+  // Xử lý nhánh chọn sách tương tác
+  if (options.interactiveBook) {
+    const bookSession = await runInteractiveBookCli({
+      extractorDir: DEFAULT_EXTRACTOR_DIR
+    });
+    if (!bookSession) {
+      console.log(`[!] Hủy bỏ phiên làm việc sách.`);
+      process.exit(0);
+    }
+    const ok = await processBookSubject(
+      bookSession.book.path,
+      bookSession.subject,
+      { ...options, limit: bookSession.limit, mode: bookSession.mode },
+      keyPool
+    );
+    process.exit(ok ? 0 : 1);
+  }
+
+  // Xử lý nhánh truyền tham số sách trực tiếp qua CLI
+  if (options.book) {
+    const subject = options.subject || 'Tu_Duy_Dinh_Luong';
+    const ok = await processBookSubject(
+      options.book,
+      subject,
+      options,
+      keyPool
+    );
+    process.exit(ok ? 0 : 1);
+  }
 
   let targetFiles = [];
 
@@ -396,6 +634,8 @@ async function main() {
     } else {
       console.log(`[!] Hướng dẫn sử dụng:`);
       console.log(`    node scripts/hsa_pipeline_engine.js --file <tệp-đề-thi.json> [--mode all|scan|render|solve]`);
+      console.log(`    node scripts/hsa_pipeline_engine.js --interactive-book`);
+      console.log(`    node scripts/hsa_pipeline_engine.js --book EMP --subject Tu_Duy_Dinh_Luong [--limit N]`);
       console.log(`    node scripts/hsa_pipeline_engine.js --all [--mode scan]`);
       process.exit(0);
     }
@@ -425,4 +665,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { processExamFile };
+module.exports = { processExamFile, processBookSubject, normalizeQuestionsSchema };
