@@ -34,7 +34,7 @@ function wrapSvg(content, preset = SVG_PRESETS.FUNCTION_PLOT) {
   <defs>
     <!-- Pattern gạch sọc chuẩn miền nghiệm không thỏa mãn -->
     <pattern id="hatch-unfeasible" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="10" stroke="#CBD5E1" stroke-width="1.2" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#000000" stroke-opacity="0.2" stroke-width="1.2" />
     </pattern>
   </defs>
 ${content}
@@ -102,6 +102,23 @@ function postProcessSvgCode(svgCode) {
       return fullTag;
     });
   }
+
+  // 3. Ép chuẩn đơn sắc (Monochrome Gate 7): mọi màu ngoài #000/#fff đều quy về #000000 hoặc #ffffff
+  svg = svg.replace(/(fill|stroke|stop-color|color)\s*([:=])\s*(["']?)#([0-9a-fA-F]{3,6})\b/gi, (full, prop, sep, quote, hex) => {
+    const low = hex.toLowerCase();
+    if (low === '000' || low === '000000' || low === 'fff' || low === 'ffffff') {
+      return full;
+    }
+    // Màu sáng rất nhạt dùng làm nền hoặc grid phụ
+    const isLight = /^[def][0-9a-f]{2}$|^[def][0-9a-f]{5}$/i.test(low);
+    if (prop.toLowerCase() === 'fill' && isLight) {
+      return `${prop}${sep}${quote}#ffffff`;
+    }
+    if (prop.toLowerCase() === 'stroke' && isLight) {
+      return `${prop}${sep}${quote}#000000`;
+    }
+    return `${prop}${sep}${quote}#000000`;
+  });
 
   return svg;
 }

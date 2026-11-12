@@ -80,4 +80,40 @@ describe('Book Pipeline Manager Spec & Discovery Tests', () => {
     // Dọn dẹp thư mục tạm
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
+
+  it('5. syncSingleBookQuestion blocks Gate-failing questions from Ready and marks _pipeline_meta', () => {
+    const tmpDir = path.join(__dirname, 'tmp_book_gate_test_' + Date.now());
+    const needsDir = path.join(tmpDir, 'Questions', 'Needs_Solution', 'Toan');
+    const readyDir = path.join(tmpDir, 'Questions', 'Ready', 'Toan');
+    fs.mkdirSync(needsDir, { recursive: true });
+
+    const qFile = path.join(needsDir, 'Q_BAD_SVG.json');
+    fs.writeFileSync(qFile, JSON.stringify({ id: 'Q_BAD_SVG', question: 'Test bad SVG', type: 'mcq', options: [{id:'A',text:'1'},{id:'B',text:'2'},{id:'C',text:'3'},{id:'D',text:'4'}] }), 'utf8');
+
+    const badQuestion = {
+      id: 'Q_BAD_SVG',
+      _filePath: qFile,
+      type: 'mcq',
+      options: [{id:'A',text:'1'},{id:'B',text:'2'},{id:'C',text:'3'},{id:'D',text:'4'}],
+      solution: 'Lời giải đủ dài hơn 30 ký tự để kiểm tra Gate.\n\n**Đáp án:** A',
+      correctAnswerId: 'A',
+      figures: [{ key: 'FIG_1', type: 'svg', svg_code: '<svg viewBox="0 0 100 100"><circle stroke="#ff0000" /></svg>' }]
+    };
+
+    const res = syncSingleBookQuestion(tmpDir, 'Toan', badQuestion);
+    assert.strictEqual(res, true);
+
+    // Kiểm tra file trong Needs_Solution có gắn _pipeline_meta.gatePassed === false
+    const needsUpdated = JSON.parse(fs.readFileSync(qFile, 'utf8'));
+    assert.strictEqual(needsUpdated._pipeline_meta.processedByTool, true);
+    assert.strictEqual(needsUpdated._pipeline_meta.gatePassed, false);
+    assert.ok(needsUpdated._pipeline_meta.gateErrors.length > 0);
+
+    // Kiểm tra KHÔNG được phép lọt vào Ready/Toan
+    const readyFile = path.join(readyDir, 'Q_BAD_SVG.json');
+    assert.strictEqual(fs.existsSync(readyFile), false, 'Câu lỗi Gate không được lọt vào Ready');
+
+    // Dọn dẹp thư mục tạm
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
 });

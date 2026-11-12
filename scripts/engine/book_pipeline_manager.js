@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
+const { scanQuestion } = require('../scanner_exam_linter');
 
 const DEFAULT_EXTRACTOR_DIR = 'E:/testcapture/QII_PDF_EXTRACTOR/Output';
 
@@ -121,11 +122,12 @@ function collectBookQuestions(bookPath, subjectName, options = {}) {
     try {
       const q = JSON.parse(fs.readFileSync(fPath, 'utf8'));
       const isSolved = Boolean(q.solution && q.solution.trim().length > 30);
-      if (!isSolved) {
+      const isGateFailed = Boolean(q._pipeline_meta && q._pipeline_meta.gatePassed === false);
+      if (!isSolved || isGateFailed) {
         unsolvedFound++;
       }
 
-      if (filterUnsolvedOnly && isSolved) {
+      if (filterUnsolvedOnly && isSolved && !isGateFailed) {
         continue;
       }
 
@@ -152,6 +154,82 @@ function collectBookQuestions(bookPath, subjectName, options = {}) {
 }
 
 /**
+ * Helper dùng chung: Chuẩn hóa, kiểm định 8 Gate, gắn thẻ _pipeline_meta và đồng bộ vào Needs_Solution / Ready
+ */
+function _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir) {
+  const questionsDir = path.join(bookPath, 'Questions');
+  const fPath = q._filePath || path.join(questionsDir, 'Needs_Solution', subjectName, `${q.id}.json`);
+  const cleanQ = { ...q };
+  delete cleanQ._filePath;
+
+  try {
+    let origObj = {};
+    if (fs.existsSync(fPath)) {
+      origObj = JSON.parse(fs.readFileSync(fPath, 'utf8'));
+    }
+    const updated = {
+      ...origObj,
+      ...cleanQ,
+      text: cleanQ.text || cleanQ.question || origObj.text || origObj.question || '',
+      solution: cleanQ.solution || cleanQ.explanation || origObj.solution || '',
+      explanation: cleanQ.explanation || cleanQ.solution || origObj.explanation || '',
+      answer: cleanQ.answer || cleanQ.correctAnswerId || origObj.answer || '',
+      correctAnswerId: cleanQ.correctAnswerId || cleanQ.answer || origObj.correctAnswerId || ''
+    };
+    if (cleanQ.figures && cleanQ.figures.length > 0) {
+      updated.figures = cleanQ.figures;
+    }
+    // Lọc bỏ bbox thô nếu đã có SVG chuẩn, tránh sót lại làm vỡ Gate 7
+    if (Array.isArray(updated.figures)) {
+      const validSvgs = updated.figures.filter(f => f && typeof f === 'object' && !Array.isArray(f) && f.svg_code);
+      if (validSvgs.length > 0) {
+        updated.figures = validSvgs;
+      }
+    }
+
+    // Kiểm định 8 Gate trước khi cho phép vào Ready
+    const lintCandidate = {
+      ...updated,
+      figures: Array.isArray(updated.figures)
+        ? updated.figures.filter(f => f && typeof f === 'object' && !Array.isArray(f))
+        : []
+    };
+    const scanRes = scanQuestion(lintCandidate, 0);
+    const hasSolution = Boolean(updated.solution && updated.solution.trim().length > 30);
+    const gatePassed = scanRes.errors.length === 0 && hasSolution;
+
+    updated._pipeline_meta = {
+      processedByTool: true,
+      pipelineVersion: '2.0',
+      gatePassed,
+      gateErrors: scanRes.errors,
+      processedAt: new Date().toISOString()
+    };
+
+    // 1. Luôn ghi cập nhật in-place vào Needs_Solution (giữ thẻ _pipeline_meta để đánh dấu vá lỗi)
+    fs.writeFileSync(fPath, JSON.stringify(updated, null, 2), 'utf8');
+
+    // 2. CHỈ cho phép sao chép sang Ready/<MÔN> nếu PASS 100% 8 Gate và đủ lời giải
+    const readyFilePath = path.join(readySubjectDir, `${q.id}.json`);
+    if (gatePassed) {
+      fs.writeFileSync(readyFilePath, JSON.stringify(updated, null, 2), 'utf8');
+    } else {
+      if (fs.existsSync(readyFilePath)) {
+        fs.unlinkSync(readyFilePath);
+      }
+      if (scanRes.errors.length > 0) {
+        console.warn(`[!] Câu [${q.id}] vi phạm Gate (${scanRes.errors[0]}), giữ tại Needs_Solution để vá.`);
+      }
+    }
+
+    return { ok: true, gatePassed, errors: scanRes.errors };
+  } catch (err) {
+    console.warn(`[!] Không thể đồng bộ câu [${q.id}]: ${err.message}`);
+    return { ok: false, gatePassed: false, errors: [err.message] };
+  }
+}
+
+/**
  * 3. Đồng bộ kép (Dual-Sync): In-place vào Needs_Solution, copy sang Ready/<MÔN>, và xuất file gộp
  */
 function syncBookOutputs(bookPath, subjectName, processedQuestions, options = {}) {
@@ -164,50 +242,25 @@ function syncBookOutputs(bookPath, subjectName, processedQuestions, options = {}
 
   let inPlaceCount = 0;
   let readyCopiedCount = 0;
+  let gateBlockedCount = 0;
 
   for (const q of processedQuestions) {
-    // 1. Ghi cập nhật in-place vào file gốc tại Needs_Solution
-    const fPath = q._filePath || path.join(questionsDir, 'Needs_Solution', subjectName, `${q.id}.json`);
-    const cleanQ = { ...q };
-    delete cleanQ._filePath;
-
-    try {
-      let origObj = {};
-      if (fs.existsSync(fPath)) {
-        origObj = JSON.parse(fs.readFileSync(fPath, 'utf8'));
-      }
-      const updated = {
-        ...origObj,
-        ...cleanQ,
-        solution: cleanQ.solution || cleanQ.explanation || origObj.solution || '',
-        explanation: cleanQ.explanation || cleanQ.solution || origObj.explanation || '',
-        answer: cleanQ.answer || cleanQ.correctAnswerId || origObj.answer || '',
-        correctAnswerId: cleanQ.correctAnswerId || cleanQ.answer || origObj.correctAnswerId || ''
-      };
-      if (cleanQ.figures && cleanQ.figures.length > 0) {
-        updated.figures = cleanQ.figures;
-      }
-
-      fs.writeFileSync(fPath, JSON.stringify(updated, null, 2), 'utf8');
-      inPlaceCount++;
-
-      // 2. Sao chép sang thư mục Ready/<MÔN>
-      const readyFilePath = path.join(readySubjectDir, `${q.id}.json`);
-      fs.writeFileSync(readyFilePath, JSON.stringify(updated, null, 2), 'utf8');
+    const res = _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir);
+    if (res.ok) inPlaceCount++;
+    if (res.gatePassed) {
       readyCopiedCount++;
-    } catch (err) {
-      console.warn(`[!] Không thể đồng bộ câu [${q.id}]: ${err.message}`);
+    } else if (res.ok) {
+      gateBlockedCount++;
     }
   }
 
-  // 3. Xuất file gộp toàn bộ câu Ready của môn học
+  // 3. Xuất file gộp toàn bộ câu Ready của môn học (chỉ gom các câu sạch 8 Gate)
   const bookId = path.basename(bookPath);
   const allReadyFiles = fs.readdirSync(readySubjectDir).filter(f => f.endsWith('.json') && !f.endsWith('_READY_ALL.json'));
   const allReadyQuestions = [];
   for (const rfn of allReadyFiles) {
     try {
       const rq = JSON.parse(fs.readFileSync(path.join(readySubjectDir, rfn), 'utf8'));
-      // Lọc bỏ figures dạng bbox mảng số nguyên của extractor cũ để không vỡ Gate 7 SVG
       if (Array.isArray(rq.figures)) {
         rq.figures = rq.figures.filter(f => f && typeof f === 'object' && !Array.isArray(f) && f.svg_code);
       }
@@ -221,6 +274,7 @@ function syncBookOutputs(bookPath, subjectName, processedQuestions, options = {}
   return {
     inPlaceCount,
     readyCopiedCount,
+    gateBlockedCount,
     totalReadyInSubject: allReadyQuestions.length,
     mergedReadyPath
   };
@@ -335,52 +389,17 @@ async function runInteractiveBookCli(options = {}) {
 }
 
 /**
- * Đồng bộ ngay lập tức 1 câu hỏi khi hoàn thành (Incremental Checkpointing)
- * Giúp bảo toàn dữ liệu ngay cả khi tiến trình bị dừng hoặc ngắt đột ngột.
+ * Đồng bộ ngay lập tức 1 câu hỏi khi hoàn thành (Incremental Checkpointing + Gate Check)
+ * Giúp bảo toàn dữ liệu ngay cả khi tiến trình bị dừng đột ngột và chỉ đẩy vào Ready nếu PASS 8 Gate.
  */
 function syncSingleBookQuestion(bookPath, subjectName, q) {
   if (!bookPath || !subjectName || !q || !q.id) return false;
-  const questionsDir = path.join(bookPath, 'Questions');
-  const readySubjectDir = path.join(questionsDir, 'Ready', subjectName);
-
+  const readySubjectDir = path.join(bookPath, 'Questions', 'Ready', subjectName);
   if (!fs.existsSync(readySubjectDir)) {
     fs.mkdirSync(readySubjectDir, { recursive: true });
   }
-
-  const fPath = q._filePath || path.join(questionsDir, 'Needs_Solution', subjectName, `${q.id}.json`);
-  const cleanQ = { ...q };
-  delete cleanQ._filePath;
-
-  try {
-    let origObj = {};
-    if (fs.existsSync(fPath)) {
-      origObj = JSON.parse(fs.readFileSync(fPath, 'utf8'));
-    }
-    const updated = {
-      ...origObj,
-      ...cleanQ,
-      solution: cleanQ.solution || cleanQ.explanation || origObj.solution || '',
-      explanation: cleanQ.explanation || cleanQ.solution || origObj.explanation || '',
-      answer: cleanQ.answer || cleanQ.correctAnswerId || origObj.answer || '',
-      correctAnswerId: cleanQ.correctAnswerId || cleanQ.answer || origObj.correctAnswerId || ''
-    };
-    if (cleanQ.figures && cleanQ.figures.length > 0) {
-      updated.figures = cleanQ.figures;
-    }
-
-    // 1. Ghi cập nhật in-place vào Needs_Solution
-    fs.writeFileSync(fPath, JSON.stringify(updated, null, 2), 'utf8');
-
-    // 2. Nếu đã có solution đạt chuẩn (>30 chars), sao chép ngay sang Ready/<MÔN>
-    if (updated.solution && updated.solution.trim().length > 30) {
-      const readyFilePath = path.join(readySubjectDir, `${q.id}.json`);
-      fs.writeFileSync(readyFilePath, JSON.stringify(updated, null, 2), 'utf8');
-    }
-    return true;
-  } catch (err) {
-    console.warn(`[!] Không thể checkpoint tức thì câu [${q.id}]: ${err.message}`);
-    return false;
-  }
+  const res = _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir);
+  return res.ok;
 }
 
 module.exports = {
