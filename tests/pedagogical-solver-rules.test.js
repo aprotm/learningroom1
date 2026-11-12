@@ -119,7 +119,7 @@ Biện luận nghiệm.
     assert.ok(healed.includes('**1. Phương pháp & Mấu chốt tư duy:**'), 'Must normalize block 1 heading');
     assert.ok(healed.includes('**2. Lời giải chi tiết:**'), 'Must normalize block 2 heading');
     assert.ok(healed.includes('**3. Thực chiến Casio & Cảnh báo bẫy thi:**'), 'Must synthesize missing block 3');
-    assert.ok(healed.includes('**4. Kết luận:**'), 'Must normalize block 4 heading');
+    assert.ok(healed.includes('**Đáp án:** C'), 'Must normalize answer to clean **Đáp án:** C');
   });
 
   await t.test('Few-shot integration: Prompt builder includes master exemplars from spec', () => {

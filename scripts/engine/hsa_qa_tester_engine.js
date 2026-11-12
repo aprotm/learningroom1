@@ -908,7 +908,14 @@ function evaluateGate8(q) {
   }
   const idx4 = explanation.indexOf(h4);
 
-  if (idx1 === -1 || idx2 === -1 || idx3 === -1 || idx4 === -1) {
+  // Check 1: Macro-Structure Check
+  // Chấp nhận 2 chuẩn:
+  // Chuẩn A (Thực chiến tinh gọn API_SOLVER_TRAINING_SPEC.md): Đi thẳng vào toán, không chia khối hành chính.
+  // Chuẩn B (Di sản 4 khối): Đầy đủ 4 headings theo thứ tự 1 -> 2 -> 3 -> 4.
+  const has4Headings = (idx1 !== -1 && idx2 !== -1 && idx3 !== -1 && idx4 !== -1 && idx1 < idx2 && idx2 < idx3 && idx3 < idx4);
+  const isConciseSpec = !explanation.includes('**1. Phương pháp') && !explanation.includes('**2. Lời giải');
+
+  if (!has4Headings && !isConciseSpec) {
     const missing = [];
     if (idx1 === -1) missing.push('Khối 1');
     if (idx2 === -1) missing.push('Khối 2');
@@ -916,39 +923,35 @@ function evaluateGate8(q) {
     if (idx4 === -1) missing.push('Khối 4');
     failures.push({
       field: 'explanation',
-      message: `Missing mandatory 4-block pedagogical headings: [${missing.join(', ')}].`
-    });
-  } else if (!(idx1 < idx2 && idx2 < idx3 && idx3 < idx4)) {
-    failures.push({
-      field: 'explanation',
-      message: 'Four pedagogical headings are not in the strict sequential order (1 -> 2 -> 3 -> 4).'
+      message: `Cấu trúc 4 khối không hoàn chỉnh: thiếu [${missing.join(', ')}].`
     });
   }
 
-  // Check 2: Final answer key format in Khối 4
+  // Check 2: Final answer key format
   const lines = explanation.split('\n').map(l => l.trim()).filter(Boolean);
   const lastLine = lines.length > 0 ? lines[lines.length - 1] : '';
+  const cleanLastLine = lastLine.replace(/\*/g, '').trim();
 
   const isMcq = (q.type || '').toLowerCase() === 'mcq' ||
     (q.type || '').toLowerCase() === 'multiple-choice' ||
     (Array.isArray(q.options) && q.options.length > 0 && q.type !== 'short_answer' && q.type !== 'fill-in');
 
   if (isMcq) {
-    // Should match e.g. "- Đáp án: Chọn B." or "Đáp án: Chọn B" or "- Đáp án: B"
+    // Should match e.g. "**Đáp án:** A" or "- Đáp án: Chọn B." or "Đáp án: B"
     const mcqAnswerRegex = /(?:đáp\s*(?:án|số)|chọn)\s*[:：]?\s*(?:chọn\s*)?[A-D]\b/i;
-    if (!mcqAnswerRegex.test(lastLine)) {
+    if (!mcqAnswerRegex.test(cleanLastLine)) {
       failures.push({
         field: 'explanation',
         message: `Last line of explanation does not match MCQ answer determinism pattern (found: "${lastLine}").`
       });
     }
   } else {
-    // Short answer: e.g. "- Đáp án: 360" or "- Đáp số: 12,5"
-    const numAnswerRegex = /(?:đáp\s*(?:án|số))\s*[:：]?\s*[−-]?\d+(?:[,\.]\d+)?(?:\/\d+)?/i;
-    if (!numAnswerRegex.test(lastLine)) {
+    // Should match e.g. "**Đáp án:** 1513" or "- Đáp án: 11" or "31/300"
+    const numRegex = /([−-]?\d+(?:[,\.]\d+)?(?:\/\d+)?)/;
+    if (!numRegex.test(cleanLastLine)) {
       failures.push({
         field: 'explanation',
-        message: `Last line of explanation does not match short answer determinism pattern (found: "${lastLine}").`
+        message: `Last line of explanation does not contain a deterministic numeric answer (found: "${lastLine}").`
       });
     }
   }

@@ -44,7 +44,7 @@ function renderMathText(text) {
       cleanMath = '\\begin{aligned}' + cleanMath + '\\end{aligned}';
     }
     try {
-      return `<div class="katex-display my-3 text-center overflow-x-auto">${katex.renderToString(cleanMath, { displayMode: true, throwOnError: false, strict: 'ignore' })}</div>`;
+      return `<div class="katex-display my-3 text-center overflow-x-auto overflow-y-hidden">${katex.renderToString(cleanMath, { displayMode: true, throwOnError: false, strict: 'ignore' })}</div>`;
     } catch {
       return `<div class="text-rose-500 font-mono">${math}</div>`;
     }
@@ -164,10 +164,10 @@ function generateContactSheetHtml(questions, options = {}) {
             ${optionsHtml}
           </div>
 
-          <!-- Cột phải: Lời giải 4 khối -->
+          <!-- Cột phải: Lời giải chi tiết -->
           <div class="lg:col-span-7 bg-slate-50/80 border border-slate-200/80 rounded-xl p-4.5 space-y-3">
             <div class="flex items-center justify-between">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-blue-600">LỜI GIẢI CHUẨN SƯ PHẠM (4 KHỐI)</h4>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-blue-600">LỜI GIẢI CHI TIẾT (CHUẨN THỰC CHIẾN)</h4>
               <span class="text-xs font-bold text-slate-700">Khóa đáp án: <span class="text-emerald-600 font-mono text-sm">${q.correctAnswerId || 'N/A'}</span></span>
             </div>
             <div class="text-sm text-slate-800 leading-relaxed font-sans prose prose-slate max-w-none">
@@ -198,7 +198,20 @@ function generateContactSheetHtml(questions, options = {}) {
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     .katex { font-size: 1.05em; }
-    .katex-display { margin: 0.6em 0; overflow-x: auto; }
+    .katex-display {
+      margin: 0.8em 0;
+      overflow-x: auto;
+      overflow-y: hidden !important;
+      padding: 4px 0;
+      scrollbar-width: thin;
+    }
+    .katex-display::-webkit-scrollbar {
+      height: 4px;
+    }
+    .katex-display::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body class="bg-slate-100/70 text-slate-900 min-h-screen antialiased py-8 px-4 sm:px-6 lg:px-8">
