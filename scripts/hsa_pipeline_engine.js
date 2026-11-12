@@ -257,8 +257,6 @@ async function processExamFile(filePath, options, keyPool) {
     return scanErrors === 0;
   }
 
-  const cache = loadCache();
-
   // PHA 2: RENDER HÌNH ẢNH (AUTO-RENDER)
   if (options.mode === 'all' || options.mode === 'render') {
     if (queueRender.length > 0) {
