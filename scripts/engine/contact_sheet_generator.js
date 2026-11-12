@@ -35,36 +35,52 @@ if (process.stderr && process.stderr.write) {
 
 function renderMathText(text) {
   if (!text) return '';
-  let processed = text;
+  let processed = String(text);
+  const katexBlocks = [];
 
-  // Render $$...$$
+  // 1. Render $$...$$ và cất vào placeholder để tránh bị .replace(/\n/g, '<br/>') phá hỏng thẻ <svg><path> của KaTeX
   processed = processed.replace(/\$\$([\s\S]*?)\$\$/g, (_match, math) => {
     let cleanMath = math.trim();
     if ((cleanMath.includes('\\\\') || cleanMath.includes('\\newline')) && !cleanMath.includes('\\begin{')) {
       cleanMath = '\\begin{aligned}' + cleanMath + '\\end{aligned}';
     }
+    let html;
     try {
-      return `<div class="katex-display my-3 text-center overflow-x-auto overflow-y-hidden">${katex.renderToString(cleanMath, { displayMode: true, throwOnError: false, strict: 'ignore' })}</div>`;
+      html = `<div class="katex-display my-1.5 text-center overflow-x-auto overflow-y-hidden">${katex.renderToString(cleanMath, { displayMode: true, throwOnError: false, strict: 'ignore' })}</div>`;
     } catch {
-      return `<div class="text-rose-500 font-mono">${math}</div>`;
+      html = `<div class="text-rose-500 font-mono my-1.5">${math}</div>`;
     }
+    const token = `__KATEX_DISPLAY_${katexBlocks.length}__`;
+    katexBlocks.push(html);
+    return token;
   });
 
-  // Render $...$
+  // 2. Render $...$ và cất vào placeholder
   processed = processed.replace(/\$([^$\n]+)\$/g, (_match, math) => {
+    let html;
     try {
-      return katex.renderToString(math.trim(), { displayMode: false, throwOnError: false, strict: 'ignore' });
+      html = katex.renderToString(math.trim(), { displayMode: false, throwOnError: false, strict: 'ignore' });
     } catch {
-      return `<span class="text-rose-500 font-mono">${math}</span>`;
+      html = `<span class="text-rose-500 font-mono">${math}</span>`;
     }
+    const token = `__KATEX_INLINE_${katexBlocks.length}__`;
+    katexBlocks.push(html);
+    return token;
   });
 
-  // Xử lý markdown cơ bản
+  // 3. Thu gọn khoảng trắng và xuống dòng thừa xung quanh khối công thức độc lập (display math)
+  processed = processed.replace(/[ \t]*\n+[ \t]*(__KATEX_DISPLAY_\d+__)/g, '$1');
+  processed = processed.replace(/(__KATEX_DISPLAY_\d+__)[ \t]*\n+[ \t]*/g, '$1');
+
+  // 4. Xử lý markdown và ngắt dòng văn bản gọn gàng
   processed = processed
-    .replace(/\n\n/g, '<br/><br/>')
+    .replace(/\n{2,}/g, '<div class="h-2"></div>')
     .replace(/\n/g, '<br/>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+  // 5. Khôi phục các khối KaTeX nguyên vẹn (không bị chèn <br/> vào trong <svg><path>)
+  processed = processed.replace(/__KATEX_(?:DISPLAY|INLINE)_(\d+)__/g, (_m, idx) => katexBlocks[Number(idx)]);
 
   return processed;
 }
@@ -159,18 +175,18 @@ function generateContactSheetHtml(questions, options = {}) {
           <!-- Cột trái: Đề bài & Hình vẽ -->
           <div class="lg:col-span-5 space-y-3">
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">ĐỀ BÀI</h4>
-            <div class="text-sm text-slate-900 leading-relaxed">${renderMathText(stripFigureTokens(q.text))}</div>
+            <div class="text-[15px] text-slate-900 leading-relaxed">${renderMathText(stripFigureTokens(q.text))}</div>
             ${figureHtml}
             ${optionsHtml}
           </div>
 
           <!-- Cột phải: Lời giải chi tiết -->
-          <div class="lg:col-span-7 bg-slate-50/80 border border-slate-200/80 rounded-xl p-4.5 space-y-3">
+          <div class="lg:col-span-7 bg-slate-50/80 border border-slate-200/80 rounded-xl p-4.5 space-y-2.5">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold uppercase tracking-wider text-blue-600">LỜI GIẢI CHI TIẾT (CHUẨN THỰC CHIẾN)</h4>
               <span class="text-xs font-bold text-slate-700">Khóa đáp án: <span class="text-emerald-600 font-mono text-sm">${q.correctAnswerId || 'N/A'}</span></span>
             </div>
-            <div class="text-sm text-slate-800 leading-relaxed font-sans prose prose-slate max-w-none">
+            <div class="text-[15px] text-slate-800 leading-relaxed font-sans max-w-none">
               ${renderedExplanation}
             </div>
 
@@ -197,13 +213,22 @@ function generateContactSheetHtml(questions, options = {}) {
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .katex { font-size: 1.05em; }
+    .katex { font-size: 1.1em; }
     .katex-display {
-      margin: 0.8em 0;
+      margin: 0.45em 0 !important;
       overflow-x: auto;
       overflow-y: hidden !important;
-      padding: 4px 0;
+      padding: 2px 0;
       scrollbar-width: thin;
+    }
+    .katex-display > .katex {
+      font-size: 1.18em;
+    }
+    /* Phóng to phần cận dưới của \lim, \sum, \int để nhìn rõ ràng */
+    .katex .op-limits > .vlist-t > .vlist-r > .vlist > span > span.sizing.reset-size6.size3,
+    .katex .op-limits .sizing.reset-size6.size3,
+    .katex .op-limits .mtight {
+      font-size: 0.96em !important;
     }
     .katex-display::-webkit-scrollbar {
       height: 4px;
