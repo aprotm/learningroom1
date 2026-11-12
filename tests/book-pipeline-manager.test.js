@@ -6,7 +6,8 @@ const fs = require('fs');
 const {
   discoverBooks,
   collectBookQuestions,
-  formatBookSummary
+  formatBookSummary,
+  syncSingleBookQuestion
 } = require('../scripts/engine/book_pipeline_manager');
 
 describe('Book Pipeline Manager Spec & Discovery Tests', () => {
@@ -42,5 +43,41 @@ describe('Book Pipeline Manager Spec & Discovery Tests', () => {
     const text = formatBookSummary(books);
     assert.ok(text.includes('EMP'), 'Formatted text should mention EMP');
     assert.ok(text.includes('Tu_Duy_Dinh_Luong'), 'Formatted text should mention Tu_Duy_Dinh_Luong');
+  });
+
+  it('4. syncSingleBookQuestion updates in-place and copies to Ready incrementally', () => {
+    const tmpDir = path.join(__dirname, 'tmp_book_test_' + Date.now());
+    const needsDir = path.join(tmpDir, 'Questions', 'Needs_Solution', 'Toan');
+    const readyDir = path.join(tmpDir, 'Questions', 'Ready', 'Toan');
+    fs.mkdirSync(needsDir, { recursive: true });
+
+    const qFile = path.join(needsDir, 'Q_TEST_01.json');
+    fs.writeFileSync(qFile, JSON.stringify({ id: 'Q_TEST_01', question: 'Test question' }), 'utf8');
+
+    const questionObj = {
+      id: 'Q_TEST_01',
+      _filePath: qFile,
+      solution: 'Lời giải chi tiết chuẩn thực chiến HSA dài hơn 30 ký tự để đạt chuẩn',
+      correctAnswerId: 'B',
+      figures: [{ key: 'FIG_1', type: 'svg', svg_code: '<svg>test</svg>' }]
+    };
+
+    const res = syncSingleBookQuestion(tmpDir, 'Toan', questionObj);
+    assert.strictEqual(res, true);
+
+    // Kiểm tra in-place trong Needs_Solution
+    const needsUpdated = JSON.parse(fs.readFileSync(qFile, 'utf8'));
+    assert.strictEqual(needsUpdated.answer, 'B');
+    assert.strictEqual(needsUpdated.figures.length, 1);
+
+    // Kiểm tra đã sao chép sang Ready/Toan
+    const readyFile = path.join(readyDir, 'Q_TEST_01.json');
+    assert.strictEqual(fs.existsSync(readyFile), true);
+    const readyContent = JSON.parse(fs.readFileSync(readyFile, 'utf8'));
+    assert.strictEqual(readyContent.id, 'Q_TEST_01');
+    assert.strictEqual(readyContent.solution, questionObj.solution);
+
+    // Dọn dẹp thư mục tạm
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 });

@@ -305,9 +305,9 @@ function extractAnswerKey(explanationText, questionType = 'mcq') {
     const fallback = clean.match(/\b([A-D])\b/);
     return fallback ? fallback[1].toUpperCase() : null;
   } else {
-    // Điền số: Lấy số nguyên, số thập phân hoặc phân số tối giản
+    // Điền số: Lấy số nguyên, số thập phân hoặc phân số tối giản (chuẩn hóa dấu chấm thành phẩy theo chuẩn HSA)
     const numMatch = clean.match(/([−-]?\d+(?:[,\.]\d+)?(?:\/\d+)?)/);
-    return numMatch ? numMatch[1].replace('−', '-') : null;
+    return numMatch ? numMatch[1].replace('−', '-').replace('.', ',') : null;
   }
 }
 

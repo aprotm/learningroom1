@@ -334,11 +334,61 @@ async function runInteractiveBookCli(options = {}) {
   };
 }
 
+/**
+ * Đồng bộ ngay lập tức 1 câu hỏi khi hoàn thành (Incremental Checkpointing)
+ * Giúp bảo toàn dữ liệu ngay cả khi tiến trình bị dừng hoặc ngắt đột ngột.
+ */
+function syncSingleBookQuestion(bookPath, subjectName, q) {
+  if (!bookPath || !subjectName || !q || !q.id) return false;
+  const questionsDir = path.join(bookPath, 'Questions');
+  const readySubjectDir = path.join(questionsDir, 'Ready', subjectName);
+
+  if (!fs.existsSync(readySubjectDir)) {
+    fs.mkdirSync(readySubjectDir, { recursive: true });
+  }
+
+  const fPath = q._filePath || path.join(questionsDir, 'Needs_Solution', subjectName, `${q.id}.json`);
+  const cleanQ = { ...q };
+  delete cleanQ._filePath;
+
+  try {
+    let origObj = {};
+    if (fs.existsSync(fPath)) {
+      origObj = JSON.parse(fs.readFileSync(fPath, 'utf8'));
+    }
+    const updated = {
+      ...origObj,
+      ...cleanQ,
+      solution: cleanQ.solution || cleanQ.explanation || origObj.solution || '',
+      explanation: cleanQ.explanation || cleanQ.solution || origObj.explanation || '',
+      answer: cleanQ.answer || cleanQ.correctAnswerId || origObj.answer || '',
+      correctAnswerId: cleanQ.correctAnswerId || cleanQ.answer || origObj.correctAnswerId || ''
+    };
+    if (cleanQ.figures && cleanQ.figures.length > 0) {
+      updated.figures = cleanQ.figures;
+    }
+
+    // 1. Ghi cập nhật in-place vào Needs_Solution
+    fs.writeFileSync(fPath, JSON.stringify(updated, null, 2), 'utf8');
+
+    // 2. Nếu đã có solution đạt chuẩn (>30 chars), sao chép ngay sang Ready/<MÔN>
+    if (updated.solution && updated.solution.trim().length > 30) {
+      const readyFilePath = path.join(readySubjectDir, `${q.id}.json`);
+      fs.writeFileSync(readyFilePath, JSON.stringify(updated, null, 2), 'utf8');
+    }
+    return true;
+  } catch (err) {
+    console.warn(`[!] Không thể checkpoint tức thì câu [${q.id}]: ${err.message}`);
+    return false;
+  }
+}
+
 module.exports = {
   DEFAULT_EXTRACTOR_DIR,
   discoverBooks,
   formatBookSummary,
   collectBookQuestions,
   syncBookOutputs,
+  syncSingleBookQuestion,
   runInteractiveBookCli
 };

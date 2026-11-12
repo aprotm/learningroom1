@@ -41,6 +41,7 @@ const {
   formatBookSummary,
   collectBookQuestions,
   syncBookOutputs,
+  syncSingleBookQuestion,
   runInteractiveBookCli
 } = require('./engine/book_pipeline_manager');
 
@@ -232,8 +233,10 @@ async function processExamFile(filePath, options, keyPool) {
       scanErrors += res.errors.length;
     }
 
-    // Kiểm tra câu cần render hình (nhắc tới hình vẽ nhưng figures rỗng hoặc lỗi)
-    const hasFigRef = /(?:hình vẽ|đồ thị|bảng biến thiên|hình dưới|bên dưới)/i.test(q.text || '');
+    // Kiểm tra câu cần render hình (có bbox từ trước hoặc chứa từ khóa chỉ định hình vẽ)
+    const hasExplicitFigRef = /(?:như hình vẽ|cho hình vẽ|đồ thị như hình|hình vẽ bên|bảng biến thiên|hình bên dưới|trong hình bên|cho đồ thị hàm số như hình)/i.test(q.text || '');
+    const hasLegacyBbox = Array.isArray(q.figures) && q.figures.some(f => Array.isArray(f) || (f && typeof f === 'object' && !f.svg_code));
+    const hasFigRef = hasLegacyBbox || hasExplicitFigRef;
     const hasValidFigure = (q.figures && q.figures.length > 0 && q.figures[0].svg_code) || q.imageUrl;
     if (hasFigRef && !hasValidFigure) {
       queueRender.push({ q, idx });
@@ -254,6 +257,8 @@ async function processExamFile(filePath, options, keyPool) {
     return scanErrors === 0;
   }
 
+  const cache = loadCache();
+
   // PHA 2: RENDER HÌNH ẢNH (AUTO-RENDER)
   if (options.mode === 'all' || options.mode === 'render') {
     if (queueRender.length > 0) {
@@ -261,6 +266,15 @@ async function processExamFile(filePath, options, keyPool) {
       for (const item of queueRender) {
         const { q, idx } = item;
         const qId = q.id || `q_${idx + 1}`;
+
+        // Kiểm tra cache hình vẽ trước
+        if (cache[qId] && cache[qId].figures && cache[qId].figures.length > 0) {
+          console.log(`   [Render] Lấy hình SVG từ Cache cho câu [${qId}]`);
+          q.figures = cache[qId].figures;
+          modifiedCount++;
+          continue;
+        }
+
         console.log(`   [Render] Đang tạo hình cho câu [${qId}]...`);
 
         // Tự động nhận diện loại hình
@@ -274,6 +288,10 @@ async function processExamFile(filePath, options, keyPool) {
               svg_code: svgCode
             }
           ];
+          if (!cache[qId]) cache[qId] = {};
+          cache[qId].figures = q.figures;
+          cache[qId].timestamp = new Date().toISOString();
+          saveCache(cache);
           modifiedCount++;
           console.log(`     ✓ Đã tạo Bảng biến thiên SVG chuẩn mực`);
         } else {
@@ -293,6 +311,10 @@ async function processExamFile(filePath, options, keyPool) {
                     svg_code: cleanSvg
                   }
                 ];
+                if (!cache[qId]) cache[qId] = {};
+                cache[qId].figures = q.figures;
+                cache[qId].timestamp = new Date().toISOString();
+                saveCache(cache);
                 modifiedCount++;
                 console.log(`     ✓ AI đã sinh và chuẩn hóa SVG thành công`);
               }
@@ -440,7 +462,9 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
     const res = scanQuestion(q, idx);
     if (res.errors.length > 0) scanErrors += res.errors.length;
 
-    const hasFigRef = /(?:hình vẽ|đồ thị|bảng biến thiên|hình dưới|bên dưới)/i.test(q.text || '');
+    const hasExplicitFigRef = /(?:như hình vẽ|cho hình vẽ|đồ thị như hình|hình vẽ bên|bảng biến thiên|hình bên dưới|trong hình bên|cho đồ thị hàm số như hình)/i.test(q.text || '');
+    const hasLegacyBbox = Array.isArray(q.figures) && q.figures.some(f => Array.isArray(f) || (f && typeof f === 'object' && !f.svg_code));
+    const hasFigRef = hasLegacyBbox || hasExplicitFigRef;
     const hasValidFigure = (q.figures && q.figures.length > 0 && q.figures[0].svg_code) || q.imageUrl;
     if (hasFigRef && !hasValidFigure) queueRender.push({ q, idx });
     if (!q.explanation || q.explanation.trim().length < 50) queueSolve.push({ q, idx });
@@ -454,6 +478,8 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
     return scanErrors === 0;
   }
 
+  const cache = loadCache();
+
   // PHA 2: RENDER HÌNH ẢNH
   if (options.mode === 'all' || options.mode === 'render') {
     if (queueRender.length > 0) {
@@ -461,6 +487,15 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
       for (const item of queueRender) {
         const { q, idx } = item;
         const qId = q.id || `q_${idx + 1}`;
+
+        // Kiểm tra cache hình vẽ trước
+        if (cache[qId] && cache[qId].figures && cache[qId].figures.length > 0) {
+          console.log(`   [Render] Lấy hình SVG từ Cache cho câu [${qId}]`);
+          q.figures = cache[qId].figures;
+          syncSingleBookQuestion(bookPath, subjectName, q);
+          continue;
+        }
+
         console.log(`   [Render] Đang tạo hình cho câu [${qId}]...`);
         if (/bảng biến thiên/i.test(q.text)) {
           q.figures = [{
@@ -469,6 +504,11 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
             caption: 'Bảng biến thiên',
             svg_code: generateVariationTableSvg()
           }];
+          if (!cache[qId]) cache[qId] = {};
+          cache[qId].figures = q.figures;
+          cache[qId].timestamp = new Date().toISOString();
+          saveCache(cache);
+          syncSingleBookQuestion(bookPath, subjectName, q);
         } else if (keyPool.hasKeys()) {
           try {
             const svgPrompt = `Tạo mã SVG đơn sắc chuẩn HSA cho bài toán sau:\n${q.text}\nChỉ trả về mã <svg>...</svg>`;
@@ -482,6 +522,11 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
                 caption: 'Hình vẽ minh họa',
                 svg_code: cleanSvg
               }];
+              if (!cache[qId]) cache[qId] = {};
+              cache[qId].figures = q.figures;
+              cache[qId].timestamp = new Date().toISOString();
+              saveCache(cache);
+              syncSingleBookQuestion(bookPath, subjectName, q);
               console.log(`     ✓ AI đã sinh và chuẩn hóa SVG thành công`);
             }
           } catch (err) {
@@ -493,7 +538,6 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
   }
 
   // PHA 3: GIẢI ĐỀ CHUẨN SƯ PHẠM
-  const cache = loadCache();
   if (options.mode === 'all' || options.mode === 'solve') {
     if (queueSolve.length > 0) {
       console.log(`\n--- [PHA 3: GIẢI ĐỀ CHUẨN SƯ PHẠM] ---`);
@@ -517,6 +561,7 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
               }
               q.solution = q.explanation;
               q.answer = q.correctAnswerId;
+              syncSingleBookQuestion(bookPath, subjectName, q);
               continue;
             } else {
               delete cache[qId];
@@ -535,12 +580,12 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
             }
             q.solution = q.explanation;
             q.answer = q.correctAnswerId;
-            cache[qId] = {
-              explanation: solResult.explanation,
-              inferredKey: solResult.inferredKey,
-              timestamp: new Date().toISOString()
-            };
+            if (!cache[qId]) cache[qId] = {};
+            cache[qId].explanation = solResult.explanation;
+            cache[qId].inferredKey = solResult.inferredKey;
+            cache[qId].timestamp = new Date().toISOString();
             saveCache(cache);
+            syncSingleBookQuestion(bookPath, subjectName, q);
             console.log(`     ✓ Đã giải xong [Đáp án suy luận: ${solResult.inferredKey || 'N/A'}]`);
           } catch (err) {
             console.error(`     ✗ Lỗi khi giải câu [${qId}]: ${err.message}`);
