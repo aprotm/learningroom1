@@ -42,9 +42,68 @@ ${content}
 }
 
 // Sinh đoạn Text có Halo bảo vệ chống nét vẽ cắt ngang
+// Tự động phân biệt: Số, phân số, dấu (+, -, −), và vô cùng (±∞) bắt buộc dùng font-style="normal" (chữ đứng); tên biến/điểm dùng font-style="italic".
 function makeHaloText(x, y, text, options = {}) {
-  const { fontSize = 14, fontStyle = 'italic', textAnchor = 'middle', fontWeight = 'normal' } = options;
+  const cleanContent = String(text || '').replace(/<[^>]+>/g, '').trim();
+  const isNumericOrSymbol = /^[−\-+±]?(?:\d+(?:[.,/]\d+)?|∞|\\infty|½)(?:°|%|cm|m)?$/i.test(cleanContent);
+  const defaultStyle = isNumericOrSymbol ? 'normal' : 'italic';
+  const { fontSize = 14, fontStyle = defaultStyle, textAnchor = 'middle', fontWeight = 'normal' } = options;
   return `<text x="${x}" y="${y}" font-size="${fontSize}" font-style="${fontStyle}" font-weight="${fontWeight}" text-anchor="${textAnchor}" fill="#000000" stroke="#ffffff" stroke-width="3px" stroke-linejoin="round" paint-order="stroke fill">${text}</text>`;
+}
+
+// Hậu xử lý tự động chuẩn hóa mọi mã SVG (từ AI hoặc có sẵn):
+// 1. Đổi toàn bộ nhãn số, phân số, ±∞ từ font-style="italic" sang font-style="normal" và nâng cỡ chữ nhỏ (12/13 -> 14).
+// 2. Cắt gọn các điểm M/L của đường cong hở tràn ra ngoài viewBox để không bao giờ bị cảnh báo Gate 7.
+function postProcessSvgCode(svgCode) {
+  if (!svgCode || typeof svgCode !== 'string') return svgCode;
+  let svg = svgCode;
+
+  // 0. Đảm bảo thẻ <svg> gốc luôn có thuộc tính responsive style="max-width: 440px; height: auto; display: block; margin: 0 auto;" (chuẩn Gate 7)
+  svg = svg.replace(/<svg\b([^>]*)>/i, (fullSvgTag, attrs) => {
+    if (!/\bstyle\s*=/i.test(attrs)) {
+      return `<svg${attrs} style="max-width: 440px; height: auto; display: block; margin: 0 auto;">`;
+    }
+    return fullSvgTag;
+  });
+
+  // 1. Chuẩn hóa chữ đứng (normal) cho mọi con số và ký hiệu ±∞
+  svg = svg.replace(/<text\b[^>]*>[\s\S]*?<\/text>/gi, (tag) => {
+    const content = tag.replace(/<[^>]+>/g, '').trim();
+    if (/^[−\-+±]?(?:\d+(?:[.,/]\d+)?|∞|½)(?:°|%|cm|m)?$/i.test(content)) {
+      tag = tag.replace(/font-style="italic"/gi, 'font-style="normal"');
+      tag = tag.replace(/font-size="(?:11|12|13)"/gi, 'font-size="14"');
+    }
+    return tag;
+  });
+
+  // 2. Kẹp (clip) các điểm M/L nằm ngoài viewBox đối với đường cong hở
+  const vbMatch = svg.match(/viewBox="0\s+0\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)"/i);
+  if (vbMatch) {
+    const W = parseFloat(vbMatch[1]);
+    const H = parseFloat(vbMatch[2]);
+    svg = svg.replace(/<path\b[^>]*\bd="([^"]+)"[^>]*>/gi, (fullTag, dAttr) => {
+      if (/[Zz]/.test(dAttr) || /[CcSsQqAa]/.test(dAttr)) return fullTag;
+      const pts = [];
+      const rePt = /([ML])\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/g;
+      let m;
+      let total = 0;
+      while ((m = rePt.exec(dAttr)) !== null) {
+        total++;
+        const x = parseFloat(m[2]);
+        const y = parseFloat(m[3]);
+        if (x >= 2 && x <= W - 2 && y >= 2 && y <= H - 2) {
+          pts.push([x, y]);
+        }
+      }
+      if (total > 0 && pts.length >= 2 && pts.length < total) {
+        const newD = 'M ' + pts.map(p => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' L ');
+        return fullTag.replace(`d="${dAttr}"`, `d="${newD}"`);
+      }
+      return fullTag;
+    });
+  }
+
+  return svg;
 }
 
 // Sinh Bảng biến thiên vector SVG chuẩn mực
@@ -127,6 +186,7 @@ module.exports = {
   SVG_PRESETS,
   wrapSvg,
   makeHaloText,
+  postProcessSvgCode,
   generateVariationTableSvg,
   buildSvgPromptForGemini
 };

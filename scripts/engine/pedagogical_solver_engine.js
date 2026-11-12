@@ -237,9 +237,15 @@ function postProcessExplanation(rawText) {
     if (/Nhẩm nghiệm hoặc áp dụng công thức|Cẩn trọng điều kiện xác định|Tránh nhầm lẫn|Đọc kĩ đề bài|không sử dụng Casio|Không áp dụng Casio/i.test(l)) {
       continue;
     }
-    cleanLines.append ? cleanLines.push(rawLine) : cleanLines.push(rawLine);
+    cleanLines.push(rawLine);
   }
   text = cleanLines.join('\n');
+
+  // 9b. Chuẩn hóa kí hiệu vectơ và góc theo quy chuẩn HSA: \vec{AB} -> \overrightarrow{AB}, \hat{ABC} -> \widehat{ABC}
+  text = text.replace(/\\(?:vec|overline)\{([A-Za-z][A-Za-z0-9']*)\}/g, (m, sym) => {
+    return sym.length >= 2 ? `\\overrightarrow{${sym}}` : `\\overrightarrow{${sym}}`;
+  });
+  text = text.replace(/\\hat\{([A-Za-z]{2,})\}/g, '\\widehat{$1}');
 
   // 10. Tiêu chuẩn 4: Chuẩn hóa dòng đáp án cuối cùng thành dòng đơn trị sạch sẽ cho Grader: **Đáp án:** <val>
   // Chuyển "- Đáp án: Chọn A." hoặc "**4. Kết luận:**\n- Đáp án: Chọn A" -> "**Đáp án:** A"
@@ -255,8 +261,20 @@ function postProcessExplanation(rawText) {
   text = text.replace(/(\*\*Đáp án:\*\*\s*[A-D])\s*\([^)]*hoặc[^)]*\)/gi, '$1');
   text = text.replace(/(\*\*Đáp án:\*\*\s*[−-]?\d+(?:[,\.]\d+)?(?:\/\d+)?)\s*\([^)]*hoặc[^)]*\)/gi, '$1');
 
-  // Đảm bảo các dòng trống giữa các khối công thức
-  text = text.replace(/\n{3,}/g, '\n\n').trim();
+  // 11. Thu gọn khoảng trắng thừa: các câu văn liền nhau cách nhau 1 dòng (\n), giữ nguyên khối $$...$$ nhiều dòng và tách dòng trống (\n\n) quanh khối $$...$$ và trước dòng **Đáp án:**
+  const mathPlaceholders = [];
+  let tempText = text.replace(/\$\$[\s\S]*?\$\$/g, (m) => {
+    const tok = `__DISPLAY_MATH_${mathPlaceholders.length}__`;
+    mathPlaceholders.push(m.trim());
+    return `\n${tok}\n`;
+  });
+  const compactLines = tempText.split('\n').map(l => l.trim()).filter(Boolean).map(ln => {
+    if (/^__DISPLAY_MATH_\d+__$/.test(ln)) return `\n${ln}\n`;
+    if (/^\*\*Đáp án:\*\*/i.test(ln)) return `\n${ln}`;
+    return ln;
+  });
+  text = compactLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  text = text.replace(/__DISPLAY_MATH_(\d+)__/g, (_m, idx) => mathPlaceholders[Number(idx)]);
 
   return text;
 }
@@ -303,7 +321,14 @@ function validatePedagogicalSolution(explanationText, question = { type: 'mcq' }
     return { valid: false, score: 0, violations: ['Lời giải trống hoàn toàn'], warnings: [] };
   }
 
-  // 2. Tiêu chuẩn 1: Kiểm tra từ ngữ AI-slop
+  // 2.5. Kiểm tra lời giải bị cắt cụt (truncated) hoặc quá ngắn
+  const bodyWithoutAns = exp.replace(/\n*\*\*Đáp án:\*\*[^\n]*$/i, '').trim();
+  if (bodyWithoutAns.length < 40) {
+    violations.push(`Lời giải quá ngắn hoặc bị cắt cụt (${bodyWithoutAns.length} ký tự)`);
+  }
+  if (/(?:suy ra|ta có|do đó|tổng\s*\(|đạo hàm của hàm số:?|khoảng cách từ [^\n.!?:]*)$/i.test(bodyWithoutAns)) {
+    violations.push('Lời giải bị đứt gãy giữa chừng trước dòng Đáp án');
+  }
   const slopPatterns = [
     /theo công thức bản chất SGK/i,
     /theo định nghĩa\b/i,
@@ -376,18 +401,35 @@ async function solveQuestionWithAI(question, keyPoolManager) {
   }
   const userPrompt = buildFewShotUserPrompt(question);
 
-  const rawSolution = await keyPoolManager.callGeminiWithRetry({
-    prompt: userPrompt,
-    systemInstruction: SYSTEM_PROMPT,
-    candidateModels: ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash', 'gemini-2.5-flash']
-  });
+  let lastExplanation = '';
+  let lastKey = null;
 
-  const explanation = postProcessExplanation(rawSolution);
-  const inferredKey = extractAnswerKey(explanation, question.type);
+  for (let solveTry = 1; solveTry <= 3; solveTry++) {
+    const rawSolution = await keyPoolManager.callGeminiWithRetry({
+      prompt: userPrompt,
+      systemInstruction: SYSTEM_PROMPT,
+      candidateModels: ['gemini-flash-lite-latest', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash']
+    });
+
+    const explanation = postProcessExplanation(rawSolution);
+    const inferredKey = extractAnswerKey(explanation, question.type);
+    const val = validatePedagogicalSolution(explanation, question);
+
+    lastExplanation = explanation;
+    lastKey = inferredKey;
+
+    if (inferredKey !== null && val.valid && val.warnings.length === 0) {
+      return {
+        explanation,
+        inferredKey
+      };
+    }
+    keyPoolManager.rotateKey();
+  }
 
   return {
-    explanation,
-    inferredKey
+    explanation: lastExplanation,
+    inferredKey: lastKey
   };
 }
 

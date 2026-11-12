@@ -1,0 +1,389 @@
+[
+  {
+    "id": "BEMPK0008",
+    "type": "short_answer",
+    "question": "Cho hai lực $\\overrightarrow{F}_1, \\overrightarrow{F}_2$ hợp với nhau góc $120^\\circ$, cùng tác động lên một vật (hình vẽ), biết $|\\overrightarrow{F}_1|=3N, |\\overrightarrow{F}_2|=2N$. Độ lớn của hợp lực $\\overrightarrow{F}_1+\\overrightarrow{F}_2$ tác động lên vật đó là $\\sqrt{a}N$. Tìm $a$.",
+    "options": [],
+    "answer": "7",
+    "solution": "Gọi $\\overrightarrow{F} = \\overrightarrow{F}_1 + \\overrightarrow{F}_2$ là hợp lực tác động lên vật.\nTheo quy tắc hình bình hành và định lý cô-sin trong tam giác, độ lớn của hợp lực là:\n\n$$|\\overrightarrow{F}|^2 = |\\overrightarrow{F}_1|^2 + |\\overrightarrow{F}_2|^2 + 2|\\overrightarrow{F}_1||\\overrightarrow{F}_2|\\cos(\\overrightarrow{F}_1, \\overrightarrow{F}_2)$$\n\nThay các giá trị đã cho vào công thức:\n\n$$|\\overrightarrow{F}|^2 = 3^2 + 2^2 + 2 \\cdot 3 \\cdot 2 \\cdot \\cos 120^\\circ = 9 + 4 + 12 \\cdot \\left(-\\dfrac{1}{2}\\right) = 7$$\n\nSuy ra độ lớn hợp lực là $|\\overrightarrow{F}| = \\sqrt{7}N$, do đó $a = 7$.\n\n**Đáp án:** 7",
+    "figures": [
+      {
+        "figure_id": "fig_bempk0008_hai_luc",
+        "token": "[fig_bempk0008_hai_luc]",
+        "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 290\" width=\"100%\" stroke=\"#000000\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-family=\"Times New Roman, KaTeX_Math, Cambria Math, serif\">\n  <line x1=\"150.00\" y1=\"200.00\" x2=\"390.00\" y2=\"200.00\" stroke=\"#000000\" stroke-width=\"2.0\" stroke-linecap=\"round\"/>\n  <polygon points=\"390.00,200.00 379.00,205.50 379.00,194.50\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <line x1=\"150.00\" y1=\"200.00\" x2=\"70.00\" y2=\"61.44\" stroke=\"#000000\" stroke-width=\"2.0\" stroke-linecap=\"round\"/>\n  <polygon points=\"70.00,61.44 80.26,68.21 70.74,73.71\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <circle cx=\"150.00\" cy=\"200.00\" r=\"2.50\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <path d=\"M 196.0,200.0 A 46.0 46.0 0 0 0 127.00,160.16\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <text x=\"183.00\" y=\"146.84\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">120°</text>\n  <text x=\"382.00\" y=\"224.00\" font-size=\"15\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\"><tspan font-style=\"italic\">F</tspan><tspan baseline-shift=\"sub\" font-size=\"0.75em\">1</tspan></text>\n  <line x1=\"373.00\" y1=\"210.00\" x2=\"387.00\" y2=\"210.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <path d=\"M 384.00,208.00 L 387.00,210.00 L 384.00,212.00\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <text x=\"48.00\" y=\"65.44\" font-size=\"15\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\"><tspan font-style=\"italic\">F</tspan><tspan baseline-shift=\"sub\" font-size=\"0.75em\">2</tspan></text>\n  <line x1=\"39.00\" y1=\"51.44\" x2=\"53.00\" y2=\"51.44\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <path d=\"M 50.00,49.44 L 53.00,51.44 L 50.00,53.44\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+        "role": "question",
+        "key": "[fig_bempk0008_hai_luc]",
+        "type": "svg"
+      }
+    ],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0053.png",
+      "page_index": 2
+    },
+    "_images": [
+      "page_0002_BEMPK0008_fig_1.png"
+    ],
+    "_solution_images": [],
+    "explanation": "Gọi $\\overrightarrow{F} = \\overrightarrow{F}_1 + \\overrightarrow{F}_2$ là hợp lực tác động lên vật.\nTheo quy tắc hình bình hành và định lý cô-sin trong tam giác, độ lớn của hợp lực là:\n\n$$|\\overrightarrow{F}|^2 = |\\overrightarrow{F}_1|^2 + |\\overrightarrow{F}_2|^2 + 2|\\overrightarrow{F}_1||\\overrightarrow{F}_2|\\cos(\\overrightarrow{F}_1, \\overrightarrow{F}_2)$$\n\nThay các giá trị đã cho vào công thức:\n\n$$|\\overrightarrow{F}|^2 = 3^2 + 2^2 + 2 \\cdot 3 \\cdot 2 \\cdot \\cos 120^\\circ = 9 + 4 + 12 \\cdot \\left(-\\dfrac{1}{2}\\right) = 7$$\n\nSuy ra độ lớn hợp lực là $|\\overrightarrow{F}| = \\sqrt{7}N$, do đó $a = 7$.\n\n**Đáp án:** 7",
+    "text": "Cho hai lực $\\overrightarrow{F}_1, \\overrightarrow{F}_2$ hợp với nhau góc $120^\\circ$, cùng tác động lên một vật (hình vẽ), biết $|\\overrightarrow{F}_1|=3N, |\\overrightarrow{F}_2|=2N$. Độ lớn của hợp lực $\\overrightarrow{F}_1+\\overrightarrow{F}_2$ tác động lên vật đó là $\\sqrt{a}N$. Tìm $a$.",
+    "correctAnswerId": "7"
+  },
+  {
+    "id": "BEMPK0014",
+    "type": "short_answer",
+    "question": "Trên nóc một tòa nhà có cột ăng-ten cao $5\\text{ m}$. Từ vị trí quan sát $A$ cao $7\\text{ m}$ so với mặt đất, có thể nhìn thấy đỉnh $B$ và chân $C$ của cột ăng-ten dưới góc $50^\\circ$ và $40^\\circ$ so với phương nằm ngang (như hình vẽ bên dưới). Chiều cao của tòa nhà (được làm tròn đến chữ số hàng đơn vị) là?",
+    "options": [],
+    "answer": "17",
+    "solution": "Gọi $H$ là hình chiếu của điểm quan sát $A$ lên đường thẳng đứng đi qua tòa nhà và cột ăng-ten, $h$ là chiều cao của tòa nhà. Ta có khoảng cách từ mặt đất đến $A$ là $7\\text{ m}$, chiều cao ăng-ten $BC = 5\\text{ m}$.\nGọi $x$ là khoảng cách từ $A$ đến thân tòa nhà. Xét các tam giác vuông tạo bởi đường nằm ngang qua $A$:\n- Góc nhìn chân ăng-ten $C$ (đồng thời là đỉnh tòa nhà) là $40^\\circ$: Chiều cao từ $A$ đến đỉnh tòa nhà là $h - 7 = x \\tan 40^\\circ$.\n- Góc nhìn đỉnh ăng-ten $B$ là $50^\\circ$: Chiều cao từ $A$ đến đỉnh ăng-ten là $(h - 7) + 5 = x \\tan 50^\\circ$.\nLập tỉ số giữa hai phương trình trên, ta được:\n\n$$\\dfrac{h - 7 + 5}{h - 7} = \\dfrac{\\tan 50^\\circ}{\\tan 40^\\circ} \\iff 1 + \\dfrac{5}{h - 7} = \\dfrac{\\tan 50^\\circ}{\\tan 40^\\circ}$$\n\nBiến đổi để tìm $h$:\n\n$$h - 7 = \\dfrac{5}{\\dfrac{\\tan 50^\\circ}{\\tan 40^\\circ} - 1} \\approx 9{,}72 \\implies h \\approx 16{,}72$$\n\nLàm tròn đến chữ số hàng đơn vị ta được chiều cao tòa nhà là $17\\text{ m}$.\n\n**Đáp án:** 17",
+    "figures": [
+      {
+        "figure_id": "fig_bempk0014_angten",
+        "token": "[fig_bempk0014_angten]",
+        "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 420\" width=\"100%\" stroke=\"#000000\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-family=\"Times New Roman, KaTeX_Math, Cambria Math, serif\">\n  <line x1=\"30.00\" y1=\"380.00\" x2=\"480.00\" y2=\"380.00\" stroke=\"#000000\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"35.00\" y1=\"380.00\" x2=\"27.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"45.00\" y1=\"380.00\" x2=\"37.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"55.00\" y1=\"380.00\" x2=\"47.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"65.00\" y1=\"380.00\" x2=\"57.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"75.00\" y1=\"380.00\" x2=\"67.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"85.00\" y1=\"380.00\" x2=\"77.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"95.00\" y1=\"380.00\" x2=\"87.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"105.00\" y1=\"380.00\" x2=\"97.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"115.00\" y1=\"380.00\" x2=\"107.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"125.00\" y1=\"380.00\" x2=\"117.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"135.00\" y1=\"380.00\" x2=\"127.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"145.00\" y1=\"380.00\" x2=\"137.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"155.00\" y1=\"380.00\" x2=\"147.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"165.00\" y1=\"380.00\" x2=\"157.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"175.00\" y1=\"380.00\" x2=\"167.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"185.00\" y1=\"380.00\" x2=\"177.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"195.00\" y1=\"380.00\" x2=\"187.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"205.00\" y1=\"380.00\" x2=\"197.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"215.00\" y1=\"380.00\" x2=\"207.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"225.00\" y1=\"380.00\" x2=\"217.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"235.00\" y1=\"380.00\" x2=\"227.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"245.00\" y1=\"380.00\" x2=\"237.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"255.00\" y1=\"380.00\" x2=\"247.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"265.00\" y1=\"380.00\" x2=\"257.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"275.00\" y1=\"380.00\" x2=\"267.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"285.00\" y1=\"380.00\" x2=\"277.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"295.00\" y1=\"380.00\" x2=\"287.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"305.00\" y1=\"380.00\" x2=\"297.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"315.00\" y1=\"380.00\" x2=\"307.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"325.00\" y1=\"380.00\" x2=\"317.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"335.00\" y1=\"380.00\" x2=\"327.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"345.00\" y1=\"380.00\" x2=\"337.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"355.00\" y1=\"380.00\" x2=\"347.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"365.00\" y1=\"380.00\" x2=\"357.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"375.00\" y1=\"380.00\" x2=\"367.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"385.00\" y1=\"380.00\" x2=\"377.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"395.00\" y1=\"380.00\" x2=\"387.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"405.00\" y1=\"380.00\" x2=\"397.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"415.00\" y1=\"380.00\" x2=\"407.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"425.00\" y1=\"380.00\" x2=\"417.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"435.00\" y1=\"380.00\" x2=\"427.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"445.00\" y1=\"380.00\" x2=\"437.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"455.00\" y1=\"380.00\" x2=\"447.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"465.00\" y1=\"380.00\" x2=\"457.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"475.00\" y1=\"380.00\" x2=\"467.00\" y2=\"390.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <path d=\"M 60.0,380.0 L 60.0,153.236 L 210.0,153.236 L 210.0,380.0 Z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M 82.0,177.236 h 28 v 38 h -28 Z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M 138.0,177.236 h 28 v 38 h -28 Z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M 82.0,231.236 h 28 v 38 h -28 Z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M 138.0,231.236 h 28 v 38 h -28 Z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M 82.0,285.236 h 28 v 38 h -28 Z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M 138.0,285.236 h 28 v 38 h -28 Z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <line x1=\"210.00\" y1=\"153.24\" x2=\"210.00\" y2=\"93.24\" stroke=\"#000000\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <line x1=\"196.00\" y1=\"88.24\" x2=\"224.00\" y2=\"98.24\" stroke=\"#000000\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"196.00\" y1=\"98.24\" x2=\"224.00\" y2=\"88.24\" stroke=\"#000000\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"201.00\" y1=\"90.24\" x2=\"219.00\" y2=\"96.24\" stroke=\"#000000\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n  <circle cx=\"380.14\" cy=\"296.00\" r=\"2.50\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <text x=\"394.14\" y=\"304.00\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">A</text>\n  <line x1=\"190.00\" y1=\"296.00\" x2=\"430.14\" y2=\"296.00\" stroke=\"#000000\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n  <line x1=\"380.14\" y1=\"296.00\" x2=\"210.00\" y2=\"153.24\" stroke=\"#000000\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\" stroke-linecap=\"round\"/>\n  <line x1=\"380.14\" y1=\"296.00\" x2=\"210.00\" y2=\"93.24\" stroke=\"#000000\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\" stroke-linecap=\"round\"/>\n  <text x=\"198.00\" y=\"83.24\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">B</text>\n  <circle cx=\"210.00\" cy=\"153.24\" r=\"2.00\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <text x=\"198.00\" y=\"167.24\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">C</text>\n  <line x1=\"186.00\" y1=\"93.24\" x2=\"186.00\" y2=\"153.24\" stroke=\"#000000\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>\n  <polygon points=\"186.00,153.24 183.00,147.24 189.00,147.24\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <polygon points=\"186.00,93.24 183.00,99.24 189.00,99.24\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <line x1=\"182.00\" y1=\"93.24\" x2=\"190.00\" y2=\"93.24\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"182.00\" y1=\"153.24\" x2=\"190.00\" y2=\"153.24\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <text x=\"168.00\" y=\"128.24\" font-size=\"13\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">5 m</text>\n  <line x1=\"410.14\" y1=\"296.00\" x2=\"410.14\" y2=\"380.00\" stroke=\"#000000\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>\n  <polygon points=\"410.14,380.00 406.64,373.00 413.64,373.00\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <polygon points=\"410.14,296.00 406.64,303.00 413.64,303.00\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <line x1=\"405.14\" y1=\"296.00\" x2=\"415.14\" y2=\"296.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <line x1=\"405.14\" y1=\"380.00\" x2=\"415.14\" y2=\"380.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>\n  <text x=\"394.14\" y=\"343.00\" font-size=\"13\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">7 m</text>\n  <path d=\"M 332.136,296.0 A 48.0 48.0 0 0 1 343.37,265.15\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <text x=\"351.95\" y=\"289.74\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">40°</text>\n  <path d=\"M 300.136,296.0 A 80.0 80.0 0 0 1 328.71,234.72\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <text x=\"291.32\" y=\"258.58\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">50°</text>\n</svg>",
+        "role": "question",
+        "key": "[fig_bempk0014_angten]",
+        "type": "svg"
+      }
+    ],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0054.png",
+      "page_index": 3
+    },
+    "_images": [
+      "page_0003_BEMPK0014_fig_1.png"
+    ],
+    "_solution_images": [],
+    "explanation": "Gọi $H$ là hình chiếu của điểm quan sát $A$ lên đường thẳng đứng đi qua tòa nhà và cột ăng-ten, $h$ là chiều cao của tòa nhà. Ta có khoảng cách từ mặt đất đến $A$ là $7\\text{ m}$, chiều cao ăng-ten $BC = 5\\text{ m}$.\nGọi $x$ là khoảng cách từ $A$ đến thân tòa nhà. Xét các tam giác vuông tạo bởi đường nằm ngang qua $A$:\n- Góc nhìn chân ăng-ten $C$ (đồng thời là đỉnh tòa nhà) là $40^\\circ$: Chiều cao từ $A$ đến đỉnh tòa nhà là $h - 7 = x \\tan 40^\\circ$.\n- Góc nhìn đỉnh ăng-ten $B$ là $50^\\circ$: Chiều cao từ $A$ đến đỉnh ăng-ten là $(h - 7) + 5 = x \\tan 50^\\circ$.\nLập tỉ số giữa hai phương trình trên, ta được:\n\n$$\\dfrac{h - 7 + 5}{h - 7} = \\dfrac{\\tan 50^\\circ}{\\tan 40^\\circ} \\iff 1 + \\dfrac{5}{h - 7} = \\dfrac{\\tan 50^\\circ}{\\tan 40^\\circ}$$\n\nBiến đổi để tìm $h$:\n\n$$h - 7 = \\dfrac{5}{\\dfrac{\\tan 50^\\circ}{\\tan 40^\\circ} - 1} \\approx 9{,}72 \\implies h \\approx 16{,}72$$\n\nLàm tròn đến chữ số hàng đơn vị ta được chiều cao tòa nhà là $17\\text{ m}$.\n\n**Đáp án:** 17",
+    "text": "Trên nóc một tòa nhà có cột ăng-ten cao $5\\text{ m}$. Từ vị trí quan sát $A$ cao $7\\text{ m}$ so với mặt đất, có thể nhìn thấy đỉnh $B$ và chân $C$ của cột ăng-ten dưới góc $50^\\circ$ và $40^\\circ$ so với phương nằm ngang (như hình vẽ bên dưới). Chiều cao của tòa nhà (được làm tròn đến chữ số hàng đơn vị) là?",
+    "correctAnswerId": "17"
+  },
+  {
+    "id": "BEMPK0031",
+    "type": "mcq",
+    "question": "Để đo khoảng cách từ vị trí $A$ trên bờ sông đến vị trí $B$ của con tàu bị mắc cạn gần một cù lao giữa sông, người ta sử dụng giác kế. Chọn một vị trí $C$ cùng nằm trên bờ sông với điểm $A$, cách $A$ một khoảng bằng $50\\text{ m}$ và đo được các góc $\\widehat{BAC} = 70^\\circ, \\widehat{BCA} = 50^\\circ$ (như hình vẽ). Khoảng cách $AB$ gần nhất với giá trị nào sau đây?",
+    "options": [
+      {
+        "label": "A",
+        "text": "$44\\text{ m}$.",
+        "id": "A"
+      },
+      {
+        "label": "B",
+        "text": "$43\\text{ m}$.",
+        "id": "B"
+      },
+      {
+        "label": "C",
+        "text": "$45\\text{ m}$.",
+        "id": "C"
+      },
+      {
+        "label": "D",
+        "text": "$42\\text{ m}$.",
+        "id": "D"
+      }
+    ],
+    "answer": "A",
+    "solution": "Xét tam giác $ABC$, ta tính góc còn lại là $\\widehat{ABC}$:\n\n$$\\widehat{ABC} = 180^\\circ - (70^\\circ + 50^\\circ) = 60^\\circ$$\n\nÁp dụng định lý sin trong tam giác $ABC$, ta có:\n\n$$\\dfrac{AB}{\\sin \\widehat{BCA}} = \\dfrac{AC}{\\sin \\widehat{ABC}} \\iff \\dfrac{AB}{\\sin 50^\\circ} = \\dfrac{50}{\\sin 60^\\circ}$$\n\nSuy ra khoảng cách $AB$:\n\n$$AB = \\dfrac{50 \\cdot \\sin 50^\\circ}{\\sin 60^\\circ} \\approx 44{,}28\\text{ m}$$\n\nSo sánh với các phương án, giá trị gần nhất là $44\\text{ m}$.\n\n**Đáp án:** A",
+    "figures": [
+      {
+        "key": "FIG_1",
+        "type": "svg",
+        "caption": "Hình đo khoảng cách từ bờ sông A, C đến tàu B",
+        "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 310\" width=\"100%\" stroke=\"#000000\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-family=\"Times New Roman, KaTeX_Math, Cambria Math, serif\" style=\"max-width: 420px; height: auto; display: block; margin: 0 auto;\">\n  <path d=\"M 100.00,260.00 L 172.61,60.51 L 340.00,260.00 Z\" stroke=\"#000000\" stroke-width=\"1.8\" fill=\"none\"/>\n  <path d=\"M 136.00,260.00 A 36.0 36.0 0 0 0 112.31,226.17\" stroke=\"#000000\" stroke-width=\"1.2\" fill=\"none\"/>\n  <path d=\"M 302.00,260.00 A 38.0 38.0 0 0 1 315.57,230.89\" stroke=\"#000000\" stroke-width=\"1.2\" fill=\"none\"/>\n  <path d=\"M 298.00,260.00 A 42.0 42.0 0 0 1 313.00,227.83\" stroke=\"#000000\" stroke-width=\"1.2\" fill=\"none\"/>\n  <circle cx=\"100.00\" cy=\"260.00\" r=\"2.2\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"172.61\" cy=\"60.51\" r=\"2.2\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"340.00\" cy=\"260.00\" r=\"2.2\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <text x=\"82.00\" y=\"266.00\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">A</text>\n  <text x=\"172.61\" y=\"44.00\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">B</text>\n  <text x=\"358.00\" y=\"266.00\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">C</text>\n  <text x=\"145.00\" y=\"246.00\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">70°</text>\n  <text x=\"284.00\" y=\"246.00\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">50°</text>\n  <text x=\"220.00\" y=\"284.00\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">50 m</text>\n</svg>"
+      }
+    ],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0058.png",
+      "page_index": 7
+    },
+    "_images": [
+      "page_0007_BEMPK0031_fig_1.png"
+    ],
+    "_solution_images": [],
+    "explanation": "Xét tam giác $ABC$, ta tính góc còn lại là $\\widehat{ABC}$:\n\n$$\\widehat{ABC} = 180^\\circ - (70^\\circ + 50^\\circ) = 60^\\circ$$\n\nÁp dụng định lý sin trong tam giác $ABC$, ta có:\n\n$$\\dfrac{AB}{\\sin \\widehat{BCA}} = \\dfrac{AC}{\\sin \\widehat{ABC}} \\iff \\dfrac{AB}{\\sin 50^\\circ} = \\dfrac{50}{\\sin 60^\\circ}$$\n\nSuy ra khoảng cách $AB$:\n\n$$AB = \\dfrac{50 \\cdot \\sin 50^\\circ}{\\sin 60^\\circ} \\approx 44{,}28\\text{ m}$$\n\nSo sánh với các phương án, giá trị gần nhất là $44\\text{ m}$.\n\n**Đáp án:** A",
+    "text": "Để đo khoảng cách từ vị trí $A$ trên bờ sông đến vị trí $B$ của con tàu bị mắc cạn gần một cù lao giữa sông, người ta sử dụng giác kế. Chọn một vị trí $C$ cùng nằm trên bờ sông với điểm $A$, cách $A$ một khoảng bằng $50\\text{ m}$ và đo được các góc $\\widehat{BAC} = 70^\\circ, \\widehat{BCA} = 50^\\circ$ (như hình vẽ). Khoảng cách $AB$ gần nhất với giá trị nào sau đây?",
+    "correctAnswerId": "A"
+  },
+  {
+    "id": "BEMPK0472",
+    "type": "mcq",
+    "question": "Hàm số $y = \\log_a x$ và $y = \\log_b x$ có đồ thị như hình vẽ dưới đây.\\nĐường thẳng $y = 3$ cắt hai đồ thị tại các điểm có hoành độ $x_1, x_2$. Biết rằng $x_2 = 2x_1$, giá trị của $\\frac{a}{b}$ bằng",
+    "options": [
+      {
+        "label": "A",
+        "text": "$\\sqrt[3]{2}$.",
+        "id": "A"
+      },
+      {
+        "label": "B",
+        "text": "$2$.",
+        "id": "B"
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{1}{3}$.",
+        "id": "C"
+      },
+      {
+        "label": "D",
+        "text": "$\\sqrt{3}$.",
+        "id": "D"
+      }
+    ],
+    "answer": "A",
+    "solution": "Đường thẳng $y = 3$ cắt đồ thị hàm số $y = \\log_b x$ tại điểm có hoành độ $x_1$ và cắt đồ thị hàm số $y = \\log_a x$ tại điểm có hoành độ $x_2$, nên ta có:\n\n$$\\log_b x_1 = 3 \\implies x_1 = b^3$$\n\n$$\\log_a x_2 = 3 \\implies x_2 = a^3$$\n\nTheo đề bài ta có $x_2 = 2x_1$, suy ra:\n\n$$a^3 = 2b^3 \\implies \\left(\\dfrac{a}{b}\\right)^3 = 2 \\implies \\dfrac{a}{b} = \\sqrt[3]{2}$$\n\n**Đáp án:** A",
+    "figures": [
+      {
+        "key": "FIG_1",
+        "type": "svg",
+        "caption": "Đồ thị hai hàm số logarit y = log_a(x) và y = log_b(x)",
+        "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 310\" width=\"100%\" stroke=\"#000000\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-family=\"Times New Roman, KaTeX_Math, Cambria Math, serif\" style=\"max-width: 420px; height: auto; display: block; margin: 0 auto;\">\n  <line x1=\"35.00\" y1=\"220.00\" x2=\"435.00\" y2=\"220.00\" stroke=\"#000000\" stroke-width=\"1.4\"/>\n  <polygon points=\"435.00,220.00 427.00,224.00 427.00,216.00\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <line x1=\"80.00\" y1=\"295.00\" x2=\"80.00\" y2=\"25.00\" stroke=\"#000000\" stroke-width=\"1.4\"/>\n  <polygon points=\"80.00,25.00 84.00,33.00 76.00,33.00\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <text x=\"442.00\" y=\"224.00\" font-size=\"14\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">x</text>\n  <text x=\"66.00\" y=\"28.00\" font-size=\"14\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">y</text>\n  <text x=\"66.00\" y=\"238.00\" font-size=\"14\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">O</text>\n  <path d=\"M 125.96,292.83 L 127.80,286.03 L 129.64,279.49 L 131.48,273.19 L 133.32,267.11 L 135.16,261.24 L 137.00,255.56 L 138.84,250.06 L 140.68,244.72 L 142.52,239.55 L 144.36,234.53 L 146.21,229.65 L 148.05,224.90 L 149.89,220.28 L 151.73,215.78 L 153.57,211.40 L 155.41,207.12 L 157.25,202.95 L 159.09,198.87 L 160.93,194.89 L 162.77,191.00 L 164.61,187.19 L 166.45,183.46 L 168.29,179.82 L 170.13,176.24 L 171.97,172.75 L 173.81,169.32 L 175.65,165.95 L 177.49,162.65 L 179.33,159.42 L 181.17,156.24 L 183.01,153.12 L 184.85,150.05 L 186.69,147.04 L 188.53,144.08 L 190.37,141.17 L 192.21,138.31 L 194.05,135.49 L 195.89,132.72 L 197.73,129.99 L 199.57,127.31 L 201.41,124.66 L 203.25,122.06 L 205.09,119.49 L 206.93,116.96 L 208.77,114.47 L 210.61,112.01 L 212.45,109.59 L 214.29,107.20 L 216.13,104.85 L 217.97,102.52 L 219.82,100.23 L 221.66,97.97 L 223.50,95.73 L 225.34,93.52 L 227.18,91.35 L 229.02,89.19 L 230.86,87.07 L 232.70,84.97 L 234.54,82.90 L 236.38,80.85 L 238.22,78.82 L 240.06,76.82 L 241.90,74.84 L 243.74,72.88 L 245.58,70.95 L 247.42,69.04 L 249.26,67.14 L 251.10,65.27 L 252.94,63.42 L 254.78,61.59 L 256.62,59.77 L 258.46,57.98 L 260.30,56.20 L 262.14,54.44 L 263.98,52.70 L 265.82,50.98 L 267.66,49.28 L 269.50,47.59 L 271.34,45.91 L 273.18,44.26 L 275.02,42.61 L 276.86,40.99 L 278.70,39.38 L 280.54,37.78 L 282.38,36.20 L 284.22,34.63 L 286.06,33.08 L 287.90,31.54 L 289.74,30.02 L 291.58,28.50 L 293.43,27.00 L 295.27,25.52 L 297.11,24.04 L 298.95,22.58 L 300.79,21.13\" stroke=\"#000000\" stroke-width=\"1.8\" fill=\"none\"/>\n  <path d=\"M 111.24,289.84 L 113.08,284.88 L 114.92,280.20 L 116.76,275.75 L 118.60,271.52 L 120.44,267.49 L 122.28,263.64 L 124.12,259.95 L 125.96,256.41 L 127.80,253.02 L 129.64,249.75 L 131.48,246.60 L 133.32,243.56 L 135.16,240.62 L 137.00,237.78 L 138.84,235.03 L 140.68,232.36 L 142.52,229.78 L 144.36,227.27 L 146.21,224.82 L 148.05,222.45 L 149.89,220.14 L 151.73,217.89 L 153.57,215.70 L 155.41,213.56 L 157.25,211.47 L 159.09,209.44 L 160.93,207.44 L 162.77,205.50 L 164.61,203.59 L 166.45,201.73 L 168.29,199.91 L 170.13,198.12 L 171.97,196.37 L 173.81,194.66 L 175.65,192.98 L 177.49,191.33 L 179.33,189.71 L 181.17,188.12 L 183.01,186.56 L 184.85,185.03 L 186.69,183.52 L 188.53,182.04 L 190.37,180.58 L 192.21,179.15 L 194.05,177.74 L 195.89,176.36 L 197.73,175.00 L 199.57,173.65 L 201.41,172.33 L 203.25,171.03 L 205.09,169.75 L 206.93,168.48 L 208.77,167.24 L 210.61,166.01 L 212.45,164.80 L 214.29,163.60 L 216.13,162.42 L 217.97,161.26 L 219.82,160.11 L 221.66,158.98 L 223.50,157.87 L 225.34,156.76 L 227.18,155.67 L 229.02,154.60 L 230.86,153.53 L 232.70,152.49 L 234.54,151.45 L 236.38,150.42 L 238.22,149.41 L 240.06,148.41 L 241.90,147.42 L 243.74,146.44 L 245.58,145.47 L 247.42,144.52 L 249.26,143.57 L 251.10,142.64 L 252.94,141.71 L 254.78,140.79 L 256.62,139.89 L 258.46,138.99 L 260.30,138.10 L 262.14,137.22 L 263.98,136.35 L 265.82,135.49 L 267.66,134.64 L 269.50,133.79 L 271.34,132.96 L 273.18,132.13 L 275.02,131.31 L 276.86,130.49 L 278.70,129.69 L 280.54,128.89 L 282.38,128.10 L 284.22,127.32 L 286.06,126.54 L 287.90,125.77 L 289.74,125.01 L 291.58,124.25 L 293.43,123.50 L 295.27,122.76 L 297.11,122.02 L 298.95,121.29 L 300.79,120.57 L 302.63,119.85 L 304.47,119.14 L 306.31,118.43 L 308.15,117.73 L 309.99,117.03 L 311.83,116.34 L 313.67,115.66 L 315.51,114.98 L 317.35,114.31 L 319.19,113.64 L 321.03,112.97 L 322.87,112.31 L 324.71,111.66 L 326.55,111.01 L 328.39,110.37 L 330.23,109.73 L 332.07,109.10 L 333.91,108.47 L 335.75,107.84 L 337.59,107.22 L 339.43,106.60 L 341.27,105.99 L 343.11,105.39 L 344.95,104.78 L 346.79,104.18 L 348.63,103.59 L 350.47,103.00 L 352.31,102.41 L 354.15,101.83 L 355.99,101.25 L 357.83,100.67 L 359.67,100.10 L 361.51,99.53 L 363.35,98.97 L 365.19,98.41 L 367.04,97.85 L 368.88,97.30 L 370.72,96.75 L 372.56,96.20 L 374.40,95.66 L 376.24,95.12 L 378.08,94.58 L 379.92,94.05 L 381.76,93.52 L 383.60,93.00 L 385.44,92.47 L 387.28,91.95 L 389.12,91.44 L 390.96,90.92 L 392.80,90.41 L 394.64,89.90 L 396.48,89.40 L 398.32,88.90 L 400.16,88.40 L 402.00,87.90\" stroke=\"#000000\" stroke-width=\"1.5\" fill=\"none\"/>\n  <line x1=\"40.00\" y1=\"100.00\" x2=\"425.00\" y2=\"100.00\" stroke=\"#000000\" stroke-width=\"1.4\"/>\n  <line x1=\"220.00\" y1=\"100.00\" x2=\"220.00\" y2=\"220.00\" stroke=\"#000000\" stroke-width=\"1.1\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"360.00\" y1=\"100.00\" x2=\"360.00\" y2=\"220.00\" stroke=\"#000000\" stroke-width=\"1.1\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"220.00\" cy=\"100.00\" r=\"2.2\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"360.00\" cy=\"100.00\" r=\"2.2\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"220.00\" cy=\"220.00\" r=\"2.0\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"360.00\" cy=\"220.00\" r=\"2.0\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <text x=\"66.00\" y=\"118.00\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">3</text>\n  <text x=\"220.00\" y=\"240.00\" font-size=\"14\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">x<tspan baseline-shift=\"sub\" font-size=\"11\" font-style=\"normal\">1</tspan></text>\n  <text x=\"360.00\" y=\"240.00\" font-size=\"14\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">x<tspan baseline-shift=\"sub\" font-size=\"11\" font-style=\"normal\">2</tspan></text>\n</svg>"
+      }
+    ],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0165.png",
+      "page_index": 114
+    },
+    "_images": [
+      "page_0114_BEMPK0472_fig_1.png"
+    ],
+    "_solution_images": [],
+    "explanation": "Đường thẳng $y = 3$ cắt đồ thị hàm số $y = \\log_b x$ tại điểm có hoành độ $x_1$ và cắt đồ thị hàm số $y = \\log_a x$ tại điểm có hoành độ $x_2$, nên ta có:\n\n$$\\log_b x_1 = 3 \\implies x_1 = b^3$$\n\n$$\\log_a x_2 = 3 \\implies x_2 = a^3$$\n\nTheo đề bài ta có $x_2 = 2x_1$, suy ra:\n\n$$a^3 = 2b^3 \\implies \\left(\\dfrac{a}{b}\\right)^3 = 2 \\implies \\dfrac{a}{b} = \\sqrt[3]{2}$$\n\n**Đáp án:** A",
+    "text": "Hàm số $y = \\log_a x$ và $y = \\log_b x$ có đồ thị như hình vẽ dưới đây.\\nĐường thẳng $y = 3$ cắt hai đồ thị tại các điểm có hoành độ $x_1, x_2$. Biết rằng $x_2 = 2x_1$, giá trị của $\\frac{a}{b}$ bằng",
+    "correctAnswerId": "A"
+  },
+  {
+    "id": "BEMPK0877",
+    "type": "mcq",
+    "question": "Cho hàm số $f(x)$ liên tục trên $\\mathbb{R}$ và có đồ thị như hình vẽ. Số nghiệm thực dương của phương trình $3f(x)+1=0$ là",
+    "options": [
+      {
+        "label": "A",
+        "text": "$3$.",
+        "id": "A"
+      },
+      {
+        "label": "B",
+        "text": "$2$.",
+        "id": "B"
+      },
+      {
+        "label": "C",
+        "text": "$1$.",
+        "id": "C"
+      },
+      {
+        "label": "D",
+        "text": "$0$.",
+        "id": "D"
+      }
+    ],
+    "answer": "B",
+    "solution": "Biến đổi phương trình về dạng tương giao:\n\n$$f(x) = -\\dfrac{1}{3}$$\n\nDựa vào các điểm đặc biệt của đồ thị hàm số $y = f(x)$:\n- Cực đại tại $(1; 1)$, giá trị cực đại bằng $1$.\n- Cực tiểu tại $(-2; -4)$, giá trị cực tiểu bằng $-4$.\n- Đi qua gốc tọa độ $O(0; 0)$ và nhận nhánh đi xuống khi $x \\to +\\infty$.\nDo đường thẳng $y = -\\dfrac{1}{3}$ nằm trong khoảng từ cực tiểu đến cực đại $(-4 < -\\dfrac{1}{3} < 1)$, nó cắt đồ thị hàm số tại đúng $3$ điểm phân biệt có hoành độ $x_1 < 0 < x_2 < x_3$.\nTrong đó, chỉ có $2$ nghiệm dương $x_2, x_3$ nằm ở phần nhánh bên phải trục tung.\n\n**Đáp án:** B",
+    "figures": [
+      {
+        "key": "FIG_1",
+        "type": "svg",
+        "caption": "Đồ thị hàm số y = f(x) có điểm cực tiểu (-2; -4) và cực đại (1; 1)",
+        "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 320\" width=\"100%\" stroke=\"#000000\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-family=\"Times New Roman, KaTeX_Math, Cambria Math, serif\" style=\"max-width: 420px; height: auto; display: block; margin: 0 auto;\">\n  <line x1=\"40.00\" y1=\"140.00\" x2=\"420.00\" y2=\"140.00\" stroke=\"#000000\" stroke-width=\"1.4\"/>\n  <polygon points=\"420.00,140.00 412.00,144.00 412.00,136.00\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <line x1=\"240.00\" y1=\"305.00\" x2=\"240.00\" y2=\"20.00\" stroke=\"#000000\" stroke-width=\"1.4\"/>\n  <polygon points=\"240.00,20.00 244.00,28.00 236.00,28.00\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n  <text x=\"428.00\" y=\"144.00\" font-size=\"14\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">x</text>\n  <text x=\"254.00\" y=\"28.00\" font-size=\"14\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">y</text>\n  <text x=\"226.00\" y=\"158.00\" font-size=\"14\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">O</text>\n  <path d=\"M 83.25,222.82 L 84.85,226.59 L 86.45,230.20 L 88.04,233.65 L 89.64,236.95 L 91.24,240.10 L 92.84,243.10 L 94.43,245.95 L 96.03,248.65 L 97.63,251.20 L 99.23,253.62 L 100.83,255.89 L 102.42,258.03 L 104.02,260.02 L 105.62,261.89 L 107.22,263.62 L 108.81,265.21 L 110.41,266.68 L 112.01,268.03 L 113.61,269.25 L 115.21,270.34 L 116.80,271.32 L 118.40,272.17 L 120.00,272.91 L 121.60,273.53 L 123.19,274.04 L 124.79,274.44 L 126.39,274.73 L 127.99,274.92 L 129.59,275.00 L 131.18,274.97 L 132.78,274.85 L 134.38,274.62 L 135.98,274.30 L 137.57,273.88 L 139.17,273.37 L 140.77,272.77 L 142.37,272.08 L 143.97,271.30 L 145.56,270.44 L 147.16,269.50 L 148.76,268.47 L 150.36,267.36 L 151.95,266.18 L 153.55,264.92 L 155.15,263.59 L 156.75,262.19 L 158.34,260.71 L 159.94,259.17 L 161.54,257.57 L 163.14,255.90 L 164.74,254.17 L 166.33,252.38 L 167.93,250.53 L 169.53,248.63 L 171.13,246.68 L 172.72,244.67 L 174.32,242.61 L 175.92,240.51 L 177.52,238.36 L 179.12,236.17 L 180.71,233.93 L 182.31,231.66 L 183.91,229.35 L 185.51,227.00 L 187.10,224.62 L 188.70,222.21 L 190.30,219.77 L 191.90,217.30 L 193.50,214.80 L 195.09,212.29 L 196.69,209.75 L 198.29,207.19 L 199.89,204.61 L 201.48,202.02 L 203.08,199.41 L 204.68,196.79 L 206.28,194.16 L 207.88,191.53 L 209.47,188.89 L 211.07,186.24 L 212.67,183.60 L 214.27,180.95 L 215.86,178.30 L 217.46,175.66 L 219.06,173.03 L 220.66,170.40 L 222.26,167.79 L 223.85,165.18 L 225.45,162.59 L 227.05,160.02 L 228.65,157.46 L 230.24,154.93 L 231.84,152.42 L 233.44,149.93 L 235.04,147.46 L 236.64,145.03 L 238.23,142.62 L 239.83,140.25 L 241.43,138.01 L 243.03,135.82 L 244.62,133.66 L 246.22,131.54 L 247.82,129.46 L 249.42,127.42 L 251.02,125.43 L 252.61,123.48 L 254.21,121.58 L 255.81,119.73 L 257.41,117.93 L 259.00,116.18 L 260.60,114.49 L 262.20,112.85 L 263.80,111.27 L 265.40,109.76 L 266.99,108.30 L 268.59,106.92 L 270.19,105.59 L 271.79,104.34 L 273.38,103.16 L 274.98,102.04 L 276.58,101.01 L 278.18,100.04 L 279.78,99.16 L 281.37,98.36 L 282.97,97.63 L 284.57,96.99 L 286.17,96.44 L 287.76,95.97 L 289.36,95.59 L 290.96,95.31 L 292.56,95.11 L 294.16,95.01 L 295.75,95.01 L 297.35,95.11 L 298.95,95.30 L 300.55,95.60 L 302.14,96.00 L 303.74,96.51 L 305.34,97.13 L 306.94,97.86 L 308.53,98.70 L 310.13,99.65 L 311.73,100.72 L 313.33,101.90 L 314.93,103.21 L 316.52,104.63 L 318.12,106.18 L 319.72,107.85 L 321.32,109.66 L 322.91,111.58 L 324.51,113.65 L 326.11,115.84 L 327.71,118.17 L 329.31,120.63 L 330.90,123.23 L 332.50,125.97 L 334.10,128.86 L 335.70,131.89 L 337.29,135.06 L 338.89,138.38 L 340.49,141.95 L 342.09,145.75 L 343.69,149.72 L 345.28,153.84 L 346.88,158.14 L 348.48,162.60 L 350.08,167.23 L 351.67,172.03 L 353.27,177.00 L 354.87,182.15 L 356.47,187.47 L 358.07,192.98 L 359.66,198.66 L 361.26,204.53 L 362.86,210.58 L 364.46,216.82 L 366.05,223.25 L 367.65,229.87 L 369.25,236.68\" stroke=\"#000000\" stroke-width=\"1.8\" fill=\"none\"/>\n  <line x1=\"130.00\" y1=\"140.00\" x2=\"130.00\" y2=\"275.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"130.00\" y1=\"275.00\" x2=\"240.00\" y2=\"275.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"295.00\" y1=\"140.00\" x2=\"295.00\" y2=\"95.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"240.00\" y1=\"95.00\" x2=\"295.00\" y2=\"95.00\" stroke=\"#000000\" stroke-width=\"1.0\" stroke-dasharray=\"4,4\"/>\n  <circle cx=\"130.00\" cy=\"275.00\" r=\"2.2\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"295.00\" cy=\"95.00\" r=\"2.2\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"240.00\" cy=\"140.00\" r=\"2.0\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <text x=\"130.00\" y=\"130.00\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">−2</text>\n  <text x=\"258.00\" y=\"280.00\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">−4</text>\n  <text x=\"295.00\" y=\"158.00\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">1</text>\n  <text x=\"226.00\" y=\"100.00\" font-size=\"14\" font-style=\"normal\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">1</text>\n</svg>"
+      }
+    ],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0254.png",
+      "page_index": 203
+    },
+    "_images": [
+      "page_0203_BEMPK0877_fig_1.png"
+    ],
+    "_solution_images": [],
+    "explanation": "Biến đổi phương trình về dạng tương giao:\n\n$$f(x) = -\\dfrac{1}{3}$$\n\nDựa vào các điểm đặc biệt của đồ thị hàm số $y = f(x)$:\n- Cực đại tại $(1; 1)$, giá trị cực đại bằng $1$.\n- Cực tiểu tại $(-2; -4)$, giá trị cực tiểu bằng $-4$.\n- Đi qua gốc tọa độ $O(0; 0)$ và nhận nhánh đi xuống khi $x \\to +\\infty$.\nDo đường thẳng $y = -\\dfrac{1}{3}$ nằm trong khoảng từ cực tiểu đến cực đại $(-4 < -\\dfrac{1}{3} < 1)$, nó cắt đồ thị hàm số tại đúng $3$ điểm phân biệt có hoành độ $x_1 < 0 < x_2 < x_3$.\nTrong đó, chỉ có $2$ nghiệm dương $x_2, x_3$ nằm ở phần nhánh bên phải trục tung.\n\n**Đáp án:** B",
+    "text": "Cho hàm số $f(x)$ liên tục trên $\\mathbb{R}$ và có đồ thị như hình vẽ. Số nghiệm thực dương của phương trình $3f(x)+1=0$ là",
+    "correctAnswerId": "B"
+  },
+  {
+    "id": "BEMPK1270",
+    "type": "mcq",
+    "question": "Một vật trang trí có dạng một khối tròn xoay được tạo thành khi quay miền $(H)$ (phần gạch sọc trong hình vẽ bên) quanh trục $AC$. Biết rằng $AC = 2\\text{cm}$, $B$ là trung điểm $AC$, miền $(H)$ được giới hạn bởi đoạn thẳng $BC$ và các cung tròn bán kính $1\\text{cm}$ có tâm $A$ và $B$. Thể tích của vật trang trí đó gần nhất với kết quả nào sau đây",
+    "options": [
+      {
+        "label": "A",
+        "text": "$2{,}9\\text{cm}^3$",
+        "id": "A"
+      },
+      {
+        "label": "B",
+        "text": "$3{,}5\\text{cm}^3$",
+        "id": "B"
+      },
+      {
+        "label": "C",
+        "text": "$1{,}7\\text{cm}^3$",
+        "id": "C"
+      },
+      {
+        "label": "D",
+        "text": "$4{,}2\\text{cm}^3$",
+        "id": "D"
+      }
+    ],
+    "answer": "A",
+    "solution": "Đặt hệ tọa độ $Oxy$ với $A(0;0)$, $B(1;0)$, $C(2;0)$. Miền $(H)$ được giới hạn bởi đoạn thẳng $BC$ ($y=0$), cung tròn tâm $A$ bán kính $1$ có phương trình $y = \\sqrt{1 - x^2}$ trên đoạn $\\left[\\dfrac{1}{2}; 1\\right]$ và cung tròn tâm $B$ bán kính $1$ có phương trình $y = \\sqrt{1 - (x-1)^2}$ trên đoạn $[1; 2]$.\nThể tích khối tròn xoay được tính bằng tổng thể tích của hai khối tròn xoay sinh bởi hai cung tròn quay quanh trục $Ox$:\n\n$$V = \\pi \\int_{\\dfrac{1}{2}}^{1} (1 - x^2)\\mathrm{d}x + \\pi \\int_{1}^{2} [1 - (x-1)^2]\\mathrm{d}x$$\n\nTính từng phần tích phân:\n\n$$\\int_{\\dfrac{1}{2}}^{1} (1 - x^2)\\mathrm{d}x = \\left. \\left(x - \\dfrac{x^3}{3}\\right) \\right|_{\\dfrac{1}{2}}^{1} = \\left(1 - \\dfrac{1}{3}\\right) - \\left(\\dfrac{1}{2} - \\dfrac{1}{24}\\right) = \\dfrac{2}{3} - \\dfrac{11}{24} = \\dfrac{5}{24}$$\n\n$$\\int_{1}^{2} [1 - (x-1)^2]\\mathrm{d}x = \\left. \\left((x-1) - \\dfrac{(x-1)^3}{3}\\right) \\right|_{1}^{2} = 1 - \\dfrac{1}{3} = \\dfrac{2}{3}$$\n\nTổng thể tích khối tròn xoay:\n\n$$V = \\pi \\left(\\dfrac{5}{24} + \\dfrac{2}{3}\\right) = \\dfrac{21\\pi}{24} = \\dfrac{7\\pi}{8} \\approx 2{,}75\\text{ cm}^3 \\text{ (gần nhất với } 2{,}9\\text{ cm}^3\\text{)}$$\n\n**Đáp án:** A",
+    "figures": [
+      {
+        "key": "FIG_1",
+        "type": "svg",
+        "caption": "Miền phẳng (H) giới hạn bởi hai cung tròn bán kính 1 cm",
+        "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 280\" width=\"100%\" stroke=\"#000000\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-family=\"Times New Roman, KaTeX_Math, Cambria Math, serif\" style=\"max-width: 420px; height: auto; display: block; margin: 0 auto;\">\n  <defs>\n    <pattern id=\"hatch_bempk1270\" width=\"9\" height=\"9\" patternTransform=\"rotate(35 0 0)\" patternUnits=\"userSpaceOnUse\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"9\" stroke=\"#000000\" stroke-width=\"1.1\"/>\n    </pattern>\n  </defs>\n  <!-- Mien gach soc (H) gioi han boi cung DC (tam B), doan BC, va cung BD (tam A) -->\n  <path d=\"M 160.00,108.76 A 140.00 140.00 0 0 1 370.00,230.00 L 230.00,230.00 A 140.00 140.00 0 0 0 160.00,108.76 Z\" fill=\"url(#hatch_bempk1270)\" stroke=\"none\"/>\n  <!-- Nua duong tron tam B ban kinh R tu A qua D den C -->\n  <path d=\"M 90.00,230.00 A 140.00 140.00 0 0 1 370.00,230.00\" stroke=\"#000000\" stroke-width=\"1.8\" fill=\"none\"/>\n  <!-- Cung BD tam A ban kinh R -->\n  <path d=\"M 230.00,230.00 A 140.00 140.00 0 0 0 160.00,108.76\" stroke=\"#000000\" stroke-width=\"1.8\" fill=\"none\"/>\n  <!-- Doan thang AC -->\n  <line x1=\"90.00\" y1=\"230.00\" x2=\"370.00\" y2=\"230.00\" stroke=\"#000000\" stroke-width=\"1.8\"/>\n  <circle cx=\"90.00\" cy=\"230.00\" r=\"2.5\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"230.00\" cy=\"230.00\" r=\"2.5\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"370.00\" cy=\"230.00\" r=\"2.5\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <circle cx=\"160.00\" cy=\"108.76\" r=\"2.5\" fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\"0.5\"/>\n  <text x=\"80.00\" y=\"252.00\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">A</text>\n  <text x=\"230.00\" y=\"252.00\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">B</text>\n  <text x=\"380.00\" y=\"252.00\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">C</text>\n  <text x=\"150.00\" y=\"98.76\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#000000\" paint-order=\"stroke fill\" stroke=\"#ffffff\" stroke-width=\"3px\" stroke-linejoin=\"round\">D</text>\n</svg>"
+      }
+    ],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0358.png",
+      "page_index": 307
+    },
+    "_images": [
+      "page_0307_BEMPK1270_fig_1.png"
+    ],
+    "_solution_images": [],
+    "explanation": "Đặt hệ tọa độ $Oxy$ với $A(0;0)$, $B(1;0)$, $C(2;0)$. Miền $(H)$ được giới hạn bởi đoạn thẳng $BC$ ($y=0$), cung tròn tâm $A$ bán kính $1$ có phương trình $y = \\sqrt{1 - x^2}$ trên đoạn $\\left[\\dfrac{1}{2}; 1\\right]$ và cung tròn tâm $B$ bán kính $1$ có phương trình $y = \\sqrt{1 - (x-1)^2}$ trên đoạn $[1; 2]$.\nThể tích khối tròn xoay được tính bằng tổng thể tích của hai khối tròn xoay sinh bởi hai cung tròn quay quanh trục $Ox$:\n\n$$V = \\pi \\int_{\\dfrac{1}{2}}^{1} (1 - x^2)\\mathrm{d}x + \\pi \\int_{1}^{2} [1 - (x-1)^2]\\mathrm{d}x$$\n\nTính từng phần tích phân:\n\n$$\\int_{\\dfrac{1}{2}}^{1} (1 - x^2)\\mathrm{d}x = \\left. \\left(x - \\dfrac{x^3}{3}\\right) \\right|_{\\dfrac{1}{2}}^{1} = \\left(1 - \\dfrac{1}{3}\\right) - \\left(\\dfrac{1}{2} - \\dfrac{1}{24}\\right) = \\dfrac{2}{3} - \\dfrac{11}{24} = \\dfrac{5}{24}$$\n\n$$\\int_{1}^{2} [1 - (x-1)^2]\\mathrm{d}x = \\left. \\left((x-1) - \\dfrac{(x-1)^3}{3}\\right) \\right|_{1}^{2} = 1 - \\dfrac{1}{3} = \\dfrac{2}{3}$$\n\nTổng thể tích khối tròn xoay:\n\n$$V = \\pi \\left(\\dfrac{5}{24} + \\dfrac{2}{3}\\right) = \\dfrac{21\\pi}{24} = \\dfrac{7\\pi}{8} \\approx 2{,}75\\text{ cm}^3 \\text{ (gần nhất với } 2{,}9\\text{ cm}^3\\text{)}$$\n\n**Đáp án:** A",
+    "text": "Một vật trang trí có dạng một khối tròn xoay được tạo thành khi quay miền $(H)$ (phần gạch sọc trong hình vẽ bên) quanh trục $AC$. Biết rằng $AC = 2\\text{cm}$, $B$ là trung điểm $AC$, miền $(H)$ được giới hạn bởi đoạn thẳng $BC$ và các cung tròn bán kính $1\\text{cm}$ có tâm $A$ và $B$. Thể tích của vật trang trí đó gần nhất với kết quả nào sau đây",
+    "correctAnswerId": "A"
+  },
+  {
+    "id": "BEMPK0369",
+    "type": "short_answer",
+    "question": "Xếp 4 bạn nam và 4 bạn nữ vào hai dãy ghế trên. Hai người được gọi là ngồi đối diện với nhau nếu ngồi ở hai dãy và có cùng số ghế. Có bao nhiêu cách xếp để mỗi bạn nam ngồi đối diện với một bạn nữ?",
+    "options": [],
+    "answer": "576",
+    "solution": "Ta đánh số các ghế ở mỗi dãy từ $1$ đến $4$. Khi đó, bài toán trở thành việc ghép mỗi bạn nam ở dãy trên với một bạn nữ ở dãy dưới ngồi đối diện có cùng số ghế từ $1$ đến $4$.\nCó $4$ vị trí ghế đối diện. Xếp $4$ bạn nam vào $4$ vị trí dãy trên có $4! = 24$ cách.\nỨng với mỗi cách xếp bạn nam, ta xếp $4$ bạn nữ vào $4$ vị trí dãy dưới ngồi đối diện tương ứng sao cho mỗi bạn nam đối diện một bạn nữ. Tuy nhiên, ta có thể hoán đổi vị trí toàn bộ các cặp nam - nữ ngồi đối diện qua các số ghế khác nhau.\nSố cách xếp $4$ bạn nữ vào các vị trí đối diện với $4$ bạn nam đã định sẵn là $4! = 24$ cách.\nTổng số cách xếp thỏa mãn yêu cầu bài toán là:\n\n$$4! \\times 4! = 24 \\times 24 = 576$$\n\n**Đáp án:** 576",
+    "figures": [],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0138.png",
+      "page_index": 87
+    },
+    "explanation": "Ta đánh số các ghế ở mỗi dãy từ $1$ đến $4$. Khi đó, bài toán trở thành việc ghép mỗi bạn nam ở dãy trên với một bạn nữ ở dãy dưới ngồi đối diện có cùng số ghế từ $1$ đến $4$.\nCó $4$ vị trí ghế đối diện. Xếp $4$ bạn nam vào $4$ vị trí dãy trên có $4! = 24$ cách.\nỨng với mỗi cách xếp bạn nam, ta xếp $4$ bạn nữ vào $4$ vị trí dãy dưới ngồi đối diện tương ứng sao cho mỗi bạn nam đối diện một bạn nữ. Tuy nhiên, ta có thể hoán đổi vị trí toàn bộ các cặp nam - nữ ngồi đối diện qua các số ghế khác nhau.\nSố cách xếp $4$ bạn nữ vào các vị trí đối diện với $4$ bạn nam đã định sẵn là $4! = 24$ cách.\nTổng số cách xếp thỏa mãn yêu cầu bài toán là:\n\n$$4! \\times 4! = 24 \\times 24 = 576$$\n\n**Đáp án:** 576",
+    "text": "Xếp 4 bạn nam và 4 bạn nữ vào hai dãy ghế trên. Hai người được gọi là ngồi đối diện với nhau nếu ngồi ở hai dãy và có cùng số ghế. Có bao nhiêu cách xếp để mỗi bạn nam ngồi đối diện với một bạn nữ?",
+    "correctAnswerId": "576"
+  },
+  {
+    "id": "BEMPK0489",
+    "type": "mcq",
+    "question": "Đường thẳng $x+y=2m$ là tiếp tuyến của đường cong $y=-x^3+2x+4$ khi và chỉ khi",
+    "options": [
+      {
+        "label": "A",
+        "text": "$$\\begin{cases} m=-3 \\\\ m=1 \\end{cases}$$",
+        "id": "A"
+      },
+      {
+        "label": "B",
+        "text": "$$\\begin{cases} m=1 \\\\ m=3 \\end{cases}$$",
+        "id": "B"
+      },
+      {
+        "label": "C",
+        "text": "$$\\begin{cases} m=-1 \\\\ m=3 \\end{cases}$$",
+        "id": "C"
+      },
+      {
+        "label": "D",
+        "text": "$$\\begin{cases} m=-3 \\\\ m=-1 \\end{cases}$$",
+        "id": "D"
+      }
+    ],
+    "answer": "B",
+    "solution": "Đường thẳng $\\Delta: y = -x + 2m$ là tiếp tuyến của đồ thị hàm số khi hệ phương trình sau có nghiệm $x_0$ (hoành độ tiếp điểm):\n\n$$\\begin{cases} -x_0^3 + 2x_0 + 4 = -x_0 + 2m \\\\ -3x_0^2 + 2 = -1 \\end{cases}$$\n\nTừ phương trình thứ hai, ta có:\n\n$$-3x_0^2 = -3 \\iff x_0^2 = 1 \\iff \\left[ \\begin{aligned} x_0 &= 1 \\\\ x_0 &= -1 \\end{aligned} \\right.$$\n\nThay $x_0 = 1$ và $x_0 = -1$ lần lượt vào phương trình thứ nhất để tìm $m$:\n- Với $x_0 = 1$: $-(1)^3 + 2(1) + 4 = -1 + 2m \\iff 5 = -1 + 2m \\iff m = 3$.\n- Với $x_0 = -1$: $-(-1)^3 + 2(-1) + 4 = -(-1) + 2m \\iff 3 = 1 + 2m \\iff m = 1$.\nDo đó, giá trị của $m$ thỏa mãn là $m \\in \\{1; 3\\}$.\n\n**Đáp án:** B",
+    "figures": [],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0168.png",
+      "page_index": 117
+    },
+    "explanation": "Đường thẳng $\\Delta: y = -x + 2m$ là tiếp tuyến của đồ thị hàm số khi hệ phương trình sau có nghiệm $x_0$ (hoành độ tiếp điểm):\n\n$$\\begin{cases} -x_0^3 + 2x_0 + 4 = -x_0 + 2m \\\\ -3x_0^2 + 2 = -1 \\end{cases}$$\n\nTừ phương trình thứ hai, ta có:\n\n$$-3x_0^2 = -3 \\iff x_0^2 = 1 \\iff \\left[ \\begin{aligned} x_0 &= 1 \\\\ x_0 &= -1 \\end{aligned} \\right.$$\n\nThay $x_0 = 1$ và $x_0 = -1$ lần lượt vào phương trình thứ nhất để tìm $m$:\n- Với $x_0 = 1$: $-(1)^3 + 2(1) + 4 = -1 + 2m \\iff 5 = -1 + 2m \\iff m = 3$.\n- Với $x_0 = -1$: $-(-1)^3 + 2(-1) + 4 = -(-1) + 2m \\iff 3 = 1 + 2m \\iff m = 1$.\nDo đó, giá trị của $m$ thỏa mãn là $m \\in \\{1; 3\\}$.\n\n**Đáp án:** B",
+    "text": "Đường thẳng $x+y=2m$ là tiếp tuyến của đường cong $y=-x^3+2x+4$ khi và chỉ khi",
+    "correctAnswerId": "B"
+  },
+  {
+    "id": "BEMPK0742",
+    "type": "mcq",
+    "question": "Gọi $M, m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = \\frac{x}{x^2+4}$ trên $[0; +\\infty)$. Giá trị của $M - m$ bằng",
+    "options": [
+      {
+        "label": "A",
+        "text": "$\\frac{1}{8}$",
+        "id": "A"
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{1}{2}$",
+        "id": "B"
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{1}{4}$",
+        "id": "C"
+      },
+      {
+        "label": "D",
+        "text": "$1$",
+        "id": "D"
+      }
+    ],
+    "answer": "C",
+    "solution": "Ta tính đạo hàm của hàm số:\n\n$$y' = \\dfrac{1(x^2 + 4) - x(2x)}{(x^2 + 4)^2} = \\dfrac{4 - x^2}{(x^2 + 4)^2}$$\n\nCho $y' = 0 \\implies 4 - x^2 = 0 \\iff x = 2$ (do $x \\ge 0$).\nTại các biên và điểm cực trị, ta tính giá trị của hàm số:\n\n$$f(0) = 0, \\quad f(2) = \\dfrac{2}{2^2 + 4} = \\dfrac{1}{4}, \\quad \\lim_{x \\to +\\infty} f(x) = 0$$\n\nTừ đây suy ra giá trị lớn nhất và nhỏ nhất của hàm số trên $[0; +\\infty)$ lần lượt là:\n\n$$M = \\dfrac{1}{4}, \\quad m = 0$$\n\nHiệu $M - m$:\n\n$$M - m = \\dfrac{1}{4} - 0 = \\dfrac{1}{4}$$\n\n**Đáp án:** C",
+    "figures": [],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0225.png",
+      "page_index": 174
+    },
+    "explanation": "Ta tính đạo hàm của hàm số:\n\n$$y' = \\dfrac{1(x^2 + 4) - x(2x)}{(x^2 + 4)^2} = \\dfrac{4 - x^2}{(x^2 + 4)^2}$$\n\nCho $y' = 0 \\implies 4 - x^2 = 0 \\iff x = 2$ (do $x \\ge 0$).\nTại các biên và điểm cực trị, ta tính giá trị của hàm số:\n\n$$f(0) = 0, \\quad f(2) = \\dfrac{2}{2^2 + 4} = \\dfrac{1}{4}, \\quad \\lim_{x \\to +\\infty} f(x) = 0$$\n\nTừ đây suy ra giá trị lớn nhất và nhỏ nhất của hàm số trên $[0; +\\infty)$ lần lượt là:\n\n$$M = \\dfrac{1}{4}, \\quad m = 0$$\n\nHiệu $M - m$:\n\n$$M - m = \\dfrac{1}{4} - 0 = \\dfrac{1}{4}$$\n\n**Đáp án:** C",
+    "text": "Gọi $M, m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = \\frac{x}{x^2+4}$ trên $[0; +\\infty)$. Giá trị của $M - m$ bằng",
+    "correctAnswerId": "C"
+  },
+  {
+    "id": "BEMPK0994",
+    "type": "mcq",
+    "question": "Lúc 6 giờ 30 phút, một máy bay dân dụng của hãng hàng không VietnamAirline cất cánh từ sân bay Tân Sơn Nhất chở khách đi Phú Quốc. Sau khi cất cánh được 10 phút, máy bay đang ở độ cao $6\\text{ km}$ so với mặt đất và chuyển động với vận tốc $\\overrightarrow{v}=(7;10;1) (\\text{km}/\\text{phút})$. Để đảm bảo an toàn bay thì phi công phải đưa máy bay lên độ cao cho phép bay vào lúc 6 giờ 45 phút, khi đó máy bay cách mặt đất là bao nhiêu km. (Giả sử mặt đất trùng với mặt phẳng $(Oxy)$ trong không gian $(Oxyz)$, mỗi đơn vị trên các trục là km).",
+    "options": [
+      {
+        "label": "A",
+        "text": "$21$.",
+        "id": "A"
+      },
+      {
+        "label": "B",
+        "text": "$9$.",
+        "id": "B"
+      },
+      {
+        "label": "C",
+        "text": "$11$.",
+        "id": "C"
+      },
+      {
+        "label": "D",
+        "text": "$12$.",
+        "id": "D"
+      }
+    ],
+    "answer": "C",
+    "solution": "Gọi $M(x_0; y_0; z_0)$ là vị trí của máy bay lúc 6 giờ 40 phút (sau khi cất cánh 10 phút). Theo đề bài, máy bay đang ở độ cao $6\\text{ km}$, suy ra $z_0 = 6$.\nThời gian từ lúc 6 giờ 40 phút đến 6 giờ 45 phút là $\\Delta t = 5$ phút.\nQuãng đường máy bay dịch chuyển trong không gian là vectơ độ dời:\n\n$$\\Delta\\overrightarrow{s} = \\overrightarrow{v} \\cdot \\Delta t = 5(7; 10; 1) = (35; 50; 5)$$\n\nTọa độ vị trí mới của máy bay lúc 6 giờ 45 phút là:\n\n$$z = z_0 + \\Delta z = 6 + 5 = 11$$\n\nVậy lúc 6 giờ 45 phút, máy bay cách mặt đất $11\\text{ km}$.\n\n**Đáp án:** C",
+    "figures": [],
+    "_provenance": {
+      "source_file": "Luyện thi ĐGNL chuyên đề Tu Duy Định Lượng Empire Team PDF.pdf",
+      "page_image": "page_0285.png",
+      "page_index": 234
+    },
+    "explanation": "Gọi $M(x_0; y_0; z_0)$ là vị trí của máy bay lúc 6 giờ 40 phút (sau khi cất cánh 10 phút). Theo đề bài, máy bay đang ở độ cao $6\\text{ km}$, suy ra $z_0 = 6$.\nThời gian từ lúc 6 giờ 40 phút đến 6 giờ 45 phút là $\\Delta t = 5$ phút.\nQuãng đường máy bay dịch chuyển trong không gian là vectơ độ dời:\n\n$$\\Delta\\overrightarrow{s} = \\overrightarrow{v} \\cdot \\Delta t = 5(7; 10; 1) = (35; 50; 5)$$\n\nTọa độ vị trí mới của máy bay lúc 6 giờ 45 phút là:\n\n$$z = z_0 + \\Delta z = 6 + 5 = 11$$\n\nVậy lúc 6 giờ 45 phút, máy bay cách mặt đất $11\\text{ km}$.\n\n**Đáp án:** C",
+    "text": "Lúc 6 giờ 30 phút, một máy bay dân dụng của hãng hàng không VietnamAirline cất cánh từ sân bay Tân Sơn Nhất chở khách đi Phú Quốc. Sau khi cất cánh được 10 phút, máy bay đang ở độ cao $6\\text{ km}$ so với mặt đất và chuyển động với vận tốc $\\overrightarrow{v}=(7;10;1) (\\text{km}/\\text{phút})$. Để đảm bảo an toàn bay thì phi công phải đưa máy bay lên độ cao cho phép bay vào lúc 6 giờ 45 phút, khi đó máy bay cách mặt đất là bao nhiêu km. (Giả sử mặt đất trùng với mặt phẳng $(Oxy)$ trong không gian $(Oxyz)$, mỗi đơn vị trên các trục là km).",
+    "correctAnswerId": "C"
+  }
+]

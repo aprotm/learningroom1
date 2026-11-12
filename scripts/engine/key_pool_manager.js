@@ -132,8 +132,19 @@ class KeyPoolManager {
 
           if (res.ok) {
             const data = await res.json();
-            const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (text) return text.trim();
+            const candidate = data.candidates?.[0];
+            const finishReason = candidate?.finishReason;
+            const parts = candidate?.content?.parts || [];
+            const text = parts
+              .filter(p => !p.thought && typeof p.text === 'string')
+              .map(p => p.text)
+              .join('')
+              .trim();
+            if (text && (!finishReason || finishReason === 'STOP')) {
+              return text;
+            }
+            lastError = new Error(`Model [${model}] returned incomplete response (finishReason=${finishReason}, len=${text.length})`);
+            continue;
           }
 
           if (res.status === 429) {
