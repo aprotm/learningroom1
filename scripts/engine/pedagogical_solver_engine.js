@@ -352,12 +352,16 @@ function validatePedagogicalSolution(explanation, question = {}) {
 }
 
 async function solveQuestionWithAI(question, keyPoolManager) {
+  if (!keyPoolManager) {
+    const { KeyPoolManager } = require('./key_pool_manager');
+    keyPoolManager = new KeyPoolManager();
+  }
   const userPrompt = buildFewShotUserPrompt(question);
 
   const rawSolution = await keyPoolManager.callGeminiWithRetry({
     prompt: userPrompt,
     systemInstruction: SYSTEM_PROMPT,
-    candidateModels: ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-2.5-pro']
+    candidateModels: ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash', 'gemini-2.5-flash']
   });
 
   const explanation = postProcessExplanation(rawSolution);

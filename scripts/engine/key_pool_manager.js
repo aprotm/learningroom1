@@ -83,7 +83,11 @@ class KeyPoolManager {
   }
 
   async callGeminiWithRetry(options, maxAttempts = 8) {
-    const { prompt, systemInstruction, candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'] } = options;
+    const { 
+      prompt, 
+      systemInstruction, 
+      candidateModels = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash', 'gemini-2.5-flash'] 
+    } = options;
     
     if (!this.hasKeys()) {
       throw new Error('Không tìm thấy GEMINI_API_KEY nào trong hệ thống hoặc file .env!');
