@@ -2,13 +2,19 @@ const fs = require("fs");
 const path = require("path");
 const { createClient } = require("@libsql/client");
 
-const TURSO_URL = process.env.TURSO_DATABASE_URL || "libsql://hsaroom-aprotm.aws-ap-northeast-1.turso.io";
-const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTExMjE5NjksImlkIjoiMDFhMTA3MjYtMzAwMS03MmY0LTgwOWEtOGJmODMwMmM0N2YyIiwia2lkIjoidzBDNUJiSlQ3Y25LNlpGMUdnX1MybFc4TjJJXzhocTN0Tl94N3NJdW1jSSIsInJpZCI6ImEwZjc4N2E1LTJmMTItNDMwMy05M2NkLWI4ZmU1YTQ4OTYyYiJ9.zZ6By1-d2z7SntHC8hyT-tXmpRnK4vJRnrK3FH0TPcU54afQfQ-xfG_13p1YP9bsHceS45QzZpIZlsqtiK-vCw";
+const TURSO_URL = process.env.TURSO_DATABASE_URL;
+const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN;
 
 const LOCAL_EMP_DIR = "E:\\testcapture\\QII_PDF_EXTRACTOR\\Output\\EMP";
 const FALLBACK_DB_PATH = path.join(__dirname, "..", "src", "data", "db", "studio_questions.json");
 
 async function syncCloudToLocal() {
+  if (!TURSO_URL || !TURSO_TOKEN) {
+    throw new Error(
+      "Thiếu biến môi trường bắt buộc: TURSO_DATABASE_URL và TURSO_AUTH_TOKEN. " +
+      "Vui lòng thiết lập cấu hình Turso trước khi chạy sync_cloud_to_local.js."
+    );
+  }
   console.log("==================================================================");
   console.log("  HSAROOM STUDIO: ĐỒNG BỘ TIẾN ĐỘ TỪ TURSO CLOUD VỀ MÁY LOCAL");
   console.log("==================================================================");

@@ -19,7 +19,17 @@ const {
   buildFewShotUserPrompt,
   SYSTEM_PROMPT 
 } = require('../scripts/engine/pedagogical_solver_engine');
-const { normalizeQuestionsSchema } = require('../scripts/hsa_pipeline_engine');
+const os = require('os');
+const { spawnSync } = require('child_process');
+const {
+  parseCliArgs,
+  computeTextHash,
+  validateAndApplyCachedSolution,
+  tryApplyCachedFigure,
+  processExamFile,
+  processBookSubject,
+  normalizeQuestionsSchema
+} = require('../scripts/hsa_pipeline_engine');
 const { syncSingleBookQuestion } = require('../scripts/engine/book_pipeline_manager');
 const { generateContactSheetHtml } = require('../scripts/engine/contact_sheet_generator');
 const { scanQuestion, scanExamFile } = require('../scripts/scanner_exam_linter');
@@ -298,6 +308,269 @@ test('HSA Pipeline Engine Integration & Pedagogical Test Suite', async (t) => {
     const saved = JSON.parse(fs.readFileSync(path.join(subDir, 'TMP001.json'), 'utf8'));
     assert.strictEqual(saved._pipeline_meta, undefined, 'Phase 2 skipGateCheck must not write premature Gate 6 failure');
     fs.rmSync(tmpBook, { recursive: true, force: true });
+  });
+
+  await t.test('10. Cache preservation across Pha 2 & Pha 3 and textHash collision guard', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hsa-cache-test-'));
+    const cacheFile = path.join(tmpDir, 'cache.json');
+    const examFile = path.join(tmpDir, 'exam.json');
+    const previewFile = path.join(tmpDir, 'preview.html');
+
+    const validSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="max-width: 100px; height: auto;"><line x1="0" y1="0" x2="50" y2="50" stroke="#000000"/></svg>';
+    const validSolution = '**1. Phương pháp & Mấu chốt tư duy:**\nGiải phương trình bậc nhất cơ bản.\n\n**2. Lời giải chi tiết:**\n$$x = 2$$\n\n**3. Thực chiến Casio & Cảnh báo bẫy thi:**\nThử trực tiếp đáp án.\n\n**4. Kết luận:**\n- Đáp án: Chọn A.';
+
+    fs.writeFileSync(examFile, JSON.stringify([{
+      id: 'SHARED_Q1',
+      text: 'Cho hình vẽ bên, tìm nghiệm phương trình $x - 2 = 0$.',
+      type: 'mcq',
+      options: [
+        { id: 'A', text: '$2$' },
+        { id: 'B', text: '$3$' },
+        { id: 'C', text: '$4$' },
+        { id: 'D', text: '$5$' }
+      ],
+      correctAnswerId: 'A'
+    }], null, 2), 'utf8');
+
+    const mockKeyPool = {
+      keys: ['MOCK_KEY_01234567890123456789'],
+      exhaustedKeys: new Set(),
+      hasKeys: () => true,
+      callGeminiWithRetry: async ({ prompt }) => {
+        if (prompt.includes('<svg>')) return validSvg;
+        return validSolution;
+      }
+    };
+
+    const ok = await processExamFile(examFile, {
+      mode: 'all',
+      dryRun: false,
+      preview: true,
+      previewOut: previewFile,
+      cacheFile
+    }, mockKeyPool);
+    assert.strictEqual(ok, true, 'Mocked Pha 2 + Pha 3 run must pass');
+
+    const savedCache = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+    assert.ok(savedCache.SHARED_Q1, 'Cache must contain SHARED_Q1');
+    assert.ok(Array.isArray(savedCache.SHARED_Q1.figures) && savedCache.SHARED_Q1.figures.length === 1, 'Pha 3 must preserve figures saved in Pha 2');
+    assert.ok(savedCache.SHARED_Q1.explanation, 'Cache must contain explanation');
+    assert.strictEqual(savedCache.SHARED_Q1.textHash, computeTextHash('Cho hình vẽ bên, tìm nghiệm phương trình $x - 2 = 0$.'));
+
+    // textHash collision guard: different text with same ID must miss both figure & solution caches
+    const otherQ = { id: 'SHARED_Q1', text: 'Nội dung hoàn toàn khác với câu trước.', type: 'short_answer' };
+    const figRes = tryApplyCachedFigure(otherQ, savedCache, 'SHARED_Q1');
+    assert.strictEqual(figRes.hit, false, 'Figure cache must reject mismatched textHash');
+    const solRes = validateAndApplyCachedSolution(otherQ, savedCache, 'SHARED_Q1');
+    assert.strictEqual(solRes.ok, false, 'Solution cache must reject mismatched textHash');
+    assert.ok(savedCache.SHARED_Q1.explanation, 'Mismatched textHash must not wipe original cached explanation');
+
+    // validateAndApplyCachedSolution invalidation clears only explanation/inferredKey/textHash and preserves figures
+    const brokenCache = {
+      Q_INV: {
+        figures: [{ key: 'FIG_1', type: 'svg', svg_code: validSvg }],
+        figuresHash: computeTextHash('Đề bài câu Q_INV'),
+        textHash: computeTextHash('Đề bài câu Q_INV'),
+        explanation: 'Lỗi lẻ dấu $x = 1',
+        inferredKey: 'A'
+      }
+    };
+    const invRes = validateAndApplyCachedSolution({ id: 'Q_INV', text: 'Đề bài câu Q_INV', type: 'mcq' }, brokenCache, 'Q_INV');
+    assert.strictEqual(invRes.ok, false);
+    assert.strictEqual(brokenCache.Q_INV.explanation, undefined);
+    assert.strictEqual(brokenCache.Q_INV.inferredKey, undefined);
+    assert.strictEqual(brokenCache.Q_INV.textHash, undefined);
+    assert.ok(Array.isArray(brokenCache.Q_INV.figures) && brokenCache.Q_INV.figures.length === 1, 'Figures must be preserved on solution invalidation');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  await t.test('11. Strict --dry-run zero-mutation & unsolved 0-key failure', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hsa-dryrun-test-'));
+    const cacheFile = path.join(tmpDir, 'cache.json');
+    const examFile = path.join(tmpDir, 'exam_dry.json');
+    const previewFile = path.join(tmpDir, 'preview_dry.html');
+
+    const initialExam = JSON.stringify([{
+      id: 'DRY_Q1',
+      text: 'Tìm giá trị $x$ thỏa mãn $x + 5 = 10$.',
+      type: 'short_answer',
+      correctAnswerId: '5'
+    }], null, 2);
+    fs.writeFileSync(examFile, initialExam, 'utf8');
+
+    const validSolution = '**1. Phương pháp & Mấu chốt tư duy:**\nChuyển vế giải phương trình.\n\n**2. Lời giải chi tiết:**\n$$x = 10 - 5 = 5$$\n\n**3. Thực chiến Casio & Cảnh báo bẫy thi:**\nThử lại $5 + 5 = 10$.\n\n**4. Kết luận:**\n- Đáp án: 5';
+    const mockKeyPool = {
+      keys: ['MOCK_KEY_01234567890123456789'],
+      exhaustedKeys: new Set(),
+      hasKeys: () => true,
+      callGeminiWithRetry: async () => validSolution
+    };
+
+    const dryOk = await processExamFile(examFile, {
+      mode: 'solve',
+      dryRun: true,
+      preview: true,
+      previewOut: previewFile,
+      cacheFile
+    }, mockKeyPool);
+    assert.strictEqual(dryOk, true, 'Dry-run must evaluate in-memory solved questions');
+    assert.strictEqual(fs.readFileSync(examFile, 'utf8'), initialExam, 'Dry-run must not mutate source file');
+    assert.strictEqual(fs.existsSync(`${examFile}.bak`), false, 'Dry-run must not create .bak');
+    assert.strictEqual(fs.existsSync(cacheFile), false, 'Dry-run must not write cache file');
+    assert.ok(fs.existsSync(previewFile) && fs.readFileSync(previewFile, 'utf8').includes('Chuyển vế giải phương trình'), 'Dry-run preview must reflect live in-memory solution');
+
+    // Book dry-run zero-mutation + 0-key unsolved returns false
+    const bookDir = path.join(tmpDir, 'BOOK_DRY');
+    const needsDir = path.join(bookDir, 'Questions', 'Needs_Solution', 'Toan');
+    const readyDir = path.join(bookDir, 'Questions', 'Ready', 'Toan');
+    fs.mkdirSync(needsDir, { recursive: true });
+    const qBookPath = path.join(needsDir, 'BD_01.json');
+    const qBookOrig = JSON.stringify({ id: 'BD_01', text: 'Câu hỏi sách cần giải.', type: 'short_answer', correctAnswerId: '7' });
+    fs.writeFileSync(qBookPath, qBookOrig, 'utf8');
+
+    const dryBookOk = await processBookSubject(bookDir, 'Toan', {
+      mode: 'solve',
+      dryRun: true,
+      preview: false,
+      cacheFile
+    }, mockKeyPool);
+    assert.strictEqual(dryBookOk, true);
+    assert.strictEqual(fs.readFileSync(qBookPath, 'utf8'), qBookOrig, 'Book dry-run must not mutate Needs_Solution');
+    assert.strictEqual(fs.existsSync(readyDir), false, 'Book dry-run must not create Ready outputs');
+    assert.strictEqual(fs.existsSync(cacheFile), false, 'Book dry-run must not write cache file');
+
+    // 0 API keys + unsolved question in --mode solve must return false
+    const emptyKeyPool = { keys: [], exhaustedKeys: new Set(), hasKeys: () => false };
+    const noKeyExamOk = await processExamFile(examFile, {
+      mode: 'solve',
+      dryRun: true,
+      preview: false,
+      cacheFile
+    }, emptyKeyPool);
+    assert.strictEqual(noKeyExamOk, false, 'processExamFile --mode solve with 0 keys & unsolved questions must return false');
+
+    const noKeyBookOk = await processBookSubject(bookDir, 'Toan', {
+      mode: 'solve',
+      dryRun: true,
+      preview: false,
+      cacheFile
+    }, emptyKeyPool);
+    assert.strictEqual(noKeyBookOk, false, 'processBookSubject --mode solve with 0 keys & unsolved questions must return false');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  await t.test('12. sections exam parsing & preservation in scanExamFile and processExamFile', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hsa-sections-test-'));
+    const sectionedFile = path.join(tmpDir, 'sectioned_exam.json');
+    const cacheFile = path.join(tmpDir, 'cache.json');
+
+    const examData = {
+      id: 'sec-exam-01',
+      title: 'Đề thi cấu trúc sections',
+      sections: [
+        {
+          id: 'sec-1',
+          title: 'Phần 1',
+          questions: [
+            {
+              id: 'SEC_Q1',
+              text: 'Tính $1 + 1$ với vectơ $\\vec{AB}$.',
+              type: 'mcq',
+              options: [
+                { id: 'A', text: '1' },
+                { id: 'B', text: '2' },
+                { id: 'C', text: '3' },
+                { id: 'D', text: '4' }
+              ],
+              correctAnswerId: 'B',
+              explanation: '**1. Phương pháp & Mấu chốt tư duy:**\nCộng trực tiếp.\n\n**2. Lời giải chi tiết:**\n$$1 + 1 = 2$$\n\n**3. Thực chiến Casio & Cảnh báo bẫy thi:**\nNhẩm.\n\n**4. Kết luận:**\n- Đáp án: Chọn B.'
+            }
+          ]
+        }
+      ]
+    };
+    fs.writeFileSync(sectionedFile, JSON.stringify(examData, null, 2), 'utf8');
+
+    assert.strictEqual(scanExamFile(sectionedFile), true, 'scanExamFile must parse sections[].questions cleanly');
+
+    const ok = await processExamFile(sectionedFile, {
+      mode: 'all',
+      dryRun: false,
+      preview: false,
+      cacheFile
+    }, { keys: [], exhaustedKeys: new Set(), hasKeys: () => false });
+    assert.strictEqual(ok, true, 'processExamFile must succeed on sectioned exam');
+
+    const updated = JSON.parse(fs.readFileSync(sectionedFile, 'utf8'));
+    assert.ok(Array.isArray(updated.sections), 'Writing back must preserve sections structure');
+    assert.strictEqual(updated.questions, undefined, 'Must not flatten sections into top-level questions');
+    assert.ok(updated.sections[0].questions[0].text.includes('\\overrightarrow{AB}'), 'Phase 0 normalization edits must persist inside sections');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  await t.test('13. CLI argument validation (parseCliArgs & subprocess exit codes)', () => {
+    const okArgs = parseCliArgs(['--file', 'a.json', '--mode', 'scan', '--preview', '--limit', '5']);
+    assert.strictEqual(okArgs.errors.length, 0);
+    assert.strictEqual(okArgs.file, 'a.json');
+    assert.strictEqual(okArgs.mode, 'scan');
+    assert.strictEqual(okArgs.explicitPreview, true);
+    assert.strictEqual(okArgs.limit, 5);
+
+    assert.ok(parseCliArgs(['--file']).errors.length > 0, 'Missing --file value must error');
+    assert.ok(parseCliArgs(['--book']).errors.length > 0, 'Missing --book value must error');
+    assert.ok(parseCliArgs(['--subject']).errors.length > 0, 'Missing --subject value must error');
+    assert.ok(parseCliArgs(['--mode', 'invalid']).errors.length > 0, 'Invalid --mode must error');
+    assert.ok(parseCliArgs(['--limit', 'abc']).errors.length > 0, 'NaN --limit must error');
+    assert.ok(parseCliArgs(['--limit', '-5']).errors.length > 0, 'Negative --limit must error');
+    assert.ok(parseCliArgs(['--unknown-flag']).errors.length > 0, 'Unknown flag must error');
+
+    const engineScript = path.resolve(__dirname, '../scripts/hsa_pipeline_engine.js');
+    const helpRun = spawnSync(process.execPath, [engineScript, '--help'], { encoding: 'utf8' });
+    assert.strictEqual(helpRun.status, 0, '--help must exit 0');
+    assert.ok(helpRun.stdout.includes('--books-status'));
+
+    const statusRun = spawnSync(process.execPath, [engineScript, '--books-status'], { encoding: 'utf8' });
+    assert.strictEqual(statusRun.status, 0, '--books-status must exit 0');
+
+    const badLimitRun = spawnSync(process.execPath, [engineScript, '--limit', 'abc'], { encoding: 'utf8' });
+    assert.strictEqual(badLimitRun.status, 1, 'Invalid --limit must exit 1');
+
+    const badModeRun = spawnSync(process.execPath, [engineScript, '--mode', 'bogus'], { encoding: 'utf8' });
+    assert.strictEqual(badModeRun.status, 1, 'Invalid --mode must exit 1');
+
+    const missingFileValRun = spawnSync(process.execPath, [engineScript, '--file'], { encoding: 'utf8' });
+    assert.strictEqual(missingFileValRun.status, 1, 'Missing --file value must exit 1');
+  });
+
+  await t.test('14. --mode scan with explicit --preview generates preview without mutating source', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hsa-scan-prev-'));
+    const examFile = path.join(tmpDir, 'scan_exam.json');
+    const previewFile = path.join(tmpDir, 'scan_preview.html');
+    const payload = JSON.stringify([{
+      id: 'SP_Q1',
+      text: 'Tính $2 + 2$.',
+      type: 'short_answer',
+      correctAnswerId: '4'
+    }], null, 2);
+    fs.writeFileSync(examFile, payload, 'utf8');
+
+    const ok = await processExamFile(examFile, {
+      mode: 'scan',
+      dryRun: false,
+      preview: true,
+      explicitPreview: true,
+      previewOut: previewFile
+    }, { keys: [], exhaustedKeys: new Set(), hasKeys: () => false });
+    assert.strictEqual(ok, true);
+    assert.strictEqual(fs.readFileSync(examFile, 'utf8'), payload, '--mode scan must not modify exam file');
+    assert.ok(fs.existsSync(previewFile), '--mode scan with explicitPreview must write preview HTML');
+    const html = fs.readFileSync(previewFile, 'utf8');
+    assert.ok(html.includes('SP_Q1'));
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
 });

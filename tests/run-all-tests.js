@@ -20,7 +20,7 @@ for (const file of files) {
     const stdout = execSync(`node "${filePath}"`, {
       cwd: path.join(__dirname, ".."),
       stdio: "pipe",
-      timeout: 90000
+      timeout: 180000
     });
     console.log("✓ PASS");
     passed++;

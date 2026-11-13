@@ -7,8 +7,65 @@ const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
 const { scanQuestion } = require('../scanner_exam_linter');
+const { evaluateQuestion } = require('./hsa_qa_tester_engine');
 
 const DEFAULT_EXTRACTOR_DIR = 'E:/testcapture/QII_PDF_EXTRACTOR/Output';
+
+/**
+ * Helper: Quét các môn học bên trong 1 thư mục sách (Needs_Solution + Ready)
+ */
+function scanBookSubjects(bookPath) {
+  const questionsDir = path.join(bookPath, 'Questions');
+  const needsSolDir = path.join(questionsDir, 'Needs_Solution');
+  if (!fs.existsSync(needsSolDir)) return [];
+
+  const subEntries = fs.readdirSync(needsSolDir, { withFileTypes: true });
+  const subjects = [];
+
+  for (const sub of subEntries) {
+    if (!sub.isDirectory() || sub.name === 'Images') continue;
+    const subPath = path.join(needsSolDir, sub.name);
+    const jsonFiles = fs.readdirSync(subPath).filter(f => f.endsWith('.json') && !f.endsWith('.bak'));
+    let unsolvedCount = 0;
+    let gateBlockedCount = 0;
+
+    for (const fn of jsonFiles) {
+      try {
+        const q = JSON.parse(fs.readFileSync(path.join(subPath, fn), 'utf8'));
+        const solText = String(q.solution || q.explanation || '').trim();
+        const isSolved = solText.length >= 50;
+        const isGateFailed = Boolean(q._pipeline_meta && q._pipeline_meta.gatePassed === false);
+        if (!isSolved) {
+          unsolvedCount++;
+        }
+        if (isGateFailed) {
+          gateBlockedCount++;
+        }
+      } catch {
+        unsolvedCount++;
+      }
+    }
+
+    const readySubPath = path.join(questionsDir, 'Ready', sub.name);
+    let readyCount = 0;
+    if (fs.existsSync(readySubPath)) {
+      readyCount = fs.readdirSync(readySubPath)
+        .filter(f => f.endsWith('.json') && !f.endsWith('.bak') && !f.endsWith('_READY_ALL.json'))
+        .length;
+    }
+
+    subjects.push({
+      name: sub.name,
+      path: subPath,
+      totalCount: jsonFiles.length,
+      unsolvedCount,
+      gateBlockedCount,
+      readyCount
+    });
+  }
+
+  return subjects;
+}
 
 /**
  * 1. Tự động phát hiện các sách và môn học có sẵn trong QII_PDF_EXTRACTOR
@@ -40,38 +97,7 @@ function discoverBooks(extractorDir = DEFAULT_EXTRACTOR_DIR) {
 
     const bookId = ent.name;
     const bookPath = path.join(extractorDir, bookId);
-    const questionsDir = path.join(bookPath, 'Questions');
-    const needsSolDir = path.join(questionsDir, 'Needs_Solution');
-
-    if (!fs.existsSync(needsSolDir)) continue;
-
-    // Tìm các môn học bên trong Needs_Solution
-    const subEntries = fs.readdirSync(needsSolDir, { withFileTypes: true });
-    const subjects = [];
-
-    for (const sub of subEntries) {
-      if (!sub.isDirectory() || sub.name === 'Images') continue;
-      const subPath = path.join(needsSolDir, sub.name);
-      const jsonFiles = fs.readdirSync(subPath).filter(f => f.endsWith('.json') && !f.endsWith('.bak'));
-      let unsolvedCount = 0;
-
-      // Đếm sơ bộ số câu chưa có lời giải
-      for (const fn of jsonFiles) {
-        try {
-          const raw = fs.readFileSync(path.join(subPath, fn), 'utf8');
-          if (!raw.includes('"solution": "') || raw.includes('"solution": ""')) {
-            unsolvedCount++;
-          }
-        } catch {}
-      }
-
-      subjects.push({
-        name: sub.name,
-        path: subPath,
-        totalCount: jsonFiles.length,
-        unsolvedCount
-      });
-    }
+    const subjects = scanBookSubjects(bookPath);
 
     if (subjects.length > 0) {
       const meta = regMap[bookId] || {};
@@ -96,7 +122,7 @@ function formatBookSummary(books) {
   books.forEach((b, idx) => {
     lines.push(`[${idx + 1}] ${b.id.padEnd(6)} : ${b.title}`);
     b.subjects.forEach(s => {
-      lines.push(`    - Môn ${s.name}: ${s.totalCount} câu (Chưa giải: ${s.unsolvedCount} câu)`);
+      lines.push(`    - Môn ${s.name}: ${s.totalCount} câu (Chưa giải: ${s.unsolvedCount} | Ready: ${s.readyCount ?? 0} | Chặn Gate: ${s.gateBlockedCount ?? 0})`);
     });
   });
   return lines.join('\n');
@@ -114,14 +140,15 @@ function collectBookQuestions(bookPath, subjectName, options = {}) {
 
   const files = fs.readdirSync(subjectDir).filter(f => f.endsWith('.json') && !f.endsWith('.bak'));
   const collected = [];
-  let totalFound = files.length;
+  const totalFound = files.length;
   let unsolvedFound = 0;
 
   for (const fn of files) {
     const fPath = path.join(subjectDir, fn);
     try {
       const q = JSON.parse(fs.readFileSync(fPath, 'utf8'));
-      const isSolved = Boolean(q.solution && q.solution.trim().length > 30);
+      const solText = String(q.solution || q.explanation || '').trim();
+      const isSolved = solText.length >= 50;
       const isGateFailed = Boolean(q._pipeline_meta && q._pipeline_meta.gatePassed === false);
       if (!isSolved || isGateFailed) {
         unsolvedFound++;
@@ -194,7 +221,7 @@ function _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir, options 
       return { ok: true, gatePassed: false, errors: [] };
     }
 
-    // Kiểm định 8 Gate trước khi cho phép vào Ready
+    // Kiểm định đủ 8 Gate (Linter + QA Tester Gate 8 / <text> paint-order) trước khi cho phép vào Ready
     const lintCandidate = {
       ...updated,
       figures: Array.isArray(updated.figures)
@@ -202,14 +229,23 @@ function _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir, options 
         : []
     };
     const scanRes = scanQuestion(lintCandidate, 0);
-    const hasSolution = Boolean(updated.solution && updated.solution.trim().length > 30);
-    const gatePassed = scanRes.errors.length === 0 && hasSolution;
+    const qaRes = evaluateQuestion(lintCandidate, 0);
+    const qaFails = (qaRes.assertions || [])
+      .filter(a => !a.passed)
+      .map(a => `[${a.gate}] ${a.details}`);
+    const mergedErrors = [
+      ...scanRes.errors,
+      ...qaFails.filter(f => !scanRes.errors.some(e => e.includes(f.slice(0, 20))))
+    ];
+    const solText = String(updated.solution || updated.explanation || '').trim();
+    const hasSolution = solText.length >= 50;
+    const gatePassed = mergedErrors.length === 0 && hasSolution;
 
     updated._pipeline_meta = {
       processedByTool: true,
       pipelineVersion: '2.0',
       gatePassed,
-      gateErrors: scanRes.errors,
+      gateErrors: mergedErrors,
       processedAt: new Date().toISOString()
     };
 
@@ -224,12 +260,12 @@ function _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir, options 
       if (fs.existsSync(readyFilePath)) {
         fs.unlinkSync(readyFilePath);
       }
-      if (scanRes.errors.length > 0) {
-        console.warn(`[!] Câu [${q.id}] đã thử vá nhưng vẫn vi phạm Gate (${scanRes.errors[0]}), giữ tại Needs_Solution.`);
+      if (mergedErrors.length > 0) {
+        console.warn(`[!] Câu [${q.id}] đã thử vá nhưng vẫn vi phạm Gate (${mergedErrors[0]}), giữ tại Needs_Solution.`);
       }
     }
 
-    return { ok: true, gatePassed, errors: scanRes.errors };
+    return { ok: true, gatePassed, errors: mergedErrors };
   } catch (err) {
     console.warn(`[!] Không thể đồng bộ câu [${q.id}]: ${err.message}`);
     return { ok: false, gatePassed: false, errors: [err.message] };
@@ -252,12 +288,14 @@ function syncBookOutputs(bookPath, subjectName, processedQuestions, options = {}
   let gateBlockedCount = 0;
 
   for (const q of processedQuestions) {
-    const res = _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir);
+    const res = _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir, options);
     if (res.ok) inPlaceCount++;
-    if (res.gatePassed) {
-      readyCopiedCount++;
-    } else if (res.ok) {
-      gateBlockedCount++;
+    if (!options.skipGateCheck) {
+      if (res.gatePassed) {
+        readyCopiedCount++;
+      } else if (res.ok) {
+        gateBlockedCount++;
+      }
     }
   }
 
@@ -290,8 +328,37 @@ function syncBookOutputs(bookPath, subjectName, processedQuestions, options = {}
 /**
  * 4. Giao diện CLI tương tác dòng lệnh (Interactive Flow)
  */
-function askQuestion(rl, query) {
-  return new Promise(resolve => rl.question(query, resolve));
+function createPromptReader(rl) {
+  const queue = [];
+  const waiters = [];
+  let closed = false;
+
+  rl.on('line', (line) => {
+    if (waiters.length > 0) {
+      waiters.shift()(line);
+    } else {
+      queue.push(line);
+    }
+  });
+  rl.on('close', () => {
+    closed = true;
+    while (waiters.length > 0) {
+      waiters.shift()(null);
+    }
+  });
+
+  return (query) => {
+    if (rl.output && typeof rl.output.write === 'function') {
+      rl.output.write(query);
+    }
+    if (queue.length > 0) {
+      return Promise.resolve(queue.shift());
+    }
+    if (closed) {
+      return Promise.resolve(null);
+    }
+    return new Promise((resolve) => waiters.push(resolve));
+  };
 }
 
 async function runInteractiveBookCli(options = {}) {
@@ -304,95 +371,146 @@ async function runInteractiveBookCli(options = {}) {
   }
 
   const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
+    input: options.input || process.stdin,
+    output: options.output || process.stdout
   });
+  const ask = createPromptReader(rl);
 
-  console.log(`\n=======================================================`);
-  console.log(`--- [BƯỚC 1: CHỌN SÁCH CẦN XỬ LÝ] ---`);
-  books.forEach((b, idx) => {
-    console.log(`  [${idx + 1}] ${b.id.padEnd(6)} : ${b.title}`);
-  });
-  console.log(`  [${books.length + 1}] Nhập đường dẫn thư mục sách tùy chọn...`);
+  try {
+    console.log(`\n=======================================================`);
+    console.log(`--- [BƯỚC 1: CHỌN SÁCH CẦN XỬ LÝ] ---`);
+    books.forEach((b, idx) => {
+      console.log(`  [${idx + 1}] ${b.id.padEnd(6)} : ${b.title}`);
+    });
+    console.log(`  [${books.length + 1}] Nhập đường dẫn thư mục sách tùy chọn...`);
+    console.log(`  [0] Hủy bỏ / Thoát`);
 
-  const bookChoiceRaw = (await askQuestion(rl, `Chọn sách [1-${books.length + 1}] (Mặc định 1): `)).trim();
-  const bookChoice = parseInt(bookChoiceRaw || '1', 10);
+    let selectedBook = null;
+    while (!selectedBook) {
+      const rawAns = await ask(`Chọn sách [1-${books.length + 1}, 0 để thoát] (Mặc định 1): `);
+      if (rawAns === null) return null;
+      const trimmed = rawAns.trim();
+      if (trimmed === '0' || trimmed.toLowerCase() === 'q') return null;
 
-  let selectedBook = null;
-  if (bookChoice >= 1 && bookChoice <= books.length) {
-    selectedBook = books[bookChoice - 1];
-  } else if (bookChoice === books.length + 1) {
-    const customPath = (await askQuestion(rl, 'Nhập đường dẫn thư mục sách: ')).trim();
-    if (fs.existsSync(customPath)) {
-      selectedBook = {
-        id: path.basename(customPath),
-        title: customPath,
-        path: customPath,
-        subjects: []
-      };
-      // Quét nhanh thư mục Needs_Solution nếu có
-      const ns = path.join(customPath, 'Questions', 'Needs_Solution');
-      if (fs.existsSync(ns)) {
-        selectedBook.subjects = fs.readdirSync(ns, { withFileTypes: true })
-          .filter(e => e.isDirectory() && e.name !== 'Images')
-          .map(e => ({ name: e.name, totalCount: fs.readdirSync(path.join(ns, e.name)).filter(f => f.endsWith('.json')).length }));
+      const candidate = trimmed === '' ? '1' : trimmed;
+      if (!/^\d+$/.test(candidate)) {
+        console.log(`[!] Lựa chọn không hợp lệ ("${trimmed}"). Vui lòng nhập số từ 1 đến ${books.length + 1}.`);
+        continue;
       }
-    } else {
-      console.log(`[!] Đường dẫn không tồn tại.`);
-      rl.close();
+      const bookChoice = Number(candidate);
+      if (bookChoice >= 1 && bookChoice <= books.length) {
+        selectedBook = books[bookChoice - 1];
+      } else if (bookChoice === books.length + 1) {
+        const rawPath = await ask('Nhập đường dẫn thư mục sách: ');
+        if (rawPath === null) return null;
+        const customPath = rawPath.trim().replace(/^["']+|["']+$/g, '').trim();
+        if (customPath && fs.existsSync(customPath)) {
+          selectedBook = {
+            id: path.basename(customPath),
+            title: customPath,
+            path: customPath,
+            subjects: scanBookSubjects(customPath)
+          };
+        } else {
+          console.log(`[!] Đường dẫn không tồn tại: ${customPath || '(trống)'}`);
+          return null;
+        }
+      } else {
+        console.log(`[!] Lựa chọn nằm ngoài phạm vi [1-${books.length + 1}]. Vui lòng nhập lại.`);
+      }
+    }
+
+    console.log(`\n--- [BƯỚC 2: CHỌN MÔN HỌC TRONG SÁCH: ${selectedBook.id}] ---`);
+    if (!selectedBook.subjects || selectedBook.subjects.length === 0) {
+      console.log(`[!] Sách này không có thư mục môn học nào trong Questions/Needs_Solution.`);
       return null;
     }
-  } else {
-    selectedBook = books[0];
-  }
 
-  console.log(`\n--- [BƯỚC 2: CHỌN MÔN HỌC TRONG SÁCH: ${selectedBook.id}] ---`);
-  if (!selectedBook.subjects || selectedBook.subjects.length === 0) {
-    console.log(`[!] Sách này không có thư mục môn học nào trong Questions/Needs_Solution.`);
+    selectedBook.subjects.forEach((s, idx) => {
+      console.log(`  [${idx + 1}] ${s.name} (Tổng: ${s.totalCount} câu | Chưa giải: ${s.unsolvedCount ?? '?'} câu | Ready: ${s.readyCount ?? 0})`);
+    });
+
+    let selectedSubject = null;
+    while (!selectedSubject) {
+      const rawSub = await ask(`Chọn môn [1-${selectedBook.subjects.length}] (Mặc định 1): `);
+      if (rawSub === null) return null;
+      const trimmed = rawSub.trim();
+      const candidate = trimmed === '' ? '1' : trimmed;
+      if (!/^\d+$/.test(candidate)) {
+        console.log(`[!] Lựa chọn môn không hợp lệ ("${trimmed}"). Vui lòng nhập số từ 1 đến ${selectedBook.subjects.length}.`);
+        continue;
+      }
+      const subChoice = Number(candidate);
+      if (subChoice >= 1 && subChoice <= selectedBook.subjects.length) {
+        selectedSubject = selectedBook.subjects[subChoice - 1];
+      } else {
+        console.log(`[!] Lựa chọn môn nằm ngoài phạm vi [1-${selectedBook.subjects.length}].`);
+      }
+    }
+
+    console.log(`\n--- [BƯỚC 3: CHỌN CHẾ ĐỘ XỬ LÝ] ---`);
+    console.log(`  [A] Xử lý toàn bộ câu chưa có giải trong Needs_Solution`);
+    console.log(`  [B] Xử lý theo số lượng giới hạn (Batch slice: ví dụ 10, 20, 50 câu)`);
+    console.log(`  [C] Chỉ quét kiểm định định dạng (Scan Only - Không tốn API Key)`);
+
+    let modeChoice = null;
+    while (!modeChoice) {
+      const rawMode = await ask(`Chọn chế độ [A/B/C] (Mặc định B): `);
+      if (rawMode === null) return null;
+      const trimmed = rawMode.trim().toUpperCase();
+      const candidate = trimmed === '' ? 'B' : trimmed;
+      if (['A', 'B', 'C'].includes(candidate)) {
+        modeChoice = candidate;
+      } else {
+        console.log(`[!] Chế độ không hợp lệ ("${trimmed}"). Vui lòng chọn A, B hoặc C.`);
+      }
+    }
+
+    let limit = 0;
+    let pipelineMode = 'all';
+
+    if (modeChoice === 'B') {
+      pipelineMode = 'all';
+      while (true) {
+        const rawLim = await ask(`Nhập số lượng câu cần xử lý (Mặc định 10): `);
+        if (rawLim === null) return null;
+        const trimmed = rawLim.trim();
+        const candidate = trimmed === '' ? '10' : trimmed;
+        if (!/^\d+$/.test(candidate) || Number(candidate) < 1) {
+          console.log(`[!] Số lượng không hợp lệ ("${trimmed}"). Vui lòng nhập số nguyên dương.`);
+          continue;
+        }
+        limit = Number(candidate);
+        break;
+      }
+    } else if (modeChoice === 'A') {
+      limit = 0; // toàn bộ
+      pipelineMode = 'all';
+    } else if (modeChoice === 'C') {
+      pipelineMode = 'scan';
+      while (true) {
+        const rawLim = await ask(`Nhập số lượng câu cần quét (0 là quét toàn bộ, mặc định 0): `);
+        if (rawLim === null) return null;
+        const trimmed = rawLim.trim();
+        const candidate = trimmed === '' ? '0' : trimmed;
+        if (!/^\d+$/.test(candidate)) {
+          console.log(`[!] Số lượng không hợp lệ ("${trimmed}"). Vui lòng nhập số nguyên >= 0.`);
+          continue;
+        }
+        limit = Number(candidate);
+        break;
+      }
+    }
+
+    return {
+      book: selectedBook,
+      subject: selectedSubject.name,
+      limit,
+      mode: pipelineMode
+    };
+  } finally {
     rl.close();
-    return null;
   }
-
-  selectedBook.subjects.forEach((s, idx) => {
-    console.log(`  [${idx + 1}] ${s.name} (Tổng: ${s.totalCount} câu | Chưa giải: ${s.unsolvedCount || '?'} câu)`);
-  });
-
-  const subChoiceRaw = (await askQuestion(rl, `Chọn môn [1-${selectedBook.subjects.length}] (Mặc định 1): `)).trim();
-  const subChoice = parseInt(subChoiceRaw || '1', 10);
-  const selectedSubject = selectedBook.subjects[subChoice - 1] || selectedBook.subjects[0];
-
-  console.log(`\n--- [BƯỚC 3: CHỌN CHẾ ĐỘ XỬ LÝ] ---`);
-  console.log(`  [A] Xử lý toàn bộ câu chưa có giải trong Needs_Solution`);
-  console.log(`  [B] Xử lý theo số lượng giới hạn (Batch slice: ví dụ 10, 20, 50 câu)`);
-  console.log(`  [C] Chỉ quét kiểm định định dạng (Scan Only - Không tốn API Key)`);
-
-  const modeChoiceRaw = (await askQuestion(rl, `Chọn chế độ [A/B/C] (Mặc định B): `)).trim().toUpperCase();
-  const modeChoice = ['A', 'B', 'C'].includes(modeChoiceRaw) ? modeChoiceRaw : 'B';
-
-  let limit = 0;
-  let pipelineMode = 'all';
-
-  if (modeChoice === 'B') {
-    const limitRaw = (await askQuestion(rl, `Nhập số lượng câu cần xử lý (ví dụ: 10): `)).trim();
-    limit = parseInt(limitRaw || '10', 10);
-    pipelineMode = 'all';
-  } else if (modeChoice === 'A') {
-    limit = 0; // toàn bộ
-    pipelineMode = 'all';
-  } else if (modeChoice === 'C') {
-    pipelineMode = 'scan';
-    const limitRaw = (await askQuestion(rl, `Nhập số lượng câu cần quét (0 là quét toàn bộ): `)).trim();
-    limit = parseInt(limitRaw || '0', 10);
-  }
-
-  rl.close();
-
-  return {
-    book: selectedBook,
-    subject: selectedSubject.name,
-    limit,
-    mode: pipelineMode
-  };
 }
 
 /**

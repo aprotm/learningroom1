@@ -1774,6 +1774,97 @@ function runComprehensiveQA(options = {}) {
   };
 }
 
+const SUMMARY_GATE_META = [
+  { num: 1, code: 'ERR_GATE1_UNBALANCED_DOLLAR', label: 'Gate 1 (Delimiter Integrity)' },
+  { num: 2, code: 'ERR_GATE2_KATEX_PARSE_FAILURE', label: 'Gate 2 (KaTeX Compiler)' },
+  { num: 3, code: 'ERR_GATE3_TEX_ESCAPE_DEFECT', label: 'Gate 3 (TeX Escape Artifacts)' },
+  { num: 4, code: 'ERR_GATE4_UNWRAPPED_MULTILINE_MATH', label: 'Gate 4 (Multiline Alignment)' },
+  { num: 5, code: 'ERR_GATE5_PASSAGE_STRUCTURE_INVALID', label: 'Gate 5 (Cluster Passage)' },
+  { num: 6, code: 'ERR_GATE6_NON_STANDARD_MCQ_OR_KEY', label: 'Gate 6 (Option IDs & Key)' },
+  { num: 7, code: 'ERR_GATE7_SVG_CONSTRAINT_VIOLATION', label: 'Gate 7 (SVG Monochrome & Layout)' },
+  { num: 8, code: 'ERR_GATE8_PEDAGOGY_OR_SLOP_DEFECT', label: 'Gate 8 (Pedagogy 4-Block & Slop)' }
+];
+
+/**
+ * Formats a concise human-readable ASCII summary for CLI --summary mode.
+ */
+function formatSummaryReport(report, targetLabel, savedJsonPath) {
+  const summary = report.summary || {};
+  const totalQuestions = typeof summary.total_questions === 'number' ? summary.total_questions : 0;
+  let questionsPassed = 0;
+  if (typeof summary.questions_passed === 'number') {
+    questionsPassed = summary.questions_passed;
+  } else if (Array.isArray(report.targets)) {
+    questionsPassed = report.targets.reduce((acc, t) => acc + ((t.summary && t.summary.questions_passed) || 0), 0);
+  }
+  const questionsFailed = Math.max(0, totalQuestions - questionsPassed);
+  const passPct = totalQuestions > 0 ? ((questionsPassed / totalQuestions) * 100).toFixed(1) : '0.0';
+  const defectBreakdown = summary.defect_breakdown || {};
+
+  const failingQuestions = [];
+  if (Array.isArray(report.questions)) {
+    for (const q of report.questions) {
+      if (q.status === 'FAIL') {
+        failingQuestions.push(q);
+        if (failingQuestions.length >= 10) break;
+      }
+    }
+  } else if (Array.isArray(report.targets)) {
+    for (const t of report.targets) {
+      if (!Array.isArray(t.questions)) continue;
+      for (const q of t.questions) {
+        if (q.status === 'FAIL') {
+          failingQuestions.push(q);
+          if (failingQuestions.length >= 10) break;
+        }
+      }
+      if (failingQuestions.length >= 10) break;
+    }
+  }
+
+  const lines = [
+    '============================================================',
+    'HSA QA TESTER ENGINE - SUMMARY REPORT',
+    '============================================================',
+    `Target:      ${targetLabel || report.target_id || 'N/A'}`,
+    `Status:      ${report.status || 'UNKNOWN'}`,
+    `Questions:   ${totalQuestions} total | ${questionsPassed} pass (${passPct}%) | ${questionsFailed} fail`,
+    `Gates:       ${report.gates_passed || 0} / ${report.total_gates_checked || 0} passed (${report.gates_failed || 0} failed)`
+  ];
+
+  if (summary.error) {
+    lines.push(`Error:       ${summary.error}`);
+  }
+
+  lines.push('');
+  lines.push('Gate 1-8 Fail Counts:');
+  for (const gm of SUMMARY_GATE_META) {
+    const count = defectBreakdown[gm.code] || 0;
+    const padded = gm.label.padEnd(34, ' ');
+    lines.push(`  ${padded}: ${count}`);
+  }
+
+  lines.push('');
+  lines.push('Top Failing IDs (max 10):');
+  if (failingQuestions.length === 0) {
+    lines.push('  (none)');
+  } else {
+    failingQuestions.forEach((fq, i) => {
+      const codes = (fq.assertions || [])
+        .filter(a => !a.passed && a.defect_code)
+        .map(a => a.defect_code);
+      const codeStr = codes.length > 0 ? codes.join(', ') : 'UNKNOWN_DEFECT';
+      lines.push(`  ${i + 1}. ${fq.target_id} -> ${codeStr}`);
+    });
+  }
+
+  lines.push('');
+  lines.push(`Saved JSON:  ${savedJsonPath}`);
+  lines.push('============================================================');
+
+  return lines.join('\n') + '\n';
+}
+
 module.exports = {
   BANNED_SLOP_WORDS,
   ALLOWED_HEX_COLORS,
@@ -1788,18 +1879,26 @@ module.exports = {
   generateReproductionTestCode,
   evaluateQuestion,
   evaluateDataset,
-  runComprehensiveQA
+  runComprehensiveQA,
+  formatSummaryReport
 };
 
 if (require.main === module) {
-  const arg = process.argv[2];
-  if (arg === '--help' || arg === '-h') {
+  const args = process.argv.slice(2);
+  const hasHelp = args.includes('--help') || args.includes('-h');
+  const hasSummary = args.includes('--summary');
+  const hasAll = args.includes('--all');
+  const positional = args.filter(a => !a.startsWith('-'));
+  const targetArg = positional[0];
+
+  if (hasHelp) {
     const helpInfo = {
       name: 'HSA-QA-TESTER-ENGINE-V1',
       description: 'Automated QA Verification & Quality Gate Evaluation Engine for HSA Exams',
       usage: 'node scripts/engine/hsa_qa_tester_engine.js [options | <targetPath>]',
       options: {
         '--all': 'Run comprehensive QA across SOLVED_TARGET_QUESTIONS.json and all exam files in src/data/exams',
+        '--summary': 'Write full JSON report to logs/qa_report_latest.json and print concise ASCII summary to stdout',
         '<filePath>': 'Evaluate a specific JSON file (dataset or exam)',
         '<dirPath>': 'Evaluate all JSON exam files in the specified directory',
         '--help, -h': 'Display this help information in pure JSON format'
@@ -1807,15 +1906,27 @@ if (require.main === module) {
     };
     process.stdout.write(JSON.stringify(helpInfo, null, 2) + '\n');
     process.exit(0);
-  } else if (!arg || arg === '--all') {
-    const report = runComprehensiveQA({ baseDir: path.resolve(__dirname, '../..') });
-    process.stdout.write(JSON.stringify(report, null, 2) + '\n');
-    process.exit(report.status === 'PASS' ? 0 : 1);
-  } else {
-    const targetPath = path.resolve(process.cwd(), arg);
-    const report = evaluateDataset(targetPath);
-    process.stdout.write(JSON.stringify(report, null, 2) + '\n');
-    process.exit(report.status === 'PASS' ? 0 : 1);
   }
+
+  let report;
+  let targetLabel;
+  if (hasAll || !targetArg) {
+    report = runComprehensiveQA({ baseDir: path.resolve(__dirname, '../..') });
+    targetLabel = 'ALL_TARGETS (SOLVED_TARGET_QUESTIONS.json + src/data/exams)';
+  } else {
+    const targetPath = path.resolve(process.cwd(), targetArg);
+    report = evaluateDataset(targetPath);
+    targetLabel = targetPath;
+  }
+
+  if (hasSummary) {
+    const summaryReportPath = path.resolve(__dirname, '../../logs/qa_report_latest.json');
+    fs.mkdirSync(path.dirname(summaryReportPath), { recursive: true });
+    fs.writeFileSync(summaryReportPath, JSON.stringify(report, null, 2), 'utf8');
+    process.stdout.write(formatSummaryReport(report, targetLabel, summaryReportPath));
+  } else {
+    process.stdout.write(JSON.stringify(report, null, 2) + '\n');
+  }
+  process.exit(report.status === 'PASS' ? 0 : 1);
 }
 

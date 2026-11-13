@@ -163,26 +163,10 @@ function scanQuestion(q, idx) {
   return { id: q.id || `Câu_${idx + 1}`, errors, warnings };
 }
 
-function scanExamFile(filePath) {
-  if (!fs.existsSync(filePath)) {
-    console.error(`Không tìm thấy file: ${filePath}`);
-    process.exit(1);
-  }
-
+function scanExamQuestions(questions, label = '') {
   console.log(`=======================================================`);
-  console.log(`BẮT ĐẦU QUÉT KIỂM ĐỊNH ĐỀ THI: ${filePath}`);
+  console.log(`BẮT ĐẦU QUÉT KIỂM ĐỊNH ĐỀ THI: ${label}`);
   console.log(`=======================================================`);
-
-  const raw = fs.readFileSync(filePath, 'utf8');
-  let data;
-  try {
-    data = JSON.parse(raw);
-  } catch (err) {
-    console.error(`Lỗi phân tích JSON: ${err.message}`);
-    process.exit(1);
-  }
-
-  const questions = Array.isArray(data) ? data : (data.questions || []);
   console.log(`Tổng số câu hỏi phát hiện: ${questions.length} câu`);
 
   let totalErrors = 0;
@@ -211,10 +195,34 @@ function scanExamFile(filePath) {
   return totalErrors === 0;
 }
 
+function scanExamFile(filePath) {
+  if (!fs.existsSync(filePath)) {
+    console.error(`Không tìm thấy file: ${filePath}`);
+    process.exit(1);
+  }
+
+  const raw = fs.readFileSync(filePath, 'utf8');
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (err) {
+    console.error(`Lỗi phân tích JSON: ${err.message}`);
+    process.exit(1);
+  }
+
+  const questions = Array.isArray(data)
+    ? data
+    : (Array.isArray(data.sections)
+        ? data.sections.flatMap(s => s.questions || [])
+        : (data.questions || [data]));
+
+  return scanExamQuestions(questions, filePath);
+}
+
 if (require.main === module) {
   const targetFile = process.argv[2] || path.join(__dirname, '../docs/SOLVED_TARGET_QUESTIONS.json');
   const isPass = scanExamFile(targetFile);
   process.exit(isPass ? 0 : 1);
 }
 
-module.exports = { scanQuestion, scanExamFile };
+module.exports = { scanQuestion, scanExamFile, scanExamQuestions };
