@@ -1,5 +1,7 @@
 'use strict';
 
+const { scanQuestion } = require('../scanner_exam_linter');
+
 /**
  * pedagogical_solver_engine.js — Bộ máy giải đề tự động chuẩn Sếp Huỳnh
  * Tuân thủ nghiêm ngặt:
@@ -249,13 +251,16 @@ function postProcessExplanation(rawText) {
 
   // 10. Tiêu chuẩn 4: Chuẩn hóa dòng đáp án cuối cùng thành dòng đơn trị sạch sẽ cho Grader: **Đáp án:** <val>
   // Chuyển "- Đáp án: Chọn A." hoặc "**4. Kết luận:**\n- Đáp án: Chọn A" -> "**Đáp án:** A"
-  text = text.replace(/(?:\*\*4\.\s*Kết luận:\*\*\s*\n+)?(?:^|\n)[-*]\s*Đáp án:\s*(?:Chọn\s*)?([A-D])\b[^\n]*/gi, '\n\n**Đáp án:** $1');
-  text = text.replace(/(?:\*\*4\.\s*Kết luận:\*\*\s*\n+)?(?:^|\n)\*\*Đáp án:\*\*\s*(?:Chọn\s*)?([A-D])\b[^\n]*/gi, '\n\n**Đáp án:** $1');
+  // Chỉ rút gọn thành 1 chữ cái [A-D] khi dòng kết luận thực sự là phương án trắc nghiệm (không cắt cụt dạng "a) 12/125; b) 64/125" hoặc "b và c")
+  text = text.replace(/(?:\*\*4\.\s*Kết luận:\*\*\s*\n+)?(?:^|\n)[-*]\s*Đáp án:\s*(?:Chọn\s*)?([A-D])(?:\s*\(đúng\))?\s*\.?\s*$/gim, (_, ch) => `\n\n**Đáp án:** ${ch.toUpperCase()}`);
+  text = text.replace(/(?:\*\*4\.\s*Kết luận:\*\*\s*\n+)?(?:^|\n)\*\*Đáp án:\*\*\s*(?:Chọn\s*)?([A-D])(?:\s*\(đúng\))?\s*\.?\s*$/gim, (_, ch) => `\n\n**Đáp án:** ${ch.toUpperCase()}`);
   
   // Chuyển đáp án điền số legacy -> "**Đáp án:** <số>"
   text = text.replace(/(?:\*\*4\.\s*Kết luận:\*\*\s*\n+)?(?:^|\n)[-*]\s*Đáp án:\s*Điền phân số(?: tối giản)?\s*\$?\\dfrac\{(\d+)\}\{(\d+)\}\$?[^\n]*/gi, '\n\n**Đáp án:** $1/$2');
   text = text.replace(/(?:\*\*4\.\s*Kết luận:\*\*\s*\n+)?(?:^|\n)[-*]\s*Đáp án:\s*Điền số\s*([−-]?\d+(?:[,\.]\d+)?)[^\n]*/gi, '\n\n**Đáp án:** $1');
   text = text.replace(/(?:\*\*4\.\s*Kết luận:\*\*\s*\n+)?(?:^|\n)[-*]\s*Đáp án:\s*([−-]?\d+(?:[,\.]\d+)?(?:\/\d+)?)\s*(?:\([^)]*\))?[^\n]*/gi, '\n\n**Đáp án:** $1');
+  text = text.replace(/(?:\*\*4\.\s*Kết luận:\*\*\s*\n+)?(?:^|\n)[-*]\s*Đáp số:\s*(?:Chọn\s*)?([A-D])(?:\s*\(đúng\))?\s*\.?\s*$/gim, (_, ch) => `\n\n**Đáp án:** ${ch.toUpperCase()}`);
+  text = text.replace(/(?:\*\*4\.\s*Kết luận:\*\*\s*\n+)?(?:^|\n)[-*]\s*Đáp số:\s*([−-]?\d+(?:[,\.]\d+)?(?:\/\d+)?)[^\n]*/gi, '\n\n**Đáp án:** $1');
 
   // Khử đáp án nước đôi
   text = text.replace(/(\*\*Đáp án:\*\*\s*[A-D])\s*\([^)]*hoặc[^)]*\)/gi, '$1');
@@ -300,14 +305,26 @@ function extractAnswerKey(explanationText, questionType = 'mcq') {
                 (questionType || '').toLowerCase() === 'multiple-choice';
 
   if (isMcq) {
-    const match = clean.match(/(?:đáp\s*[áa]n|chọn)\s*[:：]?\s*(?:chọn\s*)?([A-D])\b/i);
+    const match = clean.match(/(?:đáp\s*[áa]n|đáp\s*số|chọn)\s*[:：]?\s*(?:chọn\s*)?([A-D])\b/i);
     if (match) return match[1].toUpperCase();
-    const fallback = clean.match(/\b([A-D])\b/);
+    const fallback = clean.match(/\b([A-D])\b/i);
     return fallback ? fallback[1].toUpperCase() : null;
   } else {
+    const afterColon = clean.replace(/^.*?(?:đáp\s*[áa]n|đáp\s*số)\s*[:：]?\s*/i, '').trim();
+    // Nếu có nhiều ý a) ... b) ... thì giữ nguyên chuỗi kết quả đầy đủ để tránh cụt đáp án
+    if (/\ba\)\s*[\d−-]/i.test(afterColon) && /\bb\)\s*/i.test(afterColon)) {
+      return afterColon;
+    }
     // Điền số: Lấy số nguyên, số thập phân hoặc phân số tối giản (chuẩn hóa dấu chấm thành phẩy theo chuẩn HSA)
-    const numMatch = clean.match(/([−-]?\d+(?:[,\.]\d+)?(?:\/\d+)?)/);
-    return numMatch ? numMatch[1].replace('−', '-').replace('.', ',') : null;
+    const numMatch = afterColon.match(/([−-]?\d+(?:[,\.]\d+)?(?:\/\d+)?)/);
+    if (numMatch) {
+      return numMatch[1].replace('−', '-').replace('.', ',');
+    }
+    // Dự phòng cho câu đúng/sai hoặc chọn nhiều mệnh đề (Đúng, Sai, b và c...)
+    if (afterColon && !/^(?:n\/a|\?|\.\.\.|[a-d])$/i.test(afterColon)) {
+      return afterColon.replace(/\.$/, '').trim();
+    }
+    return null;
   }
 }
 
@@ -366,9 +383,9 @@ function validatePedagogicalSolution(explanationText, question = { type: 'mcq' }
       violations.push(`Dòng kết luận không chỉ ra chữ cái đáp án trắc nghiệm rõ ràng (tìm thấy: "${lastLine}")`);
     }
   } else if (question.type === 'short_answer' || question.type === 'fill-in') {
-    const numMatch = lastLine.match(/([−-]?\d+(?:[,\.]\d+)?(?:\/\d+)?)/);
-    if (!numMatch) {
-      violations.push(`Dòng kết luận không chứa giá trị số hoặc phân số đơn trị (tìm thấy: "${lastLine}")`);
+    const validKey = extractAnswerKey(lastLine, 'short_answer');
+    if (!validKey) {
+      violations.push(`Dòng kết luận không chứa đáp án hợp lệ cho câu điền đáp án/tự luận (tìm thấy: "${lastLine}"). Lưu ý KHÔNG ghi chữ cái A/B/C/D.`);
     }
   }
 
@@ -394,35 +411,125 @@ function validatePedagogicalSolution(explanationText, question = { type: 'mcq' }
   };
 }
 
+/**
+ * Tự động vá các lỗi cú pháp cơ học (Gate 1 lẻ dấu $, Gate 4 thiếu aligned) ngay tại chỗ không tốn token AI.
+ */
+function autoRepairExplanation(explanationText) {
+  if (!explanationText || typeof explanationText !== 'string') return explanationText || '';
+  let text = explanationText;
+
+  // 1. Vá Gate 4: Khối $$...$$ có \\ nhưng thiếu \begin{...}
+  text = text.replace(/\$\$([\s\S]*?)\$\$/g, (m, inner) => {
+    if (inner.includes('\\\\') && !inner.includes('\\begin{')) {
+      return `$$\n\\begin{aligned}\n${inner.trim()}\n\\end{aligned}\n$$`;
+    }
+    return m;
+  });
+
+  // 2. Vá Gate 1: Tách khối $$...$$ để kiểm tra và cân bằng dấu $ lẻ trên từng dòng văn bản
+  const displayBlocks = [];
+  let work = text.replace(/\$\$[\s\S]*?\$\$/g, (m) => {
+    const tok = `__DISPLAY_REPAIR_${displayBlocks.length}__`;
+    displayBlocks.push(m);
+    return tok;
+  });
+
+  const fixedLines = work.split('\n').map(line => {
+    const countDollars = (s) => (s.match(/\$/g) || []).length;
+    if (countDollars(line) % 2 === 0) return line;
+
+    let repaired = line;
+    // Trường hợp phổ biến của AI: "(\text{...}$)" hoặc "(\dfrac{...}$)" bị quên $ mở sau dấu "("
+    repaired = repaired.replace(/\(\s*(\\(?:text|dfrac|frac|sqrt|overrightarrow|widehat|lim|sum|int)[^$]*?)\$\)/g, (_, inner) => `($${inner}$)`);
+    if (countDollars(repaired) % 2 === 0) return repaired;
+
+    // Trường hợp quên $ mở trước biểu thức LaTeX đứng sau dấu ":" hoặc "=" hoặc khoảng trắng và kết thúc bằng $
+    repaired = repaired.replace(/(^|[:\s(])(\\(?:text|dfrac|frac|sqrt|overrightarrow|widehat|Delta|alpha|beta|gamma)[^$\n]{2,})\$(?=[.,;)\s]|$)/g, (_, prefix, inner) => `${prefix}$${inner}$`);
+    if (countDollars(repaired) % 2 === 0) return repaired;
+
+    // Trường hợp quên $ đóng ở cuối biểu thức LaTeX mở bằng $
+    repaired = repaired.replace(/\$([^$\n]*\\[a-zA-Z]+[^$\n]*?)([.,;)]?\s*)$/g, (_, inner, suffix) => `$${inner}$${suffix}`);
+    if (countDollars(repaired) % 2 === 0) return repaired;
+
+    // Nếu vẫn lẻ 1 dấu $ (thường là 1 dấu $ thừa đứng cuối/đầu hoặc trước ký tự đơn), gỡ dấu $ dư cuối cùng để tránh sập toàn bài
+    const lastIdx = repaired.lastIndexOf('$');
+    if (lastIdx !== -1) {
+      repaired = repaired.slice(0, lastIdx) + repaired.slice(lastIdx + 1);
+    }
+    return repaired;
+  });
+
+  work = fixedLines.join('\n');
+  text = work.replace(/__DISPLAY_REPAIR_(\d+)__/g, (_m, idx) => displayBlocks[Number(idx)]);
+  return text;
+}
+
 async function solveQuestionWithAI(question, keyPoolManager) {
   if (!keyPoolManager) {
     const { KeyPoolManager } = require('./key_pool_manager');
     keyPoolManager = new KeyPoolManager();
   }
-  const userPrompt = buildFewShotUserPrompt(question);
+  const basePrompt = buildFewShotUserPrompt(question);
 
   let lastExplanation = '';
   let lastKey = null;
+  let lastErrors = [];
 
   for (let solveTry = 1; solveTry <= 3; solveTry++) {
+    let currentPrompt = basePrompt;
+    if (solveTry > 1 && lastErrors.length > 0) {
+      currentPrompt += `\n\n[YÊU CẦU VÁ LỖI BẮT BUỘC - LẦN THỬ ${solveTry}]:\nBản giải trước bị lỗi kiểm định sau, hãy viết lại lời giải hoàn chỉnh đã khắc phục triệt để:\n- ${lastErrors.join('\n- ')}\nLưu ý: Đảm bảo mọi công thức toán đều đóng mở cặp $...$ hoặc $$...$$ cân đối và kết thúc bằng đúng 1 dòng "**Đáp án:** <giá trị duy nhất>".`;
+    }
+
     const rawSolution = await keyPoolManager.callGeminiWithRetry({
-      prompt: userPrompt,
+      prompt: currentPrompt,
       systemInstruction: SYSTEM_PROMPT,
       candidateModels: ['gemini-flash-lite-latest', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash']
     });
 
-    const explanation = postProcessExplanation(rawSolution);
+    let explanation = postProcessExplanation(rawSolution);
+    explanation = autoRepairExplanation(explanation);
     const inferredKey = extractAnswerKey(explanation, question.type);
+    if (inferredKey && !/\*\*Đáp án:\*\*/i.test(explanation)) {
+      explanation = `${explanation.trim()}\n\n**Đáp án:** ${inferredKey}`;
+    }
+
     const val = validatePedagogicalSolution(explanation, question);
+    const gateCheck = scanQuestion({
+      ...question,
+      text: question.text || question.question || '',
+      explanation,
+      solution: explanation,
+      correctAnswerId: inferredKey || question.correctAnswerId || ''
+    }, 0);
 
     lastExplanation = explanation;
     lastKey = inferredKey;
+    lastErrors = [...new Set([...val.violations, ...gateCheck.errors])];
+    if (inferredKey === null) {
+      const hint = (question.type === 'short_answer' || question.type === 'fill-in')
+        ? 'Đây là câu điền đáp án/tự luận (KHÔNG có phương án A/B/C/D): dòng cuối "**Đáp án:** <kết quả>" phải ghi rõ số, phân số, tên đối tượng (ví dụ MN, EG) hoặc Đúng/Sai.'
+        : 'Thiếu dòng kết luận "**Đáp án:** <giá trị đơn trị>" hợp lệ.';
+      lastErrors.push(hint);
+    }
 
-    if (inferredKey !== null && val.valid && val.warnings.length === 0) {
+    if (inferredKey !== null && val.valid && gateCheck.errors.length === 0 && val.warnings.length === 0) {
       return {
         explanation,
         inferredKey
       };
+    }
+
+    // Nếu chỉ có warnings (rườm rà) nhưng sạch hoàn toàn mọi Gate lỗi ở lần cuối, vẫn chấp nhận nếu không lỗi Gate
+    if (solveTry === 3 && inferredKey !== null && val.valid && gateCheck.errors.length === 0) {
+      return {
+        explanation,
+        inferredKey
+      };
+    }
+
+    if (lastErrors.length > 0) {
+      console.log(`     [Auto-Patch] Thử vá lại câu [${question.id || '?'}] lần ${solveTry}/3 (${lastErrors[0]})`);
     }
     keyPoolManager.rotateKey();
   }
@@ -438,6 +545,7 @@ module.exports = {
   FEW_SHOT_EXEMPLARS,
   buildFewShotUserPrompt,
   postProcessExplanation,
+  autoRepairExplanation,
   extractAnswerKey,
   validatePedagogicalSolution,
   solveQuestionWithAI

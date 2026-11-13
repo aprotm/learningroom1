@@ -14,10 +14,13 @@ const {
 } = require('../scripts/engine/svg_render_engine');
 const { 
   postProcessExplanation, 
+  autoRepairExplanation,
   extractAnswerKey, 
   buildFewShotUserPrompt,
   SYSTEM_PROMPT 
 } = require('../scripts/engine/pedagogical_solver_engine');
+const { normalizeQuestionsSchema } = require('../scripts/hsa_pipeline_engine');
+const { syncSingleBookQuestion } = require('../scripts/engine/book_pipeline_manager');
 const { generateContactSheetHtml } = require('../scripts/engine/contact_sheet_generator');
 const { scanQuestion, scanExamFile } = require('../scripts/scanner_exam_linter');
 
@@ -235,6 +238,66 @@ test('HSA Pipeline Engine Integration & Pedagogical Test Suite', async (t) => {
     };
     const res7 = scanQuestion(badSvg, 0);
     assert.ok(res7.errors.some(e => e.includes('Gate 7')), 'Must fail Gate 7 for height="auto" and non-monochrome stroke');
+  });
+
+  await t.test('9. autoRepairExplanation, multi-part answer preservation, and normalizeQuestionsSchema', () => {
+    // 9a. Gate 1 odd $ auto-repair on unbalanced line (like BEMPK0352)
+    const brokenExp = 'Xét xác suất biến cố $(\\text{chọn đúng bi}$ hoặc $\\text{sai}$).\nVà dòng thiếu mở: (\\text{mặt cầu})$ là xong.';
+    const repaired = autoRepairExplanation(brokenExp);
+    const gateRes1 = scanQuestion({
+      id: 'repair1',
+      text: 'Câu hỏi kiểm tra',
+      type: 'short_answer',
+      correctAnswerId: '1',
+      explanation: repaired
+    }, 0);
+    assert.strictEqual(gateRes1.errors.filter(e => e.includes('Gate 1')).length, 0, 'autoRepairExplanation must eliminate odd $ Gate 1 error');
+
+    // 9b. Multi-part conclusion preservation (like BEMPK0342 & BEMPK0391)
+    const multiPartRaw = '**1. Phương pháp:**\n- Đếm xác suất.\n**2. Lời giải:**\n- Tính ra kết quả.\n**4. Kết luận:**\n- **Đáp án:** a) 12/125; b) 64/125';
+    const processedMulti = postProcessExplanation(multiPartRaw);
+    assert.ok(processedMulti.includes('a) 12/125; b) 64/125'), 'Must NOT truncate multi-part short_answer to lowercase "a"');
+    assert.strictEqual(extractAnswerKey(processedMulti, 'short_answer'), 'a) 12/125; b) 64/125');
+
+    const textMultiRaw = '**4. Kết luận:**\n- **Đáp án:** b và c';
+    assert.ok(postProcessExplanation(textMultiRaw).includes('b và c'), 'Must preserve "b và c"');
+    assert.strictEqual(extractAnswerKey(textMultiRaw, 'short_answer'), 'b và c');
+
+    // 9c. normalizeQuestionsSchema preserves \\nearrow and converts empty-options mcq to short_answer
+    const qs = [
+      {
+        id: 'norm1',
+        text: 'Hàm số mũi tên $\\nearrow$ và biến đã vỡ $\nearrow$',
+        type: 'mcq',
+        options: [],
+        explanation: '**Đáp án:** a) 12/125; b) 64/125',
+        correctAnswerId: 'a'
+      }
+    ];
+    normalizeQuestionsSchema(qs);
+    assert.strictEqual(qs[0].type, 'short_answer', 'MCQ with 0 options must normalize to short_answer');
+    assert.ok(!qs[0].text.includes('\nearrow'), 'Must not leave corrupted newline + earrow');
+    assert.ok(qs[0].text.includes('\\nearrow'), 'Must preserve/restore \\nearrow LaTeX command');
+    assert.strictEqual(qs[0].correctAnswerId, 'a) 12/125; b) 64/125', 'Must heal truncated 1-letter answer key');
+
+    // 9d. skipGateCheck preserves Needs_Solution without marking _pipeline_meta.gatePassed = false in Phase 2
+    const tmpBook = fs.mkdtempSync(path.join(require('os').tmpdir(), 'hsa-skip-gate-'));
+    const subDir = path.join(tmpBook, 'Questions', 'Needs_Solution', 'Toan');
+    fs.mkdirSync(subDir, { recursive: true });
+    const qObj = {
+      id: 'TMP001',
+      text: 'Cho hình vẽ bên.',
+      type: 'short_answer',
+      figures: [{ key: 'FIG_1', type: 'svg', svg_code: '<svg viewBox="0 0 100 100"><line x1="0" y1="0" x2="10" y2="10" stroke="#000"/></svg>' }],
+      solution: ''
+    };
+    fs.writeFileSync(path.join(subDir, 'TMP001.json'), JSON.stringify(qObj, null, 2), 'utf8');
+    const syncRes = syncSingleBookQuestion(tmpBook, 'Toan', qObj, { skipGateCheck: true });
+    assert.strictEqual(syncRes, true);
+    assert.strictEqual(fs.existsSync(path.join(tmpBook, 'Questions', 'Ready', 'Toan', 'TMP001.json')), false);
+    const saved = JSON.parse(fs.readFileSync(path.join(subDir, 'TMP001.json'), 'utf8'));
+    assert.strictEqual(saved._pipeline_meta, undefined, 'Phase 2 skipGateCheck must not write premature Gate 6 failure');
+    fs.rmSync(tmpBook, { recursive: true, force: true });
   });
 
 });

@@ -33,7 +33,7 @@ if (process.stderr && process.stderr.write) {
 const { scanQuestion, scanExamFile } = require('./scanner_exam_linter');
 const { KeyPoolManager } = require('./engine/key_pool_manager');
 const { generateVariationTableSvg, wrapSvg, SVG_PRESETS, makeHaloText, postProcessSvgCode } = require('./engine/svg_render_engine');
-const { solveQuestionWithAI, postProcessExplanation, extractAnswerKey, validatePedagogicalSolution } = require('./engine/pedagogical_solver_engine');
+const { solveQuestionWithAI, postProcessExplanation, autoRepairExplanation, extractAnswerKey, validatePedagogicalSolution } = require('./engine/pedagogical_solver_engine');
 const { exportContactSheetFile } = require('./engine/contact_sheet_generator');
 const {
   DEFAULT_EXTRACTOR_DIR,
@@ -117,7 +117,8 @@ function normalizeQuestionsSchema(questions) {
     }
     if (q.text) {
       q.text = String(q.text)
-        .replace(/\\n/g, '\n')
+        .replace(/\n(?=earrow\b|eq\b|u\b|abla\b|ewline\b|mid\b)/g, '\\n')
+        .replace(/\\n(?![a-zA-Z])/g, '\n')
         .replace(/\\(?:vec|overline)\{([A-Za-z][A-Za-z0-9']*)\}/g, '\\overrightarrow{$1}')
         .replace(/\\hat\{([A-Za-z]{2,})\}/g, '\\widehat{$1}');
       q.question = q.text;
@@ -126,7 +127,10 @@ function normalizeQuestionsSchema(questions) {
     const rawType = String(q.type || '').toLowerCase();
     if (rawType.includes('trắc nghiệm') || rawType === 'multiple-choice') {
       q.type = 'mcq';
-    } else if (rawType.includes('điền') || rawType === 'fill-in' || (!q.options || q.options.length === 0)) {
+    } else if (rawType.includes('điền') || rawType === 'fill-in') {
+      q.type = 'short_answer';
+    }
+    if (!q.options || q.options.length === 0) {
       q.type = 'short_answer';
     }
     // 3. Đồng bộ options (label -> id, tự bọc $...$ nếu phương án chứa ký hiệu LaTeX trần)
@@ -156,9 +160,9 @@ function normalizeQuestionsSchema(questions) {
       q.explanation = q.solution;
     }
     if (q.explanation) {
-      q.explanation = postProcessExplanation(q.explanation);
+      q.explanation = autoRepairExplanation(postProcessExplanation(q.explanation));
       const inferred = extractAnswerKey(q.explanation, q.type);
-      if (inferred && !q.correctAnswerId) {
+      if (inferred && (!q.correctAnswerId || (q.type === 'short_answer' && /^[a-d]$/i.test(String(q.correctAnswerId).trim()) && inferred.length > 1))) {
         q.correctAnswerId = inferred;
       }
       if (q.correctAnswerId && !/\*\*Đáp án:\*\*/i.test(q.explanation)) {
@@ -180,6 +184,78 @@ function normalizeQuestionsSchema(questions) {
         }));
     }
   });
+}
+
+// Helper dùng chung: Sinh SVG kèm tự kiểm tra & vá lỗi Gate 7 (tối đa 2 lần gọi AI)
+async function generateSvgWithGateRepair(q, keyPool) {
+  if (/bảng biến thiên/i.test(q.text)) {
+    return {
+      key: 'FIG_1',
+      type: 'svg',
+      caption: 'Bảng biến thiên',
+      svg_code: generateVariationTableSvg()
+    };
+  }
+  if (!keyPool.hasKeys()) return null;
+
+  let lastGate7Errors = [];
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const repairHint = lastGate7Errors.length > 0
+      ? `\n\n[YÊU CẦU VÁ LỖI SVG BẮT BUỘC - LẦN ${attempt}]\nSVG trước vi phạm Gate 7:\n- ${lastGate7Errors.join('\n- ')}\nHãy sửa triệt để: dùng viewBox="0 0 W H" hợp lệ, không đặt height="auto", chỉ dùng mực đen #000000 và nền trắng #ffffff, không để path bị đứt/cắt cụt.`
+      : '';
+    const svgPrompt = `Tạo mã SVG đơn sắc chuẩn HSA cho bài toán sau:\n${q.text}${repairHint}\nChỉ trả về mã <svg>...</svg>`;
+    const svgCode = await keyPool.callGeminiWithRetry({ prompt: svgPrompt });
+    if (!svgCode || !svgCode.includes('<svg')) {
+      lastGate7Errors = ['Không tìm thấy thẻ <svg>...</svg> trong kết quả trả về'];
+      continue;
+    }
+    const rawSvgMatch = svgCode.match(/<svg[\s\S]*?<\/svg>/i);
+    const cleanSvg = postProcessSvgCode(rawSvgMatch ? rawSvgMatch[0] : svgCode);
+    const fig = {
+      key: 'FIG_1',
+      type: 'svg',
+      caption: 'Hình vẽ minh họa',
+      svg_code: cleanSvg
+    };
+    const gateRes = scanQuestion({ ...q, figures: [fig] }, 0);
+    const gate7Errors = gateRes.errors.filter(e => e.includes('Gate 7'));
+    if (gate7Errors.length === 0) {
+      return fig;
+    }
+    lastGate7Errors = gate7Errors;
+    console.warn(`     [!] SVG lần ${attempt} vi phạm Gate 7 (${gate7Errors.join('; ')}) -> đang vá lại...`);
+  }
+  console.warn(`     [!] Bỏ qua SVG sau 2 lần vẫn lỗi Gate 7: ${lastGate7Errors.join('; ')}`);
+  return null;
+}
+
+// Helper dùng chung: Kiểm tra & vá cache lời giải trước khi áp dụng (chạy cả 7 Gate trừ Gate 7 SVG)
+function validateAndApplyCachedSolution(q, cache, qId) {
+  if (!cache[qId] || !cache[qId].explanation) return { ok: false, reason: 'Không có cache' };
+  const candidateExp = autoRepairExplanation(postProcessExplanation(cache[qId].explanation));
+  const extractedKey = extractAnswerKey(candidateExp, q.type);
+  const cachedKey = extractedKey || cache[qId].inferredKey;
+  const checkVal = validatePedagogicalSolution(candidateExp, q);
+  const gateRes = scanQuestion({
+    ...q,
+    explanation: candidateExp,
+    correctAnswerId: cachedKey || q.correctAnswerId
+  }, 0);
+  const nonSvgGateErrors = gateRes.errors.filter(e => !e.includes('Gate 7'));
+
+  if (cachedKey && checkVal.valid && nonSvgGateErrors.length === 0) {
+    q.explanation = candidateExp;
+    q.correctAnswerId = cachedKey;
+    if (q.correctAnswerId && !/\*\*Đáp án:\*\*/i.test(q.explanation)) {
+      q.explanation = `${q.explanation.trim()}\n\n**Đáp án:** ${q.correctAnswerId}`;
+    }
+    q.solution = q.explanation;
+    q.answer = q.correctAnswerId;
+    return { ok: true };
+  }
+  const reason = [...checkVal.violations, ...nonSvgGateErrors].join('; ') || 'Thiếu đáp án';
+  delete cache[qId];
+  return { ok: false, reason };
 }
 
 // 3. Xử lý một tệp đề thi
@@ -242,8 +318,9 @@ async function processExamFile(filePath, options, keyPool) {
       queueRender.push({ q, idx });
     }
 
-    // Kiểm tra câu cần giải đề (chưa có explanation hoặc giải dưới 50 ký tự)
-    if (!q.explanation || q.explanation.trim().length < 50) {
+    // Kiểm tra câu cần giải đề (chưa có explanation, giải dưới 50 ký tự, hoặc đang lỗi Gate 1-6)
+    const nonSvgErrors = res.errors.filter(e => !e.includes('Gate 7'));
+    if (!q.explanation || q.explanation.trim().length < 50 || nonSvgErrors.length > 0) {
       queueSolve.push({ q, idx });
     }
   });
@@ -265,61 +342,36 @@ async function processExamFile(filePath, options, keyPool) {
         const { q, idx } = item;
         const qId = q.id || `q_${idx + 1}`;
 
-        // Kiểm tra cache hình vẽ trước
+        // Kiểm tra cache hình vẽ trước (kèm tái chuẩn hóa & Gate 7)
         if (cache[qId] && cache[qId].figures && cache[qId].figures.length > 0) {
-          console.log(`   [Render] Lấy hình SVG từ Cache cho câu [${qId}]`);
-          q.figures = cache[qId].figures;
-          modifiedCount++;
-          continue;
+          const cachedFigs = cache[qId].figures.map(f => ({
+            ...f,
+            svg_code: f.svg_code ? postProcessSvgCode(f.svg_code) : f.svg_code
+          }));
+          const g7 = scanQuestion({ ...q, figures: cachedFigs }, 0).errors.filter(e => e.includes('Gate 7'));
+          if (g7.length === 0) {
+            console.log(`   [Render] Lấy hình SVG từ Cache cho câu [${qId}]`);
+            q.figures = cachedFigs;
+            modifiedCount++;
+            continue;
+          }
+          delete cache[qId].figures;
         }
 
         console.log(`   [Render] Đang tạo hình cho câu [${qId}]...`);
-
-        // Tự động nhận diện loại hình
-        if (/bảng biến thiên/i.test(q.text)) {
-          const svgCode = generateVariationTableSvg();
-          q.figures = [
-            {
-              key: 'FIG_1',
-              type: 'svg',
-              caption: 'Bảng biến thiên',
-              svg_code: svgCode
-            }
-          ];
-          if (!cache[qId]) cache[qId] = {};
-          cache[qId].figures = q.figures;
-          cache[qId].timestamp = new Date().toISOString();
-          saveCache(cache);
-          modifiedCount++;
-          console.log(`     ✓ Đã tạo Bảng biến thiên SVG chuẩn mực`);
-        } else {
-          // Nếu có AI và có key, gọi AI tạo đặc tả SVG
-          if (keyPool.hasKeys()) {
-            try {
-              const svgPrompt = `Tạo mã SVG đơn sắc chuẩn HSA cho bài toán sau:\n${q.text}\nChỉ trả về mã <svg>...</svg>`;
-              const svgCode = await keyPool.callGeminiWithRetry({ prompt: svgPrompt });
-              if (svgCode && svgCode.includes('<svg')) {
-                const rawSvgMatch = svgCode.match(/<svg[\s\S]*?<\/svg>/i);
-                const cleanSvg = postProcessSvgCode(rawSvgMatch ? rawSvgMatch[0] : svgCode);
-                q.figures = [
-                  {
-                    key: 'FIG_1',
-                    type: 'svg',
-                    caption: 'Hình vẽ minh họa',
-                    svg_code: cleanSvg
-                  }
-                ];
-                if (!cache[qId]) cache[qId] = {};
-                cache[qId].figures = q.figures;
-                cache[qId].timestamp = new Date().toISOString();
-                saveCache(cache);
-                modifiedCount++;
-                console.log(`     ✓ AI đã sinh và chuẩn hóa SVG thành công`);
-              }
-            } catch (err) {
-              console.warn(`     [!] Không thể sinh SVG qua AI: ${err.message}`);
-            }
+        try {
+          const fig = await generateSvgWithGateRepair(q, keyPool);
+          if (fig) {
+            q.figures = [fig];
+            if (!cache[qId]) cache[qId] = {};
+            cache[qId].figures = q.figures;
+            cache[qId].timestamp = new Date().toISOString();
+            saveCache(cache);
+            modifiedCount++;
+            console.log(`     ✓ Đã sinh và kiểm định Gate 7 SVG thành công`);
           }
+        } catch (err) {
+          console.warn(`     [!] Không thể sinh SVG qua AI: ${err.message}`);
         }
       }
     }
@@ -336,28 +388,14 @@ async function processExamFile(filePath, options, keyPool) {
           const { q, idx } = item;
           const qId = q.id || `q_${idx + 1}`;
           
-          // Kiểm tra cache (chỉ dùng nếu cache có lời giải hợp lệ, không bị cắt cụt)
-          if (cache[qId] && cache[qId].explanation) {
-            const candidateExp = postProcessExplanation(cache[qId].explanation);
-            const cachedKey = cache[qId].inferredKey || extractAnswerKey(candidateExp, q.type);
-            const checkVal = validatePedagogicalSolution(candidateExp, q);
-            if (cachedKey && checkVal.valid) {
-              console.log(`   [Solve] Lấy lời giải từ Cache cho câu [${qId}] và ép chuẩn đầu ra`);
-              q.explanation = candidateExp;
-              if (cachedKey) {
-                q.correctAnswerId = cachedKey;
-              }
-              if (q.correctAnswerId && !/\*\*Đáp án:\*\*/i.test(q.explanation)) {
-                q.explanation = `${q.explanation.trim()}\n\n**Đáp án:** ${q.correctAnswerId}`;
-              }
-              q.solution = q.explanation;
-              q.answer = q.correctAnswerId;
-              modifiedCount++;
-              continue;
-            } else {
-              console.log(`   [Solve] Cache câu [${qId}] bị khuyết/cắt cụt (${checkVal.violations.join('; ')}), gọi lại AI...`);
-              delete cache[qId];
-            }
+          // Kiểm tra cache (tự vá + xác thực qua 6 Gate trước khi dùng)
+          const cacheCheck = validateAndApplyCachedSolution(q, cache, qId);
+          if (cacheCheck.ok) {
+            console.log(`   [Solve] Lấy lời giải từ Cache cho câu [${qId}] và ép chuẩn đầu ra`);
+            modifiedCount++;
+            continue;
+          } else if (cache[qId]) {
+            console.log(`   [Solve] Cache câu [${qId}] vi phạm chuẩn (${cacheCheck.reason}), gọi lại AI...`);
           }
 
           console.log(`   [Solve] Đang gọi AI giải câu [${qId}]...`);
@@ -465,7 +503,8 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
     const hasFigRef = hasLegacyBbox || hasExplicitFigRef;
     const hasValidFigure = (q.figures && q.figures.length > 0 && q.figures[0].svg_code) || q.imageUrl;
     if (hasFigRef && !hasValidFigure) queueRender.push({ q, idx });
-    if (!q.explanation || q.explanation.trim().length < 50) queueSolve.push({ q, idx });
+    const nonSvgErrors = res.errors.filter(e => !e.includes('Gate 7'));
+    if (!q.explanation || q.explanation.trim().length < 50 || nonSvgErrors.length > 0) queueSolve.push({ q, idx });
   });
 
   console.log(`[*] Kết quả quét: ${scanErrors} lỗi`);
@@ -486,50 +525,36 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
         const { q, idx } = item;
         const qId = q.id || `q_${idx + 1}`;
 
-        // Kiểm tra cache hình vẽ trước
+        // Kiểm tra cache hình vẽ trước (kèm tái chuẩn hóa & Gate 7)
         if (cache[qId] && cache[qId].figures && cache[qId].figures.length > 0) {
-          console.log(`   [Render] Lấy hình SVG từ Cache cho câu [${qId}]`);
-          q.figures = cache[qId].figures;
-          syncSingleBookQuestion(bookPath, subjectName, q);
-          continue;
+          const cachedFigs = cache[qId].figures.map(f => ({
+            ...f,
+            svg_code: f.svg_code ? postProcessSvgCode(f.svg_code) : f.svg_code
+          }));
+          const g7 = scanQuestion({ ...q, figures: cachedFigs }, 0).errors.filter(e => e.includes('Gate 7'));
+          if (g7.length === 0) {
+            console.log(`   [Render] Lấy hình SVG từ Cache cho câu [${qId}]`);
+            q.figures = cachedFigs;
+            syncSingleBookQuestion(bookPath, subjectName, q, { skipGateCheck: true });
+            continue;
+          }
+          delete cache[qId].figures;
         }
 
         console.log(`   [Render] Đang tạo hình cho câu [${qId}]...`);
-        if (/bảng biến thiên/i.test(q.text)) {
-          q.figures = [{
-            key: 'FIG_1',
-            type: 'svg',
-            caption: 'Bảng biến thiên',
-            svg_code: generateVariationTableSvg()
-          }];
-          if (!cache[qId]) cache[qId] = {};
-          cache[qId].figures = q.figures;
-          cache[qId].timestamp = new Date().toISOString();
-          saveCache(cache);
-          syncSingleBookQuestion(bookPath, subjectName, q);
-        } else if (keyPool.hasKeys()) {
-          try {
-            const svgPrompt = `Tạo mã SVG đơn sắc chuẩn HSA cho bài toán sau:\n${q.text}\nChỉ trả về mã <svg>...</svg>`;
-            const svgCode = await keyPool.callGeminiWithRetry({ prompt: svgPrompt });
-            if (svgCode && svgCode.includes('<svg')) {
-              const rawSvgMatch = svgCode.match(/<svg[\s\S]*?<\/svg>/i);
-              const cleanSvg = postProcessSvgCode(rawSvgMatch ? rawSvgMatch[0] : svgCode);
-              q.figures = [{
-                key: 'FIG_1',
-                type: 'svg',
-                caption: 'Hình vẽ minh họa',
-                svg_code: cleanSvg
-              }];
-              if (!cache[qId]) cache[qId] = {};
-              cache[qId].figures = q.figures;
-              cache[qId].timestamp = new Date().toISOString();
-              saveCache(cache);
-              syncSingleBookQuestion(bookPath, subjectName, q);
-              console.log(`     ✓ AI đã sinh và chuẩn hóa SVG thành công`);
-            }
-          } catch (err) {
-            console.warn(`     [!] Không thể sinh SVG qua AI: ${err.message}`);
+        try {
+          const fig = await generateSvgWithGateRepair(q, keyPool);
+          if (fig) {
+            q.figures = [fig];
+            if (!cache[qId]) cache[qId] = {};
+            cache[qId].figures = q.figures;
+            cache[qId].timestamp = new Date().toISOString();
+            saveCache(cache);
+            syncSingleBookQuestion(bookPath, subjectName, q, { skipGateCheck: true });
+            console.log(`     ✓ Đã sinh và kiểm định Gate 7 SVG thành công`);
           }
+        } catch (err) {
+          console.warn(`     [!] Không thể sinh SVG qua AI: ${err.message}`);
         }
       }
     }
@@ -546,24 +571,13 @@ async function processBookSubject(bookTarget, subjectName, options, keyPool) {
           const { q, idx } = item;
           const qId = q.id || `q_${idx + 1}`;
 
-          if (cache[qId] && cache[qId].explanation) {
-            const candidateExp = postProcessExplanation(cache[qId].explanation);
-            const cachedKey = cache[qId].inferredKey || extractAnswerKey(candidateExp, q.type);
-            const checkVal = validatePedagogicalSolution(candidateExp, q);
-            if (cachedKey && checkVal.valid) {
-              console.log(`   [Solve] Lấy lời giải từ Cache cho câu [${qId}] và ép chuẩn đầu ra`);
-              q.explanation = candidateExp;
-              q.correctAnswerId = cachedKey;
-              if (q.correctAnswerId && !/\*\*Đáp án:\*\*/i.test(q.explanation)) {
-                q.explanation = `${q.explanation.trim()}\n\n**Đáp án:** ${q.correctAnswerId}`;
-              }
-              q.solution = q.explanation;
-              q.answer = q.correctAnswerId;
-              syncSingleBookQuestion(bookPath, subjectName, q);
-              continue;
-            } else {
-              delete cache[qId];
-            }
+          const cacheCheck = validateAndApplyCachedSolution(q, cache, qId);
+          if (cacheCheck.ok) {
+            console.log(`   [Solve] Lấy lời giải từ Cache cho câu [${qId}] và ép chuẩn đầu ra`);
+            syncSingleBookQuestion(bookPath, subjectName, q);
+            continue;
+          } else if (cache[qId]) {
+            console.log(`   [Solve] Cache câu [${qId}] vi phạm chuẩn (${cacheCheck.reason}), gọi lại AI...`);
           }
 
           console.log(`   [Solve] Đang gọi AI giải câu [${qId}]...`);

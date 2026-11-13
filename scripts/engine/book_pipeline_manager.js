@@ -156,7 +156,8 @@ function collectBookQuestions(bookPath, subjectName, options = {}) {
 /**
  * Helper dùng chung: Chuẩn hóa, kiểm định 8 Gate, gắn thẻ _pipeline_meta và đồng bộ vào Needs_Solution / Ready
  */
-function _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir) {
+function _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir, options = {}) {
+  const { skipGateCheck = false } = options;
   const questionsDir = path.join(bookPath, 'Questions');
   const fPath = q._filePath || path.join(questionsDir, 'Needs_Solution', subjectName, `${q.id}.json`);
   const cleanQ = { ...q };
@@ -185,6 +186,12 @@ function _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir) {
       if (validSvgs.length > 0) {
         updated.figures = validSvgs;
       }
+    }
+
+    // Nếu mới xong Pha 2 (chưa giải Pha 3), chỉ checkpoint SVG xuống Needs_Solution
+    if (skipGateCheck) {
+      fs.writeFileSync(fPath, JSON.stringify(updated, null, 2), 'utf8');
+      return { ok: true, gatePassed: false, errors: [] };
     }
 
     // Kiểm định 8 Gate trước khi cho phép vào Ready
@@ -218,7 +225,7 @@ function _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir) {
         fs.unlinkSync(readyFilePath);
       }
       if (scanRes.errors.length > 0) {
-        console.warn(`[!] Câu [${q.id}] vi phạm Gate (${scanRes.errors[0]}), giữ tại Needs_Solution để vá.`);
+        console.warn(`[!] Câu [${q.id}] đã thử vá nhưng vẫn vi phạm Gate (${scanRes.errors[0]}), giữ tại Needs_Solution.`);
       }
     }
 
@@ -392,13 +399,13 @@ async function runInteractiveBookCli(options = {}) {
  * Đồng bộ ngay lập tức 1 câu hỏi khi hoàn thành (Incremental Checkpointing + Gate Check)
  * Giúp bảo toàn dữ liệu ngay cả khi tiến trình bị dừng đột ngột và chỉ đẩy vào Ready nếu PASS 8 Gate.
  */
-function syncSingleBookQuestion(bookPath, subjectName, q) {
+function syncSingleBookQuestion(bookPath, subjectName, q, options = {}) {
   if (!bookPath || !subjectName || !q || !q.id) return false;
   const readySubjectDir = path.join(bookPath, 'Questions', 'Ready', subjectName);
   if (!fs.existsSync(readySubjectDir)) {
     fs.mkdirSync(readySubjectDir, { recursive: true });
   }
-  const res = _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir);
+  const res = _syncQuestionRecord(bookPath, subjectName, q, readySubjectDir, options);
   return res.ok;
 }
 
