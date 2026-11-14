@@ -15,7 +15,29 @@ const {
 } = require('../scripts/engine/book_pipeline_manager');
 
 describe('Book Pipeline Manager Spec & Discovery Tests', () => {
-  const baseExtractorDir = 'E:/testcapture/QII_PDF_EXTRACTOR/Output';
+  const realExtractorDir = 'E:/testcapture/QII_PDF_EXTRACTOR/Output';
+  const hasRealExtractor = fs.existsSync(realExtractorDir);
+  let baseExtractorDir = realExtractorDir;
+  let mockExtractorDir = null;
+
+  if (!hasRealExtractor) {
+    mockExtractorDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hsa-ci-extractor-'));
+    const mockNeedsDir = path.join(mockExtractorDir, 'EMP', 'Questions', 'Needs_Solution', 'Tu_Duy_Dinh_Luong');
+    const mockReadyDir = path.join(mockExtractorDir, 'EMP', 'Questions', 'Ready', 'Tu_Duy_Dinh_Luong');
+    fs.mkdirSync(mockNeedsDir, { recursive: true });
+    fs.mkdirSync(mockReadyDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(mockExtractorDir, 'books_registry.json'),
+      JSON.stringify({ books: { EMP: { book_id: 'EMP', source_file: 'Mock EMP CI Fixture' } } }),
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(mockNeedsDir, 'BEMPK0001.json'),
+      JSON.stringify({ id: 'BEMPK0001', question: 'Mock question $x=1$', solution: '' }),
+      'utf8'
+    );
+    baseExtractorDir = mockExtractorDir;
+  }
 
   it('1. discoverBooks detects books and subjects in QII_PDF_EXTRACTOR', () => {
     const books = discoverBooks(baseExtractorDir);
@@ -27,7 +49,11 @@ describe('Book Pipeline Manager Spec & Discovery Tests', () => {
     assert.ok(emp.subjects.some(s => s.name === 'Tu_Duy_Dinh_Luong'), 'EMP must have Tu_Duy_Dinh_Luong');
 
     const dl = emp.subjects.find(s => s.name === 'Tu_Duy_Dinh_Luong');
-    assert.ok(dl.totalCount > 700, `Tu_Duy_Dinh_Luong should have > 700 questions, got ${dl.totalCount}`);
+    if (hasRealExtractor) {
+      assert.ok(dl.totalCount > 700, `Tu_Duy_Dinh_Luong should have > 700 questions, got ${dl.totalCount}`);
+    } else {
+      assert.ok(dl.totalCount >= 1, `Mock fixture should have >= 1 question, got ${dl.totalCount}`);
+    }
     assert.strictEqual(typeof dl.unsolvedCount, 'number');
     assert.strictEqual(typeof dl.readyCount, 'number');
     assert.strictEqual(typeof dl.gateBlockedCount, 'number');
@@ -50,6 +76,10 @@ describe('Book Pipeline Manager Spec & Discovery Tests', () => {
     const text = formatBookSummary(books);
     assert.ok(text.includes('EMP'), 'Formatted text should mention EMP');
     assert.ok(text.includes('Tu_Duy_Dinh_Luong'), 'Formatted text should mention Tu_Duy_Dinh_Luong');
+    if (mockExtractorDir) {
+      fs.rmSync(mockExtractorDir, { recursive: true, force: true });
+      mockExtractorDir = null;
+    }
   });
 
   it('4. syncSingleBookQuestion updates in-place and copies to Ready incrementally', () => {

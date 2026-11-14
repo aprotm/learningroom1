@@ -1,0 +1,197 @@
+name: HSA Remote Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_type:
+        description: "Mục tiêu xử lý (file đơn, toàn bộ src/data/exams, sách trong books_data, hoặc QA summary)"
+        required: true
+        type: choice
+        default: file
+        options:
+          - file
+          - all_exams
+          - book
+          - qa_summary
+      target_path:
+        description: "Đường dẫn tệp (file/qa_summary) hoặc tên/thư mục sách (book)"
+        required: false
+        type: string
+        default: docs/SOLVED_TARGET_QUESTIONS.json
+      subject:
+        description: "Môn học (chỉ áp dụng khi target_type = book)"
+        required: false
+        type: string
+        default: Tu_Duy_Dinh_Luong
+      mode:
+        description: "Chế độ chạy pipeline (scan không gọi AI; solve/render/all gọi Gemini)"
+        required: true
+        type: choice
+        default: scan
+        options:
+          - scan
+          - render
+          - solve
+          - all
+      limit:
+        description: "Giới hạn số câu khi target_type = book (0 = không giới hạn)"
+        required: false
+        type: string
+        default: "10"
+      dry_run:
+        description: "Chạy nháp (không ghi đè tệp JSON, không lưu cache, không push Git)"
+        required: true
+        type: boolean
+        default: true
+      run_tests:
+        description: "Chạy tsc --noEmit và 5 suite test pipeline trước khi thực thi"
+        required: true
+        type: boolean
+        default: true
+      auto_commit:
+        description: "Tự động commit & push kết quả lên nhánh hiện tại (chỉ chạy khi dry_run=false và mode!=scan)"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hsa-remote-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore pipeline cache
+        uses: actions/cache@v4
+        with:
+          path: scripts/.pipeline_cache.json
+          key: hsa-pipeline-cache-${{ github.run_id }}
+          restore-keys: |
+            hsa-pipeline-cache-
+
+      - name: Run type check and pipeline test suites
+        if: ${{ inputs.run_tests }}
+        run: |
+          npx --no-install tsc --noEmit
+          node tests/pipeline-engine.test.js
+          node tests/book-pipeline-manager.test.js
+          node tests/contact-sheet-and-gates.test.js
+          node tests/hsa-qa-tester-engine.test.js
+          node tests/svg-path-utils.test.js
+          git checkout -- docs/HSA_QA_TEST_REPORT_SOLVED_TARGETS.json || true
+          rm -f docs/HSA_QA_TEST_EXECUTION_REPORT.json
+
+      - name: Execute HSA Pipeline Engine
+        id: pipeline
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HSA_EXTRACTOR_DIR: ${{ github.workspace }}/books_data
+        run: |
+          set +e
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+
+          TARGET="${{ inputs.target_path }}"
+          TYPE="${{ inputs.target_type }}"
+          MODE="${{ inputs.mode }}"
+
+          case "$TYPE" in
+            file)
+              node scripts/hsa_pipeline_engine.js --file "$TARGET" --mode "$MODE" --preview $DRY_FLAG
+              PIPE_EC=$?
+              node scripts/engine/hsa_qa_tester_engine.js "$TARGET" --summary || true
+              ;;
+            all_exams)
+              node scripts/hsa_pipeline_engine.js --all --mode "$MODE" --preview $DRY_FLAG
+              PIPE_EC=$?
+              ;;
+            book)
+              node scripts/hsa_pipeline_engine.js --book "$TARGET" --subject "${{ inputs.subject }}" --limit "${{ inputs.limit }}" --mode "$MODE" --preview $DRY_FLAG
+              PIPE_EC=$?
+              ;;
+            qa_summary)
+              node scripts/engine/hsa_qa_tester_engine.js "$TARGET" --summary
+              PIPE_EC=$?
+              ;;
+            *)
+              echo "Unsupported target_type: $TYPE"
+              PIPE_EC=1
+              ;;
+          esac
+
+          echo "exit_code=$PIPE_EC" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Optional Turso Cloud sync
+        if: ${{ !inputs.dry_run && inputs.mode != 'scan' && inputs.target_type != 'qa_summary' }}
+        env:
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+        run: |
+          if [ -n "$TURSO_DATABASE_URL" ] && [ -n "$TURSO_AUTH_TOKEN" ]; then
+            echo "Syncing Turso Cloud via scripts/syncToTurso.js..."
+            node scripts/syncToTurso.js
+          else
+            echo "TURSO_DATABASE_URL / TURSO_AUTH_TOKEN secrets not set; skipping Turso sync."
+          fi
+
+      - name: Upload Dashboard HTML and QA Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsa-pipeline-outputs-${{ github.run_number }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            public/preview_pipeline_output.html
+            public/previews/
+            logs/qa_report_latest.json
+
+      - name: Commit and push updated outputs to branch
+        if: ${{ inputs.auto_commit && !inputs.dry_run && inputs.mode != 'scan' && inputs.target_type != 'qa_summary' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- src/data/exams/ docs/ public/preview_pipeline_output.html public/previews/
+          if [ -d books_data ]; then
+            git add -- books_data/
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No tracked output changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(pipeline): remote ${{ inputs.target_type }} run [mode=${{ inputs.mode }}] (#${{ github.run_number }})"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Enforce pipeline exit status
+        if: ${{ steps.pipeline.outputs.exit_code != '0' }}
+        run: |
+          echo "Pipeline exited with code ${{ steps.pipeline.outputs.exit_code }}. Inspect logs and uploaded artifacts."
+          exit ${{ steps.pipeline.outputs.exit_code }}

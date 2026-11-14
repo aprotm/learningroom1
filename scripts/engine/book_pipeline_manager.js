@@ -9,7 +9,10 @@ const readline = require('readline');
 const { scanQuestion } = require('../scanner_exam_linter');
 const { evaluateQuestion } = require('./hsa_qa_tester_engine');
 
-const DEFAULT_EXTRACTOR_DIR = 'E:/testcapture/QII_PDF_EXTRACTOR/Output';
+const DEFAULT_EXTRACTOR_DIR = process.env.HSA_EXTRACTOR_DIR
+  || (fs.existsSync(path.resolve(__dirname, '../../books_data'))
+    ? path.resolve(__dirname, '../../books_data')
+    : 'E:/testcapture/QII_PDF_EXTRACTOR/Output');
 
 /**
  * Helper: Quét các môn học bên trong 1 thư mục sách (Needs_Solution + Ready)
