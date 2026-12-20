@@ -7,19 +7,18 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await getCurrentSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json(
+        { error: "Forbidden. Admin access required." },
+        { status: 403, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     const { id } = await params;
     const q = await questionBank.getQuestionById(id);
     if (!q) {
       return NextResponse.json({ error: "Question not found" }, { status: 404 });
-    }
-
-    const session = await getCurrentSession();
-    const isAdmin = session?.role === "admin";
-
-    if (!isAdmin) {
-      // Zero Client-Side Answer Leak & Psychometrics Confidentiality: Sanitize for non-admin
-      const { correctAnswerId, explanation, keyImageUrl, psychometrics, ...safeQuestion } = q as any;
-      return NextResponse.json(safeQuestion);
     }
 
     return NextResponse.json(q);

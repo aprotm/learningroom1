@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getExamById, sanitizeExamForClient } from "@/lib/examService";
 import { ExamEngine } from "@/components/exam/ExamEngine";
 import { getCurrentSession } from "@/lib/auth";
+import { watermarkExamForClient } from "@/lib/apiCipher";
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -19,8 +20,11 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
   const session = await getCurrentSession();
   const isAdmin = session?.role === "admin";
 
-  // Level 2 Security Defense: Strip all answers & explanations for test taking students
-  const clientExam = isAdmin ? exam : sanitizeExamForClient(exam);
+  // Level 2 Security Defense: Strip all answers & explanations + embed invisible forensic watermark
+  const actorId = session?.userId || (session as any)?.id || "guest_rsc";
+  const clientExam = isAdmin
+    ? exam
+    : watermarkExamForClient(sanitizeExamForClient(exam), actorId).exam;
 
   return <ExamEngine exam={clientExam} isAdmin={isAdmin} />;
 }

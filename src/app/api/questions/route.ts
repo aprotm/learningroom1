@@ -7,7 +7,13 @@ import { BankSection, QuestionPsychometrics } from "@/types/questionBank";
 export async function GET(req: NextRequest) {
   try {
     const session = await getCurrentSession();
-    const isAdmin = session?.role === "admin";
+    if (!session || session.role !== "admin") {
+      return NextResponse.json(
+        { error: "Forbidden. Admin access required." },
+        { status: 403, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+    const isAdmin = true;
 
     const { searchParams } = new URL(req.url);
     const section = searchParams.get("section") as BankSection | null;

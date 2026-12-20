@@ -2,10 +2,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { UserSession } from "@/types/user";
 
-// Secret key for JWT signing (HMAC-SHA256)
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "hsa_super_secret_enterprise_anti_hack_key_2026_x99"
-);
+import { getJwtSecretBytes } from "@/lib/jwtSecret";
 
 const COOKIE_NAME = "hsa_auth_session";
 
@@ -22,7 +19,7 @@ export async function signToken(payload: UserSession, expiresIn = "24h"): Promis
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(expiresIn)
-    .sign(JWT_SECRET);
+    .sign(getJwtSecretBytes());
 }
 
 /**
@@ -30,7 +27,7 @@ export async function signToken(payload: UserSession, expiresIn = "24h"): Promis
  */
 export async function verifyToken(token: string): Promise<TokenPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecretBytes());
     return payload as unknown as TokenPayload;
   } catch {
     return null;

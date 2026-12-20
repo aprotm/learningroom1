@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "hsa_super_secret_enterprise_anti_hack_key_2026_x99"
-);
+import { getJwtSecretBytes } from "@/lib/jwtSecret";
 
 const COOKIE_NAME = "hsa_auth_session";
 
@@ -93,10 +91,23 @@ export async function middleware(request: NextRequest) {
   let session: any = null;
   if (token) {
     try {
-      const { payload } = await jwtVerify(token, JWT_SECRET);
+      const { payload } = await jwtVerify(token, getJwtSecretBytes());
       session = payload;
     } catch {
       session = null;
+    }
+  }
+
+  // 1.1 BLOCK INTERNAL STATIC PREVIEW/TEST HTML FILES IN PRODUCTION
+  if (
+    process.env.NODE_ENV === "production" &&
+    /^\/(preview[-_].*|test_.*|architecture|svg-dimension-demo|unified_math_preview|banners_showcase|logo-preview)\.html$/i.test(pathname)
+  ) {
+    if (!session || session.role !== "admin") {
+      return new NextResponse("Not Found", {
+        status: 404,
+        headers: { "Cache-Control": "no-store" },
+      });
     }
   }
 

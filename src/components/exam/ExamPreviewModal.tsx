@@ -53,12 +53,10 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
     async function fetchExamDetail() {
       try {
         setLoading(true);
-        const res = await fetch(`/api/exams/${exam.id}`);
-        if (res.ok) {
-          const data: Exam = await res.json();
-          if (isMounted) {
-            setExamDetail(data);
-          }
+        const { secureFetchJson } = await import("@/lib/apiCipherClient");
+        const data = await secureFetchJson<Exam>(`/api/exams/${exam.id}`);
+        if (isMounted) {
+          setExamDetail(data);
         }
       } catch (err) {
         console.error("Error loading exam preview:", err);
