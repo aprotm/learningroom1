@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
@@ -224,39 +224,39 @@ export function StudentActivityStreakCard() {
     : "0%";
 
   return (
-    <div className="relative mx-auto max-w-md w-full rounded-2xl border-2 border-slate-900 bg-white p-5 sm:p-6 shadow-brutal space-y-4 font-sans text-slate-800 transition-all">
+    <div className="relative mx-auto max-w-md w-full rounded-2xl border border-[#E6E2D8] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(20,20,19,0.04),0_8px_24px_-16px_rgba(20,20,19,0.08)] space-y-4 font-sans text-[#141413]">
       
       {/* Celebration Popup Toast */}
       {showCelebration && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-4 py-1.5 rounded-full shadow-lg text-xs font-black flex items-center gap-1.5 animate-bounce">
-          <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 bg-[#047857] text-white px-4 py-1.5 rounded-full shadow-md text-xs font-bold flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-[#FDE68A]" />
           <span>+15 XP Điểm Danh Hôm Nay Thành Công!</span>
         </div>
       )}
 
       {/* Top Bar: User Identity & Streak Pill */}
-      <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+      <div className="flex items-center justify-between pb-3.5 border-b border-[#E6E2D8]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-[#EBF5F0] border border-[#059669]/25 text-[#047857] flex items-center justify-center font-bold text-sm">
             HSA
           </div>
           <div>
-            <div className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <div className="text-xs sm:text-sm font-bold text-[#141413] flex items-center gap-1.5">
               <span>Học Viên Luyện Thi</span>
-              <span className="text-[11px] font-normal text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
+              <span className="text-[11px] font-mono text-[#57534E] bg-[#F2EFE9] px-1.5 py-0.5 rounded">
                 2026
               </span>
             </div>
-            <div className="text-[11px] sm:text-xs text-slate-500 flex items-center gap-1">
+            <div className="text-xs text-[#57534E] flex items-center gap-1">
               <span>Mục tiêu HSA:</span>
-              <span className="font-bold text-blue-600">110 / 150</span>
+              <span className="font-mono font-bold text-[#047857] tabular-nums">110 / 150</span>
             </div>
           </div>
         </div>
 
-        {/* Streak Badge (Chuỗi ngày liên tiếp thực tế) */}
-        <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200/80 px-2.5 sm:px-3 py-1 rounded-full text-amber-700 font-bold text-xs shadow-xs">
-          <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+        {/* Streak Badge */}
+        <div className="flex items-center gap-1.5 bg-[#FBF2EE] border border-[#C96442]/30 px-2.5 sm:px-3 py-1 rounded-full text-[#9A4326] font-bold text-xs">
+          <Flame className="w-3.5 h-3.5 text-[#C96442] fill-[#C96442]" />
           <span>{mounted ? streakData.streakDays : 0} ngày liên tiếp</span>
         </div>
       </div>
@@ -285,7 +285,7 @@ export function StudentActivityStreakCard() {
                   item.isToday
                     ? isChecked
                       ? "bg-emerald-50/90 border-2 border-emerald-500 shadow-xs"
-                      : "bg-blue-50/80 border-2 border-blue-600 shadow-xs"
+                      : "bg-[#EBF5F0]/80 border-2 border-blue-600 shadow-xs"
                     : isChecked
                     ? "bg-emerald-50/80 border border-emerald-200/80"
                     : "bg-slate-50/70 border border-slate-200/60 opacity-60"
@@ -294,7 +294,7 @@ export function StudentActivityStreakCard() {
                 <span
                   className={`text-[11px] font-semibold ${
                     item.isToday 
-                      ? isChecked ? "text-emerald-800 font-bold" : "text-blue-700 font-bold" 
+                      ? isChecked ? "text-emerald-800 font-bold" : "text-[#065F46] font-bold" 
                       : "text-slate-500"
                   }`}
                 >
@@ -303,7 +303,7 @@ export function StudentActivityStreakCard() {
                 {isChecked ? (
                   <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[2.5]" />
                 ) : item.isToday ? (
-                  <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse my-1" />
+                  <span className="w-2 h-2 rounded-full bg-[#047857] animate-pulse my-1" />
                 ) : (
                   <span className="text-xs text-slate-400 font-mono">-</span>
                 )}
@@ -331,7 +331,7 @@ export function StudentActivityStreakCard() {
               percentTime >= 100 
                 ? "bg-emerald-600" 
                 : percentTime > 0 
-                ? "bg-blue-600" 
+                ? "bg-[#047857]" 
                 : "bg-slate-300"
             }`}
             style={{ width: `${mounted ? percentTime : 0}%` }}
@@ -391,7 +391,7 @@ export function StudentActivityStreakCard() {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
             <span>156 sĩ tử đang online luyện đề</span>
           </div>
-          <span className="font-semibold text-blue-600">HSA 2026</span>
+          <span className="font-semibold text-[#047857]">HSA 2026</span>
         </div>
       </div>
     </div>

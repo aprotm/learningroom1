@@ -6,18 +6,28 @@ import { db } from "@/lib/db";
 import { isAnswerCorrect } from "@/lib/scoringHelper";
 import { SectionScoreSummary } from "@/types/user";
 import { QuestionTelemetry } from "@/types/autopsy";
+import { HsiSolution } from "@/types/hsiSolution";
+import { completeExamSession } from "@/lib/examSessionService";
+import {
+  normalizeToHsiSolution,
+  resolveEffectiveVerificationStatus,
+} from "@/lib/hsiSolutionAdapter";
 
 export interface SubmitExamPayload {
   examId: string;
   answers: Record<string, string>;
   durationSeconds: number;
   telemetry?: Record<string, QuestionTelemetry>;
+  sessionToken?: string;
 }
 
 export interface ExamReviewKey {
   correctAnswerId: string;
   explanation?: string;
   keyImageUrl?: string;
+  hsiSolution?: HsiSolution | null;
+  hsi_solution?: HsiSolution | null;
+  verificationStatus?: string;
 }
 
 export interface SubmitExamResult {
@@ -41,6 +51,9 @@ export interface SubmitExamResult {
     correctAnswerId: string;
     explanation?: string;
     imageUrl?: string;
+    hsiSolution?: HsiSolution | null;
+    hsi_solution?: HsiSolution | null;
+    verificationStatus?: string;
   }>;
 }
 
@@ -82,12 +95,23 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
       activeQuestions.forEach((q) => {
         const userAns = answers[q.id];
         const correctAns = q.correctAnswerId || "";
+        const rawHsi = q.hsi_solution ?? q.hsiSolution ?? null;
+        const normalizedHsi = rawHsi ? normalizeToHsiSolution(rawHsi, q as any) : null;
+        const effectiveVerificationStatus = normalizedHsi
+          ? resolveEffectiveVerificationStatus(normalizedHsi, q.verificationStatus)
+          : q.verificationStatus
+          ? String(q.verificationStatus)
+          : "UNVERIFIED";
+        const effectiveExplanation = q.explanation || normalizedHsi?.rendered_markdown;
 
         // Record in reviewKeys for student review
         reviewKeys[q.id] = {
           correctAnswerId: correctAns,
-          explanation: q.explanation,
+          explanation: effectiveExplanation,
           keyImageUrl: q.keyImageUrl,
+          hsiSolution: normalizedHsi,
+          hsi_solution: normalizedHsi,
+          verificationStatus: effectiveVerificationStatus,
         };
 
         const isUserAnswered = Boolean(userAns && userAns.trim() !== "");
@@ -104,14 +128,23 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
           wrongQuestions.push({
             questionId: q.id,
             questionNumber: q.questionNumber,
-            subject: q.subject || (sec.title.includes("Toán") ? "Toán học" : sec.title.includes("Văn") ? "Ngữ văn" : "Khoa học"),
+            subject:
+              q.subject ||
+              (sec.title.includes("Toán")
+                ? "Toán học"
+                : sec.title.includes("Văn")
+                ? "Ngữ văn"
+                : "Khoa học"),
             section: sec.title,
             text: q.text,
             options: q.options,
             selectedAnswerId: userAns || "",
             correctAnswerId: correctAns,
-            explanation: q.explanation,
+            explanation: effectiveExplanation,
             imageUrl: q.imageUrl,
+            hsiSolution: normalizedHsi,
+            hsi_solution: normalizedHsi,
+            verificationStatus: effectiveVerificationStatus,
           });
         }
 
@@ -147,9 +180,10 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
     if (exam.sections.length !== 3 && totalQuestionsCount > 0) {
       totalScore = Math.round((totalCorrectCount / totalQuestionsCount) * 150);
     }
-    const overallPercentage = totalQuestionsCount > 0 
-      ? Math.round((totalCorrectCount / totalQuestionsCount) * 100) 
-      : 0;
+    const overallPercentage =
+      totalQuestionsCount > 0
+        ? Math.round((totalCorrectCount / totalQuestionsCount) * 100)
+        : 0;
 
     // Save Attempt to Database if user is logged in
     let attemptId: string | undefined;
@@ -171,6 +205,19 @@ export async function submitExamAction(payload: SubmitExamPayload): Promise<Subm
       }
     } catch (saveErr) {
       console.error("Error saving attempt in submitExamAction:", saveErr);
+    }
+
+    // Lock session token if submitted through ephemeral session (Anti-Reentry enforcement)
+    if (payload.sessionToken) {
+      try {
+        await completeExamSession(payload.sessionToken, {
+          attemptId,
+          score: totalScore,
+          maxScore: 150,
+        });
+      } catch (sesErr) {
+        console.error("Error completing exam session:", sesErr);
+      }
     }
 
     // Background psychometrics recording: does NOT block student score return

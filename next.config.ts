@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
 
+  transpilePackages: ['three'],
+
   // Tắt dev overlay indicator để không che khuất các nút điều hướng góc trái
   devIndicators: false,
 

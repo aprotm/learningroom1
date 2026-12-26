@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  Sparkles,
   Clock,
   ArrowRight,
   ShieldCheck,
@@ -385,17 +384,22 @@ export function CoursesCatalogClient() {
   const currentTopic =
     currentSubject.topics.find((t) => t.id === selectedTopicId) || currentSubject.topics[0];
 
+  const totalTopicsCount = CURRICULUM_DATA.reduce(
+    (sum, subject) => sum + subject.topics.length,
+    0
+  );
+
   return (
-    <main className="max-w-[1720px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 flex-1 space-y-8">
+    <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex-1 space-y-8">
       {/* Top Hub Title & System Overview */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-black border border-blue-100">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Hệ Thống Khóa Học Chuyên Đề HSA
+          <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+            HỆ THỐNG CHUYÊN ĐỀ ĐGNL HSA
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-            <GraduationCap className="w-9 h-9 text-blue-600" />
-            Khóa Học & Phương Pháp Trọng Tâm
+          <h1 className="text-2xl sm:text-4xl font-bold text-[#0F172A] tracking-tight flex items-center gap-3">
+            <GraduationCap className="w-8 h-8 sm:w-9 sm:h-9 text-[#2563EB] shrink-0" />
+            <span>Khóa Học & Phương Pháp Trọng Tâm</span>
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
             Lộ trình chuyên đề giải nhanh chuẩn kỳ thi ĐGNL ĐHQGHN (HSA). Phân tầng kiến thức theo môn thi,
@@ -403,18 +407,18 @@ export function CoursesCatalogClient() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-2xs self-start md:self-auto shrink-0">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Hệ thống: <strong>3 Phân môn</strong></span>
+        <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-xs self-start md:self-auto shrink-0">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+            <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
+            <span>Hệ thống: <strong className="text-[#0F172A]">{CURRICULUM_DATA.length} Phân môn</strong></span>
             <span className="text-slate-300">|</span>
-            <span><strong>10 Chuyên đề</strong></span>
+            <span><strong className="text-[#0F172A]">{totalTopicsCount} Chuyên đề</strong></span>
           </div>
         </div>
       </div>
 
       {/* 1. Subject Navigation Tabs (Toán - Văn - Khoa học) */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <div className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
         {CURRICULUM_DATA.map((subject) => {
           const Icon = subject.icon;
           const isSelected = subject.id === selectedSubjectId;
@@ -422,26 +426,27 @@ export function CoursesCatalogClient() {
           return (
             <button
               key={subject.id}
+              type="button"
               onClick={() => {
                 setSelectedSubjectId(subject.id);
                 setSelectedTopicId(subject.topics[0]?.id || "");
               }}
-              className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl font-bold text-sm transition-all shrink-0 cursor-pointer ${
+              className={`min-h-[44px] flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-sm transition-colors shrink-0 cursor-pointer ${
                 isSelected
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-102"
-                  : "bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 border border-slate-200/80"
+                  ? "bg-[#2563EB] text-white shadow-xs"
+                  : "bg-white text-slate-700 hover:text-[#0F172A] hover:bg-slate-50 border border-slate-200"
               }`}
             >
-              <Icon className={`w-4 h-4 ${isSelected ? "text-blue-400" : "text-slate-400"}`} />
+              <Icon className={`w-4 h-4 ${isSelected ? "text-blue-100" : "text-slate-600"}`} />
               <span>{subject.name}</span>
               <span
-                className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${
+                className={`text-xs px-2 py-0.5 rounded-md font-semibold ${
                   isSelected
                     ? "bg-white/20 text-white"
-                    : "bg-slate-100 text-slate-500"
+                    : "bg-slate-100 text-slate-600"
                 }`}
               >
-                {subject.badge}
+                {subject.topics.length} Chuyên đề
               </span>
             </button>
           );
@@ -450,17 +455,17 @@ export function CoursesCatalogClient() {
 
       {/* 2. Master-Detail Layout: Left Topics Nav & Right Lessons Viewport */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* CỘT TRÁI (3.5 cols): DANH MỤC TOPIC / CHUYÊN ĐỀ TRONG MÔN */}
-        <aside className="lg:col-span-4 xl:col-span-3.5 space-y-4">
-          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+        {/* CỘT TRÁI (4 cols): DANH MỤC TOPIC / CHUYÊN ĐỀ TRONG MÔN */}
+        <aside className="lg:col-span-4 xl:col-span-4 space-y-4">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-blue-600" />
-                <h2 className="text-xs font-black uppercase tracking-wider text-slate-500">
+                <Layers className="w-4 h-4 text-[#2563EB]" />
+                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700">
                   Chuyên đề {currentSubject.shortName} ({currentSubject.topics.length})
                 </h2>
               </div>
-              <span className="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+              <span className="text-xs font-bold text-[#2563EB] bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
                 HSA 2025-2026
               </span>
             </div>
@@ -473,28 +478,29 @@ export function CoursesCatalogClient() {
                 return (
                   <button
                     key={topic.id}
+                    type="button"
                     onClick={() => setSelectedTopicId(topic.id)}
-                    className={`w-full text-left p-3.5 rounded-2xl transition-all border flex flex-col gap-2 cursor-pointer ${
+                    className={`w-full text-left p-3.5 rounded-xl transition-colors border flex flex-col gap-2 cursor-pointer ${
                       isCurrent
-                        ? "bg-blue-50/80 border-blue-300 dark:bg-blue-950/20 shadow-xs ring-1 ring-blue-500/20"
-                        : "bg-white hover:bg-slate-50 border-slate-100 hover:border-slate-200"
+                        ? "bg-blue-50/70 border-[#2563EB] shadow-2xs"
+                        : "bg-white hover:bg-slate-50 border-slate-200 hover:border-slate-300"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${
+                        className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded-md ${
                           isCurrent
-                            ? "bg-blue-600 text-white"
-                            : "bg-slate-100 text-slate-500"
+                            ? "bg-[#2563EB] text-white"
+                            : "bg-slate-100 text-slate-700"
                         }`}
                       >
                         Chuyên đề {idx + 1}
                       </span>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
                           topic.status === "active"
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-slate-100 text-slate-500"
+                            ? "bg-emerald-50 text-[#059669] border border-emerald-200"
+                            : "bg-slate-100 text-slate-600"
                         }`}
                       >
                         {topic.badge}
@@ -503,21 +509,21 @@ export function CoursesCatalogClient() {
 
                     <div>
                       <div
-                        className={`text-sm font-black leading-snug line-clamp-2 ${
-                          isCurrent ? "text-blue-900 dark:text-blue-200" : "text-slate-800"
+                        className={`text-sm font-bold leading-snug line-clamp-2 ${
+                          isCurrent ? "text-[#1D4ED8]" : "text-[#0F172A]"
                         }`}
                       >
                         {topic.title}
                       </div>
-                      <div className="text-[11px] text-slate-500 font-medium mt-0.5 line-clamp-1">
+                      <div className="text-xs text-slate-600 font-medium mt-0.5 line-clamp-1">
                         {topic.category}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-100/80">
+                    <div className="flex items-center justify-between text-xs text-slate-600 pt-1 border-t border-slate-100">
                       <span>{topic.totalLessons} bài học</span>
                       {topic.liveLessons > 0 ? (
-                        <span className="text-emerald-600 font-bold">
+                        <span className="text-[#059669] font-bold">
                           {topic.liveLessons} bài đã mở
                         </span>
                       ) : (
@@ -541,17 +547,15 @@ export function CoursesCatalogClient() {
           </div>
         </aside>
 
-        {/* CỘT PHẢI (8.5 cols): CHI TIẾT CHUYÊN ĐỀ ĐANG CHỌN & LƯỚI BÀI HỌC */}
-        <section className="lg:col-span-8 xl:col-span-8.5 space-y-6">
+        {/* CỘT PHẢI (8 cols): CHI TIẾT CHUYÊN ĐỀ ĐANG CHỌN & LƯỚI BÀI HỌC */}
+        <section className="lg:col-span-8 xl:col-span-8 space-y-6">
           {/* Topic Banner Header */}
-          <div className="bg-white rounded-3xl border-2 border-blue-100 shadow-md p-6 sm:p-8 space-y-6 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-blue-50/60 via-indigo-50/20 to-transparent pointer-events-none -z-0" />
-
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-6 relative overflow-hidden">
             <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-5 border-b border-slate-100 pb-6">
               <div className="space-y-2.5 max-w-3xl">
                 {/* Breadcrumb Hierarchy */}
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 flex-wrap">
-                  <span className="text-blue-700 font-bold bg-blue-50 px-2.5 py-0.5 rounded-lg border border-blue-100">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 flex-wrap">
+                  <span className="text-[#2563EB] font-bold bg-blue-50 px-2.5 py-0.5 rounded-lg border border-blue-100">
                     {currentSubject.name}
                   </span>
                   <span>/</span>
@@ -653,9 +657,9 @@ export function CoursesCatalogClient() {
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-2.5 text-xs text-slate-500 pt-2 border-t border-slate-100 flex-wrap">
+                        <div className="flex items-center gap-2.5 text-xs text-slate-600 pt-2 border-t border-slate-100 flex-wrap">
                           <span className="flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5 text-slate-400" /> {lesson.time}
+                            <Clock className="w-3.5 h-3.5 text-slate-500" /> {lesson.time}
                           </span>
                           <span>•</span>
                           <span>{lesson.level}</span>
@@ -663,9 +667,9 @@ export function CoursesCatalogClient() {
                           {isLive || (isReady && lesson.href !== "#") ? (
                             <Link
                               href={`${lesson.href}#practice-section`}
-                              className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline flex items-center gap-1"
+                              className="font-bold text-[#2563EB] hover:underline flex items-center gap-1"
                             >
-                              <span>🎯 {lesson.practiceCount}</span>
+                              <span>{lesson.practiceCount}</span>
                             </Link>
                           ) : (
                             <span>{lesson.practiceCount}</span>
@@ -678,7 +682,7 @@ export function CoursesCatalogClient() {
                           <div className="flex items-center gap-2">
                             <Link
                               href={lesson.href}
-                              className="inline-flex items-center justify-center gap-1.5 flex-1 py-2.5 px-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition-all shadow-xs"
+                              className="inline-flex items-center justify-center gap-1.5 flex-1 min-h-[40px] py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs transition-colors"
                             >
                               <span>Học lý thuyết</span>
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -686,21 +690,21 @@ export function CoursesCatalogClient() {
 
                             <Link
                               href={`${lesson.href}#practice-section`}
-                              className="inline-flex items-center justify-center gap-1.5 flex-1 py-2.5 px-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-black text-xs transition-all shadow-sm shadow-indigo-500/20"
+                              className="inline-flex items-center justify-center gap-1.5 flex-1 min-h-[40px] py-2.5 px-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs transition-colors shadow-2xs"
                             >
-                              <span>🎯 Luyện tập</span>
+                              <span>Luyện tập</span>
                             </Link>
                           </div>
                         ) : isReady ? (
                           <button
                             disabled
-                            className="w-full py-2.5 px-4 rounded-2xl bg-blue-50 text-blue-600 border border-blue-200/60 font-bold text-xs cursor-not-allowed"
+                            className="w-full min-h-[40px] py-2.5 px-4 rounded-xl bg-blue-50 text-[#2563EB] border border-blue-200 font-bold text-xs cursor-not-allowed"
                           >
                             Sẵn sàng xuất bản
                           </button>
                         ) : (
-                          <div className="flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-2xl bg-slate-100 text-slate-400 font-bold text-xs cursor-not-allowed select-none">
-                            <Lock className="w-3.5 h-3.5 text-slate-400" />
+                          <div className="flex items-center justify-center gap-1.5 w-full min-h-[40px] py-2.5 px-4 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs cursor-not-allowed select-none">
+                            <Lock className="w-3.5 h-3.5 text-slate-500" />
                             <span>Sắp ra mắt</span>
                           </div>
                         )}

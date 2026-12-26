@@ -1,0 +1,1164 @@
+{
+  "id": "hsa-math-3038",
+  "title": "Đề Thi ĐGNL Chuẩn HSA (Phần 1: Tư Duy Định Lượng) #3038",
+  "description": "Đề thi được sinh tự động từ Ngân Hàng Câu Hỏi Tập Trung HSA (50 câu hỏi, tối đa 2-3 chùm câu hỏi/phần).",
+  "category": "quantitative",
+  "durationMinutes": 75,
+  "totalQuestions": 50,
+  "isPublished": true,
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Phần 1: Tư duy định lượng (Toán học & Xử lý số liệu)",
+      "durationMinutes": 75,
+      "questions": [
+        {
+          "id": "dinh-luong-08-q2",
+          "questionNumber": 1,
+          "text": "Bất phương trình $\\left(\\frac{1}{2}\\right)^{x^2-5x} \\geq 64$ có tập nghiệm là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "$[3;+\\infty)$."
+            },
+            {
+              "id": "opt-2-b",
+              "text": "$(-\\infty;2]$."
+            },
+            {
+              "id": "opt-2-c",
+              "text": "$[2;3]$."
+            },
+            {
+              "id": "opt-2-d",
+              "text": "$(2;3)$."
+            }
+          ],
+          "correctAnswerId": "opt-2-c",
+          "explanation": "Bất phương trình đã cho tương đương với $2^{-x^2+5x} \\geq 2^6 \\Leftrightarrow -x^2+5x \\geq 6 \\Leftrightarrow x^2-5x+6 \\leq 0 \\Leftrightarrow 2 \\leq x \\leq 3$.\nVậy, tập nghiệm của bất phương trình đã cho là $S = [2; 3]$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-07-q2",
+          "questionNumber": 2,
+          "text": "Cho đường thẳng $a$ song song với mặt phẳng $(P)$ . Mặt phẳng $(Q)$ chứa đường thẳng $a$ và cắt mặt phẳng $(P)$ theo giao tuyến là đường thẳng $b$ . Vị trí tương đối của hai đường thẳng $a$ và $b$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "chéo nhau."
+            },
+            {
+              "id": "opt-2-b",
+              "text": "cắt nhau."
+            },
+            {
+              "id": "opt-2-c",
+              "text": "song song."
+            },
+            {
+              "id": "opt-2-d",
+              "text": "trùng nhau."
+            }
+          ],
+          "correctAnswerId": "opt-2-c",
+          "explanation": "Ta có $\\left\\{\\begin{array}{l} a \\subset (Q) \\\\ a \\parallel (P) \\\\ (P) \\cap (Q) = b \\end{array}\\right. \\Rightarrow a \\parallel b.$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-01-q30",
+          "questionNumber": 3,
+          "text": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên đoạn $[-2; 1]$ thỏa mãn $f(0) = 3$ và $(f(x))^2 \\cdot f'(x) = 3x^2 + 4x + 2$. Giá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[-2; 1]$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-30-a",
+              "text": "$2\\sqrt[3]{42}$."
+            },
+            {
+              "id": "opt-30-b",
+              "text": "$2\\sqrt[3]{15}$."
+            },
+            {
+              "id": "opt-30-c",
+              "text": "$\\sqrt[3]{42}$."
+            },
+            {
+              "id": "opt-30-d",
+              "text": "$\\sqrt[3]{15}$."
+            }
+          ],
+          "correctAnswerId": "opt-30-c",
+          "explanation": "**Ta có:** $(f(x))^2 \\cdot f'(x) = 3x^2 + 4x + 2$ (*)\nLấy nguyên hàm 2 vế của phương trình trên ta được\n$\\int (f(x))^2 \\cdot f'(x)dx = \\int (3x^2 + 4x + 2)dx \\Leftrightarrow \\int (f(x))^2 d(f(x)) = x^3 + 2x^2 + 2x + C$\n$\\Leftrightarrow \\frac{(f(x))^3}{3} = x^3 + 2x^2 + 2x + C \\Leftrightarrow (f(x))^3 = 3\\left(x^3 + 2x^2 + 2x + C\\right)$ (1)\nTheo đề bài $f(0) = 3$ nên từ\n- **(1)** ta có $(f(0))^3 = 3\\left(0^3 + 2 \\cdot 0^2 + 2 \\cdot 0 + C\\right) \\Leftrightarrow 27 = 3C \\Leftrightarrow C = 9$\n\n$\\Rightarrow (f(x))^3 = 3\\left(x^3 + 2x^2 + 2x + 9\\right) \\Rightarrow f(x) = \\sqrt[3]{3\\left(x^3 + 2x^2 + 2x + 9\\right)}$.\nTiếp theo chúng ta tìm giá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[-2; 1]$.\nCÁCH 1.\nVì $x^3 + 2x^2 + 2x + 9 = x^2(x + 2) + 2(x + 2) + 5 > 0, \\forall x \\in [-2; 1]$ nên $f(x)$ có đạo hàm trên $[-2; 1]$ và\n$f'(x) = \\frac{3\\left(3x^2 + 4x + 2\\right)}{3\\sqrt[3]{\\left[3\\left(x^3 + 2x^2 + 2x + 9\\right)\\right]^2}} = \\frac{3x^2 + 4x + 2}{\\sqrt[3]{\\left[3\\left(x^3 + 2x^2 + 2x + 9\\right)\\right]^2}} > 0, \\forall x \\in [-2; 1]$.\n$\\Rightarrow$ Hàm số $y = f(x)$ đồng biến trên $[-2; 1] \\Rightarrow \\max_{[-2; 1]} f(x) = f(1) = \\sqrt[3]{42}$.\nVậy $\\max_{[-2; 1]} f(x) = f(1) = \\sqrt[3]{42}$.\nCÁCH 2.\n$f(x) = \\sqrt[3]{3\\left(x^3 + 2x^2 + 2x + 9\\right)} = \\sqrt[3]{3\\left(x + \\frac{2}{3}\\right)^3 + 2\\left(x + \\frac{2}{3}\\right) + \\frac{223}{9}}$.\nVì các hàm số $y = 3\\left(x + \\frac{2}{3}\\right)^3$, $y = 2\\left(x + \\frac{2}{3}\\right) + \\frac{223}{9}$ đồng biến trên $\\mathbb{R}$ nên hàm số\n$y = \\sqrt[3]{3\\left(x + \\frac{2}{3}\\right)^3 + 2\\left(x + \\frac{2}{3}\\right) + \\frac{223}{9}}$ cũng đồng biến trên $\\mathbb{R}$. Do đó, hàm số $y = f(x)$ đồng biến trên $[-2; 1]$.\nVậy $\\max_{[-2; 1]} f(x) = f(1) = \\sqrt[3]{42}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q26",
+          "questionNumber": 4,
+          "text": "Biết rằng cửa hàng đề ra kế hoạch lợi nhuận trung bình mỗi tháng ít nhất phải đạt 250 triệu đồng. Khẳng định nào sau đây là đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-26-a",
+              "text": "Cửa hàng không đạt được kế hoạch đề ra và chỉ đạt 95,16% theo kế hoạch."
+            },
+            {
+              "id": "opt-26-b",
+              "text": "Cửa hàng vượt mức kế hoạch đề ra và đạt 102,87% theo kế hoạch."
+            },
+            {
+              "id": "opt-26-c",
+              "text": "Cửa hàng vượt mức kế hoạch đề ra và đạt 132,16% theo kế hoạch."
+            },
+            {
+              "id": "opt-26-d",
+              "text": "Cửa hàng không đạt được kế hoạch đề ra và chỉ đạt 91,87% theo kế hoạch."
+            }
+          ],
+          "correctAnswerId": "opt-26-d",
+          "explanation": "Lợi nhuận mỗi tháng của cửa hàng đạt được là:\n\n| Tháng 1 | Tháng 2 | Tháng 3 | Tháng 4 | Tháng 5 | Tháng 6 |\n|---|---|---|---|---|---|\n| 261,3 | 215 | 259,8 | 256,6 | 192,9 | 192,5 |\n\nTrung bình mỗi tháng, cửa hàng đạt lợi nhuận là $\\frac{261,3+215+259,8+256,6+192,9+192,5}{6} \\approx 229,68$ (triệu đồng).\nVậy cửa hàng không đạt được kế hoạch đề ra, chỉ đạt $\\frac{229,68}{250}.100\\% \\approx 91,87\\%$ kế hoạch đề ra.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q3",
+          "questionNumber": 5,
+          "text": "Hệ số của $x^2y^2$ trong khai triển nhị thức Newton của $(x + 2y)^4$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-3-a",
+              "text": "$16$."
+            },
+            {
+              "id": "opt-3-b",
+              "text": "$32$."
+            },
+            {
+              "id": "opt-3-c",
+              "text": "$8$."
+            },
+            {
+              "id": "opt-3-d",
+              "text": "$24$."
+            }
+          ],
+          "correctAnswerId": "opt-3-d",
+          "explanation": "Số hạng tổng quát là $C_n^k a^k b^{n-k} = C_4^k x^k(2y)^{2-k} = C_4^k.2^k.x^k y^{2-k}$.\nSố hạng chứa $x^2y^2$ ứng với $k = 2$. Vậy hệ số của $x^2y^2$ là $C_4^2.2^2 = 24$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q15",
+          "questionNumber": 6,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc khoảng $(-2021; 2021)$ để hàm số $y = 2x^3 - 3(2m + 1)x^2 + 6m(m + 1)x + 2$ đồng biến trên khoảng $(2; +\\infty)$ ?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-15-a",
+              "text": "2022 ."
+            },
+            {
+              "id": "opt-15-b",
+              "text": "2021 ."
+            },
+            {
+              "id": "opt-15-c",
+              "text": "2020 ."
+            },
+            {
+              "id": "opt-15-d",
+              "text": "4041 ."
+            }
+          ],
+          "correctAnswerId": "opt-15-a",
+          "explanation": "**Ta có:** $y' = 6x^2 - 6(2m + 1)x + 6m(m + 1)$.\nXét $y' = 0 \\Leftrightarrow 6x^2 - 6(2m + 1)x + 6m(m + 1) = 0$.\n$\\Delta' = 9(2m + 1)^2 - 36m(m + 1) = 9 \\Rightarrow \\begin{bmatrix} x = m \\\\ x = m + 1 \\end{bmatrix}$.\nBảng xét dấu $y'$ :\nĐể hàm số đồng biến trên khoảng $(2; +\\infty) \\Rightarrow y' \\ge 0, \\forall x \\in (2; +\\infty) \\Rightarrow m + 1 \\le 2 \\Leftrightarrow m \\le 1$.\n$m \\in (-2021; 2021) \\Rightarrow m \\in \\{-2020; -2019; \\dots; 0; 1\\} \\Rightarrow$ có 2022 giá trị $m$ thỏa mãn ycbt.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-12-q20",
+          "questionNumber": 7,
+          "text": "Biết hệ phương trình $\\begin{cases} \\sqrt{x+\\sqrt{y}} + \\sqrt{x-\\sqrt{y}} = 2, (1) \\\\ \\sqrt{y+\\sqrt{x}} - \\sqrt{y-\\sqrt{x}} = 1, (2) \\end{cases}$ có nghiệm duy nhất $(x_0; y_0)$. Khẳng định nào sau đây đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-20-a",
+              "text": "$x_0y_0 = \\frac{17}{3}$."
+            },
+            {
+              "id": "opt-20-b",
+              "text": "$x_0.y_0 = -\\frac{5}{17}$"
+            },
+            {
+              "id": "opt-20-c",
+              "text": "$y_0 - x_0 = -\\frac{1}{4}$."
+            },
+            {
+              "id": "opt-20-d",
+              "text": "$x_0 - y_0 = -\\frac{1}{4}$."
+            }
+          ],
+          "correctAnswerId": "opt-20-d",
+          "explanation": "Điều kiện: $\\begin{cases} y \\ge \\sqrt{x} \\\\ x \\ge \\sqrt{y} \\end{cases}$.\n\n**Ta có:**\n$HPT \\Leftrightarrow \\begin{cases} x + \\sqrt{y} + x - \\sqrt{y} + 2\\sqrt{(x+\\sqrt{y})(x-\\sqrt{y})} = 4 \\\\ y + \\sqrt{x} + y - \\sqrt{x} - 2\\sqrt{(y+\\sqrt{x})(y-\\sqrt{x})} = 1 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} 2x + 2\\sqrt{x^2 - y} = 4 \\\\ 2y - 2\\sqrt{(y+\\sqrt{x})(y-\\sqrt{x})} = 1 \\end{cases} \\Leftrightarrow \\begin{cases} \\sqrt{x^2-y} = 2 - x \\\\ 2y - 1 = 2\\sqrt{y^2-x} \\end{cases}$\n$\\Leftrightarrow \\begin{cases} x \\le 2 \\\\ 4x - y = 4 \\\\ y \\ge \\frac{1}{2} \\\\ 4x - 4y = -1 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{17}{12} \\\\ y = \\frac{5}{3} \\end{cases}$\nVậy hệ phương trình có nghiệm $\\left(\\frac{17}{12}; \\frac{5}{3}\\right)$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-03-q2",
+          "questionNumber": 8,
+          "text": "Bình có 4 cây bút chì khác nhau và 5 cây bút mực khác nhau. Bình cần chọn một cây bút để tặng bạn, hỏi Bình có bao nhiêu cách chọn?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "9"
+            },
+            {
+              "id": "opt-2-b",
+              "text": "5"
+            },
+            {
+              "id": "opt-2-c",
+              "text": "4"
+            },
+            {
+              "id": "opt-2-d",
+              "text": "20"
+            }
+          ],
+          "correctAnswerId": "opt-2-a",
+          "explanation": "Bạn Bình chọn bút chì có 4 cách, chọn bút mực có 5 cách. Theo quy tắc cộng bạn Bình có 9 cách chọn bút để tặng bạn.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-06-q4",
+          "questionNumber": 9,
+          "text": "Cho hình chóp $S.ABC$ có $SA$ vuông góc với $(ABC)$, $\\Delta ABC$ vuông tại $A$. Góc giữa hai đường thẳng $AB$ và $SC$ bằng:",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-4-a",
+              "text": "$\\frac{\\pi}{4}$"
+            },
+            {
+              "id": "opt-4-b",
+              "text": "$\\frac{3\\pi}{4}$"
+            },
+            {
+              "id": "opt-4-c",
+              "text": "$\\frac{\\pi}{3}$"
+            },
+            {
+              "id": "opt-4-d",
+              "text": "$\\frac{\\pi}{2}$"
+            }
+          ],
+          "correctAnswerId": "opt-4-d",
+          "explanation": "Ta có $AB \\perp SA$ và $AB \\perp AC \\Rightarrow AB \\perp (SAC) \\Rightarrow AB \\perp SC$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-03-q28",
+          "questionNumber": 10,
+          "text": "Một cửa hàng điện máy dự định bán hai loại TV là 41 inch và 60 inch với số vốn ban đầu không vượt quá 840 triệu đồng. TV 41 inch có giá mua vào là 13,2 triệu đồng còn TV 60 inch là 24 triệu đồng. Lợi nhuận khi bán TV 41 inch là 2,5 triệu đồng còn TV 60 inch là 3 triệu đồng. Cửa hàng ước tính nhập không quá 44 chiếc TV. Vậy cửa hàng nên nhập bao nhiêu chiếc TV mỗi loại để lợi nhuận thu được là lớn nhất?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-28-a",
+              "text": "44 TV 60 inch."
+            },
+            {
+              "id": "opt-28-b",
+              "text": "20 TV 41 inch và 24 TV 60 inch."
+            },
+            {
+              "id": "opt-28-c",
+              "text": "40 TV 41 inch và 4 TV 60 inch."
+            },
+            {
+              "id": "opt-28-d",
+              "text": "44 TV 41 inch."
+            }
+          ],
+          "correctAnswerId": "opt-28-b",
+          "explanation": "Giả sử số lượng TV 41 inch và 60 inch của cửa hàng nhập lần lượt là $x, y\\left(x, y \\geq 0, x, y \\in \\mathbb{N}\\right)$. Số vốn không quá 840 triệu đồng. Do đó $13,2 x+24 y \\leq 840$ hay $11 x+20 y \\leq 700$. Cửa hàng nhập không quá 44 chiếc TV, tức là $x+y \\leq 44$.\nHệ bất phương trình biểu diễn mối liên hệ giữa $x, y \\in \\mathbb{N}$ là $\\left\\{\\begin{array}{l}x \\geq 0 \\\\ y \\geq 0 \\\\ 11 x+20 y \\leq 700 \\\\ x+y \\leq 44\\end{array}\\right.$.\nMiền nghiệm của hệ bất phương trình trên là miền tứ giác $OABC$ (kể cả các cạnh) với $O(0 ; 0), A(0 ; 35), B(20 ; 24), C(44 ; 0)$ với $x, y \\in \\mathbb{N}$.\nLợi nhuận của cửa hàng là $P=2,5 x+3 y$. Để lợi nhuận cửa hàng là lớn nhất thì biểu thức $P=2,5 x+3 y$ đạt giá trị lớn nhất tại cặp số $(x ; y)$ là tọa độ của một trong 4 đỉnh trên.\n\n**Ta có:**\n$P(0 ; 0)=2,5.0+3.0=0$;\n$P(0 ; 35)=2,5.0+3.35=105$;\n$P(20 ; 24)=2,5.20+3.24=122$;\n$P(44 ; 0)=2,5.44+3.0=110$.\nVậy cửa hàng đạt lợi nhuận lớn nhất khi nhập 20 chiếc TV 41 inch và 24 chiếc TV 60 inch.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-01-q27",
+          "questionNumber": 11,
+          "text": "Tìm hệ số của $x^9$ trong khai triển $P(x) = x(1 - 2x^4)^5 + x^3(1 + x^2)^5$.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-27-a",
+              "text": "$5$."
+            },
+            {
+              "id": "opt-27-b",
+              "text": "$10$."
+            },
+            {
+              "id": "opt-27-c",
+              "text": "$50$."
+            },
+            {
+              "id": "opt-27-d",
+              "text": "$45$."
+            }
+          ],
+          "correctAnswerId": "opt-27-c",
+          "explanation": "Để tìm hệ số của $x^9$ trong khai triển $P(x)$, ta cần tìm hệ số của $x^8$ trong khai triển $(1 - 2x^4)^5$ và hệ số của $x^6$ trong khai triển $(1 + x^2)^5$.\n\n**Ta có:**\n$(1 - 2x^4)^5 = 1 - 5.2x^4 + 10.(2x^4)^2 - 10.(2x^4)^3 + 5.(2x^4)^4 - (2x^4)^5$\n$= 1 - 10x^4 + 40x^8 - 80x^{12} + 80x^{16} - 32x^{20}$\n$(1 + x^2)^5 = 1 + 5x^2 + 10.(x^2)^2 + 10.(x^2)^3 + 5.(x^2)^4 + (x^2)^5$\n$= 1 + 5x^2 + 10x^4 + 10x^6 + 5x^8 + x^{10}$\nSuy ra $P(x) = \\dots + x.40x^8 + \\dots + x^3.10x^6 = \\dots + 50x^9 + \\dots$\nVậy hệ số của $x^9$ trong khai triển $P(x)$ là $50$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q9",
+          "questionNumber": 12,
+          "text": "Trong không gian $Oxyz$, cho hai điểm $A(2;1;3)$, $B(1;-1;5)$. Độ dài đoạn thẳng $AB$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-9-a",
+              "text": "$5$."
+            },
+            {
+              "id": "opt-9-b",
+              "text": "$4$."
+            },
+            {
+              "id": "opt-9-c",
+              "text": "$3$."
+            },
+            {
+              "id": "opt-9-d",
+              "text": "$6$."
+            }
+          ],
+          "correctAnswerId": "opt-9-c",
+          "explanation": "**Ta có:** $AB = \\sqrt{(1 - 2)^2 + (-1 - 1)^2 + (5 - 3)^2} = \\sqrt{1 + 4 + 4} = 3$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-14-q3",
+          "questionNumber": 13,
+          "text": "Tìm mệnh đề đúng trong các mệnh đề sau đây.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-3-a",
+              "text": "Nếu hai $\\text{mp } (P)$ và $\\text{mp } (Q)$ song song với nhau thì mọi đường thẳng nằm trong $\\text{mp } (P)$ đều song song với $(Q)$"
+            },
+            {
+              "id": "opt-3-b",
+              "text": "Nếu hai $\\text{mp } (P)$ và $\\text{mp } (Q)$ song song với nhau thì mọi đường thẳng nằm trong $\\text{mp } (P)$ đều song song với mọi đường thẳng nằm trong $\\text{mp } (Q)$"
+            },
+            {
+              "id": "opt-3-c",
+              "text": "Nếu hai đường thẳng song song với nhau lần lượt nằm trong hai mặt phẳng phân biệt $(P)$ và $(Q)$ thì $(P)$ và $(Q)$ song song với nhau"
+            },
+            {
+              "id": "opt-3-d",
+              "text": "Qua một điểm nằm ngoài mặt phẳng cho trước ta vẽ được một và chỉ một đường thẳng song song với mặt phẳng cho trước đó"
+            }
+          ],
+          "correctAnswerId": "opt-3-b",
+          "explanation": "Mệnh đề đúng là: Nếu hai $\\text{mp } (P)$ và $\\text{mp } (Q)$ song song với nhau thì mọi đường thẳng nằm trong $\\text{mp } (P)$ đều song song với mọi đường thẳng nằm trong $\\text{mp } (Q)$ .",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-06-q16",
+          "questionNumber": 14,
+          "text": "Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng $a$ , góc giữa mặt bên và mặt đáy bằng $60^{\\circ}$ . Gọi $N$ , $M$ lần lượt là trung điểm của các cạnh $AB$ , $BC$ . Khoảng cách từ điểm $C$ đến mặt phẳng $(SMN)$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-16-a",
+              "text": "$\\frac{7\\sqrt{13}}{26}$ ."
+            },
+            {
+              "id": "opt-16-b",
+              "text": "$\\frac{5a\\sqrt{13}}{26}$ ."
+            },
+            {
+              "id": "opt-16-c",
+              "text": "$\\frac{3a\\sqrt{13}}{26}$ ."
+            },
+            {
+              "id": "opt-16-d",
+              "text": "$\\frac{a\\sqrt{13}}{26}$ ."
+            }
+          ],
+          "correctAnswerId": "opt-16-c",
+          "explanation": "Gọi $G$ là trọng tâm tam giác $ABC$ , khi đó $SG \\perp (ABC)$ .\\nTa có: $\\left\\{\\begin{matrix} BC \\perp AM \\\\ BC \\perp SG \\end{matrix}\\right. \\Rightarrow BC \\perp (SAM) \\Rightarrow BC \\perp SM$.\\nTa có: $\\left\\{\\begin{matrix} (SBC) \\cap (ABC) = BC \\\\ AM \\subset (ABC), AM \\perp BC \\\\ SM \\subset (SBC), SM \\perp BC \\end{matrix}\\right. \\Rightarrow (\\widehat{(SBC),(ABC)}) = \\widehat{SMG} = 60^{\\circ}$.\\nTa có: $GM = \\frac{1}{3}AM = \\frac{1}{3}\\cdot \\frac{a\\sqrt{3}}{2} = \\frac{a\\sqrt{3}}{6}$ nên suy ra $SG = GM \\cdot \\tan \\widehat{SMG} = \\frac{a\\sqrt{3}}{6} \\cdot \\tan 60^{\\circ} = \\frac{a}{2}$.\\nGọi $K$ là giao điểm của $BG$ với $MN$ , khi đó $BG \\perp MN$ , nên suy ra $MN \\perp (SGK)$.\\nKể $GH \\perp SK$ , với $H \\in SK$ . Từ $MN \\perp (SGK) \\Rightarrow MN \\perp GH$.\\nTừ $\\left\\{\\begin{matrix} GH \\perp SK \\\\ GH \\perp MN \\end{matrix}\\right. \\Rightarrow GH \\perp (SMN)$, do đó $GH = d(G;(SMN))$.\\nVì $\\frac{CN}{GN} = 3$ nên $d(C;(SMN)) = 3d(G;(SMN)) = 3GH$.\\nTa có $GN = \\frac{1}{3}CN = \\frac{1}{3} \\cdot \\frac{a\\sqrt{3}}{2} = \\frac{a\\sqrt{3}}{6}$ , $GK = \\sqrt{GN^2 - NK^2} = \\sqrt{\\left(\\frac{a\\sqrt{3}}{6}\\right)^2 - \\left(\\frac{a}{4}\\right)^2} = \\frac{a}{4\\sqrt{3}}$ .\\n$\\frac{1}{GH^2} = \\frac{1}{GK^2} + \\frac{1}{SG^2} = \\frac{1}{\\left(\\frac{a}{4\\sqrt{3}}\\right)^2} + \\frac{1}{\\left(\\frac{a}{2}\\right)^2} = \\frac{48}{a^2} + \\frac{4}{a^2} = \\frac{52}{a^2} \\Rightarrow GH = \\frac{a}{2\\sqrt{13}} = \\frac{a\\sqrt{13}}{26}$ .\\nVậy $d(C;(SMN)) = 3GH = \\frac{3a\\sqrt{13}}{26}$ .",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q48",
+          "questionNumber": 15,
+          "text": "Bình quân giá bán lẻ điện của 1 kWh của điện áp nào là thấp nhất?\n\n![biểu đồ cột](/Images/fig_cau_0048_stem_0_005e0a.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-48-a",
+              "text": "Điện áp từ 110 kV trở lên."
+            },
+            {
+              "id": "opt-48-b",
+              "text": "Điện áp từ 6 kV đến dưới 22 kV."
+            },
+            {
+              "id": "opt-48-c",
+              "text": "Điện áp từ 22 kV đến dưới 110 kV."
+            },
+            {
+              "id": "opt-48-d",
+              "text": "Điện áp dưới 6 kV."
+            }
+          ],
+          "correctAnswerId": "opt-48-a",
+          "explanation": "Bảng số liệu:\n\n| | Giờ bình thường | Giờ thấp điểm | Giờ cao điểm | Bình quân giá bán lẻ 1 kWh |\n|---|---|---|---|---|\n| Điện áp từ 110 kV trở lên | 1649 | 1044 | 2973 | 1888,67 |\n| Điện áp từ 22 kV đến dưới 110 kV | 1669 | 1084 | 3093 | 1948,67 |\n| Điện áp từ 6 kV đến dưới 22 kV | 1729 | 1124 | 3194 | 2015,67 |\n| Điện áp dưới 6 kV | 1809 | 1184 | 3314 | 2102,33 |\n\nVậy bình quân giá bán lẻ điện của 1 kWh của điện áp từ 110 kV trở lên là thấp nhất.",
+          "imageUrl": "/Images/fig_cau_0048_stem_0_005e0a.png",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q14",
+          "questionNumber": 16,
+          "text": "Phương trình $\\cos 2x + 5 = 2 \\left(2 - \\cos x\\right) \\left(\\sin x - \\cos x\\right)$ khi đặt $t = \\cos x - \\sin x$ ta được",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-14-a",
+              "text": "$t^2 + 4t + 3 = 0$"
+            },
+            {
+              "id": "opt-14-b",
+              "text": "$t^2 - 3t - 4 = 0$"
+            },
+            {
+              "id": "opt-14-c",
+              "text": "$t^2 - 4t - 5 = 0$"
+            },
+            {
+              "id": "opt-14-d",
+              "text": "$t^2 + 3t + 2 = 0$"
+            }
+          ],
+          "correctAnswerId": "opt-14-c",
+          "explanation": "Ta có\n$\\Leftrightarrow \\left(\\cos^2 x - \\sin^2 x\\right) + 5 = 2 \\left(2 - \\cos x\\right) \\left(\\sin x - \\cos x\\right)$\n$\\Leftrightarrow \\left(\\cos x - \\sin x\\right) \\left(\\cos x + \\sin x + 4 - 2 \\cos x\\right) + 5 = 0$\n$\\Leftrightarrow \\left(\\cos x - \\sin x\\right) \\left(\\sin x - \\cos x + 4\\right) + 5 = 0$\n$t = \\cos x - \\sin x$\n$\\Rightarrow t \\left(4 - t\\right) + 5 = 0 \\Leftrightarrow t^2 - 4t - 5 = 0$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-09-q16",
+          "questionNumber": 17,
+          "text": "Cho hàm số $f(x) = (x + 1)\\left(1 + \\frac{x}{2}\\right)^2 \\dots \\left(1 + \\frac{x}{n}\\right)^n$, với $n \\in \\mathbb{N}^*$. Giá trị $f'(0)$ bằng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-16-a",
+              "text": "$0$."
+            },
+            {
+              "id": "opt-16-b",
+              "text": "$1$."
+            },
+            {
+              "id": "opt-16-c",
+              "text": "$n$."
+            },
+            {
+              "id": "opt-16-d",
+              "text": "$\\frac{1}{n}$."
+            }
+          ],
+          "correctAnswerId": "opt-16-c",
+          "explanation": "Xét với $x \\ge 0$.\n\n**Ta có:** $f(0) = (1 + 0)(1 + 0)^2 \\dots (1 + 0)^n = 1$.\n\n**Ta có:** $f(x) = (x + 1)\\left(1 + \\frac{x}{2}\\right)^2 \\dots \\left(1 + \\frac{x}{n}\\right)^n \\Leftrightarrow \\ln f(x) = \\ln \\left[(x + 1)\\left(1 + \\frac{x}{2}\\right)^2 \\dots \\left(1 + \\frac{x}{n}\\right)^n\\right]$\n$\\Leftrightarrow \\ln f(x) = \\ln(x + 1) + 2\\ln\\left(1 + \\frac{x}{2}\\right) + \\dots + n\\ln\\left(1 + \\frac{x}{n}\\right)$.\nLấy đạo hàm hai vế ta được\n$\\frac{f'(x)}{f(x)} = \\frac{1}{x + 1} + \\frac{1}{1 + \\frac{x}{2}} + \\dots + \\frac{1}{1 + \\frac{x}{n}} \\Rightarrow f'(0) = \\underbrace{(1 + 1 + \\dots + 1)}_{n} . f(0) = n$.\nVậy $f'(0) = n$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-11-q10",
+          "questionNumber": 18,
+          "text": "Tập đoàn X có 6 công ty con A, B, C, D, E, F. Trong năm 2020, tỷ lệ doanh thu của các công ty này được biểu thị như biểu đồ sau:\\nNếu doanh thu của công ty E tăng 20% vào năm 2021 và doanh thu của các công ty khác không thay đổi thì doanh thu của tập đoàn X tăng bao nhiêu phần trăm?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-10-a",
+              "text": "2,8 ."
+            },
+            {
+              "id": "opt-10-b",
+              "text": "3,5 ."
+            },
+            {
+              "id": "opt-10-c",
+              "text": "1,8 ."
+            },
+            {
+              "id": "opt-10-d",
+              "text": "4,2 ."
+            }
+          ],
+          "correctAnswerId": "opt-10-a",
+          "explanation": "Gọi doanh thu của công ty E năm 2020 là $a$ .\\nTổng doanh thu của tập đoàn X năm 2020 là $\\frac{100a}{14} = \\frac{50a}{7}$ .\\nDoanh thu của công ty E năm 2021 tăng 20% .\\nSuy ra doanh thu của công ty E năm 2021 tăng $0,2a$ so với năm 2020.\\nTổng doanh thu của tập đoàn X năm 2021 là $\\frac{50a}{7} + 0,2a = \\frac{257a}{35}$ .\\nSuy ra tổng doanh thu của tập đoàn X tăng $\\frac{\\frac{257a}{35} - \\frac{50a}{7}}{\\frac{50a}{7}} \\cdot 100\\% = 2,8\\%$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-08-q50",
+          "questionNumber": 19,
+          "text": "Điều nào sau đây là đúng về công ty Cognizant?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-50-a",
+              "text": "Doanh thu của công ty tăng trưởng tốt hơn trong giai đoạn 1998 – 2000 so với giai đoạn 1997 – 1999."
+            },
+            {
+              "id": "opt-50-b",
+              "text": "Tốc độ tăng trưởng của doanh thu công ty trong giai đoạn 1997 – 1999 gấp khoảng 3,6 lần so với giai đoạn 1998 – 2000."
+            },
+            {
+              "id": "opt-50-c",
+              "text": "Trong giai đoạn 1997 – 1998, doanh thu của công ty Cognizant chỉ bằng khoảng 30% so với Tata Consultancy Services."
+            },
+            {
+              "id": "opt-50-d",
+              "text": "Trong giai đoạn 1998 – 1999, doanh thu của công ty Cognizant gấp khoảng 2,3 lần so với Silverline Technologies."
+            }
+          ],
+          "correctAnswerId": "opt-50-b",
+          "explanation": "- Tốc độ tăng trưởng của công ty trong giai đoạn 1997 – 1999 là $\\frac{290,03-113,16}{113,16} \\approx 156,3\\%$, cao hơn và gấp khoảng $\\frac{156,3}{42,83} \\approx 3$, 6 lần so với tốc độ tăng trưởng của công ty trong giai đoạn 1998 – 2000.\n- Trong giai đoạn 1997 – 1998, doanh thu của công ty Cognizant chỉ bằng khoảng $\\frac{113,16}{955,27} \\approx 12\\%$ so với Tata Consultancy Services.\n- Trong giai đoạn 1998 – 1999, doanh thu của công ty Cognizant gấp khoảng $\\frac{290,03}{103,95} \\approx 2$, 8 lần so với Silverline Technologies.",
+          "imageUrl": "/Images/fig_cau_0048_table_revenue.png",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-11-q8",
+          "questionNumber": 20,
+          "text": "Cho hình chớp $S.ABCD$, đáy $ABCD$ là hình chữ nhật $AB = 12, BC = 24, SA = 12$ và $SA \\perp (ABCD)$. Khoảng cách giữa hai đường thẳng $AC$ và $SB$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-8-a",
+              "text": "$10\\sqrt{3}$."
+            },
+            {
+              "id": "opt-8-b",
+              "text": "$8\\sqrt{2}$."
+            },
+            {
+              "id": "opt-8-c",
+              "text": "$8$."
+            },
+            {
+              "id": "opt-8-d",
+              "text": "$6$."
+            }
+          ],
+          "correctAnswerId": "opt-8-c",
+          "explanation": "![hình khối chóp S.ABCD](/Images/fig_cau_0008_expl_0_4c02a1.png)\n\nDựng hình bình hành $ACBK$. Do $AC \\parallel BK$ nên $d(AC, SB) = d(AC, (SBK)) = d(A, (SBK))$\nHạ $AI \\perp BK$, $AH \\perp SI$\nKhi đó $BK \\perp SA \\Rightarrow BK \\perp (SAI) \\Rightarrow BK \\perp AH$\nMặt khác, do $SI \\perp AH$ nên $AH \\perp (SBK)$\nXét $\\triangle SAI$ ta có\n$\\frac{1}{AH^2} = \\frac{1}{SA^2} + \\frac{1}{AI^2} = \\frac{1}{SA^2} + \\frac{1}{AK^2} + \\frac{1}{AB^2} = \\frac{1}{144} + \\frac{1}{576} + \\frac{1}{144} = \\frac{9}{576} = \\frac{1}{64} \\Rightarrow AH = 8$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-14-q4",
+          "questionNumber": 21,
+          "text": "Cho hình lăng trụ đứng $ABC.A'B'C'$ có tam giác $ABC$ vuông tại $A$ , $AB = AA' = a$ , $AC = 2a$ . Tính thể tích khối lăng trụ đã cho.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-4-a",
+              "text": "$\\frac{a^3}{3}$."
+            },
+            {
+              "id": "opt-4-b",
+              "text": "$\\frac{2a^3}{3}$."
+            },
+            {
+              "id": "opt-4-c",
+              "text": "$a^3$."
+            },
+            {
+              "id": "opt-4-d",
+              "text": "$2a^3$."
+            }
+          ],
+          "correctAnswerId": "opt-4-c",
+          "explanation": "![khối lăng trụ đứng](/Images/fig_cau_0004_expl_0_ff239c.png)\n\nLăng trụ đứng $ABC.A'B'C' \\Rightarrow AA' \\perp (ABC)$.\nTa có $V = Bh = \\frac{1}{2}AB.AC.AA' = \\frac{1}{2}a.2a.a = a^3$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-09-q4",
+          "questionNumber": 22,
+          "text": "Có bao nhiêu cách chọn ra 3 học sinh từ 20 học sinh làm các chức danh lớp trưởng, lớp phó và bí thư.",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-4-a",
+              "text": "$20!$"
+            },
+            {
+              "id": "opt-4-b",
+              "text": "$C_{20}^{3}$"
+            },
+            {
+              "id": "opt-4-c",
+              "text": "$A_{20}^{3}$"
+            },
+            {
+              "id": "opt-4-d",
+              "text": "$60$"
+            }
+          ],
+          "correctAnswerId": "opt-4-c",
+          "explanation": "Số cách chọn ra 3 học sinh từ 20 học sinh làm các chức danh lớp trưởng, lớp phó và bí thư là $A_{20}^{3}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-12-q22",
+          "questionNumber": 23,
+          "text": "Phương trình $\\begin{cases} x^2 = 3x + 2y \\\\ y^2 = 3y + 2x \\end{cases}$ có bao nhiêu nghiệm?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-22-a",
+              "text": "2"
+            },
+            {
+              "id": "opt-22-b",
+              "text": "4"
+            },
+            {
+              "id": "opt-22-c",
+              "text": "1"
+            },
+            {
+              "id": "opt-22-d",
+              "text": "3"
+            }
+          ],
+          "correctAnswerId": "opt-22-b",
+          "explanation": "Trừ vế với vế hai phương trình của hệ ta được:\n$x^2 - y^2 = x - y \\Leftrightarrow (x - y)(x + y - 1) = 0 \\Leftrightarrow \\left[ \\begin{aligned} &x = y \\\\ &x = 1 - y \\end{aligned} \\right.$\n- Với $x = y$\n\n**ta có:** $x^2 = 3x \\Leftrightarrow \\left[ \\begin{aligned} &x = 0 \\\\ &x = 3 \\end{aligned} \\right.$\n- Với $x = 1 - y \\Leftrightarrow y^2 = 3y + 2(1 - y) \\Leftrightarrow y^2 - y - 2 = 0 \\Leftrightarrow \\left[ \\begin{aligned} &y = -1 \\Rightarrow x = 2 \\\\ &y = 2 \\Rightarrow x = -1 \\end{aligned} \\right.$\n\nVậy hệ phương trình đã cho có tập nghiệm $S = \\{(0; 0); (3; 3); (-1; 2); (2; -1)\\}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-05-q29",
+          "questionNumber": 24,
+          "text": "Phương trình $\\sin 3x - 4 \\cos \\left(x - \\frac{\\pi}{6}\\right) - 3 = 0$ có bao nhiêu điểm biểu diễn trên đường tròn lượng giác",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-29-a",
+              "text": "1"
+            },
+            {
+              "id": "opt-29-b",
+              "text": "2"
+            },
+            {
+              "id": "opt-29-c",
+              "text": "3"
+            },
+            {
+              "id": "opt-29-d",
+              "text": "4"
+            }
+          ],
+          "correctAnswerId": "opt-29-c",
+          "explanation": "Giải thích\\n$PT \\Leftrightarrow 3 \\sin x - 4 \\sin^3 x - 2\\sqrt{3} \\cos x - 2 \\sin x - 3 = 0$\\n$\\Leftrightarrow 4 \\sin^3 x + 2\\sqrt{3} \\cos x - \\sin x + 3 = 0$\\n$\\Leftrightarrow \\sin x \\left(4 \\sin^2 x - 1\\right) + 2\\sqrt{3} \\cos x + 3 = 0$\\nNhận thấy $\\cos x = \\frac{\\sqrt{3}}{2} \\Leftrightarrow x = \\pm \\frac{\\pi}{6} + k2\\pi$, không là nghiệm, vậy ta có\\n$PT \\Leftrightarrow \\sin x \\left(4 \\sin^2 x - 1\\right) + \\sqrt{3} \\cdot \\frac{4\\cos^2 x - 3}{2 \\cos x - \\sqrt{3}} = 0$\\n$\\Leftrightarrow \\sin x \\left(4 \\sin^2 x - 1\\right) + \\sqrt{3} \\cdot \\frac{1 - 4 \\sin^2 x}{2 \\cos x - \\sqrt{3}} = 0$\\n$\\Leftrightarrow \\left(4 \\sin^2 x - 1\\right) \\left(\\sin x - \\frac{\\sqrt{3}}{2 \\cos x - \\sqrt{3}}\\right) = 0$\\n$\\Leftrightarrow \\begin{cases} \\sin x = \\pm \\frac{1}{2} \\\\ 2 \\sin x \\cos x - \\sqrt{3} \\sin x - \\sqrt{3} = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\frac{7\\pi}{6} + k2\\pi \\\\ x = \\frac{5\\pi}{6} + k2\\pi \\\\ \\sin 2x - \\sqrt{3} = \\sqrt{3} \\sin x \\quad (*)\\end{cases}$\\nGiải $(*)$ bình phương 2 vế ta được\\n$PT \\Rightarrow 4 \\sin^2 x \\cos^2 x - 4\\sqrt{3} \\sin x \\cos x + 3 \\cos^2 x = 0 \\Leftrightarrow \\begin{cases} \\cos x = 0 \\\\ 4 \\sin^2 x \\cos x - 4\\sqrt{3} \\sin x + 3 \\cos x = 0 \\quad (**) \\end{cases}^+)$\\n$\\cos x = 0 \\Leftrightarrow x = \\frac{\\pi}{2} + k\\pi$, thử lại $(*)$ thấy $x = -\\frac{\\pi}{2} + k2\\pi$ thỏa mãn\\n$+)$ Giải $(**)$ chia hai vế cho $\\cos^3 x$ ta được $4 \\tan^2 x - 4\\sqrt{3} \\tan x \\left(1 + \\tan^2 x\\right) + 3 \\left(1 + \\tan^2 x\\right) = 0$\\n$\\Leftrightarrow -4\\sqrt{3} \\tan^3 x + 7 \\tan^2 x - 4\\sqrt{3} \\tan x + 3 = 0 \\Leftrightarrow \\tan x = \\frac{1}{\\sqrt{3}} \\Leftrightarrow x = \\frac{\\pi}{6} + k\\pi \\quad (Loai)$\\nVậy phương trình có nghiệm là $\\begin{cases} x = \\frac{7\\pi}{6} + k2\\pi \\\\ x = \\frac{5\\pi}{6} + k2\\pi \\\\ x = -\\frac{\\pi}{2} + k2\\pi \\end{cases}$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q21",
+          "questionNumber": 25,
+          "text": "Hệ phương trình $\\left.\\begin{cases}(x-1)\\left(y^{2}+6\\right)=y\\left(x^{2}+1\\right)\\\\(y-1)\\left(x^{2}+6\\right)=x\\left(y^{2}+1\\right)\\end{cases}\\right.$ có bao nhiêu nghiệm nguyên?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-21-a",
+              "text": "1"
+            },
+            {
+              "id": "opt-21-b",
+              "text": "2"
+            },
+            {
+              "id": "opt-21-c",
+              "text": "3"
+            },
+            {
+              "id": "opt-21-d",
+              "text": "4"
+            }
+          ],
+          "correctAnswerId": "opt-21-d",
+          "explanation": "**Ta có:** $\\left.\\begin{cases}(x-1)\\left(y^{2}+6\\right)=y\\left(x^{2}+1\\right)\\\\(y-1)\\left(x^{2}+6\\right)=x\\left(y^{2}+1\\right)\\end{cases}\\right.\\Leftrightarrow\\left.\\begin{cases}xy^{2}+6x-y^{2}-6=x^{2}y+y\\\\x^{2}y+6y-x^{2}-6=xy^{2}+x\\end{cases}\\right.$\nTrừ vế với vế của hệ phương trình\n\n**ta có:**\n$2xy(y-x)+7(x-y)+(x-y)(x+y)=0$\n$\\Leftrightarrow(x-y)\\left(x+y-2xy+7\\right)=0$\n$\\Leftrightarrow\\left[\\begin{array}{l}x=y\\\\x+y-2xy+7=0\\end{array}\\right.$\n+, Với $x=y$,\n\n**ta có:** $x^{2}-5x+6=0\\Leftrightarrow\\left[\\begin{array}{l}x=2\\\\x=3\\end{array}\\right.\\Rightarrow\\left[\\begin{array}{l}x=y=2\\\\x=y=3\\end{array}\\right.$\n+, Với $x+y-2xy+7=0$ ta xét $\\left.\\begin{cases}xy^{2}+6x-y^{2}-6=x^{2}y+y\\\\x^{2}y+6y-x^{2}-6=xy^{2}+x\\\\x+y-2xy+7=0\\end{cases}\\right.\\Leftrightarrow\\left.\\begin{cases}x^{2}+y^{2}-5x-5y+12=0\\\\x+y-2xy+7=0\\end{cases}\\right.$\nĐặt $\\left.\\begin{cases}S=x+y\\\\P=xy\\end{cases}\\right.\\left(S^{2}-4P\\ge0\\right)$, hệ phương trình trở thành:\n$\\left.\\begin{cases}S-2P+7=0\\\\S^{2}-5S-2P+12=0\\end{cases}\\right.\\Leftrightarrow\\left.\\begin{cases}P=\\frac{S+7}{2}\\\\S^{2}-6S+5=0\\end{cases}\\right.\\Leftrightarrow\\left[\\begin{array}{l}\\left.\\begin{cases}S=1\\\\P=4\\end{cases}\\right.(L)\\\\n\\left.\\begin{cases}S=5\\\\P=6\\end{cases}\\right.(t/m)\\end{array}\\right.$\n$\\Rightarrow x,y$ là nghiệm của phương trình $X^{2}-5X+6=0\\Leftrightarrow\\left[\\begin{array}{l}X=2\\\\X=3\\end{array}\\right.\\Rightarrow(x;y)\\in\\{(2;3);(3;2)\\}$.\nVậy hệ phương trình có tập nghiệm $S=\\{(2;2);(3;3);(2;3);(3;2)\\}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-09-q11",
+          "questionNumber": 26,
+          "text": "Tìm m để phương trình $\\sin^2 x + 2 \\sin x - m = 0$ có nghiệm",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "$-1 \\le m \\le 1$"
+            },
+            {
+              "id": "opt-11-b",
+              "text": "$-1 \\le m \\le 3$"
+            },
+            {
+              "id": "opt-11-c",
+              "text": "$-1 \\le m \\le 0$"
+            },
+            {
+              "id": "opt-11-d",
+              "text": "$0 \\le m \\le 3$"
+            }
+          ],
+          "correctAnswerId": "opt-11-b",
+          "explanation": "Đặt $t = \\sin x (-1 \\le t \\le 1)$\n$\\Rightarrow t^2 + 2t - m = 0 \\Rightarrow t^2 + 2t = m$\nTa có $-1 \\le t \\le 1 \\Rightarrow -1 \\le t^2 + 2t \\le 3 \\Rightarrow -1 \\le m \\le 3$",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q23",
+          "questionNumber": 27,
+          "text": "Cho tam giác $ABC$ và các khẳng định sau:\\n(I) $\\cos \\frac{A}{2} = \\sin \\left( \\frac{B}{2} + \\frac{C}{2} \\right)$;\\n(II) $\\cos (A + B - 2C) = -\\cos (3C)$;\\n(III) $\\tan \\left( \\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2} \\right) > 1$;\\n(IV) $\\tan \\frac{A}{2} + \\tan \\frac{B}{2} + \\tan \\frac{C}{2} > 0$.\\nTrong số các khẳng định trên, có bao nhiêu khẳng định đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-23-a",
+              "text": "1"
+            },
+            {
+              "id": "opt-23-b",
+              "text": "2"
+            },
+            {
+              "id": "opt-23-c",
+              "text": "3"
+            },
+            {
+              "id": "opt-23-d",
+              "text": "0"
+            }
+          ],
+          "correctAnswerId": "opt-23-c",
+          "explanation": "**Ta có:** \\n$\\cos \\frac{A}{2} = \\cos \\left( 90^\\circ - \\left( \\frac{B}{2} + \\frac{C}{2} \\right) \\right) = \\sin \\left( \\frac{B}{2} + \\frac{C}{2} \\right) \\Rightarrow$ Khẳng định (I) đúng.\\n$\\cos (A + B - 2C) = \\cos (180^\\circ - C - 2C) = \\cos (180^\\circ - 3C) = -\\cos (3C) \\Rightarrow$ Khẳng định (II) đúng.\\n$\\tan \\left( \\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2} \\right) = \\tan \\left( \\frac{A + B + C}{2} \\right) = \\tan 90^\\circ$ không xác định do $\\cos 90^\\circ = 0 \\Rightarrow$ Khẳng định (III) sai.\\n$0^\\circ < \\widehat{A}, \\widehat{B}, \\widehat{C} < 180^\\circ \\Rightarrow 0^\\circ < \\frac{\\widehat{A}}{2}, \\frac{\\widehat{B}}{2}, \\frac{\\widehat{C}}{2} < 90^\\circ \\Rightarrow \\tan \\frac{A}{2} > 0, \\tan \\frac{B}{2} > 0, \\tan \\frac{C}{2} > 0 \\Rightarrow$ khẳng định (IV) đúng.\\nVậy có 3 khẳng định đúng.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-05-q22",
+          "questionNumber": 28,
+          "text": "Miền in đậm (không kể đường thẳng $d$) trong hình dưới đây là miền nghiệm của bất phương trình nào sau đây?\n\n![đồ thị hàm số](/Images/fig_cau_0022_stem_0_540849.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-22-a",
+              "text": "$6x + 5y \\geq 4$."
+            },
+            {
+              "id": "opt-22-b",
+              "text": "$5x - 6y \\leq 4$."
+            },
+            {
+              "id": "opt-22-c",
+              "text": "$6x - 5y < 4$."
+            },
+            {
+              "id": "opt-22-d",
+              "text": "$5x - 6y > 4$."
+            }
+          ],
+          "correctAnswerId": "opt-22-d",
+          "explanation": "Giả sử đường thẳng $d$ có phương trình là $ax + by = c$ ($a^2 + b^2 > 0$).\nĐường thẳng $d$ trong hình đi qua hai điểm $\\left(0; -\\frac{2}{3}\\right)$, $\\left(\\frac{4}{5}; 0\\right)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $d$ ta được:\n$\\begin{cases} a.0 + b.\\left(-\\frac{2}{3}\\right) = c \\\\ a.\\frac{4}{5} + b.0 = c \\end{cases} \\Leftrightarrow \\begin{cases} b = -\\frac{3}{2}c \\\\ a = \\frac{5}{4}c \\end{cases}$\nChọn $c = 4 \\Rightarrow b = -6$; $a = 5$.\nPhương trình đường thẳng $d$: $5x - 6y = 4$.\nĐiểm $O(0; 0) \\notin d$ và $5.0 - 6.0 < 4$ nên miền in đậm (không kể đường thẳng $d$) là miền nghiệm của bất phương trình $5x - 6y > 4$.",
+          "imageUrl": "/Images/fig_cau_0022_stem_0_540849.png",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-07-q25",
+          "questionNumber": 29,
+          "text": "Cho $\\Delta ABC$ có $BC = 12$ và $\\dfrac{\\sin A}{6} = \\dfrac{\\sin B}{4} = \\dfrac{\\sin C}{3}$. Khi đó chu vi $\\Delta ABC$ bằng",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-25-a",
+              "text": "23"
+            },
+            {
+              "id": "opt-25-b",
+              "text": "25"
+            },
+            {
+              "id": "opt-25-c",
+              "text": "26"
+            },
+            {
+              "id": "opt-25-d",
+              "text": "24"
+            }
+          ],
+          "correctAnswerId": "opt-25-c",
+          "explanation": "Theo định lí sin trong tam giác $ABC$: $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$.\nDo đó: $\\dfrac{BC}{6} = \\dfrac{AC}{4} = \\dfrac{AB}{3}$.\nVì $BC = 12$ nên: $\\dfrac{12}{6} = \\dfrac{AC}{4} = \\dfrac{AB}{3} = 2$.\nSuy ra: $AC = 8$ và $AB = 6$.\nChu vi tam giác $ABC$ là: $P = AB + BC + CA = 6 + 12 + 8 = 26$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q8",
+          "questionNumber": 30,
+          "text": "Tập nghiệm của bất phương trình $\\left(\\frac{1}{\\pi}\\right)^x \\le 1$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-8-a",
+              "text": "$(-\\infty; 0]$."
+            },
+            {
+              "id": "opt-8-b",
+              "text": "$(0; +\\infty)$."
+            },
+            {
+              "id": "opt-8-c",
+              "text": "$[0; +\\infty)$."
+            },
+            {
+              "id": "opt-8-d",
+              "text": "$(-\\infty; 0)$."
+            }
+          ],
+          "correctAnswerId": "opt-8-c",
+          "explanation": "**Ta có:** $\\left(\\frac{1}{\\pi}\\right)^x \\le 1 \\Leftrightarrow \\left(\\frac{1}{\\pi}\\right)^x \\le \\left(\\frac{1}{\\pi}\\right)^0 \\Leftrightarrow x \\ge 0$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-11-q4",
+          "questionNumber": 31,
+          "text": "Mệnh đề nào sau đây có thể sai?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-4-a",
+              "text": "Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song."
+            },
+            {
+              "id": "opt-4-b",
+              "text": "Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song."
+            },
+            {
+              "id": "opt-4-c",
+              "text": "Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song."
+            },
+            {
+              "id": "opt-4-d",
+              "text": "Một đường thẳng và một mặt phẳng cùng vuông góc với một đường thẳng thì song song nhau."
+            }
+          ],
+          "correctAnswerId": "opt-4-c",
+          "explanation": "Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song chỉ đúng khi ba đường thẳng đó đồng phẳng.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-02-q2",
+          "questionNumber": 32,
+          "text": "Tập xác định của hàm số $y = \\log_2 (3x - 6)$ là",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-2-a",
+              "text": "$(-\\infty; 2)$."
+            },
+            {
+              "id": "opt-2-b",
+              "text": "$(2; +\\infty)$."
+            },
+            {
+              "id": "opt-2-c",
+              "text": "$(-\\infty; +\\infty)$."
+            },
+            {
+              "id": "opt-2-d",
+              "text": "$(0; +\\infty)$."
+            }
+          ],
+          "correctAnswerId": "opt-2-b",
+          "explanation": "Hàm số xác định $\\Leftrightarrow 3x - 6 > 0 \\Leftrightarrow x > 2$.\nVậy $D = (2; +\\infty)$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q8",
+          "questionNumber": 33,
+          "text": "Một máy bay trực thăng $A$ quan sát hai tàu $B$ và $C$. Biết $B$ cách trực thăng $23,8\\text{ km}$ và $C$ cách trực thăng $31,9\\text{ km}$. Góc nhìn $\\widehat{BAC}$ từ trực thăng đến hai tàu là $83,6^{\\circ}$.\\n\\nHỏi hai chiếc tàu cách nhau một khoảng gần nhất với giá trị nào sau đây?\n\n![tam giác minh họa bài toán trực thăng và hai tàu](/Images/fig_cau_0008_stem_0_21b94e.png)",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-8-a",
+              "text": "$38,61\\text{ km}.$"
+            },
+            {
+              "id": "opt-8-b",
+              "text": "$41,87\\text{ km}.$"
+            },
+            {
+              "id": "opt-8-c",
+              "text": "$37,61\\text{ km}.$"
+            },
+            {
+              "id": "opt-8-d",
+              "text": "$40,87\\text{ km}.$"
+            }
+          ],
+          "correctAnswerId": "opt-8-c",
+          "explanation": "Xét tam giác $ABC$ có $AB = 23,8; AC = 31,9; \\widehat{BAC} = 83,6^{\\circ}$.\\nÁp dụng định lý côsin ta có\\n$BC^{2} = AB^{2} + AC^{2} - 2AB.AC.\\cos\\widehat{BAC} = 23,8^{2} + 31,9^{2} - 2.23,8.31,9.\\cos 83,6^{\\circ} \\approx 1414,79$\\n$\\Rightarrow BC \\approx 37,61\\text{ km}$.\\nVậy hai chiếc tàu cách nhau một khoảng xấp xỉ $37,61\\text{ km}$.",
+          "imageUrl": "/Images/fig_cau_0008_stem_0_21b94e.png",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-07-q22",
+          "questionNumber": 34,
+          "text": "Biết phương trình $\\sqrt{3x^2-7x+3}-\\sqrt{x^2-2}=\\sqrt{3x^2-5x-1}-\\sqrt{x^2-3x+4}$ có nghiệm $x=x_0$. Khẳng định nào sau đây là đúng?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-22-a",
+              "text": "$1 < x_0 < 2$."
+            },
+            {
+              "id": "opt-22-b",
+              "text": "$\\dfrac{1}{2} < x_0 < \\dfrac{3}{2}$."
+            },
+            {
+              "id": "opt-22-c",
+              "text": "$2 < x_0 < 3$."
+            },
+            {
+              "id": "opt-22-d",
+              "text": "$\\dfrac{3}{2} < x_0 < \\dfrac{5}{2}$."
+            }
+          ],
+          "correctAnswerId": "opt-22-d",
+          "explanation": "Đáp án\n$\\dfrac{3}{2} < x_0 < \\dfrac{5}{2}$.\nGiải thích\nCách 1. Vì $x^2-3x+4=\\left(x-\\dfrac{3}{2}\\right)^2+\\dfrac{7}{4}>0, \\forall x$ nên điều kiện là $\\left\\{\\begin{aligned}3x^2-7x+3 \\geq 0\\\\ x^2-2 \\geq 0\\\\ 3x^2-5x-1 \\geq 0\\end{aligned}\\right.$\n\n**Ta có:**\n$\\sqrt{3x^2-7x+3}-\\sqrt{x^2-2}=\\sqrt{3x^2-5x-1}-\\sqrt{x^2-3x+4}$\n$\\Leftrightarrow \\left(\\sqrt{3x^2-7x+3}-\\sqrt{3x^2-5x-1}\\right) + \\left(\\sqrt{x^2-3x+4}-\\sqrt{x^2-2}\\right) = 0$\n$\\Leftrightarrow \\dfrac{(3x^2-7x+3)-(3x^2-5x-1)}{\\sqrt{3x^2-7x+3}+\\sqrt{3x^2-5x-1}} + \\dfrac{(x^2-3x+4)-(x^2-2)}{\\sqrt{x^2-3x+4}+\\sqrt{x^2-2}} = 0$\n$\\Leftrightarrow \\dfrac{4-2x}{\\sqrt{3x^2-7x+3}+\\sqrt{3x^2-5x-1}} + \\dfrac{6-3x}{\\sqrt{x^2-3x+4}+\\sqrt{x^2-2}} = 0$\n$\\Leftrightarrow (2-x)\\left(\\dfrac{2}{\\sqrt{3x^2-7x+3}+\\sqrt{3x^2-5x-1}} + \\dfrac{3}{\\sqrt{x^2-3x+4}+\\sqrt{x^2-2}}\\right) = 0$\n$\\Leftrightarrow 2-x=0 \\Leftrightarrow x=2$\nSo với điều kiện ta được tập nghiệm của phương trình là $S=\\{2\\}$.\nCách 2. Sử dụng phương pháp giải ngược kèm Casio.\nTừ các phương án của đề bài, ta dùng tính năng TABLE của máy tính xét hàm số $F(X)$ trong miền xác định $\\left(1;\\dfrac{5}{2}\\right)$. Sau đó, ta kiểm tra xem trong khoảng xác định nào $F(X)$ đổi dấu khi đi qua, ta sẽ kết luận được đáp án đúng.\nCụ thể ta làm như sau:\n- Bật tính năng TABLE trong máy tính\n- Nhập $F(X)=\\sqrt{3X^2-7X+3}-\\sqrt{X^2-2}-\\sqrt{3X^2-5X-1}+\\sqrt{X^2-3X+4}$ với\n\n$Start = 1; End = \\dfrac{5}{2}; Step = \\dfrac{\\dfrac{5}{2}-1}{20}$ ta thấy khi $X$ chạy từ $1,975 \\to 2,05$ thì $F(X)$ đổi dấu từ dương sang âm $(0,054 \\to -0,095)$.\nVậy phương trình có nghiệm $\\dfrac{3}{2} < x_0 < \\dfrac{5}{2}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q11",
+          "questionNumber": 35,
+          "text": "Trong một buổi giao lưu, có 7 học sinh trường A và 7 học sinh trường B ngồi vào 2 bàn dài đối diện nhau. Hỏi có bao nhiêu cách xếp sao cho 2 người ngồi đối diện và ngồi cạnh nhau thì không cùng trường?",
+          "type": "multiple-choice",
+          "options": [
+            {
+              "id": "opt-11-a",
+              "text": "2.7!7!."
+            },
+            {
+              "id": "opt-11-b",
+              "text": "7!7!."
+            },
+            {
+              "id": "opt-11-c",
+              "text": "7!."
+            },
+            {
+              "id": "opt-11-d",
+              "text": "2.7!."
+            }
+          ],
+          "correctAnswerId": "opt-11-a",
+          "explanation": "Đánh số 14 vị trí ngồi từ 1 đến 14 trong đó 1 đến 7 là hàng 1 thuộc bàn 1, vị trí số 8 đến 14 là hàng 2 thuộc bàn 2.\nGiả sử 1 học sinh trường A ngồi vị trí số 1 thì các học sinh còn lại của trường A chỉ ngồi ở vị trí số lẻ (vì 2 người ngồi đối diện và cạnh nhau thì không cùng trường), còn 7 học sinh của trường B chỉ ngồi ở vị trí số chẵn. Số cách sắp xếp lúc này là 7!7!.\nTương tự với trường hợp học sinh trường A ngồi ở vị trí số chẵn, ta cũng có 7!7!.\nVậy số cách cần tìm là 2.7!7!.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-06-q35",
+          "questionNumber": 36,
+          "text": "Một người chơi điều khiển Drone xuất phát từ mặt đất và di chuyển lên cao. Độ cao của Drone so với mặt đất trong 20 giây đầu tại thời điểm $t$ được cho bởi công thức $h(t) = t^3 - 15t^2 + 63t$ trong đó $h$ tính bằng mét và $t$ tính bằng giây. Bắt đầu từ giây thứ bao nhiêu, Drone hạ chiều cao?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "3",
+          "explanation": "![bảng biến thiên](/Images/fig_cau_0035_expl_0_df2f87.png)\n\n**Ta có:** $h'(t) = 3t^2 - 30t + 63$; $h'(t) = 0 \\Leftrightarrow \\left[\\begin{array}{l}t = 3\\\\t = 7\\end{array}\\right.$\nBảng biến thiên của hàm số $h(t)$ trên $[0; 20]$:\n[Hình ảnh bảng biến thiên]\nTừ bảng biến thiên ta thấy bắt đầu từ thời điểm $t = 3$, Drone bắt đầu hạ chiều cao.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q34",
+          "questionNumber": 37,
+          "text": "Một hộp quà hình lập phương chứa một mô hình đồ chơi đặc ruột có dạng hình chóp tứ giác đều mà đỉnh của hình chóp đó trùng với tâm một mặt chiếc hộp, giả sử vuông đáy của hình chóp trùng với một mặt của chiếc hộp (mặt này cùng với mặt chứa đỉnh hình chóp là hai mặt đối nhau). Biết cạnh của chiếc hộp bằng $30\\ cm$. Thể tích phần không gian bên trong chiếc hộp không bị chiếm bởi mô hình đồ chơi dạng hình chóp bằng bao nhiêu $cm^3$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "18000",
+          "explanation": "![hình lập phương chứa khối chóp tứ giác đều](/Images/fig_cau_0034_expl_0_f028a9.png)\n\nThể tích hộp quà lập phương là: $V_1 = 30^3 = 27000\\ (cm^3)$.\nXét đồ chơi có dạng hình chóp tứ giác đều, chiều cao của hình chóp bằng với một cạnh của hình lập phương, hay $h = 30\\ cm$, đáy của hình chóp có diện tích $S = 30^2 = 900\\ (cm^2)$.\nThể tích khối đồ chơi (khối chóp tứ giác đều) là: $V_2 = \\frac{1}{3}Sh = \\frac{1}{3} \\cdot 900 \\cdot 30 = 9000\\ (cm^3)$.\nThể tích phần không gian bên trong chiếc hộp không bị chiếm bởi mô hình đồ chơi dạng hình chóp:\n$V = V_1 - V_2 = 27000 - 9000 = 18000\\ (cm^3)$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-09-q37",
+          "questionNumber": 38,
+          "text": "Trong không gian $Oxyz$, cho hai mặt phẳng $(\\alpha) : mx + y - mz + 1 = 0$ và $(\\beta) : 3x + m^2y = 0$. Có bao nhiêu giá trị thực của $m$ để $(\\alpha) \\perp (\\beta)$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2",
+          "explanation": "($\\alpha$) có vecto pháp tuyến là $\\overrightarrow{n_{(\\alpha)}} = (m; 1; -m)$, ($\\beta$) có vecto pháp tuyến là $\\overrightarrow{n_{(\\beta)}} = (3; m^2; 0)$.\nĐể $(\\alpha) \\perp (\\beta)$ thì $\\overrightarrow{n_{(\\alpha)}} \\cdot \\overrightarrow{n_{(\\beta)}} = 0 \\Leftrightarrow 3m + m^2 = 0 \\Leftrightarrow \\begin{cases} m = 0 \\\\ m = -3 \\end{cases}$.\nVậy có 2 giá trị thực của $m$ thỏa mãn.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-08-q46",
+          "questionNumber": 39,
+          "text": "Kì thi tốt nghiệp THPT năm 2025 dự kiến thi ba buổi. Ngày đầu thi chung Văn và Toán, buổi thứ ba tổ chức thi tất cả các môn còn lại theo đúng hai khung giờ. Bạn Hiền và bạn Hòa thi chung một phòng thi nhưng thuộc hai nhóm môn khác nhau. Bạn Hiền học nhóm môn (Sử; Anh; Lý; Hóa; Sinh; Tin) còn Bạn Hòa học nhóm môn (Sử; Anh; Địa; KT&PL; Công nghệ). Mỗi bạn chọn ngẫu nhiên theo thứ tự 2 môn trong nhóm môn mình học để thi. Xác suất để bạn Hiền và bạn Hòa thi buổi thứ ba trùng đúng một môn thi trong cùng một khung giờ bằng $\\frac{a}{b}$ (tối giản). Tính $a + b$.",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "169",
+          "explanation": "Xét phép thử T: Bạn Hiền và Hòa mỗi bạn chọn ngẫu nhiên theo thứ tự hai môn trong nhóm môn mình học để thi vào buổi thứ ba.\nBạn Hiền có $A_6^2$ cách chọn hai môn theo thứ tự và bạn Hòa có $A_5^2$ cách chọn hai môn theo thứ tự. Do đó số phần tử của không gian mẫu là $n(\\Omega) = A_6^2 \\cdot A_5^2 = 600$.\nGọi $A$ là biến cố: Hai bạn trùng nhau đúng một môn thi trong cùng 1 khung giờ ở buổi thi thứ ba.\nĐể đếm $n(A)$ ta chia thành 2 trường hợp:\n+ TH1: Hai bạn trùng nhau môn thi Lịch sử: Hiền có 5 cách chọn môn thi còn lại, Hòa có 4 cách chọn môn thi còn lại và hai bạn không được cùng chọn môn Tiếng Anh cho môn còn lại; có 2 cách sắp ca thi cho môn Lịch sử (ca 1 hoặc ca 2). Do đó trong trường hợp này có $(5 \\times 4 - 1) \\times 2 = 38$ (cách xếp).\n+ TH2: Hai bạn trùng nhau môn Tiếng Anh: Lập luận tương tự như trường hợp 1, trường hợp này cũng có $(5 \\times 4 - 1) \\times 2 = 38$ (cách xếp).\nTổng hai trường hợp ta có $n(A) = 76$.\nVậy xác suất xảy ra biến cố $A$ là $P(A) = \\frac{76}{600} = \\frac{19}{150} \\Rightarrow a + b = 169$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-12-q46",
+          "questionNumber": 40,
+          "text": "Trong không gian $Oxyz$, cho tam giác $ABC$ có $I$ là tâm đường tròn ngoại tiếp. Biết $A(2; 2; -2)$, $B(6; -4; 2)$, $C(8; -2; 0)$, giá trị $OI^2$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "17",
+          "explanation": "**Ta có:** $\\overrightarrow{AB} = (4; -6; 4)$, $\\overrightarrow{CB} = (-2; -2; 2)$, $\\overrightarrow{CA} = (-6; 4; -2)$.\nXét: $\\overrightarrow{CB} \\cdot \\overrightarrow{CA} = (-2) \\cdot (-6) + 4 \\cdot (-2) + 2 \\cdot (-2) = 0$. Suy ra tam giác $ABC$ vuông tại $C$.\nDo đó, $I$ là trung điểm $AB$.\n\n**Ta có:** $I(4; -1; 0) \\Rightarrow OI^2 = 4^2 + (-1)^2 + 0 = 17$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-01-q47",
+          "questionNumber": 41,
+          "text": "Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$, $B(7;10;6)$. Hai điểm $M, N$ thay đổi trên mặt phẳng $(Oxy)$ sao cho $MN = 4$. Khi $AM + BN$ nhỏ nhất, tổng hoành độ của $M$ và tung độ của $N$ bằng bao nhiêu?\n\n![hình học không gian mặt phẳng Oxy](Images/fig_cau_0047_stem_0_68fb7d.png)",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "9",
+          "explanation": "![bảng biến thiên](Images/fig_cau_0047_expl_1_2f320a.png)\n\nGọi $C, D$ lần lượt là hình chiếu vuông góc của $A, B$ trên mặt phẳng $(Oxy)$. Suy ra tọa độ $C(1;2;0)$, $D(7;10;0)$. Khi đó $CD = \\sqrt{(7 - 1)^2 + (10 - 2)^2 + 0^2} = 10$.\n\n**Ta có:** $AM + BN = \\sqrt{AC^2 + CM^2} + \\sqrt{BD^2 + DN^2} = \\sqrt{9 + CM^2} + \\sqrt{36 + DN^2}$. Khi đó $AM + BN$ nhỏ nhất khi $C, M, N, D$ thẳng hàng. Đặt $CM = x$ với $0 < x < 6$. Suy ra $ND = 6 - x$.\n\n**Ta có:** $AM + BN = \\sqrt{9 + x^2} + \\sqrt{36 + (6 - x)^2} = \\sqrt{9 + x^2} + \\sqrt{x^2 - 12x + 72}$. Xét hàm số $f(x) = \\sqrt{9 + x^2} + \\sqrt{x^2 - 12x + 72}$ với $0 < x < 6$.\n\n**Ta có:** $f'(x) = \\frac{x}{\\sqrt{9 + x^2}} + \\frac{x - 6}{\\sqrt{x^2 - 12x + 72}}$. Khi đó $f'(x) = 0 \\Leftrightarrow \\frac{x}{\\sqrt{9 + x^2}} + \\frac{x - 6}{\\sqrt{x^2 - 12x + 72}} = 0 \\Leftrightarrow x = 2$. Bảng biến thiên: (x từ 0 đến 6, f'(x) âm từ 0 đến 2, dương từ 2 đến 6, f(x) giảm rồi tăng, đạt cực tiểu $3\\sqrt{13}$ tại $x = 2$). Vậy $\\min(AM + BN) = 3\\sqrt{13}$ khi $CM = x = 2$. Khi đó $\\vec{CM} = \\frac{1}{5}\\vec{CD}$. Suy ra $x_M = x_C + \\frac{1}{5}(x_D - x_C) = \\frac{11}{5}$. Mặt khác $\\vec{CN} = \\frac{3}{5}\\vec{CD}$. Suy ra $y_N = y_C + \\frac{3}{5}(y_D - y_C) = \\frac{34}{5}$. Vậy tổng hoành độ của $M$ và tung độ của $N$ là $x_M + y_N = \\frac{11}{5} + \\frac{34}{5} = 9$.",
+          "imageUrl": "/Images/fig_cau_0047_stem_0_68fb7d.png",
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-08-q42",
+          "questionNumber": 42,
+          "text": "Tính tổng các giá trị nguyên của tham số $m$ để phương trình $\\log_{\\sqrt{2}} (x - 1) = \\log_{2} (mx - 8)$ có hai nghiệm phân biệt.",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "18",
+          "explanation": "$\\log_{\\sqrt{2}} (x - 1) = \\log_{2} (mx - 8) \\Leftrightarrow \\begin{cases} x > 1 \\\\ (x - 1)^2 = mx - 8 \\end{cases} \\Leftrightarrow \\begin{cases} x > 1 \\\\ x^2 - (m + 2)x + 9 = 0 \\end{cases}$.\nĐể phương trình đã cho có hai nghiệm thực lớn hơn 1 thì điều kiện sau thỏa mãn:\n$\\begin{cases} \\Delta > 0 \\\\ 1 < x_1 < x_2 \\end{cases} \\Leftrightarrow \\begin{cases} m^2 + 4m - 32 > 0 \\\\ (x_1 - 1) + (x_2 - 1) > 0 \\\\ (x_1 - 1) (x_2 - 1) > 0 \\end{cases} \\Leftrightarrow \\begin{cases} \\left[\\begin{array}{l} m < -8 \\\\ m > 4 \\end{array}\\right. \\\\ m > 0 \\\\ 8 - m > 0 \\end{cases} \\Leftrightarrow 4 < m < 8$.\nVì $m \\in \\mathbb{Z} \\Rightarrow m \\in \\{5, 6, 7\\}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-11-q38",
+          "questionNumber": 43,
+          "text": "Một người gửi 50 triệu đồng vào một ngân hàng với lãi suất 6%/năm. Biết rằng nếu không rút tiền ra khỏi ngân hàng thì cứ sau mỗi năm số tiền lãi sẽ được nhập vào gốc để tính lãi cho năm tiếp theo. Sau ít nhất bao nhiêu năm người đó nhận được số tiền đồng bao gồm cả gốc và lãi? Giả định trong suốt thời gian gửi, lãi suất không đổi và người đó không rút tiền ra.",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "12",
+          "explanation": "Ta có số tiền cả gốc và lãi người đó nhận được sau $n$ năm là: $S_n = 50.(1+6\\%)^n = 50.1,06^n$\n$S_n > 100 \\Leftrightarrow 50.1,06^n > 100 \\Leftrightarrow n > 11,9$.\nVậy sau ít nhất 12 năm người đó sẽ nhận được số tiền cả gốc lẫn lãi là hơn 100 triệu đồng.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-01-q43",
+          "questionNumber": 44,
+          "text": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc $(-2025; 2025)$ để hàm số $y = \\frac{m\\log_2 x - 2}{\\log_2 x - m - 1}$ nghịch biến trên $(4; +\\infty)$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "2022",
+          "explanation": "Đặt $t = \\log_2 x$.\nTa có $x \\in (4; +\\infty) \\Leftrightarrow t \\in (2; +\\infty)$.\nHàm số được viết lại $y = \\frac{mt - 2}{t - m - 1}$ (1).\nVì $t = \\log_2 x$ đồng biến trên $(0; +\\infty)$ nên yêu cầu bài toán $\\Leftrightarrow$\n- **(1)** nghịch biến trên $(2; +\\infty)$\n\n$\\Leftrightarrow \\begin{cases} -m(m + 1) + 2 < 0 \\\\ m + 1 \\le 2 \\end{cases} \\Leftrightarrow \\begin{cases} \\left[\\begin{array}{l} m < -2 \\\\ m > 1 \\end{array}\\right. \\\\ m \\le 1 \\end{cases} \\Leftrightarrow m < -2$\nKết hợp điều kiện $m$ thuộc $(-2025; 2025)$ nên có $2022$ giá trị $m$ thỏa mãn",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-01-q36",
+          "questionNumber": 45,
+          "text": "Trong không gian $Oxyz$, cho mặt cầu $(S)$ có tâm nằm trên mặt phẳng $(Oxy)$ và đi qua ba điểm $M(1;2;-4), N(1;-3;1), P(2;2;3)$. Bán kính của $(S)$ bằng $\\sqrt{k}$ với $k$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "26",
+          "explanation": "Vì $I \\in (Oxy)$ nên $I(a;b;0)$.\nVì $(S)$ đi qua $M, N, P$ nên bán kính $R = IM = IN = IP \\Rightarrow IM^2 = IN^2 = IP^2 \\Leftrightarrow \\begin{cases} IM^2 = IN^2 \\\\ IM^2 = IP^2 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} (a - 1)^2 + (b - 2)^2 + 4^2 = (a - 1)^2 + (b + 3)^2 + 1^2 \\\\ (a - 1)^2 + (b - 2)^2 + 4^2 = (a - 2)^2 + (b - 2)^2 + 3^2 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} -10b = -10 \\\\ 2a = -4 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} a = -2 \\\\ b = 1 \\end{cases} \\Rightarrow I(-2; 1; 0)$\n$\\Rightarrow R = IM = \\sqrt{(-2 - 1)^2 + (1 - 2)^2 + 4^2} = \\sqrt{26} \\Rightarrow k = 26$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-10-q44",
+          "questionNumber": 46,
+          "text": "Một gia đình sản xuất chiếu cói ở Nga Sơn mỗi ngày sản xuất được $x$ chiếc chiếu ($0 \\le x \\le 20$) Chi phí biên để sản xuất $x$ chiếc chiếu ( tính bằng nghìn đồng) cho bởi hàm số: $C'(x) = 3x^2 - 4x + 10$. Biết rằng chi phí cố định ban đầu để sản xuất là $500$ nghìn đồng. Giả sử gia đình này bán hết chiếu mỗi ngày với giá $270$ nghìn đồng / chiếc chiếu. Tính lợi nhuận tối đa theo đơn vị nghìn đồng mà gia đình đó thu được?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "1300",
+          "explanation": "Chi phí để sản xuất $x$ chiếc chiếu ( tính bằng nghìn đồng) là hàm số:\n$C(x) = \\int C'(x)\\mathrm{d}x = \\int (3x^2 - 4x + 10)\\mathrm{d}x = x^3 - 2x^2 + 10x + c$.\nDo chi phí cố định ban đầu để sản xuất là $500$ nghìn đồng nên $c = 500$.\nTừ đó ta có lợi nhuận theo đơn vị nghìn đồng mà mỗi ngày gia đình đó thu được là:\n$L(x) = 270x - (x^3 - 2x^2 + 10x + 500) = -x^3 + 2x^2 + 260x - 500$.\n$L'(x) = -3x^2 + 4x + 260 = 0 \\Leftrightarrow \\begin{cases} x = 10 \\\\ x = -\\dfrac{26}{3} \\end{cases}$.\nMà $0 \\le x \\le 20$ nên $x = 10$.\nLợi nhuận tối đa mà gia đình đó thu được là: $L(10) = 1300$ (nghìn đồng).",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-04-q36",
+          "questionNumber": 47,
+          "text": "Cho $f(x), g(x)$ là các hàm số có đạo hàm liên tục trên $[0; 2]$ và $\\int\\limits_{0}^{2} g(x).f'(x)\\text{d}x = 3$, $\\int\\limits_{0}^{2} g'(x).f(x)\\text{d}x = -7$. Giá trị của tích phân $I = \\int\\limits_{0}^{2} [f(x).g(x)]'\\text{d}x$ bằng bao nhiêu?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "-4",
+          "explanation": "Ta có $[f(x).g(x)]' = f'(x).g(x) + g'(x).f(x)$.\nDo đó $I = \\int\\limits_{0}^{2} [f(x).g(x)]'\\text{d}x = \\int\\limits_{0}^{2} f'(x).g(x)\\text{d}x + \\int\\limits_{0}^{2} f(x).g'(x)\\text{d}x = 3 + (-7) = -4$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-09-q44",
+          "questionNumber": 48,
+          "text": "Trong không gian $Oxyz$, cho tam giác $ABC$ có $I$ là tâm đường tròn ngoại tiếp. Tính giá trị $OI^2$ biết $A(2; 2; -2), B(6; -4; 2), C(8; -2; 0)$.",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "17",
+          "explanation": "**Ta có:** $\\overrightarrow{AB}=(4; -6; 4), \\overrightarrow{CB}=(-2; -2; 2), \\overrightarrow{CA}=(-6; 4; -2)$.\nXét: $\\overrightarrow{CB}.\\overrightarrow{CA} = (-2).(-6) + 4.(-2) + 2(-2) = 0$. Suy ra tam giác $ABC$ vuông tại $C$.\nDo đó, $I$ là trung điểm $AB$.\n\n**Ta có:** $I(4; -1; 0) \\Rightarrow OI^2 = 4^2 + (-1)^2 = 17$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-09-q43",
+          "questionNumber": 49,
+          "text": "Một hộp chứa $5$ viên bi màu đỏ được đánh số từ $1$ đến $5$, $6$ viên bi màu xanh được đánh số từ $1$ đến $6$, $7$ viên bi màu vàng được đánh số từ $1$ đến $7$. Lấy ngẫu nhiên $3$ viên bi trong hộp. Gọi $p$ là xác suất $3$ viên bi lấy được vừa khác màu vừa khác số. Tính $8160p$.",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "1250",
+          "explanation": "$n (\\Omega) = C_{18}^3 = 816$.\nGọi $A$ là biến cố $3$ viên bi lấy được vừa khác màu vừa khác số.\n- Chọn $1$ viên bi màu đỏ: $5$ cách.\n- Chọn $1$ viên bi màu xanh được đánh số thứ tự khác số thứ tự của viên bi đỏ đã chọn: $5$ cách.\n- Chọn $1$ viên bi màu vàng được đánh số thứ tự khác số thứ tự của viên bi đỏ và xanh đã chọn: $5$ cách.\n\nSuy ra $n\n- **(A)** = 5.5.5 = 125$.\n\nXác suất $3$ viên bi lấy được vừa khác màu vừa khác số là $p = \\frac{125}{816}$.\nVậy $8160p = 1250$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        },
+        {
+          "id": "dinh-luong-12-q39",
+          "questionNumber": 50,
+          "text": "Cho bất phương trình $25^x + 15^x - 2.9^x \\le m.3^x (5^x - 3^x)$ ($m$ là tham số thực). Có bao nhiêu giá trị nguyên thuộc $[-10; 10]$ của $m$ để bất phương trình nghiệm đúng với mọi $x$ thuộc đoạn $[0; 1]$?",
+          "type": "fill-in-the-blank",
+          "options": [],
+          "correctAnswerId": "7",
+          "explanation": "Chia hai vế của bất phương trình cho $3^{2x} (3^x > 0)$, ta được $\\left(\\frac{5}{3}\\right)^{2x} + (1 - m)\\left(\\frac{5}{3}\\right)^x + m - 2 \\le 0$\n\nĐặt $\\left(\\frac{5}{3}\\right)^x = t$.\n\nVới $x \\in [0; 1] \\Rightarrow t \\in \\left[1; \\frac{5}{3}\\right]$, ta có bất phương trình bậc hai $t^2 + (1 - m)t + m - 2 \\le 0$\n\nBài toán trở thành tìm $m$ để bất phương trình: $t^2 + (1 - m)t + m - 2 \\le 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right]$\n\nKhi đó $t^2 + (1 - m)t + m - 2 \\le 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right] \\Leftrightarrow (t - 1)(t + 2 - m) \\le 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right]$ (*)\n\nVì $t - 1 \\ge 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right]$, nên (*) $\\Leftrightarrow t + 2 - m \\le 0, \\forall t \\in \\left[1; \\frac{5}{3}\\right] \\Leftrightarrow \\frac{5}{3} + 2 - m \\le 0 \\Leftrightarrow m \\ge \\frac{11}{3}$.",
+          "imageUrl": null,
+          "subject": "Toán học"
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-11-15T03:58:56.916Z"
+}

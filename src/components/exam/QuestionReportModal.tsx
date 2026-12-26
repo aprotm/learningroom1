@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Question } from "@/types/exam";
 import { ReportIssueType } from "@/types/questionBank";
 import { AlertTriangle, X, Send, CheckCircle2, Clock } from "lucide-react";
+import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
 
 interface QuestionReportModalProps {
   isOpen: boolean;
@@ -85,19 +86,7 @@ export function QuestionReportModal({
     onClose();
   }, [isSubmitting, onClose]);
 
-  // Escape key handler
-  React.useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        handleClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, handleClose]);
-
-  if (!isOpen || !question) return null;
+  if (!question) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,23 +132,24 @@ export function QuestionReportModal({
   };
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
-      onClick={handleClose}
+    <AccessibleDialog
+      open={isOpen}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) handleClose();
+      }}
+      maxWidthClassName="max-w-lg"
+      panelClassName="max-h-[90vh]"
+      disableDismiss={isSubmitting}
     >
-      <div 
-        className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-xl bg-red-100 text-[#DC2626] flex items-center justify-center font-bold">
               <AlertTriangle className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-800">Báo lỗi câu hỏi</h3>
-              <p className="text-xs text-slate-500 font-medium">
+              <AccessibleDialogTitle className="text-base font-bold text-[#0F172A]">Báo lỗi câu hỏi</AccessibleDialogTitle>
+              <p className="text-xs text-slate-600 font-medium">
                 Câu {question.questionNumber} {question.subject ? `• ${question.subject}` : ""}
               </p>
             </div>
@@ -168,7 +158,8 @@ export function QuestionReportModal({
             type="button"
             onClick={handleClose}
             disabled={isSubmitting}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors disabled:opacity-40 cursor-pointer"
+            aria-label="Đóng cửa sổ"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60 transition-colors disabled:opacity-40 cursor-pointer"
             title="Đóng cửa sổ (Esc)"
           >
             <X className="w-5 h-5" />
@@ -178,20 +169,20 @@ export function QuestionReportModal({
         {/* Success State */}
         {submitted ? (
           <div className="p-8 text-center space-y-3">
-            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-emerald-100 text-[#059669] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8 stroke-[2.5]" />
             </div>
-            <h4 className="text-base font-bold text-slate-800">Đã gửi phản hồi thành công!</h4>
+            <h4 className="text-base font-bold text-[#0F172A]">Đã gửi phản hồi thành công!</h4>
             <p className="text-xs text-slate-600 max-w-xs mx-auto">
-              Hệ thống khảo thí đã ghi nhận. Bạn hãy tiếp tục làm bài thi nhé!
+              Hệ thống khảo thí đã ghi nhận. Bạn hãy tiếp tục làm bài thi.
             </p>
           </div>
         ) : (
           /* Form Content */
           <form onSubmit={handleSubmit} className="p-6 space-y-5 overflow-y-auto">
             {/* Countdown Non-interference Warning */}
-            <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-amber-800 text-xs font-medium">
-              <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+            <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-900 text-xs font-medium">
+              <Clock className="w-4 h-4 text-[#D97706] shrink-0" />
               <span>
                 Đồng hồ thi vẫn đang đếm ngược. Góp ý này sẽ được gửi ngầm tới Quản trị viên.
               </span>
@@ -206,9 +197,9 @@ export function QuestionReportModal({
                 {ISSUE_OPTIONS.map((opt) => (
                   <label
                     key={opt.type}
-                    className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
+                    className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
                       selectedIssue === opt.type
-                        ? "border-blue-600 bg-blue-50/60 text-blue-900 shadow-2xs"
+                        ? "border-[#2563EB] bg-blue-50/60 text-[#0F172A]"
                         : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700"
                     }`}
                   >
@@ -217,11 +208,11 @@ export function QuestionReportModal({
                       name="reportIssue"
                       checked={selectedIssue === opt.type}
                       onChange={() => setSelectedIssue(opt.type)}
-                      className="mt-0.5 text-blue-600 focus:ring-blue-500"
+                      className="mt-0.5 text-[#2563EB] focus:ring-[#2563EB]"
                     />
                     <div className="text-xs">
                       <div className="font-bold">{opt.label}</div>
-                      <div className="text-slate-500 text-[11px] mt-0.5">{opt.desc}</div>
+                      <div className="text-slate-600 text-xs mt-0.5">{opt.desc}</div>
                     </div>
                   </label>
                 ))}
@@ -230,24 +221,25 @@ export function QuestionReportModal({
 
             {/* Description Textarea (Optional) */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
+              <label htmlFor="question-report-desc" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
                 <span>Ghi chú thêm (Không bắt buộc):</span>
-                <span className="text-[11px] font-normal text-slate-400">
+                <span className="text-xs font-normal text-slate-600">
                   {description.length}/500 ký tự
                 </span>
               </label>
               <textarea
+                id="question-report-desc"
                 value={description}
                 onChange={(e) => setDescription(e.target.value.slice(0, 500))}
                 rows={2}
                 placeholder="(Tùy chọn) Gõ chi tiết nếu muốn hỗ trợ ban ra đề sửa nhanh hơn..."
-                className="w-full text-xs p-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-hidden resize-none text-slate-800 placeholder:text-slate-400"
+                className="w-full text-xs p-3 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-hidden resize-none text-[#0F172A] placeholder:text-slate-500"
               />
             </div>
 
             {/* Error Message */}
             {errorMsg && (
-              <div className="text-xs text-rose-600 font-semibold bg-rose-50 border border-rose-200 rounded-lg p-2.5">
+              <div className="text-xs text-[#DC2626] font-semibold bg-red-50 border border-red-200 rounded-lg p-2.5">
                 {errorMsg}
               </div>
             )}
@@ -258,14 +250,14 @@ export function QuestionReportModal({
                 type="button"
                 onClick={handleClose}
                 disabled={isSubmitting}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+                className="min-h-[40px] px-4 py-2 text-xs font-bold text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
               >
                 Hủy
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-2 px-5 py-2 text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-slate-300 rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -282,7 +274,6 @@ export function QuestionReportModal({
             </div>
           </form>
         )}
-      </div>
-    </div>
+    </AccessibleDialog>
   );
 }

@@ -13,7 +13,7 @@ export function HsaLogoIcon({ size = 36, className = "" }: HsaLogoProps) {
       height={size}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`shrink-0 transition-transform group-hover:scale-105 ${className}`}
+      className={`shrink-0 transition-opacity ${className}`}
     >
       <defs>
         <linearGradient id="apexBgInApp" x1="0%" y1="0%" x2="100%" y2="100%">

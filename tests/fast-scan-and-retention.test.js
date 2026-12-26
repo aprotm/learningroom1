@@ -10,24 +10,26 @@ const __dirname = path.dirname(__filename);
 test('HSA Fast-Scan & Retention Engine Suite', async (t) => {
   
   // 1. Component existence & integration verification
-  await t.test('1. LatexEditorialHero and Fast-Scan components exist and adhere to standards', () => {
-    const heroPath = path.resolve(__dirname, '../src/components/home/LatexEditorialHero.tsx');
+  await t.test('1. Home, ExamStructureMatrix, TargetScoreCalculator, and Fast-Scan components adhere to standards', () => {
+    const homePath = path.resolve(__dirname, '../src/components/home/CleanTechHomePage.tsx');
     const calcPath = path.resolve(__dirname, '../src/components/home/TargetScoreCalculator.tsx');
-    const structurePath = path.resolve(__dirname, '../src/components/home/HsaExamStructureSection.tsx');
+    const structurePath = path.resolve(__dirname, '../src/components/home/ExamStructureMatrix.tsx');
     const fastScanPage = path.resolve(__dirname, '../src/app/fast-scan/page.tsx');
     const fastScanService = path.resolve(__dirname, '../src/lib/fastScanService.ts');
 
-    assert(fs.existsSync(heroPath), 'LatexEditorialHero.tsx must exist');
+    assert(fs.existsSync(homePath), 'CleanTechHomePage.tsx must exist');
     assert(fs.existsSync(calcPath), 'TargetScoreCalculator.tsx must exist');
-    assert(fs.existsSync(structurePath), 'HsaExamStructureSection.tsx must exist');
+    assert(fs.existsSync(structurePath), 'ExamStructureMatrix.tsx must exist');
     assert(fs.existsSync(fastScanPage), 'src/app/fast-scan/page.tsx must exist');
     assert(fs.existsSync(fastScanService), 'src/lib/fastScanService.ts must exist');
 
-    const heroContent = fs.readFileSync(heroPath, 'utf8');
-    assert(heroContent.includes('dinh-luong-04-q35') || heroContent.includes('fig_cau_0035'), 'Must feature TikZ 3D geometry question');
-    assert(heroContent.includes('/fast-scan'), 'Hero must link to Fast-Scan diagnostic');
-    assert(!heroContent.includes('Sơ đồ V'), 'Hero must not mention Sơ đồ V');
-    assert(!heroContent.includes('Timer Lock'), 'Hero must not use English buzzwords');
+    const fastScanContent = fs.readFileSync(fastScanPage, 'utf8');
+    assert(fastScanContent.includes('role="timer"'), 'Fast-Scan countdown must expose semantic role="timer"');
+    assert(fastScanContent.includes('min-h-[44px]'), 'Fast-Scan actions must satisfy 44px touch target');
+    assert(!fastScanContent.includes('shadow-brutal'), 'Fast-Scan must not use legacy shadow-brutal neobrutalism');
+    assert(!fastScanContent.includes('94%'), 'Fast-Scan must not display unverified fake 94% stat');
+    assert(!fastScanContent.includes('Sơ đồ V'), 'Fast-Scan must not mention Sơ đồ V');
+    assert(!fastScanContent.includes('Timer Lock'), 'Fast-Scan must not use English buzzwords');
   });
 
   // 2. Fast-Scan questions specification & balance
@@ -81,12 +83,12 @@ test('HSA Fast-Scan & Retention Engine Suite', async (t) => {
   });
 
   // 4. Spaced Repetition integration in MistakeNotebook
-  await t.test('4. MistakeNotebook integrates Spaced Repetition "Đợt Rửa Hận"', () => {
+  await t.test('4. MistakeNotebook integrates Spaced Repetition re-drill banner cleanly', () => {
     const mistakeNotebookPath = path.resolve(__dirname, '../src/components/mistakes/MistakeNotebook.tsx');
     const content = fs.readFileSync(mistakeNotebookPath, 'utf8');
 
-    assert(content.includes('Đợt Rửa Hận Hôm Nay'), 'Must render Spaced Repetition re-drill banner');
-    assert(content.includes('SPACED REPETITION'), 'Must feature Spaced Repetition badge');
+    assert(content.includes('ÔN TẬP NGẮT QUÃNG · LỌC BẪY ĐỀ THI'), 'Must render clean Spaced Repetition banner');
+    assert(content.includes('Bắt đầu ôn tập ngay'), 'Must render academic re-drill CTA');
     assert(content.includes('handleTogglePracticeMastered'), 'Practice submit must automatically toggle mastery on correct answers');
   });
 

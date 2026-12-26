@@ -91,9 +91,9 @@ export function ViewAsStudentBanner() {
   };
 
   return (
-    <div className="bg-amber-500 text-slate-950 px-4 py-2 text-xs font-bold flex flex-wrap items-center justify-between gap-2 shadow-md sticky top-0 z-50 select-none border-b border-amber-600">
+    <div className="bg-amber-500 text-slate-950 px-4 py-2 text-xs font-bold flex flex-wrap items-center justify-between gap-2 shadow-md relative z-50 select-none border-b border-amber-600">
       <div className="flex items-center gap-2">
-        <AlertTriangle className="w-4 h-4 text-slate-950 shrink-0 animate-bounce" />
+        <AlertTriangle className="w-4 h-4 text-slate-950 shrink-0" />
         <span>
           Đang xem dưới quyền học sinh: <span className="underline decoration-slate-900">{viewState.studentName}</span> ({viewState.studentEmail}) — <span className="uppercase text-[11px] font-black px-1.5 py-0.5 bg-black text-amber-400 rounded">Chế độ CHỈ ĐỌC (Read-Only)</span>
         </span>

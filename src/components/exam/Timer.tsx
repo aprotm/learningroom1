@@ -73,9 +73,12 @@ export function Timer({
   if (variant === "hsa-minimal") {
     return (
       <span
+        role="timer"
+        aria-live="off"
+        aria-label="Thời gian làm bài còn lại"
         className={clsx(
-          "font-mono font-bold text-sm sm:text-base tracking-tight select-none",
-          isLowTime ? "text-rose-600 animate-pulse" : "text-[#D84315]"
+          "font-mono font-bold text-sm sm:text-base tracking-tight tabular-nums select-none",
+          isLowTime ? "text-[#DC2626]" : "text-[#0F172A]"
         )}
       >
         {formatTime(timeLeft)}
@@ -84,11 +87,16 @@ export function Timer({
   }
 
   return (
-    <div className={clsx(
-      "flex items-center space-x-2 font-mono text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full border shadow-xs transition-colors",
-      isLowTime ? "bg-rose-50 text-rose-600 border-rose-200 animate-pulse" : "bg-slate-50 text-slate-800 border-slate-200"
-    )}>
-      <Clock className={clsx("w-4 h-4", isLowTime ? "text-rose-500" : "text-blue-600")} />
+    <div
+      role="timer"
+      aria-live="off"
+      aria-label="Thời gian làm bài còn lại"
+      className={clsx(
+        "flex items-center space-x-2 font-mono text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full border shadow-xs transition-colors tabular-nums",
+        isLowTime ? "bg-red-50 text-[#DC2626] border-red-200" : "bg-slate-50 text-[#0F172A] border-slate-200"
+      )}
+    >
+      <Clock className={clsx("w-4 h-4", isLowTime ? "text-[#DC2626]" : "text-[#2563EB]")} />
       <span>{formatTime(timeLeft)}</span>
     </div>
   );

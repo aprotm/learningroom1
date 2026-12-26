@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
@@ -9,6 +9,10 @@ import { MathText } from "@/components/ui/MathText";
 import { TargetScoreCalculator } from "@/components/home/TargetScoreCalculator";
 import { HeroSection } from "./HeroSection";
 import { ExamStructureMatrix } from "./ExamStructureMatrix";
+import { HsaProblemMethodSection } from "./HsaProblemMethodSection";
+import { StudyRoadmapSection } from "./StudyRoadmapSection";
+import { HsaFaqSection } from "./HsaFaqSection";
+import { EditorialClosingCta } from "./EditorialClosingCta";
 import FormulaHandbookModal from "@/components/exam/FormulaHandbookModal";
 import { isAnswerCorrect } from "@/lib/scoringHelper";
 import { STREAK_STORAGE_KEY, StudentStreakData } from "./StudentActivityStreakCard";
@@ -300,7 +304,7 @@ export function CleanTechHomePage({
   // Exam Catalog State
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<"all" | "quantitative" | "qualitative" | "english" | "science" | "full">("all");
-  const [visibleCount, setVisibleCount] = useState<number>(12);
+  const [visibleCount, setVisibleCount] = useState<number>(6);
 
   // Compute current question based on active tab and math index
   const currentQ = useMemo(() => {
@@ -444,63 +448,64 @@ export function CleanTechHomePage({
   const displayedExams = filteredExams.slice(0, visibleCount);
 
   return (
-    <div className="w-full text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="w-full text-[#141413] font-sans selection:bg-[#059669]/15 selection:text-[#141413]">
       
       {/* =====================================================================
-          1. EDTECH HIGH-CONVERSION HERO SECTION
+      {/* =====================================================================
+          1. EDITORIAL HERO SECTION
          ===================================================================== */}
       <HeroSection />
 
       {/* =====================================================================
-          2. CRISP DIGITAL SLATE SHEET OVERLAP (UNIFIED BENCHMARK + DAILY CBT + CATALOG)
+          2. CONVERSION-ORIENTED FLOW (Problem/Method -> Product -> Roadmap -> FAQ -> CTA)
          ===================================================================== */}
-      <div className="bg-[#F8FAFC] cbt-grid-canvas rounded-t-[36px] sm:rounded-t-[48px] -mt-10 relative z-10 pt-10 sm:pt-14 pb-14 space-y-14">
+      <div className="bg-[#FAF9F5] py-14 sm:py-20 space-y-16 sm:space-y-24">
 
-        {/* SECTION A: UNIFIED 432-MAJOR BENCHMARK EXPLORER & 3-SECTION TACTICAL PLANNER */}
+        {/* PROBLEM & METHOD */}
+        <HsaProblemMethodSection />
+
+        {/* PRODUCT A: HSA EXAM MATRIX SUMMARY */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <TargetScoreCalculator />
+          <ExamStructureMatrix />
         </div>
 
-        {/* SECTION B: DAILY QUIZ CBT TERMINAL ("CÂU HỎI MỖI NGÀY TRÊN MÁY") */}
+        {/* PRODUCT B: DAILY QUIZ CBT TERMINAL */}
         <section id="sample-question" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 relative">
-          <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-8">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] text-xs font-mono font-bold uppercase tracking-wider">
-              TRẠM LUYỆN PHẢN XẠ CBT MỖI NGÀY
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-[-0.03em]">
-              Câu hỏi mỗi ngày — <span className="text-[#059669]">Trải nghiệm giao diện thi trên máy</span>
+          <div className="max-w-2xl mx-auto text-center space-y-2.5 mb-8">
+            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#141413] tracking-[-0.02em]">
+              Câu hỏi mỗi ngày trên giao diện máy tính
             </h2>
-            <p className="text-xs sm:text-sm text-[#475569]">
-              Chọn phần thi bên dưới để thao tác chọn đáp án, gõ bàn phím điền đáp số ngắn và xem phân tích sư phạm tức thì.
+            <p className="text-base text-[#57534E] leading-[1.65]">
+              Chọn môn bên dưới để thao tác chọn đáp án, gõ bàn phím điền đáp số ngắn và xem phân tích ngay tại chỗ.
             </p>
           </div>
 
-          <div className="cbt-card overflow-hidden relative">
+          <div className="editorial-card overflow-hidden relative">
             
             {/* Floating Celebration Toast when answering correctly */}
             <AnimatePresence>
               {showCelebration && (
                 <motion.div
-                  initial={{ opacity: 0, y: -24, scale: 0.85 }}
+                  initial={{ opacity: 0, y: -16, scale: 0.92 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -16, scale: 0.9 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                  className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-[#0B1528] text-white border border-[#34D399] px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2.5 text-xs font-sans font-bold select-none pointer-events-none"
+                  exit={{ opacity: 0, y: -10, scale: 0.94 }}
+                  transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                  className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-[#141413] text-white border border-[#059669] px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2.5 text-xs font-sans font-bold select-none pointer-events-none"
                 >
-                  <Sparkles className="w-4 h-4 text-[#FBBF24] animate-spin" style={{ animationDuration: "3s" }} />
+                  <Sparkles className="w-4 h-4 text-[#C96442]" />
                   <span>+20 XP · Điểm danh chuỗi thành công!</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-xs">
+                  <span className="px-2 py-0.5 rounded-full bg-[#059669] text-white font-bold text-xs">
                     Lưu tiến độ
                   </span>
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* Authentic Digital CBT Header Bar (No macOS fake URL, no paper OMR) */}
-            <div className="bg-[#0B1528] border-b border-slate-800 px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            {/* Authentic Digital CBT Header Bar */}
+            <div className="bg-[#141413] border-b border-stone-800 px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#059669] text-white font-mono font-bold text-xs shadow-2xs">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#059669] text-white font-mono font-bold text-xs">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>CÂU HỎI MỖI NGÀY</span>
                 </div>
@@ -537,7 +542,7 @@ export function CleanTechHomePage({
                       key={tab.id}
                       type="button"
                       onClick={() => handleTabChange(tab.id)}
-                      className={`relative min-h-[44px] px-3 py-2 rounded-lg text-xs font-sans font-bold transition-colors cursor-pointer select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+                      className={`relative min-h-[44px] px-3 py-2 rounded-lg text-xs font-sans font-bold transition-colors cursor-pointer select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 ${
                         isActive ? "text-[#0F172A]" : "text-slate-200 hover:text-white"
                       }`}
                     >
@@ -567,17 +572,17 @@ export function CleanTechHomePage({
             <div className="p-6 sm:p-8 space-y-6 bg-white">
               
               {/* Question Meta Bar + CBT Bookmark Flag Button */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0] text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E6E2D8] text-xs">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-bold text-[#2563EB] bg-blue-50 px-3 py-1 rounded-lg border border-blue-200">
+                  <span className="font-semibold text-[#065F46] bg-[#EBF5F0] px-3 py-1 rounded-lg border border-[#059669]/25">
                     {currentQ.badge}
                   </span>
                   {currentQ.scienceSubject && (
-                    <span className="font-bold text-[#059669] bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 text-xs">
+                    <span className="font-semibold text-[#9A4326] bg-[#FBF2EE] px-2.5 py-1 rounded-lg border border-[#C96442]/30 text-xs">
                       Môn hôm nay: {currentQ.scienceSubject}
                     </span>
                   )}
-                  <span className="text-[#475569] font-mono font-medium">
+                  <span className="text-[#57534E] font-mono font-medium">
                     {currentQ.indexInfo}
                   </span>
                 </div>
@@ -587,10 +592,10 @@ export function CleanTechHomePage({
                   <button
                     type="button"
                     onClick={() => setIsHandbookOpen(true)}
-                    className="min-h-[38px] px-3 py-1.5 rounded-xl font-sans text-xs font-bold border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9] hover:border-[#2563EB] flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="min-h-[38px] px-3 py-1.5 rounded-xl font-sans text-xs font-semibold border border-[#E6E2D8] bg-[#FAF9F5] text-[#141413] hover:bg-[#F2EFE9] hover:border-[#047857] flex items-center gap-1.5 transition-colors cursor-pointer"
                     title="Mở sổ tay công thức tra cứu nhanh Toán & Khoa học"
                   >
-                    <BookOpen className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <BookOpen className="w-3.5 h-3.5 text-[#047857]" />
                     <span>Sổ tay công thức</span>
                   </button>
 
@@ -598,26 +603,26 @@ export function CleanTechHomePage({
                   <button
                     type="button"
                     onClick={() => setIsBookmarked((prev) => !prev)}
-                    className={`min-h-[38px] px-3 py-1.5 rounded-xl font-mono text-xs font-bold border flex items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`min-h-[38px] px-3 py-1.5 rounded-xl font-mono text-xs font-semibold border flex items-center gap-1.5 transition-colors cursor-pointer ${
                       isBookmarked
-                        ? "bg-amber-50 border-amber-300 text-amber-800"
-                        : "bg-[#F8FAFC] border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]"
+                        ? "bg-[#FBF2EE] border-[#C96442]/40 text-[#9A4326]"
+                        : "bg-[#FAF9F5] border-[#E6E2D8] text-[#57534E] hover:text-[#141413]"
                     }`}
                   >
-                    <Flag className={`w-3.5 h-3.5 ${isBookmarked ? "fill-amber-500 text-amber-600" : ""}`} />
+                    <Flag className={`w-3.5 h-3.5 ${isBookmarked ? "fill-[#C96442] text-[#C96442]" : ""}`} />
                     <span>{isBookmarked ? "Đã gắn cờ xem lại" : "Đánh dấu cờ"}</span>
                   </button>
 
                   {/* Sub-selector under Math: Question 1 vs Question 2 */}
                   {activeSubject === "math" && (
-                    <div className="inline-flex p-1 bg-[#F1F5F9] rounded-xl border border-[#E2E8F0] text-xs font-sans">
+                    <div className="inline-flex p-1 bg-[#F2EFE9] rounded-xl border border-[#E6E2D8] text-xs font-sans">
                       <button
                         type="button"
                         onClick={() => handleMathSubChange(0)}
-                        className={`min-h-[38px] px-3 py-1.5 rounded-lg transition-all cursor-pointer font-sans text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                        className={`min-h-[38px] px-3 py-1.5 rounded-lg transition-colors cursor-pointer font-sans text-xs ${
                           activeMathIndex === 0
-                            ? "bg-[#0B1528] text-white font-bold shadow-xs"
-                            : "text-[#0F172A] hover:text-[#059669] font-medium"
+                            ? "bg-[#141413] text-white font-semibold"
+                            : "text-[#57534E] hover:text-[#141413] font-medium"
                         }`}
                       >
                         Dạng 1: Trắc nghiệm
@@ -625,10 +630,10 @@ export function CleanTechHomePage({
                       <button
                         type="button"
                         onClick={() => handleMathSubChange(1)}
-                        className={`min-h-[38px] px-3 py-1.5 rounded-lg transition-all cursor-pointer font-sans text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                        className={`min-h-[38px] px-3 py-1.5 rounded-lg transition-colors cursor-pointer font-sans text-xs ${
                           activeMathIndex === 1
-                            ? "bg-[#0B1528] text-white font-bold shadow-xs"
-                            : "text-[#0F172A] hover:text-[#059669] font-medium"
+                            ? "bg-[#141413] text-white font-semibold"
+                            : "text-[#57534E] hover:text-[#141413] font-medium"
                         }`}
                       >
                         Dạng 2: Nhập bàn phím
@@ -644,8 +649,8 @@ export function CleanTechHomePage({
                   {/* Left Column: Reading Passage (CBT Split Screen) */}
                   <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 space-y-3.5 max-h-[580px] overflow-y-auto">
                     <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E2E8F0]">
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#2563EB] uppercase tracking-wider">
-                        <FileText className="w-4 h-4 text-[#2563EB] shrink-0" />
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#047857] uppercase tracking-wider">
+                        <FileText className="w-4 h-4 text-[#047857] shrink-0" />
                         <span>{currentQ.passageTitle || "Ngữ liệu đọc hiểu tham chiếu"}</span>
                       </div>
                       <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
@@ -653,7 +658,7 @@ export function CleanTechHomePage({
                       </span>
                     </div>
                     {currentQ.instruction && (
-                      <div className="text-xs font-medium text-slate-700 bg-blue-50/70 border border-blue-100 rounded-lg px-3 py-2 italic leading-relaxed">
+                      <div className="text-xs font-medium text-slate-700 bg-[#EBF5F0]/80 border border-[#059669]/20 rounded-lg px-3 py-2 italic leading-relaxed">
                         <MathText text={currentQ.instruction} />
                       </div>
                     )}
@@ -685,21 +690,21 @@ export function CleanTechHomePage({
                               }}
                               placeholder="Ví dụ: -6"
                               disabled={isSubmitted}
-                              className="flex-1 min-w-[140px] px-4 py-2.5 min-h-[44px] bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-base font-mono font-bold text-[#0F172A] focus:outline-none focus:border-[#2563EB] focus:bg-white transition-all"
+                              className="flex-1 min-w-[140px] px-4 py-2.5 min-h-[44px] bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-base font-mono font-bold text-[#0F172A] focus:outline-none focus:border-[#047857] focus:bg-white transition-all"
                             />
                             {!isSubmitted ? (
                               <>
                                 <button
                                   type="button"
                                   onClick={handleFillSubmit}
-                                  className="px-5 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                                  className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#047857] hover:bg-[#065F46] text-white font-sans font-bold text-xs transition-colors cursor-pointer active:scale-[0.98]"
                                 >
                                   Lưu & Chấm điểm
                                 </button>
                                 <button
                                   type="button"
                                   onClick={handleSurrender}
-                                  className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-sans font-bold text-xs border border-[#CBD5E1] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                                  className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-sans font-bold text-xs border border-[#CBD5E1] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
                                 >
                                   Xem lời giải
                                 </button>
@@ -708,7 +713,7 @@ export function CleanTechHomePage({
                               <button
                                 type="button"
                                 onClick={handleReset}
-                                className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-sans font-bold text-xs border border-[#CBD5E1] flex items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                                className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-sans font-bold text-xs border border-[#CBD5E1] flex items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
                               >
                                 <RotateCcw className="w-3.5 h-3.5" />
                                 <span>Làm lại</span>
@@ -726,7 +731,7 @@ export function CleanTechHomePage({
                               <button
                                 type="button"
                                 onClick={handleSurrender}
-                                className="text-xs text-[#2563EB] hover:underline font-semibold cursor-pointer focus-visible:outline-none"
+                                className="text-xs text-[#047857] hover:underline font-semibold cursor-pointer focus-visible:outline-none"
                               >
                                 Chưa rõ cách giải? Xem hướng dẫn
                               </button>
@@ -739,7 +744,7 @@ export function CleanTechHomePage({
                               const isChosen = selectedOption === opt.id;
                               const isAnswer = opt.id === currentQ.correctAnswer;
 
-                              let cardStyle = "border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] hover:border-[#2563EB] text-[#0F172A]";
+                              let cardStyle = "border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] hover:border-[#047857] text-[#0F172A]";
                               if (isSubmitted) {
                                 if (isAnswer) {
                                   cardStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-500";
@@ -759,12 +764,12 @@ export function CleanTechHomePage({
                                   whileTap={!isSubmitted ? { scale: 0.98 } : undefined}
                                   animate={isSubmitted && isChosen && !isAnswer ? { x: [-4, 4, -4, 4, 0] } : {}}
                                   transition={{ duration: 0.3 }}
-                                  className={`min-h-[50px] p-3.5 rounded-xl border text-left text-xs transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${cardStyle}`}
+                                  className={`min-h-[50px] p-3.5 rounded-xl border text-left text-xs transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${cardStyle}`}
                                 >
                                   <div className="flex items-center gap-3">
                                     <span className={`w-7 h-7 rounded-lg border flex items-center justify-center font-mono font-bold text-xs shrink-0 transition-all ${
                                       isChosen
-                                        ? "bg-[#2563EB] text-white border-[#2563EB]"
+                                        ? "bg-[#047857] text-white border-[#047857]"
                                         : "bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1]"
                                     }`}>
                                       {opt.label}
@@ -778,10 +783,10 @@ export function CleanTechHomePage({
                                     {isSubmitted && isAnswer && (
                                       <motion.div
                                         key="correct-icon"
-                                        initial={{ scale: 0, rotate: -45 }}
-                                        animate={{ scale: 1, rotate: 0 }}
-                                        exit={{ scale: 0 }}
-                                        transition={{ type: "spring", stiffness: 500, damping: 22 }}
+                                        initial={{ scale: 0.88, opacity: 0 }}
+                                        animate={{ scale: 1, opacity: 1 }}
+                                        exit={{ scale: 0.88, opacity: 0 }}
+                                        transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
                                       >
                                         <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 ml-2" />
                                       </motion.div>
@@ -789,10 +794,10 @@ export function CleanTechHomePage({
                                     {isSubmitted && isChosen && !isAnswer && (
                                       <motion.div
                                         key="wrong-icon"
-                                        initial={{ scale: 0 }}
-                                        animate={{ scale: 1 }}
-                                        exit={{ scale: 0 }}
-                                        transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                                        initial={{ scale: 0.88, opacity: 0 }}
+                                        animate={{ scale: 1, opacity: 1 }}
+                                        exit={{ scale: 0.88, opacity: 0 }}
+                                        transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
                                       >
                                         <XCircle className="w-5 h-5 text-rose-600 shrink-0 ml-2" />
                                       </motion.div>
@@ -847,7 +852,7 @@ export function CleanTechHomePage({
                           <button
                             type="button"
                             onClick={handleReset}
-                            className="px-3 py-1.5 min-h-[32px] rounded-lg bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] text-[#0F172A] font-sans font-bold text-xs flex items-center gap-1.5 shrink-0 shadow-2xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                            className="px-3 py-1.5 min-h-[32px] rounded-lg bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] text-[#0F172A] font-sans font-bold text-xs flex items-center gap-1.5 shrink-0 shadow-2xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             <span>Làm lại</span>
@@ -868,8 +873,8 @@ export function CleanTechHomePage({
 
                           {currentQ.methodHint && currentQ.methodHint.trim().length > 0 && currentQ.methodHint !== currentQ.reason && (
                             <div className="bg-white p-3 rounded-lg border border-[#E2E8F0] text-xs">
-                              <div className="font-bold text-[#2563EB] mb-1 flex items-center gap-1.5">
-                                <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+                              <div className="font-bold text-[#047857] mb-1 flex items-center gap-1.5">
+                                <Sparkles className="w-3.5 h-3.5 text-[#047857]" />
                                 <span>Mấu chốt tư duy:</span>
                               </div>
                               <p className="text-[#0F172A] leading-relaxed font-sans">
@@ -956,21 +961,21 @@ export function CleanTechHomePage({
                             }}
                             placeholder="Ví dụ: -6"
                             disabled={isSubmitted}
-                            className="flex-1 min-w-[140px] px-4 py-2.5 min-h-[44px] bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-base font-mono font-bold text-[#0F172A] focus:outline-none focus:border-[#2563EB] focus:bg-white transition-all"
+                            className="flex-1 min-w-[140px] px-4 py-2.5 min-h-[44px] bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-base font-mono font-bold text-[#0F172A] focus:outline-none focus:border-[#047857] focus:bg-white transition-all"
                           />
                           {!isSubmitted ? (
                             <>
                               <button
                                 type="button"
                                 onClick={handleFillSubmit}
-                                className="px-5 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                                className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#047857] hover:bg-[#065F46] text-white font-sans font-bold text-xs transition-colors cursor-pointer active:scale-[0.98]"
                               >
                                 Lưu & Chấm điểm
                               </button>
                               <button
                                 type="button"
                                 onClick={handleSurrender}
-                                className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-sans font-bold text-xs border border-[#CBD5E1] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                                className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-sans font-bold text-xs border border-[#CBD5E1] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
                               >
                                 Xem lời giải
                               </button>
@@ -979,7 +984,7 @@ export function CleanTechHomePage({
                             <button
                               type="button"
                               onClick={handleReset}
-                              className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-sans font-bold text-xs border border-[#CBD5E1] flex items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                              className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-sans font-bold text-xs border border-[#CBD5E1] flex items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
                             >
                               <RotateCcw className="w-3.5 h-3.5" />
                               <span>Làm lại</span>
@@ -997,7 +1002,7 @@ export function CleanTechHomePage({
                             <button
                               type="button"
                               onClick={handleSurrender}
-                              className="text-xs text-[#2563EB] hover:underline font-semibold cursor-pointer focus-visible:outline-none"
+                              className="text-xs text-[#047857] hover:underline font-semibold cursor-pointer focus-visible:outline-none"
                             >
                               Chưa rõ cách giải? Xem hướng dẫn
                             </button>
@@ -1010,7 +1015,7 @@ export function CleanTechHomePage({
                             const isChosen = selectedOption === opt.id;
                             const isAnswer = opt.id === currentQ.correctAnswer;
 
-                            let cardStyle = "border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] hover:border-[#2563EB] text-[#0F172A]";
+                            let cardStyle = "border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] hover:border-[#047857] text-[#0F172A]";
                             if (isSubmitted) {
                               if (isAnswer) {
                                 cardStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-500";
@@ -1030,12 +1035,12 @@ export function CleanTechHomePage({
                                 whileTap={!isSubmitted ? { scale: 0.98 } : undefined}
                                 animate={isSubmitted && isChosen && !isAnswer ? { x: [-4, 4, -4, 4, 0] } : {}}
                                 transition={{ duration: 0.3 }}
-                                className={`min-h-[52px] p-4 rounded-xl border text-left text-xs transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${cardStyle}`}
+                                className={`min-h-[52px] p-4 rounded-xl border text-left text-xs transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${cardStyle}`}
                               >
                                 <div className="flex items-center gap-3">
                                   <span className={`w-7 h-7 rounded-lg border flex items-center justify-center font-mono font-bold text-xs shrink-0 transition-all ${
                                     isChosen
-                                      ? "bg-[#2563EB] text-white border-[#2563EB]"
+                                      ? "bg-[#047857] text-white border-[#047857]"
                                       : "bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1]"
                                   }`}>
                                     {opt.label}
@@ -1049,10 +1054,10 @@ export function CleanTechHomePage({
                                   {isSubmitted && isAnswer && (
                                     <motion.div
                                       key="correct-icon"
-                                      initial={{ scale: 0, rotate: -45 }}
-                                      animate={{ scale: 1, rotate: 0 }}
-                                      exit={{ scale: 0 }}
-                                      transition={{ type: "spring", stiffness: 500, damping: 22 }}
+                                      initial={{ scale: 0.88, opacity: 0 }}
+                                      animate={{ scale: 1, opacity: 1 }}
+                                      exit={{ scale: 0.88, opacity: 0 }}
+                                      transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
                                     >
                                       <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 ml-2" />
                                     </motion.div>
@@ -1060,10 +1065,10 @@ export function CleanTechHomePage({
                                   {isSubmitted && isChosen && !isAnswer && (
                                     <motion.div
                                       key="wrong-icon"
-                                      initial={{ scale: 0 }}
-                                      animate={{ scale: 1 }}
-                                      exit={{ scale: 0 }}
-                                      transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                                      initial={{ scale: 0.88, opacity: 0 }}
+                                      animate={{ scale: 1, opacity: 1 }}
+                                      exit={{ scale: 0.88, opacity: 0 }}
+                                      transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
                                     >
                                       <XCircle className="w-5 h-5 text-rose-600 shrink-0 ml-2" />
                                     </motion.div>
@@ -1118,7 +1123,7 @@ export function CleanTechHomePage({
                         <button
                           type="button"
                           onClick={handleReset}
-                          className="px-3.5 py-2 min-h-[36px] rounded-lg bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] text-[#0F172A] font-sans font-bold text-xs flex items-center gap-1.5 shrink-0 shadow-2xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                          className="px-3.5 py-2 min-h-[36px] rounded-lg bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] text-[#0F172A] font-sans font-bold text-xs flex items-center gap-1.5 shrink-0 shadow-2xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                           <span>Làm lại câu này</span>
@@ -1148,8 +1153,8 @@ export function CleanTechHomePage({
                         {/* Thinking Anchor */}
                         {currentQ.methodHint && currentQ.methodHint.trim().length > 0 && currentQ.methodHint !== currentQ.reason && (
                           <div className="bg-white p-3.5 rounded-xl border border-[#E2E8F0] text-sm">
-                            <h3 className="font-bold mb-1 text-xs uppercase tracking-wider text-[#2563EB] flex items-center gap-1.5">
-                              <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+                            <h3 className="font-bold mb-1 text-xs uppercase tracking-wider text-[#047857] flex items-center gap-1.5">
+                              <Sparkles className="w-3.5 h-3.5 text-[#047857]" />
                               <span>Mấu chốt tư duy:</span>
                             </h3>
                             <p className="text-[#0F172A] leading-relaxed font-sans text-xs">
@@ -1202,37 +1207,36 @@ export function CleanTechHomePage({
           </div>
         </section>
 
-        {/* SECTION C: HSA EXAM MATRIX SUMMARY (HIGH-END DARK GLASSMORPHIC CBT CARDS) */}
+        {/* PRODUCT C: BENCHMARK EXPLORER (432 MAJORS) */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <ExamStructureMatrix />
+          <TargetScoreCalculator />
         </div>
 
-        {/* SECTION D: LIVE EXAM CATALOG ("KHO ĐỀ THI MÁY TÍNH CBT") */}
+        {/* PRODUCT D: CURATED EXAM CATALOG */}
         <section id="catalog" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 pt-2">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#059669] uppercase tracking-wider">
-                <Monitor className="w-3.5 h-3.5" />
-                <span>PHÒNG LUYỆN ĐỀ TRÊN MÁY (CBT)</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-[-0.028em] mt-1">
-                Danh Mục Đề Thi HSA Chính Thức
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E6E2D8] pb-5">
+            <div className="space-y-1.5">
+              <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#141413] tracking-[-0.02em]">
+                Danh mục đề thi HSA chính thức
               </h2>
+              <p className="text-sm sm:text-base text-[#57534E]">
+                Chọn đề toàn phần 150 câu hoặc luyện tập theo từng phân môn độc lập.
+              </p>
             </div>
 
             {/* Search Input */}
             <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#57534E] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
-                  setVisibleCount(12);
+                  setVisibleCount(6);
                 }}
-                placeholder="Tìm kiếm mã đề hoặc tên đề thi..."
-                className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-medium text-[#0F172A] focus:outline-none focus:border-[#059669]"
+                placeholder="Tìm kiếm mã đề hoặc tên đề..."
+                className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[#E6E2D8] bg-white text-xs font-medium text-[#141413] placeholder:text-[#78716C] focus:outline-none focus:border-[#047857]"
               />
             </div>
           </div>
@@ -1243,26 +1247,26 @@ export function CleanTechHomePage({
               { id: "all", label: "Tất cả đề thi", count: counts.all },
               { id: "quantitative", label: "Tư duy định lượng (Toán)", count: counts.quantitative },
               { id: "qualitative", label: "Tư duy định tính (Văn)", count: counts.qualitative },
-              { id: "science", label: "Khoa học tự nhiên - xã hội", count: counts.science },
+              { id: "science", label: "Khoa học", count: counts.science },
               { id: "english", label: "Tiếng Anh", count: counts.english },
-              { id: "full", label: "Đề thi chuẩn 150 câu", count: counts.full },
+              { id: "full", label: "Đề chuẩn 150 câu", count: counts.full },
             ].map((pill) => (
               <button
                 key={pill.id}
                 type="button"
                 onClick={() => {
                   setActiveFilter(pill.id as "all" | "quantitative" | "qualitative" | "english" | "science" | "full");
-                  setVisibleCount(12);
+                  setVisibleCount(6);
                 }}
-                className={`min-h-[44px] px-4 py-2.5 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 font-sans text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+                className={`min-h-[42px] px-4 py-2 rounded-xl transition-colors whitespace-nowrap cursor-pointer flex items-center gap-2 font-sans text-xs ${
                   activeFilter === pill.id
-                    ? "bg-[#0B1528] text-white font-bold shadow-xs"
-                    : "bg-white text-[#0F172A] hover:border-[#059669] border border-[#E2E8F0]"
+                    ? "bg-[#141413] text-white font-semibold"
+                    : "bg-white text-[#141413] hover:border-[#047857] border border-[#E6E2D8]"
                 }`}
               >
                 <span>{pill.label}</span>
-                <span className={`px-2 py-0.5 rounded-full font-sans text-xs font-bold tabular-nums ${
-                  activeFilter === pill.id ? "bg-white/20 text-white" : "bg-[#F1F5F9] text-[#475569]"
+                <span className={`px-2 py-0.5 rounded-full font-mono text-xs font-semibold tabular-nums ${
+                  activeFilter === pill.id ? "bg-white/20 text-white" : "bg-[#F2EFE9] text-[#57534E]"
                 }`}>
                   {pill.count}
                 </span>
@@ -1272,15 +1276,15 @@ export function CleanTechHomePage({
 
           {/* Exam Cards Grid or Empty Search State */}
           {displayedExams.length === 0 ? (
-            <div className="cbt-card p-8 sm:p-12 text-center space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center mx-auto">
-                <Search className="w-6 h-6 text-[#059669]" />
+            <div className="editorial-card p-8 sm:p-12 text-center space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#F2EFE9] border border-[#E6E2D8] flex items-center justify-center mx-auto">
+                <Search className="w-6 h-6 text-[#047857]" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-[#0F172A] font-sans">
+                <h3 className="text-base font-bold text-[#141413] font-sans">
                   Không tìm thấy đề thi phù hợp
                 </h3>
-                <p className="text-xs text-[#475569] max-w-md mx-auto">
+                <p className="text-xs text-[#57534E] max-w-md mx-auto">
                   {searchQuery.trim()
                     ? `Không có đề thi nào khớp với từ khóa "${searchQuery}" trong bộ lọc hiện tại.`
                     : "Không có đề thi nào trong phân loại đã chọn."}
@@ -1291,75 +1295,87 @@ export function CleanTechHomePage({
                 onClick={() => {
                   setSearchQuery("");
                   setActiveFilter("all");
-                  setVisibleCount(12);
+                  setVisibleCount(6);
                 }}
-                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="px-5 py-2.5 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white font-sans font-bold text-xs transition-colors cursor-pointer"
               >
                 Xóa bộ lọc tìm kiếm
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {displayedExams.map((exam) => (
-                <div
-                  key={exam.id}
-                  className="cbt-card hover:border-[#059669] hover:-translate-y-0.5 transition-all p-5 flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] text-[#0F172A] font-mono font-bold text-xs border border-[#E2E8F0]">
-                        {exam.id.toUpperCase()}
-                      </span>
-                      <div className="flex items-center gap-2 text-xs font-mono text-[#475569] font-medium">
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5" />
-                          {exam.durationMinutes}p
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {displayedExams.map((exam) => {
+                const cleanDescription =
+                  exam.description && !exam.description.includes("sinh tự động")
+                    ? exam.description
+                    : `Đề thi thử chuẩn cấu trúc ĐHQGHN (${exam.totalQuestions} câu · ${exam.durationMinutes} phút) kèm chấm điểm tự động và lời giải chi tiết.`;
+
+                return (
+                  <div
+                    key={exam.id}
+                    className="editorial-card [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#047857]/50 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 transition-[border-color,transform] duration-200 p-5 flex flex-col justify-between space-y-4"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-1 rounded-lg bg-[#F2EFE9] text-[#141413] font-mono font-bold text-xs border border-[#E6E2D8]">
+                          {exam.id.toUpperCase()}
                         </span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1">
-                          <FileText className="w-3.5 h-3.5" />
-                          {exam.totalQuestions} câu
-                        </span>
+                        <div className="flex items-center gap-2 text-xs font-mono text-[#57534E] font-medium tabular-nums">
+                          <span className="flex items-center gap-1">
+                            <Clock className="w-3.5 h-3.5" />
+                            {exam.durationMinutes}p
+                          </span>
+                          <span>•</span>
+                          <span className="flex items-center gap-1">
+                            <FileText className="w-3.5 h-3.5" />
+                            {exam.totalQuestions} câu
+                          </span>
+                        </div>
                       </div>
+
+                      <h3 className="font-bold text-[#141413] text-sm sm:text-base line-clamp-2 leading-snug">
+                        {exam.title}
+                      </h3>
+
+                      <p className="text-xs text-[#57534E] line-clamp-2 leading-relaxed">
+                        {cleanDescription}
+                      </p>
                     </div>
 
-                    <h3 className="font-bold text-[#0F172A] text-sm line-clamp-2 leading-snug">
-                      {exam.title}
-                    </h3>
-
-                    {exam.description && (
-                      <p className="text-xs text-[#475569] line-clamp-2 leading-relaxed">
-                        {exam.description}
-                      </p>
-                    )}
+                    <div className="pt-3 border-t border-[#E6E2D8] flex items-center justify-end">
+                      <Link
+                        href={`/exam/${exam.id}`}
+                        className="px-4 py-2 min-h-[38px] rounded-xl bg-[#047857] hover:bg-[#065F46] text-white font-sans font-bold text-xs flex items-center gap-1 active:scale-[0.97] transition-[background-color,transform] duration-150 cursor-pointer"
+                      >
+                        <span>Vào phòng thi</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
                   </div>
-
-                  <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-end">
-                    <Link
-                      href={`/exam/${exam.id}`}
-                      className="px-4 py-2 min-h-[38px] rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-sans font-bold text-xs shadow-2xs flex items-center gap-1 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                    >
-                      <span>Vào phòng thi</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
 
-          {/* Load More Button */}
-          {visibleCount < filteredExams.length && (
-            <div className="text-center pt-4">
+          {/* Load More / Full Catalog Actions */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+            {visibleCount < filteredExams.length && (
               <button
                 type="button"
-                onClick={() => setVisibleCount((prev) => prev + 12)}
-                className="px-6 py-2.5 rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#F1F5F9] text-[#0F172A] text-xs font-bold shadow-xs transition-all cursor-pointer"
+                onClick={() => setVisibleCount((prev) => prev + 6)}
+                className="px-5 py-2.5 min-h-[42px] rounded-xl border border-[#E6E2D8] bg-white hover:bg-[#F2EFE9] text-[#141413] text-xs font-semibold transition-colors cursor-pointer"
               >
-                Xem thêm đề thi (còn {filteredExams.length - visibleCount} đề)
+                Xem thêm đề (còn {filteredExams.length - visibleCount} đề)
               </button>
-            </div>
-          )}
+            )}
+            <Link
+              href="/exams"
+              className="px-5 py-2.5 min-h-[42px] rounded-xl bg-[#F2EFE9] hover:bg-[#E6E2D8]/80 text-[#141413] border border-[#E6E2D8] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>Mở toàn bộ kho đề thi</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#047857]" />
+            </Link>
+          </div>
 
         </section>
 
@@ -1392,6 +1408,15 @@ export function CleanTechHomePage({
             </div>
           </section>
         )}
+
+        {/* ROADMAP */}
+        <StudyRoadmapSection />
+
+        {/* FAQ */}
+        <HsaFaqSection />
+
+        {/* CLOSING CTA */}
+        <EditorialClosingCta />
 
       </div>
 

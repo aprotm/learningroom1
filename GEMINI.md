@@ -1,5 +1,13 @@
 # Antigravity Rules for HSA Practice Platform
 
+## 0. Project Handover — Canonical Web Workflow (Mandatory)
+
+Mọi phiên làm việc mới hoặc bàn giao dự án **luôn bắt đầu** từ tệp workflow chuẩn:
+- **Canonical Workflow HTML:** `docs/architecture/hsa-web-workflow.html`
+- **Source Candidate JSON:** `.archify/workflow-hsa-web-platform-20261217-204050/candidate.json`
+
+Đọc sơ đồ để xác định đúng node, ranh giới phân quyền và dải dòng `sources` trước khi sửa code.
+
 ## 1. Visual & Pedagogical Diagram Standards (Locked to L1 & L3 Benchmarks)
 
 All pedagogical figures and mathematical diagrams across all lessons (L1, L2, L3, L4, L5, and all future lessons) MUST strictly follow the design DNA of **Lesson 1** (for flowcharts/system blocks) and **Lesson 3** (for coordinate graphs/parabolas):

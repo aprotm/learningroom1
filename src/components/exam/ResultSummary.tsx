@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { Exam, Question } from "@/types/exam";
 import { recordExamMistakes } from "@/lib/mistakeStorage";
+import { isAnswerCorrect } from "@/lib/scoringHelper";
 import { diagnosticService, DiagnosticReport } from "@/lib/diagnosticService";
 import { RadarCompetencyChart } from "@/components/dashboard/RadarCompetencyChart";
 import { 
@@ -22,7 +23,6 @@ import {
   BookMarked,
   Zap,
   Target,
-  ShieldCheck,
 } from "lucide-react";
 
 import Link from "next/link";
@@ -63,21 +63,16 @@ export function ResultSummary({
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<"summary" | "autopsy" | "review" | "certificate">("summary");
   const [isScoreReportModalOpen, setIsScoreReportModalOpen] = useState(false);
-  const [currentUserName, setCurrentUserName] = useState<string>("NGÔ VIỆT ANH");
+  const [currentUserName, setCurrentUserName] = useState<string>("Thí sinh Tự do");
   const [currentUserAvatar, setCurrentUserAvatar] = useState<string | null>(null);
   const [isGeneratingDrill, setIsGeneratingDrill] = useState(false);
   const [filter, setFilter] = useState<"all" | "correct" | "wrong" | "unanswered">("all");
-  const [userIsAdmin, setUserIsAdmin] = useState(isAdmin ?? false);
 
   useEffect(() => {
-    if (isAdmin !== undefined) {
-      setUserIsAdmin(isAdmin);
-    }
     fetch("/api/auth/me")
       .then((res) => res.json())
       .then((data) => {
         const u = data?.user || data;
-        if (isAdmin === undefined && (data?.isAdmin || u?.role === "admin")) setUserIsAdmin(true);
         if (u?.fullName) setCurrentUserName(u.fullName);
         if (u?.avatarUrl) setCurrentUserAvatar(u.avatarUrl);
       })
@@ -124,7 +119,7 @@ export function ResultSummary({
         const correctAns = serverResult?.reviewKeys?.[q.id]?.correctAnswerId || q.correctAnswerId;
         if (userAns && userAns.trim() !== "") {
           answered++;
-          if (userAns === correctAns) {
+          if (isAnswerCorrect(userAns, correctAns, q.type)) {
             correct++;
           }
         }
@@ -250,62 +245,25 @@ export function ResultSummary({
     return null;
   }, [serverResult]);
 
-  // Authentic HSA Score Report Data
+  // Authentic HSA Score Report Data (derived dynamically from actual exam sections)
   const scoreReportData: ScoreReportData = useMemo(() => {
-    const today = new Date();
-    const dd = String(today.getDate()).padStart(2, "0");
-    const mm = String(today.getMonth() + 1).padStart(2, "0");
-    const yyyy = today.getFullYear();
-    const hh = String(today.getHours()).padStart(2, "0");
-    const min = String(today.getMinutes()).padStart(2, "0");
-
-    const s1 = sectionStats[0];
-    const s2 = sectionStats[1];
-    const s3 = sectionStats[2];
-
-    const sec1Score = s1 ? s1.score : (overall.scaledScore > 50 ? Math.round((overall.scaledScore * 50) / 150) : overall.scaledScore);
-    const sec2Score = s2 ? s2.score : 0;
-    const sec3Score = s3 ? s3.score : 0;
-
-    // Map section scores ensuring 3 sections representation
-    const mappedSections = [
-      {
-        id: s1?.id || "s1",
-        title: s1?.title || "Toán học và Xử lý số liệu",
-        score: sec1Score,
-        maxScore: 50,
-      },
-      {
-        id: s2?.id || "s2",
-        title: s2?.title || "Ngôn ngữ và Văn học",
-        score: sec2Score,
-        maxScore: 50,
-      },
-      {
-        id: s3?.id || "s3",
-        title: s3?.title || "Khoa học hoặc Tiếng Anh",
-        score: sec3Score,
-        maxScore: 50,
-      },
-    ];
-
-    const isEnglish = s3?.title ? s3.title.toLowerCase().includes("tiếng anh") : false;
+    const mappedSections = sectionStats.map((sec, idx) => ({
+      sectionId: sec.id || `sec-${idx}`,
+      sectionTitle: sec.title || `Phần ${idx + 1}`,
+      score: sec.score,
+      maxScore: sec.total || 50,
+      compulsory: idx < 2,
+    }));
 
     return {
       candidateName: currentUserName,
-      candidateDob: "2008",
+      candidateDob: "",
       candidateNumber: serverResult?.attemptId
         ? `HSA-${serverResult.attemptId.replace(/[^0-9]/g, "").slice(-5).padStart(5, "0")}`
-        : "HSA-10322",
+        : "HSA-GUEST",
       examTitle: exam.title,
       totalScore: overall.scaledScore,
-      sectionScores: mappedSections.map((s, idx) => ({
-        sectionId: s.id || `sec-${idx}`,
-        sectionTitle: s.title || `Phần ${idx + 1}`,
-        score: s.score,
-        maxScore: 50,
-        compulsory: idx < 2,
-      })),
+      sectionScores: mappedSections,
       avatarUrl: currentUserAvatar || undefined,
     };
   }, [currentUserName, currentUserAvatar, serverResult, exam.title, overall.scaledScore, sectionStats]);
@@ -346,28 +304,13 @@ export function ResultSummary({
   }, [serverResult]);
 
   useEffect(() => {
-    // 1. If serverResult is provided, mistakes are already accurately identified by server
-    if (serverResult?.wrongQuestions && serverResult.wrongQuestions.length > 0) {
-      recordExamMistakes(
-        serverResult.wrongQuestions.map((wq) => ({
-          questionId: wq.questionId,
-          examId: exam.id,
-          examTitle: exam.title,
-          subject: wq.subject || "Tổng hợp",
-          section: wq.section || "Tổng hợp",
-          text: wq.text,
-          options: wq.options,
-          correctAnswerId: wq.correctAnswerId,
-          userAnswerId: wq.selectedAnswerId || "",
-          explanation: wq.explanation,
-          imageUrl: wq.imageUrl,
-          figures: (wq as any).figures,
-        }))
-      );
+    // ExamEngine already invokes recordExamMistakes upon server submission;
+    // avoid duplicate recording (and double failedCount increments) here.
+    if (serverResult) {
       return;
     }
 
-    // 2. Offline / local fallback only if serverResult is not provided
+    // Offline / standalone fallback only if serverResult is not provided
     if (!serverResult) {
       let isMounted = true;
       async function saveResult() {
@@ -399,7 +342,7 @@ export function ResultSummary({
           exam.sections.forEach((sec) => {
             sec.questions.forEach((q) => {
               const userAns = answers[q.id];
-              if (userAns && userAns !== q.correctAnswerId) {
+              if (userAns && !isAnswerCorrect(userAns, q.correctAnswerId, q.type)) {
                 wrongList.push({
                   questionId: q.id,
                   examId: exam.id,
@@ -440,14 +383,15 @@ export function ResultSummary({
     return allQuestions.filter((q) => {
       const userAns = answers[q.id];
       const hasAns = Boolean(userAns && userAns.trim() !== "");
-      const isCorrect = userAns === q.correctAnswerId;
+      const expectedAns = serverResult?.reviewKeys?.[q.id]?.correctAnswerId || q.correctAnswerId;
+      const isCorrect = isAnswerCorrect(userAns, expectedAns, q.type);
 
       if (filter === "correct") return isCorrect;
       if (filter === "wrong") return hasAns && !isCorrect;
       if (filter === "unanswered") return !hasAns;
       return true;
     });
-  }, [allQuestions, answers, filter]);
+  }, [allQuestions, answers, filter, serverResult]);
 
   // Performance tier based on standard HSA ĐHQGHN benchmark
   const performanceTier = useMemo(() => {
@@ -483,18 +427,18 @@ export function ResultSummary({
   return (
     <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-200">
       
-      {/* ===== TOP NAVIGATION TABS (REFERO / CLEANSHOT STUDIO) ===== */}
+      {/* ===== TOP NAVIGATION TABS ===== */}
       <div className="bg-white rounded-2xl p-1.5 border border-slate-200/90 shadow-xs flex items-center gap-1.5 overflow-x-auto text-xs sm:text-sm font-bold">
         <button
           type="button"
           onClick={() => setActiveTab("summary")}
-          className={`flex-1 min-w-[170px] py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+          className={`flex-1 min-w-[170px] min-h-[44px] py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer ${
             activeTab === "summary"
-              ? "bg-[#0f5132] text-white shadow-xs"
-              : "text-slate-600 hover:text-[#0f5132] hover:bg-emerald-50/50"
+              ? "bg-[#2563EB] text-white shadow-xs"
+              : "text-slate-600 hover:text-[#2563EB] hover:bg-blue-50/60"
           }`}
         >
-          <Award className="w-4 h-4 text-emerald-300" />
+          <Award className={`w-4 h-4 ${activeTab === "summary" ? "text-white" : "text-[#2563EB]"}`} />
           <span>Phiếu Báo Điểm HSA</span>
         </button>
 
@@ -502,10 +446,10 @@ export function ResultSummary({
           <button
             type="button"
             onClick={() => setActiveTab("autopsy")}
-            className={`flex-1 min-w-[220px] py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            className={`flex-1 min-w-[220px] min-h-[44px] py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer ${
               activeTab === "autopsy"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-slate-600 hover:text-blue-600 hover:bg-blue-50/50"
+                ? "bg-[#2563EB] text-white shadow-xs"
+                : "text-slate-600 hover:text-[#2563EB] hover:bg-blue-50/60"
             }`}
           >
             <BrainCircuit className="w-4 h-4" />
@@ -525,10 +469,10 @@ export function ResultSummary({
         <button
           type="button"
           onClick={() => setActiveTab("review")}
-          className={`flex-1 min-w-[170px] py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+          className={`flex-1 min-w-[170px] min-h-[44px] py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer ${
             activeTab === "review"
-              ? "bg-slate-900 text-white shadow-xs"
-              : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+              ? "bg-[#2563EB] text-white shadow-xs"
+              : "text-slate-600 hover:text-[#2563EB] hover:bg-blue-50/60"
           }`}
         >
           <Eye className="w-4 h-4" />
@@ -592,26 +536,28 @@ export function ResultSummary({
               </Link>
             </div>
           ) : (
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs text-slate-500">
-              💡 Bạn đang thi dưới tư cách khách. <Link href="/auth/login" className="text-blue-600 font-bold hover:underline">Đăng nhập</Link> hoặc <Link href="/auth/register" className="text-blue-600 font-bold hover:underline">Đăng ký</Link> để lưu lại lịch sử bài thi và theo dõi tiến độ!
+            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs text-slate-600">
+              Bạn đang làm bài với tư cách <strong>Thí sinh Tự do</strong>.{" "}
+              <Link href="/auth/login" className="text-[#2563EB] font-bold hover:underline">Đăng nhập</Link> hoặc{" "}
+              <Link href="/auth/register" className="text-[#2563EB] font-bold hover:underline">Đăng ký</Link> để đồng bộ lịch sử bài thi và bảng tiến độ dài hạn.
             </div>
           )}
 
       {/* Autopsy Teaser Callout Banner */}
       {SHOW_AUTOPSY && autopsyReport.findings.length > 0 && (
-        <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 border border-indigo-900/50 shadow-lg">
+        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-xs text-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 border border-blue-400/30 flex items-center justify-center shrink-0">
-              <BrainCircuit className="w-6 h-6 text-blue-400" />
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#2563EB] border border-blue-200 flex items-center justify-center shrink-0">
+              <BrainCircuit className="w-6 h-6 text-[#2563EB]" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-white flex items-center gap-2">
-                Khám Nghiệm Tử Huyệt Tư Duy (HSA Autopsy™)
-                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-black">
+              <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                Khám Nghiệm Bài Thi
+                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-black">
                   {autopsyReport.findings.length} Vấn Đề
                 </span>
               </h4>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
+              <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
                 Phát hiện {autopsyReport.pacingSummary.timeSinkCount} câu sa lầy nhịp độ ({formatTime(autopsyReport.pacingSummary.timeWastedSeconds)} lãng phí), {autopsyReport.hesitationSummary.switchedCorrectToWrongCount} câu tự đổi đúng thành sai, và các bẫy đề thi ĐHQGHN.
               </p>
             </div>
@@ -619,27 +565,27 @@ export function ResultSummary({
           <button
             type="button"
             onClick={() => setActiveTab("autopsy")}
-            className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shrink-0 flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer"
+            className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm shrink-0 flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
           >
-            <span>Xem Khám Nghiệm Bài Thi</span>
+            <span>Xem Phân Tích Chi Tiết</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       )}
 
-      {/* ===== DIAGNOSTIC CARD - CHỈ HIỂN THỊ VỚI ADMIN (TEST MODE) ===== */}
-      {userIsAdmin && diagnosticReport && diagnosticReport.weakSkills.length > 0 && (
-        <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white rounded-3xl p-6 sm:p-8 border border-indigo-700/40 shadow-xl relative overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-indigo-800/60">
+      {/* ===== DIAGNOSTIC CARD (UNLOCKED FOR ALL GUESTS & STUDENTS) ===== */}
+      {diagnosticReport && diagnosticReport.weakSkills.length > 0 && (
+        <div className="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-xs relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-2">
-                <ShieldCheck className="w-3.5 h-3.5" /> [CHẾ ĐỘ THỬ NGHIỆM - QUẢN TRỊ VIÊN] Chẩn đoán năng lực HSA
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] uppercase tracking-wider mb-1.5">
+                <Target className="w-3.5 h-3.5" /> Chẩn đoán năng lực HSA
               </span>
-              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
                 Phát Hiện Điểm Nghẽn & Kỹ Năng Yếu
               </h3>
-              <p className="text-xs sm:text-slate-300 mt-1">
-                Hệ thống phát hiện {diagnosticReport.totalErrors} câu làm sai và đề xuất trọng tâm cần rèn luyện.
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Hệ thống phát hiện {diagnosticReport.totalErrors} câu làm sai và đề xuất trọng tâm cần rèn luyện ngay.
               </p>
             </div>
 
@@ -648,7 +594,7 @@ export function ResultSummary({
                 type="button"
                 onClick={handleStartTargetedDrill}
                 disabled={isGeneratingDrill}
-                className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 disabled:opacity-50 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-400/20 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                className="px-5 py-3 min-h-[44px] rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white font-black text-xs uppercase tracking-wider transition-[background-color,transform] duration-150 shadow-xs active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isGeneratingDrill ? (
                   <>
@@ -663,9 +609,9 @@ export function ResultSummary({
 
               <Link
                 href="/mistakes"
-                className="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all border border-white/20 flex items-center justify-center gap-1.5"
+                className="px-4 py-3 min-h-[44px] rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-200 flex items-center justify-center gap-1.5"
               >
-                <BookMarked className="w-3.5 h-3.5" /> Sổ lỗi sai
+                <BookMarked className="w-3.5 h-3.5 text-[#2563EB]" /> Sổ lỗi sai
               </Link>
             </div>
           </div>
@@ -674,21 +620,21 @@ export function ResultSummary({
             {diagnosticReport.weakSkills.slice(0, 3).map((item: any, idx: number) => (
               <div
                 key={item.skill.id}
-                className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-400/40 transition-colors"
+                className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-blue-300 transition-colors"
               >
                 <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="text-amber-400 font-bold">Chuyên đề #{idx + 1}</span>
-                  <span className="text-rose-300 bg-rose-500/20 px-2 py-0.5 rounded text-[11px] font-semibold">
+                  <span className="text-[#2563EB] font-bold">Chuyên đề #{idx + 1}</span>
+                  <span className="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[11px] font-semibold">
                     Sai {item.wrongCount} câu
                   </span>
                 </div>
-                <h4 className="font-bold text-white text-sm leading-snug">{item.skill.name}</h4>
-                <p className="text-xs text-indigo-200/90 mt-2">
+                <h4 className="font-bold text-slate-900 text-sm leading-snug">{item.skill.name}</h4>
+                <p className="text-xs text-slate-700 mt-2">
                   <strong>Chiến thuật:</strong> {item.suggestedAction}
                 </p>
                 {item.commonTraps && item.commonTraps.length > 0 && (
-                  <p className="text-[11px] text-amber-200/80 mt-1.5 italic">
-                    ⚠️ Bẫy: {item.commonTraps[0]}
+                  <p className="text-[11px] text-amber-800 mt-1.5">
+                    <strong>Bẫy thường gặp:</strong> {item.commonTraps[0]}
                   </p>
                 )}
               </div>
@@ -728,8 +674,8 @@ export function ResultSummary({
               {/* Progress bar */}
               <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
                 <div
-                  className="h-full bg-blue-600 rounded-full transition-all duration-500"
-                  style={{ width: `${sec.accuracy}%` }}
+                  className="h-full w-full bg-[#2563EB] rounded-full origin-left transition-transform duration-500"
+                  style={{ transform: `scaleX(${Math.max(0, Math.min(100, sec.accuracy)) / 100})` }}
                 />
               </div>
 
@@ -779,7 +725,7 @@ export function ResultSummary({
             <button
               type="button"
               onClick={() => onReview()}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
+              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition-colors shadow-xs cursor-pointer shrink-0"
             >
               <Eye className="w-4 h-4" />
               <span>Mở Chế Độ Xem Lại Toàn Đề</span>
@@ -839,7 +785,8 @@ export function ResultSummary({
               {filteredQuestions.map((q) => {
                 const userAns = answers[q.id];
                 const hasAns = Boolean(userAns && userAns.trim() !== "");
-                const isCorrect = userAns === q.correctAnswerId;
+                const expectedAns = serverResult?.reviewKeys?.[q.id]?.correctAnswerId || q.correctAnswerId;
+                const isCorrect = isAnswerCorrect(userAns, expectedAns, q.type);
 
                 let badgeClass = "bg-slate-50 border-slate-200 text-slate-400";
                 let statusText = "Chưa làm";

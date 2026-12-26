@@ -1,0 +1,542 @@
+[
+  {
+    "id": "stat-mean",
+    "category": "statistics",
+    "categoryLabel": "Thống kê ghép nhóm",
+    "title": "Số trung bình cộng của mẫu số liệu ghép nhóm",
+    "latex": "\\bar{x} = \\dfrac{m_1 c_1 + m_2 c_2 + \\dots + m_k c_k}{n} = \\dfrac{1}{n} \\sum_{i=1}^k m_i c_i",
+    "note": "Giá trị đại diện c_i = \\dfrac{a_i + a_{i+1}}{2} của nhóm [a_i; a_{i+1}). Trên Casio fx-580VN X: bật tần số (SHIFT MENU, cuộn xuống, Thống kê, Bật), chọn MENU 6 -> 1, nhập cột X là giá trị đại diện và FREQ là tần số, bấm OPTN 3 để đọc trực tiếp số trung bình.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "stat-median",
+    "category": "statistics",
+    "categoryLabel": "Thống kê ghép nhóm",
+    "title": "Trung vị của mẫu số liệu ghép nhóm (M_e)",
+    "latex": "M_e = a_p + \\dfrac{\\dfrac{n}{2} - C_{p-1}}{m_p} \\cdot (a_{p+1} - a_p)",
+    "note": "Nhóm chứa trung vị [a_p; a_{p+1}) thỏa mãn tần số tích lũy C_{p-1} < \\dfrac{n}{2} \\le C_p. Cảnh báo bẫy: C_{p-1} là tổng tần số tích lũy của các nhóm đứng trước, còn m_p là tần số của chính nhóm chứa trung vị.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "stat-quartiles",
+    "category": "statistics",
+    "categoryLabel": "Thống kê ghép nhóm",
+    "title": "Tứ phân vị thứ nhất (Q_1) và thứ ba (Q_3)",
+    "latex": "Q_p = a_m + \\dfrac{\\dfrac{p \\cdot n}{4} - C_{m-1}}{m_m} \\cdot (a_{m+1} - a_m) \\quad (p \\in \\{1; 3\\})",
+    "note": "Q_1 tương ứng p = 1 (vị trí n/4), Q_3 tương ứng p = 3 (vị trí 3n/4). Nhẩm nhanh n/4 và 3n/4 rồi so với cột tần số tích lũy để xác định chính xác nhóm chứa tứ phân vị trong 5 giây.",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "stat-iqr-range",
+    "category": "statistics",
+    "categoryLabel": "Thống kê ghép nhóm",
+    "title": "Khoảng biến thiên và Khoảng tứ phân vị",
+    "latex": "R = a_{k+1} - a_1; \\quad \\Delta_Q = Q_3 - Q_1",
+    "note": "Khoảng biến thiên R đo khoảng cách giữa hai đầu mút cùng. Khoảng tứ phân vị \\Delta_Q đặc trưng cho độ phân tán của 50% số liệu trung tâm và không bị ảnh hưởng bởi giá trị ngoại lệ bất thường.",
+    "colorTheme": "emerald"
+  },
+  {
+    "id": "stat-mode",
+    "category": "statistics",
+    "categoryLabel": "Thống kê ghép nhóm",
+    "title": "Mốt của mẫu số liệu ghép nhóm (M_o)",
+    "latex": "M_o = a_j + \\dfrac{m_j - m_{j-1}}{(m_j - m_{j-1}) + (m_j - m_{j+1})} \\cdot (a_{j+1} - a_j)",
+    "note": "Nhóm chứa mốt [a_j; a_{j+1}) là nhóm có tần số m_j lớn nhất. Quy ước m_0 = 0 nếu nhóm chứa mốt là nhóm đầu tiên, và m_{k+1} = 0 nếu nhóm chứa mốt là nhóm cuối cùng của bảng phân phối.",
+    "colorTheme": "rose"
+  },
+  {
+    "id": "stat-variance",
+    "category": "statistics",
+    "categoryLabel": "Thống kê ghép nhóm",
+    "title": "Phương sai và Độ lệch chuẩn mẫu ghép nhóm",
+    "latex": "s^2 = \\dfrac{1}{n} \\sum_{i=1}^k m_i c_i^2 - (\\bar{x})^2; \\quad s = \\sqrt{s^2}",
+    "note": "Độ lệch chuẩn s có cùng đơn vị đo với đại lượng khảo sát. Thao tác Casio fx-580VN X: đọc giá trị s_x trong màn hình tính toán 1 biến (OPTN 3) sau khi nhập bảng dữ liệu có tần số.",
+    "colorTheme": "cyan"
+  },
+  {
+    "id": "disc-arith-prog",
+    "category": "discrete_math",
+    "categoryLabel": "Dãy số & Xác suất",
+    "title": "Cấp số cộng: Số hạng tổng quát và Tổng n số hạng đầu",
+    "latex": "u_n = u_1 + (n - 1)d; \\quad S_n = \\dfrac{n(u_1 + u_n)}{2} = \\dfrac{n\\left[2u_1 + (n - 1)d\\right]}{2}",
+    "note": "Tính chất 3 số liên tiếp: u_{k-1} + u_{k+1} = 2u_k. Khi biết S_n = C, phương trình tìm n là phương trình bậc hai: \\dfrac{d}{2}n^2 + \\left(u_1 - \\dfrac{d}{2}\\right)n - C = 0, bấm Mode 9 tìm nghiệm nguyên dương n.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "disc-geom-prog",
+    "category": "discrete_math",
+    "categoryLabel": "Dãy số & Xác suất",
+    "title": "Cấp số nhân: Số hạng tổng quát và Tổng n số hạng đầu",
+    "latex": "u_n = u_1 \\cdot q^{n-1}; \\quad S_n = u_1 \\cdot \\dfrac{1 - q^n}{1 - q} \\quad (q \\neq 1)",
+    "note": "Tính chất 3 số liên tiếp: u_{k-1} \\cdot u_{k+1} = u_k^2. Cảnh báo bẫy: khi công bội q = 1 thì S_n = n \\cdot u_1, không áp dụng công thức phân số chia cho 1 - q.",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "disc-inf-geom-sum",
+    "category": "discrete_math",
+    "categoryLabel": "Dãy số & Xác suất",
+    "title": "Tổng cấp số nhân lùi vô hạn",
+    "latex": "S = \\lim_{n \\to +\\infty} S_n = \\dfrac{u_1}{1 - q} \\quad (|q| < 1)",
+    "note": "Chỉ áp dụng khi công bội thỏa mãn |q| < 1. Ứng dụng phổ biến trong đề thi HSA: tính tổng đường đi của quả bóng nảy lùi vô hạn hoặc đổi số thập phân vô hạn tuần hoàn sang phân số tối giản.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "disc-linear-recurrence",
+    "category": "discrete_math",
+    "categoryLabel": "Dãy số & Xác suất",
+    "title": "Dãy số truy hồi tuyến tính u_{n+1} = a u_n + b",
+    "latex": "u_{n+1} - \\alpha = a(u_n - \\alpha) \\implies u_n = a^{n-1}(u_1 - \\alpha) + \\alpha \\quad \\left(\\alpha = \\dfrac{b}{1 - a}, \\ a \\neq 1\\right)",
+    "note": "Phương pháp điểm bất động: đưa về cấp số nhân phụ v_n = u_n - \\alpha với công bội q = a. Nếu a = 1 thì dãy số trở thành cấp số cộng đơn giản có công sai d = b.",
+    "colorTheme": "violet"
+  },
+  {
+    "id": "disc-perm-comb",
+    "category": "discrete_math",
+    "categoryLabel": "Dãy số & Xác suất",
+    "title": "Phân biệt Chỉnh hợp và Tổ hợp trong bài toán đếm",
+    "latex": "A_n^k = \\dfrac{n!}{(n - k)!} \\quad (\\text{có thứ tự}); \\quad C_n^k = \\dfrac{n!}{k!(n - k)!} \\quad (\\text{không thứ tự})",
+    "note": "Chọn k phần tử có phân chia thứ tự, chức vụ hoặc vị trí thì dùng chỉnh hợp A_n^k (phím nPr trên Casio). Chọn tạo thành một tập hợp con không phân vai trò thì dùng tổ hợp C_n^k (phím nCr trên Casio).",
+    "colorTheme": "rose"
+  },
+  {
+    "id": "disc-complement-prob",
+    "category": "discrete_math",
+    "categoryLabel": "Dãy số & Xác suất",
+    "title": "Quy tắc xác suất biến cố đối",
+    "latex": "P(A) = 1 - P(\\bar{A})",
+    "note": "Dấu hiệu nhận biết: khi đề bài xuất hiện từ khóa 'có ít nhất một' hoặc 'có tối thiểu', việc tính biến cố đối \\bar{A} ('không có phần tử nào thỏa mãn') giúp rút ngắn thời gian giải từ 4-5 trường hợp xuống còn đúng 1 trường hợp duy nhất.",
+    "colorTheme": "emerald"
+  },
+  {
+    "id": "disc-conditional-prob",
+    "category": "discrete_math",
+    "categoryLabel": "Dãy số & Xác suất",
+    "title": "Xác suất có điều kiện và Công thức nhân xác suất",
+    "latex": "P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)} \\implies P(A \\cap B) = P(B) \\cdot P(A \\mid B)",
+    "note": "P(A|B) là xác suất để biến cố A xảy ra khi biết biến cố B đã xảy ra trước đó. Nếu hai biến cố A và B độc lập thì P(A|B) = P(A) và công thức nhân trở thành P(A \\cap B) = P(A) \\cdot P(B).",
+    "colorTheme": "cyan"
+  },
+  {
+    "id": "disc-total-bayes",
+    "category": "discrete_math",
+    "categoryLabel": "Dãy số & Xác suất",
+    "title": "Công thức xác suất toàn phần và Công thức Bayes",
+    "latex": "P(A) = \\sum_{i=1}^n P(B_i) \\cdot P(A \\mid B_i); \\quad P(B_k \\mid A) = \\dfrac{P(B_k) \\cdot P(A \\mid B_k)}{P(A)}",
+    "note": "B_1, B_2, ..., B_n là một hệ đầy đủ các biến cố xung khắc từng đôi có tổng xác suất bằng 1. Công thức Bayes cho phép tính xác suất nguyên nhân B_k gây ra biến cố A sau khi A đã được quan sát.",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "calc-rational-deriv-1",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Đạo hàm hàm phân thức bậc nhất trên bậc nhất",
+    "latex": "y = \\dfrac{ax + b}{cx + d} \\implies y' = \\dfrac{ad - bc}{(cx + d)^2}",
+    "note": "Hàm số luôn đồng biến trên từng khoảng xác định khi ad - bc > 0 và nghịch biến khi ad - bc < 0. Hàm phân thức bậc 1 trên bậc 1 tuyệt đối không có điểm cực trị.",
+    "colorTheme": "rose"
+  },
+  {
+    "id": "calc-rational-deriv-2",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Đạo hàm nhanh phân thức bậc hai trên bậc nhất",
+    "latex": "y = \\dfrac{ax^2 + bx + c}{dx + e} \\implies y' = \\dfrac{ad x^2 + 2ae x + (be - cd)}{(dx + e)^2}",
+    "note": "Quy tắc nhẩm nhanh tử số: định thức cột 1-2 cho hệ số x^2, hai lần định thức cột 1-3 cho hệ số x, và định thức cột 2-3 cho hệ số tự do.",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "calc-cubic-extrema-line",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Phương trình đường thẳng đi qua 2 điểm cực trị của hàm bậc ba",
+    "latex": "y = ax^3 + bx^2 + cx + d \\implies y_{\\text{ct}} = \\left(\\dfrac{2c}{3} - \\dfrac{2b^2}{9a}\\right)x + \\left(d - \\dfrac{bc}{9a}\\right)",
+    "note": "Bản chất là phần dư của phép chia đa thức y cho y'. Thao tác Casio: trong chế độ số phức (MENU 2), nhập y - \\dfrac{y' \\cdot y''}{18a} rồi bấm CALC với x = i để đọc trực tiếp hệ số đường thẳng cực trị.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "calc-composite-extrema",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Cực trị hàm hợp g(x) = f(u(x))",
+    "latex": "g'(x) = u'(x) \\cdot f'(u(x)) = 0 \\iff \\left[\\begin{aligned} &u'(x) = 0 \\\\ &u(x) = x_i \\quad (f'(x_i) = 0, \\text{ nghiem boi le}) \\end{aligned}\\right.",
+    "note": "Chỉ đếm các nghiệm đơn hoặc nghiệm bội lẻ vì qua nghiệm bội chẵn thì đạo hàm không đổi dấu. Cảnh báo bẫy: các điểm làm cho u(x) tiếp xúc với đường ngang x_i không sinh ra điểm cực trị mới.",
+    "colorTheme": "violet"
+  },
+  {
+    "id": "calc-asymptotes",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Tiệm cận của đồ thị hàm phân thức",
+    "latex": "y = \\dfrac{P(x)}{Q(x)} = ax + b + \\dfrac{R(x)}{Q(x)} \\implies y = ax + b \\quad (\\deg P = \\deg Q + 1)",
+    "note": "Tiệm cận xiên xuất hiện khi bậc tử lớn hơn bậc mẫu đúng 1 đơn vị. Thao tác Casio: bấm CALC tại x = 10^6 và -10^6 để tìm tiệm cận ngang; bấm CALC tại x_0 \\pm 10^{-6} để kiểm tra tiệm cận đứng.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "calc-abs-extrema",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Số điểm cực trị của đồ thị chứa dấu giá trị tuyệt đối",
+    "latex": "N_{|f(x)|} = m + n; \\quad N_{f(|x|)} = 2k + 1",
+    "note": "Với đồ thị y = |f(x)|: m là số điểm cực trị của hàm f(x), n là số nghiệm đơn của phương trình f(x) = 0. Với đồ thị y = f(|x|): k là số điểm cực trị dương của hàm f(x).",
+    "colorTheme": "emerald"
+  },
+  {
+    "id": "calc-integral-area",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Diện tích hình phẳng và kỹ thuật đồng nhất hàm hiệu",
+    "latex": "S = \\int_a^b |f(x) - g(x)|\\mathrm{d}x = |k| \\int_{x_1}^{x_3} |(x - x_1)(x - x_2)(x - x_3)|\\mathrm{d}x",
+    "note": "Khi hai đồ thị cắt nhau tại 3 điểm có hoành độ x_1 < x_2 < x_3, đồng nhất hệ số tự do f(0) - g(0) để tìm trực tiếp hệ số cao nhất k. Bấm máy Casio một dòng duy nhất bằng phím tích phân có dấu giá trị tuyệt đối Abs.",
+    "colorTheme": "rose"
+  },
+  {
+    "id": "calc-revolution-volume",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Thể tích khối tròn xoay quanh trục Ox",
+    "latex": "V = \\pi \\int_a^b f^2(x)\\mathrm{d}x; \\quad V_{12} = \\pi \\int_a^b |f^2(x) - g^2(x)|\\mathrm{d}x",
+    "note": "Cảnh báo bẫy: công thức thể tích luôn có thừa số \\pi ở phía trước và biểu thức hàm số phải được bình phương f^2(x), tránh nhầm lẫn với công thức tính diện tích hình phẳng.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "calc-by-parts",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Tích phân từng phần và sơ đồ đường chéo",
+    "latex": "\\int u \\mathrm{d}v = uv - \\int v \\mathrm{d}u; \\quad \\ln x \\to P(x) \\to \\sin x / \\cos x \\to e^x",
+    "note": "Thứ tự ưu tiên đặt biến u: Nhất logarit, Nhì đa thức, Tam lượng giác, Tứ mũ. Phương pháp đường chéo: cột trái lấy đạo hàm tới 0, cột phải lấy nguyên hàm liên tiếp, nối chéo nhân các cặp và đổi dấu xen kẽ (+, -, +, -).",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "calc-motion-kinematics",
+    "category": "calculus",
+    "categoryLabel": "Giải tích & Hàm số",
+    "title": "Ứng dụng tích phân trong bài toán chuyển động thẳng thực tế",
+    "latex": "v(t) = v_0 + \\int_0^t a(u)\\mathrm{d}u; \\quad s = \\int_{t_1}^{t_2} |v(t)|\\mathrm{d}t",
+    "note": "Vận tốc là đạo hàm của quãng đường v(t) = s'(t), gia tốc là đạo hàm của vận tốc a(t) = v'(t). Khi xe phanh đến khi dừng hẳn, vận tốc v(t) = 0, giải phương trình này để xác định chính xác thời điểm dừng.",
+    "colorTheme": "cyan"
+  },
+  {
+    "id": "geo-simson",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Tỉ số thể tích Simson (Khối chóp tam giác)",
+    "latex": "\\dfrac{V_{S.A'B'C'}}{V_{S.ABC}} = \\dfrac{SA'}{SA} \\cdot \\dfrac{SB'}{SB} \\cdot \\dfrac{SC'}{SC}",
+    "note": "Chỉ áp dụng cho khối chóp tam giác. Tuyệt đối không áp dụng trực tiếp cho chóp tứ giác mà phải chia khối chóp tứ giác thành hai khối chóp tam giác bằng mặt phẳng chéo.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "geo-dist-foot",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Khoảng cách từ chân đường cao (Mô hình 3 nét kẻ)",
+    "latex": "d(A, (SBC)) = AK = \\dfrac{SA \\cdot AH}{\\sqrt{SA^2 + AH^2}} \\quad \\left(\\text{với } \\dfrac{1}{AK^2} = \\dfrac{1}{SA^2} + \\dfrac{1}{AH^2}\\right)",
+    "note": "Nét 1: kẻ AH vuông góc với giao tuyến BC tại H. Nét 2: nối đỉnh S với H. Nét 3: kẻ AK vuông góc với SH tại K. Khoảng cách cần tìm chính là độ dài đoạn vuông góc AK.",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "geo-dist-ratio",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Tỉ số khoảng cách dời điểm về chân đường cao",
+    "latex": "\\dfrac{d(M, (\\alpha))}{d(A, (\\alpha))} = \\dfrac{MI}{AI} \\quad (I = MA \\cap (\\alpha))",
+    "note": "Nếu đường thẳng MA song song với mặt phẳng (\\alpha) thì khoảng cách từ M bằng khoảng cách từ A. Trong mọi bài toán khoảng cách điểm - mặt, luôn ưu tiên dời điểm về chân đường cao A để áp dụng mô hình 3 nét kẻ.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "geo-sphere-perp",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Bán kính mặt cầu ngoại tiếp chóp có cạnh bên vuông góc đáy",
+    "latex": "R = \\sqrt{R_{\\text{đáy}}^2 + \\left(\\dfrac{h}{2}\\right)^2}",
+    "note": "h là độ dài cạnh bên vuông góc với đáy, R_đáy là bán kính đường tròn ngoại tiếp đa giác đáy. Nếu tam giác đáy vuông tại B thì R_đáy bằng một nửa cạnh huyền AC.",
+    "colorTheme": "emerald"
+  },
+  {
+    "id": "geo-sphere-regular",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Bán kính mặt cầu ngoại tiếp chóp đều",
+    "latex": "R = \\dfrac{b^2}{2h}",
+    "note": "b là độ dài cạnh bên của chóp đều, h là chiều cao hình chóp hạ từ đỉnh xuống tâm đáy. Áp dụng cho cả khối chóp tam giác đều và chóp tứ giác đều.",
+    "colorTheme": "rose"
+  },
+  {
+    "id": "geo-revolution-solids",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Diện tích xung quanh và Thể tích các khối tròn xoay",
+    "latex": "V_{\\text{nón}} = \\dfrac{1}{3}\\pi r^2 h; \\quad V_{\\text{trụ}} = \\pi r^2 h; \\quad V_{\\text{cầu}} = \\dfrac{4}{3}\\pi R^3; \\quad S_{\\text{cầu}} = 4\\pi R^2",
+    "note": "Với hình nón: đường sinh l = \\sqrt{r^2 + h^2}, diện tích xung quanh S_{xq} = \\pi r l. Với hình trụ: diện tích xung quanh S_{xq} = 2\\pi r h và diện tích toàn phần S_{tp} = 2\\pi r h + 2\\pi r^2.",
+    "colorTheme": "violet"
+  },
+  {
+    "id": "geo-oxyz-dist-plane",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Khoảng cách từ điểm đến mặt phẳng trong không gian Oxyz",
+    "latex": "d(M, (\\alpha)) = \\dfrac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}",
+    "note": "Mặt phẳng (\\alpha) có phương trình Ax + By + Cz + D = 0 và điểm M(x_0; y_0; z_0). Thao tác Casio: gán tọa độ điểm vào biến nhớ A, B, C rồi bấm công thức phân số trực tiếp.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "geo-oxyz-dist-skew-lines",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Khoảng cách giữa hai đường thẳng chéo nhau trong Oxyz",
+    "latex": "d(\\Delta_1, \\Delta_2) = \\dfrac{|\\left[\\overrightarrow{u_1}, \\overrightarrow{u_2}\\right] \\cdot \\overrightarrow{M_1 M_2}|}{|\\left[\\overrightarrow{u_1}, \\overrightarrow{u_2}\\right]|}",
+    "note": "\\Delta_1 đi qua M_1 có chỉ phương \\overrightarrow{u_1}; \\Delta_2 đi qua M_2 có chỉ phương \\overrightarrow{u_2}. Thao tác Casio: dùng tính năng vectơ (MENU 5), nhập hai vectơ chỉ phương, lấy tích có hướng và tính Dot với \\overrightarrow{M_1 M_2}.",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "geo-oxyz-tetra-volume",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Thể tích khối tứ diện trong không gian Oxyz",
+    "latex": "V_{ABCD} = \\dfrac{1}{6} \\left| \\left[\\overrightarrow{AB}, \\overrightarrow{AC}\\right] \\cdot \\overrightarrow{AD} \\right|",
+    "note": "Bằng một phần sáu trị tuyệt đối của tích hỗn tạp ba vectơ cùng xuất phát từ một đỉnh. Nếu tích hỗn tạp này bằng 0 thì bốn điểm A, B, C, D đồng phẳng.",
+    "colorTheme": "cyan"
+  },
+  {
+    "id": "geo-oxyz-sphere-eqn",
+    "category": "geometry",
+    "categoryLabel": "Hình không gian & Oxyz",
+    "title": "Phương trình mặt cầu trong không gian Oxyz",
+    "latex": "(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2 \\iff x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0",
+    "note": "Mặt cầu có tâm I(a; b; c) và bán kính R = \\sqrt{a^2 + b^2 + c^2 - d}. Điều kiện để phương trình tổng quát xác định một mặt cầu thực: a^2 + b^2 + c^2 - d > 0.",
+    "colorTheme": "emerald"
+  },
+  {
+    "id": "alg-log-identities",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "Các đẳng thức biến đổi Logarit cơ bản và đổi cơ số",
+    "latex": "\\log_a(bc) = \\log_a b + \\log_a c; \\quad \\log_{a^m}(b^n) = \\dfrac{n}{m}\\log_a b; \\quad \\log_a b = \\dfrac{\\log_c b}{\\log_c a} = \\dfrac{1}{\\log_b a}",
+    "note": "Điều kiện xác định: cơ số a, c > 0 và khác 1, biểu thức trong logarit b, c > 0. Cảnh báo bẫy: \\log_a(x^2) = 2\\log_a |x|, bắt buộc phải có dấu giá trị tuyệt đối khi hạ số mũ chẵn xuống hệ số.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "alg-log-inequality",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "Bất phương trình Logarit và quy tắc đảo chiều",
+    "latex": "\\log_a f(x) > \\log_a g(x) \\iff \\left[\\begin{aligned} &f(x) > g(x) > 0 \\quad (\\text{khi } a > 1) \\\\ &0 < f(x) < g(x) \\quad (\\text{khi } 0 < a < 1) \\end{aligned}\\right.",
+    "note": "Cảnh báo bẫy thi: khi cơ số 0 < a < 1 (ví dụ 0,5 hoặc 1/3), bắt buộc phải đổi chiều dấu bất đẳng thức và luôn đặt điều kiện biểu thức dưới dấu logarit lớn hơn 0 trước khi giải.",
+    "colorTheme": "rose"
+  },
+  {
+    "id": "alg-compound-interest",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "Bài toán Lãi suất kép gửi tiết kiệm một lần",
+    "latex": "A = P(1 + r)^n \\implies n = \\log_{1+r}\\left(\\dfrac{A}{P}\\right)",
+    "note": "P là số tiền vốn ban đầu, r là lãi suất mỗi kỳ, n là số kỳ gửi, A là tổng số tiền cả gốc lẫn lãi thu được. Thao tác Casio: dùng phím SHIFT SOLVE để tìm trực tiếp số kỳ n hoặc lãi suất r.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "alg-periodic-savings",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "Bài toán gửi tiền tiết kiệm định kỳ đầu mỗi tháng",
+    "latex": "A = \\dfrac{P(1 + r)\\left[(1 + r)^n - 1\\right]}{r}",
+    "note": "Đầu mỗi tháng gửi vào số tiền cố định P, lãi suất r%/tháng. Cuối tháng thứ n nhận về toàn bộ số tiền A. Bản chất là tổng của một cấp số nhân có số hạng đầu u_1 = P(1+r) và công bội q = 1+r.",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "alg-loan-amortization",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "Bài toán vay vốn trả góp định kỳ hàng tháng",
+    "latex": "m = \\dfrac{N \\cdot r(1 + r)^n}{(1 + r)^n - 1}",
+    "note": "Vay số tiền ban đầu N, lãi suất r%/tháng, trả đều đặn số tiền m vào cuối mỗi tháng trong đúng n tháng để thanh toán hết dư nợ. Thao tác Casio: nhập phương trình và bấm SHIFT SOLVE.",
+    "colorTheme": "emerald"
+  },
+  {
+    "id": "alg-sine-cosine-law",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "Định lý Sin và Định lý Côsin trong tam giác",
+    "latex": "\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R; \\quad a^2 = b^2 + c^2 - 2bc\\cos A",
+    "note": "R là bán kính đường tròn ngoại tiếp tam giác. Hệ quả tính góc: \\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc}. Trước khi bấm Casio giải tam giác thực tế, luôn kiểm tra máy đang ở chế độ góc Độ (chữ D trên màn hình).",
+    "colorTheme": "cyan"
+  },
+  {
+    "id": "alg-triangle-area",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "5 công thức tính diện tích tam giác trong mặt phẳng",
+    "latex": "S = \\dfrac{1}{2}a h_a = \\dfrac{1}{2}ab\\sin C = \\dfrac{abc}{4R} = pr = \\sqrt{p(p-a)(p-b)(p-c)}",
+    "note": "p = \\dfrac{a+b+c}{2} là nửa chu vi tam giác, r là bán kính đường tròn nội tiếp, R là bán kính đường tròn ngoại tiếp. Công thức Hê-rông cực kỳ hiệu quả khi biết độ dài cả 3 cạnh của tam giác.",
+    "colorTheme": "violet"
+  },
+  {
+    "id": "alg-median-formula",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "Độ dài đường trung tuyến trong tam giác",
+    "latex": "m_a^2 = \\dfrac{2(b^2 + c^2) - a^2}{4}",
+    "note": "m_a là độ dài đường trung tuyến kẻ từ đỉnh A xuống trung điểm cạnh BC. Tương tự cho m_b và m_c bằng cách hoán vị vòng quanh ba cạnh a, b, c.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "alg-oxy-point-line-dist",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "Khoảng cách từ điểm đến đường thẳng trong mặt phẳng Oxy",
+    "latex": "d(M, \\Delta) = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}",
+    "note": "Điểm M(x_0; y_0) và đường thẳng \\Delta: ax + by + c = 0. Đường tròn tâm I(a; b) bán kính R tiếp xúc đường thẳng \\Delta khi và chỉ khi khoảng cách d(I, \\Delta) = R.",
+    "colorTheme": "rose"
+  },
+  {
+    "id": "alg-ellipse-canonical",
+    "category": "algebra",
+    "categoryLabel": "Đại số & Lượng giác",
+    "title": "Phương trình chính tắc và các yếu tố hình học của Elip",
+    "latex": "\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1 \\quad (a > b > 0, \\ c^2 = a^2 - b^2, \\ e = \\dfrac{c}{a} < 1)",
+    "note": "Độ dài trục lớn 2a, độ dài trục nhỏ 2b, tiêu cự 2c, hai tiêu điểm F_1(-c; 0) và F_2(c; 0). Với mọi điểm M nằm trên đường Elip luôn có tổng khoảng cách MF_1 + MF_2 = 2a.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "sci-harmonic-oscillator",
+    "category": "science",
+    "categoryLabel": "Khoa học tự nhiên",
+    "title": "Chu kỳ dao động điều hòa của con lắc đơn và con lắc lò xo",
+    "latex": "T_{\\text{đơn}} = 2\\pi \\sqrt{\\dfrac{l}{g}}; \\quad T_{\\text{lò xo}} = 2\\pi \\sqrt{\\dfrac{m}{k}}",
+    "note": "Chu kỳ dao động chỉ phụ thuộc vào cấu tạo của hệ và gia tốc trọng trường, tuyệt đối không phụ thuộc vào biên độ dao động A. Tần số góc \\omega = \\dfrac{2\\pi}{T} = \\sqrt{\\dfrac{g}{l}} = \\sqrt{\\dfrac{k}{m}}.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "sci-linear-motion",
+    "category": "science",
+    "categoryLabel": "Khoa học tự nhiên",
+    "title": "Phương trình động học chuyển động thẳng biến đổi đều",
+    "latex": "v = v_0 + at; \\quad s = v_0 t + \\dfrac{1}{2}at^2; \\quad v^2 - v_0^2 = 2as",
+    "note": "Chuyển động nhanh dần đều khi tích a \\cdot v > 0, chậm dần đều khi tích a \\cdot v < 0. Chuyển động rơi tự do là trường hợp riêng với vận tốc đầu v_0 = 0 và gia tốc a = g.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "sci-mechanical-energy",
+    "category": "science",
+    "categoryLabel": "Khoa học tự nhiên",
+    "title": "Định luật bảo toàn cơ năng trong trọng trường",
+    "latex": "W = W_{\\text{đ}} + W_{\\text{t}} = \\dfrac{1}{2}mv^2 + mgz = \\text{hằng số}",
+    "note": "Cơ năng của vật chuyển động chỉ dưới tác dụng của trọng lực được bảo toàn không đổi. Khi có lực cản hoặc lực ma sát thực hiện công A_c, độ biến thiên cơ năng thỏa mãn \\Delta W = A_c < 0.",
+    "colorTheme": "rose"
+  },
+  {
+    "id": "sci-refraction-law",
+    "category": "science",
+    "categoryLabel": "Khoa học tự nhiên",
+    "title": "Định luật khúc xạ ánh sáng và Góc phản xạ toàn phần",
+    "latex": "n_1 \\sin i = n_2 \\sin r; \\quad \\sin i_{\\text{gh}} = \\dfrac{n_2}{n_1} \\quad (n_1 > n_2)",
+    "note": "Điều kiện xảy ra hiện tượng phản xạ toàn phần: ánh sáng truyền từ môi trường có chiết suất lớn hơn sang môi trường có chiết suất nhỏ hơn (n_1 > n_2) và góc tới thỏa mãn i \\ge i_{gh}.",
+    "colorTheme": "emerald"
+  },
+  {
+    "id": "sci-radioactive-decay",
+    "category": "science",
+    "categoryLabel": "Khoa học tự nhiên",
+    "title": "Định luật phân rã phóng xạ hạt nhân",
+    "latex": "N(t) = N_0 \\cdot 2^{-\\frac{t}{T}} = N_0 e^{-\\lambda t} \\quad \\left(\\lambda = \\dfrac{\\ln 2}{T}\\right)",
+    "note": "N_0 là số hạt nhân phóng xạ ban đầu, T là chu kỳ bán rã, \\lambda là hằng số phóng xạ. Khối lượng chất phóng xạ còn lại sau thời gian t tuân theo cùng quy luật hàm mũ: m(t) = m_0 \\cdot 2^{-\\frac{t}{T}}.",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "geo-dist-skew-lines",
+    "category": "geometry",
+    "categoryLabel": "Tọa độ Oxyz",
+    "title": "Khoảng cách giữa hai đường thẳng chéo nhau trong Oxyz",
+    "latex": "d(\\Delta_1, \\Delta_2) = \\dfrac{|[\\overrightarrow{u_1}, \\overrightarrow{u_2}] \\cdot \\overrightarrow{M_1M_2}|}{|[\\overrightarrow{u_1}, \\overrightarrow{u_2}]|}",
+    "note": "Lưu ý chọn điểm M_1 \\in \\Delta_1, M_2 \\in \\Delta_2 và tính tích có hướng [\\overrightarrow{u_1}, \\overrightarrow{u_2}]. Bẫy: Nếu [\\overrightarrow{u_1}, \\overrightarrow{u_2}] = \\overrightarrow{0} thì hai đường thẳng song song hoặc trùng, không áp dụng công thức này mà phải dùng công thức khoảng cách từ điểm đến đường thẳng.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "geo-tri-area-xyz",
+    "category": "geometry",
+    "categoryLabel": "Tọa độ Oxyz",
+    "title": "Diện tích tam giác trong không gian Oxyz",
+    "latex": "S_{\\triangle ABC} = \\dfrac{1}{2} \\left| [\\overrightarrow{AB}, \\overrightarrow{AC}] \\right|",
+    "note": "Áp dụng độ dài tích có hướng của hai vectơ chỉ phương cạnh tam giác. Thể tích tứ diện ABCD: V = \\dfrac{1}{6} |[\\overrightarrow{AB}, \\overrightarrow{AC}] \\cdot \\overrightarrow{AD}|. Trên Casio fx-580VN X: bấm MENU 5 (Vectơ), gán VctA, VctB, tính VctA × VctB rồi bấm Abs(Ans).",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "geo-prism-sphere",
+    "category": "geometry",
+    "categoryLabel": "Khối đa diện & Hình tròn xoay",
+    "title": "Bán kính mặt cầu ngoại tiếp hình lăng trụ đứng",
+    "latex": "R = \\sqrt{R_{\\text{đáy}}^2 + \\left(\\dfrac{h}{2}\\right)^2}",
+    "note": "Chỉ áp dụng khi đa giác đáy nội tiếp được đường tròn bán kính R_{\\text{đáy}} và lăng trụ là lăng trụ đứng với chiều cao h. Diện tích mặt cầu ngoại tiếp S = 4\\pi R^2, thể tích khối cầu V = \\dfrac{4}{3}\\pi R^3.",
+    "colorTheme": "indigo"
+  },
+  {
+    "id": "calc-by-parts-tabular",
+    "category": "calculus",
+    "categoryLabel": "Tích phân & Đạo hàm",
+    "title": "Tích phân từng phần theo sơ đồ cột D-I (Bảng vi phân - nguyên hàm)",
+    "latex": "\\int u(x) v(x) \\,\\mathrm{d}x = u \\cdot v_1 - u' \\cdot v_2 + u'' \\cdot v_3 - \\dots",
+    "note": "Cột D (Đạo hàm): chọn đa thức P(x) đạo hàm đến 0. Cột I (Nguyên hàm): chọn hàm mũ, lượng giác. Nhân chéo dấu đan xen (+, -, +, -). Lưu ý đối với tích phân lặp (e^x \\sin x), dừng lại ở dòng có tích cùng dạng đề bài rồi chuyển vế.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "calc-parabola-line-area",
+    "category": "calculus",
+    "categoryLabel": "Ứng dụng hình học của tích phân",
+    "title": "Diện tích hình phẳng giới hạn bởi parabol và đường thẳng cắt parabol",
+    "latex": "S = \\dfrac{|a|}{6} (x_2 - x_1)^3",
+    "note": "Áp dụng cho miền phẳng kẹp giữa parabol y = ax^2 + bx + c và đường thẳng y = mx + n với x_1 < x_2 là hai nghiệm của phương trình hoành độ giao điểm ax^2 + (b-m)x + (c-n) = 0. Giúp tìm diện tích trong 5 giây mà không cần bấm tích phân trên Casio.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "calc-vol-rot-y",
+    "category": "calculus",
+    "categoryLabel": "Ứng dụng hình học của tích phân",
+    "title": "Thể tích khối tròn xoay khi quay hình phẳng quanh trục Oy (Phương pháp vỏ trụ)",
+    "latex": "V_y = 2\\pi \\int_a^b x \\cdot |f(x)| \\,\\mathrm{d}x",
+    "note": "Áp dụng khi hình phẳng giới hạn bởi y = f(x), y = 0, x = a, x = b (với 0 \\le a < b) quay quanh trục Oy. Tránh nhầm lẫn với công thức quay quanh trục Ox là V_x = \\pi \\int_a^b [f(x)]^2 \\,\\mathrm{d}x.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "alg-viet-cubic",
+    "category": "algebra",
+    "categoryLabel": "Phương trình & Hệ phương trình",
+    "title": "Định lý Vi-et cho phương trình bậc ba",
+    "latex": "\\begin{cases} x_1 + x_2 + x_3 = -\\dfrac{b}{a} \\\\[6pt] x_1x_2 + x_2x_3 + x_3x_1 = \\dfrac{c}{a} \\\\[6pt] x_1x_2x_3 = -\\dfrac{d}{a} \\end{cases}",
+    "note": "Áp dụng cho phương trình bậc ba ax^3 + bx^2 + cx + d = 0 (a \\ne 0) có 3 nghiệm. Bẫy đề thi: câu hỏi tính giá trị biểu thức đối xứng x_1^2 + x_2^2 + x_3^2 = (x_1+x_2+x_3)^2 - 2(x_1x_2+x_2x_3+x_3x_1).",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "alg-cauchy-schwarz-engel",
+    "category": "algebra",
+    "categoryLabel": "Bất đẳng thức & Cực trị",
+    "title": "Bất đẳng thức Cauchy-Schwarz dạng Engel (Bổ đề Sedrakyan)",
+    "latex": "\\dfrac{x_1^2}{a_1} + \\dfrac{x_2^2}{a_2} + \\dots + \\dfrac{x_n^2}{a_n} \\ge \\dfrac{(x_1 + x_2 + \\dots + x_n)^2}{a_1 + a_2 + \\dots + a_n}",
+    "note": "Điều kiện: a_i > 0 với mọi i. Dấu đẳng thức xảy ra khi và chỉ khi \\dfrac{x_1}{a_1} = \\dfrac{x_2}{a_2} = \\dots = \\dfrac{x_n}{a_n}. Cực kỳ hiệu quả cho các bài toán tìm giá trị nhỏ nhất của phân thức đại số trong đề thi HSA.",
+    "colorTheme": "amber"
+  },
+  {
+    "id": "stat-iqr-outliers",
+    "category": "statistics",
+    "categoryLabel": "Thống kê ghép nhóm",
+    "title": "Khoảng tứ phân vị và xác định giá trị ngoại lệ (Outlier)",
+    "latex": "\\Delta_Q = Q_3 - Q_1, \\quad x \\text{ là ngoại lệ nếu } x < Q_1 - 1{,}5\\Delta_Q \\text{ hoặc } x > Q_3 + 1{,}5\\Delta_Q",
+    "note": "Khoảng biến thiên R = x_{\\max} - x_{\\min}. Bẫy đề thi: Chú ý hệ số 1,5 (không phải 1,0 hay 2,0). Mọi giá trị nhỏ hơn ranh giới dưới hoặc lớn hơn ranh giới trên đều bị coi là giá trị ngoại lệ bất thường.",
+    "colorTheme": "teal"
+  },
+  {
+    "id": "disc-annuity-savings",
+    "category": "discrete_math",
+    "categoryLabel": "Toán tài chính & Cấp số",
+    "title": "Bài toán gửi tiền tiết kiệm định kỳ hàng tháng (Đầu kỳ)",
+    "latex": "S_n = \\dfrac{A(1 + r)}{r} \\left[ (1 + r)^n - 1 \\right]",
+    "note": "Mỗi tháng gửi số tiền A cố định vào đầu tháng với lãi suất kép r/tháng. Sau n tháng thu về cả gốc lẫn lãi là S_n. Phân biệt với gửi một lần ban đầu: S_n = A(1 + r)^n.",
+    "colorTheme": "emerald"
+  },
+  {
+    "id": "disc-loan-installment",
+    "category": "discrete_math",
+    "categoryLabel": "Toán tài chính & Cấp số",
+    "title": "Bài toán vay vốn trả góp đều hàng tháng (Dư nợ giảm dần)",
+    "latex": "m = \\dfrac{A \\cdot r \\cdot (1 + r)^n}{(1 + r)^n - 1}",
+    "note": "Vay số tiền A ban đầu, mỗi tháng trả cố định số tiền m vào cuối tháng, lãi suất r/tháng trong n tháng thì hết nợ. Trên Casio fx-580VN X: dùng chức năng SOLVE để tìm ẩn m, A hoặc n.",
+    "colorTheme": "emerald"
+  }
+]

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
@@ -8,6 +8,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { preprocessLatex } from "@/lib/latexHelper";
 import { X, BookOpen, ChevronDown } from "lucide-react";
+import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
 
 interface MobilePassageDrawerProps {
   isOpen: boolean;
@@ -32,31 +33,6 @@ export function MobilePassageDrawer({
   answeredCount,
   totalCount,
 }: MobilePassageDrawerProps) {
-  // Lock body scroll when drawer is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  // Handle escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
   const cleanImageUrl = passageImageUrl
     ? passageImageUrl.startsWith("Images/")
       ? `/${passageImageUrl}`
@@ -64,39 +40,28 @@ export function MobilePassageDrawer({
     : undefined;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end md:hidden">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Sliding Sheet */}
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="passage-drawer-title"
-        className="relative z-10 w-full max-h-[85vh] bg-white rounded-t-2xl shadow-2xl flex flex-col border-t border-slate-200 animate-in slide-in-from-bottom duration-300"
-      >
+    <AccessibleDialog
+      open={isOpen}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      variant="sheet"
+    >
         {/* Drag handle */}
-        <div className="pt-2.5 pb-1 flex justify-center cursor-grab active:cursor-grabbing">
+        <div className="pt-2.5 pb-1 flex justify-center">
           <div className="w-12 h-1.5 bg-slate-300 rounded-full" />
         </div>
 
         {/* Header Bar */}
         <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-teal-50 border border-teal-200 text-[#0F766E] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 text-[#2563EB] flex items-center justify-center shrink-0">
               <BookOpen className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h2
-                id="passage-drawer-title"
-                className="text-sm font-bold text-slate-900 truncate"
-              >
+              <AccessibleDialogTitle className="text-sm font-bold text-slate-900 truncate">
                 Ngữ liệu chùm câu {minQNum} – {maxQNum}
-              </h2>
+              </AccessibleDialogTitle>
               {typeof answeredCount === "number" && typeof totalCount === "number" && (
                 <p className="text-[11px] text-slate-500">
                   Đã trả lời {answeredCount}/{totalCount} câu trong chùm
@@ -118,7 +83,7 @@ export function MobilePassageDrawer({
         {/* Content Body */}
         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 overscroll-contain">
           {instructionText && (
-            <div className="bg-teal-50/70 border-l-4 border-[#0F766E] p-3 rounded-r-lg text-xs sm:text-[13px] text-teal-900 font-medium">
+            <div className="bg-blue-50/70 border-l-4 border-[#2563EB] p-3 rounded-r-lg text-xs sm:text-[13px] text-slate-800 font-medium">
               {instructionText}
             </div>
           )}
@@ -152,13 +117,12 @@ export function MobilePassageDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#0F766E] hover:bg-[#0D625B] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98]"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.97]"
           >
             <ChevronDown className="w-4 h-4" />
             <span>Tiếp tục làm bài câu {minQNum}–{maxQNum}</span>
           </button>
         </div>
-      </div>
-    </div>
+    </AccessibleDialog>
   );
 }

@@ -8,9 +8,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-mono), monospace;
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-serif), var(--font-sans), serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -89,25 +89,7 @@
 }
 
 /* ==========================================================================
-   TỐI ƯU HIỂN THỊ CÔNG THỨC TOÁN KATEX (Pinned v0.16.47)
-   Bảo tồn font metrics KaTeX, ẩn MathML triệt để chống vẽ đè,
-   giữ containment và bảo đảm tính tương thích với Tailwind v4.
-   ========================================================================== */
-/* ==========================================================================
-   TỐI ƯU HIỂN THỊ CÔNG THỨC TOÁN KATEX
-   Sử dụng toàn bộ layout engine nguyên bản của KaTeX (katex.min.css),
-   chỉ bổ sung:
-   - Màu chữ cho chế độ tối (dark mode)
-   - Chống tràn màn hình cho công thức display dài
-   - Đảm bảo MathML ẩn hoàn toàn (tránh native MathML render đè)
-   - Khoảng cách dòng thoáng cho văn bản chứa công thức
-   ========================================================================== */
-/* ==========================================================================
    TIÊU CHUẨN TOÁN HỌC CHUẨN (UNIFIED MATHEMATICAL TYPESETTING STANDARD)
-   - Tỷ lệ kích thước cân đối hài hòa với font chữ tiếng Việt (1.15em).
-   - Bảo tồn 100% engine font metrics nguyên bản của Donald Knuth / KaTeX:
-     Không can thiệp thủ công vào .msupsub, .vlist, .mtight làm lệch tọa độ số mũ / chỉ số dưới.
-   - Ẩn triệt để MathML thô chống vẽ đè trên trình duyệt Chromium hiện đại.
    ========================================================================== */
 .katex {
   font-size: 1.12em;
@@ -123,10 +105,6 @@
   box-sizing: content-box;
 }
 
-/* ==========================================================================
-   GIA CỐ ĐỘ SẮC NÉT VÀ ĐỘ ĐẬM TOÁN TỬ KATEX (=, -, +, ±, ≤, ≥, ≠, ≈)
-   Khắc phục triệt để hiện tượng nét mảnh < 1px bị khử răng cưa mờ nhạt (subpixel alpha blending)
-   ========================================================================== */
 .katex .mrel,
 .katex .mbin,
 .katex .math-operator,
@@ -141,21 +119,15 @@
   color: #f8fafc !important;
 }
 
-/* Đảm bảo inline math không bị co nhỏ dưới ngưỡng dễ đọc (tối thiểu 13px) */
 .katex-inline {
   font-size: max(0.95em, 13px);
 }
 
-/* ==========================================================================
-   TỐI ƯU HIỂN THỊ SỐ MŨ (EXPONENTS) VÀ CHỈ SỐ DƯỚI (SUBSCRIPTS)
-   Khắc phục triệt để hiện tượng số mũ lồng nhau (nested exponents e.g. 3^{x^2+y^2})
-   bị co lại dưới 8px gây mờ nhạt, khó đọc (Donald Knuth / Anti-Blur Typography)
-   ========================================================================== */
 .katex .msupsub {
   font-size: 0.82em;
 }
 .katex .msupsub .msupsub {
-  font-size: 0.88em !important; /* Không nhân dồn giảm cỡ chữ quá nhỏ dưới 10px */
+  font-size: 0.88em !important;
 }
 .katex .msupsub,
 .katex .msupsub * {
@@ -167,7 +139,6 @@
   color: #f8fafc;
 }
 
-/* Khắc phục triệt để Tailwind v4 Preflight đè border-color: var(--border) */
 .katex .hline,
 .katex .katex-hline {
   border-bottom-color: #0f172a !important;
@@ -195,7 +166,6 @@
   color: #f8fafc;
 }
 
-/* Đảm bảo MathML luôn được ẩn hoàn toàn để tránh native MathML render đè lên KaTeX HTML */
 .katex .katex-mathml {
   display: none !important;
   position: absolute !important;
@@ -208,14 +178,24 @@
   overflow: hidden !important;
 }
 
-/* Containment và scroll ngang cho công thức dài, chống tràn màn hình */
 .katex-display {
   display: block;
   margin: 0.75rem 0 !important;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 0.25rem 0;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 0.35rem 0 !important;
   text-align: center;
+  scrollbar-width: thin;
+}
+
+.katex-display::-webkit-scrollbar {
+  height: 4px;
+  width: 0px !important;
+}
+
+.katex-display::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
 }
 
 .katex-display > .katex {
@@ -225,13 +205,11 @@
   white-space: normal;
 }
 
-/* Đảm bảo KaTeX display không bị Tailwind Typography kéo giãn margin */
 .prose .katex-display {
   margin-top: 0.6em;
   margin-bottom: 0.6em;
 }
 
-/* Cấm faux-bolding / synthetic bolding trên font KaTeX_Math-Italic (chỉ có weight 400) */
 .prose .katex .mathnormal {
   font-weight: 400 !important;
 }
@@ -242,7 +220,6 @@
   color: #f8fafc;
 }
 
-/* Bảo toàn độ đậm nét của toán tử ngay cả bên trong khối .prose */
 .prose .katex .mrel,
 .prose .katex .mbin,
 .prose .katex .math-operator,
@@ -257,15 +234,14 @@
   color: #f8fafc !important;
 }
 
-/* Đảm bảo khoảng cách dòng thoáng, tránh va chạm các chỉ số mũ / tích phân / phân số */
 .prose {
   line-height: 1.8;
 }
 
-/* Loại bỏ margin thừa của thẻ p trong ReactMarkdown để ô đáp án không bị kéo giãn */
 .prose p {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
+  white-space: pre-line;
 }
 
 .prose :where(p):not(:where([class~="not-prose"] *)) {
@@ -290,171 +266,23 @@
 }
 
 /* ==========================================================================
-   GEN-Z TECH-FORWARD BENTO & GLASS UTILITIES
+   ACCESSIBILITY & MOTION PREFERENCES
    ========================================================================== */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-}
-
-.glass-panel-dark {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(51, 65, 85, 0.6);
-}
-
-.bento-card {
-  position: relative;
-  background: #ffffff;
-  border-radius: 1.5rem;
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: hidden;
-}
-
-.bento-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.12), 0 6px 12px -4px rgba(0, 0, 0, 0.04);
-}
-
-.text-gradient-blue {
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #7c3aed 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-flame {
-  background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-emerald {
-  background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 @keyframes pulse-subtle {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.05); opacity: 0.9; }
+  50% { transform: scale(1.03); opacity: 0.92; }
 }
 
 .animate-pulse-subtle {
   animation: pulse-subtle 2.5s infinite ease-in-out;
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(200%); }
-}
-
-@keyframes orbit-spin-1 {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes orbit-counter-1 {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
-}
-
-@keyframes orbit-spin-2 {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-@keyframes orbit-counter-2 {
-  from { transform: rotate(-360deg); }
-  to { transform: rotate(0deg); }
-}
-
-@keyframes orbit-spin-3 {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes orbit-counter-3 {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
-}
-
-@keyframes laser-dash {
-  0% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -320; }
-}
-
-@keyframes pulse-core {
-  0%, 100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 16px rgba(37, 99, 235, 0.45));
-  }
-  50% {
-    transform: scale(1.06);
-    filter: drop-shadow(0 0 28px rgba(245, 158, 11, 0.65));
-  }
-}
-
-@keyframes conic-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.animate-orbit-1 {
-  animation: orbit-spin-1 2.8s linear infinite;
-}
-
-.animate-counter-1 {
-  animation: orbit-counter-1 2.8s linear infinite;
-}
-
-.animate-orbit-2 {
-  animation: orbit-spin-2 3.4s linear infinite;
-}
-
-.animate-counter-2 {
-  animation: orbit-counter-2 3.4s linear infinite;
-}
-
-.animate-orbit-3 {
-  animation: orbit-spin-3 4.0s linear infinite;
-}
-
-.animate-counter-3 {
-  animation: orbit-counter-3 4.0s linear infinite;
-}
-
-.animate-core-pulse {
-  animation: pulse-core 2.4s ease-in-out infinite;
-}
-
-.animate-conic-spin {
-  animation: conic-spin 6s linear infinite;
-}
-
-.laser-line-1 {
-  stroke-dasharray: 60 100;
-  animation: laser-dash 2.4s linear infinite;
-}
-
-.laser-line-2 {
-  stroke-dasharray: 45 90;
-  animation: laser-dash 3.0s linear infinite reverse;
-}
-
-.laser-line-3 {
-  stroke-dasharray: 50 110;
-  animation: laser-dash 3.6s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-orbit-1, .animate-orbit-2, .animate-orbit-3 {
-    animation-duration: 8s !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -462,8 +290,20 @@
 /* 9study Visual Standards - KaTeX & Math Container Styles                    */
 /* ========================================================================== */
 .katex-block-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: #DBE7F8 transparent;
+}
+
+.solution-content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.35rem 0.15rem;
 }
 .katex-block-wrapper::-webkit-scrollbar {
   height: 6px;
@@ -485,21 +325,82 @@
 }
 
 /* ========================================================================== */
-/* Anti-Cramped Pedagogy: Giữ nguyên ngắt dòng tường minh cho văn bản lời giải */
+/* Claude Editorial Academic Tokens (Warm Ivory + Brand Green + Terracotta)   */
 /* ========================================================================== */
-.prose p {
-  white-space: pre-line;
+:root {
+  --surface-ivory: #FAF9F5;
+  --surface-paper: #F2EFE9;
+  --surface-card: #FFFFFF;
+  --border-paper: #E6E2D8;
+  --ink-deep: #141413;
+  --slate-muted: #57534E;
+  --slate-subtle: #78716C;
+  --slate-data: #334155;
+  --brand-green: #059669;
+  --brand-green-hover: #047857;
+  --brand-green-ink: #065F46;
+  --brand-green-soft: #EBF5F0;
+  --accent-terracotta: #C96442;
+  --accent-terracotta-hover: #B05232;
+  --accent-terracotta-soft: #FBF2EE;
+  --status-wrong: #B4342E;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 160ms;
+  --duration-ui: 220ms;
+  --duration-reveal: 260ms;
+
+  /* Backward-compatible aliases */
+  --bg-cbt-surface: #FAF9F5;
+  --bg-card-pure: #FFFFFF;
+  --bg-cbt-muted: #F2EFE9;
+  --border-cbt: #E6E2D8;
+  --text-cbt-primary: #141413;
+  --text-cbt-secondary: #57534E;
+  --accent-vnu-emerald: #059669;
+  --accent-cbt-blue: #2563EB;
+  --accent-cbt-amber: #C96442;
 }
 
-/* ========================================================================== */
-/* Authentic Technical Graph Paper Grid (Vở Kẻ Ô Toán Học) & Neobrutalism     */
-/* ========================================================================== */
-.math-grid-paper {
-  background-color: #FAFAFA;
-  background-image: 
-    linear-gradient(to right, #E2E8F0 1px, transparent 1px),
-    linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
-  background-size: 24px 24px;
+::selection {
+  background-color: rgba(5, 150, 105, 0.18);
+  color: #141413;
+}
+
+input, textarea, select {
+  caret-color: #059669;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+.editorial-card {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid #E6E2D8;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 8px 24px -16px rgba(20, 20, 19, 0.08);
+}
+
+.editorial-paper {
+  background-color: #F2EFE9;
+  border: 1px solid #E6E2D8;
+}
+
+.cbt-grid-canvas {
+  background-color: #FAF9F5;
+}
+
+.cbt-card {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid #E6E2D8;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 8px 24px -16px rgba(20, 20, 19, 0.08);
 }
 
 .shadow-brutal-sm {
@@ -514,29 +415,6 @@
   box-shadow: 6px 6px 0px 0px #0F172A;
 }
 
-.btn-brutal {
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-.btn-brutal:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px 0px #0F172A;
-}
-.btn-brutal:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px 0px #0F172A;
-}
-
-
-
-
-.font-cinzel {
-  font-family: 'Cinzel', serif;
-}
-
-.font-newsreader {
-  font-family: 'Newsreader', Georgia, serif;
-}
-
 .chalkboard-surface {
   background-color: #0B1528;
   background-image:
@@ -546,95 +424,4 @@
   border: 1px solid rgba(148, 163, 184, 0.18);
   box-shadow: 0 20px 44px -12px rgba(7, 14, 28, 0.45);
   color: #F8FAFC;
-}
-
-.exam-sheet-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), 0 18px 36px -18px rgba(15, 23, 42, 0.08);
-}
-
-/* ========================================================================== */
-/* "Trạm Khảo Thí Máy Tính ĐHQGHN" (HSA Digital CBT Terminal) Design System    */
-/* ========================================================================== */
-:root {
-  --bg-cbt-surface: #F8FAFC;
-  --bg-card-pure: #FFFFFF;
-  --bg-cbt-muted: #F1F5F9;
-  --bg-cbt-hero: #0B1528;
-  --border-cbt: #E2E8F0;
-  --text-cbt-primary: #0F172A;
-  --text-cbt-secondary: #475569;
-  --accent-vnu-emerald: #059669;
-  --accent-cbt-blue: #2563EB;
-  --accent-cbt-amber: #F59E0B;
-}
-
-.cbt-hero-bg {
-  background-color: #0B1528;
-  background-image:
-    radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-    radial-gradient(circle at 80% 20%, rgba(5, 150, 105, 0.16), transparent 45%),
-    radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.18), transparent 50%),
-    linear-gradient(180deg, #070E1C 0%, #0B1528 60%, #0F1E38 100%);
-  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
-}
-
-.cbt-grid-canvas {
-  background-color: #F8FAFC;
-  background-image:
-    linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.cbt-card {
-  background-color: #FFFFFF;
-  border-radius: 22px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 18px 36px -18px rgba(15, 23, 42, 0.08);
-}
-
-.cbt-card-muted {
-  background-color: #F1F5F9;
-  border-radius: 24px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
-}
-
-.cbt-glass-dark {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 20px;
-  box-shadow: 0 22px 54px rgba(4, 9, 20, 0.45);
-}
-
-/* Legacy utility aliases mapped to Digital CBT tokens */
-.omr-hero-bg, .fervid-hero-bg {
-  background-color: #0B1528;
-  background-image:
-    radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-    linear-gradient(180deg, #070E1C 0%, #0B1528 60%, #0F1E38 100%);
-  background-size: 24px 24px, 100% 100%;
-}
-
-.omr-card, .fervid-card {
-  background-color: #FFFFFF;
-  border-radius: 22px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 18px 36px -18px rgba(15, 23, 42, 0.08);
-}
-
-.omr-card-warm, .fervid-card-warm {
-  background-color: #F1F5F9;
-  border-radius: 24px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
-}
-
-.omr-glass-dark, .fervid-glass-dark {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 20px;
-  box-shadow: 0 22px 54px rgba(4, 9, 20, 0.45);
 }

@@ -1,0 +1,2377 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "standard",
+  "startedAt": "2026-12-17T14:02:00.539Z",
+  "specification": {
+    "path": "E:\\hsa-practice-platform\\.archify\\workflow-hsa-web-platform-20261217-204050\\candidate.json",
+    "sha256": "553fc75b50ef456c70b0db8465f0fc5002d80779cf4c86c1f370dd8d5d32f8b6",
+    "bytes": 10676
+  },
+  "artifact": {
+    "path": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.html",
+    "sha256": "bb12cdf600a5d7d172830ec497fe44b8ee78136ed757ee2f6f2577b68df82061",
+    "bytes": 864914
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Antigravity_Data\\.gemini\\config\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "workflow",
+        "E:\\hsa-practice-platform\\.archify\\workflow-hsa-web-platform-20261217-204050\\candidate.json",
+        "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "E:\\hsa-practice-platform",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "553fc75b50ef456c70b0db8465f0fc5002d80779cf4c86c1f370dd8d5d32f8b6",
+          "bytes": 10676
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 8,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "bell-to-notifapi",
+                "from": "notif_bell",
+                "to": "notif_api",
+                "label": "GET theo role",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "ingest-to-db",
+                "from": "ingest_gate",
+                "to": "hybrid_db",
+                "label": "ghi ngân hàng đề",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "point": [
+                748,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "examgen-to-cbt",
+                "from": "exam_gen",
+                "to": "cbt_room",
+                "label": "mở phòng CBT",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "jwt-to-examgen",
+                "from": "jwt_auth",
+                "to": "exam_gen",
+                "label": "khởi tạo đề",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "point": [
+                582,
+                322
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ingest-to-db",
+                "from": "ingest_gate",
+                "to": "hybrid_db",
+                "label": "ghi ngân hàng đề",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "notifapi-to-store",
+                "from": "notif_api",
+                "to": "notif_store",
+                "label": "đọc / ghi + audit",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "point": [
+                748,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "bell-to-notifapi",
+                "from": "notif_bell",
+                "to": "notif_api",
+                "label": "GET theo role",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "grading-to-db",
+                "from": "grading_action",
+                "to": "hybrid_db",
+                "label": "lưu lịch sử thi",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "segmentIndex": 3,
+              "otherSegmentIndex": 1,
+              "overlapLength": 8,
+              "from": [
+                853,
+                445
+              ],
+              "to": [
+                861,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "bell-to-notifapi",
+                "from": "notif_bell",
+                "to": "notif_api",
+                "label": "GET theo role",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "notifapi-to-store",
+                "from": "notif_api",
+                "to": "notif_store",
+                "label": "đọc / ghi + audit",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "segmentIndex": 3,
+              "otherSegmentIndex": 1,
+              "overlapLength": 38,
+              "from": [
+                714,
+                445
+              ],
+              "to": [
+                752,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "jwt-to-admin",
+                "from": "jwt_auth",
+                "to": "admin_shell",
+                "label": "admin / staff",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "jwt-to-examgen",
+                "from": "jwt_auth",
+                "to": "exam_gen",
+                "label": "khởi tạo đề",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "segmentIndex": 1,
+              "otherSegmentIndex": 1,
+              "overlapLength": 38,
+              "from": [
+                450,
+                276
+              ],
+              "to": [
+                450,
+                314
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "jwt-to-examgen",
+                "from": "jwt_auth",
+                "to": "exam_gen",
+                "label": "khởi tạo đề",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "mw-to-jwt",
+                "from": "edge_mw",
+                "to": "jwt_auth",
+                "label": "xác thực JWT",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "segmentIndex": 0,
+              "otherSegmentIndex": 0,
+              "overlapLength": 8,
+              "from": [
+                458,
+                261
+              ],
+              "to": [
+                466,
+                261
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "hybrid_db",
+              "owner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": null,
+              "requestedTargetMet": null,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1108,
+              "scale": 0.8393501805054152,
+              "text": "question_bank.json, Turso/Local",
+              "detail": "context",
+              "sourceFontPx": 6,
+              "projectedFontPx": 5.0361010830324915,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 3028,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Antigravity_Data\\.gemini\\config\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "workflow",
+        "E:\\hsa-practice-platform\\.archify\\workflow-hsa-web-platform-20261217-204050\\candidate.json",
+        "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "E:\\hsa-practice-platform",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "6c63bff1-8b02-4075-bbae-a9c2d2776ba5",
+        "ok": true,
+        "command": "deliver",
+        "type": "workflow",
+        "input": "E:\\hsa-practice-platform\\.archify\\workflow-hsa-web-platform-20261217-204050\\candidate.json",
+        "output": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.html",
+        "specification": {
+          "sha256": "553fc75b50ef456c70b0db8465f0fc5002d80779cf4c86c1f370dd8d5d32f8b6",
+          "bytes": 10676
+        },
+        "artifact": {
+          "sha256": "bb12cdf600a5d7d172830ec497fe44b8ee78136ed757ee2f6f2577b68df82061",
+          "bytes": 864914
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 8,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "bell-to-notifapi",
+                "from": "notif_bell",
+                "to": "notif_api",
+                "label": "GET theo role",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "ingest-to-db",
+                "from": "ingest_gate",
+                "to": "hybrid_db",
+                "label": "ghi ngân hàng đề",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "point": [
+                748,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "examgen-to-cbt",
+                "from": "exam_gen",
+                "to": "cbt_room",
+                "label": "mở phòng CBT",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "jwt-to-examgen",
+                "from": "jwt_auth",
+                "to": "exam_gen",
+                "label": "khởi tạo đề",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "point": [
+                582,
+                322
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ingest-to-db",
+                "from": "ingest_gate",
+                "to": "hybrid_db",
+                "label": "ghi ngân hàng đề",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "notifapi-to-store",
+                "from": "notif_api",
+                "to": "notif_store",
+                "label": "đọc / ghi + audit",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "point": [
+                748,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "bell-to-notifapi",
+                "from": "notif_bell",
+                "to": "notif_api",
+                "label": "GET theo role",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "grading-to-db",
+                "from": "grading_action",
+                "to": "hybrid_db",
+                "label": "lưu lịch sử thi",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "segmentIndex": 3,
+              "otherSegmentIndex": 1,
+              "overlapLength": 8,
+              "from": [
+                853,
+                445
+              ],
+              "to": [
+                861,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "bell-to-notifapi",
+                "from": "notif_bell",
+                "to": "notif_api",
+                "label": "GET theo role",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "notifapi-to-store",
+                "from": "notif_api",
+                "to": "notif_store",
+                "label": "đọc / ghi + audit",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "segmentIndex": 3,
+              "otherSegmentIndex": 1,
+              "overlapLength": 38,
+              "from": [
+                714,
+                445
+              ],
+              "to": [
+                752,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "jwt-to-admin",
+                "from": "jwt_auth",
+                "to": "admin_shell",
+                "label": "admin / staff",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "jwt-to-examgen",
+                "from": "jwt_auth",
+                "to": "exam_gen",
+                "label": "khởi tạo đề",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "segmentIndex": 1,
+              "otherSegmentIndex": 1,
+              "overlapLength": 38,
+              "from": [
+                450,
+                276
+              ],
+              "to": [
+                450,
+                314
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "jwt-to-examgen",
+                "from": "jwt_auth",
+                "to": "exam_gen",
+                "label": "khởi tạo đề",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "mw-to-jwt",
+                "from": "edge_mw",
+                "to": "jwt_auth",
+                "label": "xác thực JWT",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "segmentIndex": 0,
+              "otherSegmentIndex": 0,
+              "overlapLength": 8,
+              "from": [
+                458,
+                261
+              ],
+              "to": [
+                466,
+                261
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "hybrid_db",
+              "owner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": null,
+              "requestedTargetMet": null,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1108,
+              "scale": 0.8393501805054152,
+              "text": "question_bank.json, Turso/Local",
+              "detail": "context",
+              "sourceFontPx": 6,
+              "projectedFontPx": 5.0361010830324915,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/aprotm/learningroom",
+          "revision": "57ce535b083063392b14d3a44ee9abc1ce616a39",
+          "references": 18,
+          "linkMode": "local-only"
+        },
+        "diagnostics": [
+          {
+            "code": "i18n/locale-fallback",
+            "severity": "warning",
+            "message": "meta.locale \"vi\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+            "subject": {
+              "diagramType": "workflow",
+              "path": "/meta/locale"
+            },
+            "evidence": {
+              "locale": "vi",
+              "bundledLocales": [
+                "en",
+                "zh-CN",
+                "zh-TW",
+                "es",
+                "ko",
+                "ar"
+              ]
+            },
+            "supportedFixes": [
+              "Supply meta.translations for this locale.",
+              "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: meta.locale \"vi\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 814,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Antigravity_Data\\.gemini\\config\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.html",
+        "artifact": {
+          "sha256": "bb12cdf600a5d7d172830ec497fe44b8ee78136ed757ee2f6f2577b68df82061",
+          "bytes": 864914
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": [
+              "[composition/proper-crossing] standard relationship id \"bell-to-notifapi\" (\"notif_bell\" -> \"notif_api\") crosses relationship id \"ingest-to-db\" (\"ingest_gate\" -> \"hybrid_db\") at [748, 445]",
+              "[composition/proper-crossing] standard relationship id \"examgen-to-cbt\" (\"exam_gen\" -> \"cbt_room\") crosses relationship id \"jwt-to-examgen\" (\"jwt_auth\" -> \"exam_gen\") at [582, 322]",
+              "[composition/proper-crossing] standard relationship id \"ingest-to-db\" (\"ingest_gate\" -> \"hybrid_db\") crosses relationship id \"notifapi-to-store\" (\"notif_api\" -> \"notif_store\") at [748, 445]"
+            ]
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": [
+              "[composition/ambiguous-corridor] standard relationship id \"bell-to-notifapi\" (\"notif_bell\" -> \"notif_api\") shares a 8px corridor with relationship id \"grading-to-db\" (\"grading_action\" -> \"hybrid_db\") at [853, 445] -> [861, 445]",
+              "[composition/ambiguous-corridor] standard relationship id \"bell-to-notifapi\" (\"notif_bell\" -> \"notif_api\") shares a 38px corridor with relationship id \"notifapi-to-store\" (\"notif_api\" -> \"notif_store\") at [714, 445] -> [752, 445]",
+              "[composition/ambiguous-corridor] standard relationship id \"jwt-to-admin\" (\"jwt_auth\" -> \"admin_shell\") shares a 38px corridor with relationship id \"jwt-to-examgen\" (\"jwt_auth\" -> \"exam_gen\") at [450, 276] -> [450, 314]",
+              "[composition/ambiguous-corridor] standard relationship id \"jwt-to-examgen\" (\"jwt_auth\" -> \"exam_gen\") shares a 8px corridor with relationship id \"mw-to-jwt\" (\"edge_mw\" -> \"jwt_auth\") at [458, 261] -> [466, 261]"
+            ]
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "standard",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 8
+          },
+          "metrics": {
+            "properCrossings": 3,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 4,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 5.2,
+            "desktopReadabilityIssues": 1,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 5.0361010830324915,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 8,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 19,
+            "shortEndpointSegmentCount": 19,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": false,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "hybrid_db"
+            },
+            "minimumSourceTextPx": 6,
+            "minimumProjectedTextPx": 5.0361010830324915,
+            "semanticTextCount": 40
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "bell-to-notifapi",
+                "from": "notif_bell",
+                "to": "notif_api",
+                "label": "GET theo role",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "ingest-to-db",
+                "from": "ingest_gate",
+                "to": "hybrid_db",
+                "label": "ghi ngân hàng đề",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "point": [
+                748,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "examgen-to-cbt",
+                "from": "exam_gen",
+                "to": "cbt_room",
+                "label": "mở phòng CBT",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "jwt-to-examgen",
+                "from": "jwt_auth",
+                "to": "exam_gen",
+                "label": "khởi tạo đề",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "point": [
+                582,
+                322
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ingest-to-db",
+                "from": "ingest_gate",
+                "to": "hybrid_db",
+                "label": "ghi ngân hàng đề",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "notifapi-to-store",
+                "from": "notif_api",
+                "to": "notif_store",
+                "label": "đọc / ghi + audit",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "point": [
+                748,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "bell-to-notifapi",
+                "from": "notif_bell",
+                "to": "notif_api",
+                "label": "GET theo role",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "grading-to-db",
+                "from": "grading_action",
+                "to": "hybrid_db",
+                "label": "lưu lịch sử thi",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "segmentIndex": 3,
+              "otherSegmentIndex": 1,
+              "overlapLength": 8,
+              "from": [
+                853,
+                445
+              ],
+              "to": [
+                861,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "bell-to-notifapi",
+                "from": "notif_bell",
+                "to": "notif_api",
+                "label": "GET theo role",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "notifapi-to-store",
+                "from": "notif_api",
+                "to": "notif_store",
+                "label": "đọc / ghi + audit",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "segmentIndex": 3,
+              "otherSegmentIndex": 1,
+              "overlapLength": 38,
+              "from": [
+                714,
+                445
+              ],
+              "to": [
+                752,
+                445
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "jwt-to-admin",
+                "from": "jwt_auth",
+                "to": "admin_shell",
+                "label": "admin / staff",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "jwt-to-examgen",
+                "from": "jwt_auth",
+                "to": "exam_gen",
+                "label": "khởi tạo đề",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "segmentIndex": 1,
+              "otherSegmentIndex": 1,
+              "overlapLength": 38,
+              "from": [
+                450,
+                276
+              ],
+              "to": [
+                450,
+                314
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/ambiguous-corridor",
+              "relationship": {
+                "id": "jwt-to-examgen",
+                "from": "jwt_auth",
+                "to": "exam_gen",
+                "label": "khởi tạo đề",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "mw-to-jwt",
+                "from": "edge_mw",
+                "to": "jwt_auth",
+                "label": "xác thực JWT",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "segmentIndex": 0,
+              "otherSegmentIndex": 0,
+              "overlapLength": 8,
+              "from": [
+                458,
+                261
+              ],
+              "to": [
+                466,
+                261
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "hybrid_db",
+              "owner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": null,
+              "requestedTargetMet": null,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1108,
+              "scale": 0.8393501805054152,
+              "text": "question_bank.json, Turso/Local",
+              "detail": "context",
+              "sourceFontPx": 6,
+              "projectedFontPx": 5.0361010830324915,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "6c63bff1-8b02-4075-bbae-a9c2d2776ba5"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 7399,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Antigravity_Data\\.gemini\\config\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "6c63bff1-8b02-4075-bbae-a9c2d2776ba5",
+        "artifact": {
+          "path": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.html",
+          "sha256": "bb12cdf600a5d7d172830ec497fe44b8ee78136ed757ee2f6f2577b68df82061",
+          "bytes": 864914
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1224,
+              "diagramWidth": 1194,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 746,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 123,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 123,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 123,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 123,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1279,
+              "diagramWidth": 1249,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 129,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 129,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 129,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 129,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1407,
+              "diagramWidth": 1377,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 142,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 142,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 142,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 142,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1782,
+              "diagramWidth": 1732,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1082,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 178,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 178,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 178,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 178,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1224,
+              "diagramWidth": 1194,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 746,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 123,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 123,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 123,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 123,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1279,
+              "diagramWidth": 1249,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 129,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 129,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 129,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 129,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1407,
+              "diagramWidth": 1377,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 142,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 142,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 142,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 142,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1782,
+              "diagramWidth": 1732,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1082,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 178,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 178,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 178,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 178,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1224,
+              "diagramWidth": 1194,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 746,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 123,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 123,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 123,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 123,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 44,
+                  "spaceBelowNodesPx": 5
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1279,
+              "diagramWidth": 1249,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 129,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 129,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 129,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 129,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 77,
+                  "spaceAboveNodesPx": 46,
+                  "spaceBelowNodesPx": 6
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1407,
+              "diagramWidth": 1377,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 142,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 142,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 142,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 142,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 6
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1782,
+              "diagramWidth": 1732,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1082,
+                "cardsPx": 0,
+                "viewBoxHeight": 692
+              },
+              "viewBoxWidth": 1108,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 178,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "home_hub",
+                    "notif_bell",
+                    "cbt_room",
+                    "result_dash"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 178,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "edge_mw",
+                    "jwt_auth",
+                    "ingest_gate"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 178,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "exam_gen",
+                    "notif_api",
+                    "grading_action"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 178,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "admin_shell",
+                    "notif_store",
+                    "hybrid_db"
+                  ],
+                  "nodeSpanPx": 106,
+                  "spaceAboveNodesPx": 64,
+                  "spaceBelowNodesPx": 8
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "question_bank.json, Turso/Local",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hybrid_db"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "hsa-web-workflow.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [
+    {
+      "code": "i18n/locale-fallback",
+      "severity": "warning",
+      "message": "meta.locale \"vi\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+      "subject": {
+        "diagramType": "workflow",
+        "path": "/meta/locale"
+      },
+      "evidence": {
+        "locale": "vi",
+        "bundledLocales": [
+          "en",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ko",
+          "ar"
+        ]
+      },
+      "supportedFixes": [
+        "Supply meta.translations for this locale.",
+        "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.finalize.json",
+    "summaryReceipt": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.finalize-summary.json",
+    "browserCheckReceipt": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-17T14:02:14.472Z",
+  "durationMs": 13933,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-17T13:30:32.964Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-17T13:30:32.964Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  }
+}

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono, Lora } from "next/font/google";
 import Script from "next/script";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { ViewAsStudentBanner } from "@/components/layout/ViewAsStudentBanner";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -21,9 +22,17 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const lora = Lora({
+  variable: "--font-serif",
+  subsets: ["latin", "vietnamese"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "HSA Master - Luyện Thi Đánh Giá Năng Lực ĐHQGHN",
-  description: "Nền tảng học phương pháp chuẩn, tối ưu tốc độ giải đề ĐGNL ĐHQGHN.",
+  title: "HSARoom — Luyện Thi Đánh Giá Năng Lực ĐHQGHN Chuẩn Phòng Máy",
+  description: "Nền tảng luyện thi Đánh giá năng lực ĐHQGHN (HSA) với 150 câu / 195 phút chuẩn cấu trúc, sổ lỗi sai tự động và sổ tay công thức.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -47,17 +56,11 @@ export default function RootLayout({
     <html
       lang="vi"
       translate="no"
-      className={`${beVietnamPro.variable} ${jetbrainsMono.variable} h-full antialiased notranslate`}
+      className={`${beVietnamPro.variable} ${jetbrainsMono.variable} ${lora.variable} h-full antialiased notranslate`}
       suppressHydrationWarning
     >
       <head>
         <meta name="google" content="notranslate" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap"
-          rel="stylesheet"
-        />
 
         <Script
           id="bis-skin-cleaner"
@@ -140,10 +143,12 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="font-sans min-h-full flex flex-col bg-[#F8FAFC] text-[#0F172A] antialiased pb-16 md:pb-0 selection:bg-[#2563EB] selection:text-white" suppressHydrationWarning>
-        <ViewAsStudentBanner />
-        {children}
-        <MobileBottomNav />
+      <body className="font-sans min-h-full flex flex-col bg-[#FAF9F5] text-[#141413] antialiased pb-16 lg:pb-0 selection:bg-[#059669]/15 selection:text-[#141413]" suppressHydrationWarning>
+        <MotionProvider>
+          <ViewAsStudentBanner />
+          {children}
+          <MobileBottomNav />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { ShieldAlert } from "lucide-react";
+import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
 
 interface AntiCheatWrapperProps {
   children: React.ReactNode;
@@ -208,13 +209,19 @@ export function AntiCheatWrapper({ children, enabled = true, isAdmin = false }: 
         WebkitTouchCallout: "none",
       }}
     >
-      {/* Global CSS injection for disabling image dragging & math selection for candidates */}
+      {/* Global CSS injection for disabling image dragging & math selection while permitting interactive figure zoom */}
       <style jsx global>{`
         #exam-root img, #exam-root svg, #exam-root .katex {
-          pointer-events: none !important;
           -webkit-user-drag: none !important;
           user-select: none !important;
           -webkit-user-select: none !important;
+        }
+        #exam-root .katex {
+          pointer-events: none !important;
+        }
+        #exam-root [data-figure-zoom] svg,
+        #exam-root [data-figure-zoom] img {
+          pointer-events: auto !important;
         }
         ::selection {
           background: transparent !important;
@@ -225,31 +232,36 @@ export function AntiCheatWrapper({ children, enabled = true, isAdmin = false }: 
       {children}
 
       {/* Tab Switch / Screen Blur Warning Modal */}
-      {showWarningModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border-2 border-rose-500 animate-in fade-in zoom-in-95 duration-150 text-center space-y-4">
-            <div className="w-14 h-14 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto">
-              <ShieldAlert className="w-8 h-8" />
-            </div>
-
-            <div className="space-y-1.5">
-              <h3 className="text-lg font-black text-slate-900">CẢNH BÁO VI PHẠM PHÒNG THI</h3>
-              <p className="text-xs text-rose-600 font-bold">{warningMessage}</p>
-              <p className="text-xs text-slate-500 leading-relaxed pt-1">
-                Kỳ thi ĐGNL HSA yêu cầu duy trì toàn màn hình làm bài liên tục. Mọi hành vi mở tab tra cứu, tiện ích dịch hay chụp màn hình đều được ghi nhận vào nhật ký giám sát.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowWarningModal(false)}
-              className="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition-all shadow-xs cursor-pointer"
-            >
-              Tôi Đã Hiểu & Tiếp Tục Làm Bài
-            </button>
-          </div>
+      <AccessibleDialog
+        open={showWarningModal}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) setShowWarningModal(false);
+        }}
+        maxWidthClassName="max-w-md"
+        panelClassName="rounded-3xl p-6 sm:p-8 border-2 border-[#DC2626] text-center space-y-4"
+      >
+        <div className="w-14 h-14 bg-red-100 text-[#DC2626] rounded-2xl flex items-center justify-center mx-auto">
+          <ShieldAlert className="w-8 h-8" />
         </div>
-      )}
+
+        <div className="space-y-1.5">
+          <AccessibleDialogTitle className="text-lg font-bold text-[#0F172A]">
+            CẢNH BÁO VI PHẠM PHÒNG THI
+          </AccessibleDialogTitle>
+          <p className="text-xs text-[#DC2626] font-bold">{warningMessage}</p>
+          <p className="text-xs text-slate-600 leading-relaxed pt-1">
+            Kỳ thi ĐGNL HSA yêu cầu duy trì toàn màn hình làm bài liên tục. Mọi hành vi mở tab tra cứu, tiện ích dịch hay chụp màn hình đều được ghi nhận vào nhật ký giám sát.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowWarningModal(false)}
+          className="w-full min-h-[44px] py-3 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
+        >
+          Tôi Đã Hiểu &amp; Tiếp Tục Làm Bài
+        </button>
+      </AccessibleDialog>
     </div>
   );
 }

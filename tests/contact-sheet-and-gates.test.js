@@ -251,3 +251,25 @@ test('hsa_qa_tester_engine --summary writes logs/qa_report_latest.json and print
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('contact_sheet_generator preserves safe <u> tags and separates rubric callout block', () => {
+  const qQual = baseQ({
+    id: 'Q_RUBRIC_U',
+    subject: 'Tiếng Việt',
+    text: 'Xác định một từ/cụm từ SAI về ngữ pháp/ hoặc ngữ nghĩa/ logic/ phong cách.\nTô Hoài sẽ là người bạn <u>đồng hành</u> cùng <script>alert(1)</script> tuổi thơ.',
+    explanation: '**1. Phương pháp:**\n- Đọc kỹ.\n**2. Lời giải:**\n- Kiểm tra.\n**3. Loại trừ:**\n- Bẫy.\n**4. Kết luận:**\n- Đáp án: Chọn A.'
+  });
+  const qEng = baseQ({
+    id: 'Q_RUBRIC_EN',
+    subject: 'Tiếng Anh',
+    text: 'Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.\nFansipan is the highest mountain in the Indochinese Peninsula.',
+    explanation: '**1. Phương pháp:**\n- So sánh nhất.\n**2. Lời giải:**\n- Paraphrase.\n**3. Dấu hiệu nhận biết:**\n- Superlative.\n**4. Kết luận:**\n- Đáp án: Chọn D.'
+  });
+
+  const html = generateContactSheetHtml([qQual, qEng]);
+  assert.ok(html.includes('<u>đồng hành</u>'), 'Expected literal <u> tag preserved in contact sheet');
+  assert.strictEqual(html.includes('&lt;u&gt;đồng hành&lt;/u&gt;'), false, '<u> must not be HTML-escaped');
+  assert.strictEqual(html.includes('<script>alert(1)</script>'), false, 'Unsafe <script> tag must still be escaped');
+  assert.ok(html.includes('border-l-2 border-slate-300 rounded-r-lg text-[12.5px] italic text-slate-600'), 'Expected separated rubric callout container');
+  assert.ok(html.includes('Mark the letter A, B, C or D on your answer sheet'), 'Expected separated English rubric text');
+});

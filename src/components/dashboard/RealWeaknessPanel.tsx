@@ -172,37 +172,37 @@ export function RealWeaknessPanel({
 
   if (attempts.length === 0 && mistakes.length === 0) {
     return (
-      <section className="w-full fervid-card p-5 space-y-3">
-        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E7E8EA]">
+      <section className="w-full bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#821A2C] uppercase tracking-wider">
-              <Target className="w-3.5 h-3.5 text-[#821A2C]" />
+            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
+              <Target className="w-3.5 h-3.5 text-[#2563EB]" />
               Chẩn Đoán &amp; Sổ Lỗi Sai
             </div>
-            <h2 className="text-base font-bold text-[#1A1315] tracking-tight">
+            <h2 className="text-base font-bold text-[#0F172A] tracking-tight">
               Điểm Nghẽn Kiến Thức Thực Tế
             </h2>
           </div>
-          <span className="px-2 py-0.5 rounded-md bg-[#FAF7F5] text-[#6B5A5E] border border-[#E7E8EA] text-xs font-bold">
+          <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold">
             Trống
           </span>
         </div>
 
         <div className="py-4 px-3 text-center flex flex-col items-center">
-          <div className="w-10 h-10 rounded-xl bg-[#FFF0F2] border border-[#FFDEE0] flex items-center justify-center text-[#821A2C] mb-2">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#2563EB] mb-2">
             <CheckCircle2 className="w-5 h-5" />
           </div>
-          <h3 className="text-sm font-bold text-[#1A1315] mb-1">
+          <h3 className="text-sm font-bold text-[#0F172A] mb-1">
             Chưa phát hiện điểm yếu &amp; câu hỏi sai
           </h3>
-          <p className="text-xs text-[#6B5A5E] leading-relaxed mb-3">
+          <p className="text-xs text-slate-600 leading-relaxed mb-3">
             Mọi câu làm sai trong đề thi thử sẽ tự động lưu vào <strong>Sổ Lỗi Sai</strong> để ôn tập lặp lại ngắt quãng.
           </p>
           <Link
             href="/mistakes"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFF0F2] hover:bg-[#FFDEE0] text-[#821A2C] border border-[#FFDEE0] text-xs font-bold transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1D4ED8] border border-blue-200 text-xs font-bold transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#821A2C]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Mở Sổ Lỗi Sai</span>
           </Link>
         </div>
@@ -211,37 +211,37 @@ export function RealWeaknessPanel({
   }
 
   return (
-    <section className="w-full fervid-card p-5 space-y-3.5">
+    <section className="w-full bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3.5">
       {/* Compact Header */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E7E8EA]">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
         <div>
-          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#821A2C] uppercase tracking-wider">
-            <Target className="w-3.5 h-3.5 text-[#821A2C]" />
+          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
+            <Target className="w-3.5 h-3.5 text-[#2563EB]" />
             Chẩn Đoán Lỗ Hổng
           </div>
-          <h2 className="text-base font-bold text-[#1A1315] tracking-tight">
+          <h2 className="text-base font-bold text-[#0F172A] tracking-tight">
             Điểm Nghẽn &amp; Sổ Lỗi Sai
           </h2>
         </div>
 
         <Link
           href="/mistakes"
-          className="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[#FFF0F2] hover:bg-[#FFDEE0] text-[#821A2C] border border-[#FFDEE0] text-xs font-bold transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1D4ED8] border border-blue-200 text-xs font-bold transition-colors cursor-pointer shrink-0"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#821A2C]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
           <span>Sổ Lỗi Sai ({unmasteredMistakes.length})</span>
         </Link>
       </div>
 
       {/* Block 1: Weakest Section Diagnosis */}
-      <div className="p-4 rounded-2xl bg-[#FFF7F5] border border-[#FFDEE0] space-y-2">
+      <div className="p-4 rounded-2xl bg-red-50/60 border border-red-200 space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#821A2C] flex items-center gap-1.5">
-            <AlertTriangle className="w-3.5 h-3.5 text-[#821A2C]" />
+          <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626] flex items-center gap-1.5">
+            <AlertTriangle className="w-3.5 h-3.5 text-[#DC2626]" />
             Phần Thi Tỷ Lệ Đúng Thấp Nhất
           </span>
           {weaknessDiagnosis && weaknessDiagnosis.acc !== null && (
-            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-[#821A2C] text-white">
+            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-[#DC2626] text-white">
               {weaknessDiagnosis.acc}% đúng
             </span>
           )}
@@ -250,32 +250,32 @@ export function RealWeaknessPanel({
         {weaknessDiagnosis ? (
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-baseline justify-between gap-1">
-              <h3 className="text-sm font-bold text-[#1A1315]">
+              <h3 className="text-sm font-bold text-[#0F172A]">
                 {weaknessDiagnosis.title}
               </h3>
-              <span className="text-xs font-mono font-bold text-[#821A2C]">
+              <span className="text-xs font-mono font-bold text-[#DC2626]">
                 Sai {weaknessDiagnosis.incorrect}/{weaknessDiagnosis.total} câu
               </span>
             </div>
-            <p className="text-xs text-[#6B5A5E] leading-relaxed">
+            <p className="text-xs text-slate-700 leading-relaxed">
               {weaknessDiagnosis.guidance}
             </p>
           </div>
         ) : (
-          <p className="text-xs text-[#6B5A5E]">
+          <p className="text-xs text-slate-600">
             Chưa có dữ liệu điểm thành phần để bóc tách phần yếu nhất.
           </p>
         )}
       </div>
 
       {/* Block 2: Mistake Notebook & Recommended Practice */}
-      <div className="p-4 rounded-2xl bg-[#FAF7F5] border border-[#E7E8EA] space-y-2.5">
+      <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1A1315] flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-[#821A2C]" />
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0F172A] flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5 text-[#2563EB]" />
             Đề Bồi Đắp &amp; Ôn Lỗi Sai
           </span>
-          <span className="font-mono text-xs font-bold text-[#821A2C]">
+          <span className="font-mono text-xs font-bold text-[#2563EB]">
             {unmasteredMistakes.length} câu chờ ôn
           </span>
         </div>
@@ -285,10 +285,10 @@ export function RealWeaknessPanel({
             {mistakesBySubject.map(({ subject, count }) => (
               <span
                 key={subject}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-white border border-[#E7E8EA] text-xs font-bold text-[#1A1315]"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#0F172A]"
               >
                 <span>{subject}</span>
-                <span className="px-1.5 rounded bg-[#FFF0F2] text-[#821A2C] text-xs font-mono">
+                <span className="px-1.5 rounded bg-blue-50 text-[#1D4ED8] text-xs font-mono">
                   {count}
                 </span>
               </span>
@@ -302,15 +302,15 @@ export function RealWeaknessPanel({
               <Link
                 key={exam.id}
                 href={`/exam/${exam.id}`}
-                className="p-2.5 rounded-xl bg-white hover:bg-[#FFF0F2] border border-[#E7E8EA] hover:border-[#FFDEE0] transition-all flex items-center justify-between gap-2 text-xs group cursor-pointer"
+                className="p-2.5 rounded-xl bg-white hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition-colors flex items-center justify-between gap-2 text-xs group cursor-pointer"
               >
                 <div className="min-w-0 flex items-center gap-2">
-                  <FileText className="w-3.5 h-3.5 text-[#821A2C] shrink-0" />
-                  <span className="font-bold text-[#1A1315] truncate group-hover:text-[#821A2C]">
+                  <FileText className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+                  <span className="font-bold text-[#0F172A] truncate group-hover:text-[#1D4ED8]">
                     {exam.title}
                   </span>
                 </div>
-                <span className="shrink-0 text-[#821A2C] font-bold text-xs flex items-center gap-0.5">
+                <span className="shrink-0 text-[#2563EB] font-bold text-xs flex items-center gap-0.5">
                   Làm đề <ArrowRight className="w-3 h-3" />
                 </span>
               </Link>

@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { toPng } from "html-to-image";
 import { Camera, Check, Loader2, Printer, Share2, Zap } from "lucide-react";
+import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
 
 export interface ScoreReportData {
   candidateName: string;
@@ -134,7 +134,7 @@ export function ScoreReportCertificate({
   isModal = false,
 }: ScoreReportCertificateProps) {
   const [isCopied, setIsCopied] = useState(false);
-  const [editableName, setEditableName] = useState(data.candidateName || "HỌC VIÊN HSAROOM");
+  const [editableName, setEditableName] = useState(data.candidateName || "Thí sinh Tự do");
   const [isEditingName, setIsEditingName] = useState(false);
 
   // Live date & time
@@ -178,9 +178,9 @@ export function ScoreReportCertificate({
   const [pngSuccess, setPngSuccess] = useState(false);
 
   const birthYear = useMemo(() => {
-    if (!data.candidateDob) return "2008";
+    if (!data.candidateDob) return "—";
     const parts = data.candidateDob.split("-");
-    return parts[parts.length - 1] || "2008";
+    return parts[parts.length - 1] || "—";
   }, [data.candidateDob]);
 
   const handlePrint = () => {
@@ -195,12 +195,31 @@ export function ScoreReportCertificate({
     }
   };
 
-  // Section scores
-  const sec1 = data.sectionScores[0] || { score: 0, maxScore: 50 };
-  const sec2 = data.sectionScores[1] || { score: 0, maxScore: 50 };
-  const sec3 = data.sectionScores[2] || { score: 0, maxScore: 50 };
+  const sectionsToRender = useMemo(() => {
+    if (data.sectionScores && data.sectionScores.length > 0) {
+      return data.sectionScores;
+    }
+    return [
+      {
+        sectionId: "sec-1",
+        sectionTitle: data.examTitle || "Bài thi tổng hợp",
+        score: data.totalScore,
+        maxScore: 150,
+      },
+    ];
+  }, [data.sectionScores, data.examTitle, data.totalScore]);
 
-  const sbd = data.candidateNumber || "HSA-48921";
+  const maxTotal = useMemo(() => {
+    const sum = sectionsToRender.reduce((acc, s) => acc + (s.maxScore || 50), 0);
+    return sum > 0 ? sum : 150;
+  }, [sectionsToRender]);
+
+  const totalSectionScored = useMemo(
+    () => sectionsToRender.reduce((acc, s) => acc + s.score, 0),
+    [sectionsToRender]
+  );
+
+  const sbd = data.candidateNumber || "HSA-GUEST";
 
   // Deterministic checksum for telemetry & digital record
   const checksum = useMemo(() => {
@@ -214,27 +233,26 @@ export function ScoreReportCertificate({
 
   // Exam performance telemetry
   const telemetry = useMemo(() => {
-    const s1 = sec1.score;
-    const s2 = sec2.score;
-    const s3 = sec3.score;
-    let peakName = "Tư duy định lượng";
-    let peakPct = Math.round((s1 / 50) * 100);
-    if (s2 / 50 > s1 / 50 && s2 / 50 >= s3 / 50) {
-      peakName = "Tư duy định tính";
-      peakPct = Math.round((s2 / 50) * 100);
-    } else if (s3 / 50 > s1 / 50 && s3 / 50 > s2 / 50) {
-      peakName = "Khoa học / Ngoại ngữ";
-      peakPct = Math.round((s3 / 50) * 100);
-    }
-    const totalCorrect = s1 + s2 + s3;
-    const accuracy = ((totalCorrect / 150) * 100).toFixed(1);
+    let peakSection = sectionsToRender[0];
+    let peakPct = peakSection && peakSection.maxScore > 0 ? Math.round((peakSection.score / peakSection.maxScore) * 100) : 0;
+
+    sectionsToRender.forEach((sec) => {
+      const pct = sec.maxScore > 0 ? Math.round((sec.score / sec.maxScore) * 100) : 0;
+      if (pct > peakPct) {
+        peakPct = pct;
+        peakSection = sec;
+      }
+    });
+
+    const accuracy = ((totalSectionScored / maxTotal) * 100).toFixed(1);
     return {
-      peakName,
+      peakName: peakSection?.sectionTitle || "Phần thi chính",
       peakPct,
-      totalCorrect,
+      totalCorrect: totalSectionScored,
+      maxTotal,
       accuracy,
     };
-  }, [sec1.score, sec2.score, sec3.score]);
+  }, [sectionsToRender, totalSectionScored, maxTotal]);
 
   // PNG Screenshot download handler
   const handleDownloadPng = async () => {
@@ -313,52 +331,52 @@ export function ScoreReportCertificate({
           {/* Left: Practice Platform Info */}
           <div className="col-span-12 sm:col-span-7 text-center sm:text-left space-y-1">
             <div className="flex items-center justify-center sm:justify-start gap-2">
-              <span className="w-6 h-6 rounded-md bg-[#0B3B24] text-white flex items-center justify-center font-black text-xs">
+              <span className="w-6 h-6 rounded-md bg-[#2563EB] text-white flex items-center justify-center font-black text-xs">
                 H
               </span>
               <p className="text-xs font-black uppercase tracking-wide text-slate-900">
-                {nfc("HỆ THỐNG KHẢO THÍ TRỰC TUYẾN HSAROOM")}
+                {nfc("HỆ THỐNG KHẢO THÍ TRỰC TUYẾN HSA MASTER")}
               </p>
             </div>
             <p className="text-[11px] font-semibold text-slate-600">
               {nfc("Nền tảng thi thử & rèn luyện phương pháp chuẩn ĐGNL")}
             </p>
-            <p className="text-[10.5px] font-mono text-slate-500">
+            <p className="text-[10.5px] font-mono text-slate-600">
               {nfc("Mã bài làm:")} <span className="font-bold text-slate-800">{sbd}</span> • {nfc("Khóa thi:")} {liveDateTime.year}
             </p>
           </div>
 
           {/* Right: Timestamp & Status */}
           <div className="col-span-12 sm:col-span-5 text-center sm:text-right space-y-1">
-            <span className="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-blue-50 text-[#2563EB] border border-blue-200">
               {nfc("BẢN GHI THI THỬ TRỰC TUYẾN")}
             </span>
             <p className="text-xs font-semibold text-slate-700">
               {nfc(`Thời gian: ${liveDateTime.timeStr} • Ngày ${liveDateTime.dateStr}`)}
             </p>
-            <p className="text-[10px] text-slate-400 italic">
+            <p className="text-[10px] text-slate-600 italic">
               {nfc("Hệ thống tự động ghi nhận")}
             </p>
           </div>
         </header>
 
-        {/* LEGAL DISCLAIMER BANNER (Khuyến cáo minh bạch) */}
+        {/* LEGAL DISCLAIMER BANNER */}
         <div className="my-4 p-3 bg-amber-50/70 border border-amber-200/80 rounded-xs text-[11px] text-amber-900 leading-relaxed">
           <p>
-            <strong>{nfc("Khuyến cáo:")}</strong> {nfc("Phiếu báo điểm này ghi nhận kết quả bài thi thử trên nền tảng luyện thi trực tuyến HSARoom nhằm mục đích tự học, định hướng phương pháp và đánh giá năng lực cá nhân. Nền tảng hoạt động độc lập, không đại diện và không có quan hệ pháp lý với bất kỳ trường đại học hay hội đồng khảo thí nhà nước nào. Kết quả thi thử này không có giá trị thay thế cho Giấy chứng nhận kết quả thi chính thức.")}
+            <strong>{nfc("Khuyến cáo:")}</strong> {nfc("Phiếu báo điểm này ghi nhận kết quả bài thi thử trên nền tảng luyện thi trực tuyến HSA Master nhằm mục đích tự học, định hướng phương pháp và đánh giá năng lực cá nhân. Nền tảng hoạt động độc lập, không đại diện và không có quan hệ pháp lý với bất kỳ trường đại học hay hội đồng khảo thí nhà nước nào. Kết quả thi thử này không có giá trị thay thế cho Giấy chứng nhận kết quả thi chính thức.")}
           </p>
         </div>
 
         {/* 2. DOCUMENT TITLE */}
         <section className="text-center my-6 space-y-1" aria-labelledby="certificate-heading">
-          <h1 id="certificate-heading" className="text-xl sm:text-2xl font-black text-[#0B3B24] tracking-tight uppercase leading-snug">
+          <h1 id="certificate-heading" className="text-xl sm:text-2xl font-black text-[#2563EB] tracking-tight uppercase leading-snug">
             {nfc("PHIẾU BÁO ĐIỂM BÀI THI ĐÁNH GIÁ NĂNG LỰC")}
           </h1>
           <p className="text-xs font-bold uppercase tracking-wide text-slate-700">
-            {nfc("BÀI KHẢO THÍ CHUẨN HÓA THEO CẤU TRÚC HSA (150 CÂU • 195 PHÚT)")}
+            {nfc(`BÀI KHẢO THÍ CHUẨN HÓA (${sectionsToRender.length} PHẦN THI • THANG ${maxTotal} CÂU)`)}
           </p>
-          <p className="text-[11px] italic text-slate-500">
-            {nfc("(Ghi nhận kết quả làm bài trực tuyến trên nền tảng HSARoom)")}
+          <p className="text-[11px] italic text-slate-600">
+            {nfc("(Ghi nhận kết quả làm bài trực tuyến trên nền tảng HSA Master)")}
           </p>
         </section>
 
@@ -380,19 +398,23 @@ export function ScoreReportCertificate({
                     value={editableName}
                     onChange={(e) => setEditableName(e.target.value)}
                     onBlur={() => setIsEditingName(false)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") setIsEditingName(false);
+                    }}
                     autoFocus
-                    className="border-b border-[#0B3B24] font-bold uppercase px-1 py-0.5 outline-none bg-emerald-50/50 w-full"
+                    className="border-b border-[#2563EB] font-bold uppercase px-1 py-0.5 outline-none bg-blue-50/50 w-full"
                     aria-label="Chỉnh sửa họ và tên thí sinh"
                   />
                 ) : (
-                  <span 
+                  <button
+                    type="button"
                     onClick={() => setIsEditingName(true)}
-                    className="hover:underline cursor-pointer group flex items-center gap-1.5"
+                    className="hover:underline cursor-pointer group flex items-center gap-1.5 text-left"
                     title="Bấm để chỉnh sửa tên hiển thị trên phiếu"
                   >
                     <span>{nfc(editableName)}</span>
-                    <span className="no-print opacity-0 group-hover:opacity-100 text-[10px] text-emerald-800 lowercase font-normal">(sửa)</span>
-                  </span>
+                    <span className="no-print text-[10px] text-[#2563EB] lowercase font-normal">(sửa)</span>
+                  </button>
                 )}
               </div>
             </div>
@@ -473,71 +495,46 @@ export function ScoreReportCertificate({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                {/* Row 1: Section 1 */}
-                <tr className="hover:bg-slate-50/50">
-                  <td className="py-3 px-3 border-r border-slate-200 text-center font-medium text-slate-600">1</td>
-                  <td className="py-3 px-4 border-r border-slate-200">
-                    <p className="font-bold text-slate-900">{nfc("Phần 1: Toán học và Xử lí số liệu")}</p>
-                    <p className="text-[11px] text-slate-500 italic">{nfc("Tư duy định lượng • Bắt buộc (75 phút)")}</p>
-                  </td>
-                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-semibold text-slate-800">
-                    {sec1.score} / 50
-                  </td>
-                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono text-slate-600">50.0</td>
-                  <td className="py-3 px-4 text-center font-mono font-bold text-base text-[#0B3B24]">
-                    {sec1.score.toFixed(1)}
-                  </td>
-                </tr>
-
-                {/* Row 2: Section 2 */}
-                <tr className="hover:bg-slate-50/50">
-                  <td className="py-3 px-3 border-r border-slate-200 text-center font-medium text-slate-600">2</td>
-                  <td className="py-3 px-4 border-r border-slate-200">
-                    <p className="font-bold text-slate-900">{nfc("Phần 2: Ngôn ngữ - Văn học")}</p>
-                    <p className="text-[11px] text-slate-500 italic">{nfc("Tư duy định tính • Bắt buộc (60 phút)")}</p>
-                  </td>
-                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-semibold text-slate-800">
-                    {sec2.score} / 50
-                  </td>
-                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono text-slate-600">50.0</td>
-                  <td className="py-3 px-4 text-center font-mono font-bold text-base text-[#0B3B24]">
-                    {sec2.score.toFixed(1)}
-                  </td>
-                </tr>
-
-                {/* Row 3: Section 3 */}
-                <tr className="hover:bg-slate-50/50">
-                  <td className="py-3 px-3 border-r border-slate-200 text-center font-medium text-slate-600">3</td>
-                  <td className="py-3 px-4 border-r border-slate-200">
-                    <p className="font-bold text-slate-900">{nfc(sec3.sectionTitle || "Phần 3: Khoa học hoặc Tiếng Anh")}</p>
-                    <p className="text-[11px] text-slate-500 italic">{nfc("Phần Tự chọn • (60 phút)")}</p>
-                  </td>
-                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-semibold text-slate-800">
-                    {sec3.score} / 50
-                  </td>
-                  <td className="py-3 px-3 border-r border-slate-200 text-center font-mono text-slate-600">50.0</td>
-                  <td className="py-3 px-4 text-center font-mono font-bold text-base text-[#0B3B24]">
-                    {sec3.score.toFixed(1)}
-                  </td>
-                </tr>
+                {sectionsToRender.map((sec, idx) => (
+                  <tr key={sec.sectionId || idx} className="hover:bg-slate-50/50">
+                    <td className="py-3 px-3 border-r border-slate-200 text-center font-medium text-slate-600">
+                      {idx + 1}
+                    </td>
+                    <td className="py-3 px-4 border-r border-slate-200">
+                      <p className="font-bold text-slate-900">{nfc(sec.sectionTitle || `Phần ${idx + 1}`)}</p>
+                      <p className="text-[11px] text-slate-600 italic">
+                        {nfc(sec.compulsory ? "Phần thi bắt buộc" : "Phần thi tự chọn / chuyên đề")}
+                      </p>
+                    </td>
+                    <td className="py-3 px-3 border-r border-slate-200 text-center font-mono font-semibold text-slate-800">
+                      {sec.score} / {sec.maxScore}
+                    </td>
+                    <td className="py-3 px-3 border-r border-slate-200 text-center font-mono text-slate-600">
+                      {sec.maxScore.toFixed(1)}
+                    </td>
+                    <td className="py-3 px-4 text-center font-mono font-bold text-base text-[#2563EB]">
+                      {sec.score.toFixed(1)}
+                    </td>
+                  </tr>
+                ))}
 
                 {/* Total Row */}
-                <tr className="bg-emerald-50/70 font-bold border-t-2 border-[#0B3B24]">
+                <tr className="bg-blue-50/70 font-bold border-t-2 border-[#2563EB]">
                   <td colSpan={2} className="py-3.5 px-4 border-r border-slate-300 text-left">
-                    <p className="text-sm font-black uppercase text-[#0B3B24] tracking-wide">
+                    <p className="text-sm font-black uppercase text-[#2563EB] tracking-wide">
                       {nfc("TỔNG ĐIỂM CHUNG (QUY ĐỔI THANG ĐIỂM 150):")}
                     </p>
                     <p className="text-[11px] font-normal text-slate-600 italic">
-                      {nfc("Tổng thời gian làm bài: 195 phút • 150 câu hỏi")}
+                      {nfc(`Tổng hợp ${sectionsToRender.length} phần thi • ${maxTotal} câu hỏi`)}
                     </p>
                   </td>
                   <td className="py-3.5 px-3 border-r border-slate-300 text-center font-mono text-sm text-slate-900">
-                    {sec1.score + sec2.score + sec3.score} / 150
+                    {totalSectionScored} / {maxTotal}
                   </td>
                   <td className="py-3.5 px-3 border-r border-slate-300 text-center font-mono text-sm text-slate-700">
-                    150.0
+                    {maxTotal.toFixed(1)}
                   </td>
-                  <td className="py-3.5 px-4 text-center font-mono text-xl font-black text-[#0B3B24]">
+                  <td className="py-3.5 px-4 text-center font-mono text-xl font-black text-[#2563EB]">
                     {data.totalScore.toFixed(1)} <span className="text-xs font-semibold text-slate-600">/ 150</span>
                   </td>
                 </tr>
@@ -546,15 +543,15 @@ export function ScoreReportCertificate({
           </div>
         </section>
 
-        {/* 5. STATISTICAL BENCHMARK & PERCENTILE EVALUATION (Dựa trên số liệu phổ điểm chính thức) */}
+        {/* 5. STATISTICAL BENCHMARK & PERCENTILE EVALUATION */}
         <section className="mb-8 bg-slate-50 border border-slate-200 rounded-xs p-4 sm:p-5" aria-label="Phân tích phổ điểm tham chiếu">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200 mb-3">
             <div>
               <h3 className="text-xs font-black uppercase tracking-wide text-slate-900 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0B3B24]" />
+                <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
                 {nfc("PHÂN TÍCH VỊ TRÍ NĂNG LỰC THEO PHỔ ĐIỂM THAM CHIẾU")}
               </h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-slate-600 mt-0.5">
                 {nfc("Dựa trên số liệu phổ điểm ĐGNL chuẩn (116.839 lượt thi: Điểm trung bình 79.39, Trung vị 79.0, Độ lệch chuẩn 15.0)")}
               </p>
             </div>
@@ -565,13 +562,13 @@ export function ScoreReportCertificate({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-3">
             <div className="bg-white p-3 rounded-xs border border-slate-200">
-              <span className="text-slate-500 block text-[11px] font-medium">{nfc("Thứ hạng bách phân vị:")}</span>
-              <p className="font-mono text-lg font-black text-[#0B3B24] mt-0.5">{benchmarkStats.topRank}</p>
+              <span className="text-slate-600 block text-[11px] font-medium">{nfc("Thứ hạng bách phân vị:")}</span>
+              <p className="font-mono text-lg font-black text-[#2563EB] mt-0.5">{benchmarkStats.topRank}</p>
               <p className="text-[10.5px] text-slate-600 mt-0.5 leading-tight">{nfc(benchmarkStats.comparisonText)}</p>
             </div>
 
             <div className="bg-white p-3 rounded-xs border border-slate-200">
-              <span className="text-slate-500 block text-[11px] font-medium">{nfc("So với điểm trung bình (79.39):")}</span>
+              <span className="text-slate-600 block text-[11px] font-medium">{nfc("So với điểm trung bình (79.39):")}</span>
               <p className="font-mono text-lg font-black text-slate-900 mt-0.5">{benchmarkStats.diffFromMean} {nfc("điểm")}</p>
               <p className="text-[10.5px] text-slate-600 mt-0.5 leading-tight">
                 {Number(benchmarkStats.diffFromMean) >= 0 ? nfc("Nằm phía trên nửa phân bố phổ điểm") : nfc("Nằm phía dưới điểm trung bình toàn kỳ")}
@@ -579,7 +576,7 @@ export function ScoreReportCertificate({
             </div>
 
             <div className="bg-white p-3 rounded-xs border border-slate-200">
-              <span className="text-slate-500 block text-[11px] font-medium">{nfc("Định hướng tuyển sinh tham khảo:")}</span>
+              <span className="text-slate-600 block text-[11px] font-medium">{nfc("Định hướng tuyển sinh tham khảo:")}</span>
               <p className="text-[11px] font-semibold text-slate-800 mt-1 leading-snug">
                 {nfc(benchmarkStats.admissionContext)}
               </p>
@@ -594,19 +591,19 @@ export function ScoreReportCertificate({
             </div>
             <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden" role="progressbar" aria-valuenow={benchmarkStats.percentile} aria-valuemin={0} aria-valuemax={100}>
               <div 
-                className="bg-[#0B3B24] h-full rounded-full transition-all duration-500" 
-                style={{ width: `${Math.min(100, Math.max(0, benchmarkStats.percentile))}%` }}
+                className="bg-[#2563EB] w-full h-full rounded-full origin-left transition-transform duration-500" 
+                style={{ transform: `scaleX(${Math.min(100, Math.max(0, benchmarkStats.percentile)) / 100})` }}
               />
             </div>
           </div>
         </section>
 
-        {/* 6. VERIFICATION FOOTER & PLATFORM STAMP (Tượng trưng cho việc học sinh đã thi ở web HSARoom) */}
+        {/* 6. VERIFICATION FOOTER & PLATFORM STAMP */}
         <footer className="pt-6 border-t border-slate-200 grid grid-cols-12 gap-6 items-end">
-          {/* Left: Exam Performance Telemetry & Digital Watermark (Thay thế QR tra cứu bằng thông số chiến thuật và mã vạch số hóa) */}
+          {/* Left: Exam Performance Telemetry & Digital Watermark */}
           <div className="col-span-12 sm:col-span-6 space-y-2.5 text-left">
             <div className="flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-md bg-emerald-100 flex items-center justify-center text-[#0B3B24]">
+              <span className="w-5 h-5 rounded-md bg-blue-100 flex items-center justify-center text-[#2563EB]">
                 <Zap className="w-3 h-3" />
               </span>
               <p className="text-xs font-black uppercase tracking-wider text-slate-800">
@@ -617,23 +614,23 @@ export function ScoreReportCertificate({
             {/* 3 Metric Mini Cards */}
             <div className="grid grid-cols-3 gap-2">
               <div className="bg-slate-50 border border-slate-200 rounded-xs p-2">
-                <span className="text-[10px] text-slate-500 block leading-tight">{nfc("Tốc độ TB:")}</span>
+                <span className="text-[10px] text-slate-600 block leading-tight">{nfc("Tốc độ TB:")}</span>
                 <p className="font-mono text-xs font-bold text-slate-900 mt-0.5">~1.3 {nfc("phút/câu")}</p>
-                <p className="text-[9px] text-slate-400 mt-0.5">{nfc("Nhịp độ tối ưu")}</p>
+                <p className="text-[9px] text-slate-600 mt-0.5">{nfc("Nhịp độ tối ưu")}</p>
               </div>
 
               <div className="bg-slate-50 border border-slate-200 rounded-xs p-2">
-                <span className="text-[10px] text-slate-500 block leading-tight">{nfc("Độ chính xác:")}</span>
-                <p className="font-mono text-xs font-bold text-emerald-800 mt-0.5">{telemetry.accuracy}%</p>
-                <p className="text-[9px] text-slate-400 mt-0.5">{telemetry.totalCorrect}/150 {nfc("câu")}</p>
+                <span className="text-[10px] text-slate-600 block leading-tight">{nfc("Độ chính xác:")}</span>
+                <p className="font-mono text-xs font-bold text-[#059669] mt-0.5">{telemetry.accuracy}%</p>
+                <p className="text-[9px] text-slate-600 mt-0.5">{telemetry.totalCorrect}/{telemetry.maxTotal} {nfc("câu")}</p>
               </div>
 
               <div className="bg-slate-50 border border-slate-200 rounded-xs p-2">
-                <span className="text-[10px] text-slate-500 block leading-tight">{nfc("Thế mạnh:")}</span>
-                <p className="font-mono text-xs font-bold text-[#0B3B24] mt-0.5 truncate" title={telemetry.peakName}>
+                <span className="text-[10px] text-slate-600 block leading-tight">{nfc("Thế mạnh:")}</span>
+                <p className="font-mono text-xs font-bold text-[#2563EB] mt-0.5 truncate" title={telemetry.peakName}>
                   {telemetry.peakPct}%
                 </p>
-                <p className="text-[9px] text-slate-500 mt-0.5 truncate">{nfc(telemetry.peakName)}</p>
+                <p className="text-[9px] text-slate-600 mt-0.5 truncate">{nfc(telemetry.peakName)}</p>
               </div>
             </div>
 
@@ -703,25 +700,25 @@ export function ScoreReportCertificate({
             {/* Signature & Web Assessment Verification Stamp */}
             <div className="min-h-[105px] relative flex items-center justify-center sm:justify-end my-1">
               {/* Dignified Digital Signature */}
-              <div className="absolute right-12 sm:right-24 top-2 text-[#0f3b24] pointer-events-none select-none">
+              <div className="absolute right-12 sm:right-24 top-2 text-[#1D4ED8] pointer-events-none select-none">
                 <svg width="140" height="50" viewBox="0 0 150 55" fill="none" aria-hidden="true">
-                  <path d="M10 38 C 25 15, 35 10, 48 30 C 58 45, 62 25, 75 18 C 90 10, 95 35, 110 22 C 122 12, 130 28, 142 20" stroke="#0f3b24" strokeWidth="2" strokeLinecap="round"/>
-                  <path d="M30 46 C 45 42, 85 40, 135 36" stroke="#0f3b24" strokeWidth="1.4" strokeLinecap="round"/>
+                  <path d="M10 38 C 25 15, 35 10, 48 30 C 58 45, 62 25, 75 18 C 90 10, 95 35, 110 22 C 122 12, 130 28, 142 20" stroke="#1D4ED8" strokeWidth="2" strokeLinecap="round"/>
+                  <path d="M30 46 C 45 42, 85 40, 135 36" stroke="#1D4ED8" strokeWidth="1.4" strokeLinecap="round"/>
                 </svg>
               </div>
 
-              {/* Web Assessment Verification Stamp (Con dấu xác nhận thi ở web HSARoom) */}
-              <div className="relative z-10 w-28 h-28 rounded-full border-2 border-emerald-700/90 p-1 flex items-center justify-center select-none rotate-[-6deg] shadow-2xs bg-emerald-500/5">
-                <div className="w-full h-full rounded-full border border-dashed border-emerald-700 flex flex-col items-center justify-between p-1.5 text-center text-emerald-800">
+              {/* Web Assessment Verification Stamp */}
+              <div className="relative z-10 w-28 h-28 rounded-full border-2 border-[#2563EB]/90 p-1 flex items-center justify-center select-none rotate-[-6deg] shadow-2xs bg-blue-500/5">
+                <div className="w-full h-full rounded-full border border-dashed border-[#2563EB] flex flex-col items-center justify-between p-1.5 text-center text-[#1D4ED8]">
                   <span className="text-[6.5px] font-black uppercase tracking-tight leading-none mt-0.5">
-                    {nfc("NỀN TẢNG LUYỆN THI HSAROOM")}
+                    {nfc("NỀN TẢNG LUYỆN THI HSA MASTER")}
                   </span>
                   <div className="my-auto flex flex-col items-center">
-                    <span className="text-[10px] font-black tracking-widest leading-none text-emerald-700">★ ★ ★</span>
+                    <span className="text-[10px] font-black tracking-widest leading-none text-[#2563EB]">★ ★ ★</span>
                     <span className="text-[8.5px] font-black uppercase leading-tight tracking-wider mt-0.5">
                       {nfc("ĐÃ HOÀN THÀNH")}
                     </span>
-                    <span className="text-[7.5px] font-bold uppercase leading-none text-emerald-700">
+                    <span className="text-[7.5px] font-bold uppercase leading-none text-[#2563EB]">
                       {nfc("BÀI THI THỬ")}
                     </span>
                   </div>
@@ -733,9 +730,9 @@ export function ScoreReportCertificate({
             </div>
 
             <p className="text-xs font-bold text-slate-800">
-              {nfc("BAN QUẢN TRỊ HSAROOM")}
+              {nfc("BAN QUẢN TRỊ HSA MASTER")}
             </p>
-            <p className="text-[10px] text-slate-500 italic">
+            <p className="text-[10px] text-slate-600 italic">
               {nfc("(Xác nhận hoàn thành bài làm trên hệ thống)")}
             </p>
           </div>
@@ -751,14 +748,14 @@ export function ScoreReportCertificate({
         {/* Floating Action Bar */}
         <div className="no-print bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 max-w-[880px] mx-auto">
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-lg bg-[#0B3B24] text-white flex items-center justify-center font-bold text-xs tracking-wider">
+            <span className="w-9 h-9 rounded-lg bg-[#2563EB] text-white flex items-center justify-center font-bold text-xs tracking-wider">
               HSA
             </span>
             <div>
               <h4 className="text-sm font-bold text-slate-900 leading-tight">
                 {nfc("Phiếu Báo Điểm Thi Thử HSA")}
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 {nfc("Ghi nhận kết quả làm bài • Tham chiếu phổ điểm thực tế 116.839 lượt thi")}
               </p>
             </div>
@@ -769,7 +766,7 @@ export function ScoreReportCertificate({
               type="button"
               onClick={handleDownloadPng}
               disabled={isExportingPng}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-[#0B3B24] text-white hover:bg-[#072617] shadow-xs transition-all cursor-pointer disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3B24] focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-xs transition-colors cursor-pointer disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
               aria-label="Chụp màn hình và tải phiếu điểm định dạng PNG"
             >
               {isExportingPng ? (
@@ -779,12 +776,12 @@ export function ScoreReportCertificate({
                 </>
               ) : pngSuccess ? (
                 <>
-                  <Check className="w-4 h-4 mr-2 text-emerald-300" />
+                  <Check className="w-4 h-4 mr-2 text-emerald-200" />
                   <span>{nfc("Đã lưu ảnh PNG!")}</span>
                 </>
               ) : (
                 <>
-                  <Camera className="w-4 h-4 mr-2 text-emerald-300" />
+                  <Camera className="w-4 h-4 mr-2 text-blue-100" />
                   <span>{nfc("Chụp & Tải Ảnh PNG")}</span>
                 </>
               )}
@@ -809,78 +806,73 @@ export function ScoreReportCertificate({
 
   // Modal View
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 16 }}
-            transition={{ duration: 0.2 }}
-            className="relative w-full max-w-[920px] my-auto bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"
-          >
-            {/* Modal Header Bar */}
-            <div className="no-print bg-[#0B3B24] text-white px-6 py-3.5 flex items-center justify-between border-b border-emerald-900">
-              <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white font-bold text-xs tracking-wider">
-                  HSA
-                </span>
-                <div>
-                  <h3 className="text-sm font-bold leading-tight">
-                    {nfc("Phiếu Báo Điểm Thi Thử HSA")}
-                  </h3>
-                  <p className="text-[11px] text-emerald-200">
-                    {nfc("Hệ thống Khảo thí Trực tuyến HSARoom")}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleDownloadPng}
-                  disabled={isExportingPng}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#0B3B24] hover:bg-emerald-50 shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
-                  aria-label="Tải ảnh PNG phiếu điểm"
-                >
-                  {isExportingPng ? (
-                    <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      <span>{nfc("Đang tạo...")}</span>
-                    </>
-                  ) : pngSuccess ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-700" />
-                      <span>{nfc("Đã lưu!")}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Camera className="w-3.5 h-3.5" />
-                      <span>{nfc("Tải PNG")}</span>
-                    </>
-                  )}
-                </button>
-
-                {onClose && (
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-emerald-200 hover:text-white hover:bg-emerald-900 transition-colors ml-1 cursor-pointer font-bold text-lg leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    aria-label="Đóng cửa sổ phiếu điểm"
-                  >
-                    ×
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-4 sm:p-8 max-h-[85vh] overflow-y-auto bg-slate-100">
-              {certificateContent}
-            </div>
-          </motion.div>
+    <AccessibleDialog
+      open={Boolean(isOpen)}
+      onOpenChange={(open) => {
+        if (!open && onClose) onClose();
+      }}
+      maxWidthClassName="max-w-[920px]"
+      panelClassName="rounded-xl"
+    >
+      {/* Modal Header Bar */}
+      <div className="no-print bg-[#2563EB] text-white px-6 py-3.5 flex items-center justify-between border-b border-blue-700">
+        <div className="flex items-center gap-2.5">
+          <span className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center text-white font-bold text-xs tracking-wider">
+            HSA
+          </span>
+          <div>
+            <AccessibleDialogTitle className="text-sm font-bold leading-tight text-white">
+              {nfc("Phiếu Báo Điểm Thi Thử HSA")}
+            </AccessibleDialogTitle>
+            <p className="text-[11px] text-blue-100">
+              {nfc("Hệ thống Khảo thí Trực tuyến HSA Master")}
+            </p>
+          </div>
         </div>
-      )}
-    </AnimatePresence>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleDownloadPng}
+            disabled={isExportingPng}
+            className="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#2563EB] hover:bg-blue-50 shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
+            aria-label="Tải ảnh PNG phiếu điểm"
+          >
+            {isExportingPng ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>{nfc("Đang tạo...")}</span>
+              </>
+            ) : pngSuccess ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-700" />
+                <span>{nfc("Đã lưu!")}</span>
+              </>
+            ) : (
+              <>
+                <Camera className="w-3.5 h-3.5" />
+                <span>{nfc("Tải PNG")}</span>
+              </>
+            )}
+          </button>
+
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-blue-100 hover:text-white hover:bg-blue-700 transition-colors ml-1 cursor-pointer font-bold text-lg leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              aria-label="Đóng cửa sổ phiếu điểm"
+            >
+              ×
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Modal Body */}
+      <div className="p-4 sm:p-8 max-h-[85vh] overflow-y-auto bg-slate-100">
+        {certificateContent}
+      </div>
+    </AccessibleDialog>
   );
 }

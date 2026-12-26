@@ -33,7 +33,8 @@ import {
   ChevronsUpDown,
   FolderArchive,
   AlertTriangle,
-  Sparkles
+  Sparkles,
+  Bell
 } from "lucide-react";
 import { ViewAsStudentModal } from "./ViewAsStudentModal";
 
@@ -183,7 +184,8 @@ export function AdminSidebar() {
       setFolders((prev) => ({ ...prev, students: true }));
     } else if (
       pathname.startsWith("/admin/regrading") ||
-      pathname.startsWith("/admin/audit")
+      pathname.startsWith("/admin/audit") ||
+      pathname.startsWith("/admin/notifications")
     ) {
       setFolders((prev) => ({ ...prev, operations: true }));
     } else if (
@@ -409,7 +411,7 @@ export function AdminSidebar() {
         <div className="space-y-0.5">
           <FolderHeader
             label="Vận Hành"
-            count={2}
+            count={3}
             isOpen={folders.operations}
             onToggle={() => toggleFolder("operations")}
             accentColor="text-emerald-600"
@@ -417,6 +419,13 @@ export function AdminSidebar() {
 
           {folders.operations && (
             <div className="space-y-0.5 pl-1.5 pt-0.5 border-l-2 border-slate-200/70 ml-2 animate-in fade-in duration-150">
+              <NavItem
+                href="/admin/notifications"
+                label="Thông Báo Hệ Thống"
+                icon={Bell}
+                isActive={isActive("/admin/notifications")}
+              />
+
               <NavItem
                 href="/admin/regrading"
                 label="Chấm Lại Điểm (Re-grade)"

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { X, Check, Camera, Upload, Sparkles } from "lucide-react";
 import { updateAvatarAction } from "@/actions/auth";
+import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
 
 export const DEFAULT_MALE_AVATARS = [
   {
@@ -48,25 +49,6 @@ export function AvatarSelectorModal({
       setSuccessMsg(null);
     }
   }, [isOpen, currentAvatarUrl]);
-
-  // Handle ESC key & Body scroll lock
-  useEffect(() => {
-    if (!isOpen) return;
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", handleKeyDown);
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = originalOverflow;
-    };
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -139,29 +121,31 @@ export function AvatarSelectorModal({
   const initialLetter = userFullName.charAt(0).toUpperCase() || "H";
 
   return (
-    <div 
-      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4 md:p-6 flex min-h-screen items-center justify-center animate-in fade-in duration-150"
-      onClick={onClose}
+    <AccessibleDialog
+      open={isOpen}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      maxWidthClassName="max-w-lg"
+      panelClassName="rounded-2xl sm:rounded-3xl"
     >
-      <div 
-        className="relative w-full max-w-lg bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col my-auto max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-3rem)] animate-in zoom-in-95 duration-150"
-        onClick={(e) => e.stopPropagation()}
-      >
         {/* Header - Fixed & Always Visible */}
-        <div className="shrink-0 px-5 py-4 sm:px-6 sm:py-4.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80 backdrop-blur-xs">
+        <div className="shrink-0 px-5 py-4 sm:px-6 sm:py-4.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#2563EB] flex items-center justify-center font-bold shrink-0">
               <Camera className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm sm:text-base font-black text-slate-900 leading-tight">Thay đổi Ảnh Đại Diện</h3>
-              <p className="text-[11px] sm:text-xs text-slate-500 font-medium">Chọn avatar mặc định hoặc tải ảnh từ thiết bị</p>
+              <AccessibleDialogTitle className="text-sm sm:text-base font-bold text-[#0F172A] leading-tight">
+                Thay đổi Ảnh Đại Diện
+              </AccessibleDialogTitle>
+              <p className="text-xs text-slate-600 font-medium">Chọn avatar mặc định hoặc tải ảnh từ thiết bị</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors cursor-pointer shrink-0"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60 rounded-xl transition-colors cursor-pointer shrink-0"
             aria-label="Đóng"
           >
             <X className="w-5 h-5" />
@@ -189,7 +173,7 @@ export function AvatarSelectorModal({
               </div>
             </div>
             <p className="text-xs font-extrabold text-slate-800 mt-2.5">{userFullName}</p>
-            <p className="text-[11px] text-slate-400">Xem trước hiển thị ở trang cá nhân & Header</p>
+            <p className="text-[11px] text-slate-600">Xem trước hiển thị ở trang cá nhân & Header</p>
           </div>
 
           {/* Feedback messages */}
@@ -227,7 +211,7 @@ export function AvatarSelectorModal({
                       <img
                         src={avatar.url}
                         alt={avatar.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        className="w-full h-full object-cover"
                       />
                       {isSelected && (
                         <div className="absolute inset-0 bg-blue-600/30 flex items-center justify-center">
@@ -320,23 +304,22 @@ export function AvatarSelectorModal({
           >
             Hủy bỏ
           </button>
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={isSubmitting}
-            className="px-5 py-2 rounded-xl text-xs font-black text-white bg-blue-600 hover:bg-blue-700 active:scale-95 transition-all shadow-md shadow-blue-500/20 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-          >
-            {isSubmitting ? (
-              <span>Đang lưu...</span>
-            ) : (
-              <>
-                <Check className="w-4 h-4" />
-                <span>Lưu Ảnh Đại Diện</span>
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-    </div>
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={isSubmitting}
+                className="min-h-[40px] px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] active:scale-[0.97] transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              >
+                {isSubmitting ? (
+                  <span>Đang lưu...</span>
+                ) : (
+                  <>
+                    <Check className="w-4 h-4" />
+                    <span>Lưu Ảnh Đại Diện</span>
+                  </>
+                )}
+              </button>
+            </div>
+    </AccessibleDialog>
   );
 }

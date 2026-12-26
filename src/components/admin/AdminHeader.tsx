@@ -28,6 +28,7 @@ import {
   ShieldAlert
 } from "lucide-react";
 import { ViewAsStudentModal } from "./ViewAsStudentModal";
+import { NotificationBell } from "@/components/layout/NotificationBell";
 import { isViewAsStudentActive, getViewAsStudentData } from "@/components/layout/ViewAsStudentBanner";
 
 interface AdminHeaderProps {
@@ -99,6 +100,7 @@ export function AdminHeader({
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5 sm:gap-3">
+          <NotificationBell />
           
           {/* Quick Search Shortcut */}
           <button

@@ -62,19 +62,18 @@ assert(examEngineSrc.includes('MobilePassageDrawer'), 'ExamEngine must mount Mob
 assert(examEngineSrc.includes('MobileQuestionGridSheet'), 'ExamEngine must mount MobileQuestionGridSheet');
 console.log(' ✓ 5.1 PASS: Cluster reading passage drawer cleanly integrated into both single-card and list modes.');
 
-// 6. Swipe Gestures & Keyboard Accessibility
-console.log('\n--- 6. Verifying Touch Gestures & Modal Accessibility ---');
+// 6. Swipe Gestures & Accessible Dialog Modal Architecture
+console.log('\n--- 6. Verifying Touch Gestures & Accessible Dialog Modal Architecture ---');
+const accessibleDialogSrc = readComponent('src/components/ui/AccessibleDialog.tsx');
 assert(singleQuestionViewSrc.includes('onTouchStart') && singleQuestionViewSrc.includes('onTouchEnd'),
   'MobileSingleQuestionView must support touch swipe gestures');
-assert(passageDrawerSrc.includes('handleKeyDown') && passageDrawerSrc.includes('"Escape"'),
-  'MobilePassageDrawer must support Escape key to dismiss');
-assert(questionGridSheetSrc.includes('handleKeyDown') && questionGridSheetSrc.includes('"Escape"'),
-  'MobileQuestionGridSheet must support Escape key to dismiss');
-assert(passageDrawerSrc.includes('document.body.style.overflow = "hidden"'),
-  'MobilePassageDrawer must lock body scroll when open');
-assert(questionGridSheetSrc.includes('document.body.style.overflow = "hidden"'),
-  'MobileQuestionGridSheet must lock body scroll when open');
-console.log(' ✓ 6.1 PASS: Touch swipes, keyboard dismissal, and body scroll lock verified.');
+assert(accessibleDialogSrc.includes('@base-ui/react/dialog'),
+  'AccessibleDialog must wrap @base-ui/react/dialog for focus trap, Escape dismissal, and scroll lock');
+assert(passageDrawerSrc.includes('<AccessibleDialog') && passageDrawerSrc.includes('AccessibleDialogTitle'),
+  'MobilePassageDrawer must render inside AccessibleDialog with AccessibleDialogTitle');
+assert(questionGridSheetSrc.includes('<AccessibleDialog') && questionGridSheetSrc.includes('AccessibleDialogTitle'),
+  'MobileQuestionGridSheet must render inside AccessibleDialog with AccessibleDialogTitle');
+console.log(' ✓ 6.1 PASS: Touch swipes and Base UI AccessibleDialog drawer/sheet integration verified.');
 
 console.log('\n=================================================================');
 console.log(' ALL MOBILE EXAM ROOM UX & DUAL-MODE TESTS PASSED (100%)');

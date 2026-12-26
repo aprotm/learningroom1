@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import { Question } from "@/types/exam";
 import { X, Check, Flag, LayoutGrid, CheckCircle2, XCircle } from "lucide-react";
+import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
 
 interface MobileQuestionGridSheetProps {
   isOpen: boolean;
@@ -27,29 +28,6 @@ export function MobileQuestionGridSheet({
   examState,
   sectionTitle,
 }: MobileQuestionGridSheetProps) {
-  // Lock body scroll when open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  // Handle escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
   // Stats calculation
   const stats = useMemo(() => {
     let answered = 0;
@@ -80,44 +58,31 @@ export function MobileQuestionGridSheet({
     };
   }, [questions, answers, flagged, examState]);
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end md:hidden">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Sliding Sheet */}
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="grid-sheet-title"
-        className="relative z-10 w-full max-h-[85vh] bg-white rounded-t-2xl shadow-2xl flex flex-col border-t border-slate-200 animate-in slide-in-from-bottom duration-300"
-      >
+    <AccessibleDialog
+      open={isOpen}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      variant="sheet"
+    >
         {/* Drag handle */}
-        <div className="pt-2.5 pb-1 flex justify-center cursor-grab active:cursor-grabbing">
+        <div className="pt-2.5 pb-1 flex justify-center">
           <div className="w-12 h-1.5 bg-slate-300 rounded-full" />
         </div>
 
         {/* Header Bar */}
         <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-teal-50 border border-teal-200 text-[#0F766E] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 text-[#2563EB] flex items-center justify-center shrink-0">
               <LayoutGrid className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h2
-                id="grid-sheet-title"
-                className="text-sm font-bold text-slate-900 truncate"
-              >
+              <AccessibleDialogTitle className="text-sm font-bold text-slate-900 truncate">
                 Bảng chuyển câu hỏi ({questions.length} câu)
-              </h2>
+              </AccessibleDialogTitle>
               {sectionTitle && (
-                <p className="text-[11px] text-slate-500 truncate">
+                <p className="text-xs text-slate-600 truncate">
                   {sectionTitle}
                 </p>
               )}
@@ -152,7 +117,7 @@ export function MobileQuestionGridSheet({
             </div>
           ) : (
             <div className="flex items-center gap-2 font-medium">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 font-semibold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold">
                 <Check className="w-3 h-3" />
                 Đã làm: {stats.answered}/{questions.length}
               </span>
@@ -190,7 +155,7 @@ export function MobileQuestionGridSheet({
                 if (isFlagged) {
                   btnStyle = "bg-amber-500 text-white border-amber-600 shadow-xs";
                 } else if (isAnswered) {
-                  btnStyle = "bg-[#0F766E] text-white border-[#0D625B] shadow-xs";
+                  btnStyle = "bg-[#2563EB] text-white border-[#1D4ED8] shadow-xs";
                 }
               }
 
@@ -224,12 +189,11 @@ export function MobileQuestionGridSheet({
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-white text-xs font-bold uppercase tracking-wider transition-colors"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
             Đóng bảng
           </button>
         </div>
-      </div>
-    </div>
+    </AccessibleDialog>
   );
 }

@@ -4,40 +4,40 @@ import fs from "node:fs";
 import path from "node:path";
 
 test("Daily Quiz, Auto Check-In & Mobile UX Suite", async (t) => {
-  const teaserPath = path.resolve(process.cwd(), "src/components/home/InteractiveHeroTeaser.tsx");
+  const homeQuizPath = path.resolve(process.cwd(), "src/components/home/CleanTechHomePage.tsx");
   const streakPath = path.resolve(process.cwd(), "src/components/home/StudentActivityStreakCard.tsx");
   const adminHeaderPath = path.resolve(process.cwd(), "src/components/admin/AdminHeader.tsx");
 
-  await t.test("1. InteractiveHeroTeaser uses standard subject names instead of Sơ đồ V / Tiệm cận", () => {
-    assert.ok(fs.existsSync(teaserPath), "InteractiveHeroTeaser.tsx must exist");
-    const content = fs.readFileSync(teaserPath, "utf-8");
+  await t.test("1. CleanTechHomePage daily quiz uses standard subject names instead of Sơ đồ V / Tiệm cận", () => {
+    assert.ok(fs.existsSync(homeQuizPath), "CleanTechHomePage.tsx must exist");
+    const content = fs.readFileSync(homeQuizPath, "utf-8");
 
     // Must NOT contain old hardcoded topic tabs
     assert.ok(!content.includes('"1. Sơ đồ V"'), "Must remove '1. Sơ đồ V' tab name");
     assert.ok(!content.includes('"2. Tiệm cận"'), "Must remove '2. Tiệm cận' tab name");
 
     // Must contain standard HSA subjects
-    assert.ok(content.includes("Toán học"), "Must support Toán học subject");
+    assert.ok(content.includes('"Toán"') || content.includes("Toán học"), "Must support Toán subject tab");
     assert.ok(content.includes("Ngữ văn"), "Must support Ngữ văn subject");
-    assert.ok(content.includes("Tiếng Anh & Khoa học") || content.includes("Khoa học & Tiếng Anh"), "Must support Tiếng Anh / Khoa học subject");
+    assert.ok(content.includes("Khoa học") && content.includes("Tiếng Anh"), "Must support Khoa học and Tiếng Anh subjects");
   });
 
-  await t.test("2. Daily Quiz rotates every day (WEEKLY_QUIZ_SCHEDULE)", () => {
-    const content = fs.readFileSync(teaserPath, "utf-8");
+  await t.test("2. Daily Quiz rotates every day across active week schedule", () => {
+    const dailyServiceContent = fs.readFileSync(path.resolve(process.cwd(), "src/lib/dailyQuizTypes.ts"), "utf-8");
+    const homeContent = fs.readFileSync(homeQuizPath, "utf-8");
 
-    assert.ok(content.includes("WEEKLY_QUIZ_SCHEDULE"), "Must have weekly schedule rotation dictionary");
-    assert.ok(content.includes("dayOfWeek"), "Must calculate day of week for dynamic daily rotation");
-    assert.ok(content.includes("todayFormatted"), "Must format current date to display today's quiz");
+    assert.ok(dailyServiceContent.includes("getScheduledScienceSubject"), "Must expose getScheduledScienceSubject for weekly rotation");
+    assert.ok(homeContent.includes("todayLabel") || homeContent.includes("new Date"), "Must display today's scheduled quiz context");
   });
 
   await t.test("3. Auto check-in is triggered on correct answer and manual check-in button is removed", () => {
-    const teaserContent = fs.readFileSync(teaserPath, "utf-8");
+    const homeContent = fs.readFileSync(homeQuizPath, "utf-8");
     const streakContent = fs.readFileSync(streakPath, "utf-8");
 
-    // Teaser triggers auto checkin
-    assert.ok(teaserContent.includes("STREAK_STORAGE_KEY"), "Teaser must access streak storage");
-    assert.ok(teaserContent.includes("hsa_streak_updated"), "Teaser must dispatch hsa_streak_updated event");
-    assert.ok(teaserContent.includes("celebrationStreak"), "Teaser must show celebration toast on correct answer");
+    // CleanTechHomePage triggers auto checkin
+    assert.ok(homeContent.includes("STREAK_STORAGE_KEY"), "Home quiz must access streak storage");
+    assert.ok(homeContent.includes("hsa_streak_updated"), "Home quiz must dispatch hsa_streak_updated event");
+    assert.ok(homeContent.includes("showCelebration"), "Home quiz must show calm academic confirmation on correct answer");
 
     // StreakCard replaces manual button with auto-checkin prompt
     assert.ok(!streakContent.includes("onClick={handleCheckIn}"), "StreakCard must NOT offer manual click-to-checkin button");

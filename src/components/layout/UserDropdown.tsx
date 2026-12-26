@@ -13,7 +13,8 @@ import {
   ChevronDown,
   Eye,
   AlertTriangle,
-  Camera
+  Camera,
+  Bell
 } from "lucide-react";
 import { 
   getViewAsStudentData, 
@@ -69,7 +70,12 @@ export function UserDropdown({ session }: UserDropdownProps) {
     };
   }, []);
 
-  const isAdmin = session.role === "admin";
+  const isAdmin = session.role === "admin" || session.role === "super_admin";
+  const isStaff =
+    isAdmin ||
+    session.role === "content_editor" ||
+    session.role === "academic_reviewer" ||
+    session.role === "operations_manager";
 
   return (
     <>
@@ -77,14 +83,14 @@ export function UserDropdown({ session }: UserDropdownProps) {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2.5 p-1.5 pr-2.5 rounded-xl bg-slate-100/80 hover:bg-slate-200/70 border border-slate-200/60 transition-all cursor-pointer group"
+          className="flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-[#F2EFE9] hover:bg-[#E6E2D8]/80 border border-[#E6E2D8] transition-colors cursor-pointer group"
           aria-expanded={isOpen}
           aria-haspopup="true"
         >
-          <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs text-white shadow-xs transition-transform group-hover:scale-105 overflow-hidden ${
+          <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs text-white transition-colors overflow-hidden ${
             isAdmin 
-              ? "bg-gradient-to-tr from-purple-600 to-indigo-600 shadow-purple-500/20" 
-              : "bg-gradient-to-tr from-blue-600 to-sky-500 shadow-blue-500/20"
+              ? "bg-[#C96442]" 
+              : "bg-[#047857]"
           }`}>
             {session.avatarUrl ? (
               <img src={session.avatarUrl} alt={session.fullName} className="w-full h-full object-cover" />
@@ -93,17 +99,17 @@ export function UserDropdown({ session }: UserDropdownProps) {
             )}
           </div>
           <div className="text-left hidden sm:block">
-            <div className="text-xs font-bold text-slate-800 leading-tight truncate max-w-[120px]">
+            <div className="text-xs font-bold text-[#141413] leading-tight truncate max-w-[120px]">
               {session.fullName}
             </div>
-            <div className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 ${
-              isAdmin ? "text-purple-600" : "text-blue-600"
+            <div className={`text-[11px] font-semibold tracking-wide flex items-center gap-1 ${
+              isAdmin ? "text-[#C96442]" : "text-[#047857]"
             }`}>
               <span className="w-1.5 h-1.5 rounded-full bg-current inline-block" />
               {isAdmin ? "Quản trị viên" : "Học sinh"}
             </div>
           </div>
-          <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+          <ChevronDown className={`w-3.5 h-3.5 text-[#57534E] transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`} />
         </button>
 
         {isOpen && (
@@ -111,12 +117,14 @@ export function UserDropdown({ session }: UserDropdownProps) {
             {/* User Info Header with Avatar Change Button */}
             <div className="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-3 overflow-hidden">
-                <div 
+                <button
+                  type="button"
                   onClick={() => {
                     setIsOpen(false);
                     setIsAvatarModalOpen(true);
                   }}
-                  className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-black text-sm text-white shadow-xs shrink-0 overflow-hidden cursor-pointer group"
+                  aria-label="Đổi ảnh đại diện"
+                  className="relative w-11 h-11 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-black text-sm text-white shadow-xs shrink-0 overflow-hidden cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                   title="Bấm để đổi ảnh đại diện"
                 >
                   {session.avatarUrl ? (
@@ -124,10 +132,10 @@ export function UserDropdown({ session }: UserDropdownProps) {
                   ) : (
                     session.fullName.charAt(0).toUpperCase()
                   )}
-                  <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity flex items-center justify-center">
                     <Camera className="w-4 h-4 text-white" />
-                  </div>
-                </div>
+                  </span>
+                </button>
                 <div className="truncate">
                   <p className="text-xs font-bold text-slate-900 truncate">{session.fullName}</p>
                   <p className="text-[11px] text-slate-500 truncate">{session.email}</p>
@@ -179,8 +187,27 @@ export function UserDropdown({ session }: UserDropdownProps) {
                 <span>Bảng tiến độ học tập</span>
               </Link>
 
+              {isStaff && !isAdmin && (
+                <Link
+                  href="/admin/notifications"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 transition-colors"
+                >
+                  <Bell className="w-4 h-4 text-blue-600" />
+                  <span>Viết & Quản lý Thông báo</span>
+                </Link>
+              )}
+
               {isAdmin && (
                 <>
+                  <Link
+                    href="/admin/notifications"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 transition-colors"
+                  >
+                    <Bell className="w-4 h-4 text-blue-600" />
+                    <span>Viết & Quản lý Thông báo</span>
+                  </Link>
                   <Link
                     href="/admin/exams"
                     onClick={() => setIsOpen(false)}

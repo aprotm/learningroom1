@@ -1,20 +1,45 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import MathText from "@/components/ui/MathText";
+import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
+import { Search, X, Copy, Check, Calculator, AlertTriangle, BookOpen } from "lucide-react";
+
+// Static JSON import of comprehensive formula database
+import rawFormulasData from "@/data/handbook/formulas.json";
+
+export type FormulaCategory =
+  | "all"
+  | "calculus"
+  | "geometry"
+  | "statistics"
+  | "algebra"
+  | "discrete_math"
+  | "science";
+
+export type FormulaColorTheme =
+  | "teal"
+  | "amber"
+  | "indigo"
+  | "rose"
+  | "emerald"
+  | "cyan"
+  | "violet";
 
 export interface FormulaItem {
   id: string;
-  category: "geometry" | "calculus" | "algebra" | "science";
+  category: "calculus" | "geometry" | "statistics" | "algebra" | "discrete_math" | "science";
   categoryLabel: string;
   title: string;
   latex: string;
   note?: string;
-  colorTheme: "teal" | "amber" | "indigo" | "rose" | "emerald";
+  casio?: string;
+  trap?: string;
+  colorTheme: FormulaColorTheme;
 }
 
 export const HSA_CORE_FORMULAS: FormulaItem[] = [
-  // 1. Hình học không gian
+  // 1. Hinh hoc khong gian & Oxyz
   {
     id: "geo-simson",
     category: "geometry",
@@ -22,6 +47,7 @@ export const HSA_CORE_FORMULAS: FormulaItem[] = [
     title: "Tỉ số thể tích Simson (Khối chóp tam giác)",
     latex: "\\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \\frac{SA'}{SA} \\cdot \\frac{SB'}{SB} \\cdot \\frac{SC'}{SC}",
     note: "Chỉ áp dụng cho khối chóp tam giác, tuyệt đối không dùng trực tiếp cho chóp tứ giác.",
+    trap: "Chóp tứ giác phải chia thành hai khối tứ diện qua mặt phẳng chéo trước khi lập tỉ số.",
     colorTheme: "teal",
   },
   {
@@ -52,7 +78,7 @@ export const HSA_CORE_FORMULAS: FormulaItem[] = [
     colorTheme: "emerald",
   },
 
-  // 2. Giải tích & Đạo hàm
+  // 2. Giai tich & Ham so
   {
     id: "calc-rational-deriv",
     category: "calculus",
@@ -60,6 +86,7 @@ export const HSA_CORE_FORMULAS: FormulaItem[] = [
     title: "Đạo hàm hàm phân thức bậc nhất / bậc nhất",
     latex: "y = \\frac{ax + b}{cx + d} \\implies y' = \\frac{ad - bc}{(cx + d)^2}",
     note: "Hàm số luôn đơn điệu trên từng khoảng xác định; không có điểm cực trị.",
+    casio: "Kiểm tra dấu bằng MODE 7 / TABLE trên khoảng thử nghiệm.",
     colorTheme: "rose",
   },
   {
@@ -68,260 +95,393 @@ export const HSA_CORE_FORMULAS: FormulaItem[] = [
     categoryLabel: "Giải tích & Hàm số",
     title: "Cực trị hàm hợp g(x) = f(u(x))",
     latex: "g'(x) = u'(x) \\cdot f'(u(x)) = 0 \\iff \\left[\\begin{aligned} &u'(x) = 0 \\\\ &u(x) = x_i \\text{ (nghiệm bội lẻ của } f'(x)=0\\text{)} \\end{aligned}\\right.",
-    note: "Chỉ đếm các nghiệm bội lẻ hoặc nghiệm đổi dấu khi xét số điểm cực trị.",
+    note: "Chỉ đếm các nghiệm bội lẻ hoặc nghiệm làm đạo hàm đổi dấu khi xác định số điểm cực trị.",
     colorTheme: "indigo",
   },
 
-  // 3. Đại số & Xác suất
+  // 3. Thong ke ghep nhom
+  {
+    id: "stat-grouped-median",
+    category: "statistics",
+    categoryLabel: "Thống kê ghép nhóm",
+    title: "Trung vị mẫu số liệu ghép nhóm (M_e)",
+    latex: "M_e = a_p + \\frac{\\frac{n}{2} - C_{p-1}}{m_p} \\cdot (a_{p+1} - a_p)",
+    note: "Nhóm [a_p; a_{p+1}) chứa trung vị có tần số tích lũy C_{p-1} < n/2 <= C_p.",
+    trap: "Tránh nhầm lẫn giữa tần số tích lũy của nhóm trước C_{p-1} và tần số của nhóm hiện tại m_p.",
+    colorTheme: "cyan",
+  },
+  {
+    id: "stat-grouped-quartiles",
+    category: "statistics",
+    categoryLabel: "Thống kê ghép nhóm",
+    title: "Tứ phân vị thứ nhất và thứ ba ghép nhóm (Q_1, Q_3)",
+    latex: "Q_k = a_m + \\frac{\\frac{k \\cdot n}{4} - C_{m-1}}{m_m} \\cdot (a_{m+1} - a_m), \\quad k \\in \\{1; 3\\}",
+    note: "Khoảng tứ phân vị Delta_Q = Q_3 - Q_1; dùng xác định giá trị ngoại lệ.",
+    colorTheme: "teal",
+  },
+
+  // 4. Dai so & Luong giac
   {
     id: "alg-total-prob",
-    category: "algebra",
-    categoryLabel: "Xác suất & Dãy số",
+    category: "statistics",
+    categoryLabel: "Xác suất & Bayes",
     title: "Công thức xác suất toàn phần & Bayes",
-    latex: "P(A) = \\sum_{i=1}^n P(B_i) \\cdot P(A \\mid B_i); \\quad P(B_k \\mid A) = \\frac{P(B_k) \\cdot P(A \\mid B_k)}{P(A)}",
-    note: "B_1, B_2, ..., B_n là một hệ đầy đủ các biến cố xung khắc từng đôi.",
-    colorTheme: "teal",
+    latex: "P(A) = \\sum_{i=1}^n P(B_i) P(A \\mid B_i); \\quad P(B_k \\mid A) = \\frac{P(B_k) P(A \\mid B_k)}{P(A)}",
+    note: "Hệ B_1, B_2, ..., B_n phải là hệ đầy đủ các biến cố xung khắc từng đôi.",
+    colorTheme: "violet",
   },
   {
     id: "alg-geom-prog",
-    category: "algebra",
-    categoryLabel: "Xác suất & Dãy số",
+    category: "discrete_math",
+    categoryLabel: "Dãy số & Cấp số",
     title: "Số hạng tổng quát và tổng cấp số nhân",
     latex: "u_n = u_1 \\cdot q^{n-1}; \\quad S_n = u_1 \\cdot \\frac{1 - q^n}{1 - q} \\quad (q \\neq 1)",
-    note: "Nếu |q| < 1, tổng lùi vô hạn: S = \\frac{u_1}{1 - q}.",
+    note: "Nếu |q| < 1, tổng lùi vô hạn là S = \\frac{u_1}{1 - q}.",
     colorTheme: "amber",
   },
 
-  // 4. Khoa học tự nhiên
+  // 5. Khoa hoc tu nhien
   {
     id: "sci-pendulum",
     category: "science",
     categoryLabel: "Khoa học (Vật lí & Hóa)",
     title: "Chu kỳ dao động điều hòa con lắc đơn và con lắc lò xo",
     latex: "T_{\\text{đơn}} = 2\\pi \\sqrt{\\frac{l}{g}}; \\quad T_{\\text{lò xo}} = 2\\pi \\sqrt{\\frac{m}{k}}",
-    note: "T chỉ phụ thuộc vào cấu tạo hệ và gia tốc trọng trường, không phụ thuộc biên độ A.",
+    note: "Chu kỳ T chỉ phụ thuộc vào cấu tạo hệ và gia tốc trọng trường, không phụ thuộc biên độ A.",
     colorTheme: "emerald",
   },
 ];
 
+export const HANDBOOK_CATEGORY_TABS: { id: FormulaCategory; label: string }[] = [
+  { id: "all", label: "Tất cả" },
+  { id: "calculus", label: "Giải tích & Hàm số" },
+  { id: "geometry", label: "Hình học & Oxyz" },
+  { id: "statistics", label: "Thống kê & Xác suất" },
+  { id: "algebra", label: "Đại số & Lượng giác" },
+  { id: "discrete_math", label: "Dãy số & Rời rạc" },
+  { id: "science", label: "Khoa học tự nhiên" },
+];
+
+function normalizeSearchText(str: string): string {
+  return str
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d");
+}
+
 interface FormulaHandbookModalProps {
   isOpen: boolean;
   onClose: () => void;
+  customFormulas?: FormulaItem[];
+  initialCategory?: FormulaCategory;
 }
 
-export default function FormulaHandbookModal({ isOpen, onClose }: FormulaHandbookModalProps) {
-  const [activeTab, setActiveTab] = useState<"all" | "geometry" | "calculus" | "algebra" | "science">("all");
+export default function FormulaHandbookModal({
+  isOpen,
+  onClose,
+  customFormulas,
+  initialCategory = "all",
+}: FormulaHandbookModalProps) {
+  const [activeTab, setActiveTab] = useState<FormulaCategory>(initialCategory);
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   const [searchQuery, setSearchQuery] = useState("");
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Handle ESC key to dismiss
+  // Synchronize category directly during render when modal opens (React recommended pattern)
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (isOpen) {
+      setActiveTab(initialCategory);
+    }
+  }
+
+  // Active dataset: custom prop > imported formulas.json > HSA_CORE_FORMULAS fallback
+  const allFormulas: FormulaItem[] = useMemo(() => {
+    if (customFormulas && customFormulas.length > 0) return customFormulas;
+    if (Array.isArray(rawFormulasData) && rawFormulasData.length > 0) {
+      return rawFormulasData as FormulaItem[];
+    }
+    return HSA_CORE_FORMULAS;
+  }, [customFormulas]);
+
+  // Keyboard shortcut: '/' to focus search input
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
+      if (e.key === "/" && document.activeElement !== searchInputRef.current) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
-  // Lock body scroll when modal is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
   }, [isOpen]);
 
+  const handleCopyLatex = async (id: string, latex: string) => {
+    try {
+      await navigator.clipboard.writeText(latex);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 1800);
+    } catch {
+      // Fallback if clipboard API is restricted
+    }
+  };
+
+  // Compute category count badges
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: allFormulas.length };
+    for (const item of allFormulas) {
+      counts[item.category] = (counts[item.category] || 0) + 1;
+    }
+    return counts;
+  }, [allFormulas]);
+
+  // Filter formulas by tab and multi-field normalized search
   const filteredFormulas = useMemo(() => {
-    return HSA_CORE_FORMULAS.filter((item) => {
+    const normQuery = normalizeSearchText(searchQuery.trim());
+    return allFormulas.filter((item) => {
       const matchTab = activeTab === "all" || item.category === activeTab;
       if (!matchTab) return false;
-      if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase();
+      if (!normQuery) return true;
+
+      const normTitle = normalizeSearchText(item.title);
+      const normCat = normalizeSearchText(item.categoryLabel);
+      const normNote = item.note ? normalizeSearchText(item.note) : "";
+      const normCasio = item.casio ? normalizeSearchText(item.casio) : "";
+      const normTrap = item.trap ? normalizeSearchText(item.trap) : "";
+      const cleanLatex = item.latex.toLowerCase().replace(/[\{\}\\\^\_]/g, " ");
+
       return (
-        item.title.toLowerCase().includes(q) ||
-        (item.note && item.note.toLowerCase().includes(q)) ||
-        item.categoryLabel.toLowerCase().includes(q)
+        normTitle.includes(normQuery) ||
+        normCat.includes(normQuery) ||
+        normNote.includes(normQuery) ||
+        normCasio.includes(normQuery) ||
+        normTrap.includes(normQuery) ||
+        cleanLatex.includes(normQuery)
       );
     });
-  }, [activeTab, searchQuery]);
-
-  if (!isOpen) return null;
+  }, [allFormulas, activeTab, searchQuery]);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="handbook-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200"
-      onClick={onClose}
+    <AccessibleDialog
+      open={isOpen}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      maxWidthClassName="max-w-3xl sm:max-w-4xl"
+      panelClassName="max-h-[88vh] bg-white dark:bg-[#1A100D] border-slate-200 dark:border-[#3D2924] text-[#0F172A] dark:text-[#FBF7F2]"
     >
-      <div
-        className="relative w-full max-w-2xl max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden text-slate-900 animate-in zoom-in-95 duration-200"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/80">
-          <div className="flex items-center gap-2.5">
-            <span className="w-3 h-3 rounded-full bg-amber-500 shadow-sm shadow-amber-300"></span>
-            <div>
-              <h3 id="handbook-title" className="font-bold text-base sm:text-lg text-slate-900 font-sans">
-                Sổ Tay Công Thức Giải Nhanh HSA
-              </h3>
-              <p className="text-[11px] text-slate-500 font-mono">
-                Chuẩn phản xạ 90s · ĐGNL ĐHQGHN
-              </p>
-            </div>
+      {/* Modal Header */}
+      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-[#3D2924] bg-slate-50/90 dark:bg-[#140B09]/90">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-[#2563EB]/10 dark:bg-[#2563EB]/20 border border-[#2563EB]/30 flex items-center justify-center shrink-0">
+            <BookOpen className="w-5 h-5 text-[#2563EB]" />
           </div>
-          <button
-            onClick={onClose}
-            aria-label="Đóng sổ tay"
-            className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900 font-bold flex items-center justify-center transition-colors text-sm"
-          >
-            ✕
-          </button>
+          <div>
+            <AccessibleDialogTitle className="font-bold text-base sm:text-lg text-[#0F172A] dark:text-[#FBF7F2] font-sans flex items-center gap-2">
+              Sổ Tay Công Thức Giải Nhanh HSA
+            </AccessibleDialogTitle>
+            <p className="text-xs text-slate-600 dark:text-[#C5B7AD] font-mono">
+              Phản xạ 30-90s · Chuẩn cấu trúc ĐGNL ĐHQGHN ({allFormulas.length} công thức)
+            </p>
+          </div>
         </div>
 
-        {/* Filter bar & Search */}
-        <div className="px-6 py-3 border-b border-slate-100 bg-white flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
-          <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none text-xs">
-            <button
-              onClick={() => setActiveTab("all")}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
-                activeTab === "all"
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              Tất cả
-            </button>
-            <button
-              onClick={() => setActiveTab("geometry")}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
-                activeTab === "geometry"
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              Hình không gian
-            </button>
-            <button
-              onClick={() => setActiveTab("calculus")}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
-                activeTab === "calculus"
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              Giải tích
-            </button>
-            <button
-              onClick={() => setActiveTab("algebra")}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
-                activeTab === "algebra"
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              Xác suất & Dãy
-            </button>
-            <button
-              onClick={() => setActiveTab("science")}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
-                activeTab === "science"
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              Khoa học
-            </button>
-          </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Đóng sổ tay"
+          className="min-h-[44px] min-w-[44px] rounded-xl bg-white dark:bg-[#251713] border border-slate-200 dark:border-[#3D2924] hover:bg-slate-100 dark:hover:bg-[#38230D] text-slate-600 dark:text-[#C5B7AD] hover:text-[#0F172A] dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <X className="w-5 h-5" />
+        </button>
+      </div>
 
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Tìm công thức..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-44 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all"
-            />
-            {searchQuery && (
+      {/* Filter Tabs & Search Bar */}
+      <div className="px-6 py-3 border-b border-slate-100 dark:border-[#3D2924] bg-white dark:bg-[#1A100D] flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        {/* Category Tabs */}
+        <div
+          role="tablist"
+          aria-label="Danh mục công thức"
+          className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none text-xs"
+        >
+          {HANDBOOK_CATEGORY_TABS.map((tab) => {
+            const isSelected = activeTab === tab.id;
+            const count = categoryCounts[tab.id] || 0;
+            return (
               <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
+                key={tab.id}
+                role="tab"
+                aria-selected={isSelected}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`min-h-[38px] px-3 py-1.5 rounded-lg font-semibold whitespace-nowrap transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  isSelected
+                    ? "bg-[#2563EB] text-white shadow-xs"
+                    : "bg-slate-100 dark:bg-[#251713] text-slate-700 dark:text-[#C5B7AD] hover:bg-slate-200 dark:hover:bg-[#38230D]"
+                }`}
               >
-                ✕
+                <span>{tab.label}</span>
+                <span
+                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                    isSelected
+                      ? "bg-white/20 text-white"
+                      : "bg-slate-200 dark:bg-[#38230D] text-slate-600 dark:text-[#C5B7AD]"
+                  }`}
+                >
+                  {count}
+                </span>
               </button>
-            )}
-          </div>
+            );
+          })}
         </div>
 
-        {/* Formula Cards Body (Scrollable) */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
-          {filteredFormulas.length === 0 ? (
-            <div className="text-center py-10 text-slate-400 text-xs font-mono">
-              Không tìm thấy công thức phù hợp với từ khóa &quot;{searchQuery}&quot;.
-            </div>
-          ) : (
-            filteredFormulas.map((item, idx) => {
-              const themeStyles = {
-                teal: "bg-teal-50/70 border-teal-200 text-teal-900",
-                amber: "bg-amber-50/70 border-amber-200 text-amber-900",
-                indigo: "bg-indigo-50/70 border-indigo-200 text-indigo-900",
-                rose: "bg-rose-50/70 border-rose-200 text-rose-900",
-                emerald: "bg-emerald-50/70 border-emerald-200 text-emerald-900",
-              }[item.colorTheme];
+        {/* Search Input */}
+        <div className="relative shrink-0 sm:w-56">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            ref={searchInputRef}
+            type="text"
+            aria-label="Tìm kiếm công thức"
+            placeholder="Tìm kiếm công thức (phím /)..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-9 pr-8 py-2 text-xs bg-slate-50 dark:bg-[#251713] border border-slate-200 dark:border-[#3D2924] rounded-lg text-slate-900 dark:text-[#FBF7F2] placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-colors"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              aria-label="Xóa từ khóa tìm kiếm"
+              onClick={() => setSearchQuery("")}
+              className="min-h-[36px] min-w-[36px] absolute right-0 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
 
-              return (
-                <div
-                  key={item.id}
-                  className={`p-4 rounded-xl border transition-all hover:shadow-md ${themeStyles}`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold font-mono text-[11px] tracking-wide uppercase">
+      {/* Formula List Body (Scrollable) */}
+      <div
+        tabIndex={0}
+        aria-label="Danh sách công thức"
+        className="flex-1 overflow-y-auto p-6 space-y-4 focus:outline-none"
+      >
+        {filteredFormulas.length === 0 ? (
+          <div className="text-center py-12 text-slate-600 dark:text-[#C5B7AD] text-xs font-mono">
+            <p className="mb-2">Không tìm thấy công thức phù hợp với từ khóa &quot;{searchQuery}&quot;.</p>
+            <p className="text-slate-500">
+              Gợi ý: Tìm theo tên phương pháp (Simson, Oxyz, Bayes, Tứ phân vị, Cực trị) hoặc bấm lại tab &quot;Tất cả&quot;.
+            </p>
+          </div>
+        ) : (
+          filteredFormulas.map((item, idx) => {
+            const cleanLatex = item.latex.trim().replace(/^(\$\$|\$)+|(\$\$|\$)+$/g, "");
+
+            const themeStyles = {
+              teal: "bg-teal-50/70 dark:bg-teal-950/30 border-teal-200 dark:border-teal-800/60 text-[#0F172A] dark:text-[#FBF7F2]",
+              amber: "bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60 text-amber-950 dark:text-amber-100",
+              indigo: "bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/60 text-[#0F172A] dark:text-[#FBF7F2]",
+              rose: "bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60 text-rose-950 dark:text-rose-100",
+              emerald: "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-100",
+              cyan: "bg-cyan-50/70 dark:bg-cyan-950/30 border-cyan-200 dark:border-cyan-800/60 text-cyan-950 dark:text-cyan-100",
+              violet: "bg-violet-50/70 dark:bg-violet-950/30 border-violet-200 dark:border-violet-800/60 text-violet-950 dark:text-violet-100",
+            }[item.colorTheme] || "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-[#0F172A] dark:text-[#FBF7F2]";
+
+            return (
+              <div
+                key={item.id}
+                className={`p-4 rounded-xl border transition-all ${themeStyles}`}
+              >
+                {/* Card Header: Title & Badges */}
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold font-mono text-xs sm:text-sm tracking-wide">
                       {idx + 1}. {item.title}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-white/70 border border-slate-200/50 font-medium text-slate-600">
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="text-[11px] px-2.5 py-0.5 rounded bg-white dark:bg-[#1A100D] border border-slate-200 dark:border-[#3D2924] font-medium text-slate-700 dark:text-[#C5B7AD]">
                       {item.categoryLabel}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyLatex(item.id, cleanLatex)}
+                      aria-label="Sao chép công thức LaTeX"
+                      title="Sao chép LaTeX"
+                      className="min-h-[32px] min-w-[32px] p-1.5 rounded-md bg-white dark:bg-[#1A100D] border border-slate-200 dark:border-[#3D2924] hover:bg-slate-100 dark:hover:bg-[#38230D] text-slate-600 dark:text-[#C5B7AD] flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      {copiedId === item.id ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                    </button>
                   </div>
+                </div>
 
-                  {/* Math Formula Render */}
-                  <div className="py-2.5 px-3 bg-white/90 rounded-lg border border-slate-100 shadow-sm text-center overflow-x-auto scrollbar-none my-2 text-slate-900">
-                    <MathText text={`$$${item.latex}$$`} />
-                  </div>
+                {/* Mathematical Formula Display */}
+                <div className="py-3 px-4 bg-white dark:bg-[#140B09] rounded-lg border border-slate-200 dark:border-[#3D2924] text-center overflow-x-auto scrollbar-none my-2 text-[#0F172A] dark:text-white">
+                  <MathText text={`$$${cleanLatex}$$`} />
+                </div>
 
-                  {/* Note / Trap reminder */}
+                {/* Pedagogical Callouts */}
+                <div className="space-y-1.5 mt-2.5">
+                  {/* Note / Fast reaction */}
                   {item.note && (
-                    <div className="text-[11px] font-serif italic text-slate-700 mt-2 flex items-start gap-1.5">
-                      <span className="text-amber-600 font-bold">[*]</span>
-                      <span>{item.note}</span>
+                    <div className="text-xs text-slate-700 dark:text-[#C5B7AD] flex items-start gap-2 leading-relaxed">
+                      <span className="text-[#2563EB] font-bold shrink-0 font-mono">[*]</span>
+                      <div className="flex-1">
+                        <MathText text={item.note} />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Casio Shortcut */}
+                  {item.casio && (
+                    <div className="text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2 leading-relaxed bg-amber-100/60 dark:bg-amber-950/40 p-2 rounded-lg border border-amber-200/80 dark:border-amber-800/40">
+                      <Calculator className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                      <div className="flex-1">
+                        <span className="font-semibold">Casio fx-580VN X: </span>
+                        <MathText text={item.casio} />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Trap Warning */}
+                  {item.trap && (
+                    <div className="text-xs text-rose-900 dark:text-rose-200 flex items-start gap-2 leading-relaxed bg-rose-100/60 dark:bg-rose-950/40 p-2 rounded-lg border border-rose-200/80 dark:border-rose-800/40">
+                      <AlertTriangle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                      <div className="flex-1">
+                        <span className="font-semibold">Cảnh báo bẫy thi: </span>
+                        <MathText text={item.trap} />
+                      </div>
                     </div>
                   )}
                 </div>
-              );
-            })
-          )}
-        </div>
-
-        {/* Modal Footer */}
-        <div className="px-6 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
-          <span className="text-[11px] text-slate-500 font-mono hidden sm:inline">
-            Mẹo: Nhấn phím <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[10px] font-bold">ESC</kbd> để đóng
-          </span>
-          <button
-            onClick={onClose}
-            className="ml-auto px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold font-mono text-xs transition-colors cursor-pointer"
-          >
-            Đóng Sổ Tay (ESC)
-          </button>
-        </div>
+              </div>
+            );
+          })
+        )}
       </div>
-    </div>
+
+      {/* Modal Footer */}
+      <div className="px-6 py-3 border-t border-slate-200 dark:border-[#3D2924] bg-slate-50 dark:bg-[#140B09] flex items-center justify-between text-xs">
+        <span className="text-xs text-slate-600 dark:text-[#C5B7AD] font-mono hidden sm:inline">
+          Mẹo: Nhấn phím <kbd className="px-1.5 py-0.5 bg-white dark:bg-[#251713] border border-slate-300 dark:border-[#3D2924] rounded text-[11px] font-bold">ESC</kbd> để đóng · Phím <kbd className="px-1.5 py-0.5 bg-white dark:bg-[#251713] border border-slate-300 dark:border-[#3D2924] rounded text-[11px] font-bold">/</kbd> để tìm kiếm
+        </span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Đóng sổ tay công thức"
+          className="ml-auto min-h-[44px] px-5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-xl font-bold font-mono text-xs transition-colors cursor-pointer flex items-center gap-1.5"
+        >
+          <span>Đóng Sổ Tay (ESC)</span>
+        </button>
+      </div>
+    </AccessibleDialog>
   );
 }

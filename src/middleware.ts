@@ -112,8 +112,23 @@ export async function middleware(request: NextRequest) {
   }
 
   // 2. PROTECT ADMIN ROUTES (/admin/* except /admin/login)
+  const STAFF_ROLES = new Set([
+    "admin",
+    "super_admin",
+    "content_editor",
+    "academic_reviewer",
+    "operations_manager",
+  ]);
+  const isPrimaryAdmin = session && (session.role === "admin" || session.role === "super_admin");
+  const isStaffMember = session && STAFF_ROLES.has(session.role);
+
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    if (!session || session.role !== "admin") {
+    const isNotificationRoute = pathname.startsWith("/admin/notifications");
+    const allowed = isNotificationRoute ? isStaffMember : isPrimaryAdmin;
+    if (!allowed) {
+      if (isStaffMember && !isNotificationRoute) {
+        return NextResponse.redirect(new URL("/admin/notifications", request.url));
+      }
       const loginUrl = new URL("/admin/login", request.url);
       loginUrl.searchParams.set("from", pathname);
       loginUrl.searchParams.set("error", "unauthorized");
@@ -123,8 +138,10 @@ export async function middleware(request: NextRequest) {
 
   // PROTECT API ADMIN ROUTES (/api/admin/*)
   if (pathname.startsWith("/api/admin")) {
-    if (!session || session.role !== "admin") {
-      return NextResponse.json({ error: "Unauthorized. Admin session required." }, { status: 403 });
+    const isNotificationApi = pathname.startsWith("/api/admin/notifications");
+    const allowed = isNotificationApi ? isStaffMember : isPrimaryAdmin;
+    if (!allowed) {
+      return NextResponse.json({ error: "Unauthorized. Admin or staff session required." }, { status: 403 });
     }
   }
 

@@ -1,0 +1,756 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://hsaroom.vn/schemas/hsi_solution.schema.json",
+  "title": "HSARoom Solution Intelligence (HSI) v1.0 Solution Schema",
+  "description": "Structured, pedagogically adaptive, validation-aware solution schema for HSA multi-subject exam questions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "question_id",
+    "subject",
+    "question_type",
+    "difficulty",
+    "pedagogical_mode",
+    "verification_status",
+    "diagnosis",
+    "method_summary",
+    "solution_steps",
+    "final_answer",
+    "validation_dimensions",
+    "critical_errors",
+    "rendered_markdown"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "string",
+      "enum": [
+        "toan",
+        "vat_ly",
+        "hoa_hoc",
+        "sinh_hoc",
+        "lich_su",
+        "dia_li",
+        "ngu_van",
+        "tieng_anh",
+        "khoa_hoc"
+      ]
+    },
+    "question_type": {
+      "type": "string",
+      "enum": [
+        "mcq",
+        "short_answer"
+      ]
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "pedagogical_mode": {
+      "type": "string",
+      "enum": [
+        "concise",
+        "step_by_step",
+        "diagnostic_refusal"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "NEEDS_REVIEW",
+        "FAILED",
+        "UNVERIFIED"
+      ]
+    },
+    "diagnosis": {
+      "$ref": "#/definitions/Diagnosis"
+    },
+    "method_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "solution_steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/SolutionStep"
+      }
+    },
+    "final_answer": {
+      "$ref": "#/definitions/FinalAnswer"
+    },
+    "learning_notes": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/LearningNotes"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validation_dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural",
+        "domain",
+        "pedagogical",
+        "exam_alignment"
+      ],
+      "properties": {
+        "structural": {
+          "$ref": "#/definitions/ValidationDimensionResult"
+        },
+        "domain": {
+          "$ref": "#/definitions/ValidationDimensionResult"
+        },
+        "pedagogical": {
+          "$ref": "#/definitions/ValidationDimensionResult"
+        },
+        "exam_alignment": {
+          "$ref": "#/definitions/ValidationDimensionResult"
+        }
+      }
+    },
+    "critical_errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/CriticalErrorItem"
+      }
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rendered_markdown": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "definitions": {
+    "Diagnosis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_solvable",
+        "prompt_defect_detected",
+        "summary"
+      ],
+      "properties": {
+        "is_solvable": {
+          "type": "boolean"
+        },
+        "prompt_defect_detected": {
+          "type": "boolean"
+        },
+        "defect_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer_key_match": {
+          "type": "string",
+          "enum": [
+            "MATCH",
+            "MISMATCH",
+            "NOT_CHECKED",
+            "NO_VALID_OPTION"
+          ]
+        },
+        "original_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inferred_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "SolutionStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_number",
+        "explanation"
+      ],
+      "properties": {
+        "step_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formula_latex": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "FinalAnswer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "display_text",
+        "is_deterministic",
+        "refused_forced_choice"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "display_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_deterministic": {
+          "type": "boolean"
+        },
+        "refused_forced_choice": {
+          "type": "boolean"
+        }
+      }
+    },
+    "DistractorItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "option_id",
+        "reason_wrong"
+      ],
+      "properties": {
+        "option_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_wrong": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "LearningNotes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trap_warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "quick_tips": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "casio_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "distractor_analysis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DistractorItem"
+          }
+        }
+      }
+    },
+    "ValidationDimensionResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "blocking_errors",
+        "warnings",
+        "checks_run"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASSED",
+            "FAILED",
+            "NEEDS_REVIEW",
+            "NOT_CHECKED"
+          ]
+        },
+        "blocking_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checks_run": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "CriticalErrorItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "dimension",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]+$"
+        },
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "structural",
+            "domain",
+            "pedagogical",
+            "exam_alignment"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "model_used": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validator_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latency_ms": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "token_usage": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "retries": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "generated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checked_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "critical_errors": {
+            "type": "array",
+            "minItems": 1
+          }
+        },
+        "required": [
+          "critical_errors"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification_status": {
+            "enum": [
+              "FAILED",
+              "NEEDS_REVIEW"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "final_answer": {
+            "type": "object",
+            "properties": {
+              "refused_forced_choice": {
+                "const": true
+              }
+            },
+            "required": [
+              "refused_forced_choice"
+            ]
+          }
+        },
+        "required": [
+          "final_answer"
+        ]
+      },
+      "then": {
+        "properties": {
+          "pedagogical_mode": {
+            "const": "diagnostic_refusal"
+          },
+          "verification_status": {
+            "enum": [
+              "FAILED",
+              "NEEDS_REVIEW",
+              "UNVERIFIED"
+            ]
+          },
+          "final_answer": {
+            "properties": {
+              "value": {
+                "type": "null"
+              },
+              "is_deterministic": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pedagogical_mode": {
+            "const": "diagnostic_refusal"
+          }
+        },
+        "required": [
+          "pedagogical_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification_status": {
+            "enum": [
+              "FAILED",
+              "NEEDS_REVIEW",
+              "UNVERIFIED"
+            ]
+          },
+          "final_answer": {
+            "properties": {
+              "value": {
+                "type": "null"
+              },
+              "is_deterministic": {
+                "const": false
+              },
+              "refused_forced_choice": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "final_answer": {
+            "type": "object",
+            "properties": {
+              "is_deterministic": {
+                "const": true
+              }
+            },
+            "required": [
+              "is_deterministic"
+            ]
+          }
+        },
+        "required": [
+          "final_answer"
+        ]
+      },
+      "then": {
+        "properties": {
+          "final_answer": {
+            "properties": {
+              "refused_forced_choice": {
+                "const": false
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pedagogical_mode": {
+            "enum": [
+              "concise",
+              "step_by_step"
+            ]
+          }
+        },
+        "required": [
+          "pedagogical_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "solution_steps": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verification_status": {
+            "const": "VERIFIED"
+          }
+        },
+        "required": [
+          "verification_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "critical_errors": {
+            "maxItems": 0
+          },
+          "final_answer": {
+            "properties": {
+              "refused_forced_choice": {
+                "const": false
+              }
+            }
+          },
+          "validation_dimensions": {
+            "properties": {
+              "structural": {
+                "properties": {
+                  "status": {
+                    "const": "PASSED"
+                  }
+                }
+              },
+              "domain": {
+                "properties": {
+                  "status": {
+                    "const": "PASSED"
+                  }
+                }
+              },
+              "pedagogical": {
+                "properties": {
+                  "status": {
+                    "const": "PASSED"
+                  }
+                }
+              },
+              "exam_alignment": {
+                "properties": {
+                  "status": {
+                    "const": "PASSED"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "validation_dimensions": {
+            "type": "object",
+            "anyOf": [
+              {
+                "properties": {
+                  "structural": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "const": "FAILED"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "structural"
+                ]
+              },
+              {
+                "properties": {
+                  "domain": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "const": "FAILED"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "domain"
+                ]
+              },
+              {
+                "properties": {
+                  "pedagogical": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "const": "FAILED"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "pedagogical"
+                ]
+              },
+              {
+                "properties": {
+                  "exam_alignment": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "const": "FAILED"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "exam_alignment"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "validation_dimensions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification_status": {
+            "enum": [
+              "FAILED",
+              "NEEDS_REVIEW"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

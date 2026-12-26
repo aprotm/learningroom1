@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { learningIntelligence } from "@/lib/learningIntelligence";
 import { QuestionTelemetry } from "@/types/intelligence";
+import { getCurrentSession } from "@/lib/auth";
+import { isAnswerCorrect } from "@/lib/scoringHelper";
 import fs from "fs";
 import path from "path";
 
@@ -8,10 +10,20 @@ const ATTEMPTS_FILE = path.join(process.cwd(), "src", "data", "db", "attempts.js
 
 export async function GET(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url);
-    const userId = searchParams.get("userId") || "guest";
+    const session = await getCurrentSession();
+    if (!session?.userId) {
+      return NextResponse.json(
+        { error: "Unauthorized: Authentication required for learning intelligence." },
+        { status: 401 }
+      );
+    }
 
-    let telemetries: QuestionTelemetry[] = [];
+    const { searchParams } = new URL(req.url);
+    const requestedUserId = searchParams.get("userId");
+    const targetUserId =
+      session.role === "admin" && requestedUserId ? requestedUserId : session.userId;
+
+    const telemetries: QuestionTelemetry[] = [];
 
     // Read recorded attempts from DB if available
     if (fs.existsSync(ATTEMPTS_FILE)) {
@@ -19,7 +31,7 @@ export async function GET(req: NextRequest) {
         const raw = fs.readFileSync(ATTEMPTS_FILE, "utf-8");
         const attempts = JSON.parse(raw);
         const userAttempts = Array.isArray(attempts)
-          ? attempts.filter((a: any) => a.userId === userId || userId === "guest")
+          ? attempts.filter((a: any) => a.userId === targetUserId)
           : [];
 
         const { getExamById } = await import("@/lib/examService");
@@ -28,22 +40,25 @@ export async function GET(req: NextRequest) {
         for (const att of userAttempts) {
           if (att.answers && typeof att.answers === "object") {
             const timePerQ = Math.round((att.durationSeconds || 1800) / Math.max(1, Object.keys(att.answers).length));
-            
+
             // Build answer key lookup from exam
             const exam = att.examId ? await getExamById(att.examId) : null;
-            const answerKeyMap = new Map<string, string>();
+            const keyMap = new Map<string, { answer: string; type?: string }>();
             if (exam) {
               exam.sections.forEach((sec) => {
                 sec.questions.forEach((q) => {
-                  if (q.correctAnswerId) answerKeyMap.set(q.id, q.correctAnswerId.trim().toLowerCase());
+                  if (q.correctAnswerId) {
+                    keyMap.set(q.id, { answer: q.correctAnswerId, type: q.type });
+                  }
                 });
               });
             }
 
             for (const [qId, ans] of Object.entries(att.answers)) {
-              const userAnsStr = String(ans).trim().toLowerCase();
-              const expectedAns = answerKeyMap.get(qId);
-              const isCorrect = expectedAns ? userAnsStr === expectedAns : Boolean(ans && ans !== "wrong");
+              const expected = keyMap.get(qId);
+              const isCorrect = expected
+                ? isAnswerCorrect(String(ans), expected.answer, expected.type)
+                : Boolean(ans && ans !== "wrong");
 
               telemetries.push({
                 questionId: qId,
@@ -62,7 +77,7 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    const intel = learningIntelligence.computeIntelligence(userId, telemetries);
+    const intel = learningIntelligence.computeIntelligence(targetUserId, telemetries);
 
     return NextResponse.json({
       success: true,

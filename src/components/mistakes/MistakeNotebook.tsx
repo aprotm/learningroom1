@@ -30,8 +30,22 @@ import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { SolutionRenderer } from "@/components/exam/SolutionRenderer";
 import { normalizeImageSrc } from "@/lib/utils";
 
-export function MistakeNotebook() {
-  const [mistakes, setMistakes] = useState<MistakeItem[]>([]);
+export interface MistakeNotebookProps {
+  initialMistakes?: MistakeItem[];
+  mistakes?: MistakeItem[];
+  defaultExpanded?: boolean;
+}
+
+export function MistakeNotebook({
+  initialMistakes,
+  mistakes: propMistakes,
+  defaultExpanded,
+}: MistakeNotebookProps = {}) {
+  const [mistakes, setMistakes] = useState<MistakeItem[]>(() => {
+    if (Array.isArray(initialMistakes)) return initialMistakes;
+    if (Array.isArray(propMistakes)) return propMistakes;
+    return getLocalMistakes();
+  });
   const [activeTab, setActiveTab] = useState<"all" | "unmastered" | "mastered">("all");
   const [expandedQuestions, setExpandedQuestions] = useState<Record<string, boolean>>({});
   
@@ -47,6 +61,7 @@ export function MistakeNotebook() {
   const [lightboxAlt, setLightboxAlt] = useState<string>("");
 
   const loadMistakes = () => {
+    if (Array.isArray(initialMistakes) || Array.isArray(propMistakes)) return;
     setMistakes(getLocalMistakes());
   };
 
@@ -125,12 +140,12 @@ export function MistakeNotebook() {
     return (
       <div className="max-w-4xl mx-auto space-y-6 animate-in fade-in duration-200">
         {/* Practice Mode Header */}
-        <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-white text-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span className="px-3 py-1 rounded-full bg-blue-500/30 border border-blue-400/40 text-xs font-black uppercase tracking-wider text-blue-200">
-              ⚡ Luyện Lại Câu Sai
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#2563EB]">
+              ÔN LUYỆN LẠI CÂU SAI
             </span>
-            <h2 className="text-xl sm:text-2xl font-black mt-2">
+            <h2 className="text-xl sm:text-2xl font-black mt-1 text-slate-900">
               Câu hỏi {practiceIndex + 1} / {practiceQueue.length}
             </h2>
           </div>
@@ -139,7 +154,7 @@ export function MistakeNotebook() {
             <button
               type="button"
               onClick={() => setPracticeMode(false)}
-              className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-colors cursor-pointer"
+              className="px-4 py-2 min-h-[40px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors cursor-pointer"
             >
               Thoát luyện tập
             </button>
@@ -148,7 +163,7 @@ export function MistakeNotebook() {
               <button
                 type="button"
                 onClick={() => handlePracticeSubmit(currentQ.questionId)}
-                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm shadow-md transition-all cursor-pointer"
+                className="px-5 py-2 min-h-[40px] rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer"
               >
                 Chấm điểm ({answeredCount}/{practiceQueue.length})
               </button>
@@ -287,8 +302,11 @@ export function MistakeNotebook() {
               </div>
               <div className="prose prose-blue max-w-none text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line">
                 <SolutionRenderer
-                  solutionText={currentQ.explanation || "*Chưa có lời giải chi tiết cho câu này.*"}
+                  solutionText={currentQ.explanation}
+                  hsiSolution={(currentQ as any).hsi_solution ?? (currentQ as any).hsiSolution ?? null}
+                  verificationStatus={(currentQ as any).verificationStatus}
                   figures={currentQ.figures}
+                  diagram={(currentQ as any).diagram}
                 />
               </div>
               {currentQ.keyImageUrl && (
@@ -369,60 +387,53 @@ export function MistakeNotebook() {
         )}
       </div>
 
-      {/* ===== SPACED REPETITION / ĐỢT RỬA HẬN HÔM NAY ===== */}
+      {/* ===== ÔN TẬP NGẮT QUÃNG CÂU SAI ===== */}
       {unmasteredCount > 0 && (
-        <div className="bg-white p-5 sm:p-6 rounded-2xl border-2 border-slate-900 shadow-brutal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-red-100 text-red-700 font-mono font-bold text-xs border border-red-300">
-              <span>●</span>
-              <span>CHẾ ĐỘ RỬA HẬN · ÔN TẬP NGẮT QUÃNG</span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-serif font-black text-slate-950">
-              Đợt Rửa Hận Hôm Nay: {Math.min(unmasteredCount, 10)} câu sai cần khắc phục
+            <p className="font-mono font-bold text-xs text-[#2563EB] uppercase tracking-wider">
+              ÔN TẬP NGẮT QUÃNG · LỌC BẪY ĐỀ THI
+            </p>
+            <h2 className="text-lg sm:text-xl font-black text-slate-900">
+              Ôn tập hôm nay: {Math.min(unmasteredCount, 10)} câu sai cần khắc phục
             </h2>
             <p className="text-xs text-slate-600 font-sans leading-relaxed max-w-xl">
-              Hệ thống tự động xếp lịch ôn tập ngắt quãng sau 24h và 3 ngày. Tự tay giải lại câu sai để khắc sâu phản xạ và loại bỏ hoàn toàn bẫy đề thi.
+              Hệ thống tự động xếp lịch ôn tập ngắt quãng sau 24h và 3 ngày để củng cố phản xạ và loại bỏ lỗi lặp lại.
             </p>
           </div>
 
           <button
             type="button"
             onClick={handleStartPractice}
-            className="btn-brutal px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-700 text-white font-mono font-bold text-xs sm:text-sm border-2 border-slate-900 shadow-brutal flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            className="px-6 py-3 min-h-[44px] rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-xs"
           >
-            <Zap className="w-4 h-4 text-amber-400 fill-amber-400" />
-            <span>Bắt đầu đợt rửa hận</span>
+            <Zap className="w-4 h-4 text-white" />
+            <span>Bắt đầu ôn tập ngay</span>
             <span className="font-mono">→</span>
           </button>
         </div>
       )}
 
-      {/* ===== MASTERY RECOVERY PROGRESS STRIP (GAMIFIED MOTIVATION) ===== */}
+      {/* ===== TIẾN ĐỘ KHẮC PHỤC LỖ HỔNG ===== */}
       {totalCount > 0 && (
-        <div className="bg-gradient-to-r from-blue-50/70 via-indigo-50/50 to-emerald-50/70 p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-[#F8FAFC] p-4 sm:p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1.5 flex-1 max-w-md">
             <div className="flex items-center justify-between text-xs font-bold text-slate-800">
-              <span className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Tiến Độ Khắc Phục Lỗ Hổng:</span>
-              </span>
-              <span className="text-emerald-700 font-extrabold font-mono text-sm">
+              <span>Tiến Độ Khắc Phục Lỗi Sai:</span>
+              <span className="text-[#059669] font-extrabold font-mono text-sm">
                 {Math.round((masteredCount / Math.max(1, totalCount)) * 100)}%
               </span>
             </div>
             <div className="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-blue-600 to-emerald-600 rounded-full transition-all duration-700"
-                style={{ width: `${Math.round((masteredCount / Math.max(1, totalCount)) * 100)}%` }}
+                className="h-full w-full bg-[#2563EB] rounded-full origin-left transition-transform duration-500"
+                style={{ transform: `scaleX(${Math.round((masteredCount / Math.max(1, totalCount)) * 100) / 100})` }}
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-3 self-start sm:self-auto text-xs bg-white px-3 py-1.5 rounded-xl border border-slate-200/70 shadow-2xs">
-            <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" />
-            <span className="text-slate-600 font-medium">
-              Tiềm năng thu hồi: <strong className="text-emerald-700 font-bold">+{masteredCount * 2} điểm HSA</strong>
-            </span>
+          <div className="text-xs text-slate-700 font-medium bg-white px-3 py-2 rounded-xl border border-slate-200">
+            Đã nắm vững: <strong className="text-[#059669] font-bold">{masteredCount} / {totalCount} câu</strong>
           </div>
         </div>
       )}
@@ -517,7 +528,15 @@ export function MistakeNotebook() {
       ) : (
         <div className="space-y-3">
           {filteredMistakes.map((item, idx) => {
-            const isExpanded = Boolean(expandedQuestions[item.questionId]);
+            const isExpanded =
+              expandedQuestions[item.questionId] !== undefined
+                ? Boolean(expandedQuestions[item.questionId])
+                : Boolean(
+                    defaultExpanded ??
+                      (typeof window === "undefined" ||
+                        Array.isArray(initialMistakes) ||
+                        Array.isArray(propMistakes))
+                  );
 
             return (
               <div
@@ -528,42 +547,44 @@ export function MistakeNotebook() {
                     : "border-slate-200/80 hover:border-slate-300"
                 }`}
               >
-                {/* Card Header & Preview (Always Visible, Clickable to Expand) */}
-                <div 
-                  className="p-4 sm:p-5 flex flex-col gap-2.5 cursor-pointer hover:bg-slate-50/50 transition-colors"
-                  onClick={() => toggleExpand(item.questionId)}
-                >
+                {/* Card Header & Preview (Semantics: dedicated buttons, no clickable div wrapper) */}
+                <div className="p-4 sm:p-5 flex flex-col gap-2.5 hover:bg-slate-50/50 transition-colors">
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(item.questionId)}
+                      aria-expanded={isExpanded}
+                      className="flex items-center gap-2 flex-wrap text-left bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-lg"
+                    >
                       <span className="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-black flex items-center justify-center">
                         #{idx + 1}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200/60 text-[11px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-md bg-blue-50 text-[#2563EB] border border-blue-200/60 text-[11px] font-bold">
                         {item.subject || "Toán học"}
                       </span>
                       <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
                         item.isMastered
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
-                          : "bg-rose-50 text-rose-700 border border-rose-200/60"
+                          ? "bg-emerald-50 text-[#059669] border border-emerald-200/60"
+                          : "bg-red-50 text-[#DC2626] border border-red-200/60"
                       }`}>
                         {item.isMastered ? "Đã thành thạo" : "Cần củng cố"}
                       </span>
                       {item.failedCount > 1 && (
-                        <span className="text-[11px] text-slate-400 font-medium">
+                        <span className="text-[11px] text-slate-600 font-medium">
                           (Sai {item.failedCount} lần)
                         </span>
                       )}
-                    </div>
+                    </button>
 
-                    <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
-                      <span className="text-xs text-slate-400 font-medium hidden sm:inline">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs text-slate-600 font-medium hidden sm:inline">
                         {item.examTitle}
                       </span>
 
                       <button
                         type="button"
                         onClick={() => toggleMistakeMastered(item.questionId)}
-                        className={`px-3 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer ${
+                        className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer ${
                           item.isMastered
                             ? "bg-emerald-100 hover:bg-emerald-200 text-emerald-800"
                             : "bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700"
@@ -576,7 +597,8 @@ export function MistakeNotebook() {
                       <button
                         type="button"
                         onClick={() => deleteMistakeItem(item.questionId)}
-                        className="text-slate-400 hover:text-rose-600 transition-colors p-1"
+                        aria-label="Xóa câu hỏi khỏi sổ lỗi sai"
+                        className="min-h-[36px] min-w-[36px] flex items-center justify-center text-slate-600 hover:text-[#DC2626] transition-colors p-1 rounded-lg hover:bg-red-50 cursor-pointer"
                         title="Xóa câu hỏi"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -585,8 +607,9 @@ export function MistakeNotebook() {
                       <button
                         type="button"
                         onClick={() => toggleExpand(item.questionId)}
+                        aria-expanded={isExpanded}
                         aria-label={isExpanded ? "Thu gọn chi tiết" : "Xem chi tiết câu hỏi"}
-                        className="px-2 py-1 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors flex items-center gap-1 text-[11px] font-semibold cursor-pointer"
+                        className="min-h-[36px] px-2 py-1 rounded-lg text-slate-600 hover:text-[#0F172A] hover:bg-slate-100 transition-colors flex items-center gap-1 text-[11px] font-semibold cursor-pointer"
                       >
                         <span className="hidden sm:inline">{isExpanded ? "Thu gọn" : "Xem chi tiết"}</span>
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -596,14 +619,18 @@ export function MistakeNotebook() {
 
                   {/* Truncated / Scannable Preview */}
                   {!isExpanded && (
-                    <div className="text-xs sm:text-sm text-slate-600 line-clamp-1 font-medium pl-8">
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(item.questionId)}
+                      className="text-left text-xs sm:text-sm text-slate-600 line-clamp-1 font-medium pl-8 bg-transparent border-0 p-0 cursor-pointer hover:text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
+                    >
                       {item.text
                         .replace(/(\$\$?)[^$]*\1/g, "[công thức]")
                         .replace(/\\\[[\s\S]*?\\\]/g, "[công thức]")
                         .replace(/\\\([\s\S]*?\\\)/g, "[công thức]")
                         .replace(/\s+/g, " ")
                         .trim()}
-                    </div>
+                    </button>
                   )}
                 </div>
 
@@ -717,8 +744,11 @@ export function MistakeNotebook() {
                       </div>
                       <div className="prose prose-slate max-w-none text-slate-700 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
                         <SolutionRenderer
-                          solutionText={item.explanation || "*Chưa có lời giải chi tiết cho câu hỏi này.*"}
+                          solutionText={item.explanation}
+                          hsiSolution={(item as any).hsi_solution ?? (item as any).hsiSolution ?? null}
+                          verificationStatus={(item as any).verificationStatus}
                           figures={item.figures}
+                          diagram={(item as any).diagram}
                         />
                       </div>
                       {item.keyImageUrl && (

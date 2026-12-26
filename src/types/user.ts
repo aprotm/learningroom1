@@ -1,4 +1,10 @@
-export type UserRole = "admin" | "student";
+export type UserRole =
+  | "admin"
+  | "super_admin"
+  | "content_editor"
+  | "academic_reviewer"
+  | "operations_manager"
+  | "student";
 
 export interface User {
   id: string;

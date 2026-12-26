@@ -148,9 +148,9 @@ Khi một AI Agent nhận nhiệm vụ mới trong codebase, hãy sử dụng **
 
 QUY TẮC ĐỌC MÃ NGUỒN (BẮT BUỘC):
 1. Không được quét (grep/find) toàn bộ codebase hoặc tự ý nạp các file hàng ngàn dòng.
-2. Hãy mở file kiến trúc Archify tại: 
-   `E:\hsa-practice-platform\.archify\workflow-daily-quiz\daily-quiz-architecture.html` 
-   (hoặc đọc file `candidate.json` cùng thư mục).
+2. Hãy mở file workflow kiến trúc Archify chuẩn tại: 
+   `E:\hsa-practice-platform\docs\architecture\hsa-web-workflow.html` 
+   (hoặc đọc file `.archify/workflow-hsa-web-platform-20261217-204050/candidate.json`).
 3. Đọc kỹ các node liên quan đến nhiệm vụ này và chỉ mở đúng các dải dòng (line ranges) được ghi trong mục `sources`.
 4. Sau khi hoàn thành việc chỉnh sửa, kiểm tra lại luồng trên sơ đồ để đảm bảo không làm đứt gãy liên kết của các node phụ thuộc.
 ```
@@ -166,6 +166,7 @@ E:\hsa-practice-platform\
 ├── docs\
 │   └── architecture\
 │       ├── ARCHIFY_DEVELOPER_GUIDE.md        # Tài liệu hướng dẫn này
+│       ├── hsa-web-workflow.html             # [CHÍNH THỨC] Sơ đồ workflow web chuyển giao dự án
 │       ├── visual-index.html                 # Trang mục lục liên kết tất cả sơ đồ HTML
 │       └── diagrams\
 │           ├── exam-engine.architecture.html # Sơ đồ lõi phòng thi & nộp bài

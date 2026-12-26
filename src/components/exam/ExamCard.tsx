@@ -87,7 +87,7 @@ export function ExamCard({ exam }: ExamCardProps) {
           <img
             src={bannerSrc}
             alt={cleanTitle}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-cover"
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/10 via-transparent to-transparent pointer-events-none" />
@@ -97,11 +97,11 @@ export function ExamCard({ exam }: ExamCardProps) {
         <div className="p-5 space-y-3">
           {/* 2 Necessary Badges: Phân môn & Thời gian */}
           <div className="flex items-center justify-between gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-bold text-xs border border-blue-200/60">
+            <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563EB] font-bold text-xs border border-blue-200/60">
               {categoryLabel}
             </span>
-            <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+            <span className="text-xs text-slate-600 font-medium flex items-center gap-1">
+              <Clock className="w-3.5 h-3.5 text-slate-500" />
               <span>{exam.durationMinutes} phút</span>
             </span>
           </div>
@@ -109,11 +109,11 @@ export function ExamCard({ exam }: ExamCardProps) {
           {/* Title & Description */}
           <div>
             <Link href={`/exam/${exam.id}`}>
-              <h3 className="text-base sm:text-lg font-black text-slate-900 hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+              <h3 className="text-base sm:text-lg font-black text-[#0F172A] hover:text-[#2563EB] transition-colors line-clamp-2 leading-snug">
                 {cleanTitle}
               </h3>
             </Link>
-            <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mt-1.5 font-normal">
+            <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mt-1.5 font-normal">
               {cleanDescription}
             </p>
           </div>
@@ -124,7 +124,7 @@ export function ExamCard({ exam }: ExamCardProps) {
       <div className="p-5 pt-0">
         <Link
           href={`/exam/${exam.id}`}
-          className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm text-center shadow-xs transition-all flex items-center justify-center gap-2"
+          className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm text-center shadow-xs transition-colors flex items-center justify-center gap-2"
         >
           <span>Vào thi ngay</span>
           <ArrowRight className="w-4 h-4" />

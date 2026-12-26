@@ -170,11 +170,8 @@ export function KnowledgeGyroscope() {
 
       {/* Tri-pillar Section Status Indicators */}
       <div className="flex items-center gap-2 mt-1 px-3.5 py-1.5 bg-slate-50/90 rounded-full border border-slate-200/80 text-[11px] font-bold text-slate-600 shadow-xs">
-        <span className="flex items-center gap-1.5 text-blue-600">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-600" />
-          </span>
+        <span className="flex items-center gap-1.5 text-[#2563EB]">
+          <span className="inline-flex rounded-full h-1.5 w-1.5 bg-[#2563EB]" />
           Định lượng
         </span>
         <span className="text-slate-300">•</span>
@@ -316,11 +313,8 @@ export function LoadingScreen({
         {/* Progress Bar with Shimmer Animation */}
         <div className="space-y-2 mb-6">
           <div className="flex justify-between items-center text-xs font-bold">
-            <span className="text-blue-600 flex items-center gap-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600" />
-              </span>
+            <span className="text-[#2563EB] flex items-center gap-1.5">
+              <span className="inline-flex rounded-full h-2 w-2 bg-[#2563EB]" />
               {steps[currentStepIndex].label}
             </span>
             <span className="text-slate-700 font-mono">{progress}%</span>
@@ -328,12 +322,9 @@ export function LoadingScreen({
 
           <div className="relative h-2.5 w-full bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
             <div
-              className="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 rounded-full transition-all duration-700 ease-out relative overflow-hidden"
-              style={{ width: `${progress}%` }}
-            >
-              {/* Shimmer Light Streak */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_1.5s_infinite]" />
-            </div>
+              className="h-full w-full origin-left bg-[#2563EB] rounded-full transition-transform duration-500 ease-out"
+              style={{ transform: `scaleX(${Math.max(0, Math.min(100, progress)) / 100})` }}
+            />
           </div>
         </div>
 

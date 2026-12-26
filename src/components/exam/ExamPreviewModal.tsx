@@ -28,15 +28,31 @@ import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { preprocessLatex, isImageEmbeddedInText } from "@/lib/latexHelper";
 import { normalizeImageSrc } from "@/lib/utils";
+import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
+import { SolutionRenderer } from "./SolutionRenderer";
 
 interface ExamPreviewModalProps {
-  exam: ExamSummary;
+  exam: ExamSummary | Exam;
   isOpen: boolean;
   onClose: () => void;
+  initialExamDetail?: Exam | null;
+  defaultRevealAll?: boolean;
 }
 
-export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProps) {
-  const [examDetail, setExamDetail] = useState<Exam | null>(null);
+export function ExamPreviewModal({
+  exam,
+  isOpen,
+  onClose,
+  initialExamDetail,
+  defaultRevealAll,
+}: ExamPreviewModalProps) {
+  const [examDetail, setExamDetail] = useState<Exam | null>(() => {
+    if (initialExamDetail) return initialExamDetail;
+    if (exam && Array.isArray((exam as Exam).sections)) {
+      return exam as Exam;
+    }
+    return null;
+  });
   const [loading, setLoading] = useState(false);
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
   const [revealedAnswers, setRevealedAnswers] = useState<Record<string, boolean>>({});
@@ -72,8 +88,6 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
     };
   }, [isOpen, exam.id]);
 
-  if (!isOpen) return null;
-
   const currentSection = examDetail?.sections?.[activeSectionIdx] || examDetail?.sections?.[0];
   const sampleQuestions = currentSection?.questions?.slice(0, 3) || [];
   const totalQuestionsInExam = examDetail?.totalQuestions || 
@@ -88,40 +102,45 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-150">
-      <div className="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150">
-        
-        {/* ===== MODAL HEADER: MINI SCREEN BAR ===== */}
-        <div className="p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white relative flex items-start justify-between border-b border-slate-800">
+    <AccessibleDialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+      maxWidthClassName="max-w-4xl"
+      panelClassName="rounded-3xl"
+    >
+      {/* ===== MODAL HEADER: MINI SCREEN BAR ===== */}
+        <div className="p-5 sm:p-6 bg-[#F8FAFC] text-[#0F172A] relative flex items-start justify-between border-b border-slate-200">
           <div className="space-y-2 pr-8">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-500/30 border border-blue-400/40 text-[11px] font-black uppercase tracking-wider text-blue-200 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-xs font-bold uppercase tracking-wider text-[#2563EB] flex items-center gap-1">
                 <Eye className="w-3.5 h-3.5" /> Xem trước đề thi
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-black text-emerald-300">
+              <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#059669]">
                 Chuẩn HSA 2025 - 2026
               </span>
-              <span className="text-xs text-slate-400 font-mono">
+              <span className="text-xs text-slate-600 font-mono">
                 ID: {exam.id}
               </span>
             </div>
             
-            <h3 className="text-lg sm:text-2xl font-black leading-snug tracking-tight">
+            <AccessibleDialogTitle className="text-lg sm:text-2xl font-bold leading-snug tracking-tight text-[#0F172A]">
               {exam.title}
-            </h3>
+            </AccessibleDialogTitle>
 
             {/* Quick Metrics Bar */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-300 pt-1">
-              <span className="flex items-center gap-1 text-blue-300">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600 pt-1">
+              <span className="flex items-center gap-1 text-[#2563EB]">
                 <Clock className="w-3.5 h-3.5" /> {exam.durationMinutes} phút
               </span>
               <span>•</span>
-              <span className="flex items-center gap-1 text-indigo-300">
-                <Layers className="w-3.5 h-3.5" /> {totalQuestionsInExam} câu hỏi ({examDetail?.sections?.length || exam.sectionsCount || 3} phần)
+              <span className="flex items-center gap-1 text-slate-700">
+                <Layers className="w-3.5 h-3.5 text-[#2563EB]" /> {totalQuestionsInExam} câu hỏi ({examDetail?.sections?.length || (exam as ExamSummary).sectionsCount || 3} phần)
               </span>
               <span>•</span>
-              <span className="flex items-center gap-1 text-emerald-300">
-                <Sparkles className="w-3.5 h-3.5" /> Có sẵn KaTeX & Lời giải
+              <span className="flex items-center gap-1 text-[#059669]">
+                <Sparkles className="w-3.5 h-3.5" /> Có sẵn KaTeX &amp; Lời giải
               </span>
             </div>
           </div>
@@ -129,7 +148,8 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
           <button
             type="button"
             onClick={onClose}
-            className="p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
+            aria-label="Đóng cửa sổ xem trước"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-[#0F172A] transition-colors cursor-pointer shrink-0"
             title="Đóng cửa sổ xem trước"
           >
             <X className="w-5 h-5" />
@@ -138,8 +158,8 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
 
         {/* ===== SECTION NAVIGATION TABS ===== */}
         {examDetail && examDetail.sections && examDetail.sections.length > 1 && (
-          <div className="bg-slate-100/90 border-b border-slate-200 px-5 py-2.5 flex items-center gap-2 overflow-x-auto custom-scrollbar">
-            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 shrink-0 mr-1">
+          <div className="bg-slate-50 border-b border-slate-200 px-5 py-2.5 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 shrink-0 mr-1">
               Phần thi:
             </span>
             {examDetail.sections.map((sec, idx) => (
@@ -147,15 +167,15 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
                 key={sec.id || idx}
                 type="button"
                 onClick={() => setActiveSectionIdx(idx)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors shrink-0 cursor-pointer flex items-center gap-1.5 ${
                   activeSectionIdx === idx
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "bg-white text-slate-600 hover:bg-slate-200/80 border border-slate-200"
+                    ? "bg-[#2563EB] text-white shadow-xs"
+                    : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
                 }`}
               >
                 <span>Phần {idx + 1}: {sec.title}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-md ${
-                  activeSectionIdx === idx ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                <span className={`text-[11px] px-1.5 py-0.2 rounded-md ${
+                  activeSectionIdx === idx ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
                 }`}>
                   {sec.questions?.length || 0} câu
                 </span>
@@ -169,9 +189,9 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
           
           {loading ? (
             <div className="py-16 text-center space-y-3">
-              <RotateCw className="w-8 h-8 animate-spin text-blue-600 mx-auto" />
+              <RotateCw className="w-8 h-8 animate-spin text-[#2563EB] mx-auto" />
               <div className="text-sm font-bold text-slate-700">Đang tải dữ liệu câu hỏi từ kho đề...</div>
-              <p className="text-xs text-slate-400">Đang khởi tạo các công thức KaTeX và đồ thị mẫu.</p>
+              <p className="text-xs text-slate-600">Đang khởi tạo các công thức KaTeX và đồ thị mẫu.</p>
             </div>
           ) : !examDetail || sampleQuestions.length === 0 ? (
             <div className="py-16 text-center space-y-4 bg-white rounded-3xl border border-slate-200 p-8 shadow-xs">
@@ -212,9 +232,13 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
               {/* Sample Question Cards */}
               <div className="space-y-4">
                 {sampleQuestions.map((q: Question, qIdx: number) => {
-                  const isRevealed = Boolean(revealedAnswers[q.id]);
+                  const isRevealed =
+                    revealedAnswers[q.id] !== undefined
+                      ? Boolean(revealedAnswers[q.id])
+                      : Boolean(defaultRevealAll ?? typeof window === "undefined");
                   const processedText = preprocessLatex(q.text || "");
-                  const processedExplanation = preprocessLatex(q.explanation || "");
+                  const hsiSol = q.hsi_solution ?? q.hsiSolution ?? null;
+                  const hasSolution = Boolean(q.explanation || hsiSol || q.diagram);
 
                   return (
                     <div
@@ -313,7 +337,7 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
                       )}
 
                       {/* Toggle Explanation Preview */}
-                      {q.explanation && (
+                      {hasSolution && (
                         <div className="pt-2 border-t border-slate-100">
                           <button
                             type="button"
@@ -321,22 +345,19 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
                             className="inline-flex items-center gap-1.5 text-xs font-black text-blue-600 hover:text-blue-700 bg-blue-50/70 hover:bg-blue-100 px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
                           >
                             <HelpCircle className="w-3.5 h-3.5" />
-                            {isRevealed ? "Ẩn lời giải mẫu" : "💡 Xem thử lời giải chi tiết của câu này"}
+                            {isRevealed ? "Ẩn lời giải mẫu" : "Xem thử lời giải chi tiết của câu này"}
                           </button>
 
                           {isRevealed && (
                             <div className="mt-3 p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-xs sm:text-sm text-slate-800 space-y-2 animate-in fade-in">
-                              <div className="font-bold text-blue-950 flex items-center gap-1.5">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                                <span>Đáp án đúng: <strong className="text-emerald-700">{q.correctAnswerId}</strong></span>
-                              </div>
                               <div className="prose prose-blue max-w-none leading-relaxed">
-                                <ReactMarkdown
-                                  remarkPlugins={[remarkMath, remarkGfm]}
-                                  rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                                >
-                                  {processedExplanation}
-                                </ReactMarkdown>
+                                <SolutionRenderer
+                                  solutionText={q.explanation}
+                                  hsiSolution={hsiSol}
+                                  verificationStatus={q.verificationStatus as any}
+                                  figures={q.figures}
+                                  diagram={q.diagram}
+                                />
                               </div>
                             </div>
                           )}
@@ -358,7 +379,7 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
           >
             Đóng xem trước
           </button>
@@ -366,15 +387,15 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
           <div className="flex items-center gap-2.5">
             <Link
               href={`/exam/${exam.id}?mode=practice`}
-              className="flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5"
+              className="flex-1 sm:flex-initial min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
             >
-              <Sparkles className="w-4 h-4 text-emerald-600" />
+              <Sparkles className="w-4 h-4 text-[#059669]" />
               Luyện tập tự do
             </Link>
 
             <Link
               href={`/exam/${exam.id}?mode=exam`}
-              className="flex-1 sm:flex-initial px-5 sm:px-6 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-initial min-h-[44px] px-5 sm:px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm transition-colors shadow-xs flex items-center justify-center gap-2"
             >
               <Zap className="w-4 h-4 fill-white" />
               Vào thi chuẩn HSA
@@ -382,8 +403,6 @@ export function ExamPreviewModal({ exam, isOpen, onClose }: ExamPreviewModalProp
             </Link>
           </div>
         </div>
-
-      </div>
-    </div>
+    </AccessibleDialog>
   );
 }

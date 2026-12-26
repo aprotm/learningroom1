@@ -94,16 +94,24 @@ test("CleanTechHomePage UI/UX & Motion Integrity Suite", async (t) => {
     );
   });
 
-  await t.test("6. Keyboard focus rings and Academic primary CTAs", () => {
+  await t.test("6. Keyboard focus rings, primary CTAs, and reduced-motion MotionProvider", () => {
     assert.match(
       content,
-      /focus-visible:ring-2\s+focus-visible:ring-blue-600/,
+      /focus-visible:ring-2\s+focus-visible:ring-(?:blue-600|\[#2563EB\])/,
       "Interactive buttons must have focus-visible rings"
     );
     assert.match(
       content,
-      /bg-blue-600\s+hover:bg-blue-700\s+text-white/,
-      "Hero primary CTA must have clean academic styling (bg-blue-600 hover:bg-blue-700 text-white)"
+      /bg-(?:blue-600\s+hover:bg-blue-700|\[#059669\]\s+hover:bg-\[#047857\])\s+text-white/,
+      "CleanTechHomePage primary CTAs must use high-contrast white-on-solid styling"
     );
+
+    const layoutContent = fs.readFileSync(path.resolve(rootDir, "src/app/layout.tsx"), "utf8");
+    const motionProviderContent = fs.readFileSync(path.resolve(rootDir, "src/components/providers/MotionProvider.tsx"), "utf8");
+    const scrollRevealContent = fs.readFileSync(path.resolve(rootDir, "src/components/ui/ScrollReveal.tsx"), "utf8");
+
+    assert.match(layoutContent, /<MotionProvider>/, "RootLayout must wrap app in MotionProvider");
+    assert.match(motionProviderContent, /reducedMotion=["']user["']/, "MotionProvider must set reducedMotion='user'");
+    assert.match(scrollRevealContent, /initial={false}/, "ScrollReveal must set initial={false} to avoid SSR opacity:0 trap");
   });
 });

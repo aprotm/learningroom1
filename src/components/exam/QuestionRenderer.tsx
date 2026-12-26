@@ -7,7 +7,14 @@ import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { Question } from "@/types/exam";
+import { HsiSolution, HsiVerificationStatus } from "@/types/hsiSolution";
+import {
+  isSolutionDisplayableAsVerified,
+  normalizeToHsiSolution,
+  resolveEffectiveVerificationStatus,
+} from "@/lib/hsiSolutionAdapter";
 import { preprocessLatex, isImageEmbeddedInText } from "@/lib/latexHelper";
+import { splitQuestionRubricAndStem } from "@/lib/questionRubric";
 import { Flag, Check, HelpCircle, Copy } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { SolutionRenderer } from "./SolutionRenderer";
@@ -27,7 +34,14 @@ interface QuestionRendererProps {
   isAdmin?: boolean;
   displayQuestionText?: string;
   inClusterCard?: boolean;
-  reviewKey?: { correctAnswerId: string; explanation?: string; keyImageUrl?: string };
+  reviewKey?: {
+    correctAnswerId: string;
+    explanation?: string;
+    keyImageUrl?: string;
+    hsiSolution?: HsiSolution | null;
+    hsi_solution?: HsiSolution | null;
+    verificationStatus?: HsiVerificationStatus | string;
+  };
 }
 
 export const QuestionRenderer = React.memo(function QuestionRenderer({
@@ -63,7 +77,22 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   }, [isAdmin]);
 
   const effectiveCorrectAnswerId = reviewKey?.correctAnswerId || question.correctAnswerId;
-  const effectiveExplanation = reviewKey?.explanation || question.explanation;
+  const resolvedHsiSolution =
+    reviewKey?.hsiSolution ??
+    reviewKey?.hsi_solution ??
+    question.hsi_solution ??
+    question.hsiSolution ??
+    null;
+  const resolvedExplanation =
+    reviewKey?.explanation ||
+    question.explanation ||
+    resolvedHsiSolution?.rendered_markdown;
+  const resolvedVerificationStatus = (
+    reviewKey?.verificationStatus ||
+    question.verificationStatus ||
+    resolvedHsiSolution?.verification_status
+  ) as HsiVerificationStatus | undefined;
+  const effectiveExplanation = resolvedExplanation;
   const effectiveKeyImageUrl = reviewKey?.keyImageUrl || question.keyImageUrl;
 
   const isCorrect = selectedAnswerId === effectiveCorrectAnswerId;
@@ -152,6 +181,11 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
     return t;
   }, [displayQuestionText, question.text]);
 
+  const { rubric: questionRubric, stem: questionStem } = useMemo(
+    () => splitQuestionRubricAndStem(effectiveText),
+    [effectiveText]
+  );
+
   // Memoize Question Text Markdown parsing
   const renderedQuestionText = useMemo(() => (
     <ReactMarkdown
@@ -159,25 +193,68 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
       components={customMarkdownComponents}
     >
-      {preprocessLatex(effectiveText)}
+      {preprocessLatex(questionStem)}
     </ReactMarkdown>
-  ), [effectiveText, customMarkdownComponents]);
+  ), [questionStem, customMarkdownComponents]);
 
-  // Memoize Explanation Markdown parsing with MathFigure support
+  const normalizedHsiForHeader = useMemo(() => {
+    if (resolvedHsiSolution) {
+      return normalizeToHsiSolution(resolvedHsiSolution, question);
+    }
+    if (resolvedExplanation) {
+      return normalizeToHsiSolution(resolvedExplanation, question);
+    }
+    return null;
+  }, [resolvedHsiSolution, resolvedExplanation, question]);
+
+  const effectiveSolutionStatus = useMemo<HsiVerificationStatus>(() => {
+    return resolveEffectiveVerificationStatus(
+      normalizedHsiForHeader,
+      resolvedVerificationStatus
+    );
+  }, [normalizedHsiForHeader, resolvedVerificationStatus]);
+
+  const isHeaderVerified = useMemo<boolean>(() => {
+    if (normalizedHsiForHeader) {
+      return (
+        effectiveSolutionStatus === "VERIFIED" &&
+        isSolutionDisplayableAsVerified(normalizedHsiForHeader)
+      );
+    }
+    return effectiveSolutionStatus === "VERIFIED";
+  }, [normalizedHsiForHeader, effectiveSolutionStatus]);
+
+  const isHeaderRefusalOrFailed = useMemo<boolean>(() => {
+    return (
+      effectiveSolutionStatus === "FAILED" ||
+      normalizedHsiForHeader?.pedagogical_mode === "diagnostic_refusal" ||
+      normalizedHsiForHeader?.final_answer?.refused_forced_choice === true
+    );
+  }, [effectiveSolutionStatus, normalizedHsiForHeader]);
+
+  // Memoize Explanation Markdown parsing with MathFigure support (NEVER mutating question prop)
   const renderedExplanation = useMemo(() => {
-    if (!effectiveExplanation && !question.diagram) return null;
-    if (effectiveExplanation && !question.explanation) {
-      question.explanation = effectiveExplanation;
+    if (!resolvedExplanation && !resolvedHsiSolution && !question.diagram) {
+      return null;
     }
     return (
       <SolutionRenderer
-        solutionText={question.explanation}
+        solutionText={resolvedExplanation}
+        hsiSolution={resolvedHsiSolution}
+        verificationStatus={resolvedVerificationStatus}
         figures={question.figures}
         diagram={question.diagram}
         customMarkdownComponents={customMarkdownComponents}
       />
     );
-  }, [question, effectiveExplanation, customMarkdownComponents]);
+  }, [
+    question.figures,
+    question.diagram,
+    resolvedExplanation,
+    resolvedHsiSolution,
+    resolvedVerificationStatus,
+    customMarkdownComponents,
+  ]);
 
   const isRevealed = showResult;
 
@@ -190,10 +267,10 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
           : "py-4 sm:py-5 border-b border-slate-200/80 last:border-b-0 bg-white"
       }
     >
-      {/* Question Header Row: Teal Studio Badge "Câu X." on Left, Report/Flag on Right */}
+      {/* Question Header Row: Royal Cobalt Badge "Câu X." on Left, Report/Flag on Right */}
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center px-2.5 py-0.5 bg-[#0F766E] text-white font-bold text-[12px] sm:text-[12.5px] rounded-md tracking-tight">
+          <span className="inline-flex items-center px-2.5 py-0.5 bg-[#2563EB] text-white font-bold text-[12px] sm:text-[12.5px] rounded-md tracking-tight">
             Câu {question.questionNumber}.
           </span>
 
@@ -221,7 +298,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         </div>
 
         {/* Right Actions: Flag + Report Issue */}
-        <div className="flex items-center gap-3 text-[11px] text-slate-400">
+        <div className="flex items-center gap-3 text-[11px] text-slate-600">
           {!showResult && onToggleFlag && (
             <button
               type="button"
@@ -250,6 +327,11 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       </div>
 
       {/* Question Stem */}
+      {questionRubric && (
+        <div className="mb-2 px-3 py-1.5 bg-slate-50 border-l-2 border-slate-300 rounded-r-md text-[12.5px] sm:text-[13px] italic text-slate-500 leading-snug">
+          {questionRubric}
+        </div>
+      )}
       <div className={`prose prose-slate max-w-none text-[#2D3748] font-normal mb-3 whitespace-pre-line ${fontClass.questionText}`}>
         {renderedQuestionText}
       </div>
@@ -285,18 +367,18 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             const isCorrectOption = option.id === effectiveCorrectAnswerId;
             const optionLabel = String.fromCharCode(65 + idx); // A, B, C, D
 
-            let labelClass = "text-slate-500";
+            let labelClass = "text-slate-600";
             let radioCircleClass = "border-slate-400 bg-white group-hover:border-slate-600";
-            let radioDotClass = "bg-[#0F766E]";
+            let radioDotClass = "bg-[#2563EB]";
             let rowTextClass = "text-[#334155]";
 
             let mobileContainerClass = "border-slate-200 bg-slate-50/60";
 
             if (isSelected) {
-              labelClass = "font-bold text-[#0F766E]";
-              radioCircleClass = "border-[#0F766E] bg-white";
+              labelClass = "font-bold text-[#2563EB]";
+              radioCircleClass = "border-[#2563EB] bg-white";
               rowTextClass = "text-slate-900 font-medium";
-              mobileContainerClass = "border-[#0F766E] bg-teal-50/40 ring-1 ring-[#0F766E]/20";
+              mobileContainerClass = "border-[#2563EB] bg-blue-50/50 ring-1 ring-[#2563EB]/20";
             }
 
             if (isRevealed) {
@@ -327,7 +409,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                     onAnswerSelect(question.id, option.id);
                   }
                 }}
-                className={`flex items-start gap-2.5 py-2.5 sm:py-0.5 px-3 sm:px-0 rounded-xl sm:rounded-none border sm:border-transparent min-h-[48px] sm:min-h-0 cursor-pointer select-none group active:scale-[0.99] sm:active:scale-100 transition-all ${mobileContainerClass} ${fontClass.optionText}`}
+                className={`flex items-start gap-2.5 py-2.5 sm:py-0.5 px-3 sm:px-0 rounded-xl sm:rounded-none border sm:border-transparent min-h-[48px] sm:min-h-0 cursor-pointer select-none group active:scale-[0.99] sm:active:scale-100 transition-colors ${mobileContainerClass} ${fontClass.optionText}`}
               >
                 <div className="flex items-center gap-1.5 shrink-0 mt-[2px]">
                   {/* (A) Label */}
@@ -380,7 +462,11 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       {/* Fill-in-the-blank Input (Short Answer) */}
       {(question.type === "fill-in-the-blank" || (question.type as string) === "short_answer" || (!question.options || question.options.length === 0)) && (
         <div className="mt-3 max-w-lg">
+          <label htmlFor={`short-answer-${question.id}`} className="sr-only">
+            Đáp án câu {question.questionNumber}
+          </label>
           <input
+            id={`short-answer-${question.id}`}
             type="text"
             inputMode="decimal"
             disabled={showResult}
@@ -392,10 +478,10 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                 ? isCorrect
                   ? "border-emerald-600 text-emerald-800 bg-emerald-50 font-bold"
                   : "border-rose-500 text-rose-700 bg-rose-50 font-bold"
-                : "border-slate-300 text-slate-900 focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/15"
+                : "border-slate-300 text-slate-900 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15"
             }`}
           />
-          <p className="text-[11px] text-slate-400 mt-1.5 leading-normal">
+          <p className="text-[11px] text-slate-600 mt-1.5 leading-normal">
             Phần trả lời: Nhập đáp án dạng số nguyên, số thập phân (ví dụ: 1.25 hoặc -0.5) hoặc phân số tối giản (ví dụ: 3/4).
           </p>
 
@@ -408,23 +494,61 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
       )}
 
       {/* Explanation Box (Only shown in Review mode after submitting) */}
-      {isRevealed && effectiveExplanation && (
-        <div className="mt-4 p-4 rounded-lg bg-[#F4F7FA] border border-slate-200 text-xs sm:text-sm">
-          <div className="flex items-center justify-between gap-2 font-bold text-slate-800 mb-1.5">
+      {isRevealed && (resolvedExplanation || resolvedHsiSolution || question.diagram) && (
+        <div
+          data-testid="question-explanation-box"
+          data-verification-status={effectiveSolutionStatus}
+          className={`mt-4 p-4 rounded-lg border text-xs sm:text-sm ${
+            isHeaderRefusalOrFailed
+              ? "bg-rose-50/40 border-rose-200"
+              : "bg-[#F4F7FA] border-slate-200"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2 font-bold text-slate-800 mb-2">
             <div className="flex items-center gap-1.5">
-              <HelpCircle className="w-4 h-4 text-[#0F766E]" />
-              <span>Lời giải chi tiết:</span>
+              <HelpCircle
+                className={`w-4 h-4 ${
+                  isHeaderRefusalOrFailed ? "text-rose-600" : "text-[#2563EB]"
+                }`}
+              />
+              <span>Lời giải chi tiết &amp; Phân tích:</span>
             </div>
-            {effectiveCorrectAnswerId && (
-              <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
-                Đáp án: {effectiveCorrectAnswerId.replace(/^opt-\d+-/i, "").toUpperCase()}
+            {isHeaderRefusalOrFailed ? (
+              <span
+                data-testid="question-header-answer-badge"
+                data-answer-verified="false"
+                className="text-xs font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800"
+              >
+                {normalizedHsiForHeader?.final_answer?.refused_forced_choice
+                  ? "Từ chối chọn đáp án gượng ép"
+                  : "Không đạt kiểm định"}
               </span>
+            ) : (
+              effectiveCorrectAnswerId && (
+                <span
+                  data-testid="question-header-answer-badge"
+                  data-answer-verified={isHeaderVerified ? "true" : "false"}
+                  className={`text-xs font-bold px-2 py-0.5 rounded ${
+                    isHeaderVerified
+                      ? "bg-emerald-100 text-emerald-800"
+                      : effectiveSolutionStatus === "NEEDS_REVIEW"
+                      ? "bg-amber-100 text-amber-900"
+                      : "bg-slate-200 text-slate-700"
+                  }`}
+                >
+                  Đáp án:{" "}
+                  {effectiveCorrectAnswerId
+                    .replace(/^opt-[a-z0-9]+-/i, "")
+                    .replace(/^opt-\d+-/i, "")
+                    .toUpperCase()}
+                </span>
+              )
             )}
           </div>
           <div className="prose prose-slate prose-sm max-w-none text-slate-700 leading-relaxed whitespace-pre-line">
             {renderedExplanation}
           </div>
-          {effectiveKeyImageUrl && !isImageEmbeddedInText(effectiveExplanation, effectiveKeyImageUrl) && (
+          {effectiveKeyImageUrl && !isImageEmbeddedInText(resolvedExplanation, effectiveKeyImageUrl) && (
             <div className="mt-2 inline-block max-w-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

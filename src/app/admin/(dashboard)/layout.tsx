@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth";
+import { isAdminOrStaffRole } from "@/lib/notifications";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { CommandPalette } from "@/components/admin/CommandPalette";
@@ -11,7 +12,7 @@ export default async function AdminDashboardLayout({
 }) {
   const session = await getCurrentSession();
 
-  if (!session || session.role !== "admin") {
+  if (!session || !isAdminOrStaffRole(session.role)) {
     redirect("/admin/login");
   }
 

@@ -24,15 +24,15 @@ export function HeaderContainer({ children }: { children: React.ReactNode }) {
   const shouldBeSolid = !isHomePage || isScrolled;
 
   return (
-    <header className="sticky top-0 z-50 w-full transition-all duration-300">
+    <header className="sticky top-0 z-50 w-full transition-[background-color,border-color,box-shadow] duration-200">
       <div
-        className={`w-full transition-all duration-300 ${
+        className={`w-full transition-[background-color,border-color,box-shadow] duration-200 ${
           shouldBeSolid
-            ? "bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs py-3 px-4 sm:px-8"
-            : "bg-[#F8FAFC]/80 backdrop-blur-xs border-b border-slate-200/50 py-3.5 px-4 sm:px-8"
+            ? "bg-[#FAF9F5]/95 backdrop-blur-md border-b border-[#E6E2D8] shadow-[0_1px_2px_rgba(20,20,19,0.04)] py-2.5 px-3 sm:px-6"
+            : "bg-[#FAF9F5]/90 backdrop-blur-xs border-b border-[#E6E2D8]/60 py-3 px-3 sm:px-6"
         }`}
       >
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {children}
         </div>
       </div>

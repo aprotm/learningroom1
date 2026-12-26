@@ -11,8 +11,9 @@ import {
   RotateCcw, 
   ShieldCheck, 
   Sparkles,
-  Zap
 } from "lucide-react";
+import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
+import { SolutionRenderer } from "@/components/exam/SolutionRenderer";
 
 interface MicroAntidoteModalProps {
   isOpen: boolean;
@@ -20,6 +21,7 @@ interface MicroAntidoteModalProps {
   questions: MicroAntidoteQuestion[];
   skillName?: string;
   onMastered?: () => void;
+  initialSubmitted?: boolean;
 }
 
 export function MicroAntidoteModal({
@@ -28,17 +30,21 @@ export function MicroAntidoteModal({
   questions,
   skillName = "Kỹ năng khắc phục bẫy",
   onMastered,
+  initialSubmitted,
 }: MicroAntidoteModalProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [submittedQuestions, setSubmittedQuestions] = useState<Record<number, boolean>>({});
   const [isCompleted, setIsCompleted] = useState(false);
 
-  if (!isOpen || !questions || questions.length === 0) return null;
+  if (!questions || questions.length === 0) return null;
 
-  const currentQ = questions[currentIndex];
+  const currentQ = questions[currentIndex] || questions[0];
   const userChoice = selectedAnswers[currentIndex];
-  const isSubmitted = Boolean(submittedQuestions[currentIndex]);
+  const isSubmitted =
+    submittedQuestions[currentIndex] !== undefined
+      ? Boolean(submittedQuestions[currentIndex])
+      : Boolean(initialSubmitted ?? typeof window === "undefined");
   const isCorrect = isSubmitted && userChoice === currentQ.correctAnswerId;
 
   // Compute overall score
@@ -78,33 +84,35 @@ export function MicroAntidoteModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div 
-        className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="antidote-modal-title"
-      >
+    <AccessibleDialog
+      open={isOpen}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      maxWidthClassName="max-w-2xl"
+      panelClassName="max-h-[90vh]"
+    >
         {/* Header */}
         <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-lg bg-blue-600/10 text-blue-600 flex items-center justify-center font-bold text-sm">
-              💉
+            <span className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 text-[#2563EB] flex items-center justify-center">
+              <ShieldCheck className="w-4 h-4" />
             </span>
             <div>
-              <h3 id="antidote-modal-title" className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                Liều Vắc-Xin Chống Bẫy ĐHQGHN
-                <span className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-semibold">
+              <AccessibleDialogTitle className="text-sm font-bold text-[#0F172A] flex items-center gap-1.5">
+                <span>Bài Luyện Phản Xạ Chống Bẫy</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-[#1D4ED8] border border-blue-200 font-semibold">
                   3 Câu Phản Xạ
                 </span>
-              </h3>
-              <p className="text-xs text-slate-500 line-clamp-1">{skillName}</p>
+              </AccessibleDialogTitle>
+              <p className="text-xs text-slate-600 line-clamp-1">{skillName}</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors"
-            aria-label="Đóng modal"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60 transition-colors cursor-pointer"
+            aria-label="Đóng hộp thoại"
           >
             <X className="w-5 h-5" />
           </button>
@@ -203,21 +211,29 @@ export function MicroAntidoteModal({
 
               {/* Explanation (when submitted) */}
               {isSubmitted && (
-                <div className={`p-4 rounded-xl border animate-in fade-in duration-200 space-y-1.5 ${
-                  isCorrect ? "bg-emerald-50/70 border-emerald-200" : "bg-rose-50/70 border-rose-200"
+                <div className={`p-4 rounded-xl border animate-in fade-in duration-200 space-y-2 ${
+                  isCorrect ? "bg-emerald-50/70 border-emerald-200" : "bg-slate-50 border-slate-200"
                 }`}>
-                  <div className="flex items-center gap-2">
-                    {isCorrect ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    ) : (
-                      <X className="w-4 h-4 text-rose-600" />
-                    )}
-                    <span className={`text-xs font-bold ${isCorrect ? "text-emerald-800" : "text-rose-800"}`}>
-                      {isCorrect ? "Chính xác! Bạn đã né được bẫy thành công." : "Chưa chính xác! Xem kỹ phân tích bên dưới."}
-                    </span>
-                  </div>
-                  <div className="text-xs text-slate-700 leading-relaxed pl-6">
-                    <MathText text={currentQ.explanation} />
+                  {userChoice && (
+                    <div className="flex items-center gap-2">
+                      {isCorrect ? (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      ) : (
+                        <X className="w-4 h-4 text-rose-600" />
+                      )}
+                      <span className={`text-xs font-bold ${isCorrect ? "text-emerald-800" : "text-rose-800"}`}>
+                        {isCorrect ? "Chính xác! Bạn đã né được bẫy thành công." : "Chưa chính xác! Xem kỹ phân tích bên dưới."}
+                      </span>
+                    </div>
+                  )}
+                  <div className="text-xs text-slate-700 leading-relaxed">
+                    <SolutionRenderer
+                      solutionText={currentQ.explanation}
+                      hsiSolution={(currentQ as any).hsi_solution ?? (currentQ as any).hsiSolution ?? null}
+                      verificationStatus={(currentQ as any).verificationStatus}
+                      figures={(currentQ as any).figures}
+                      diagram={(currentQ as any).diagram}
+                    />
                   </div>
                 </div>
               )}
@@ -286,14 +302,13 @@ export function MicroAntidoteModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all shadow-sm"
+                className="min-h-[40px] px-5 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#1D4ED8] transition-colors shadow-xs cursor-pointer"
               >
-                Đóng & Quay Về Báo Cáo
+                Đóng &amp; Quay Về Báo Cáo
               </button>
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </AccessibleDialog>
   );
 }

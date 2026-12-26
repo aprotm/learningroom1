@@ -471,7 +471,7 @@ export async function deleteExam(id: string): Promise<boolean> {
 
 /**
  * Sanitize an Exam object before sending to client for test taking.
- * Strips correctAnswerId, explanation, keyImageUrl, and psychometrics to prevent answer leakage and test bias (Level 2 Defense).
+ * Strips correctAnswerId, explanation, hsi_solution, hsiSolution, keyImageUrl, and psychometrics to prevent answer leakage and test bias (Level 2 Defense).
  */
 export function sanitizeExamForClient(exam: Exam): Exam {
   return {
@@ -480,8 +480,19 @@ export function sanitizeExamForClient(exam: Exam): Exam {
       const activeQuestions = section.questions
         .filter((q) => !q.is_quarantined)
         .map((q, idx) => {
-          const { correctAnswerId, explanation, keyImageUrl, ...safeQuestion } = q as any;
+          const {
+            correctAnswerId,
+            explanation,
+            keyImageUrl,
+            hsi_solution,
+            hsiSolution,
+            solution,
+            verificationStatus,
+            ...safeQuestion
+          } = q as any;
           delete safeQuestion.psychometrics;
+          delete safeQuestion.hsi_solution;
+          delete safeQuestion.hsiSolution;
           safeQuestion.questionNumber = idx + 1;
           return safeQuestion;
         });
@@ -493,4 +504,3 @@ export function sanitizeExamForClient(exam: Exam): Exam {
     }),
   };
 }
-

@@ -53,32 +53,38 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
         <div className="relative group bg-slate-50/60 overflow-x-auto flex items-center justify-center p-3 sm:p-4 min-h-[160px]">
           {/* Skeleton Loader to prevent CLS */}
           {!isLoaded && !hasError && (type === "crop" || type === "image" || Boolean(normalizedSrc)) && (
-            <div className="absolute inset-0 bg-slate-100 animate-pulse flex flex-col items-center justify-center text-slate-400 gap-2 z-0">
-              <ImageIcon className="w-6 h-6 stroke-[1.5] text-slate-300" />
-              <span className="text-[11px] font-medium text-slate-400">Đang tải hình minh họa...</span>
+            <div className="absolute inset-0 bg-slate-100 flex flex-col items-center justify-center text-slate-600 gap-2 z-0">
+              <ImageIcon className="w-6 h-6 stroke-[1.5] text-slate-500" />
+              <span className="text-[11px] font-medium text-slate-600">Đang tải hình minh họa...</span>
             </div>
           )}
 
           {/* Mode 1: Pre-rendered SVG Vector Code */}
           {svg_code ? (
-            <div
-              className="relative w-full flex items-center justify-center cursor-zoom-in group/svg"
+            <button
+              type="button"
+              data-figure-zoom="true"
+              className="relative w-full flex items-center justify-center cursor-zoom-in group/svg bg-transparent border-0 p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md"
               onClick={() => setIsLightboxOpen(true)}
+              aria-label={`Phóng to hình minh họa: ${effectiveAlt}`}
               title="Nhấp để phóng to"
             >
-              <div
+              <span
                 className="w-full max-h-[360px] flex items-center justify-center [&>svg]:max-w-full [&>svg]:h-auto"
                 dangerouslySetInnerHTML={{ __html: svg_code }}
               />
-              <div className="absolute bottom-2 right-2 opacity-0 group-hover/svg:opacity-100 transition-opacity bg-slate-900/75 text-white px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 shadow-sm backdrop-blur-xs">
+              <span className="absolute bottom-2 right-2 opacity-0 group-hover/svg:opacity-100 group-focus-visible/svg:opacity-100 transition-opacity bg-slate-900/80 text-white px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 shadow-sm backdrop-blur-xs">
                 <ZoomIn className="w-3 h-3" /> Phóng to
-              </div>
-            </div>
+              </span>
+            </button>
           ) : normalizedSrc ? (
             /* Mode 2: Raster or Image Crop */
-            <div
-              className="relative cursor-zoom-in group/img flex items-center justify-center w-full"
+            <button
+              type="button"
+              data-figure-zoom="true"
+              className="relative cursor-zoom-in group/img flex items-center justify-center w-full bg-transparent border-0 p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md"
               onClick={() => setIsLightboxOpen(true)}
+              aria-label={`Phóng to hình minh họa: ${effectiveAlt}`}
               title="Nhấp để phóng to"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -97,19 +103,19 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
               />
 
               {hasError && (
-                <div className="py-6 px-4 text-center text-xs text-slate-500 flex flex-col items-center gap-1.5">
-                  <span className="font-semibold text-rose-600">Không thể tải hình ảnh</span>
-                  <span className="text-[11px] text-slate-400 font-mono">{normalizedSrc}</span>
-                </div>
+                <span className="py-6 px-4 text-center text-xs text-slate-600 flex flex-col items-center gap-1.5">
+                  <span className="font-semibold text-[#DC2626]">Không thể tải hình ảnh</span>
+                  <span className="text-[11px] text-slate-600 font-mono">{normalizedSrc}</span>
+                </span>
               )}
 
               {/* Hover Zoom Pill */}
               {isLoaded && !hasError && (
-                <div className="absolute bottom-2 right-2 opacity-0 group-hover/img:opacity-100 transition-opacity bg-slate-900/80 text-white px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 shadow-sm backdrop-blur-xs">
+                <span className="absolute bottom-2 right-2 opacity-0 group-hover/img:opacity-100 group-focus-visible/img:opacity-100 transition-opacity bg-slate-900/80 text-white px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 shadow-sm backdrop-blur-xs">
                   <ZoomIn className="w-3 h-3" /> Phóng to
-                </div>
+                </span>
               )}
-            </div>
+            </button>
           ) : type === "tikz" && latex_code ? (
             /* Mode 3: TikZ code provided without compiled SVG/Image */
             <div className="w-full p-4 bg-slate-900 text-slate-200 rounded-lg text-xs">
@@ -140,7 +146,7 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
             </div>
           ) : (
             /* Fallback */
-            <div className="py-4 text-xs text-slate-400 italic">
+            <div className="py-4 text-xs text-slate-600 italic">
               (Hình minh họa đang cập nhật)
             </div>
           )}
@@ -149,7 +155,7 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
         {/* Accessible Caption (<figcaption>) */}
         {caption && (
           <figcaption className="px-3.5 py-2 bg-slate-50 border-t border-slate-100 text-[12px] sm:text-[12.5px] font-medium text-slate-600 text-center flex items-center justify-center gap-1.5">
-            <span className="font-bold text-[#0F766E]">Hình:</span>
+            <span className="font-bold text-[#2563EB]">Hình:</span>
             <span>{caption}</span>
           </figcaption>
         )}

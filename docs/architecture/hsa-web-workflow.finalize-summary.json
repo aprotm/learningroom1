@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "standard",
+  "specification": {
+    "path": "E:\\hsa-practice-platform\\.archify\\workflow-hsa-web-platform-20261217-204050\\candidate.json",
+    "sha256": "553fc75b50ef456c70b0db8465f0fc5002d80779cf4c86c1f370dd8d5d32f8b6",
+    "bytes": 10676
+  },
+  "artifact": {
+    "path": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.html",
+    "sha256": "bb12cdf600a5d7d172830ec497fe44b8ee78136ed757ee2f6f2577b68df82061",
+    "bytes": 864914
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [
+    {
+      "code": "i18n/locale-fallback",
+      "severity": "warning",
+      "message": "meta.locale \"vi\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+      "subject": {
+        "diagramType": "workflow",
+        "path": "/meta/locale"
+      },
+      "evidence": {
+        "locale": "vi",
+        "bundledLocales": [
+          "en",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ko",
+          "ar"
+        ]
+      },
+      "supportedFixes": [
+        "Supply meta.translations for this locale.",
+        "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.finalize.json",
+    "summaryReceipt": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.finalize-summary.json",
+    "browserCheckReceipt": "E:\\hsa-practice-platform\\docs\\architecture\\hsa-web-workflow.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-17T13:30:32.964Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-17T13:30:32.964Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 13933,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,3 +1,5 @@
+import { HsiSolution, HsiVerificationStatus } from "./hsiSolution";
+
 export interface Option {
   id: string;
   text: string;
@@ -6,11 +8,12 @@ export interface Option {
 
 export interface FigureItem {
   key: string;
-  type: 'tikz' | 'crop' | 'svg' | 'image';
+  type?: 'tikz' | 'crop' | 'svg' | 'image';
   caption?: string;
   latex_code?: string;
   src_url?: string;
   svg_code?: string;
+  svg?: string;
   alt_text?: string;
 }
 
@@ -51,6 +54,9 @@ export interface Question {
   is_quarantined?: boolean;
   quarantine_reason?: string;
   quarantine_notes?: string;
+  hsi_solution?: HsiSolution | null;
+  hsiSolution?: HsiSolution | null;
+  verificationStatus?: HsiVerificationStatus | string;
 }
 
 export interface Context {

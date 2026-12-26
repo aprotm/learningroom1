@@ -140,10 +140,10 @@ export function RandomExamLauncher() {
             type="button"
             disabled={loading}
             onClick={() => handleLaunchRandomExam("full")}
-            className="px-5 py-3 rounded-2xl bg-white text-slate-900 font-black text-xs shadow-md hover:bg-amber-50 hover:scale-105 transition-all disabled:opacity-50 cursor-pointer flex items-center gap-2"
+            className="min-h-[44px] px-5 py-3 rounded-2xl bg-white text-[#0F172A] font-black text-xs shadow-md hover:bg-blue-50 transition-colors disabled:opacity-50 cursor-pointer flex items-center gap-2"
           >
-            <Shuffle className="w-4 h-4 text-amber-600" />
-            {loading ? "Đang sinh đề..." : "⚡ Thi Thử Full 150 Câu"}
+            <Shuffle className="w-4 h-4 text-[#2563EB]" />
+            {loading ? "Đang sinh đề..." : "Thi Thử Full 150 Câu"}
           </button>
 
           <button

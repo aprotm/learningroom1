@@ -1,5 +1,14 @@
 import fs from "fs";
 import path from "path";
+import { HsiSolution, HsiVerificationStatus } from "@/types/hsiSolution";
+import {
+  extractLegacyAnswerKey,
+  hsiSolutionToDailyQuizFields,
+  normalizeInlineLatexText,
+  normalizeOptionLetter,
+  normalizeToHsiSolution,
+  resolveEffectiveVerificationStatus,
+} from "./hsiSolutionAdapter";
 
 export const HSA_SCIENCE_SUBJECTS = [
   "Vật lí",
@@ -32,6 +41,9 @@ export interface SampleQuestionItem {
   reason: string;
   steps: string[];
   trapWarning: string;
+  finalConclusion?: string;
+  hsiSolution?: HsiSolution | null;
+  verificationStatus?: HsiVerificationStatus;
 }
 
 export interface BankQuestionSubset {
@@ -53,6 +65,9 @@ export interface BankQuestionSubset {
   correctAnswerId?: string;
   explanation?: string;
   imageUrl?: string | null;
+  hsi_solution?: HsiSolution | null;
+  hsiSolution?: HsiSolution | null;
+  verificationStatus?: HsiVerificationStatus | string;
 }
 
 /**
@@ -312,7 +327,7 @@ export function isOrphanPassageQuestion(q: BankQuestionSubset): boolean {
   if (hasPassage) return false;
 
   const text = (q.text || "").trim();
-  if (text.length >= 280) return false; // Long stem contains its own reading context
+  if (text.length >= 280) return false;
 
   const lower = text.toLowerCase();
   return (
@@ -329,9 +344,6 @@ export function isOrphanPassageQuestion(q: BankQuestionSubset): boolean {
   );
 }
 
-/**
- * Maps a bank question item into the presentation-friendly SampleQuestionItem.
- */
 /**
  * Extracts clean, non-duplicated passage, title, and instruction from question data.
  * Eliminates awkward duplicates and full-passage headers.
@@ -374,7 +386,6 @@ export function extractPassageData(q: BankQuestionSubset): {
 
   passage = rawPassage || undefined;
 
-  // Never allow passageTitle to be a long paragraph or identical to passage
   if (
     q.passageTitle &&
     q.passageTitle.trim().length <= 80 &&
@@ -395,6 +406,225 @@ export function extractPassageData(q: BankQuestionSubset): {
   };
 }
 
+/**
+ * Extracts method summary from either a structured HsiSolution, a question object,
+ * legacy 4-block Markdown, or adaptive HSI v1.0 Markdown (step_by_step or concise).
+ */
+export function extractMethodSummary(
+  input?: string | HsiSolution | BankQuestionSubset | Record<string, any> | null
+): string {
+  if (!input) return "";
+
+  if (typeof input === "object") {
+    const anyIn = input as Record<string, any>;
+    const hsi: HsiSolution | null =
+      anyIn.hsi_solution ??
+      anyIn.hsiSolution ??
+      (Array.isArray(anyIn.solution_steps) || typeof anyIn.pedagogical_mode === "string"
+        ? (anyIn as HsiSolution)
+        : null);
+
+    if (hsi) {
+      if (typeof hsi.method_summary === "string" && hsi.method_summary.trim().length > 0) {
+        return normalizeInlineLatexText(hsi.method_summary.trim())
+          .replace(/^[-*•]\s*(?:Dạng toán|Mấu chốt tư duy)?\s*:?\s*/i, "")
+          .trim();
+      }
+      if (Array.isArray(hsi.solution_steps) && hsi.solution_steps.length > 0) {
+        const firstStep = hsi.solution_steps[0];
+        const candidate = (firstStep.title || firstStep.explanation || "").trim();
+        if (candidate) {
+          return normalizeInlineLatexText(candidate).replace(/^[-*•]\s*/, "").trim();
+        }
+      }
+      if (typeof hsi.diagnosis?.summary === "string" && hsi.diagnosis.summary.trim()) {
+        return normalizeInlineLatexText(hsi.diagnosis.summary.trim());
+      }
+    }
+
+    const rawExpl =
+      typeof anyIn.explanation === "string"
+        ? anyIn.explanation
+        : typeof anyIn.rendered_markdown === "string"
+        ? anyIn.rendered_markdown
+        : "";
+    return extractMethodSummary(rawExpl);
+  }
+
+  if (typeof input !== "string") return "";
+  const raw = input.trim();
+  if (!raw) return "";
+
+  if (raw.startsWith("{") && raw.endsWith("}")) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        return extractMethodSummary(parsed);
+      }
+    } catch {
+      // Continue as markdown
+    }
+  }
+
+  // 1. Explicit **Phương pháp:** / **1. Phương pháp...:** / **Hướng kiểm tra:** block
+  const methodMatch = raw.match(
+    /\*\*(?:\d+\.\s*)?(?:Phương pháp[^*\n]*|Hướng kiểm tra):\*\*([\s\S]*?)(?=\*\*(?:\d+\.\s*)?Lời giải|\*\*3\.|\*\*(?:\d+\.\s*)?Kết luận:|\*\*Đáp án:|\*\*Chẩn đoán:|- Bước \d+|$)/i
+  );
+  if (methodMatch && methodMatch[1]) {
+    const cleaned = methodMatch[1]
+      .split("\n")
+      .map((line) =>
+        line
+          .replace(/^[-*•]\s*(?:Dạng toán|Mấu chốt tư duy)\s*:\s*/i, "")
+          .replace(/^[-*•]\s*/, "")
+          .trim()
+      )
+      .filter(Boolean)
+      .join(" ");
+    if (cleaned) return normalizeInlineLatexText(cleaned);
+  }
+
+  // 2. Adaptive concise / step_by_step markdown without explicit **Phương pháp:** header
+  const stripped = raw
+    .replace(/\$\$[\s\S]*?\$\$/g, "\n")
+    .replace(/^\s*\*\*(?:\d+\.\s*)?Lời giải(?: chi tiết)?:\*\*\s*/gim, "");
+  const lines = stripped
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(
+      (l) =>
+        l.length > 0 &&
+        !/^\*\*(?:Đáp\s*án|Kết\s*luận|Chẩn\s*đoán)/i.test(l) &&
+        !/^(?:Lưu ý bẫy|Ghi chú nhanh|Casio|Loại trừ phương án nhiễu):/i.test(l)
+    );
+
+  if (lines.length > 0) {
+    return normalizeInlineLatexText(
+      lines[0]
+        .replace(/^[-*•]?\s*Bước\s+\d+\s*(?::\s*[^:]+)?:\s*/i, "")
+        .replace(/^[-*•]\s*/, "")
+        .trim()
+    );
+  }
+
+  return "";
+}
+
+/**
+ * Extracts final answer or diagnostic conclusion from a structured HsiSolution,
+ * a question object, legacy 4-block Markdown, or adaptive HSI v1.0 Markdown (**Đáp án:** ...).
+ */
+export function extractFinalConclusion(
+  input?: string | HsiSolution | BankQuestionSubset | Record<string, any> | null,
+  questionType: "mcq" | "short_answer" | "fill-in" = "mcq"
+): string {
+  if (!input) return "";
+
+  const normQType = questionType === "mcq" ? "mcq" : "short_answer";
+
+  if (typeof input === "object") {
+    const anyIn = input as Record<string, any>;
+    const hsi: HsiSolution | null =
+      anyIn.hsi_solution ??
+      anyIn.hsiSolution ??
+      (anyIn.final_answer && typeof anyIn.final_answer === "object"
+        ? (anyIn as HsiSolution)
+        : null);
+
+    if (hsi && hsi.final_answer) {
+      if (
+        hsi.final_answer.refused_forced_choice === true ||
+        hsi.pedagogical_mode === "diagnostic_refusal"
+      ) {
+        return (
+          hsi.final_answer.display_text ||
+          hsi.diagnosis?.summary ||
+          "Từ chối chọn đáp án gượng ép."
+        ).trim();
+      }
+      if (typeof hsi.final_answer.value === "string" && hsi.final_answer.value.trim()) {
+        return hsi.final_answer.value.trim();
+      }
+      if (
+        typeof hsi.final_answer.display_text === "string" &&
+        hsi.final_answer.display_text.trim()
+      ) {
+        return hsi.final_answer.display_text.trim();
+      }
+    }
+
+    const rawExpl =
+      typeof anyIn.explanation === "string"
+        ? anyIn.explanation
+        : typeof anyIn.rendered_markdown === "string"
+        ? anyIn.rendered_markdown
+        : "";
+    if (rawExpl) {
+      const fromMd = extractFinalConclusion(
+        rawExpl,
+        anyIn.type === "fill-in" ||
+          anyIn.type === "fill-in-the-blank" ||
+          anyIn.type === "short_answer" ||
+          anyIn.question_type === "short_answer"
+          ? "short_answer"
+          : questionType
+      );
+      if (fromMd) return fromMd;
+    }
+
+    if (anyIn.correctAnswerId) {
+      return (
+        normalizeOptionLetter(anyIn.correctAnswerId) ||
+        String(anyIn.correctAnswerId).trim()
+      );
+    }
+    return "";
+  }
+
+  if (typeof input !== "string") return "";
+  const raw = input.trim();
+  if (!raw) return "";
+
+  if (raw.startsWith("{") && raw.endsWith("}")) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        return extractFinalConclusion(parsed, questionType);
+      }
+    } catch {
+      // Continue as markdown
+    }
+  }
+
+  // 1. Adaptive HSI v1.0 **Đáp án:** <value>
+  const directAnsMatch = raw.match(/\*\*Đáp\s*[áa]n:\*\*\s*([^\n]+)/i);
+  if (directAnsMatch && directAnsMatch[1]) {
+    const val = directAnsMatch[1].replace(/\*/g, "").trim();
+    if (normQType === "mcq") {
+      const letter =
+        normalizeOptionLetter(val) || val.match(/^([A-D])\b/i)?.[1]?.toUpperCase();
+      if (letter) return letter;
+    }
+    return val.replace(/\.+$/, "").trim();
+  }
+
+  // 2. Adaptive HSI v1.0 diagnostic refusal **Chẩn đoán:** <message>
+  const diagMatch = raw.match(/\*\*Chẩn\s*đoán(?:\s+đề\s+bài)?:\*\*\s*([^\n]+)/i);
+  if (diagMatch && diagMatch[1]) {
+    return diagMatch[1].trim();
+  }
+
+  // 3. Legacy answer key extraction
+  const legacyKey = extractLegacyAnswerKey(raw, normQType);
+  if (legacyKey) return legacyKey;
+
+  const lines = raw
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+  return lines.length > 0 ? lines[lines.length - 1].replace(/\*/g, "").trim() : "";
+}
+
 export function mapBankQuestionToSampleItem(
   q: BankQuestionSubset,
   subjectTab: "math" | "lit" | "science" | "eng",
@@ -402,12 +632,18 @@ export function mapBankQuestionToSampleItem(
 ): SampleQuestionItem {
   const letters = ["A", "B", "C", "D", "E", "F"];
   let correctLetter = "A";
+  const normCorrectFromQ = normalizeOptionLetter(q.correctAnswerId);
 
   const options = (q.options || []).map((opt, idx) => {
-    const label = opt.key || letters[idx] || String(idx + 1);
+    const label =
+      opt.key ||
+      normalizeOptionLetter(opt.id) ||
+      letters[idx] ||
+      String(idx + 1);
     if (
       (opt.id && opt.id === q.correctAnswerId) ||
       (opt.key && opt.key === q.correctAnswerId) ||
+      (normCorrectFromQ && label.toUpperCase() === normCorrectFromQ) ||
       (opt.text && opt.text.trim() === String(q.correctAnswerId || "").trim())
     ) {
       correctLetter = label;
@@ -419,36 +655,102 @@ export function mapBankQuestionToSampleItem(
     };
   });
 
-  if (q.correctAnswerId && /^[A-F]$/i.test(q.correctAnswerId.trim())) {
+  if (normCorrectFromQ) {
+    correctLetter = normCorrectFromQ;
+  } else if (q.correctAnswerId && /^[A-F]$/i.test(q.correctAnswerId.trim())) {
     correctLetter = q.correctAnswerId.trim().toUpperCase();
   }
 
-  const rawExpl = q.explanation || "";
-  let methodHint = "";
-  let reason = rawExpl || "Căn cứ vào dữ kiện đề bài và kiến thức trọng tâm để xác định phương án đúng.";
-  const steps: string[] = [];
+  const isFillIn =
+    q.type === "fill-in" ||
+    q.type === "fill-in-the-blank" ||
+    q.type === "short_answer";
 
-  const methodMatch = rawExpl.match(/\*\*Phương pháp:\*\*([\s\S]*?)(?=\*\*Lời giải chi tiết:\*\*|\*\*Kết luận:\*\*|$)/);
-  if (methodMatch) {
-    const m = methodMatch[1].trim();
-    if (m) methodHint = m.replace(/^[-*•]\s*/, "");
-  }
+  const structuredHsi = q.hsi_solution ?? q.hsiSolution ?? null;
+  const normalizedHsi = structuredHsi
+    ? normalizeToHsiSolution(structuredHsi, q as any)
+    : q.explanation
+    ? normalizeToHsiSolution(q.explanation, q as any)
+    : null;
+  const effectiveStatus = resolveEffectiveVerificationStatus(
+    normalizedHsi,
+    q.verificationStatus
+  );
 
-  const detailMatch = rawExpl.match(/\*\*Lời giải chi tiết:\*\*([\s\S]*?)(?=\*\*Kết luận:\*\*|$)/);
-  if (detailMatch) {
-    const lines = detailMatch[1].split("\n").map((l) => l.trim()).filter(Boolean);
-    for (const l of lines) {
-      steps.push(l.replace(/^[-*•]\s*/, ""));
+  const rawExpl = q.explanation || normalizedHsi?.rendered_markdown || "";
+  let methodHint = extractMethodSummary(structuredHsi || rawExpl);
+  let reason =
+    rawExpl ||
+    "Căn cứ vào dữ kiện đề bài và kiến thức trọng tâm để xác định phương án đúng.";
+  let steps: string[] = [];
+  let trapWarning =
+    "Lưu ý đọc kỹ đề bài và loại trừ các phương án bẫy thường gặp trong đề thi HSA.";
+
+  if (structuredHsi && normalizedHsi) {
+    const fields = hsiSolutionToDailyQuizFields(normalizedHsi);
+    if (fields.methodHint) methodHint = fields.methodHint;
+    if (fields.steps.length > 0) {
+      steps = fields.steps;
+      reason = fields.reason;
     }
-    if (steps.length > 0) {
-      reason = steps.join("\n");
+    if (fields.trapWarning) {
+      trapWarning = fields.trapWarning;
     }
   } else if (rawExpl) {
-    const lines = rawExpl.split("\n").map((l) => l.trim()).filter(Boolean);
-    if (lines.length > 1) {
+    const trapLineMatch = rawExpl.match(/^(?:Lưu ý bẫy|Cảnh báo bẫy):\s*(.+)$/im);
+    if (trapLineMatch && trapLineMatch[1]) {
+      trapWarning = trapLineMatch[1].trim();
+    }
+
+    const detailMatch = rawExpl.match(
+      /\*\*(?:\d+\.\s*)?Lời giải(?: chi tiết)?:\*\*([\s\S]*?)(?=\*\*(?:\d+\.\s*)?Kết luận:\*\*|\*\*Đáp án:\*\*|\*\*Chẩn đoán:\*\*|^(?:Lưu ý bẫy|Ghi chú nhanh|Casio|Loại trừ phương án nhiễu):|$)/im
+    );
+    if (detailMatch && detailMatch[1]) {
+      const lines = detailMatch[1]
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
       for (const l of lines) {
-        steps.push(l);
+        steps.push(l.replace(/^[-*•]\s*/, ""));
       }
+      if (steps.length > 0) {
+        reason = steps.join("\n");
+      }
+    } else {
+      const bodyWithoutMeta = rawExpl
+        .replace(
+          /\*\*(?:\d+\.\s*)?Phương pháp[^*\n]*:\*\*[\s\S]*?(?=\*\*(?:\d+\.\s*)?Lời giải|- Bước \d+|$)/i,
+          ""
+        )
+        .replace(/\n*\*\*(?:Đáp án|Chẩn đoán|Kết luận)[^*\n]*:\*\*[\s\S]*$/i, "")
+        .trim();
+      const lines = (bodyWithoutMeta || rawExpl)
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
+      for (const l of lines) {
+        steps.push(l.replace(/^[-*•]\s*/, ""));
+      }
+      if (steps.length > 0) {
+        reason = steps.join("\n");
+      }
+    }
+  }
+
+  const finalConclusion = extractFinalConclusion(
+    structuredHsi || q,
+    isFillIn ? "short_answer" : "mcq"
+  );
+
+  if (
+    !q.correctAnswerId &&
+    finalConclusion &&
+    effectiveStatus !== "FAILED" &&
+    !normalizedHsi?.final_answer?.refused_forced_choice
+  ) {
+    if (!isFillIn) {
+      const inferredLetter = normalizeOptionLetter(finalConclusion);
+      if (inferredLetter) correctLetter = inferredLetter;
     }
   }
 
@@ -457,7 +759,6 @@ export function mapBankQuestionToSampleItem(
   else if (subjectTab === "science") badge = "Phần 3: Khoa Học";
   else if (subjectTab === "eng") badge = "Phần 3: Ngoại Ngữ";
 
-  const isFillIn = q.type === "fill-in" || q.type === "fill-in-the-blank";
   const indexInfo = `Môn: ${q.subject || (subjectTab === "science" ? scienceSubject : "HSA")}${
     q.topic ? ` · ${q.topic}` : ""
   } · ${isFillIn ? "Điền đáp án ngắn" : "Trắc nghiệm 4 lựa chọn"}`;
@@ -478,11 +779,16 @@ export function mapBankQuestionToSampleItem(
     hasImage: Boolean(q.imageUrl),
     imageSrc: q.imageUrl || undefined,
     options: options.length > 0 ? options : undefined,
-    correctAnswer: isFillIn ? String(q.correctAnswerId || "").trim() : correctLetter,
+    correctAnswer: isFillIn
+      ? String(q.correctAnswerId || finalConclusion || "").trim()
+      : correctLetter,
     methodHint,
     reason,
     steps: steps.length > 0 ? steps : [reason],
-    trapWarning: "Lưu ý đọc kỹ đề bài và loại trừ các phương án bẫy thường gặp trong đề thi HSA.",
+    trapWarning,
+    finalConclusion,
+    hsiSolution: normalizedHsi,
+    verificationStatus: effectiveStatus,
   };
 }
 

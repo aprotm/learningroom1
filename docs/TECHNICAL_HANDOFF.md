@@ -2,6 +2,8 @@
 ## HSA Master — Nền Tảng Thi Thử ĐGNL ĐHQGHN Chuẩn Hóa
 
 > **Mục đích tài liệu:** Đóng gói toàn bộ kiến trúc kỹ thuật, cấu trúc thư mục, luồng dữ liệu (data flow), đặc tả mô hình đề thi (JSON Schema) và quy trình vận hành để phục vụ công tác chuyển giao công nghệ, phân định ranh giới giữa **Phát triển Kỹ thuật (Web Dev)** và **Biên tập Nội dung (Content Editor)**.
+>
+> **Điểm vào bắt buộc khi chuyển giao (Canonical Web Workflow):** Mọi kỹ sư và AI Agent tiếp nhận dự án **luôn mở trước** tệp sơ đồ tương tác [docs/architecture/hsa-web-workflow.html](architecture/hsa-web-workflow.html) (nguồn: `.archify/workflow-hsa-web-platform-20261217-204050/candidate.json`) để nắm toàn bộ luồng Thí sinh CBT, Auth/RBAC, Thông báo và Lưu trữ kèm tọa độ mã nguồn (`sources`).
 
 ---
 
@@ -221,6 +223,8 @@ hsa-practice-platform/
 ---
 
 ## PHẦN 5: CÁC LUỒNG VẬN HÀNH CHÍNH (KEY RUNTIME WORKFLOWS)
+
+> **Sơ đồ tương tác chuẩn (Canonical Workflow):** Xem bản đầy đủ kèm tọa độ mã nguồn (`sources`), phân luồng Thông báo và cổng RBAC tại [docs/architecture/hsa-web-workflow.html](architecture/hsa-web-workflow.html).
 
 ```mermaid
 flowchart TD

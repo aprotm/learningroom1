@@ -113,38 +113,38 @@ export function ScoreProgressionChart({
   // Honest Empty State when user has taken 0 exams
   if (attempts.length === 0) {
     return (
-      <section className="w-full fervid-card p-5">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 border-b border-[#E7E8EA]">
+      <section className="w-full bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#821A2C] uppercase tracking-wider">
-              <BarChart3 className="w-3.5 h-3.5 text-[#821A2C]" />
+            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
+              <BarChart3 className="w-3.5 h-3.5 text-[#2563EB]" />
               Bảng Phân Tích Tiến Độ Khảo Thí
             </div>
-            <h2 className="text-base sm:text-lg font-bold text-[#1A1315] tracking-tight">
+            <h2 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight">
               Lịch Sử Điểm Thi &amp; Năng Lực 3 Phần
             </h2>
           </div>
-          <span className="px-2.5 py-0.5 rounded-lg bg-[#FAF7F5] text-[#6B5A5E] border border-[#E7E8EA] text-xs font-bold">
+          <span className="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold">
             Chưa có bài thi nào
           </span>
         </div>
 
-        <div className="mt-4 chalkboard-surface rounded-2xl p-6 text-center flex flex-col items-center">
-          <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-[#FACC15] mb-2.5">
+        <div className="mt-4 bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 text-center flex flex-col items-center">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#2563EB] mb-2.5">
             <BarChart3 className="w-5 h-5" />
           </div>
-          <h3 className="text-sm sm:text-base font-bold text-white mb-1">
+          <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1">
             Bạn chưa hoàn thành bài thi nào
           </h3>
-          <p className="text-xs text-white/80 leading-relaxed max-w-md mb-4">
+          <p className="text-xs text-slate-600 leading-relaxed max-w-md mb-4">
             Biểu đồ tiến trình và thống kê tỷ lệ đúng theo 3 phần thi (Toán - Ngữ văn - Khoa học/Tiếng Anh) sẽ tự động kích hoạt ngay sau khi bạn nộp đề đầu tiên.
           </p>
           <Link
             href="/exams"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-white hover:bg-[#FFF0F2] text-[#490012] text-xs font-bold transition-all cursor-pointer shadow-sm"
+            className="min-h-[40px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors cursor-pointer shadow-2xs"
           >
             <span>Vào Kho Đề Thi HSA (150 Câu)</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#821A2C]" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </section>
@@ -187,15 +187,15 @@ export function ScoreProgressionChart({
   };
 
   return (
-    <section className="w-full fervid-card p-5 space-y-4">
+    <section className="w-full bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
       {/* Compact Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E7E8EA]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
         <div>
-          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#821A2C] uppercase tracking-wider">
-            <BarChart3 className="w-3.5 h-3.5 text-[#821A2C]" />
+          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
+            <BarChart3 className="w-3.5 h-3.5 text-[#2563EB]" />
             Tiến Trình Điểm Khảo Thí Thực Tế
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-[#1A1315] tracking-tight">
+          <h2 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight">
             Lịch Sử Điểm Số Qua Từng Lần Thi
           </h2>
         </div>
@@ -205,16 +205,16 @@ export function ScoreProgressionChart({
             <button
               type="button"
               onClick={() => setShowZeroAttempts((prev) => !prev)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF7F5] hover:bg-[#FFF0F2] text-[#4A4244] font-semibold border border-[#E7E8EA] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-blue-50 text-slate-700 font-semibold border border-slate-200 cursor-pointer transition-colors"
             >
               {showZeroAttempts ? (
                 <>
-                  <EyeOff className="w-3.5 h-3.5 text-[#821A2C]" />
+                  <EyeOff className="w-3.5 h-3.5 text-[#2563EB]" />
                   <span>Ẩn {zeroCount} lượt 0đ</span>
                 </>
               ) : (
                 <>
-                  <Eye className="w-3.5 h-3.5 text-[#821A2C]" />
+                  <Eye className="w-3.5 h-3.5 text-[#2563EB]" />
                   <span>Hiện cả {zeroCount} lượt 0đ</span>
                 </>
               )}
@@ -223,43 +223,43 @@ export function ScoreProgressionChart({
           {scoreTrend && (
             <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold border ${
               scoreTrend.isPositive 
-                ? "bg-emerald-50 text-emerald-800 border-emerald-200" 
-                : "bg-amber-50 text-amber-900 border-amber-200"
+                ? "bg-emerald-50 text-[#059669] border-emerald-200" 
+                : "bg-amber-50 text-amber-800 border-amber-200"
             }`}>
               {scoreTrend.isPositive ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
               {scoreTrend.text}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#38000D] text-[#FACC15] font-mono font-bold">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#1D4ED8] border border-blue-200 font-mono font-bold">
             <Target className="w-3.5 h-3.5" />
             Đích: {targetScore}đ
           </span>
         </div>
       </div>
 
-      {/* DEEP BURGUNDY PROGRESSION BOARD */}
-      <div className="w-full chalkboard-surface rounded-2xl p-4 sm:p-5 relative">
+      {/* CLEAN ACADEMIC PAPER PROGRESSION CHART */}
+      <div className="w-full bg-[#F8FAFC] border border-slate-200 rounded-2xl p-4 sm:p-5 relative">
         {activeAttempts.length === 0 ? (
           /* Smart Notice when all attempts are 0đ */
           <div className="py-5 px-4 text-center flex flex-col items-center justify-center space-y-2.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FACC15] text-xs font-mono font-bold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-mono font-bold">
               <span>Đã ẩn {zeroCount} lượt mở đề bỏ trống (0/150 điểm)</span>
             </div>
-            <p className="text-xs text-white/80 max-w-md leading-relaxed">
+            <p className="text-xs text-slate-600 max-w-md leading-relaxed">
               Hệ thống tự động thu gọn các lượt mở đề thử nghiệm chưa làm bài (0đ) để giữ bảng tiến độ gọn gàng. Hãy nộp ít nhất 1 đề có làm bài để vẽ đường điểm thực tế.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               <Link
                 href="/exams"
-                className="px-4 py-2 rounded-xl bg-white hover:bg-[#FFF0F2] text-[#490012] text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+                className="min-h-[38px] px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-2xs"
               >
                 <span>Làm Đề Khảo Thí Ngay</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#821A2C]" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <button
                 type="button"
                 onClick={() => setShowZeroAttempts(true)}
-                className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold cursor-pointer transition-colors"
+                className="min-h-[38px] px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer transition-colors"
               >
                 Vẫn xem biểu đồ {zeroCount} lượt 0đ
               </button>
@@ -273,9 +273,9 @@ export function ScoreProgressionChart({
                 className="w-full h-auto min-w-[440px] select-none"
               >
                 <defs>
-                  <linearGradient id="chalkAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FACC15" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#FACC15" stopOpacity="0.0" />
+                  <linearGradient id="cobaltAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#2563EB" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#2563EB" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
 
@@ -289,7 +289,7 @@ export function ScoreProgressionChart({
                         y1={y}
                         x2={padLeft + chartW}
                         y2={y}
-                        stroke="rgba(255, 255, 255, 0.16)"
+                        stroke="rgba(15, 23, 42, 0.12)"
                         strokeWidth="1"
                         strokeDasharray={val === 0 ? "none" : "3 3"}
                       />
@@ -297,7 +297,7 @@ export function ScoreProgressionChart({
                         x={padLeft - 6}
                         y={y + 4}
                         textAnchor="end"
-                        className="text-xs font-mono fill-white/75 font-semibold"
+                        className="text-xs font-mono fill-slate-600 font-semibold"
                       >
                         {val}đ
                       </text>
@@ -311,7 +311,7 @@ export function ScoreProgressionChart({
                   y1={targetY}
                   x2={padLeft + chartW}
                   y2={targetY}
-                  stroke="#6EE7B7"
+                  stroke="#059669"
                   strokeWidth="1.5"
                   strokeDasharray="5 4"
                 />
@@ -319,16 +319,16 @@ export function ScoreProgressionChart({
                   x={padLeft + chartW - 4}
                   y={targetY - 5}
                   textAnchor="end"
-                  className="text-xs font-mono font-bold fill-[#6EE7B7]"
+                  className="text-xs font-mono font-bold fill-[#059669]"
                 >
                   Mục tiêu {targetScore}đ
                 </text>
 
-                {/* Gold Area Fill under the curve */}
+                {/* Cobalt Area Fill under the curve */}
                 {points.length >= 2 && (
                   <polygon
                     points={areaPolygonPoints}
-                    fill="url(#chalkAreaGradient)"
+                    fill="url(#cobaltAreaGradient)"
                   />
                 )}
 
@@ -337,7 +337,7 @@ export function ScoreProgressionChart({
                   <polyline
                     points={polylinePoints}
                     fill="none"
-                    stroke="#FACC15"
+                    stroke="#2563EB"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -361,7 +361,7 @@ export function ScoreProgressionChart({
                           cx={p.x}
                           cy={p.y}
                           r="8"
-                          className="fill-[#FACC15]/25 animate-ping"
+                          className="fill-[#2563EB]/15"
                         />
                       )}
 
@@ -369,7 +369,7 @@ export function ScoreProgressionChart({
                         cx={p.x}
                         cy={p.y}
                         r={isHovered ? 6 : 4.5}
-                        className="fill-[#38000D] stroke-[#FACC15] stroke-2 transition-all duration-150"
+                        className="fill-white stroke-[#2563EB] stroke-2 transition-colors duration-150"
                       />
 
                       <text
@@ -377,7 +377,7 @@ export function ScoreProgressionChart({
                         y={p.y - 8}
                         textAnchor="middle"
                         className={`text-xs font-mono font-bold ${
-                          isHovered ? "fill-[#FACC15]" : "fill-white"
+                          isHovered ? "fill-[#2563EB]" : "fill-[#0F172A]"
                         }`}
                       >
                         {p.score}đ
@@ -387,7 +387,7 @@ export function ScoreProgressionChart({
                         x={p.x}
                         y={padTop + chartH + 16}
                         textAnchor="middle"
-                        className="text-xs font-mono fill-white/75 font-medium"
+                        className="text-xs font-mono fill-slate-600 font-medium"
                       >
                         {formatDateLabel(p.date)}
                       </text>
@@ -399,23 +399,23 @@ export function ScoreProgressionChart({
 
             {/* Hover Information Banner */}
             {hoveredIndex !== null && points[hoveredIndex] ? (
-              <div className="mt-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-white">
+              <div className="mt-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-[#0F172A]">
                 <span className="font-bold truncate max-w-xs">
                   {points[hoveredIndex].title}
                 </span>
                 <div className="flex items-center gap-3">
-                  <span className="text-white/80 flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-[#FACC15]" />
+                  <span className="text-slate-600 flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
                     {new Date(points[hoveredIndex].date).toLocaleDateString("vi-VN")}
                   </span>
-                  <span className="font-mono font-bold text-[#FACC15]">
+                  <span className="font-mono font-bold text-[#2563EB]">
                     {points[hoveredIndex].score} / 150đ
                   </span>
                 </div>
               </div>
             ) : (
-              <div className="mt-1 flex items-center justify-between text-xs text-white/75">
-                <span>Đường vàng: Điểm thực tế • Đường xanh: Đích {targetScore}đ</span>
+              <div className="mt-1 flex items-center justify-between text-xs text-slate-600">
+                <span>Đường xanh dương: Điểm thực tế • Đường xanh lá: Đích {targetScore}đ</span>
                 <span>Chạm mốc điểm để xem đề</span>
               </div>
             )}
@@ -427,76 +427,76 @@ export function ScoreProgressionChart({
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-[#821A2C]" />
-            <h3 className="text-xs font-bold text-[#1A1315] uppercase tracking-wider">
+            <Layers className="w-3.5 h-3.5 text-[#2563EB]" />
+            <h3 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider">
               Tỷ Lệ Đúng Theo 3 Phần Thi Chuẩn HSA
             </h3>
           </div>
-          <span className="text-xs text-[#6B5A5E] font-medium">
+          <span className="text-xs text-slate-600 font-medium">
             Tổng hợp thực tế
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {/* Section 1: Quantitative */}
-          <div className="p-3.5 rounded-xl bg-[#FAF7F5] border border-[#E7E8EA] flex flex-col justify-between">
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-1">
-              <span className="text-xs font-bold uppercase text-[#821A2C]">
+              <span className="text-xs font-bold uppercase text-[#2563EB]">
                 P1: Toán học
               </span>
-              <span className="text-xs font-mono font-bold text-[#1A1315]">
+              <span className="text-xs font-mono font-bold text-[#0F172A]">
                 {sectionBreakdown.quant.total > 0 ? `${sectionBreakdown.quant.acc}%` : "--"}
               </span>
             </div>
-            <div className="text-xs text-[#6B5A5E] mt-0.5 font-mono">
+            <div className="text-xs text-slate-600 mt-0.5 font-mono">
               Đúng {sectionBreakdown.quant.correct}/{sectionBreakdown.quant.total} câu
             </div>
-            <div className="w-full bg-[#EFEAE8] h-1.5 rounded-full overflow-hidden mt-2">
+            <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-2">
               <div 
-                className="bg-[#821A2C] h-full rounded-full transition-all duration-500" 
-                style={{ width: `${sectionBreakdown.quant.acc}%` }}
+                className="bg-[#2563EB] h-full w-full rounded-full origin-left transition-transform duration-300" 
+                style={{ transform: `scaleX(${Math.max(0, Math.min(1, sectionBreakdown.quant.acc / 100))})` }}
               />
             </div>
           </div>
 
           {/* Section 2: Qualitative */}
-          <div className="p-3.5 rounded-xl bg-[#FAF7F5] border border-[#E7E8EA] flex flex-col justify-between">
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-1">
-              <span className="text-xs font-bold uppercase text-[#B45309]">
+              <span className="text-xs font-bold uppercase text-amber-800">
                 P2: Ngữ văn
               </span>
-              <span className="text-xs font-mono font-bold text-[#1A1315]">
+              <span className="text-xs font-mono font-bold text-[#0F172A]">
                 {sectionBreakdown.qual.total > 0 ? `${sectionBreakdown.qual.acc}%` : "--"}
               </span>
             </div>
-            <div className="text-xs text-[#6B5A5E] mt-0.5 font-mono">
+            <div className="text-xs text-slate-600 mt-0.5 font-mono">
               Đúng {sectionBreakdown.qual.correct}/{sectionBreakdown.qual.total} câu
             </div>
-            <div className="w-full bg-[#EFEAE8] h-1.5 rounded-full overflow-hidden mt-2">
+            <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-2">
               <div 
-                className="bg-[#D97706] h-full rounded-full transition-all duration-500" 
-                style={{ width: `${sectionBreakdown.qual.acc}%` }}
+                className="bg-[#D97706] h-full w-full rounded-full origin-left transition-transform duration-300" 
+                style={{ transform: `scaleX(${Math.max(0, Math.min(1, sectionBreakdown.qual.acc / 100))})` }}
               />
             </div>
           </div>
 
           {/* Section 3: Science / English */}
-          <div className="p-3.5 rounded-xl bg-[#FAF7F5] border border-[#E7E8EA] flex flex-col justify-between">
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-1">
-              <span className="text-xs font-bold uppercase text-[#0F766E] truncate">
+              <span className="text-xs font-bold uppercase text-[#059669] truncate">
                 P3: {sectionBreakdown.sci.trackName}
               </span>
-              <span className="text-xs font-mono font-bold text-[#1A1315]">
+              <span className="text-xs font-mono font-bold text-[#0F172A]">
                 {sectionBreakdown.sci.total > 0 ? `${sectionBreakdown.sci.acc}%` : "--"}
               </span>
             </div>
-            <div className="text-xs text-[#6B5A5E] mt-0.5 font-mono">
+            <div className="text-xs text-slate-600 mt-0.5 font-mono">
               Đúng {sectionBreakdown.sci.correct}/{sectionBreakdown.sci.total} câu
             </div>
-            <div className="w-full bg-[#EFEAE8] h-1.5 rounded-full overflow-hidden mt-2">
+            <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-2">
               <div 
-                className="bg-[#0F766E] h-full rounded-full transition-all duration-500" 
-                style={{ width: `${sectionBreakdown.sci.acc}%` }}
+                className="bg-[#059669] h-full w-full rounded-full origin-left transition-transform duration-300" 
+                style={{ transform: `scaleX(${Math.max(0, Math.min(1, sectionBreakdown.sci.acc / 100))})` }}
               />
             </div>
           </div>

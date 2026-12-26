@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { X, ZoomIn, ZoomOut, RotateCcw, Maximize2 } from "lucide-react";
+import { AccessibleDialog } from "@/components/ui/AccessibleDialog";
 
 interface ImageLightboxProps {
   src: string;
@@ -18,26 +19,8 @@ export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps)
     if (isOpen) {
       setScale(1);
       setRotation(0);
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
     }
-    return () => {
-      document.body.style.overflow = "";
-    };
   }, [isOpen]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
 
   const handleZoomIn = () => setScale((prev) => Math.min(prev + 0.3, 3.5));
   const handleZoomOut = () => setScale((prev) => Math.max(prev - 0.3, 0.5));
@@ -48,19 +31,27 @@ export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps)
   const handleRotate = () => setRotation((prev) => (prev + 90) % 360);
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-between p-4 animate-in fade-in duration-200">
+    <AccessibleDialog
+      open={isOpen}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      variant="fullscreen"
+      srOnlyTitle={alt || "Hình ảnh minh họa / Đồ thị bài toán"}
+    >
       {/* Top Controls Bar */}
       <div className="w-full max-w-4xl flex items-center justify-between gap-4 text-white z-10 py-2">
-        <div className="text-xs sm:text-sm font-black text-slate-300 truncate">
+        <div className="text-xs sm:text-sm font-bold text-slate-200 truncate">
           {alt || "Hình ảnh minh họa / Đồ thị bài toán"} ({Math.round(scale * 100)}%)
         </div>
 
         {/* Toolbar */}
-        <div className="flex items-center gap-2 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-700 shadow-xl">
+        <div className="flex items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-700 shadow-xl">
           <button
             type="button"
             onClick={handleZoomIn}
-            className="p-2 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+            aria-label="Phóng to"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
             title="Phóng to (+)"
           >
             <ZoomIn className="w-4 h-4" />
@@ -68,7 +59,8 @@ export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps)
           <button
             type="button"
             onClick={handleZoomOut}
-            className="p-2 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+            aria-label="Thu nhỏ"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
             title="Thu nhỏ (-)"
           >
             <ZoomOut className="w-4 h-4" />
@@ -76,7 +68,8 @@ export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps)
           <button
             type="button"
             onClick={handleRotate}
-            className="p-2 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+            aria-label="Xoay ảnh 90 độ"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
             title="Xoay ảnh 90°"
           >
             <RotateCcw className="w-4 h-4" />
@@ -84,7 +77,8 @@ export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps)
           <button
             type="button"
             onClick={handleReset}
-            className="p-2 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+            aria-label="Đặt lại kích thước gốc"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
             title="Đặt lại kích thước gốc"
           >
             <Maximize2 className="w-4 h-4" />
@@ -93,7 +87,8 @@ export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps)
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white transition-colors cursor-pointer"
+            aria-label="Đóng ảnh"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl bg-[#DC2626] hover:bg-red-700 text-white transition-colors cursor-pointer"
             title="Đóng (Esc)"
           >
             <X className="w-4 h-4" />
@@ -123,9 +118,9 @@ export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps)
       </div>
 
       {/* Bottom Hint */}
-      <div className="text-[11px] sm:text-xs text-slate-400 pb-2">
+      <div className="text-xs text-slate-300 pb-2">
         Nhấn <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">ESC</kbd> hoặc nhấp ra ngoài để đóng
       </div>
-    </div>
+    </AccessibleDialog>
   );
 }

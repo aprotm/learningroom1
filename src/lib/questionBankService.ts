@@ -16,6 +16,7 @@ import { calculateQualityScore } from "./questionHealthService";
 import { validateQuestionConstraints, validateExamAssemblyConstraints, autoRemediateQuestion } from "./examConstraintValidator";
 import { resolveQuestionTopic } from "./classifierService";
 import { tursoDb, isTursoActive } from "./turso";
+import { deriveQuestionValidationStatus } from "./hsiSolutionAdapter";
 
 const DB_DIR = path.join(process.cwd(), "src", "data", "db");
 const QUESTION_BANK_FILE = path.join(DB_DIR, "question_bank.json");
@@ -129,6 +130,8 @@ async function autoMigrateExistingQuestions() {
                       groupId: isPartOfGroup ? `grp_${exam.id}_${q.contextId}` : undefined,
                       isGroup: isPartOfGroup,
                       sharedPassage: ctx ? ctx.text : undefined,
+                      validationStatus: deriveQuestionValidationStatus(q as any, "unverified"),
+                      hsi_solution: (q as any).hsi_solution ?? (q as any).hsiSolution,
                       source: exam.title,
                       createdAt: new Date().toISOString(),
                     });
@@ -180,10 +183,18 @@ export async function initQuestionBank() {
       const list: BankQuestion[] = JSON.parse(raw);
       questionsCache = new Map(
         list.map((q) => {
-          if (!q.topic || q.topic === "Unknown") {
-            q.topic = resolveQuestionTopic(q.id, q.text, q.section, q.subject, q.explanation);
+          const cloned: BankQuestion = { ...q };
+          if (!cloned.topic || cloned.topic === "Unknown") {
+            cloned.topic = resolveQuestionTopic(
+              cloned.id,
+              cloned.text,
+              cloned.section,
+              cloned.subject,
+              cloned.explanation
+            );
           }
-          return [q.id, q];
+          cloned.validationStatus = deriveQuestionValidationStatus(cloned, "unverified");
+          return [cloned.id, cloned];
         })
       );
     } catch (e) {
@@ -269,7 +280,9 @@ export const questionBank = {
     }
 
     if (filters?.validationStatus) {
-      list = list.filter((q) => (q.validationStatus || "validated") === filters.validationStatus);
+      list = list.filter(
+        (q) => deriveQuestionValidationStatus(q, "unverified") === filters.validationStatus
+      );
     }
 
     if (filters?.minQualityScore !== undefined) {
@@ -346,7 +359,7 @@ export const questionBank = {
         id,
         imageUrl: resolvedImageUrl,
         keyImageUrl: resolvedKeyImageUrl,
-        validationStatus: raw.validationStatus || "validated",
+        validationStatus: deriveQuestionValidationStatus(raw as any, "unverified"),
         version: raw.version || 1,
         createdAt: new Date().toISOString(),
       };
@@ -397,6 +410,7 @@ export const questionBank = {
       version: (existing.version || 1) + 1,
       updatedAt: new Date().toISOString(),
     };
+    updated.validationStatus = deriveQuestionValidationStatus(updated, "unverified");
 
     // Explicitly delete images when cleared/set to null or empty string
     if ("imageUrl" in updates && (!updates.imageUrl || updates.imageUrl === "")) {

@@ -5,21 +5,14 @@ import { Footer } from "@/components/layout/Footer";
 import { ExamCard } from "@/components/exam/ExamCard";
 import { HsaSectionExamHub } from "@/components/exam/HsaSectionExamHub";
 import { ExamCategory } from "@/types/exam";
-import { 
-  Search, 
-  Clock, 
-  Layers, 
-  BookOpen, 
-  Calculator, 
-  FileText, 
-  Compass, 
-  Globe2, 
-  Sparkles,
-  Flame,
-  CheckCircle2,
-  GraduationCap,
-  TrendingUp,
-  Zap
+import {
+  Search,
+  Layers,
+  BookOpen,
+  Calculator,
+  FileText,
+  Compass,
+  Globe2,
 } from "lucide-react";
 
 export const revalidate = 30;
@@ -68,33 +61,30 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
       <main className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-12 flex-1 space-y-8">
         
         {/* ===== HERO BANNER KHO ĐỀ (GIAO DIỆN SÁNG CHUẨN MỰC) ===== */}
-        <div className="bg-white text-slate-900 p-6 sm:p-10 rounded-3xl border border-slate-200/90 shadow-xs relative overflow-hidden space-y-6">
+        <div className="bg-white text-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 relative overflow-hidden space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
-            <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold uppercase tracking-wider">
-                <GraduationCap className="w-4 h-4 text-blue-600" /> Ngân Hàng Đề Khảo Thí ĐGNL HSA
-              </div>
-              <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-slate-900">
-                Kho Đề Thi Thử HSA ĐHQGHN Chuẩn Hóa
+            <div className="space-y-2 max-w-2xl">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-slate-900">
+                Kho Đề Thi Thử HSA ĐHQGHN
               </h1>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Tuyển tập đề thi thử ĐGNL Đại học Quốc gia Hà Nội mô phỏng phòng thi thật, đếm ngược từng phần độc lập và giải thích chi tiết đáp án.
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Tuyển tập đề thi thử mô phỏng phòng thi máy tính, đếm ngược từng phần độc lập và giải thích chi tiết đáp án.
               </p>
             </div>
 
-            {/* Quick 3 Stat Pills */}
-            <div className="grid grid-cols-3 gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-center shrink-0">
-              <div className="space-y-0.5">
-                <div className="text-xl sm:text-2xl font-black text-blue-600">{allExams.length}</div>
-                <div className="text-[11px] text-slate-500 font-medium">Đề có sẵn</div>
+            {/* Quick 3 Stat Strip */}
+            <div className="grid grid-cols-3 gap-3 p-4 bg-[#F8FAFC] rounded-xl border border-slate-200 text-center shrink-0">
+              <div className="space-y-0.5 px-2">
+                <div className="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">{allExams.length}</div>
+                <div className="text-xs text-slate-600 font-medium">Đề có sẵn</div>
               </div>
               <div className="space-y-0.5 border-x border-slate-200 px-3">
-                <div className="text-xl sm:text-2xl font-black text-emerald-600">150</div>
-                <div className="text-[11px] text-slate-500 font-medium">Câu / Đề Full</div>
+                <div className="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">150</div>
+                <div className="text-xs text-slate-600 font-medium">Câu / Đề Full</div>
               </div>
-              <div className="space-y-0.5">
-                <div className="text-xl sm:text-2xl font-black text-purple-600">195p</div>
-                <div className="text-[11px] text-slate-500 font-medium">Chuẩn HSA</div>
+              <div className="space-y-0.5 px-2">
+                <div className="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">195p</div>
+                <div className="text-xs text-slate-600 font-medium">Chuẩn HSA</div>
               </div>
             </div>
           </div>
