@@ -53,5 +53,10 @@ __pycache__/
 *.bak
 .pipeline_cache.json
 src/data/exams/.backup/
+src/data/lessons/.backups/
 logs/
+
+# runtime databases & private question bank (keep sample only)
+src/data/db/*.json
+!src/data/db/question_bank.sample.json
 
