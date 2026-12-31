@@ -465,12 +465,12 @@ export function CleanTechHomePage({
         <HsaProblemMethodSection />
 
         {/* PRODUCT A: HSA EXAM MATRIX SUMMARY */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <ExamStructureMatrix />
         </div>
 
         {/* PRODUCT B: DAILY QUIZ CBT TERMINAL */}
-        <section id="sample-question" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 relative">
+        <section id="sample-question" className="scroll-mt-24 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-2xl mx-auto text-center space-y-2.5 mb-8">
             <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#141413] tracking-[-0.02em]">
               Câu hỏi mỗi ngày trên giao diện máy tính
@@ -1208,12 +1208,12 @@ export function CleanTechHomePage({
         </section>
 
         {/* PRODUCT C: BENCHMARK EXPLORER (432 MAJORS) */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <TargetScoreCalculator />
         </div>
 
         {/* PRODUCT D: CURATED EXAM CATALOG */}
-        <section id="catalog" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 pt-2">
+        <section id="catalog" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-2">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E6E2D8] pb-5">
             <div className="space-y-1.5">

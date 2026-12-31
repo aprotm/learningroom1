@@ -24,12 +24,12 @@ export const metadata: Metadata = {
 
 export default function HandbookPage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-[#FAF9F5] text-[#141413] flex flex-col font-sans selection:bg-[#047857] selection:text-white">
       {/* Thanh dieu huong */}
       <Header />
 
       {/* Vung noi dung tuong tac chinh */}
-      <main className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-10 flex-1 space-y-8">
+      <main className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex-1 space-y-8">
         <HandbookClient />
       </main>
 

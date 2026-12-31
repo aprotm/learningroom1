@@ -32,7 +32,7 @@ export function HeaderContainer({ children }: { children: React.ReactNode }) {
             : "bg-[#FAF9F5]/90 backdrop-blur-xs border-b border-[#E6E2D8]/60 py-3 px-3 sm:px-6"
         }`}
       >
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-[1440px] mx-auto px-1 sm:px-2 flex items-center justify-between gap-2 sm:gap-4">
           {children}
         </div>
       </div>

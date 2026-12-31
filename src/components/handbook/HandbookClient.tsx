@@ -480,17 +480,17 @@ export function HandbookClient({ initialFormulas }: HandbookClientProps) {
                     </div>
 
                     {/* Vùng hiển thị công thức Toán học KaTeX */}
-                    <div className="py-3 px-4 bg-white rounded-xl border border-slate-200/90 text-center overflow-x-auto text-[#0F172A] shadow-2xs">
+                    <div className="py-4 px-5 bg-[#FAF9F5] rounded-xl border border-[#E6E2D8] text-center overflow-x-auto text-[#141413] text-[15px] [&_.katex-display]:my-1 [&_.katex-display]:whitespace-nowrap">
                       <MathText text={`$$${cleanLatex}$$`} />
                     </div>
 
                     {/* Bản chất & Mẹo giải nhanh */}
                     {formula.note && (
-                      <div className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100 flex items-start gap-2">
-                        <span className="font-bold text-[#2563EB] shrink-0 font-mono">
+                      <div className="text-sm text-[#44403C] leading-relaxed bg-[#FAF9F5] p-3.5 rounded-xl border border-[#E6E2D8] flex items-start gap-2">
+                        <span className="font-semibold text-[#047857] shrink-0">
                           Mấu chốt:
                         </span>
-                        <div className="flex-1">
+                        <div className="flex-1 min-w-0">
                           <MathText text={formula.note} />
                         </div>
                       </div>
@@ -498,12 +498,12 @@ export function HandbookClient({ initialFormulas }: HandbookClientProps) {
 
                     {/* Mẹo bấm máy tính Casio fx-580VN X */}
                     {formula.casioTip && (
-                      <div className="text-xs text-amber-950 bg-amber-50/80 p-3 rounded-xl border border-amber-200/80 space-y-1">
-                        <div className="font-bold font-mono text-[11px] text-amber-800 flex items-center gap-1.5">
-                          <Calculator className="w-3.5 h-3.5 text-amber-600" />
-                          <span>Quy trình Casio fx-580VN X (30s):</span>
+                      <div className="text-sm text-[#141413] bg-[#FBF2EE] p-3.5 rounded-xl border border-[#F0D5C8] space-y-1">
+                        <div className="font-semibold text-xs text-[#9A4326] flex items-center gap-1.5">
+                          <Calculator className="w-4 h-4 text-[#9A4326]" />
+                          <span>Quy trình Casio fx-580VN X:</span>
                         </div>
-                        <div className="leading-relaxed font-medium">
+                        <div className="leading-relaxed">
                           <MathText text={formula.casioTip} />
                         </div>
                       </div>
@@ -511,12 +511,12 @@ export function HandbookClient({ initialFormulas }: HandbookClientProps) {
 
                     {/* Cảnh báo bẫy thi thường gặp */}
                     {formula.trapWarning && (
-                      <div className="text-xs text-rose-950 bg-rose-50/70 p-3 rounded-xl border border-rose-200/80 space-y-1">
-                        <div className="font-bold font-mono text-[11px] text-rose-700 flex items-center gap-1.5">
-                          <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+                      <div className="text-sm text-[#141413] bg-[#FEF2F2] p-3.5 rounded-xl border border-[#FECACA] space-y-1">
+                        <div className="font-semibold text-xs text-[#B4342E] flex items-center gap-1.5">
+                          <AlertTriangle className="w-4 h-4 text-[#B4342E]" />
                           <span>Cảnh báo bẫy thi HSA:</span>
                         </div>
-                        <div className="leading-relaxed font-medium">
+                        <div className="leading-relaxed">
                           <MathText text={formula.trapWarning} />
                         </div>
                       </div>

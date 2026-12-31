@@ -71,7 +71,7 @@ export default async function StudentDashboardPage({ searchParams }: StudentDash
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#141413] flex flex-col font-sans selection:bg-[#047857] selection:text-white">
       <Header />
-      <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 flex-1">
+      <main className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 flex-1">
         <StudentDashboardView
           session={effectiveSession}
           stats={stats}

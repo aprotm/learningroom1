@@ -47,7 +47,7 @@ export function HsaProblemMethodSection() {
   return (
     <section
       aria-labelledby="problem-method-heading"
-      className="max-w-6xl mx-auto px-4 sm:px-6"
+      className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"
     >
       <div className="rounded-2xl bg-[#F2EFE9] border border-[#E6E2D8] p-6 sm:p-10">
         <div className="max-w-2xl space-y-3 pb-8 border-b border-[#E6E2D8]">

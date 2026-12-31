@@ -36,7 +36,7 @@ export function HsaFaqSection() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8"
+      className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8"
     >
       <div className="space-y-2.5 text-center">
         <h2

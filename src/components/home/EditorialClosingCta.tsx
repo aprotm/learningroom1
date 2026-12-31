@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 
 export function EditorialClosingCta() {
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-6">
+    <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-6">
       <div className="rounded-2xl bg-[#F2EFE9] border border-[#E6E2D8] px-6 py-12 sm:px-12 sm:py-14 text-center space-y-6">
         <div className="max-w-2xl mx-auto space-y-3">
           <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#141413] tracking-[-0.02em] leading-[1.2]">
