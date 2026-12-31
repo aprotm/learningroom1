@@ -2,6 +2,12 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { getCurrentSession } from "@/lib/auth";
+import { auditRepository } from "@/adapters/jsonAuditRepository";
+import {
+  StudioQuarantinePostSchema,
+  assertSafeChildPath,
+  sanitizeStudioError,
+} from "@/lib/studioSecurity";
 
 const EXAMS_DIR = path.join(process.cwd(), "src", "data", "exams");
 const QB_PATH = path.join(process.cwd(), "src", "data", "db", "question_bank.json");
@@ -40,13 +46,22 @@ function saveQuarantinedList(list: QuarantinedItem[]) {
 export async function GET(request: Request) {
   try {
     const session = await getCurrentSession();
-    if (!session || session.role !== "admin") {
-      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    if (!session) {
+      return NextResponse.json(
+        { success: false, error: "Chưa xác thực phiên làm việc." },
+        { status: 401 }
+      );
+    }
+    if (session.role !== "admin") {
+      return NextResponse.json(
+        { success: false, error: "Không đủ quyền quản trị." },
+        { status: 403 }
+      );
     }
 
     const { searchParams } = new URL(request.url);
     const reason = searchParams.get("reason");
-    const search = searchParams.get("search")?.toLowerCase();
+    const search = searchParams.get("search")?.trim().toLowerCase();
 
     let list = loadQuarantinedList();
 
@@ -75,10 +90,16 @@ export async function GET(request: Request) {
       items: list,
       stats,
     });
-  } catch (error: any) {
-    console.error("Quarantine API GET Error:", error);
+  } catch (error) {
     return NextResponse.json(
-      { success: false, error: error.message || "Failed to fetch quarantine list" },
+      {
+        success: false,
+        error: sanitizeStudioError(
+          "Quarantine API GET Error:",
+          error,
+          "Không thể tải danh sách câu hỏi cách ly."
+        ),
+      },
       { status: 500 }
     );
   }
@@ -87,26 +108,56 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const session = await getCurrentSession();
-    if (!session || session.role !== "admin") {
-      return NextResponse.json({ error: "Unauthorized. Admin required." }, { status: 403 });
+    if (!session) {
+      return NextResponse.json(
+        { success: false, error: "Chưa xác thực phiên làm việc." },
+        { status: 401 }
+      );
+    }
+    if (session.role !== "admin") {
+      return NextResponse.json(
+        { success: false, error: "Không đủ quyền quản trị." },
+        { status: 403 }
+      );
     }
 
-    const body = await request.json();
-    const { action, questionId, imageUrl, text, explanation, reason } = body;
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, error: "Dữ liệu yêu cầu không đúng định dạng JSON." },
+        { status: 400 }
+      );
+    }
+
+    const parsed = StudioQuarantinePostSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: parsed.error.issues[0]?.message || "Yêu cầu cách ly không hợp lệ.",
+        },
+        { status: 400 }
+      );
+    }
 
     let list = loadQuarantinedList();
 
-    if (action === "unquarantine") {
-      if (!questionId) {
-        return NextResponse.json({ success: false, error: "Missing questionId" }, { status: 400 });
-      }
-
-      // Update question in all referenced exam files
+    if (parsed.data.action === "unquarantine") {
+      const { questionId, imageUrl, text, explanation } = parsed.data;
       const item = list.find((q) => q.id === questionId);
-      const targetFiles = item ? item.examFiles : fs.readdirSync(EXAMS_DIR).filter((f) => f.endsWith(".json"));
+      const targetFiles = item
+        ? item.examFiles
+        : fs.readdirSync(EXAMS_DIR).filter((f) => f.endsWith(".json"));
 
       for (const file of targetFiles) {
-        const filePath = path.join(EXAMS_DIR, file);
+        let filePath: string;
+        try {
+          filePath = assertSafeChildPath(EXAMS_DIR, file);
+        } catch {
+          continue;
+        }
         if (!fs.existsSync(filePath)) continue;
 
         try {
@@ -137,7 +188,6 @@ export async function POST(request: Request) {
         }
       }
 
-      // Update question in question_bank.json
       if (fs.existsSync(QB_PATH)) {
         try {
           const qb = JSON.parse(fs.readFileSync(QB_PATH, "utf8"));
@@ -161,87 +211,118 @@ export async function POST(request: Request) {
         }
       }
 
-      // Remove from quarantine manifest
       list = list.filter((q) => q.id !== questionId);
       saveQuarantinedList(list);
 
+      try {
+        await auditRepository.append({
+          actorId: session.userId || "admin",
+          actorEmail: session.email,
+          actorRole: session.role,
+          action: "STUDIO_QUESTION_UNQUARANTINE",
+          targetType: "question",
+          targetId: questionId,
+          reason: "Khôi phục câu hỏi từ trạm cách ly Studio",
+          metadata: { updatedImageUrl: Boolean(imageUrl) },
+        });
+      } catch {}
+
       return NextResponse.json({
         success: true,
-        message: `Đã khôi phục thành công câu hỏi ${questionId} trở lại kho đề trực tiếp`,
+        message: `Đã khôi phục câu hỏi ${questionId} trở lại kho đề.`,
       });
     }
 
-    if (action === "quarantine") {
-      if (!questionId) {
-        return NextResponse.json({ success: false, error: "Missing questionId" }, { status: 400 });
+    const { questionId, reason } = parsed.data;
+    const examFiles = fs.readdirSync(EXAMS_DIR).filter((f) => f.endsWith(".json"));
+    const matchedFiles: string[] = [];
+    let foundSnippet = "";
+    let foundSubject = "Toán học";
+
+    for (const file of examFiles) {
+      let filePath: string;
+      try {
+        filePath = assertSafeChildPath(EXAMS_DIR, file);
+      } catch {
+        continue;
       }
+      try {
+        const exam = JSON.parse(fs.readFileSync(filePath, "utf8"));
+        let changed = false;
+        const sections = exam.sections || (exam.questions ? [{ questions: exam.questions }] : []);
 
-      // Mark in source exam files
-      const examFiles = fs.readdirSync(EXAMS_DIR).filter((f) => f.endsWith(".json"));
-      const matchedFiles: string[] = [];
-      let foundSnippet = "";
-      let foundSubject = "Toán học";
-
-      for (const file of examFiles) {
-        const filePath = path.join(EXAMS_DIR, file);
-        try {
-          const exam = JSON.parse(fs.readFileSync(filePath, "utf8"));
-          let changed = false;
-          const sections = exam.sections || (exam.questions ? [{ questions: exam.questions }] : []);
-
-          for (const sec of sections) {
-            if (!Array.isArray(sec.questions)) continue;
-            for (const q of sec.questions) {
-              if (q.id === questionId) {
-                q.is_quarantined = true;
-                q.quarantine_reason = reason || "manual_review";
-                q.quarantine_notes = "Cách ly thủ công từ Admin Studio";
-                matchedFiles.push(file);
-                foundSnippet = (q.text || "").slice(0, 150);
-                foundSubject = q.subject || exam.category || "Toán học";
-                changed = true;
-              }
+        for (const sec of sections) {
+          if (!Array.isArray(sec.questions)) continue;
+          for (const q of sec.questions) {
+            if (q.id === questionId) {
+              q.is_quarantined = true;
+              q.quarantine_reason = reason || "pending_review";
+              q.quarantine_notes = "Cách ly thủ công từ Admin Studio";
+              matchedFiles.push(file);
+              foundSnippet = (q.text || "").slice(0, 150);
+              foundSubject = q.subject || exam.category || "Toán học";
+              changed = true;
             }
           }
+        }
 
-          if (changed) {
-            fs.writeFileSync(filePath, JSON.stringify(exam, null, 2), "utf8");
-          }
-        } catch {}
-      }
-
-      // Add to manifest
-      const existing = list.find((q) => q.id === questionId);
-      if (existing) {
-        existing.status = "QUARANTINED";
-        existing.reason = reason || "manual_review";
-      } else {
-        list.push({
-          id: questionId,
-          examFiles: matchedFiles,
-          subject: foundSubject,
-          reason: reason || "pending_review",
-          reasonText: reason === "missing_figure" ? "Thiếu hình vẽ minh họa" : "Chờ thẩm định học thuật",
-          textSnippet: foundSnippet,
-          optionsCount: 4,
-          hasImageUrl: false,
-          quarantinedAt: new Date().toISOString(),
-          status: "QUARANTINED",
-        });
-      }
-      saveQuarantinedList(list);
-
-      return NextResponse.json({
-        success: true,
-        message: `Đã đưa câu hỏi ${questionId} vào diện cách ly`,
-      });
+        if (changed) {
+          fs.writeFileSync(filePath, JSON.stringify(exam, null, 2), "utf8");
+        }
+      } catch {}
     }
 
-    return NextResponse.json({ success: false, error: "Invalid action" }, { status: 400 });
-  } catch (error: any) {
-    console.error("Quarantine API POST Error:", error);
+    const existing = list.find((q) => q.id === questionId);
+    if (existing) {
+      existing.status = "QUARANTINED";
+      existing.reason = reason || "pending_review";
+    } else {
+      list.push({
+        id: questionId,
+        examFiles: matchedFiles,
+        subject: foundSubject,
+        reason: reason || "pending_review",
+        reasonText:
+          reason === "missing_figure"
+            ? "Thiếu hình vẽ minh họa"
+            : reason === "katex_error"
+            ? "Lỗi cú pháp KaTeX"
+            : "Chờ thẩm định học thuật",
+        textSnippet: foundSnippet,
+        optionsCount: 4,
+        hasImageUrl: false,
+        quarantinedAt: new Date().toISOString(),
+        status: "QUARANTINED",
+      });
+    }
+    saveQuarantinedList(list);
+
+    try {
+      await auditRepository.append({
+        actorId: session.userId || "admin",
+        actorEmail: session.email,
+        actorRole: session.role,
+        action: "STUDIO_QUESTION_QUARANTINE",
+        targetType: "question",
+        targetId: questionId,
+        reason: reason || "pending_review",
+      });
+    } catch {}
+
+    return NextResponse.json({
+      success: true,
+      message: `Đã đưa câu hỏi ${questionId} vào diện cách ly.`,
+    });
+  } catch (error) {
     return NextResponse.json(
-      { success: false, error: error.message || "Failed to update quarantine status" },
+      {
+        success: false,
+        error: sanitizeStudioError(
+          "Quarantine API POST Error:",
+          error,
+          "Không thể cập nhật trạng thái cách ly."
+        ),
+      },
       { status: 500 }
     );
   }

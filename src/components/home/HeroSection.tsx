@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
-import { GeometryOfThinkingHeroStage } from "./GeometryOfThinkingHeroStage";
+import { HeroCbtPreview } from "./HeroCbtPreview";
 
 interface HeroSectionProps {
   theme?: "light" | "dark-oxford" | "dark-fervid";
@@ -72,9 +72,9 @@ export function HeroSection({}: HeroSectionProps) {
           </div>
         </div>
 
-        {/* RIGHT 6 COLUMNS: SIGNATURE THREE.JS SCULPTURAL COMPOSITION */}
+        {/* RIGHT 6 COLUMNS: AUTHENTIC VNU-CET CBT PREVIEW */}
         <div className="lg:col-span-6 w-full">
-          <GeometryOfThinkingHeroStage />
+          <HeroCbtPreview />
         </div>
       </div>
     </section>

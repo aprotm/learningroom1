@@ -20,6 +20,7 @@ export interface StudentDashboardViewProps {
     totalAttempts: number;
   }>;
   availableExams: ExamSummary[];
+  isReadOnlyPreview?: boolean;
 }
 
 export function StudentDashboardView(props: StudentDashboardViewProps) {

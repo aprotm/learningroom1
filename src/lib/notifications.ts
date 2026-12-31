@@ -28,6 +28,22 @@ export function isPrimaryAdminRole(role?: string | null): boolean {
 
 const SEED_ANNOUNCEMENTS: Announcement[] = [
   {
+    id: "ann-seed-2026-12-31",
+    title: "Cập nhật mục tiêu điểm, lịch luyện tập và đề thi mới trên HSARoom",
+    content:
+      "HSARoom vừa cập nhật 4 điểm mới để bạn ôn tập gọn hơn:\n\n1. Theo dõi mục tiêu điểm và lịch luyện 12 tuần: Tại trang Tổng quan (/dashboard), bạn xem trực tiếp khoảng cách giữa điểm cao nhất, điểm trung bình và mốc điểm mục tiêu (90/100/110/120). Lịch 12 tuần ghi nhận số lượt làm bài theo từng ngày.\n2. Chuyên đề dễ theo dõi hơn: Mục lục bài học tự bám theo vị trí bạn đang cuộn và hiển thị tiến độ đọc ngay bên cạnh.\n3. Đề luyện tự sinh cân bằng hơn: Đề mới phân bổ đều các chủ đề, giữ nguyên ngữ liệu đọc hiểu của từng chùm câu hỏi và hạn chế lặp lại câu bạn vừa làm.\n4. Phòng thi và bài tập đúng trọng tâm: Giao diện phòng thi tối giản, rõ chữ và rõ đồ thị. Phần luyện tập trọng tâm đã mở rộng cho Toán, Ngữ văn, Tiếng Anh và Khoa học.\n\nBạn tải lại trang để dùng ngay các thay đổi trên. Nếu gặp lỗi đề hoặc công thức hiển thị sai, hãy bấm nút báo lỗi ngay trong câu hỏi.",
+    category: "system",
+    priority: "important",
+    audience: "students",
+    authorId: "usr-admin-master",
+    authorName: "Quản Trị Viên Hệ Thống",
+    authorRole: "admin",
+    isPinned: true,
+    isActive: true,
+    createdAt: "2026-12-31T04:55:00.000Z",
+    updatedAt: "2026-12-31T04:55:00.000Z",
+  },
+  {
     id: "ann-seed-001",
     title: "Cập nhật Sổ tay công thức HSA & Ngân hàng đề thi mới",
     content:

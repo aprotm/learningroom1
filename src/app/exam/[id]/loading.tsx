@@ -3,8 +3,8 @@ import { LoadingScreen } from "@/components/ui/LoadingScreen";
 export default function ExamRoomLoading() {
   return (
     <LoadingScreen
-      title="Đang Chuẩn Bị Phòng Thi Chuẩn HSA"
-      subtitle="Hệ thống đang cấu hình môi trường khảo thí tiêu chuẩn ĐHQGHN"
+      title="Đang chuẩn bị phòng thi HSA"
+      subtitle="Cấu hình đồng hồ đếm ngược, đề thi và môi trường hiển thị chuẩn ĐHQGHN."
       mode="exam"
       fullScreen={true}
     />

@@ -1,16 +1,37 @@
 "use client";
 
-import React from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Home, FileText, GraduationCap, BookOpen, BarChart3 } from "lucide-react";
+
+function PrintQueryObserver({ onPrintChange }: { onPrintChange: (isPrint: boolean) => void }) {
+  const searchParams = useSearchParams();
+  const isPrint = searchParams?.get("print") === "1";
+
+  useEffect(() => {
+    onPrintChange(isPrint);
+  }, [isPrint, onPrintChange]);
+
+  return null;
+}
 
 export function MobileBottomNav() {
   const pathname = usePathname();
+  const [isPrintQuery, setIsPrintQuery] = useState(false);
 
-  // Hide bottom navigation in exam mode and auth pages to prevent distractions or overlap
-  if (!pathname || pathname.startsWith("/exam/") || pathname.startsWith("/auth/")) {
-    return null;
+  // Hide bottom navigation in exam mode, auth pages, and ?print=1 mode to prevent distractions or overlap
+  if (
+    !pathname ||
+    pathname.startsWith("/exam/") ||
+    pathname.startsWith("/auth/") ||
+    isPrintQuery
+  ) {
+    return (
+      <Suspense fallback={null}>
+        <PrintQueryObserver onPrintChange={setIsPrintQuery} />
+      </Suspense>
+    );
   }
 
   const navItems = [
@@ -47,10 +68,15 @@ export function MobileBottomNav() {
   ];
 
   return (
-    <nav
-      aria-label="Điều hướng di động"
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-md border-t border-[#E6E2D8] px-2 pt-1.5 pb-[calc(0.35rem+env(safe-area-inset-bottom))] shadow-[0_-2px_12px_rgba(20,20,19,0.05)]"
-    >
+    <>
+      <Suspense fallback={null}>
+        <PrintQueryObserver onPrintChange={setIsPrintQuery} />
+      </Suspense>
+      <nav
+        aria-label="Điều hướng di động"
+        data-mobile-bottom-nav="true"
+        className="no-print print:hidden lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-md border-t border-[#E6E2D8] px-2 pt-1.5 pb-[calc(0.35rem+env(safe-area-inset-bottom))] shadow-[0_-2px_12px_rgba(20,20,19,0.05)]"
+      >
       <div className="flex items-center justify-around min-h-[50px] max-w-md mx-auto">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -71,6 +97,7 @@ export function MobileBottomNav() {
           );
         })}
       </div>
-    </nav>
+      </nav>
+    </>
   );
 }

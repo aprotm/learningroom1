@@ -399,46 +399,54 @@ export function ResultSummary({
     if (s >= 110) {
       return {
         label: "Xuất Sắc (Top 5% Toàn Quốc)",
-        badgeBg: "bg-amber-400/20 text-amber-300 border-amber-400/40",
+        badgeBg: "bg-[#FEF3EC] text-[#C96442] border-[#C96442]/40",
         desc: "Cơ hội tuyển thẳng & học bổng các ngành hot nhất ĐHQG",
       };
     }
     if (s >= 90) {
       return {
         label: "Khá Giỏi (Cạnh Tranh Cao)",
-        badgeBg: "bg-emerald-400/20 text-emerald-300 border-emerald-400/40",
+        badgeBg: "bg-[#ECFDF5] text-[#047857] border-[#047857]/40",
         desc: "Điểm số rất an toàn xét tuyển các trường thành viên ĐHQG",
       };
     }
     if (s >= 75) {
       return {
         label: "Đạt Ngưỡng Xét Tuyển",
-        badgeBg: "bg-blue-400/20 text-blue-300 border-blue-400/40",
+        badgeBg: "bg-[#F2EFE9] text-[#141413] border-[#141413]/30",
         desc: "Đạt điều kiện nộp hồ sơ xét tuyển ĐGNL",
       };
     }
     return {
       label: "Cần Cố Gắng",
-      badgeBg: "bg-rose-400/20 text-rose-300 border-rose-400/40",
+      badgeBg: "bg-rose-50 text-rose-700 border-rose-300",
       desc: "Nên tập trung luyện tập theo chuyên đề để tăng tốc",
     };
   }, [overall.scaledScore]);
 
+  const totalRawPoints = useMemo(() => {
+    return sectionStats.reduce((sum, s) => sum + s.score, 0);
+  }, [sectionStats]);
+
+  const totalMaxRawPoints = useMemo(() => {
+    return sectionStats.length > 0 ? sectionStats.length * 50 : 150;
+  }, [sectionStats]);
+
   return (
-    <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-200">
+    <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-200 bg-[#FAF9F5] p-3 sm:p-5 rounded-3xl border border-[#141413]/15">
       
       {/* ===== TOP NAVIGATION TABS ===== */}
-      <div className="bg-white rounded-2xl p-1.5 border border-slate-200/90 shadow-xs flex items-center gap-1.5 overflow-x-auto text-xs sm:text-sm font-bold">
+      <div className="bg-[#F2EFE9] rounded-2xl p-1.5 border border-[#141413]/15 flex items-center gap-1.5 overflow-x-auto text-xs sm:text-sm font-bold">
         <button
           type="button"
           onClick={() => setActiveTab("summary")}
           className={`flex-1 min-w-[170px] min-h-[44px] py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer ${
             activeTab === "summary"
-              ? "bg-[#2563EB] text-white shadow-xs"
-              : "text-slate-600 hover:text-[#2563EB] hover:bg-blue-50/60"
+              ? "bg-[#047857] text-white shadow-xs"
+              : "text-[#141413]/75 hover:text-[#047857] hover:bg-white/70"
           }`}
         >
-          <Award className={`w-4 h-4 ${activeTab === "summary" ? "text-white" : "text-[#2563EB]"}`} />
+          <Award className={`w-4 h-4 ${activeTab === "summary" ? "text-white" : "text-[#047857]"}`} />
           <span>Phiếu Báo Điểm HSA</span>
         </button>
 
@@ -448,8 +456,8 @@ export function ResultSummary({
             onClick={() => setActiveTab("autopsy")}
             className={`flex-1 min-w-[220px] min-h-[44px] py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer ${
               activeTab === "autopsy"
-                ? "bg-[#2563EB] text-white shadow-xs"
-                : "text-slate-600 hover:text-[#2563EB] hover:bg-blue-50/60"
+                ? "bg-[#047857] text-white shadow-xs"
+                : "text-[#141413]/75 hover:text-[#047857] hover:bg-white/70"
             }`}
           >
             <BrainCircuit className="w-4 h-4" />
@@ -457,8 +465,8 @@ export function ResultSummary({
             {autopsyReport.findings.length > 0 && (
               <span className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
                 activeTab === "autopsy" 
-                  ? "bg-white text-blue-700" 
-                  : "bg-rose-500 text-white"
+                  ? "bg-white text-[#047857]" 
+                  : "bg-[#C96442] text-white"
               }`}>
                 {autopsyReport.findings.length}
               </span>
@@ -471,8 +479,8 @@ export function ResultSummary({
           onClick={() => setActiveTab("review")}
           className={`flex-1 min-w-[170px] min-h-[44px] py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer ${
             activeTab === "review"
-              ? "bg-[#2563EB] text-white shadow-xs"
-              : "text-slate-600 hover:text-[#2563EB] hover:bg-blue-50/60"
+              ? "bg-[#047857] text-white shadow-xs"
+              : "text-[#141413]/75 hover:text-[#047857] hover:bg-white/70"
           }`}
         >
           <Eye className="w-4 h-4" />
@@ -483,22 +491,111 @@ export function ResultSummary({
       {/* ===== TAB 1: TỔNG QUAN ĐIỂM SỐ ===== */}
       {activeTab === "summary" && (
         <div className="space-y-8 animate-in fade-in duration-200">
+          {/* ===== BẢNG TỔNG KẾT ĐIỂM CHUẨN VNU-CET (4 CỘT) ===== */}
+          <section className="rounded-2xl bg-[#F2EFE9] border border-[#141413] p-4 sm:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-[#141413]/20">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#C96442]">
+                  <Award className="w-3.5 h-3.5" />
+                  Kết quả bài thi đánh giá năng lực HSA
+                </span>
+                <h2 className="text-lg sm:text-xl font-black text-[#141413] mt-1">
+                  {exam.title}
+                </h2>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#141413]/75">
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-[#047857]" />
+                    Thời gian làm bài: <strong className="text-[#141413]">{formatTime(timeUsedSeconds)}</strong>
+                  </span>
+                  <span>
+                    Xếp loại: <strong className="text-[#C96442]">{performanceTier.label}</strong>
+                  </span>
+                </div>
+              </div>
+
+              <div className="bg-white border border-[#141413] px-4 py-2.5 rounded-xl text-right shrink-0">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#141413]/65">
+                  Điểm quy đổi
+                </div>
+                <div className="text-2xl sm:text-3xl font-black text-[#047857] tabular-nums leading-tight">
+                  {overall.scaledScore}
+                  <span className="text-sm font-bold text-[#141413]/55"> / 150</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white overflow-x-auto">
+              <table className="w-full border-collapse border border-[#141413] text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-[#FAF9F5] text-[#141413]">
+                    <th className="border border-[#141413] px-3 sm:px-4 py-2.5 text-left font-bold">
+                      Phần thi
+                    </th>
+                    <th className="border border-[#141413] px-3 sm:px-4 py-2.5 text-center font-bold w-24 sm:w-28">
+                      Số câu
+                    </th>
+                    <th className="border border-[#141413] px-3 sm:px-4 py-2.5 text-center font-bold w-28 sm:w-32">
+                      Điểm gốc
+                    </th>
+                    <th className="border border-[#141413] px-3 sm:px-4 py-2.5 text-center font-bold w-24 sm:w-28">
+                      % đạt
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sectionStats.map((sec) => (
+                    <tr key={sec.id} className="bg-white text-[#141413]">
+                      <td className="border border-[#141413] px-3 sm:px-4 py-2.5 font-medium">
+                        {sec.title}
+                      </td>
+                      <td className="border border-[#141413] px-3 sm:px-4 py-2.5 text-center tabular-nums">
+                        {sec.correct}/{sec.total}
+                      </td>
+                      <td className="border border-[#141413] px-3 sm:px-4 py-2.5 text-center font-semibold tabular-nums">
+                        {sec.score}/50
+                      </td>
+                      <td className="border border-[#141413] px-3 sm:px-4 py-2.5 text-center font-semibold tabular-nums">
+                        {sec.accuracy}%
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr className="bg-[#F2EFE9] text-[#141413] font-bold">
+                    <td className="border border-[#141413] px-3 sm:px-4 py-2.5">
+                      Tổng
+                    </td>
+                    <td className="border border-[#141413] px-3 sm:px-4 py-2.5 text-center tabular-nums">
+                      {overall.correct}/{overall.total}
+                    </td>
+                    <td className="border border-[#141413] px-3 sm:px-4 py-2.5 text-center text-[#047857] tabular-nums">
+                      {totalRawPoints}/{totalMaxRawPoints}
+                    </td>
+                    <td className="border border-[#141413] px-3 sm:px-4 py-2.5 text-center text-[#C96442] tabular-nums">
+                      {overall.accuracy}%
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </section>
+
           {/* ===== PHIẾU BÁO ĐIỂM CHUẨN HSA (DIRECT EXCLUSIVE VIEW) ===== */}
           <ScoreReportCertificate data={scoreReportData} isModal={false} />
 
           {/* Quick Action Navigation Bar */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="font-semibold text-slate-700">Thống kê bài làm:</span>
-              <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">{overall.correct} đúng</span>
-              <span className="text-rose-700 font-bold bg-rose-50 px-2 py-0.5 rounded-md border border-rose-100">{overall.wrong} sai</span>
-              <span className="text-slate-600 font-bold bg-slate-100 px-2 py-0.5 rounded-md">{overall.unanswered} chưa làm</span>
+          <div className="bg-white p-5 rounded-2xl border border-[#141413]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs text-[#141413]/70">
+              <span className="font-semibold text-[#141413]">Thống kê bài làm:</span>
+              <span className="text-[#047857] font-bold bg-[#ECFDF5] px-2 py-0.5 rounded-md border border-[#047857]/25">{overall.correct} đúng</span>
+              <span className="text-rose-700 font-bold bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">{overall.wrong} sai</span>
+              <span className="text-[#141413]/75 font-bold bg-[#F2EFE9] px-2 py-0.5 rounded-md">{overall.unanswered} chưa làm</span>
             </div>
 
             <div className="flex items-center gap-2.5 flex-wrap w-full sm:w-auto justify-end">
               <Link
                 href="/exams"
-                className="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl border border-[#141413]/25 hover:bg-[#F2EFE9] text-[#141413] text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5"
               >
                 <ArrowLeft className="w-4 h-4" /> Về kho đề thi
               </Link>
@@ -506,7 +603,7 @@ export function ResultSummary({
               <button
                 type="button"
                 onClick={onRetake}
-                className="px-4 py-2.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-[#C96442]/40 bg-[#FEF3EC] hover:bg-[#FDE6D8] text-[#C96442] text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" /> Làm lại bài thi
               </button>
@@ -514,7 +611,7 @@ export function ResultSummary({
               <button
                 type="button"
                 onClick={() => onReview()}
-                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm hover:shadow transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white text-xs font-extrabold shadow-sm hover:shadow transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Eye className="w-4 h-4" /> Xem lại lời giải chi tiết
               </button>
@@ -523,41 +620,41 @@ export function ResultSummary({
 
           {/* Student Save Status */}
           {savedAttemptId ? (
-            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="p-4 rounded-2xl bg-[#ECFDF5] border border-[#047857]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2 text-[#047857] font-bold">
+                <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" />
                 <span>Kết quả bài thi đã được lưu tự động vào Hồ sơ học tập của bạn!</span>
               </div>
               <Link
                 href="/dashboard"
-                className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors shrink-0 inline-flex items-center gap-1"
+                className="px-4 py-1.5 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white font-bold transition-colors shrink-0 inline-flex items-center gap-1"
               >
                 Vào Dashboard xem lịch sử &rarr;
               </Link>
             </div>
           ) : (
-            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs text-slate-600">
+            <div className="p-3.5 bg-[#F2EFE9] border border-[#141413]/15 rounded-xl text-center text-xs text-[#141413]/75">
               Bạn đang làm bài với tư cách <strong>Thí sinh Tự do</strong>.{" "}
-              <Link href="/auth/login" className="text-[#2563EB] font-bold hover:underline">Đăng nhập</Link> hoặc{" "}
-              <Link href="/auth/register" className="text-[#2563EB] font-bold hover:underline">Đăng ký</Link> để đồng bộ lịch sử bài thi và bảng tiến độ dài hạn.
+              <Link href="/auth/login" className="text-[#047857] font-bold hover:underline">Đăng nhập</Link> hoặc{" "}
+              <Link href="/auth/register" className="text-[#047857] font-bold hover:underline">Đăng ký</Link> để đồng bộ lịch sử bài thi và bảng tiến độ dài hạn.
             </div>
           )}
 
       {/* Autopsy Teaser Callout Banner */}
       {SHOW_AUTOPSY && autopsyReport.findings.length > 0 && (
-        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-xs text-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[#141413]/20 text-[#141413] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#2563EB] border border-blue-200 flex items-center justify-center shrink-0">
-              <BrainCircuit className="w-6 h-6 text-[#2563EB]" />
+            <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#047857] border border-[#047857]/25 flex items-center justify-center shrink-0">
+              <BrainCircuit className="w-6 h-6 text-[#047857]" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <h4 className="text-base font-bold text-[#141413] flex items-center gap-2">
                 Khám Nghiệm Bài Thi
-                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-black">
+                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#C96442] text-white font-black">
                   {autopsyReport.findings.length} Vấn Đề
                 </span>
               </h4>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
+              <p className="text-xs sm:text-sm text-[#141413]/70 mt-1 max-w-xl">
                 Phát hiện {autopsyReport.pacingSummary.timeSinkCount} câu sa lầy nhịp độ ({formatTime(autopsyReport.pacingSummary.timeWastedSeconds)} lãng phí), {autopsyReport.hesitationSummary.switchedCorrectToWrongCount} câu tự đổi đúng thành sai, và các bẫy đề thi ĐHQGHN.
               </p>
             </div>
@@ -565,7 +662,7 @@ export function ResultSummary({
           <button
             type="button"
             onClick={() => setActiveTab("autopsy")}
-            className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm shrink-0 flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
+            className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-2xl bg-[#047857] hover:bg-[#065F46] text-white font-bold text-xs sm:text-sm shrink-0 flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
           >
             <span>Xem Phân Tích Chi Tiết</span>
             <ArrowRight className="w-4 h-4" />
@@ -575,16 +672,16 @@ export function ResultSummary({
 
       {/* ===== DIAGNOSTIC CARD (UNLOCKED FOR ALL GUESTS & STUDENTS) ===== */}
       {diagnosticReport && diagnosticReport.weakSkills.length > 0 && (
-        <div className="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-xs relative overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div className="bg-white text-[#141413] rounded-3xl p-6 sm:p-8 border border-[#141413]/20 relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#141413]/15">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] uppercase tracking-wider mb-1.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C96442] uppercase tracking-wider mb-1.5">
                 <Target className="w-3.5 h-3.5" /> Chẩn đoán năng lực HSA
               </span>
-              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#141413]">
                 Phát Hiện Điểm Nghẽn & Kỹ Năng Yếu
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#141413]/70 mt-1">
                 Hệ thống phát hiện {diagnosticReport.totalErrors} câu làm sai và đề xuất trọng tâm cần rèn luyện ngay.
               </p>
             </div>
@@ -594,7 +691,7 @@ export function ResultSummary({
                 type="button"
                 onClick={handleStartTargetedDrill}
                 disabled={isGeneratingDrill}
-                className="px-5 py-3 min-h-[44px] rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white font-black text-xs uppercase tracking-wider transition-[background-color,transform] duration-150 shadow-xs active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer"
+                className="px-5 py-3 min-h-[44px] rounded-2xl bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 text-white font-black text-xs uppercase tracking-wider transition-[background-color,transform] duration-150 shadow-xs active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isGeneratingDrill ? (
                   <>
@@ -609,9 +706,9 @@ export function ResultSummary({
 
               <Link
                 href="/mistakes"
-                className="px-4 py-3 min-h-[44px] rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-200 flex items-center justify-center gap-1.5"
+                className="px-4 py-3 min-h-[44px] rounded-2xl bg-[#F2EFE9] hover:bg-[#E7E2D8] text-[#141413] font-bold text-xs uppercase tracking-wider transition-colors border border-[#141413]/20 flex items-center justify-center gap-1.5"
               >
-                <BookMarked className="w-3.5 h-3.5 text-[#2563EB]" /> Sổ lỗi sai
+                <BookMarked className="w-3.5 h-3.5 text-[#047857]" /> Sổ lỗi sai
               </Link>
             </div>
           </div>
@@ -620,20 +717,20 @@ export function ResultSummary({
             {diagnosticReport.weakSkills.slice(0, 3).map((item: any, idx: number) => (
               <div
                 key={item.skill.id}
-                className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-blue-300 transition-colors"
+                className="p-4 rounded-2xl bg-[#FAF9F5] border border-[#141413]/15 hover:border-[#047857] transition-colors"
               >
                 <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="text-[#2563EB] font-bold">Chuyên đề #{idx + 1}</span>
+                  <span className="text-[#047857] font-bold">Chuyên đề #{idx + 1}</span>
                   <span className="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[11px] font-semibold">
                     Sai {item.wrongCount} câu
                   </span>
                 </div>
-                <h4 className="font-bold text-slate-900 text-sm leading-snug">{item.skill.name}</h4>
-                <p className="text-xs text-slate-700 mt-2">
+                <h4 className="font-bold text-[#141413] text-sm leading-snug">{item.skill.name}</h4>
+                <p className="text-xs text-[#141413]/80 mt-2">
                   <strong>Chiến thuật:</strong> {item.suggestedAction}
                 </p>
                 {item.commonTraps && item.commonTraps.length > 0 && (
-                  <p className="text-[11px] text-amber-800 mt-1.5">
+                  <p className="text-[11px] text-[#C96442] mt-1.5">
                     <strong>Bẫy thường gặp:</strong> {item.commonTraps[0]}
                   </p>
                 )}
@@ -647,9 +744,9 @@ export function ResultSummary({
       <RadarCompetencyChart attempts={currentAttemptData as any} />
 
       {/* ===== SECTION BREAKDOWN CARD ===== */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
-        <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-blue-600" />
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#141413]/20">
+        <h3 className="text-lg font-bold text-[#141413] mb-6 flex items-center gap-2">
+          <BarChart3 className="w-5 h-5 text-[#047857]" />
           Phân tích kết quả theo từng phần thi
         </h3>
 
@@ -657,42 +754,42 @@ export function ResultSummary({
           {sectionStats.map((sec, idx) => (
             <div
               key={sec.id}
-              className="p-5 rounded-2xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition-colors"
+              className="p-5 rounded-2xl border border-[#141413]/15 bg-[#FAF9F5] hover:bg-[#F2EFE9]/70 transition-colors"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <h4 className="font-bold text-slate-800 text-sm">{sec.title}</h4>
+                <h4 className="font-bold text-[#141413] text-sm">{sec.title}</h4>
                 <div className="flex items-center gap-3 text-xs font-bold">
-                  <span className="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">
+                  <span className="text-[#047857] bg-[#ECFDF5] px-2.5 py-1 rounded-md border border-[#047857]/25">
                     Đúng: {sec.correct}/{sec.total} câu
                   </span>
-                  <span className="text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">
+                  <span className="text-[#C96442] bg-[#FEF3EC] px-2.5 py-1 rounded-md border border-[#C96442]/30">
                     Điểm: {sec.score}/50
                   </span>
                 </div>
               </div>
 
               {/* Progress bar */}
-              <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
+              <div className="w-full h-2.5 bg-[#E7E2D8] rounded-full overflow-hidden mb-2">
                 <div
-                  className="h-full w-full bg-[#2563EB] rounded-full origin-left transition-transform duration-500"
+                  className="h-full w-full bg-[#047857] rounded-full origin-left transition-transform duration-500"
                   style={{ transform: `scaleX(${Math.max(0, Math.min(100, sec.accuracy)) / 100})` }}
                 />
               </div>
 
-              <div className="flex justify-between items-center text-[11px] text-slate-500">
+              <div className="flex justify-between items-center text-[11px] text-[#141413]/65">
                 <span>Độ chính xác: <strong>{sec.accuracy}%</strong></span>
                 <span>Số câu sai: <strong>{sec.wrong}</strong> • Bỏ qua: <strong>{sec.unanswered}</strong></span>
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-slate-200/60 flex items-center justify-end">
+              <div className="mt-3 pt-2.5 border-t border-[#141413]/15 flex items-center justify-end">
                 <button
                   type="button"
                   onClick={() => onReview(idx)}
-                  className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-[#F2EFE9] border border-[#141413]/20 text-[#141413] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Eye className="w-3.5 h-3.5 text-blue-600" />
+                  <Eye className="w-3.5 h-3.5 text-[#047857]" />
                   <span>Xem chi tiết đáp án & lời giải {sec.title.split(":")[0] || `Phần ${idx + 1}`}</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[#141413]/50" />
                 </button>
               </div>
             </div>
@@ -715,17 +812,17 @@ export function ResultSummary({
       {activeTab === "review" && (
         <div className="space-y-6 animate-in fade-in duration-200">
           {/* Action Header for Review */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-[#141413]/20">
             <div>
-              <h3 className="text-base font-bold text-slate-900">Chi Tiết Từng Câu Hỏi & Đáp Án</h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h3 className="text-base font-bold text-[#141413]">Chi Tiết Từng Câu Hỏi & Đáp Án</h3>
+              <p className="text-xs text-[#141413]/70 mt-0.5">
                 Bấm "Mở Chế Độ Xem Lại Toàn Đề" để vào phòng làm bài lật từng câu kèm lời giải và công thức KaTeX.
               </p>
             </div>
             <button
               type="button"
               onClick={() => onReview()}
-              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition-colors shadow-xs cursor-pointer shrink-0"
+              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#047857] hover:bg-[#065F46] text-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition-colors shadow-xs cursor-pointer shrink-0"
             >
               <Eye className="w-4 h-4" />
               <span>Mở Chế Độ Xem Lại Toàn Đề</span>
@@ -733,7 +830,7 @@ export function ResultSummary({
           </div>
 
           {/* QUICK QUESTION LIST FILTER & GRID */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#141413]/20">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <h3 className="text-lg font-bold text-slate-900">
                 Danh sách câu hỏi & Đáp án

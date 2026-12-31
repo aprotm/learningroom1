@@ -46,16 +46,16 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
   return (
     <>
       <figure
-        className={`my-4 mx-auto w-full max-w-[600px] overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs transition-all ${className}`}
+        className={`my-3 mx-auto w-full max-w-[600px] overflow-hidden bg-transparent transition-all ${className}`}
         aria-label={effectiveAlt}
       >
         {/* Figure Content Area */}
-        <div className="relative group bg-slate-50/60 overflow-x-auto flex items-center justify-center p-3 sm:p-4 min-h-[160px]">
+        <div className="relative group bg-transparent overflow-x-auto flex items-center justify-center p-1 sm:p-2 min-h-[120px]">
           {/* Skeleton Loader to prevent CLS */}
           {!isLoaded && !hasError && (type === "crop" || type === "image" || Boolean(normalizedSrc)) && (
-            <div className="absolute inset-0 bg-slate-100 flex flex-col items-center justify-center text-slate-600 gap-2 z-0">
-              <ImageIcon className="w-6 h-6 stroke-[1.5] text-slate-500" />
-              <span className="text-[11px] font-medium text-slate-600">Đang tải hình minh họa...</span>
+            <div className="absolute inset-0 bg-[#FAF9F5]/80 flex flex-col items-center justify-center text-[#141413]/60 gap-2 z-0">
+              <ImageIcon className="w-6 h-6 stroke-[1.5] text-[#141413]/50" />
+              <span className="text-[11px] font-medium text-[#141413]/60">Đang tải hình minh họa...</span>
             </div>
           )}
 
@@ -64,7 +64,7 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
             <button
               type="button"
               data-figure-zoom="true"
-              className="relative w-full flex items-center justify-center cursor-zoom-in group/svg bg-transparent border-0 p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md"
+              className="relative w-full flex items-center justify-center cursor-zoom-in group/svg bg-transparent border-0 p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md"
               onClick={() => setIsLightboxOpen(true)}
               aria-label={`Phóng to hình minh họa: ${effectiveAlt}`}
               title="Nhấp để phóng to"
@@ -73,7 +73,7 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
                 className="w-full max-h-[360px] flex items-center justify-center [&>svg]:max-w-full [&>svg]:h-auto"
                 dangerouslySetInnerHTML={{ __html: svg_code }}
               />
-              <span className="absolute bottom-2 right-2 opacity-0 group-hover/svg:opacity-100 group-focus-visible/svg:opacity-100 transition-opacity bg-slate-900/80 text-white px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 shadow-sm backdrop-blur-xs">
+              <span className="absolute bottom-2 right-2 opacity-0 group-hover/svg:opacity-100 group-focus-visible/svg:opacity-100 transition-opacity bg-[#141413]/80 text-white px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1">
                 <ZoomIn className="w-3 h-3" /> Phóng to
               </span>
             </button>
@@ -82,7 +82,7 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
             <button
               type="button"
               data-figure-zoom="true"
-              className="relative cursor-zoom-in group/img flex items-center justify-center w-full bg-transparent border-0 p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md"
+              className="relative cursor-zoom-in group/img flex items-center justify-center w-full bg-transparent border-0 p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md"
               onClick={() => setIsLightboxOpen(true)}
               aria-label={`Phóng to hình minh họa: ${effectiveAlt}`}
               title="Nhấp để phóng to"
@@ -97,21 +97,21 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
                   setHasError(true);
                   setIsLoaded(true);
                 }}
-                className={`max-h-[380px] w-auto max-w-full object-contain rounded-md transition-opacity duration-300 ${
+                className={`max-h-[380px] w-auto max-w-full object-contain transition-opacity duration-300 ${
                   isLoaded ? "opacity-100" : "opacity-0"
                 }`}
               />
 
               {hasError && (
-                <span className="py-6 px-4 text-center text-xs text-slate-600 flex flex-col items-center gap-1.5">
-                  <span className="font-semibold text-[#DC2626]">Không thể tải hình ảnh</span>
-                  <span className="text-[11px] text-slate-600 font-mono">{normalizedSrc}</span>
+                <span className="py-6 px-4 text-center text-xs text-[#141413]/70 flex flex-col items-center gap-1.5">
+                  <span className="font-semibold text-[#C96442]">Không thể tải hình ảnh</span>
+                  <span className="text-[11px] text-[#141413]/60 font-mono">{normalizedSrc}</span>
                 </span>
               )}
 
               {/* Hover Zoom Pill */}
               {isLoaded && !hasError && (
-                <span className="absolute bottom-2 right-2 opacity-0 group-hover/img:opacity-100 group-focus-visible/img:opacity-100 transition-opacity bg-slate-900/80 text-white px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 shadow-sm backdrop-blur-xs">
+                <span className="absolute bottom-2 right-2 opacity-0 group-hover/img:opacity-100 group-focus-visible/img:opacity-100 transition-opacity bg-[#141413]/80 text-white px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1">
                   <ZoomIn className="w-3 h-3" /> Phóng to
                 </span>
               )}
@@ -154,8 +154,8 @@ export function MathFigure({ figure, figureKey, className = "" }: MathFigureProp
 
         {/* Accessible Caption (<figcaption>) */}
         {caption && (
-          <figcaption className="px-3.5 py-2 bg-slate-50 border-t border-slate-100 text-[12px] sm:text-[12.5px] font-medium text-slate-600 text-center flex items-center justify-center gap-1.5">
-            <span className="font-bold text-[#2563EB]">Hình:</span>
+          <figcaption className="px-2 py-1.5 bg-transparent text-[12px] sm:text-[12.5px] font-medium text-[#141413]/75 text-center flex items-center justify-center gap-1.5">
+            <span className="font-bold text-[#047857]">Hình:</span>
             <span>{caption}</span>
           </figcaption>
         )}

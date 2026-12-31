@@ -933,6 +933,11 @@ export function TargetScoreCalculator() {
                     : "bg-[#FAF9F5] text-[#141413] hover:border-[#047857] hover:text-[#047857] border border-[#E6E2D8]"
                 }`}
               >
+                <UniversityLogoBadge
+                  shortName={uni.shortName}
+                  fullName={uni.fullName}
+                  size="sm"
+                />
                 <span>{uni.shortName}</span>
                 <span
                   className={`px-1.5 py-0.5 rounded font-mono text-xs tabular-nums ${
@@ -1107,12 +1112,11 @@ export function TargetScoreCalculator() {
                     className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-[#FAF9F5] transition-colors"
                   >
                     <div className="min-w-0 flex items-start gap-3">
-                      <span
-                        title={item.uniFullName}
-                        className="w-11 h-9 rounded-lg bg-[#F2EFE9] border border-[#E6E2D8] text-[#141413] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tracking-tight"
-                      >
-                        {item.uniShortName.slice(0, 5)}
-                      </span>
+                      <UniversityLogoBadge
+                        shortName={item.uniShortName}
+                        fullName={item.uniFullName}
+                        size="md"
+                      />
                       <div className="min-w-0">
                         <div className="text-xs sm:text-sm font-bold text-[#141413] leading-snug">
                           {item.majorName}

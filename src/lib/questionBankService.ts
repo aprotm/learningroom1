@@ -17,6 +17,13 @@ import { validateQuestionConstraints, validateExamAssemblyConstraints, autoRemed
 import { resolveQuestionTopic } from "./classifierService";
 import { tursoDb, isTursoActive } from "./turso";
 import { deriveQuestionValidationStatus } from "./hsiSolutionAdapter";
+import {
+  partitionClustersAndSingles,
+  pickStratifiedQuestions,
+  renumberExamSections,
+  resolveContextImageUrl,
+  selectQuestionsForScienceSubject,
+} from "./examAssembler";
 
 const DB_DIR = path.join(process.cwd(), "src", "data", "db");
 const QUESTION_BANK_FILE = path.join(DB_DIR, "question_bank.json");
@@ -650,458 +657,295 @@ export const questionBank = {
     const allQuestions = Array.from(questionsCache.values());
 
     const examId = config.id || `hsa-random-${Date.now()}`;
-    let currentGlobalQuestionNumber = 1;
+    const usedIds = new Set<string>();
+    const rawSeenIds = (config as ExamGenerationConfig & { seenQuestionIds?: string[] }).seenQuestionIds;
+    const seenIds = new Set<string>(Array.isArray(rawSeenIds) ? rawSeenIds : []);
 
-    const sections: Section[] = await Promise.all(
-      config.sections.map(async (secConfig) => {
-        // Lọc an toàn: Chỉ lấy câu hỏi đạt chuẩn (không rỗng đáp án, đủ phương án, có đáp án đúng)
-        const pool = allQuestions.filter((q) => {
-          if (q.section !== secConfig.sectionType) return false;
-          const constraintCheck = validateQuestionConstraints(q);
-          return constraintCheck.canBeAssembled;
+    const toExamQuestion = (
+      item: BankQuestion,
+      forcedType?: "multiple-choice" | "fill-in-the-blank",
+      contextId?: string
+    ): Question => ({
+      id: item.id,
+      questionNumber: 0, // Assigned deterministically by renumberExamSections
+      text: item.text,
+      type:
+        forcedType ??
+        (item.type === "fill-in-the-blank" || (item as { type: string }).type === "short_answer"
+          ? "fill-in-the-blank"
+          : "multiple-choice"),
+      options: item.options,
+      correctAnswerId: item.correctAnswerId,
+      explanation: item.explanation,
+      imageUrl: item.imageUrl,
+      keyImageUrl: item.keyImageUrl,
+      contextId,
+      subject: item.subject,
+    });
+
+    const buildContext = (grp: BankQuestion[], defaultInstruction: string): { ctxId: string; context: Context } => {
+      const firstQ = grp[0];
+      const grpId = firstQ.groupId || `grp_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const ctxId = `ctx_${grpId}`;
+      let contextText = firstQ.sharedPassage?.trim() || "";
+      const instruction = firstQ.groupInstruction?.trim();
+      if (instruction && instruction !== contextText && !contextText.startsWith(instruction)) {
+        contextText = `**${instruction}**\n\n${contextText}`;
+      }
+      return {
+        ctxId,
+        context: {
+          id: ctxId,
+          text: contextText || defaultInstruction,
+          imageUrl: resolveContextImageUrl(firstQ),
+        },
+      };
+    };
+
+    const assembledSections: Section[] = [];
+
+    for (const secConfig of config.sections) {
+      // Lọc an toàn & dùng trực tiếp bản đã tự động sửa lỗi định dạng KaTeX/HTML
+      const pool: BankQuestion[] = [];
+      for (const rawQ of allQuestions) {
+        if (rawQ.section !== secConfig.sectionType) continue;
+        if (usedIds.has(rawQ.id)) continue;
+        if (!validateQuestionConstraints(rawQ).canBeAssembled) continue;
+        pool.push(autoRemediateQuestion(rawQ) as BankQuestion);
+      }
+
+      // 1. QUANTITATIVE (Toán học & Xử lý số liệu: 35 MCQ + 15 Điền số ngắn, có tự bù nếu thiếu pool)
+      if (secConfig.sectionType === "quantitative" && (secConfig.count === 50 || secConfig.exactFibCount !== undefined)) {
+        const exactFib = secConfig.exactFibCount ?? 15;
+        const exactMcq = secConfig.exactMcqCount ?? Math.max(0, secConfig.count - exactFib);
+
+        const fibCandidates = pool.filter(
+          (q) => q.type === "fill-in-the-blank" || (q as { type: string }).type === "short_answer"
+        );
+        const mcqCandidates = pool.filter((q) => q.type === "multiple-choice");
+
+        const pickedFib = pickStratifiedQuestions(fibCandidates, exactFib, {
+          usedIds,
+          seenIds,
+          maxPerTopic: 3,
+        });
+        const pickedMcq = pickStratifiedQuestions(mcqCandidates, exactMcq, {
+          usedIds,
+          seenIds,
+          maxPerTopic: 5,
         });
 
-        // =========================================================================
-        // SPECIALIZED HSA SECTION COMPLIANCE HANDLERS
-        // =========================================================================
+        const sectionQuestionsList: Question[] = [
+          ...pickedMcq.map((item) => toExamQuestion(item, "multiple-choice")),
+          ...pickedFib.map((item) => toExamQuestion(item, "fill-in-the-blank")),
+        ];
 
-        // 1. QUANTITATIVE (Toán học & Xử lý số liệu: 35 MCQ + 15 Điền số ngắn)
-        if (secConfig.sectionType === "quantitative" && (secConfig.count === 50 || secConfig.exactFibCount !== undefined)) {
-          const exactFib = secConfig.exactFibCount ?? 15;
-          const exactMcq = secConfig.exactMcqCount ?? (secConfig.count - exactFib);
-
-          const fibPool = shuffleArray(pool.filter((q) => q.type === "fill-in-the-blank" || (q as any).type === "short_answer"));
-          const mcqPool = shuffleArray(pool.filter((q) => q.type === "multiple-choice"));
-
-          const pickedMcq = mcqPool.slice(0, exactMcq);
-          const pickedFib = fibPool.slice(0, exactFib);
-
-          const sectionQuestionsList: Question[] = [];
-          for (const item of pickedMcq) {
-            const cleanItem = autoRemediateQuestion(item);
-            sectionQuestionsList.push({
-              id: item.id,
-              questionNumber: currentGlobalQuestionNumber++,
-              text: item.text,
-              type: "multiple-choice",
-              options: item.options,
-              correctAnswerId: item.correctAnswerId,
-              explanation: item.explanation,
-              imageUrl: item.imageUrl,
-              keyImageUrl: item.keyImageUrl,
-              subject: item.subject,
-            });
-          }
-          for (const item of pickedFib) {
-            sectionQuestionsList.push({
-              id: item.id,
-              questionNumber: currentGlobalQuestionNumber++,
-              text: item.text,
-              type: "fill-in-the-blank",
-              options: item.options,
-              correctAnswerId: item.correctAnswerId,
-              explanation: item.explanation,
-              imageUrl: item.imageUrl,
-              keyImageUrl: item.keyImageUrl,
-              subject: item.subject,
-            });
-          }
-
-          return {
-            id: secConfig.id,
-            title: secConfig.title,
-            durationMinutes: secConfig.durationMinutes ?? 75,
-            questions: sectionQuestionsList,
-          };
-        }
-
-        // 2. QUALITATIVE (Văn học - Tiếng Việt: Đúng 5 chùm đọc hiểu x 5 câu = 25 câu + 25 câu đơn)
-        if (secConfig.sectionType === "qualitative" && secConfig.count === 50) {
-          const groupBuckets = new Map<string, BankQuestion[]>();
-          const singleQuestions: BankQuestion[] = [];
-
-          for (const q of pool) {
-            if (q.groupId) {
-              const list = groupBuckets.get(q.groupId) || [];
-              list.push(q);
-              groupBuckets.set(q.groupId, list);
-            } else {
-              singleQuestions.push(q);
-            }
-          }
-
-          // Lọc các chùm đúng 5 câu
-          const groups5: BankQuestion[][] = [];
-          for (const [, list] of groupBuckets.entries()) {
-            if (list.length === 5) {
-              groups5.push(list);
-            } else {
-              for (const item of list) {
-                const cleaned = { ...item };
-                delete (cleaned as any).groupId;
-                singleQuestions.push(cleaned);
-              }
-            }
-          }
-
-          const pickedGroups = shuffleArray(groups5).slice(0, 5);
-          const pickedSingles = shuffleArray(singleQuestions).slice(0, 25);
-
-          const sectionQuestionsList: Question[] = [];
-          const sectionContexts: Context[] = [];
-
-          // 25 câu đơn trước
-          for (const item of pickedSingles) {
-            sectionQuestionsList.push({
-              id: item.id,
-              questionNumber: currentGlobalQuestionNumber++,
-              text: item.text,
-              type: "multiple-choice",
-              options: item.options,
-              correctAnswerId: item.correctAnswerId,
-              explanation: item.explanation,
-              imageUrl: item.imageUrl,
-              keyImageUrl: item.keyImageUrl,
-              subject: item.subject,
-            });
-          }
-
-          // 5 chùm bài đọc (25 câu con) kèm context
-          for (const grp of pickedGroups) {
-            const firstQ = grp[0];
-            const grpId = firstQ.groupId || `grp_${Date.now()}_${Math.random()}`;
-            const ctxId = `ctx_${grpId}`;
-
-            let contextText = firstQ.sharedPassage?.trim() || "";
-            const instruction = firstQ.groupInstruction?.trim();
-            if (instruction && instruction !== contextText && !contextText.startsWith(instruction)) {
-              contextText = `**${instruction}**\n\n${contextText}`;
-            }
-
-            sectionContexts.push({
-              id: ctxId,
-              text: contextText || "Đọc kĩ đoạn văn bản sau và trả lời các câu hỏi liên quan:",
-              imageUrl: firstQ.imageUrl,
-            });
-
-            for (const q of grp) {
-              sectionQuestionsList.push({
-                id: q.id,
-                questionNumber: currentGlobalQuestionNumber++,
-                text: q.text,
-                type: "multiple-choice",
-                options: q.options,
-                correctAnswerId: q.correctAnswerId,
-                explanation: q.explanation,
-                imageUrl: q.imageUrl,
-                keyImageUrl: q.keyImageUrl,
-                contextId: ctxId,
-                subject: q.subject,
-              });
-            }
-          }
-
-          return {
-            id: secConfig.id,
-            title: secConfig.title,
-            durationMinutes: secConfig.durationMinutes ?? 60,
-            questions: sectionQuestionsList,
-            contexts: sectionContexts.length > 0 ? sectionContexts : undefined,
-          };
-        }
-
-        // 3. SCIENCE (Khoa học: Chọn 3 môn bất kì, chia ~16-17 câu/môn = 50 câu)
-        if (secConfig.sectionType === "science" && secConfig.subjects && secConfig.subjects.length > 0) {
-          const matchSub = (qSub: string | undefined, targetKey: string) => {
-            const s = (qSub || "").toLowerCase();
-            const t = targetKey.toLowerCase();
-            if (t.includes("vat") || t.includes("lý") || t.includes("lí")) return s.includes("vật lí") || s.includes("vật lý");
-            if (t.includes("hoa") || t.includes("hóa")) return s.includes("hóa");
-            if (t.includes("sinh")) return s.includes("sinh");
-            if (t.includes("su") || t.includes("sử")) return s.includes("sử") || s.includes("lịch");
-            if (t.includes("dia") || t.includes("địa")) return s.includes("địa");
-            return false;
-          };
-
-          const numSubs = secConfig.subjects.length;
-          const targetCounts = numSubs === 3 ? [17, 17, 16] : Array(numSubs).fill(Math.floor(secConfig.count / numSubs));
-          const sectionQuestionsList: Question[] = [];
-
-          secConfig.subjects.forEach((subKey, idx) => {
-            const subPool = shuffleArray(pool.filter((q) => matchSub(q.subject, subKey)));
-            const needed = targetCounts[idx] || 16;
-            const picked = subPool.slice(0, needed);
-
-            for (const q of picked) {
-              sectionQuestionsList.push({
-                id: q.id,
-                questionNumber: currentGlobalQuestionNumber++,
-                text: q.text,
-                type: q.type === "fill-in-the-blank" || (q as any).type === "short_answer" ? "fill-in-the-blank" : "multiple-choice",
-                options: q.options,
-                correctAnswerId: q.correctAnswerId,
-                explanation: q.explanation,
-                imageUrl: q.imageUrl,
-                keyImageUrl: q.keyImageUrl,
-                subject: q.subject,
-              });
-            }
-          });
-
-          return {
-            id: secConfig.id,
-            title: secConfig.title,
-            durationMinutes: secConfig.durationMinutes ?? 60,
-            questions: sectionQuestionsList,
-          };
-        }
-
-        // 4. ENGLISH (Tiếng Anh: 3 bài đọc x 5 câu = 15 câu + 35 câu đơn = 50 câu)
-        if (secConfig.sectionType === "english" && secConfig.count === 50) {
-          const groupBuckets = new Map<string, BankQuestion[]>();
-          const singleQuestions: BankQuestion[] = [];
-
-          for (const q of pool) {
-            if (q.groupId) {
-              const list = groupBuckets.get(q.groupId) || [];
-              list.push(q);
-              groupBuckets.set(q.groupId, list);
-            } else {
-              singleQuestions.push(q);
-            }
-          }
-
-          const groups5: BankQuestion[][] = [];
-          for (const [, list] of groupBuckets.entries()) {
-            if (list.length === 5) groups5.push(list);
-            else {
-              for (const item of list) {
-                const cleaned = { ...item };
-                delete (cleaned as any).groupId;
-                singleQuestions.push(cleaned);
-              }
-            }
-          }
-
-          const pickedGroups = shuffleArray(groups5).slice(0, 3);
-          const pickedSingles = shuffleArray(singleQuestions).slice(0, 35);
-
-          const sectionQuestionsList: Question[] = [];
-          const sectionContexts: Context[] = [];
-
-          // 35 câu đơn
-          for (const item of pickedSingles) {
-            sectionQuestionsList.push({
-              id: item.id,
-              questionNumber: currentGlobalQuestionNumber++,
-              text: item.text,
-              type: "multiple-choice",
-              options: item.options,
-              correctAnswerId: item.correctAnswerId,
-              explanation: item.explanation,
-              imageUrl: item.imageUrl,
-              keyImageUrl: item.keyImageUrl,
-              subject: item.subject,
-            });
-          }
-
-          // 3 chùm bài đọc
-          for (const grp of pickedGroups) {
-            const firstQ = grp[0];
-            const grpId = firstQ.groupId || `grp_${Date.now()}_${Math.random()}`;
-            const ctxId = `ctx_${grpId}`;
-
-            let contextText = firstQ.sharedPassage?.trim() || "";
-            const instruction = firstQ.groupInstruction?.trim();
-            if (instruction && instruction !== contextText && !contextText.startsWith(instruction)) {
-              contextText = `**${instruction}**\n\n${contextText}`;
-            }
-
-            sectionContexts.push({
-              id: ctxId,
-              text: contextText || "Read the following passage and answer the questions that follow:",
-              imageUrl: firstQ.imageUrl,
-            });
-
-            for (const q of grp) {
-              sectionQuestionsList.push({
-                id: q.id,
-                questionNumber: currentGlobalQuestionNumber++,
-                text: q.text,
-                type: "multiple-choice",
-                options: q.options,
-                correctAnswerId: q.correctAnswerId,
-                explanation: q.explanation,
-                imageUrl: q.imageUrl,
-                keyImageUrl: q.keyImageUrl,
-                contextId: ctxId,
-                subject: q.subject,
-              });
-            }
-          }
-
-          return {
-            id: secConfig.id,
-            title: secConfig.title,
-            durationMinutes: secConfig.durationMinutes ?? 60,
-            questions: sectionQuestionsList,
-            contexts: sectionContexts.length > 0 ? sectionContexts : undefined,
-          };
-        }
-
-        // =========================================================================
-        // GENERAL FALLBACK SELECTION
-        // =========================================================================
-        // Phân loại: Chùm câu hỏi vs Câu hỏi đơn
-        const groupBuckets = new Map<string, BankQuestion[]>();
-        const singleQuestions: BankQuestion[] = [];
-
-        for (const q of pool) {
-          if (q.groupId) {
-            const list = groupBuckets.get(q.groupId) || [];
-            list.push(q);
-            groupBuckets.set(q.groupId, list);
-          } else {
-            singleQuestions.push(q);
+        // Tự bù nếu một loại câu hỏi thiếu hụt so với chỉ tiêu
+        const deficit = secConfig.count - sectionQuestionsList.length;
+        if (deficit > 0) {
+          const backfill = pickStratifiedQuestions(pool, deficit, { usedIds, seenIds, maxPerTopic: 6 });
+          for (const item of backfill) {
+            sectionQuestionsList.push(toExamQuestion(item));
           }
         }
 
-        // Quy chuẩn HSA: Chùm câu hỏi hợp lệ phải có từ 2 đến 3 câu (Toán/KHTN) hoặc tối đa 5 câu (Văn/Anh)
-        // Giải tán triệt để các nhóm lỗi OCR: nhóm chỉ có 1 câu (singleton) hoặc nhóm phình to 20-44 câu
-        const maxGroupSizeForSection = secConfig.id === "section-1" ? 3 : 5;
-        const availableGroups: BankQuestion[][] = [];
+        assembledSections.push({
+          id: secConfig.id,
+          title: secConfig.title,
+          durationMinutes: secConfig.durationMinutes ?? 75,
+          questions: sectionQuestionsList,
+        });
+        continue;
+      }
 
-        for (const [, list] of groupBuckets.entries()) {
-          if (list.length >= 2 && list.length <= maxGroupSizeForSection) {
-            availableGroups.push(list);
-          } else {
-            for (const item of list) {
-              const cleanedItem = { ...item };
-              delete (cleanedItem as any).groupId;
-              delete (cleanedItem as any).isGroup;
-              delete (cleanedItem as any).contextId;
-              // Nếu nhóm đơn lẻ (1 câu) có sharedPassage (bảng biểu/số liệu), gộp trực tiếp vào đề câu hỏi
-              if (list.length === 1 && item.sharedPassage && !item.text.includes(item.sharedPassage.trim())) {
-                cleanedItem.text = `${item.sharedPassage.trim()}\n\n${item.text.trim()}`;
-              }
-              delete (cleanedItem as any).sharedPassage;
-              delete (cleanedItem as any).groupInstruction;
-              singleQuestions.push(cleanedItem);
-            }
-          }
-        }
+      // 2. QUALITATIVE (Văn học - Tiếng Việt: 5 chùm x 5 câu = 25 câu + 25 câu đơn)
+      if (secConfig.sectionType === "qualitative" && secConfig.count === 50) {
+        const { validGroups, singles } = partitionClustersAndSingles(pool, [5]);
+        const pickedGroups = shuffleArray(validGroups).slice(0, 5);
+        pickedGroups.forEach((grp) => grp.forEach((q) => usedIds.add(q.id)));
 
-        const shuffledGroups = shuffleArray(availableGroups);
-        const shuffledSingles = shuffleArray(singleQuestions);
+        const singlesNeeded = secConfig.count - pickedGroups.reduce((sum, g) => sum + g.length, 0);
+        const pickedSingles = pickStratifiedQuestions(singles, singlesNeeded, {
+          usedIds,
+          seenIds,
+          maxPerTopic: 5,
+        });
 
-        // Cố định có tối thiểu ít nhất 2-3 câu hỏi chùm (nhóm ngữ liệu đọc hiểu / tình huống)
-        const minGroupsRequired = Math.max(secConfig.minGroups ?? 2, 2);
-        const maxGroupsAllowed = Math.max(minGroupsRequired, secConfig.maxGroups ?? 3);
-        let selectedGroupQuestionsCount = 0;
-        const selectedGroups: BankQuestion[][] = [];
-
-        // Ưu tiên chọn đủ số nhóm câu hỏi chùm tối thiểu (ít nhất 2-3 nhóm)
-        for (const grp of shuffledGroups) {
-          if (selectedGroups.length >= maxGroupsAllowed) break;
-          if (selectedGroupQuestionsCount + grp.length <= secConfig.count) {
-            selectedGroups.push(grp);
-            selectedGroupQuestionsCount += grp.length;
-          }
-        }
-
-        const remainingSinglesNeeded = secConfig.count - selectedGroupQuestionsCount;
-        const selectedSingles = shuffledSingles.slice(0, remainingSinglesNeeded);
-
-        // Ghép các block lại với nhau
-        const blocks: Array<
-          | { type: "group"; items: BankQuestion[] }
-          | { type: "single"; item: BankQuestion }
-        > = [];
-
-        for (const grp of selectedGroups) {
-          blocks.push({ type: "group", items: grp });
-        }
-        for (const s of selectedSingles) {
-          blocks.push({ type: "single", item: s });
-        }
-
-        // Xáo trộn vị trí các block
-        const finalPickedItems = shuffleArray(blocks);
-
-        const sectionQuestionsList: Question[] = [];
+        const sectionQuestionsList: Question[] = pickedSingles.map((item) =>
+          toExamQuestion(item, "multiple-choice")
+        );
         const sectionContexts: Context[] = [];
-        const contextCreatedMap = new Map<string, string>(); // groupId -> contextId
 
-        for (const block of finalPickedItems) {
-          if (block.type === "group") {
-            const firstQ = block.items[0];
-            const grpId = firstQ.groupId || `grp_${Date.now()}`;
-
-            let ctxId = contextCreatedMap.get(grpId);
-            if (!ctxId) {
-              ctxId = `ctx_${grpId}`;
-              contextCreatedMap.set(grpId, ctxId);
-
-              if (firstQ.sharedPassage) {
-                const passage = firstQ.sharedPassage.trim();
-                const instruction = firstQ.groupInstruction?.trim();
-                let contextText = passage;
-                if (instruction && instruction !== passage && !passage.startsWith(instruction)) {
-                  contextText = `**${instruction}**\n\n${passage}`;
-                }
-
-                sectionContexts.push({
-                  id: ctxId,
-                  text: contextText,
-                  imageUrl: firstQ.imageUrl,
-                });
-              }
-            }
-
-            // Gán các câu con liền kề nhau
-            for (const q of block.items) {
-              sectionQuestionsList.push({
-                id: q.id,
-                questionNumber: currentGlobalQuestionNumber++,
-                text: q.text,
-                type: q.type,
-                options: q.options,
-                correctAnswerId: q.correctAnswerId,
-                explanation: q.explanation,
-                imageUrl: q.imageUrl,
-                keyImageUrl: q.keyImageUrl,
-                contextId: ctxId,
-                subject: q.subject,
-              });
-            }
-          } else {
-            // Câu đơn
-            sectionQuestionsList.push({
-              id: block.item.id,
-              questionNumber: currentGlobalQuestionNumber++,
-              text: block.item.text,
-              type: block.item.type,
-              options: block.item.options,
-              correctAnswerId: block.item.correctAnswerId,
-              explanation: block.item.explanation,
-              imageUrl: block.item.imageUrl,
-              keyImageUrl: block.item.keyImageUrl,
-              contextId: block.item.contextId,
-              subject: block.item.subject,
-            });
+        for (const grp of pickedGroups) {
+          const { ctxId, context } = buildContext(
+            grp,
+            "Đọc kĩ đoạn văn bản sau và trả lời các câu hỏi liên quan:"
+          );
+          sectionContexts.push(context);
+          for (const q of grp) {
+            sectionQuestionsList.push(toExamQuestion(q, "multiple-choice", ctxId));
           }
         }
 
-        return {
+        assembledSections.push({
           id: secConfig.id,
           title: secConfig.title,
           durationMinutes: secConfig.durationMinutes ?? 60,
           questions: sectionQuestionsList,
           contexts: sectionContexts.length > 0 ? sectionContexts : undefined,
-        };
-      })
-    );
+        });
+        continue;
+      }
 
+      // 3. SCIENCE (Khoa học: 3 môn chia 17/17/16 = 50 câu, ưu tiên giữ chùm 3 câu & >= 1 câu điền số/môn Tự nhiên)
+      if (secConfig.sectionType === "science" && secConfig.subjects && secConfig.subjects.length > 0) {
+        const numSubs = secConfig.subjects.length;
+        const targetCounts =
+          numSubs === 3
+            ? [17, 17, 16]
+            : Array(numSubs).fill(Math.floor(secConfig.count / numSubs));
+
+        const sectionQuestionsList: Question[] = [];
+        const sectionContexts: Context[] = [];
+
+        secConfig.subjects.forEach((subKey, idx) => {
+          const quota = targetCounts[idx] || 16;
+          const result = selectQuestionsForScienceSubject(pool, subKey, quota, { usedIds, seenIds });
+
+          for (const q of result.singles) {
+            sectionQuestionsList.push(toExamQuestion(q));
+          }
+          for (const grp of result.groups) {
+            const { ctxId, context } = buildContext(
+              grp,
+              "Dựa vào thông tin, thí nghiệm hoặc số liệu dưới đây để trả lời các câu hỏi:"
+            );
+            sectionContexts.push(context);
+            for (const q of grp) {
+              sectionQuestionsList.push(toExamQuestion(q, undefined, ctxId));
+            }
+          }
+        });
+
+        const deficit = secConfig.count - sectionQuestionsList.length;
+        if (deficit > 0) {
+          const backfill = pickStratifiedQuestions(pool, deficit, { usedIds, seenIds, maxPerTopic: 6 });
+          for (const item of backfill) {
+            sectionQuestionsList.push(toExamQuestion(item));
+          }
+        }
+
+        assembledSections.push({
+          id: secConfig.id,
+          title: secConfig.title,
+          durationMinutes: secConfig.durationMinutes ?? 60,
+          questions: sectionQuestionsList,
+          contexts: sectionContexts.length > 0 ? sectionContexts : undefined,
+        });
+        continue;
+      }
+
+      // 4. ENGLISH (Tiếng Anh: 3 bài đọc x 5 câu = 15 câu + 35 câu đơn = 50 câu)
+      if (secConfig.sectionType === "english" && secConfig.count === 50) {
+        const { validGroups, singles } = partitionClustersAndSingles(pool, [5]);
+        const pickedGroups = shuffleArray(validGroups).slice(0, 3);
+        pickedGroups.forEach((grp) => grp.forEach((q) => usedIds.add(q.id)));
+
+        const singlesNeeded = secConfig.count - pickedGroups.reduce((sum, g) => sum + g.length, 0);
+        const pickedSingles = pickStratifiedQuestions(singles, singlesNeeded, {
+          usedIds,
+          seenIds,
+          maxPerTopic: 6,
+        });
+
+        const sectionQuestionsList: Question[] = pickedSingles.map((item) =>
+          toExamQuestion(item, "multiple-choice")
+        );
+        const sectionContexts: Context[] = [];
+
+        for (const grp of pickedGroups) {
+          const { ctxId, context } = buildContext(
+            grp,
+            "Read the following passage and answer the questions that follow:"
+          );
+          sectionContexts.push(context);
+          for (const q of grp) {
+            sectionQuestionsList.push(toExamQuestion(q, "multiple-choice", ctxId));
+          }
+        }
+
+        assembledSections.push({
+          id: secConfig.id,
+          title: secConfig.title,
+          durationMinutes: secConfig.durationMinutes ?? 60,
+          questions: sectionQuestionsList,
+          contexts: sectionContexts.length > 0 ? sectionContexts : undefined,
+        });
+        continue;
+      }
+
+      // 5. GENERAL FALLBACK SELECTION (giữ chùm hợp lệ, giải tán chùm lỗi có ghép ngữ liệu)
+      const allowedSizes = secConfig.id === "section-1" || secConfig.sectionType === "science" ? [2, 3] : [2, 3, 4, 5];
+      const { validGroups, singles } = partitionClustersAndSingles(pool, allowedSizes);
+      const shuffledGroups = shuffleArray(validGroups);
+
+      const minGroupsRequired = Math.max(secConfig.minGroups ?? 2, 2);
+      const maxGroupsAllowed = Math.max(minGroupsRequired, secConfig.maxGroups ?? 3);
+      let selectedGroupQuestionsCount = 0;
+      const selectedGroups: BankQuestion[][] = [];
+
+      for (const grp of shuffledGroups) {
+        if (selectedGroups.length >= maxGroupsAllowed) break;
+        if (selectedGroupQuestionsCount + grp.length <= secConfig.count) {
+          selectedGroups.push(grp);
+          grp.forEach((q) => usedIds.add(q.id));
+          selectedGroupQuestionsCount += grp.length;
+        }
+      }
+
+      const remainingSinglesNeeded = secConfig.count - selectedGroupQuestionsCount;
+      const selectedSingles = pickStratifiedQuestions(singles, remainingSinglesNeeded, {
+        usedIds,
+        seenIds,
+      });
+
+      const blocks: Array<
+        | { type: "group"; items: BankQuestion[] }
+        | { type: "single"; item: BankQuestion }
+      > = [
+        ...selectedGroups.map((grp) => ({ type: "group" as const, items: grp })),
+        ...selectedSingles.map((item) => ({ type: "single" as const, item })),
+      ];
+
+      const finalPickedItems = shuffleArray(blocks);
+      const sectionQuestionsList: Question[] = [];
+      const sectionContexts: Context[] = [];
+
+      for (const block of finalPickedItems) {
+        if (block.type === "group") {
+          const { ctxId, context } = buildContext(
+            block.items,
+            "Dựa vào thông tin dưới đây để trả lời các câu hỏi:"
+          );
+          sectionContexts.push(context);
+          for (const q of block.items) {
+            sectionQuestionsList.push(toExamQuestion(q, undefined, ctxId));
+          }
+        } else {
+          sectionQuestionsList.push(toExamQuestion(block.item));
+        }
+      }
+
+      assembledSections.push({
+        id: secConfig.id,
+        title: secConfig.title,
+        durationMinutes: secConfig.durationMinutes ?? 60,
+        questions: sectionQuestionsList,
+        contexts: sectionContexts.length > 0 ? sectionContexts : undefined,
+      });
+    }
+
+    const sections = renumberExamSections(assembledSections);
     const totalQuestions = sections.reduce((acc, s) => acc + s.questions.length, 0);
 
     const fullExam: Exam = {

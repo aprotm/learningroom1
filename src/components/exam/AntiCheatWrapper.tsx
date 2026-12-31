@@ -8,9 +8,17 @@ interface AntiCheatWrapperProps {
   children: React.ReactNode;
   enabled?: boolean;
   isAdmin?: boolean;
+  examId?: string;
+  examTitle?: string;
 }
 
-export function AntiCheatWrapper({ children, enabled = true, isAdmin = false }: AntiCheatWrapperProps) {
+export function AntiCheatWrapper({
+  children,
+  enabled = true,
+  isAdmin = false,
+  examId,
+  examTitle,
+}: AntiCheatWrapperProps) {
   const [warningCount, setWarningCount] = useState(0);
   const [showWarningModal, setShowWarningModal] = useState(false);
   const [warningMessage, setWarningMessage] = useState("");
@@ -46,7 +54,31 @@ export function AntiCheatWrapper({ children, enabled = true, isAdmin = false }: 
     // If user is Admin or anti-cheat is disabled, DO NOT intercept anything!
     if (!isProtectionActive) return;
 
-    // 1. HARD NATIVE EVENT KILL (Capture Phase for Candidates)
+    // 1. HELPER FOR REAL-TIME TELEMETRY REPORTING
+    const reportTelemetry = (
+      eventType: "TAB_BLUR" | "WINDOW_BLUR" | "DEVTOOLS_ATTEMPT" | "COPY_TAMPER" | "DOM_INJECTION",
+      count: number,
+      details?: string
+    ) => {
+      try {
+        fetch("/api/security/telemetry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({
+            eventType,
+            examId,
+            examTitle,
+            warningCount: count,
+            details,
+          }),
+        }).catch(() => {});
+      } catch {
+        // Ignore network errors during exam
+      }
+    };
+
+    // 2. HARD NATIVE EVENT KILL (Capture Phase for Candidates)
     const blockEvent = (e: Event) => {
       e.preventDefault();
       e.stopPropagation();
@@ -78,16 +110,19 @@ export function AntiCheatWrapper({ children, enabled = true, isAdmin = false }: 
       // Block F12
       if (e.key === "F12" || e.keyCode === 123) {
         blockEvent(e);
+        reportTelemetry("DEVTOOLS_ATTEMPT", 1, "Phím F12");
         return;
       }
 
       // Block DevTools: Ctrl+Shift+I/J/C, Cmd+Option+I/J/C
       if (isCtrlOrCmd && e.shiftKey && (key === "I" || key === "J" || key === "C")) {
         blockEvent(e);
+        reportTelemetry("DEVTOOLS_ATTEMPT", 1, `Phím tắt DevTools (${key})`);
         return;
       }
       if (e.metaKey && e.altKey && (key === "I" || key === "J" || key === "C")) {
         blockEvent(e);
+        reportTelemetry("DEVTOOLS_ATTEMPT", 1, `Phím tắt DevTools (${key})`);
         return;
       }
 
@@ -152,23 +187,26 @@ export function AntiCheatWrapper({ children, enabled = true, isAdmin = false }: 
     }
 
     // 5. TAB SWITCH & SCREEN BLUR WARNING (Disabled for Admin)
-    const triggerBlurWarning = (msg: string) => {
+    const triggerBlurWarning = (msg: string, eventType: "TAB_BLUR" | "WINDOW_BLUR") => {
       setWarningCount((prev) => {
         const next = prev + 1;
         setWarningMessage(`${msg} (Lần cảnh báo: ${next})`);
         setShowWarningModal(true);
+        if (next >= 3) {
+          reportTelemetry(eventType, next, msg);
+        }
         return next;
       });
     };
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
-        triggerBlurWarning("Hệ thống phát hiện bạn vừa chuyển sang tab hoặc cửa sổ khác!");
+        triggerBlurWarning("Hệ thống phát hiện bạn vừa chuyển sang tab hoặc cửa sổ khác!", "TAB_BLUR");
       }
     };
 
     const handleWindowBlur = () => {
-      triggerBlurWarning("Cảnh báo: Con trỏ chuột hoặc tiêu điểm đã rời khỏi màn hình phòng thi!");
+      triggerBlurWarning("Cảnh báo: Con trỏ chuột hoặc tiêu điểm đã rời khỏi màn hình phòng thi!", "WINDOW_BLUR");
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);

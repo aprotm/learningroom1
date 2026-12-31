@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { Sparkles, Brain, GraduationCap, Clock, CheckCircle2, Lightbulb, Compass, Zap, Atom, BookOpen, Sigma } from "lucide-react";
+import { Check } from "lucide-react";
 
-interface LoadingScreenProps {
+export interface LoadingScreenProps {
   title?: string;
   subtitle?: string;
   mode?: "exam" | "dashboard" | "general" | "analysis";
@@ -14,185 +14,119 @@ interface LoadingScreenProps {
 
 const HSA_TIPS = [
   {
-    icon: Lightbulb,
-    title: "Mẹo vàng phòng thi HSA",
-    content: "Đề thi ĐGNL không trừ điểm khi làm sai. Tuyệt đối không để trống bất kỳ câu trả lời nào trước khi hết giờ!",
+    title: "Quy chế chấm điểm",
+    content:
+      "Bài thi ĐGNL ĐHQGHN không trừ điểm câu trả lời sai. Nên rà soát và điền đủ các câu trước khi hết giờ từng phần.",
   },
   {
-    icon: Clock,
-    title: "Chiến thuật phân bổ thời gian",
-    content: "Phần Tư duy Định lượng có 50 câu trong 75 phút (trung bình 90s/câu). Đừng dừng lại quá 2 phút ở một câu khó.",
+    title: "Phân bổ thời gian Phần 1",
+    content:
+      "Phần Tư duy định lượng gồm 50 câu trong 75 phút (35 câu trắc nghiệm và 15 câu điền đáp án). Giữ nhịp trung bình khoảng 90 giây mỗi câu.",
   },
   {
-    icon: Compass,
-    title: "Kỹ năng Định tính (Ngữ văn)",
-    content: "Đọc kỹ câu hỏi trước khi đọc toàn văn bài đọc dài để định hướng tìm kiếm thông tin nhanh hơn 40%.",
+    title: "Đọc hiểu ngữ liệu Phần 2",
+    content:
+      "Phần Ngôn ngữ - Văn học gồm 25 câu đơn lẻ và 5 chùm đọc hiểu (mỗi chùm 5 câu). Đọc câu hỏi trước giúp định vị nhanh đoạn dẫn chứng.",
   },
   {
-    icon: Zap,
-    title: "Tối ưu hóa điểm số",
-    content: "Làm chắc chắn các câu nhận biết và thông hiểu trước để nắm chắc 70+ điểm nền tảng trước khi giải câu vận dụng cao.",
+    title: "Định dạng điền đáp án",
+    content:
+      "Với các câu điền đáp án ngắn, chỉ nhập số nguyên, số thập phân hoặc phân số tối giản; không ghi kèm đơn vị đo.",
   },
   {
-    icon: Brain,
-    title: "Tâm lý thi cử",
-    content: "Hít thở sâu 3 nhịp trước khi bắt đầu. Não bộ sẽ duy trì sự tập trung sắc bén nhất khi ở trạng thái thư giãn.",
+    title: "Đồng hồ khóa theo phần",
+    content:
+      "Mỗi phần thi có đồng hồ đếm ngược độc lập. Khi hết giờ một phần, hệ thống tự động khóa và chuyển sang phần tiếp theo.",
   },
 ];
 
 const EXAM_STEPS = [
-  { label: "Khởi tạo phòng thi bảo mật chuẩn HSA", progress: 20 },
-  { label: "Đồng bộ hóa 150 câu hỏi & công thức toán học KaTeX", progress: 50 },
-  { label: "Kiểm định định dạng đề thi & dữ liệu hình học", progress: 80 },
-  { label: "Phòng thi đã sẵn sàng! Đang đưa bạn vào bàn thi...", progress: 100 },
+  { label: "Khởi tạo phiên phòng thi chuẩn HSA", progress: 25 },
+  { label: "Tải gói câu hỏi và công thức toán học KaTeX", progress: 55 },
+  { label: "Kiểm tra bố cục hình học và đồng hồ đếm ngược", progress: 82 },
+  { label: "Phòng thi đã sẵn sàng", progress: 100 },
 ];
 
 const DASHBOARD_STEPS = [
-  { label: "Đang tải dữ liệu học tập cá nhân...", progress: 25 },
-  { label: "Phân tích ma trận năng lực & đồ thị kỹ năng...", progress: 60 },
-  { label: "Xác định Next-Best-Action tối ưu hôm nay...", progress: 85 },
-  { label: "Hoàn tất! Đang mở bảng tổng quan...", progress: 100 },
+  { label: "Tải hồ sơ luyện thi và lịch sử bài làm", progress: 30 },
+  { label: "Tổng hợp điểm số theo từng phần thi", progress: 65 },
+  { label: "Cập nhật gợi ý ôn tập phù hợp", progress: 88 },
+  { label: "Hoàn tất bảng tổng quan", progress: 100 },
 ];
 
 const GENERAL_STEPS = [
-  { label: "Đang kết nối hệ thống dữ liệu...", progress: 35 },
-  { label: "Đồng bộ hóa tài nguyên học tập & giao diện...", progress: 75 },
-  { label: "Hoàn tất! Đang mở trang...", progress: 100 },
+  { label: "Kết nối hệ thống học liệu HSARoom", progress: 35 },
+  { label: "Tải nội dung chuyên đề và công thức KaTeX", progress: 75 },
+  { label: "Hoàn tất chuẩn bị trang", progress: 100 },
 ];
 
-export function KnowledgeGyroscope() {
+const MODE_LABELS: Record<NonNullable<LoadingScreenProps["mode"]>, string> = {
+  exam: "CBT · ĐHQGHN",
+  dashboard: "PHÂN TÍCH NĂNG LỰC",
+  general: "HỌC LIỆU HSA",
+  analysis: "HỌC LIỆU HSA",
+};
+
+export function KnowledgeGyroscope({ progress = 35 }: { progress?: number }) {
+  const clamped = Math.max(0, Math.min(100, progress));
+  const radius = 21;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference * (1 - clamped / 100);
+
   return (
-    <div className="relative flex flex-col items-center justify-center my-2 mb-6 select-none">
-      {/* Main Visual Stage (224px x 192px) */}
-      <div className="relative w-56 h-48 flex items-center justify-center">
-        {/* Outer Atmospheric Rotating Ring Wave */}
-        <div className="absolute w-44 h-44 rounded-full bg-gradient-to-tr from-blue-500/15 via-sky-400/15 to-amber-400/15 blur-xl animate-pulse" />
-
-        {/* SVG Orbital Vector System with High-Speed Laser Trails */}
-        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 224 192" fill="none">
-          <defs>
-            {/* Blue Gradient for Quantitative */}
-            <linearGradient id="gradBlueGyro" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#1E40AF" />
-              <stop offset="100%" stopColor="#38BDF8" />
-            </linearGradient>
-            {/* Cyan Gradient for Science */}
-            <linearGradient id="gradCyanGyro" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0284C7" />
-              <stop offset="100%" stopColor="#67E8F9" />
-            </linearGradient>
-            {/* Amber Gold Gradient for Verbal */}
-            <linearGradient id="gradGoldGyro" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#F59E0B" />
-              <stop offset="100%" stopColor="#FDE047" />
-            </linearGradient>
-          </defs>
-
-          {/* Ellipse 1: Quantitative / Định lượng (Tilt -28deg) */}
-          <ellipse cx="112" cy="96" rx="84" ry="38" stroke="#E2E8F0" strokeWidth="2" transform="rotate(-28 112 96)" />
-          <ellipse cx="112" cy="96" rx="84" ry="38" stroke="url(#gradBlueGyro)" strokeWidth="3.5" strokeLinecap="round" className="laser-line-1" transform="rotate(-28 112 96)" />
-
-          {/* Ellipse 2: Science / Khoa học (Tilt 38deg) */}
-          <ellipse cx="112" cy="96" rx="76" ry="34" stroke="#E2E8F0" strokeWidth="1.8" transform="rotate(38 112 96)" />
-          <ellipse cx="112" cy="96" rx="76" ry="34" stroke="url(#gradCyanGyro)" strokeWidth="3" strokeLinecap="round" className="laser-line-2" transform="rotate(38 112 96)" />
-
-          {/* Ellipse 3: Verbal & General / Định tính (Tilt 82deg) */}
-          <ellipse cx="112" cy="96" rx="68" ry="28" stroke="#E2E8F0" strokeWidth="1.8" transform="rotate(82 112 96)" />
-          <ellipse cx="112" cy="96" rx="68" ry="28" stroke="url(#gradGoldGyro)" strokeWidth="3" strokeLinecap="round" className="laser-line-3" transform="rotate(82 112 96)" />
-        </svg>
-
-        {/* Orbiting Satellites with Upright Counter-Rotation */}
-        {/* Satellite 1: Quantitative (Sigma) on Ring 1 */}
-        <div className="absolute w-44 h-44 animate-orbit-1 pointer-events-none">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
-            <div 
-              className="animate-counter-1 w-7 h-7 rounded-full bg-gradient-to-tr from-blue-700 to-blue-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/50 border-2 border-white text-xs font-black"
-              title="Định lượng (Toán học)"
-            >
-              ∑
-            </div>
-          </div>
-          {/* Opposite Sparkle Photon */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2.5 h-2.5 rounded-full bg-sky-300 shadow-[0_0_10px_#38bdf8]" />
-        </div>
-
-        {/* Satellite 2: Science (Atom) on Ring 2 */}
-        <div className="absolute w-36 h-36 animate-orbit-2 pointer-events-none">
-          <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 pointer-events-auto">
-            <div 
-              className="animate-counter-2 w-7 h-7 rounded-full bg-gradient-to-tr from-sky-600 to-cyan-500 text-white flex items-center justify-center shadow-lg shadow-cyan-500/50 border-2 border-white"
-              title="Khoa học Tự nhiên & Xã hội"
-            >
-              <Atom className="w-3.5 h-3.5 drop-shadow-xs" />
-            </div>
-          </div>
-          <div className="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-        </div>
-
-        {/* Satellite 3: Verbal / Wisdom (Book) on Ring 3 */}
-        <div className="absolute w-28 h-28 animate-orbit-3 pointer-events-none">
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 pointer-events-auto">
-            <div 
-              className="animate-counter-3 w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 to-amber-400 text-white flex items-center justify-center shadow-lg shadow-amber-500/50 border-2 border-white"
-              title="Định tính (Ngữ văn)"
-            >
-              <BookOpen className="w-3 h-3 drop-shadow-xs" />
-            </div>
-          </div>
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]" />
-        </div>
-
-        {/* Dynamic Core Reactor: Logo 3B Academic Spark Core */}
-        <div className="relative z-10 animate-core-pulse">
-          <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-700 via-blue-600 to-sky-500 p-0.5 shadow-xl shadow-blue-600/30">
-            <div className="w-full h-full rounded-[14px] bg-gradient-to-b from-blue-900 via-indigo-950 to-slate-950 flex flex-col items-center justify-center relative overflow-hidden border border-white/30">
-              {/* Shimmer Conic Backlight */}
-              <div className="absolute inset-0 opacity-40 bg-[conic-gradient(from_0deg,transparent_0_300deg,#38bdf8_360deg)] animate-conic-spin" />
-
-              {/* Brand HSA Monogram */}
-              <span className="relative z-10 text-white font-black text-sm tracking-wider drop-shadow-md">
-                HSA
-              </span>
-              
-              {/* Academic Gold Spark */}
-              <div className="absolute -top-1 -right-1 w-4 h-4 text-amber-400 animate-spin" style={{ animationDuration: "8s" }}>
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-                </svg>
-              </div>
-
-              {/* Micro Pulsing Dot */}
-              <div className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b] mt-0.5" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Tri-pillar Section Status Indicators */}
-      <div className="flex items-center gap-2 mt-1 px-3.5 py-1.5 bg-slate-50/90 rounded-full border border-slate-200/80 text-[11px] font-bold text-slate-600 shadow-xs">
-        <span className="flex items-center gap-1.5 text-[#2563EB]">
-          <span className="inline-flex rounded-full h-1.5 w-1.5 bg-[#2563EB]" />
-          Định lượng
-        </span>
-        <span className="text-slate-300">•</span>
-        <span className="flex items-center gap-1.5 text-sky-600">
-          <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
-          Khoa học
-        </span>
-        <span className="text-slate-300">•</span>
-        <span className="flex items-center gap-1.5 text-amber-600">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-          Định tính
-        </span>
-      </div>
+    <div
+      className="relative w-14 h-14 shrink-0 flex items-center justify-center select-none"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 56 56"
+        className="w-14 h-14"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        {/* Outer architectural hexagon */}
+        <polygon
+          points="28,3 49.6,15.5 49.6,40.5 28,53 6.4,40.5 6.4,15.5"
+          stroke="#E6E2D8"
+          strokeWidth="1.25"
+        />
+        {/* Inner precision crosshair ticks */}
+        <line x1="28" y1="7" x2="28" y2="11" stroke="#D6D1C4" strokeWidth="1" />
+        <line x1="28" y1="45" x2="28" y2="49" stroke="#D6D1C4" strokeWidth="1" />
+        <line x1="7" y1="28" x2="11" y2="28" stroke="#D6D1C4" strokeWidth="1" />
+        <line x1="45" y1="28" x2="49" y2="28" stroke="#D6D1C4" strokeWidth="1" />
+        {/* Track circle */}
+        <circle
+          cx="28"
+          cy="28"
+          r={radius}
+          stroke="#E6E2D8"
+          strokeWidth="2"
+        />
+        {/* Progress arc */}
+        <circle
+          cx="28"
+          cy="28"
+          r={radius}
+          stroke="#047857"
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={dashOffset}
+          transform="rotate(-90 28 28)"
+          className="transition-[stroke-dashoffset] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+        />
+      </svg>
+      <span className="absolute font-mono text-xs font-semibold tracking-wider text-[#047857]">
+        HSA
+      </span>
     </div>
   );
 }
 
-
 export function LoadingScreen({
-  title = "Đang Chuẩn Bị Phòng Thi HSA",
-  subtitle = "Hệ thống đang cấu hình môi trường khảo thí tiêu chuẩn ĐHQGHN",
+  title = "Đang chuẩn bị phòng thi HSA",
+  subtitle = "Cấu hình đồng hồ đếm ngược, đề thi và môi trường hiển thị chuẩn ĐHQGHN.",
   mode = "exam",
   onComplete,
   fullScreen = true,
@@ -206,11 +140,11 @@ export function LoadingScreen({
   const steps =
     mode === "dashboard"
       ? DASHBOARD_STEPS
-      : mode === "general"
+      : mode === "general" || mode === "analysis"
       ? GENERAL_STEPS
       : EXAM_STEPS;
 
-  // Step progression animation
+  // Step progression timer
   useEffect(() => {
     const stepInterval = setInterval(() => {
       setCurrentStepIndex((prev) => {
@@ -223,12 +157,12 @@ export function LoadingScreen({
         if (onComplete) onComplete();
         return prev;
       });
-    }, 900);
+    }, 850);
 
     return () => clearInterval(stepInterval);
   }, [steps, onComplete]);
 
-  // Safety auto-dismiss on 100% completion so user is never trapped
+  // Auto-dismiss once complete so users are never trapped
   useEffect(() => {
     if (progress >= 100) {
       const dismissTimer = setTimeout(() => {
@@ -237,12 +171,12 @@ export function LoadingScreen({
         } else {
           setIsDismissed(true);
         }
-      }, 700);
+      }, 650);
       return () => clearTimeout(dismissTimer);
     }
   }, [progress, onComplete]);
 
-  // Allow manual skip after 2.5s if network or hydration stalls
+  // Allow manual skip after 2.5s if hydration or network stalls
   useEffect(() => {
     const skipTimer = setTimeout(() => {
       setCanSkip(true);
@@ -250,11 +184,11 @@ export function LoadingScreen({
     return () => clearTimeout(skipTimer);
   }, []);
 
-  // Rotate tips every 3.5 seconds
+  // Rotate factual exam notes every 4 seconds
   useEffect(() => {
     const tipInterval = setInterval(() => {
       setTipIndex((prev) => (prev + 1) % HSA_TIPS.length);
-    }, 3500);
+    }, 4000);
     return () => clearInterval(tipInterval);
   }, []);
 
@@ -276,119 +210,153 @@ export function LoadingScreen({
   }, [fullScreen, isDismissed]);
 
   const activeTip = HSA_TIPS[tipIndex];
-  const TipIcon = activeTip.icon;
 
   if (isDismissed) return null;
 
   const containerClasses = fullScreen
-    ? "fixed inset-0 z-[999999] w-screen h-screen flex items-center justify-center bg-slate-950/85 backdrop-blur-xl p-4 sm:p-6 overflow-hidden select-none"
+    ? "fixed inset-0 z-[999999] w-screen h-screen flex items-center justify-center bg-[#FAF9F5] p-4 sm:p-6 overflow-hidden select-none"
     : "w-full py-16 flex items-center justify-center p-4";
 
   const content = (
-    <div className={containerClasses} role="status" aria-live="polite">
-      {/* Background Decorative Ambient Glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/3 left-1/2 -translate-x-1/3 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl animate-pulse delay-700" />
-      </div>
-
-      {/* Main Glassmorphism Loading Card */}
-      <div className="relative w-full max-w-lg bg-white border border-slate-200/90 rounded-3xl shadow-2xl shadow-slate-900/10 p-6 sm:p-8 overflow-hidden transition-all duration-300">
-        {/* Subtle Top Accent Line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-500" />
-
-        {/* 3D Knowledge Gyroscope Animation */}
-        <KnowledgeGyroscope />
-
-        {/* Text Header */}
-        <div className="text-center space-y-1.5 mb-6">
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-            {title}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto">
-            {subtitle}
-          </p>
+    <div
+      className={containerClasses}
+      role="status"
+      aria-live="polite"
+      style={
+        fullScreen
+          ? {
+              backgroundImage:
+                "radial-gradient(rgba(20, 20, 19, 0.045) 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+            }
+          : undefined
+      }
+    >
+      <div className="relative w-full max-w-[520px] bg-white border border-[#E6E2D8] rounded-2xl shadow-[0_12px_32px_-12px_rgba(20,20,19,0.08)] overflow-hidden">
+        {/* Top Metadata Strip */}
+        <div className="px-6 py-3.5 bg-[#FAF9F5] border-b border-[#E6E2D8] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#047857] text-white font-mono text-xs font-bold shrink-0">
+              H
+            </span>
+            <span className="text-sm font-bold text-[#141413] tracking-tight whitespace-nowrap">
+              HSARoom
+            </span>
+            <span className="text-[#C7C2B6]" aria-hidden="true">
+              /
+            </span>
+            <span className="font-mono text-xs text-[#57534E] truncate">
+              {MODE_LABELS[mode]}
+            </span>
+          </div>
+          <span className="font-mono text-xs font-semibold text-[#047857] tabular-nums shrink-0">
+            {progress}%
+          </span>
         </div>
 
-        {/* Progress Bar with Shimmer Animation */}
-        <div className="space-y-2 mb-6">
-          <div className="flex justify-between items-center text-xs font-bold">
-            <span className="text-[#2563EB] flex items-center gap-1.5">
-              <span className="inline-flex rounded-full h-2 w-2 bg-[#2563EB]" />
-              {steps[currentStepIndex].label}
-            </span>
-            <span className="text-slate-700 font-mono">{progress}%</span>
+        {/* Main Body */}
+        <div className="px-6 py-6 sm:px-7 sm:py-7 space-y-6">
+          {/* Heading + Geometric Calibration Emblem */}
+          <div className="flex items-start justify-between gap-5">
+            <div className="min-w-0">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#141413] tracking-[-0.02em] leading-snug">
+                {title}
+              </h2>
+              <p className="mt-1.5 text-sm text-[#57534E] leading-relaxed">
+                {subtitle}
+              </p>
+            </div>
+            <KnowledgeGyroscope progress={progress} />
           </div>
 
-          <div className="relative h-2.5 w-full bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
+          {/* Hairline Progress Bar */}
+          <div
+            className="h-1 w-full bg-[#E6E2D8] rounded-full overflow-hidden"
+            aria-hidden="true"
+          >
             <div
-              className="h-full w-full origin-left bg-[#2563EB] rounded-full transition-transform duration-500 ease-out"
-              style={{ transform: `scaleX(${Math.max(0, Math.min(100, progress)) / 100})` }}
+              className="h-full w-full origin-left bg-[#047857] rounded-full transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+              style={{
+                transform: `scaleX(${Math.max(0, Math.min(100, progress)) / 100})`,
+              }}
             />
           </div>
+
+          {/* Step Calibration Rail */}
+          <div className="space-y-2.5">
+            {steps.map((step, idx) => {
+              const isDone = idx < currentStepIndex;
+              const isCurrent = idx === currentStepIndex;
+              return (
+                <div
+                  key={step.label}
+                  className="flex items-center justify-between gap-3 text-xs sm:text-[13px]"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="font-mono text-xs text-[#78716C] tabular-nums shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <span className="w-4 h-4 flex items-center justify-center shrink-0">
+                      {isDone ? (
+                        <Check className="w-3.5 h-3.5 text-[#047857]" strokeWidth={2.5} />
+                      ) : isCurrent ? (
+                        <span className="w-2 h-2 rounded-full bg-[#047857]" />
+                      ) : (
+                        <span className="w-2 h-2 rounded-full border border-[#C7C2B6]" />
+                      )}
+                    </span>
+                    <span
+                      className={`truncate transition-colors duration-200 motion-reduce:transition-none ${
+                        isCurrent
+                          ? "text-[#141413] font-semibold"
+                          : isDone
+                          ? "text-[#57534E]"
+                          : "text-[#78716C]"
+                      }`}
+                    >
+                      {step.label}
+                    </span>
+                  </div>
+                  {(isDone || isCurrent) && (
+                    <span className="font-mono text-xs text-[#047857] shrink-0 whitespace-nowrap">
+                      {isDone ? "Xong" : "Đang xử lý"}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Micro Step Checklist */}
-        <div className="bg-slate-50/80 border border-slate-200/60 rounded-2xl p-3.5 space-y-2 mb-5">
-          {steps.map((step, idx) => {
-            const isDone = idx < currentStepIndex;
-            const isCurrent = idx === currentStepIndex;
-            return (
-              <div
-                key={idx}
-                className={`flex items-center gap-2.5 text-xs transition-colors duration-300 ${
-                  isDone
-                    ? "text-slate-400 line-through"
-                    : isCurrent
-                    ? "text-blue-700 font-bold"
-                    : "text-slate-400 opacity-50"
-                }`}
+        {/* Footer Note Band */}
+        <div className="px-6 py-4 sm:px-7 bg-[#F2EFE9] border-t border-[#E6E2D8]">
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <span className="text-xs font-semibold text-[#9A4326]">
+              {activeTip.title}
+            </span>
+            <span className="font-mono text-xs text-[#57534E] tabular-nums shrink-0">
+              0{tipIndex + 1} / 0{HSA_TIPS.length}
+            </span>
+          </div>
+          <p className="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+            {activeTip.content}
+          </p>
+
+          {canSkip && (
+            <div className="mt-3 pt-3 border-t border-[#E6E2D8] flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  if (onComplete) onComplete();
+                  setIsDismissed(true);
+                }}
+                className="text-xs font-semibold text-[#57534E] hover:text-[#141413] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md px-2 py-1 min-h-[32px] transition-colors cursor-pointer"
               >
-                {isDone ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                ) : isCurrent ? (
-                  <div className="w-3.5 h-3.5 rounded-full border-2 border-blue-600 border-t-transparent animate-spin shrink-0" />
-                ) : (
-                  <div className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0" />
-                )}
-                <span className="truncate">{step.label}</span>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Rotating Knowledge / HSA Exam Tip Pill */}
-        <div className="relative bg-amber-50/70 border border-amber-200/70 rounded-2xl p-3.5 transition-all duration-500">
-          <div className="flex items-start gap-3">
-            <div className="p-1.5 rounded-lg bg-amber-100/80 text-amber-700 shrink-0 mt-0.5">
-              <TipIcon className="w-4 h-4 animate-pulse" />
+                Bỏ qua màn hình chờ
+              </button>
             </div>
-            <div className="space-y-0.5 text-left">
-              <div className="text-[11px] font-black uppercase tracking-wider text-amber-800">
-                {activeTip.title}
-              </div>
-              <div className="text-xs text-amber-900/90 leading-relaxed font-medium">
-                {activeTip.content}
-              </div>
-            </div>
-          </div>
+          )}
         </div>
-
-        {/* Skip button if loading takes longer than 2.5s */}
-        {canSkip && (
-          <div className="mt-4 text-center">
-            <button
-              type="button"
-              onClick={() => {
-                if (onComplete) onComplete();
-                setIsDismissed(true);
-              }}
-              className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
-            >
-              Bỏ qua chờ đợi &rarr;
-            </button>
-          </div>
-        )}
       </div>
     </div>
   );

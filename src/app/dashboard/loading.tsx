@@ -3,8 +3,8 @@ import { LoadingScreen } from "@/components/ui/LoadingScreen";
 export default function DashboardLoading() {
   return (
     <LoadingScreen
-      title="Đang Phân Tích Dữ Liệu Năng Lực"
-      subtitle="Đang tính toán ma trận điểm số và định vị Next-Best-Action tối ưu..."
+      title="Đang tổng hợp dữ liệu luyện thi"
+      subtitle="Tính toán tiến độ bài làm và gợi ý ôn tập theo từng phần thi."
       mode="dashboard"
       fullScreen={true}
     />

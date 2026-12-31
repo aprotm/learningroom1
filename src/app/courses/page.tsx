@@ -1,18 +1,24 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CoursesCatalogClient } from "@/components/courses/CoursesCatalogClient";
+import { getCurrentSession } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Khóa Học HSA — Luyện Thi Đánh Giá Năng Lực ĐHQGHN",
+  title: "Chuyên Đề HSA — Luyện Thi Đánh Giá Năng Lực ĐHQGHN",
   description:
-    "Hệ thống khóa học và chuyên đề trọng tâm theo các phương pháp đếm nhanh, tối ưu thời gian làm bài thi HSA.",
+    "Hệ thống chuyên đề trọng tâm theo cấu trúc đề thi Đánh giá năng lực ĐHQGHN.",
 };
 
-export default function CoursesPage() {
+export default async function CoursesPage() {
+  const session = await getCurrentSession();
+  const isAdmin = session?.role === "admin";
+
   return (
-    <div className="min-h-screen bg-slate-50/70 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-[#FAF9F5] flex flex-col font-sans">
       <Header />
-      <CoursesCatalogClient />
+      <CoursesCatalogClient isAdmin={isAdmin} />
       <Footer />
     </div>
   );

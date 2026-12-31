@@ -18,6 +18,7 @@ import { splitQuestionRubricAndStem } from "@/lib/questionRubric";
 import { Flag, Check, HelpCircle, Copy } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { SolutionRenderer } from "./SolutionRenderer";
+import { MathFigure } from "./MathFigure";
 
 interface QuestionRendererProps {
   question: Question;
@@ -34,6 +35,7 @@ interface QuestionRendererProps {
   isAdmin?: boolean;
   displayQuestionText?: string;
   inClusterCard?: boolean;
+  surfaceMode?: "vnu" | "ivory";
   reviewKey?: {
     correctAnswerId: string;
     explanation?: string;
@@ -56,6 +58,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   isAdmin,
   displayQuestionText,
   inClusterCard = false,
+  surfaceMode = "ivory",
   reviewKey,
 }: QuestionRendererProps) {
   const [userIsAdmin, setUserIsAdmin] = useState(isAdmin ?? false);
@@ -136,7 +139,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
     }
   }, [fontSize]);
 
-  // Custom components for Markdown images
+  // Custom components for Markdown images and minimalist VNU grouped-frequency tables
   const customMarkdownComponents = useMemo(() => ({
     img: ({ src, alt, ...props }: any) => {
       const rawSrc = typeof src === "string" ? src : "";
@@ -144,7 +147,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
       return (
         <span className="block my-3 max-w-full">
-          <span className="inline-block relative group bg-white py-1 max-w-full">
+          <span className="inline-block relative group bg-transparent py-1 max-w-full">
             <button
               type="button"
               onClick={() => {
@@ -153,14 +156,14 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                   setLightboxAlt(alt || `Hình minh họa câu ${question.questionNumber}`);
                 }
               }}
-              className="block text-left relative cursor-zoom-in"
+              className="block text-left relative cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md"
               title="Nhấp để phóng to hình ảnh"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={cleanSrc}
                 alt={alt || `Hình minh họa câu ${question.questionNumber}`}
-                className="max-w-full sm:max-w-[420px] max-h-[340px] h-auto object-contain bg-white"
+                className="max-w-full sm:max-w-[420px] max-h-[340px] h-auto object-contain bg-transparent"
                 style={{ imageRendering: "-webkit-optimize-contrast" }}
                 {...props}
               />
@@ -169,6 +172,47 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         </span>
       );
     },
+    table: ({ children, ...props }: any) => (
+      <div className="my-3 overflow-x-auto bg-white">
+        <table
+          className="w-full border-collapse border border-[#141413] bg-white text-center text-xs sm:text-sm"
+          {...props}
+        >
+          {children}
+        </table>
+      </div>
+    ),
+    thead: ({ children, ...props }: any) => (
+      <thead className="bg-white text-[#141413] font-semibold" {...props}>
+        {children}
+      </thead>
+    ),
+    tbody: ({ children, ...props }: any) => (
+      <tbody className="bg-white text-[#141413]" {...props}>
+        {children}
+      </tbody>
+    ),
+    tr: ({ children, ...props }: any) => (
+      <tr className="bg-white" {...props}>
+        {children}
+      </tr>
+    ),
+    th: ({ children, ...props }: any) => (
+      <th
+        className="border border-[#141413] bg-white px-3 py-1.5 text-center font-semibold text-[#141413]"
+        {...props}
+      >
+        {children}
+      </th>
+    ),
+    td: ({ children, ...props }: any) => (
+      <td
+        className="border border-[#141413] bg-white px-3 py-1.5 text-center text-[#141413]"
+        {...props}
+      >
+        {children}
+      </td>
+    ),
   }), [question.questionNumber]);
 
   const effectiveText = useMemo(() => {
@@ -257,20 +301,64 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   ]);
 
   const isRevealed = showResult;
+  const hasStandaloneImage = Boolean(
+    question.imageUrl && !isImageEmbeddedInText(effectiveText, question.imageUrl)
+  );
+  const questionFigures = useMemo(
+    () => (Array.isArray(question.figures) ? question.figures : []),
+    [question.figures]
+  );
+  const hasStandaloneFigures = questionFigures.length > 0;
+  const useSplitFigureLayout = !inClusterCard && (hasStandaloneImage || hasStandaloneFigures);
+  const hasUnitWarning = !showResult && /[a-zA-ZÀ-ỹ]/.test(localInput);
+  const surfaceBgClass = surfaceMode === "vnu" ? "bg-white" : "bg-transparent";
+
+  const figureColumnContent = (hasStandaloneImage || hasStandaloneFigures) ? (
+    <div className="flex flex-col items-center justify-center gap-3 w-full">
+      {hasStandaloneImage && question.imageUrl && (
+        <div className="w-full flex items-center justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              setLightboxSrc(question.imageUrl || "");
+              setLightboxAlt(`Hình minh họa câu ${question.questionNumber}`);
+            }}
+            className="block text-left relative cursor-zoom-in group bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md"
+            title="Nhấp để phóng to"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={question.imageUrl.startsWith("Images/") ? `/${question.imageUrl}` : question.imageUrl}
+              alt={`Hình minh họa câu ${question.questionNumber}`}
+              className="max-w-full sm:max-w-[420px] max-h-[340px] h-auto object-contain bg-transparent"
+              style={{ imageRendering: "-webkit-optimize-contrast" }}
+            />
+          </button>
+        </div>
+      )}
+      {hasStandaloneFigures && questionFigures.map((fig, idx) => (
+        <MathFigure
+          key={fig.key || `fig-${idx}`}
+          figure={fig}
+          figureKey={fig.key}
+        />
+      ))}
+    </div>
+  ) : null;
 
   return (
     <div
       id={`question-item-${question.id}`}
       className={
         inClusterCard
-          ? "bg-white rounded-xl p-4 sm:p-5 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors"
-          : "py-4 sm:py-5 border-b border-slate-200/80 last:border-b-0 bg-white"
+          ? "bg-white rounded-xl p-4 sm:p-5 border border-[#141413]/15 transition-colors"
+          : `py-4 sm:py-5 border-b border-[#141413]/12 last:border-b-0 ${surfaceBgClass}`
       }
     >
-      {/* Question Header Row: Royal Cobalt Badge "Câu X." on Left, Report/Flag on Right */}
+      {/* Question Header Row: Brand Green Badge "Câu X." on Left, Report/Flag on Right */}
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center px-2.5 py-0.5 bg-[#2563EB] text-white font-bold text-[12px] sm:text-[12.5px] rounded-md tracking-tight">
+          <span className="inline-flex items-center px-2.5 py-0.5 bg-[#047857] text-white font-bold text-[12px] sm:text-[12.5px] rounded-md tracking-tight">
             Câu {question.questionNumber}.
           </span>
 
@@ -326,172 +414,173 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         </div>
       </div>
 
-      {/* Question Stem */}
-      {questionRubric && (
-        <div className="mb-2 px-3 py-1.5 bg-slate-50 border-l-2 border-slate-300 rounded-r-md text-[12.5px] sm:text-[13px] italic text-slate-500 leading-snug">
-          {questionRubric}
-        </div>
-      )}
-      <div className={`prose prose-slate max-w-none text-[#2D3748] font-normal mb-3 whitespace-pre-line ${fontClass.questionText}`}>
-        {renderedQuestionText}
-      </div>
+      {/* Main Question Body: 7/5 split on desktop for standalone questions with figures */}
+      <div className={useSplitFigureLayout ? "grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start" : ""}>
+        <div className={useSplitFigureLayout ? "lg:col-span-7 min-w-0" : ""}>
+          {/* Question Stem */}
+          {questionRubric && (
+            <div className={`mb-2 px-3 py-1.5 border border-[#141413]/12 rounded-md text-[12.5px] sm:text-[13px] italic text-[#141413]/70 leading-snug ${surfaceMode === "vnu" ? "bg-[#F8FAFC]" : "bg-[#F2EFE9]/60"}`}>
+              {questionRubric}
+            </div>
+          )}
+          <div className={`prose prose-slate max-w-none text-[#141413] font-normal mb-3 whitespace-pre-line ${fontClass.questionText}`}>
+            {renderedQuestionText}
+          </div>
 
-      {/* Question Standalone Image (if not embedded in markdown) */}
-      {question.imageUrl && !isImageEmbeddedInText(effectiveText, question.imageUrl) && (
-        <div className="mb-3.5 max-w-md">
-          <button
-            type="button"
-            onClick={() => {
-              setLightboxSrc(question.imageUrl || "");
-              setLightboxAlt(`Hình minh họa câu ${question.questionNumber}`);
-            }}
-            className="block text-left relative cursor-zoom-in group"
-            title="Nhấp để phóng to"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={question.imageUrl.startsWith("Images/") ? `/${question.imageUrl}` : question.imageUrl}
-              alt={`Hình minh họa câu ${question.questionNumber}`}
-              className="max-w-full sm:max-w-[380px] max-h-[300px] h-auto object-contain bg-white"
-              style={{ imageRendering: "-webkit-optimize-contrast" }}
-            />
-          </button>
-        </div>
-      )}
+          {/* Stacked figure inside narrow cluster card or mobile */}
+          {!useSplitFigureLayout && figureColumnContent && (
+            <div className="mb-3.5 w-full">
+              {figureColumnContent}
+            </div>
+          )}
 
-      {/* Multiple Choice Options: (A) ○ Text */}
-      {question.options && question.options.length > 0 && (
-        <div className="space-y-1.5 mt-2">
-          {question.options.map((option, idx) => {
-            const isSelected = selectedAnswerId === option.id;
-            const isCorrectOption = option.id === effectiveCorrectAnswerId;
-            const optionLabel = String.fromCharCode(65 + idx); // A, B, C, D
+          {/* Multiple Choice Options: (A) ○ Text */}
+          {question.options && question.options.length > 0 && (
+            <div className="space-y-1.5 mt-2">
+              {question.options.map((option, idx) => {
+                const isSelected = selectedAnswerId === option.id;
+                const isCorrectOption = option.id === effectiveCorrectAnswerId;
+                const optionLabel = String.fromCharCode(65 + idx); // A, B, C, D
 
-            let labelClass = "text-slate-600";
-            let radioCircleClass = "border-slate-400 bg-white group-hover:border-slate-600";
-            let radioDotClass = "bg-[#2563EB]";
-            let rowTextClass = "text-[#334155]";
+                let labelClass = "text-[#141413]/75";
+                let radioCircleClass = "border-[#141413]/40 bg-white group-hover:border-[#047857]";
+                let radioDotClass = "bg-[#047857]";
+                let rowTextClass = "text-[#141413]";
 
-            let mobileContainerClass = "border-slate-200 bg-slate-50/60";
+                let mobileContainerClass = "border-[#141413]/15 bg-white";
 
-            if (isSelected) {
-              labelClass = "font-bold text-[#2563EB]";
-              radioCircleClass = "border-[#2563EB] bg-white";
-              rowTextClass = "text-slate-900 font-medium";
-              mobileContainerClass = "border-[#2563EB] bg-blue-50/50 ring-1 ring-[#2563EB]/20";
-            }
+                if (isSelected) {
+                  labelClass = "font-bold text-[#047857]";
+                  radioCircleClass = "border-[#047857] bg-white";
+                  rowTextClass = "text-[#141413] font-medium";
+                  mobileContainerClass = "border-[#047857] bg-[#047857]/5 ring-1 ring-[#047857]/20";
+                }
 
-            if (isRevealed) {
-              if (isCorrectOption) {
-                labelClass = "font-bold text-emerald-700";
-                radioCircleClass = "border-emerald-600 bg-white";
-                radioDotClass = "bg-emerald-600";
-                rowTextClass = "text-emerald-800 font-semibold";
-                mobileContainerClass = "border-emerald-500 bg-emerald-50/40";
-              } else if (isSelected && !isCorrectOption) {
-                labelClass = "font-bold text-rose-600";
-                radioCircleClass = "border-rose-600 bg-white";
-                radioDotClass = "bg-rose-600";
-                rowTextClass = "text-rose-700 line-through";
-                mobileContainerClass = "border-rose-400 bg-rose-50/40";
-              }
-            }
-
-            return (
-              <div
-                key={option.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => !showResult && onAnswerSelect(question.id, option.id)}
-                onKeyDown={(e) => {
-                  if ((e.key === "Enter" || e.key === " ") && !showResult) {
-                    e.preventDefault();
-                    onAnswerSelect(question.id, option.id);
+                if (isRevealed) {
+                  if (isCorrectOption) {
+                    labelClass = "font-bold text-emerald-700";
+                    radioCircleClass = "border-emerald-600 bg-white";
+                    radioDotClass = "bg-emerald-600";
+                    rowTextClass = "text-emerald-800 font-semibold";
+                    mobileContainerClass = "border-emerald-500 bg-emerald-50/40";
+                  } else if (isSelected && !isCorrectOption) {
+                    labelClass = "font-bold text-rose-600";
+                    radioCircleClass = "border-rose-600 bg-white";
+                    radioDotClass = "bg-rose-600";
+                    rowTextClass = "text-rose-700 line-through";
+                    mobileContainerClass = "border-rose-400 bg-rose-50/40";
                   }
-                }}
-                className={`flex items-start gap-2.5 py-2.5 sm:py-0.5 px-3 sm:px-0 rounded-xl sm:rounded-none border sm:border-transparent min-h-[48px] sm:min-h-0 cursor-pointer select-none group active:scale-[0.99] sm:active:scale-100 transition-colors ${mobileContainerClass} ${fontClass.optionText}`}
-              >
-                <div className="flex items-center gap-1.5 shrink-0 mt-[2px]">
-                  {/* (A) Label */}
-                  <span className={`text-[13px] w-[24px] text-right ${labelClass}`}>
-                    ({optionLabel})
-                  </span>
+                }
 
-                  {/* Radio Circle */}
-                  <span
-                    className={`w-[15px] h-[15px] rounded-full border flex items-center justify-center shrink-0 transition-colors ${radioCircleClass}`}
+                return (
+                  <div
+                    key={option.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => !showResult && onAnswerSelect(question.id, option.id)}
+                    onKeyDown={(e) => {
+                      if ((e.key === "Enter" || e.key === " ") && !showResult) {
+                        e.preventDefault();
+                        onAnswerSelect(question.id, option.id);
+                      }
+                    }}
+                    className={`flex items-start gap-2.5 py-2.5 sm:py-0.5 px-3 sm:px-0 rounded-xl sm:rounded-none border sm:border-transparent min-h-[48px] sm:min-h-0 cursor-pointer select-none group active:scale-[0.99] sm:active:scale-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${mobileContainerClass} ${fontClass.optionText}`}
                   >
-                    {(isSelected || (isRevealed && isCorrectOption)) && (
-                      <span className={`w-[8px] h-[8px] rounded-full ${radioDotClass}`} />
-                    )}
-                  </span>
-                </div>
+                    <div className="flex items-center gap-1.5 shrink-0 mt-[2px]">
+                      {/* (A) Label */}
+                      <span className={`text-[13px] w-[24px] text-right ${labelClass}`}>
+                        ({optionLabel})
+                      </span>
 
-                {/* Option Text / Formula */}
-                <div className={`prose prose-slate max-w-none flex-1 leading-[1.5] ${rowTextClass} ${fontClass.optionText}`}>
-                  {option.text && (
-                    <ReactMarkdown
-                      remarkPlugins={[remarkGfm, remarkMath]}
-                      rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                    >
-                      {preprocessLatex(
-                        option.text
-                          .trim()
-                          .replace(/^(\d+),\s+(\d+)\.?$/, "$1,$2")
-                          .replace(/^(\d+(?:[.,]\d+)?)\.$/, "$1")
-                      )}
-                    </ReactMarkdown>
-                  )}
-                  {option.imageUrl && (
-                    <div className="mt-1.5 inline-block max-w-xs">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={option.imageUrl.startsWith("Images/") ? `/${option.imageUrl}` : option.imageUrl}
-                        alt={`Đáp án ${optionLabel}`}
-                        className="max-h-32 w-auto object-contain"
-                      />
+                      {/* Radio Circle */}
+                      <span
+                        className={`w-[15px] h-[15px] rounded-full border flex items-center justify-center shrink-0 transition-colors ${radioCircleClass}`}
+                      >
+                        {(isSelected || (isRevealed && isCorrectOption)) && (
+                          <span className={`w-[8px] h-[8px] rounded-full ${radioDotClass}`} />
+                        )}
+                      </span>
                     </div>
-                  )}
+
+                    {/* Option Text / Formula */}
+                    <div className={`prose prose-slate max-w-none flex-1 leading-[1.5] ${rowTextClass} ${fontClass.optionText}`}>
+                      {option.text && (
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm, remarkMath]}
+                          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                        >
+                          {preprocessLatex(
+                            option.text
+                              .trim()
+                              .replace(/^(\d+),\s+(\d+)\.?$/, "$1,$2")
+                              .replace(/^(\d+(?:[.,]\d+)?)\.$/, "$1")
+                          )}
+                        </ReactMarkdown>
+                      )}
+                      {option.imageUrl && (
+                        <div className="mt-1.5 inline-block max-w-xs">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={option.imageUrl.startsWith("Images/") ? `/${option.imageUrl}` : option.imageUrl}
+                            alt={`Đáp án ${optionLabel}`}
+                            className="max-h-32 w-auto object-contain"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Fill-in-the-blank Input (Short Answer) */}
+          {(question.type === "fill-in-the-blank" || (question.type as string) === "short_answer" || (!question.options || question.options.length === 0)) && (
+            <div className="mt-3 max-w-lg">
+              <label htmlFor={`short-answer-${question.id}`} className="sr-only">
+                Đáp án câu {question.questionNumber}
+              </label>
+              <input
+                id={`short-answer-${question.id}`}
+                type="text"
+                inputMode="decimal"
+                disabled={showResult}
+                value={localInput}
+                onChange={handleInputChange}
+                placeholder="Nhập đáp án..."
+                className={`w-full max-w-xs h-11 sm:h-9 px-3.5 sm:px-3 rounded-lg sm:rounded-md border text-base sm:text-sm focus:outline-none transition-colors ${
+                  isRevealed
+                    ? isCorrect
+                      ? "border-emerald-600 text-emerald-800 bg-emerald-50 font-bold"
+                      : "border-rose-500 text-rose-700 bg-rose-50 font-bold"
+                    : "bg-[#86EFAC]/45 border-[#059669]/50 text-[#141413] placeholder:text-[#141413]/50 focus:border-[#047857] focus:ring-2 focus:ring-[#047857]/20"
+                }`}
+              />
+              {hasUnitWarning && (
+                <p role="status" className="text-[12px] text-[#C96442] font-medium mt-1.5 leading-normal">
+                  Lưu ý chuẩn VNU: không nhập đơn vị vào ô trả lời (chỉ nhập số nguyên, số thập phân hoặc phân số tối giản).
+                </p>
+              )}
+              <p className="text-[11px] text-[#141413]/65 mt-1.5 leading-normal">
+                Phần trả lời: Nhập đáp án dạng số nguyên, số thập phân (ví dụ: 1.25 hoặc -0.5) hoặc phân số tối giản (ví dụ: 3/4).
+              </p>
+
+              {isRevealed && !isCorrect && (
+                <div className="mt-2 text-xs font-semibold text-emerald-700">
+                  Đáp án đúng: <strong>{effectiveCorrectAnswerId}</strong>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Fill-in-the-blank Input (Short Answer) */}
-      {(question.type === "fill-in-the-blank" || (question.type as string) === "short_answer" || (!question.options || question.options.length === 0)) && (
-        <div className="mt-3 max-w-lg">
-          <label htmlFor={`short-answer-${question.id}`} className="sr-only">
-            Đáp án câu {question.questionNumber}
-          </label>
-          <input
-            id={`short-answer-${question.id}`}
-            type="text"
-            inputMode="decimal"
-            disabled={showResult}
-            value={localInput}
-            onChange={handleInputChange}
-            placeholder="Nhập đáp án..."
-            className={`w-full max-w-xs h-11 sm:h-9 px-3.5 sm:px-3 rounded-lg sm:rounded-md border text-base sm:text-sm bg-white focus:outline-none transition-colors ${
-              isRevealed
-                ? isCorrect
-                  ? "border-emerald-600 text-emerald-800 bg-emerald-50 font-bold"
-                  : "border-rose-500 text-rose-700 bg-rose-50 font-bold"
-                : "border-slate-300 text-slate-900 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15"
-            }`}
-          />
-          <p className="text-[11px] text-slate-600 mt-1.5 leading-normal">
-            Phần trả lời: Nhập đáp án dạng số nguyên, số thập phân (ví dụ: 1.25 hoặc -0.5) hoặc phân số tối giản (ví dụ: 3/4).
-          </p>
-
-          {isRevealed && !isCorrect && (
-            <div className="mt-2 text-xs font-semibold text-emerald-700">
-              Đáp án đúng: <strong>{effectiveCorrectAnswerId}</strong>
+              )}
             </div>
           )}
         </div>
-      )}
+
+        {/* Right Clean Figure Column on Desktop */}
+        {useSplitFigureLayout && (
+          <div className="lg:col-span-5 flex items-center justify-center w-full min-w-0">
+            {figureColumnContent}
+          </div>
+        )}
+      </div>
 
       {/* Explanation Box (Only shown in Review mode after submitting) */}
       {isRevealed && (resolvedExplanation || resolvedHsiSolution || question.diagram) && (
@@ -508,7 +597,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             <div className="flex items-center gap-1.5">
               <HelpCircle
                 className={`w-4 h-4 ${
-                  isHeaderRefusalOrFailed ? "text-rose-600" : "text-[#2563EB]"
+                  isHeaderRefusalOrFailed ? "text-rose-600" : "text-[#047857]"
                 }`}
               />
               <span>Lời giải chi tiết &amp; Phân tích:</span>

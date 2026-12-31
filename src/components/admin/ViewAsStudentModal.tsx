@@ -1,95 +1,95 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { 
-  Eye, 
-  X, 
-  Search, 
-  ShieldAlert, 
-  CheckCircle2, 
-  ArrowRight, 
-  Sparkles, 
-  UserCheck, 
-  GraduationCap 
+import {
+  Eye,
+  X,
+  Search,
+  ShieldCheck,
+  ArrowRight,
+  UserCheck,
+  GraduationCap,
+  Clock,
+  FileCheck2,
 } from "lucide-react";
-import { 
-  setViewAsStudent, 
-  DEFAULT_DEMO_STUDENT 
-} from "@/components/layout/ViewAsStudentBanner";
+import { setViewAsStudent } from "@/components/layout/ViewAsStudentBanner";
 
 interface StudentOption {
   id: string;
+  username?: string;
   fullName: string;
   email: string;
+  status?: string;
   targetScore?: number;
   averageScore?: number;
   totalAttempts?: number;
+  lastActiveAt?: string;
 }
-
-const PRESET_STUDENTS: StudentOption[] = [
-  {
-    id: "usr-student-001",
-    fullName: "Nguyễn Việt Anh",
-    email: "vietanh.nguyen@gmail.com",
-    targetScore: 110,
-    averageScore: 94,
-    totalAttempts: 14,
-  },
-  {
-    id: "usr-student-002",
-    fullName: "Trần Minh Châu",
-    email: "minhchau.tran@gmail.com",
-    targetScore: 120,
-    averageScore: 116,
-    totalAttempts: 28,
-  },
-  {
-    id: "usr-student-003",
-    fullName: "Lê Hoàng Anh",
-    email: "hoanganh.le@gmail.com",
-    targetScore: 105,
-    averageScore: 82,
-    totalAttempts: 9,
-  },
-  {
-    id: "usr-student-004",
-    fullName: "Phạm Phương Linh",
-    email: "phuonglinh.pham@outlook.com",
-    targetScore: 125,
-    averageScore: 121,
-    totalAttempts: 35,
-  },
-];
 
 interface ViewAsStudentModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+function formatRelativeTime(iso?: string): string {
+  if (!iso) return "Chưa hoạt động";
+  const ts = new Date(iso).getTime();
+  if (Number.isNaN(ts)) return "Chưa rõ";
+  const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+  if (diffMin < 1) return "Vừa xong";
+  if (diffMin < 60) return `${diffMin} phút trước`;
+  const diffHour = Math.floor(diffMin / 60);
+  if (diffHour < 24) return `${diffHour} giờ trước`;
+  const diffDay = Math.floor(diffHour / 24);
+  return `${diffDay} ngày trước`;
+}
+
 export function ViewAsStudentModal({ isOpen, onClose }: ViewAsStudentModalProps) {
   const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
-  const [students, setStudents] = useState<StudentOption[]>(PRESET_STUDENTS);
+  const [students, setStudents] = useState<StudentOption[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    // Fetch live students from admin user CRM API if available
     let isMounted = true;
     async function fetchStudents() {
       try {
         setLoading(true);
-        const res = await fetch("/api/admin/users?role=student");
-        if (res.ok) {
-          const json = await res.json();
-          if (json.users && Array.isArray(json.users) && json.users.length > 0 && isMounted) {
-            setStudents(json.users.filter((u: any) => u.status === "active"));
-          }
+        setLoadError(null);
+        const res = await fetch("/api/admin/users?role=student&limit=50");
+        const json = await res.json();
+        if (!res.ok) {
+          throw new Error(json?.error || "Không thể tải danh sách học sinh");
         }
-      } catch {
-        // Fallback to preset students
+        if (json.users && Array.isArray(json.users) && isMounted) {
+          const activeStudents = json.users
+            .filter((u: StudentOption) => u.status !== "banned")
+            .sort((a: StudentOption, b: StudentOption) => (b.totalAttempts || 0) - (a.totalAttempts || 0));
+          setStudents(activeStudents);
+        }
+      } catch (err: any) {
+        if (isMounted) {
+          setLoadError(err?.message || "Lỗi kết nối dữ liệu học sinh");
+        }
       } finally {
         if (isMounted) setLoading(false);
       }
@@ -111,7 +111,7 @@ export function ViewAsStudentModal({ isOpen, onClose }: ViewAsStudentModalProps)
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
   const handleSelectStudent = (student: StudentOption) => {
     setViewAsStudent({
@@ -121,188 +121,208 @@ export function ViewAsStudentModal({ isOpen, onClose }: ViewAsStudentModalProps)
     });
     onClose();
     router.push("/dashboard");
+    router.refresh();
   };
 
-  const handleQuickDefault = () => {
-    setViewAsStudent(DEFAULT_DEMO_STUDENT);
-    onClose();
-    router.push("/dashboard");
-  };
+  const filteredStudents = students.filter((s) => {
+    const q = searchTerm.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      s.fullName.toLowerCase().includes(q) ||
+      s.email.toLowerCase().includes(q) ||
+      (s.username && s.username.toLowerCase().includes(q))
+    );
+  });
 
-  const filteredStudents = students.filter(
-    (s) =>
-      s.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      s.email.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const featuredStudent = !searchTerm.trim() ? filteredStudents[0] || students[0] || null : null;
+  const listStudents = featuredStudent
+    ? filteredStudents.filter((s) => s.id !== featuredStudent.id)
+    : filteredStudents;
 
-  return (
-    <div 
-      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs p-3 sm:p-4 md:p-6 flex min-h-screen items-center justify-center animate-in fade-in duration-150"
+  const modalContent = (
+    <div
+      className="fixed inset-0 z-[9999] overflow-y-auto bg-[#141413]/55 backdrop-blur-xs p-3 sm:p-6 flex min-h-screen items-center justify-center"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="view-as-student-title"
     >
-      <div 
-        className="relative w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col my-auto max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-3.5rem)]"
+      <div
+        className="relative w-full max-w-2xl bg-[#FAF9F5] rounded-2xl border border-[#E6E2D8] shadow-xl overflow-hidden flex flex-col my-auto max-h-[calc(100vh-3rem)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header - Fixed & Always Visible */}
-        <div className="shrink-0 px-5 py-4 sm:px-6 sm:py-4.5 bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 text-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-inner shrink-0">
-              <Eye className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" />
+        {/* Header */}
+        <div className="shrink-0 px-5 py-4 sm:px-6 bg-[#141413] text-[#FAF9F5] flex items-center justify-between border-b border-[#292524]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-[#047857] text-white flex items-center justify-center shrink-0">
+              <Eye className="w-5 h-5" aria-hidden="true" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-sm sm:text-base font-extrabold tracking-tight">Chuyển Sang Góc Nhìn Học Sinh</h3>
-                <span className="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950">
-                  Read-Only
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 id="view-as-student-title" className="text-base font-serif font-semibold tracking-tight text-white">
+                  Góc Nhìn Học Sinh Thực Tế
+                </h3>
+                <span className="px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-wide bg-[#9A4326] text-[#FAF9F5]">
+                  Chỉ đọc
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-blue-100/90 mt-0.5">
-                Quan sát nền tảng và bài học dưới trải nghiệm thực tế của thí sinh
+              <p className="text-xs text-[#D6D3CD] mt-0.5">
+                Quan sát bảng điểm, lịch sử làm bài và dữ liệu học tập thực của từng thí sinh
               </p>
             </div>
           </div>
+
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
-            aria-label="Đóng"
+            className="p-2 min-w-[40px] min-h-[40px] rounded-lg bg-[#292524] hover:bg-[#3F3A36] text-[#FAF9F5] transition-colors cursor-pointer flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
+            aria-label="Đóng cửa sổ"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Content Body - Scrollable Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5 scrollbar-thin">
-          
-          {/* Safeguard Notice */}
-          <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-amber-50 border border-amber-200/80 flex items-start gap-2.5">
-            <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div className="text-[11px] sm:text-xs text-amber-900 space-y-0.5">
-              <p className="font-bold">Cơ chế an toàn Chỉ Đọc (Read-Only Protection):</p>
-              <p className="text-amber-800 leading-relaxed">
-                Khi kích hoạt, thanh cảnh báo màu vàng sẽ cố định ở đầu trang. Mọi tương tác làm đề thi hay thay đổi điểm số sẽ không ghi đè vào kết quả thi thật của học sinh. Bạn có thể nhấn <strong>Thoát về Cổng Quản Trị</strong> bất kỳ lúc nào.
+        {/* Content Body */}
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+          {/* Read-only protection notice */}
+          <div className="p-3.5 rounded-xl bg-[#F2EFE9] border border-[#E6E2D8] flex items-start gap-3">
+            <ShieldCheck className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="text-xs text-[#141413] space-y-1">
+              <p className="font-semibold">Bảo vệ toàn vẹn dữ liệu (Read-Only):</p>
+              <p className="text-[#57534E] leading-relaxed">
+                Hệ thống tải dữ liệu điểm số và lịch sử thi thật của học sinh được chọn lên giao diện học tập. Mọi thao tác cập nhật hồ sơ hoặc ghi đè kết quả đều được khóa trong chế độ này.
               </p>
             </div>
           </div>
 
-          {/* Recommended Instant Option */}
-          <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-blue-50/70 border-2 border-blue-500/30 hover:border-blue-500 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-xs sm:text-sm shrink-0 shadow-xs shadow-blue-500/20">
-                VA
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] sm:text-xs font-black uppercase text-blue-700 tracking-wider flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5" /> Khuyên dùng · Xem nhanh
-                  </span>
+          {/* Highlighted Most Active Student */}
+          {featuredStudent && !searchTerm.trim() && (
+            <div className="p-4 rounded-xl bg-white border border-[#047857]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] flex items-center justify-center font-bold text-sm shrink-0">
+                  {featuredStudent.fullName.charAt(0).toUpperCase()}
                 </div>
-                <h4 className="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">
-                  Nguyễn Việt Anh (Mục tiêu 110+ HSA)
-                </h4>
-                <p className="text-[11px] sm:text-xs text-slate-600">
-                  vietanh.nguyen@gmail.com · 14 đề đã luyện · Điểm gần nhất: 94/150
-                </p>
+                <div className="min-w-0">
+                  <span className="text-xs font-semibold text-[#047857] uppercase tracking-wide">
+                    Hoạt động nhiều nhất
+                  </span>
+                  <h4 className="text-sm font-semibold text-[#141413] truncate mt-0.5">
+                    {featuredStudent.fullName}
+                  </h4>
+                  <p className="text-xs text-[#57534E] truncate">
+                    {featuredStudent.email} · {featuredStudent.totalAttempts ?? 0} bài thi · TB {featuredStudent.averageScore ?? 0}/150
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <button
-              onClick={handleQuickDefault}
-              className="w-full sm:w-auto px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
-            >
-              <span>Vào Xem Ngay</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => handleSelectStudent(featuredStudent)}
+                className="w-full sm:w-auto px-4 py-2.5 min-h-[44px] rounded-xl bg-[#047857] hover:bg-[#065F46] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
+              >
+                <span>Quan sát ngay</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
 
           {/* Student Search & List */}
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-slate-500">
-                Hoặc Chọn Thí Sinh Cụ Thể Trong Hệ Thống ({students.length})
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-[#57534E]">
+                Danh sách thí sinh ({filteredStudents.length})
               </h4>
             </div>
 
-            {/* Search Input */}
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="text"
-                placeholder="Tìm học sinh theo tên hoặc email..."
+                placeholder="Tìm theo họ tên, email hoặc tên đăng nhập..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-xs rounded-xl border border-[#E6E2D8] bg-white text-[#141413] placeholder:text-[#78716C] focus:outline-none focus:ring-2 focus:ring-[#047857]/20 focus:border-[#047857] transition-all"
               />
             </div>
 
-            {/* Students List */}
-            <div className="border border-slate-200/80 rounded-2xl divide-y divide-slate-100 max-h-44 sm:max-h-52 overflow-y-auto">
+            <div className="bg-white border border-[#E6E2D8] rounded-xl divide-y divide-[#E6E2D8] max-h-60 overflow-y-auto">
               {loading ? (
-                <div className="p-6 text-center text-xs text-slate-400">
-                  Đang tải danh sách học sinh...
+                <div className="p-6 text-center text-xs text-[#57534E]">
+                  Đang tải dữ liệu thí sinh từ hệ thống...
                 </div>
-              ) : filteredStudents.length === 0 ? (
-                <div className="p-6 text-center text-xs text-slate-400">
-                  Không tìm thấy thí sinh phù hợp
+              ) : loadError ? (
+                <div className="p-6 text-center text-xs text-[#B4342E]">
+                  {loadError}
+                </div>
+              ) : listStudents.length === 0 ? (
+                <div className="p-6 text-center text-xs text-[#57534E]">
+                  {featuredStudent ? "Không còn thí sinh nào khác." : "Không tìm thấy thí sinh phù hợp."}
                 </div>
               ) : (
-                filteredStudents.map((st) => (
+                listStudents.map((st) => (
                   <div
                     key={st.id}
-                    className="p-3 sm:p-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors group"
+                    className="p-3.5 flex items-center justify-between gap-3 hover:bg-[#FAF9F5] transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 shrink-0">
+                      <div className="w-9 h-9 rounded-lg bg-[#F2EFE9] border border-[#E6E2D8] flex items-center justify-center text-xs font-semibold text-[#141413] shrink-0">
                         {st.fullName.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <p className="text-xs font-bold text-slate-900 truncate">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <p className="text-xs font-semibold text-[#141413] truncate">
                             {st.fullName}
                           </p>
-                          {st.targetScore && (
-                            <span className="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black bg-blue-50 text-blue-700 border border-blue-200/60">
-                              Target {st.targetScore}+
-                            </span>
-                          )}
+                          <span className="px-1.5 py-0.5 rounded text-xs font-mono bg-[#F2EFE9] text-[#57534E] border border-[#E6E2D8]">
+                            TB {st.averageScore ?? 0}/150
+                          </span>
                         </div>
-                        <p className="text-[10px] sm:text-[11px] text-slate-500 truncate">
-                          {st.email}
-                          {st.totalAttempts !== undefined && ` · ${st.totalAttempts} đề`}
-                        </p>
+                        <div className="flex items-center gap-3 text-xs text-[#57534E] mt-0.5 flex-wrap">
+                          <span className="truncate">{st.email}</span>
+                          <span className="inline-flex items-center gap-1 shrink-0">
+                            <FileCheck2 className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" />
+                            {st.totalAttempts ?? 0} đề
+                          </span>
+                          <span className="inline-flex items-center gap-1 shrink-0">
+                            <Clock className="w-3.5 h-3.5 text-[#78716C]" aria-hidden="true" />
+                            {formatRelativeTime(st.lastActiveAt)}
+                          </span>
+                        </div>
                       </div>
                     </div>
 
                     <button
+                      type="button"
                       onClick={() => handleSelectStudent(st)}
-                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-blue-500 hover:bg-blue-50 hover:text-blue-700 text-[11px] sm:text-xs font-bold text-slate-700 transition-colors shrink-0 cursor-pointer flex items-center gap-1"
+                      className="px-3 py-2 min-h-[40px] rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] hover:border-[#047857] hover:bg-[#ECFDF5] hover:text-[#047857] text-xs font-semibold text-[#141413] transition-colors shrink-0 cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
                     >
-                      <UserCheck className="w-3.5 h-3.5" />
-                      <span>Chọn xem</span>
+                      <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Quan sát</span>
                     </button>
                   </div>
                 ))
               )}
             </div>
           </div>
-
         </div>
 
-        {/* Footer - Fixed & Always Visible */}
-        <div className="shrink-0 px-5 py-3 sm:px-6 sm:py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        {/* Footer */}
+        <div className="shrink-0 px-5 py-3.5 sm:px-6 bg-[#F2EFE9] border-t border-[#E6E2D8] flex items-center justify-between text-xs text-[#57534E]">
           <span className="flex items-center gap-1.5">
-            <GraduationCap className="w-4 h-4 text-purple-600" />
-            <span className="text-[11px] sm:text-xs">HSA Master Student Experience Simulator</span>
+            <GraduationCap className="w-4 h-4 text-[#047857]" aria-hidden="true" />
+            <span>HSARoom · Chế độ Quan sát Học sinh</span>
           </span>
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors cursor-pointer"
+            className="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#141413] hover:bg-[#E6E2D8]/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
           >
             Đóng
           </button>
         </div>
-
       </div>
     </div>
   );
+
+  return createPortal(modalContent, document.body);
 }

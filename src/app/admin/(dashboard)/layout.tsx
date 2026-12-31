@@ -17,15 +17,15 @@ export default async function AdminDashboardLayout({
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-[#FAF9F5] text-[#141413]">
       <AdminSidebar />
       <div className="flex-1 flex flex-col min-w-0">
-        <AdminHeader 
-          adminEmail={session.email} 
-          adminName={session.fullName} 
+        <AdminHeader
+          adminEmail={session.email}
+          adminName={session.fullName}
         />
         <main className="flex-1 overflow-auto">
-          <div className="max-w-7xl mx-auto py-8 px-4 sm:px-8">
+          <div className="max-w-[1360px] mx-auto py-6 px-4 sm:px-8">
             {children}
           </div>
         </main>

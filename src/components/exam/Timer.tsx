@@ -77,8 +77,8 @@ export function Timer({
         aria-live="off"
         aria-label="Thời gian làm bài còn lại"
         className={clsx(
-          "font-mono font-bold text-sm sm:text-base tracking-tight tabular-nums select-none",
-          isLowTime ? "text-[#DC2626]" : "text-[#0F172A]"
+          "font-mono font-extrabold text-sm sm:text-base tracking-tight tabular-nums select-none",
+          isLowTime ? "text-[#B91C1C]" : "text-[#DC2626]"
         )}
       >
         {formatTime(timeLeft)}
@@ -93,10 +93,12 @@ export function Timer({
       aria-label="Thời gian làm bài còn lại"
       className={clsx(
         "flex items-center space-x-2 font-mono text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full border shadow-xs transition-colors tabular-nums",
-        isLowTime ? "bg-red-50 text-[#DC2626] border-red-200" : "bg-slate-50 text-[#0F172A] border-slate-200"
+        isLowTime
+          ? "bg-red-50 text-[#B91C1C] border-red-200"
+          : "bg-[#FAF9F5] text-[#DC2626] border-[#E7E5E4]"
       )}
     >
-      <Clock className={clsx("w-4 h-4", isLowTime ? "text-[#DC2626]" : "text-[#2563EB]")} />
+      <Clock className={clsx("w-4 h-4", isLowTime ? "text-[#B91C1C]" : "text-[#DC2626]")} />
       <span>{formatTime(timeLeft)}</span>
     </div>
   );

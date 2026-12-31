@@ -166,6 +166,16 @@
   color: #f8fafc;
 }
 
+.text-white .katex,
+.text-white .katex .mrel,
+.text-white .katex .mbin,
+.text-white .katex .math-operator,
+.text-white .katex .math-minus,
+.text-white .katex .msupsub,
+.text-white .katex .msupsub * {
+  color: #ffffff !important;
+}
+
 .katex .katex-mathml {
   display: none !important;
   position: absolute !important;
@@ -424,4 +434,11 @@ a {
   border: 1px solid rgba(148, 163, 184, 0.18);
   box-shadow: 0 20px 44px -12px rgba(7, 14, 28, 0.45);
   color: #F8FAFC;
+}
+
+@media print {
+  .no-print,
+  nav[data-mobile-bottom-nav="true"] {
+    display: none !important;
+  }
 }

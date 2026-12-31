@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" width="100%" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="'Times New Roman', 'KaTeX_Main', serif">
+  <defs>
+    <marker id="axisArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 L 2.2 5 Z" fill="#000000" stroke="none" />
+    </marker>
+    <pattern id="excludeHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#FEF9C3" stroke="none" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#CBD5E1" stroke-width="1.2" />
+    </pattern>
+    <clipPath id="plotClip">
+      <rect x="24" y="18" width="312" height="214" />
+    </clipPath>
+  </defs>
+
+  <!-- Coordinate transform: O(105, 190), 1 unit = 45px -->
+  <!-- Excluded region 1: x + y < 1 (below line m: y = 1 - x) -->
+  <!-- Excluded region 2: x - 2y > 0 (below line n: y = x/2) -->
+  <g clip-path="url(#plotClip)">
+    <!-- Half-plane below m: (0,1)->(1,0) => x=-2 => y=3 (15, 55), x=5 => y=-4 (330, 370) -->
+    <polygon points="15,55 330,370 15,370" fill="url(#excludeHatch)" stroke="none" />
+    <!-- Half-plane below n: (0,0)->(2,1) => x=-2 => y=-1 (15, 235), x=5.2 => y=2.6 (339, 73) -->
+    <polygon points="15,235 339,73 339,370 15,370" fill="url(#excludeHatch)" stroke="none" />
+
+    <!-- Line m: x + y = 1 -->
+    <line x1="30" y1="70" x2="205" y2="245" stroke="#000000" stroke-width="1.6" />
+    <!-- Line n: x - 2y = 0 -->
+    <line x1="25" y1="230" x2="325" y2="80" stroke="#000000" stroke-width="1.6" />
+  </g>
+
+  <!-- Axes Ox and Oy -->
+  <line x1="22" y1="190" x2="338" y2="190" stroke="#000000" stroke-width="1.4" marker-end="url(#axisArrow)" />
+  <line x1="105" y1="234" x2="105" y2="18" stroke="#000000" stroke-width="1.4" marker-end="url(#axisArrow)" />
+
+  <!-- Ticks on Ox: -1, 1, 2, 3, 4 -->
+  <line x1="60" y1="187" x2="60" y2="193" stroke="#000000" stroke-width="1.1" />
+  <line x1="150" y1="187" x2="150" y2="193" stroke="#000000" stroke-width="1.1" />
+  <line x1="195" y1="187" x2="195" y2="193" stroke="#000000" stroke-width="1.1" />
+  <line x1="240" y1="187" x2="240" y2="193" stroke="#000000" stroke-width="1.1" />
+  <line x1="285" y1="187" x2="285" y2="193" stroke="#000000" stroke-width="1.1" />
+
+  <!-- Ticks on Oy: 1, 2, 3 -->
+  <line x1="102" y1="145" x2="108" y2="145" stroke="#000000" stroke-width="1.1" />
+  <line x1="102" y1="100" x2="108" y2="100" stroke="#000000" stroke-width="1.1" />
+  <line x1="102" y1="55" x2="108" y2="55" stroke="#000000" stroke-width="1.1" />
+
+  <!-- Dashed projection lines for point (2; 1) -> (195, 145) -->
+  <line x1="105" y1="145" x2="195" y2="145" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" />
+  <line x1="195" y1="145" x2="195" y2="190" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" />
+
+  <!-- Key points -->
+  <circle cx="105" cy="190" r="2.3" fill="#000000" stroke="#ffffff" stroke-width="0.6" />
+  <circle cx="105" cy="145" r="2.3" fill="#000000" stroke="#ffffff" stroke-width="0.6" />
+  <circle cx="150" cy="190" r="2.3" fill="#000000" stroke="#ffffff" stroke-width="0.6" />
+  <circle cx="195" cy="145" r="2.3" fill="#000000" stroke="#ffffff" stroke-width="0.6" />
+  <circle cx="195" cy="190" r="2.3" fill="#000000" stroke="#ffffff" stroke-width="0.6" />
+
+  <!-- Labels with white halo -->
+  <text x="342" y="194" font-size="14" font-style="italic" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">x</text>
+  <text x="90" y="24" font-size="14" font-style="italic" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">y</text>
+  <text x="90" y="184" font-size="13" font-style="italic" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">O</text>
+  <text x="90" y="149" font-size="13" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">1</text>
+  <text x="146" y="207" font-size="13" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">1</text>
+  <text x="191" y="207" font-size="13" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">2</text>
+
+  <!-- Line names m and n at free outer ends -->
+  <text x="48" y="74" font-size="14" font-style="italic" font-weight="bold" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">m</text>
+  <text x="308" y="76" font-size="14" font-style="italic" font-weight="bold" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">n</text>
+</svg>

@@ -47,7 +47,7 @@ export function UniversityLogoBadge({
       return (
         <span
           title={fullName || shortName}
-          className={`w-4 h-4 rounded bg-slate-100 border border-slate-200 flex items-center justify-center text-[9px] font-mono font-bold text-slate-700 shrink-0 ${className}`}
+          className={`w-4 h-4 rounded bg-[#F2EFE9] border border-[#E6E2D8] flex items-center justify-center text-xs font-mono font-bold text-[#141413] shrink-0 ${className}`}
         >
           {shortName.slice(0, 2)}
         </span>
@@ -75,7 +75,7 @@ export function UniversityLogoBadge({
     return (
       <span
         title={fullName || shortName}
-        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] font-mono font-black text-xs shrink-0 mt-0.5 flex items-center justify-center shadow-2xs ${className}`}
+        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F2EFE9] border border-[#E6E2D8] text-[#141413] font-mono font-bold text-xs shrink-0 mt-0.5 flex items-center justify-center ${className}`}
       >
         {shortName}
       </span>
@@ -85,7 +85,7 @@ export function UniversityLogoBadge({
   return (
     <div
       title={fullName || shortName}
-      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs p-1 flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#059669]/50 transition-colors ${className}`}
+      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-[#E6E2D8] p-1 flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#047857]/50 transition-colors ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

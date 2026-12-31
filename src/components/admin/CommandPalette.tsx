@@ -2,170 +2,157 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { 
-  Search, 
-  HelpCircle, 
-  FileText, 
-  BookOpen, 
-  Shuffle, 
-  Upload, 
-  ShieldAlert, 
-  Sparkles, 
+import {
+  Search,
+  HelpCircle,
+  FileText,
+  BookOpen,
+  Shuffle,
+  Upload,
+  ShieldAlert,
   ArrowRight,
-  Command,
   X,
-  Lock,
-  Layers,
   BarChart3,
   Sigma,
   RefreshCw,
   Bot,
   Users,
   Radio,
-  Eye
+  Eye,
+  Layers,
+  Bell,
 } from "lucide-react";
 import { quickSwitchToDefaultStudent } from "@/components/layout/ViewAsStudentBanner";
 
 interface PaletteItem {
   id: string;
   title: string;
-  category: "Content" | "Assessment" | "Learning" | "Users" | "AI Ops" | "Security" | "Operations";
+  category: string;
   description: string;
   href: string;
-  icon: any;
-  badge?: string;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
 const COMMAND_ITEMS: PaletteItem[] = [
-  // 01. Content
+  {
+    id: "admin-studio",
+    title: "HSARoom Admin Studio",
+    category: "Nội dung",
+    description: "Duyệt ngân hàng câu hỏi, nạp lô AI, trạm cách ly và 25 chuyên đề",
+    href: "/admin/studio",
+    icon: Layers,
+  },
   {
     id: "content-questions",
-    title: "Ngân Hàng Câu Hỏi Tổng",
-    category: "Content",
+    title: "Ngân hàng câu hỏi tổng",
+    category: "Nội dung",
     description: "Tìm kiếm, lọc ma trận, sửa câu hỏi và kiểm tra chất lượng",
     href: "/admin/questions",
     icon: HelpCircle,
-    badge: "Question Bank",
   },
   {
     id: "content-latex-studio",
-    title: "LaTeX Studio & Soạn Thảo Toán",
-    category: "Content",
-    description: "Biên soạn split-screen, xem trước KaTeX thời gian thực và linter cú pháp",
+    title: "LaTeX Studio",
+    category: "Nội dung",
+    description: "Biên soạn chia đôi màn hình, xem trước KaTeX và kiểm tra cú pháp",
     href: "/admin/latex-studio",
     icon: Sigma,
-    badge: "KaTeX Studio",
   },
   {
     id: "content-import",
-    title: "Nhập Liệu Đề Thi OCR & AI",
-    category: "Content",
+    title: "Nhập liệu đề thi OCR và AI",
+    category: "Nội dung",
     description: "Trích xuất PDF/DOCX, cấu trúc hóa và kiểm duyệt",
     href: "/admin/import",
     icon: Upload,
-    badge: "AI Pipeline",
   },
-  // 02. Assessment
   {
     id: "assess-exams",
-    title: "Kho Đề Thi Đã Xuất Bản",
-    category: "Assessment",
-    description: "Quản lý 54+ đề thi chuẩn HSA, cấu hình và xem trước",
+    title: "Kho đề thi đã xuất bản",
+    category: "Đề thi",
+    description: "Quản lý đề thi chuẩn HSA, cấu hình và xem trước",
     href: "/admin/exams",
     icon: FileText,
   },
   {
-    id: "assess-regrading",
-    title: "Batch Re-grading: Chấm Lại Hàng Loạt",
-    category: "Assessment",
-    description: "Phân tích ảnh hưởng khi sửa key, preview điểm và re-score an toàn",
-    href: "/admin/regrading",
-    icon: RefreshCw,
-    badge: "Safety Rollback",
-  },
-  {
     id: "assess-generate",
-    title: "Sinh Đề Chuẩn HSA Ngẫu Nhiên",
-    category: "Assessment",
-    description: "Tạo đề thi 150 câu theo ma trận tỷ lệ môn/kỹ năng",
+    title: "Sinh đề ma trận HSA",
+    category: "Đề thi",
+    description: "Tạo đề thi 150 câu theo tỷ lệ phân môn và kỹ năng",
     href: "/admin/exams/generate",
     icon: Shuffle,
-    badge: "Matrix Generator",
   },
-  // 05. AI Ops
+  {
+    id: "assess-regrading",
+    title: "Chấm lại điểm hàng loạt",
+    category: "Vận hành",
+    description: "Phân tích ảnh hưởng khi sửa đáp án và cập nhật điểm an toàn",
+    href: "/admin/regrading",
+    icon: RefreshCw,
+  },
+  {
+    id: "ops-notifications",
+    title: "Thông báo hệ thống",
+    category: "Vận hành",
+    description: "Gửi và quản lý thông báo tới học viên và nhân sự",
+    href: "/admin/notifications",
+    icon: Bell,
+  },
   {
     id: "ai-ops-center",
-    title: "AI Operations & Queue Center",
-    category: "AI Ops",
-    description: "Giám sát hàng đợi OCR/LLM, telemetry worker, tỷ lệ 429 và quản lý quota",
+    title: "AI Ops và hàng đợi",
+    category: "Vận hành",
+    description: "Giám sát tác vụ OCR/LLM và hạn mức API",
     href: "/admin/ai-ops",
     icon: Bot,
-    badge: "Telemetry",
   },
-  {
-    id: "assess-new",
-    title: "Tạo Đề Thi Mới Thủ Công",
-    category: "Assessment",
-    description: "Biên tập đề thi mới từ form nhập liệu",
-    href: "/admin/exams/new",
-    icon: FileText,
-  },
-  // 03. Learning
   {
     id: "learning-courses",
-    title: "Quản Lý Chuyên Đề & Bài Học",
-    category: "Learning",
-    description: "Cấu hình chuyên đề Sơ đồ V, bài giảng Markdown và hình vẽ TikZ",
+    title: "Chuyên đề và bài giảng",
+    category: "Học liệu",
+    description: "Quản lý bài học, công thức KaTeX và mô hình 3D",
     href: "/admin/courses",
     icon: BookOpen,
   },
-  // 04. Users & CRM
   {
     id: "users-crm",
-    title: "User CRM & Quản Trị Học Sinh",
-    category: "Users",
-    description: "Quản lý thí sinh, ban tài khoản, cấp quyền vai trò (RBAC) và View As",
+    title: "Học sinh và phân quyền",
+    category: "Học viên",
+    description: "Quản lý tài khoản thí sinh và cấp quyền RBAC",
     href: "/admin/users",
     icon: Users,
-    badge: "CRM & Ban",
   },
   {
     id: "users-view-as",
-    title: "Chuyển Sang Góc Nhìn Học Sinh (View As Student)",
-    category: "Users",
-    description: "Mô phỏng giao diện thí sinh HSA (Dashboard, Luyện tập, Sổ sai) ở chế độ Chỉ đọc (Read-Only)",
+    title: "Góc nhìn học sinh",
+    category: "Học viên",
+    description: "Mô phỏng giao diện thí sinh ở chế độ chỉ đọc",
     href: "/dashboard",
     icon: Eye,
-    badge: "Read-Only Simulator",
   },
-  // 06. Analytics
   {
     id: "academic-analytics",
-    title: "Phổ Điểm & Academic Analytics",
-    category: "Operations",
-    description: "Phân tích phổ điểm HSA 150, mức độ sẵn sàng 110+ và lỗ hổng kiến thức",
+    title: "Phổ điểm học thuật",
+    category: "Phân tích",
+    description: "Theo dõi phổ điểm và lỗ hổng kiến thức theo phần thi",
     href: "/admin/analytics",
     icon: BarChart3,
-    badge: "Live Telemetry",
   },
-  // 07. Security & Control Plane
   {
     id: "sec-incident-center",
-    title: "Trung Tâm Cảnh Báo An Ninh & Anti-Cheat",
-    category: "Security",
-    description: "Phát hiện nộp bài quá nhanh, gian lận rời màn hình, IP hopping và spam",
+    title: "Cảnh báo an ninh và Anti-Cheat",
+    category: "Bảo mật",
+    description: "Phát hiện hành vi bất thường trong phòng thi",
     href: "/admin/security",
     icon: Radio,
-    badge: "Anti-Cheat",
   },
   {
     id: "sec-break-glass",
-    title: "Break-Glass: Kiểm Soát Khẩn Cấp",
-    category: "Security",
-    description: "Tạm dừng nộp bài, kích hoạt bảo trì hoặc thu hồi phiên làm việc",
+    title: "Kiểm soát khẩn cấp",
+    category: "Bảo mật",
+    description: "Tạm dừng nộp bài hoặc thu hồi phiên khi có sự cố",
     href: "/admin/break-glass",
     icon: ShieldAlert,
-    badge: "Dual-Auth",
   },
 ];
 
@@ -175,10 +162,9 @@ export function CommandPalette() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const router = useRouter();
 
-  // Listen to Ctrl+K / Cmd+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setIsOpen((prev) => !prev);
       }
@@ -186,7 +172,6 @@ export function CommandPalette() {
         setIsOpen(false);
       }
     };
-
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
@@ -198,12 +183,10 @@ export function CommandPalette() {
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
-        (item.badge && item.badge.toLowerCase().includes(q))
+        item.description.toLowerCase().includes(q)
     );
   }, [query]);
 
-  // Reset selected index when query changes
   useEffect(() => {
     setSelectedIndex(0);
   }, [query]);
@@ -217,8 +200,8 @@ export function CommandPalette() {
     router.push(item.href);
   };
 
-  // Keyboard navigation
   const handleKeyNav = (e: React.KeyboardEvent) => {
+    if (filteredItems.length === 0) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % filteredItems.length);
@@ -234,103 +217,96 @@ export function CommandPalette() {
   if (!isOpen) return null;
 
   return (
-    <div 
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-20 px-4 animate-in fade-in duration-150"
+    <div
+      className="fixed inset-0 z-50 bg-[#141413]/45 backdrop-blur-xs flex items-start justify-center pt-20 px-4"
       onClick={() => setIsOpen(false)}
     >
-      <div 
-        className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden space-y-0"
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Tìm kiếm lệnh quản trị"
+        className="max-w-xl w-full bg-white rounded-2xl shadow-[0_20px_50px_-20px_rgba(20,20,19,0.28)] border border-[#E6E2D8] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyNav}
       >
-        {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-100 bg-slate-50/50">
-          <Search className="w-5 h-5 text-slate-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E6E2D8] bg-[#FAF9F5]">
+          <Search className="w-4 h-4 text-[#57534E] shrink-0" aria-hidden="true" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm kiếm hành động, câu hỏi, đề thi, chuyên đề... (Ctrl + K)"
-            className="flex-1 bg-transparent text-sm sm:text-base font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-normal outline-none"
+            placeholder="Tìm chức năng, kho đề, studio..."
+            className="flex-1 bg-transparent text-sm font-medium text-[#141413] placeholder:text-[#78716C] outline-none"
           />
-          <kbd className="hidden sm:inline-block px-2 py-1 text-[10px] font-black uppercase text-slate-400 bg-white border border-slate-200 rounded-md shadow-xs">
-            ESC
+          <kbd className="hidden sm:inline-block px-2 py-0.5 text-xs font-mono text-[#57534E] bg-white border border-[#E6E2D8] rounded">
+            Esc
           </kbd>
-          <button 
-            type="button" 
-            onClick={() => setIsOpen(false)} 
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 sm:hidden"
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Đóng hộp tìm lệnh"
+            className="p-1.5 rounded-lg text-[#57534E] hover:text-[#141413] hover:bg-[#F2EFE9] sm:hidden cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Results List */}
-        <div className="max-h-96 overflow-y-auto p-2 space-y-1">
+        <div className="max-h-96 overflow-y-auto p-2 space-y-0.5">
           {filteredItems.length === 0 ? (
-            <div className="py-12 text-center text-slate-400 text-xs">
-              Không tìm thấy thao tác hoặc đối tượng phù hợp với &quot;{query}&quot;
+            <div className="py-10 text-center text-[#57534E] text-xs">
+              Không tìm thấy mục nào khớp với từ khóa đang nhập.
             </div>
           ) : (
             filteredItems.map((item, idx) => {
               const isSelected = idx === selectedIndex;
               const Icon = item.icon;
-
               return (
-                <div
+                <button
                   key={item.id}
+                  type="button"
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between p-3.5 rounded-2xl cursor-pointer transition-all ${
-                    isSelected
-                      ? "bg-blue-50 border border-blue-200/80 shadow-xs"
-                      : "hover:bg-slate-50 border border-transparent"
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left cursor-pointer transition-colors ${
+                    isSelected ? "bg-[#F2EFE9]" : "hover:bg-[#FAF9F5]"
                   }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                      isSelected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600"
-                    }`}>
-                      <Icon className="w-4 h-4" />
-                    </div>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        isSelected ? "text-[#047857]" : "text-[#57534E]"
+                      }`}
+                      aria-hidden="true"
+                    />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">
-                          {item.title}
-                        </span>
-                        {item.badge && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
-                            {item.badge}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                      <span className="text-xs sm:text-sm font-semibold text-[#141413] block truncate">
+                        {item.title}
+                      </span>
+                      <span className="text-xs text-[#57534E] block truncate">
                         {item.description}
-                      </p>
+                      </span>
                     </div>
                   </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="flex items-center gap-2 shrink-0 ml-3">
+                    <span className="text-xs text-[#57534E] hidden sm:inline">
                       {item.category}
                     </span>
-                    <ArrowRight className={`w-3.5 h-3.5 ${isSelected ? "text-blue-600" : "text-slate-300"}`} />
+                    <ArrowRight
+                      className={`w-3.5 h-3.5 ${
+                        isSelected ? "text-[#047857]" : "text-[#C7C2B6]"
+                      }`}
+                      aria-hidden="true"
+                    />
                   </div>
-                </div>
+                </button>
               );
             })
           )}
         </div>
 
-        {/* Footer shortcuts */}
-        <div className="px-5 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-medium">
-          <div className="flex items-center gap-3">
-            <span>↑↓ di chuyển</span>
-            <span>↵ chọn</span>
-            <span>ESC thoát</span>
-          </div>
-          <span className="font-semibold text-purple-700">HSA Control Plane</span>
+        <div className="px-4 py-2.5 bg-[#FAF9F5] border-t border-[#E6E2D8] flex items-center justify-between text-xs text-[#57534E]">
+          <span>Lên/xuống để chọn · Enter để mở</span>
+          <span className="font-semibold text-[#047857]">HSARoom Admin</span>
         </div>
       </div>
     </div>

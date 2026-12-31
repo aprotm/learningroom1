@@ -2,7 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, LogOut, Shield } from "lucide-react";
+import Link from "next/link";
+import { Eye, LogOut, RefreshCw, LayoutDashboard } from "lucide-react";
+import { ViewAsStudentModal } from "@/components/admin/ViewAsStudentModal";
+
+export const VIEW_AS_STORAGE_KEY = "hsa_view_as_student";
+export const VIEW_AS_COOKIE_NAME = "hsa_view_as_student_id";
 
 export interface ViewAsStudentState {
   active: boolean;
@@ -12,10 +17,20 @@ export interface ViewAsStudentState {
   activatedAt: string;
 }
 
+function setViewAsCookie(studentId: string) {
+  if (typeof document === "undefined") return;
+  document.cookie = `${VIEW_AS_COOKIE_NAME}=${encodeURIComponent(studentId)}; path=/; max-age=86400; SameSite=Lax`;
+}
+
+function clearViewAsCookie() {
+  if (typeof document === "undefined") return;
+  document.cookie = `${VIEW_AS_COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`;
+}
+
 export function isViewAsStudentActive(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    const raw = localStorage.getItem("hsa_view_as_student");
+    const raw = localStorage.getItem(VIEW_AS_STORAGE_KEY);
     if (!raw) return false;
     const parsed = JSON.parse(raw);
     return Boolean(parsed && parsed.active);
@@ -27,7 +42,7 @@ export function isViewAsStudentActive(): boolean {
 export function getViewAsStudentData(): ViewAsStudentState | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = localStorage.getItem("hsa_view_as_student");
+    const raw = localStorage.getItem(VIEW_AS_STORAGE_KEY);
     if (!raw) return null;
     return JSON.parse(raw);
   } catch {
@@ -44,7 +59,8 @@ export function setViewAsStudent(student: { id: string; name: string; email: str
     studentEmail: student.email,
     activatedAt: new Date().toISOString(),
   };
-  localStorage.setItem("hsa_view_as_student", JSON.stringify(state));
+  localStorage.setItem(VIEW_AS_STORAGE_KEY, JSON.stringify(state));
+  setViewAsCookie(student.id);
   window.dispatchEvent(new Event("hsa_view_as_changed"));
 }
 
@@ -60,17 +76,23 @@ export function quickSwitchToDefaultStudent() {
 
 export function clearViewAsStudent() {
   if (typeof window === "undefined") return;
-  localStorage.removeItem("hsa_view_as_student");
+  localStorage.removeItem(VIEW_AS_STORAGE_KEY);
+  clearViewAsCookie();
   window.dispatchEvent(new Event("hsa_view_as_changed"));
 }
 
 export function ViewAsStudentBanner() {
   const router = useRouter();
   const [viewState, setViewState] = useState<ViewAsStudentState | null>(null);
+  const [isSwitchModalOpen, setIsSwitchModalOpen] = useState(false);
 
   useEffect(() => {
     const update = () => {
-      setViewState(getViewAsStudentData());
+      const data = getViewAsStudentData();
+      setViewState(data);
+      if (data?.active && data.studentId) {
+        setViewAsCookie(data.studentId);
+      }
     };
     update();
     window.addEventListener("hsa_view_as_changed", update);
@@ -88,29 +110,57 @@ export function ViewAsStudentBanner() {
   const handleExit = () => {
     clearViewAsStudent();
     router.push("/admin/users");
+    router.refresh();
   };
 
   return (
-    <div className="bg-amber-500 text-slate-950 px-4 py-2 text-xs font-bold flex flex-wrap items-center justify-between gap-2 shadow-md relative z-50 select-none border-b border-amber-600">
-      <div className="flex items-center gap-2">
-        <AlertTriangle className="w-4 h-4 text-slate-950 shrink-0" />
-        <span>
-          Đang xem dưới quyền học sinh: <span className="underline decoration-slate-900">{viewState.studentName}</span> ({viewState.studentEmail}) — <span className="uppercase text-[11px] font-black px-1.5 py-0.5 bg-black text-amber-400 rounded">Chế độ CHỈ ĐỌC (Read-Only)</span>
-        </span>
+    <>
+      <div className="bg-[#141413] text-[#FAF9F5] px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 relative z-50 border-b border-[#292524]">
+        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#9A4326] text-[#FAF9F5] font-semibold uppercase tracking-wide shrink-0">
+            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+            Chỉ đọc
+          </span>
+          <span className="truncate">
+            Đang quan sát dữ liệu học sinh:{" "}
+            <strong className="font-semibold text-white">{viewState.studentName}</strong>{" "}
+            <span className="text-[#A8A29E]">({viewState.studentEmail})</span>
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[32px] rounded-md bg-[#292524] hover:bg-[#3F3A36] text-[#FAF9F5] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
+          >
+            <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Bảng điểm</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setIsSwitchModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[32px] rounded-md bg-[#292524] hover:bg-[#3F3A36] text-[#FAF9F5] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
+          >
+            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Đổi học sinh</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExit}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[32px] rounded-md bg-[#047857] hover:bg-[#065F46] text-white font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF9F5]"
+          >
+            <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Thoát về Quản trị</span>
+          </button>
+        </div>
       </div>
 
-      <div className="flex items-center gap-3">
-        <span className="text-[11px] font-medium hidden md:inline opacity-90">
-          Mọi thao tác nộp bài hoặc ghi dữ liệu đều bị khóa để bảo toàn kết quả thi của học sinh.
-        </span>
-        <button
-          onClick={handleExit}
-          className="flex items-center gap-1.5 px-3 py-1 bg-slate-950 hover:bg-slate-900 text-white rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer"
-        >
-          <LogOut className="w-3.5 h-3.5" />
-          Thoát về Cổng Quản Trị
-        </button>
-      </div>
-    </div>
+      <ViewAsStudentModal
+        isOpen={isSwitchModalOpen}
+        onClose={() => setIsSwitchModalOpen(false)}
+      />
+    </>
   );
 }

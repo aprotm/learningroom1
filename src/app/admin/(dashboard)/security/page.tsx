@@ -1,28 +1,26 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { 
-  ShieldAlert, 
-  ShieldCheck, 
-  AlertTriangle, 
-  Lock, 
-  Trash2, 
-  AlertCircle, 
-  CheckCircle2, 
-  Clock, 
-  Search, 
-  Filter, 
-  Eye, 
-  Radio, 
-  RefreshCw, 
-  Activity,
-  Zap,
+import { useSearchParams, useRouter } from "next/navigation";
+import {
+  ShieldAlert,
+  ShieldCheck,
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  Eye,
+  Radio,
+  RefreshCw,
+  ScanSearch,
   Globe,
-  Ban
+  Ban,
+  AlertTriangle,
+  FileX,
+  X,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { BreakGlassPanel } from "@/components/admin/BreakGlassPanel";
+import { IncidentDetailDrawer } from "@/components/admin/IncidentDetailDrawer";
+import { setViewAsStudent } from "@/components/layout/ViewAsStudentBanner";
 
 interface SecurityIncident {
   id: string;
@@ -35,8 +33,11 @@ interface SecurityIncident {
   severity: "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
   evidence: string;
   ipAddress: string;
+  warningCount?: number;
   status: "UNRESOLVED" | "RESOLVED_BANNED" | "RESOLVED_WARNED" | "RESOLVED_INVALIDATED" | "DISMISSED";
   detectedAt: string;
+  resolvedAt?: string;
+  resolvedBy?: string;
   resolutionNote?: string;
 }
 
@@ -44,32 +45,98 @@ interface SecurityTelemetry {
   unresolvedCount: number;
   criticalCount: number;
   bannedToday: number;
+  eventsLast24h: number;
+  totalAttemptsScanned: number;
   integrityScorePercent: number;
+  lastScannedAt: string;
+}
+
+const ANOMALY_LABELS: Record<string, string> = {
+  SPEED_ANOMALY: "Nộp bài tốc độ dị thường",
+  TAB_BLUR_ABUSE: "Rời màn hình / chuyển tab",
+  DEVTOOLS_TAMPER: "Can thiệp DevTools / DOM",
+  BRUTE_FORCE_POLLING: "Truy cập / đăng nhập bất thường",
+  CONCURRENT_IP_HOPPING: "Đăng nhập nhiều địa chỉ IP",
+  SUSPICIOUS_SCORE_LEAP: "Điểm số tăng đột biến",
+};
+
+const SEVERITY_STYLES: Record<string, { badge: string; label: string }> = {
+  CRITICAL: {
+    badge: "bg-[#FEF2F2] text-[#B4342E] border-[#FECACA]",
+    label: "Nghiêm trọng",
+  },
+  HIGH: {
+    badge: "bg-[#FBF2EE] text-[#9A4326] border-[#F0D5C8]",
+    label: "Mức cao",
+  },
+  MEDIUM: {
+    badge: "bg-[#F2EFE9] text-[#57534E] border-[#E6E2D8]",
+    label: "Trung bình",
+  },
+  LOW: {
+    badge: "bg-[#FAF9F5] text-[#57534E] border-[#E6E2D8]",
+    label: "Mức thấp",
+  },
+};
+
+const STATUS_LABELS: Record<string, { label: string; style: string }> = {
+  UNRESOLVED: {
+    label: "Chờ xử lý",
+    style: "bg-[#FEF2F2] text-[#B4342E] border-[#FECACA]",
+  },
+  RESOLVED_BANNED: {
+    label: "Đã khóa tài khoản",
+    style: "bg-[#141413] text-[#FAF9F5] border-[#141413]",
+  },
+  RESOLVED_WARNED: {
+    label: "Đã gửi cảnh cáo",
+    style: "bg-[#FBF2EE] text-[#9A4326] border-[#F0D5C8]",
+  },
+  RESOLVED_INVALIDATED: {
+    label: "Đã hủy kết quả thi",
+    style: "bg-[#F2EFE9] text-[#141413] border-[#E6E2D8]",
+  },
+  DISMISSED: {
+    label: "Đã bỏ qua",
+    style: "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]",
+  },
+};
+
+function formatTimestamp(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
 }
 
 function SecurityDashboardInner() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<"incidents" | "danger">(
     searchParams.get("tab") === "danger" ? "danger" : "incidents"
   );
 
   useEffect(() => {
-    if (searchParams.get("tab") === "danger") {
-      setActiveTab("danger");
-    } else {
-      setActiveTab("incidents");
-    }
+    setActiveTab(searchParams.get("tab") === "danger" ? "danger" : "incidents");
   }, [searchParams]);
 
   const [telemetry, setTelemetry] = useState<SecurityTelemetry | null>(null);
   const [incidents, setIncidents] = useState<SecurityIncident[]>([]);
   const [loading, setLoading] = useState(true);
+  const [scanning, setScanning] = useState(false);
 
   const [severityFilter, setSeverityFilter] = useState("ALL");
   const [statusFilter, setStatusFilter] = useState("ALL");
 
   const [selectedIncident, setSelectedIncident] = useState<SecurityIncident | null>(null);
-  const [resolutionAction, setResolutionAction] = useState<"BAN_USER" | "WARN_USER" | "INVALIDATE_EXAM" | "DISMISS" | null>(null);
+  const [resolutionAction, setResolutionAction] = useState<
+    "BAN_USER" | "WARN_USER" | "INVALIDATE_EXAM" | "DISMISS" | null
+  >(null);
   const [resolutionReason, setResolutionReason] = useState("");
   const [actionLoading, setActionLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -84,7 +151,7 @@ function SecurityDashboardInner() {
       const data = await res.json();
       if (data.success) {
         setTelemetry(data.telemetry);
-        setIncidents(data.incidents);
+        setIncidents(data.incidents || []);
       }
     } catch (e) {
       console.error("Error loading security data:", e);
@@ -95,14 +162,60 @@ function SecurityDashboardInner() {
 
   useEffect(() => {
     fetchSecurityData();
-    const interval = setInterval(fetchSecurityData, 10000);
+    const interval = setInterval(fetchSecurityData, 15000);
     return () => clearInterval(interval);
   }, [severityFilter, statusFilter]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && selectedIncident) {
+        setSelectedIncident(null);
+        setResolutionAction(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedIncident]);
+
+  const handleManualScan = async () => {
+    setScanning(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch("/api/admin/security", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "SCAN_ANOMALIES" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMsg({ type: "error", text: data.error || "Quét dữ liệu thất bại" });
+      } else {
+        setTelemetry(data.telemetry);
+        await fetchSecurityData();
+        const found = data.scanResult?.newIncidentsCount || 0;
+        const scanned = data.scanResult?.attemptsScanned || 0;
+        setStatusMsg({
+          type: "success",
+          text:
+            found > 0
+              ? `Đã quét ${scanned} bài thi và phát hiện thêm ${found} cảnh báo bất thường.`
+              : `Đã quét ${scanned} bài thi thực tế và nhật ký hệ thống: không phát hiện thêm cảnh báo mới.`,
+        });
+      }
+    } catch {
+      setStatusMsg({ type: "error", text: "Lỗi kết nối khi quét dữ liệu" });
+    } finally {
+      setScanning(false);
+    }
+  };
 
   const handleResolveAction = async () => {
     if (!selectedIncident || !resolutionAction) return;
     if (resolutionReason.trim().length < 5) {
-      setStatusMsg({ type: "error", text: "Vui lòng nhập ghi chú biên bản xử lý (tối thiểu 5 ký tự)." });
+      setStatusMsg({
+        type: "error",
+        text: "Vui lòng nhập ghi chú xử lý tối thiểu 5 ký tự.",
+      });
       return;
     }
 
@@ -113,9 +226,10 @@ function SecurityDashboardInner() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          action: "RESOLVE_INCIDENT",
           incidentId: selectedIncident.id,
           resolution: resolutionAction,
-          reason: resolutionReason,
+          reason: resolutionReason.trim(),
         }),
       });
       const data = await res.json();
@@ -124,7 +238,7 @@ function SecurityDashboardInner() {
       } else {
         setStatusMsg({
           type: "success",
-          text: `Đã áp dụng biện pháp [${resolutionAction}] cho thí sinh ${selectedIncident.userName}.`,
+          text: `Đã cập nhật trạng thái xử lý cho thí sinh ${selectedIncident.userName}.`,
         });
         setSelectedIncident(null);
         setResolutionAction(null);
@@ -136,410 +250,390 @@ function SecurityDashboardInner() {
     }
   };
 
+  const handleInspectStudent = (incident: SecurityIncident) => {
+    setViewAsStudent({
+      id: incident.userId,
+      name: incident.userName,
+      email: incident.userEmail,
+    });
+    router.push("/dashboard");
+    router.refresh();
+  };
+
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-8 font-sans">
+    <div className="p-5 sm:p-8 max-w-7xl mx-auto space-y-6 font-sans text-[#141413]">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-rose-600 flex items-center justify-center text-white shadow-xs">
-            <ShieldAlert className="w-6 h-6" />
+      <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#E6E2D8]">
+        <div className="flex items-start gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-[#9A4326] text-[#FAF9F5] flex items-center justify-center shrink-0">
+            <ShieldAlert className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black text-slate-900">Security & Anti-Cheat Center</h1>
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 bg-rose-100 text-rose-700 rounded-full border border-rose-200 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
-                Active Anomaly Engine
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-[#141413]">
+                Trung Tâm Giám Sát Anti-Cheat
+              </h1>
+              <span className="px-2 py-0.5 rounded text-xs font-medium bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">
+                Dữ liệu thời gian thực
               </span>
             </div>
-            <p className="text-xs text-slate-500">
-              Phát hiện gian lận thi cử, cảnh báo nộp bài tốc độ dị thường, rời màn hình thi liên tục và đăng nhập IP bất thường
+            <p className="text-xs text-[#57534E] mt-1 max-w-2xl">
+              Theo dõi tín hiệu rời màn hình từ phòng thi, phát hiện tốc độ nộp bài bất thường và kiểm tra nhật ký truy cập thực tế.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Button
-            onClick={fetchSecurityData}
-            variant="outline"
-            size="sm"
-            className="text-xs font-bold rounded-xl border-slate-200 text-slate-700 hover:bg-slate-100 gap-1.5"
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleManualScan}
+            disabled={scanning}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 text-white text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
-            Làm mới cảnh báo
-          </Button>
+            <ScanSearch className="w-4 h-4" aria-hidden="true" />
+            <span>{scanning ? "Đang quét..." : "Quét dữ liệu thi"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={fetchSecurityData}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-white hover:bg-[#F2EFE9] border border-[#E6E2D8] text-[#141413] text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
+          >
+            <RefreshCw className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
+            <span>Làm mới</span>
+          </button>
         </div>
       </div>
 
-      {/* Tab Switch: Incidents vs Danger Zone */}
-      <div className="flex items-center gap-2 border-b border-slate-200">
+      {/* Tabs */}
+      <div className="flex items-center gap-2 border-b border-[#E6E2D8]">
         <button
+          type="button"
           onClick={() => setActiveTab("incidents")}
-          className={`pb-3 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+          className={`pb-3 px-3 min-h-[44px] text-xs font-semibold transition-colors border-b-2 flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${
             activeTab === "incidents"
-              ? "border-rose-600 text-rose-700 font-extrabold"
-              : "border-transparent text-slate-500 hover:text-slate-900"
+              ? "border-[#047857] text-[#141413]"
+              : "border-transparent text-[#57534E] hover:text-[#141413]"
           }`}
         >
-          <Radio className="w-4 h-4" />
-          <span>Cảnh Báo An Ninh & Anti-Cheat</span>
-          {telemetry?.unresolvedCount ? (
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-100 text-rose-700 font-extrabold">
+          <Radio className="w-4 h-4 text-[#047857]" aria-hidden="true" />
+          <span>Cảnh Báo Anti-Cheat</span>
+          {telemetry && telemetry.unresolvedCount > 0 && (
+            <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#FEF2F2] text-[#B4342E] border border-[#FECACA]">
               {telemetry.unresolvedCount}
             </span>
-          ) : null}
+          )}
         </button>
 
         <button
+          type="button"
           onClick={() => setActiveTab("danger")}
-          className={`pb-3 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+          className={`pb-3 px-3 min-h-[44px] text-xs font-semibold transition-colors border-b-2 flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${
             activeTab === "danger"
-              ? "border-rose-600 text-rose-700 font-extrabold"
-              : "border-transparent text-slate-500 hover:text-slate-900"
+              ? "border-[#9A4326] text-[#141413]"
+              : "border-transparent text-[#57534E] hover:text-[#141413]"
           }`}
         >
-          <ShieldAlert className="w-4 h-4" />
-          <span>Vùng Nguy Hiểm & Break-Glass</span>
-          <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-slate-100 text-slate-600 border border-slate-200">
-            Protected
-          </span>
+          <ShieldAlert className="w-4 h-4 text-[#9A4326]" aria-hidden="true" />
+          <span>Vùng Nguy Hiểm &amp; Break-Glass</span>
         </button>
       </div>
 
       {activeTab === "danger" ? (
         <BreakGlassPanel isEmbedded />
       ) : (
-        <>
+        <div className="space-y-5">
           {statusMsg && (
             <div
-              className={`p-4 rounded-2xl border text-xs font-semibold flex items-center gap-2 ${
+              className={`p-3.5 rounded-xl border text-xs font-medium flex items-center gap-2.5 ${
                 statusMsg.type === "success"
-                  ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                  : "bg-rose-50 text-rose-800 border-rose-200"
+                  ? "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]"
+                  : "bg-[#FEF2F2] text-[#B4342E] border-[#FECACA]"
               }`}
             >
               {statusMsg.type === "success" ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               ) : (
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               )}
               <span>{statusMsg.text}</span>
             </div>
           )}
 
-          {/* Security Telemetry KPI Grid */}
+          {/* KPI Grid */}
           {telemetry && (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-2xs space-y-1">
-                <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider block">
-              Cảnh Báo Chưa Xử Lý
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-rose-700">{telemetry.unresolvedCount}</span>
-              <span className="text-xs font-bold text-rose-500">sự cố cần duyệt</span>
-            </div>
-          </div>
-
-          <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-2xs space-y-1">
-            <span className="text-[11px] font-bold text-amber-600 uppercase tracking-wider block">
-              Mức Độ Nghiêm Trọng (Critical)
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-amber-700">{telemetry.criticalCount}</span>
-              <span className="text-xs font-bold text-amber-600">nguy cơ gian lận cao</span>
-            </div>
-          </div>
-
-          <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-2xs space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-              Tài Khoản Đã Khóa (Banned)
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-slate-900">{telemetry.bannedToday}</span>
-              <span className="text-xs font-bold text-slate-400">tài khoản</span>
-            </div>
-          </div>
-
-          <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-2xs space-y-1">
-            <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider block">
-              Độ Toàn Vẹn Đề Thi (Integrity)
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-emerald-700">{telemetry.integrityScorePercent}%</span>
-              <span className="text-xs font-bold text-emerald-600">chuẩn mực ĐHQGHN</span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Filter Toolbar */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-slate-500 uppercase mr-1">Lọc mức độ:</span>
-          {["ALL", "CRITICAL", "HIGH", "MEDIUM"].map((lvl) => (
-            <button
-              key={lvl}
-              onClick={() => setSeverityFilter(lvl)}
-              className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${
-                severityFilter === lvl
-                  ? "bg-slate-900 text-white shadow-2xs"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              {lvl === "ALL" ? "Tất cả mức độ" : lvl}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none"
-          >
-            <option value="ALL">Tất cả trạng thái xử lý</option>
-            <option value="UNRESOLVED">Chưa xử lý (Cần duyệt)</option>
-            <option value="RESOLVED_BANNED">Đã khóa tài khoản</option>
-            <option value="RESOLVED_WARNED">Đã gửi cảnh cáo</option>
-            <option value="RESOLVED_INVALIDATED">Đã hủy kết quả thi</option>
-            <option value="DISMISSED">Đã bỏ qua (False Positive)</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Incident Feed Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
-              <tr>
-                <th className="px-6 py-3">Thí Sinh Vi Phạm</th>
-                <th className="px-6 py-3">Hành Vi Nghi Vấn</th>
-                <th className="px-6 py-3 text-center">Mức Độ</th>
-                <th className="px-6 py-3">Bằng Chứng Giám Sát</th>
-                <th className="px-6 py-3 text-center">Trạng Thái</th>
-                <th className="px-6 py-3 text-right">Xử Lý An Ninh</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700 font-medium">
-              {loading ? (
-                <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-400">
-                    Đang quét dữ liệu giám sát...
-                  </td>
-                </tr>
-              ) : incidents.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="py-12 text-center text-emerald-600 font-bold">
-                    ✓ Không phát hiện sự cố an ninh hoặc gian lận nào trong phạm vi đã lọc!
-                  </td>
-                </tr>
-              ) : (
-                incidents.map((incident) => (
-                  <tr key={incident.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="px-6 py-3">
-                      <span className="font-bold text-slate-900 block">{incident.userName}</span>
-                      <span className="text-[11px] text-slate-400 block">{incident.userEmail}</span>
-                      <span className="text-[10px] text-slate-400 font-mono flex items-center gap-1 mt-0.5">
-                        <Globe className="w-3 h-3 text-slate-400" />
-                        {incident.ipAddress}
-                      </span>
-                    </td>
-
-                    <td className="px-6 py-3">
-                      <span className="font-bold text-slate-800 block">
-                        {incident.anomalyType === "SPEED_ANOMALY"
-                          ? "⚡ Tốc độ nộp bài dị thường (Bot)"
-                          : incident.anomalyType === "TAB_BLUR_ABUSE"
-                          ? "📑 Rời màn hình thi liên tục"
-                          : incident.anomalyType === "CONCURRENT_IP_HOPPING"
-                          ? "🌐 Đăng nhập IP bất thường"
-                          : "🔨 Spam requests nộp bài"}
-                      </span>
-                      {incident.examTitle && (
-                        <span className="text-[11px] text-blue-600 block truncate max-w-xs">{incident.examTitle}</span>
-                      )}
-                    </td>
-
-                    <td className="px-6 py-3 text-center">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                          incident.severity === "CRITICAL"
-                            ? "bg-rose-100 text-rose-700 border border-rose-300 animate-pulse"
-                            : incident.severity === "HIGH"
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-blue-100 text-blue-700"
-                        }`}
-                      >
-                        {incident.severity}
-                      </span>
-                    </td>
-
-                    <td className="px-6 py-3 max-w-xs text-slate-600 text-[11px] leading-relaxed">
-                      {incident.evidence}
-                    </td>
-
-                    <td className="px-6 py-3 text-center">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          incident.status === "UNRESOLVED"
-                            ? "bg-rose-50 text-rose-700 border border-rose-200"
-                            : incident.status === "RESOLVED_BANNED"
-                            ? "bg-slate-900 text-white"
-                            : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                        }`}
-                      >
-                        {incident.status === "UNRESOLVED"
-                          ? "Cần xử lý"
-                          : incident.status === "RESOLVED_BANNED"
-                          ? "Đã Ban Acc"
-                          : incident.status === "RESOLVED_WARNED"
-                          ? "Đã Cảnh Cáo"
-                          : incident.status === "RESOLVED_INVALIDATED"
-                          ? "Đã Hủy Điểm"
-                          : "Đã Bỏ Qua"}
-                      </span>
-                    </td>
-
-                    <td className="px-6 py-3 text-right">
-                      {incident.status === "UNRESOLVED" ? (
-                        <div className="flex items-center justify-end gap-1.5">
-                          <button
-                            onClick={() => {
-                              setSelectedIncident(incident);
-                              setResolutionAction("BAN_USER");
-                              setResolutionReason(`Gian lận: ${incident.evidence}`);
-                            }}
-                            className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                            title="Khóa tài khoản vĩnh viễn (Ban)"
-                          >
-                            <Ban className="w-4 h-4" />
-                          </button>
-                          <button
-                            onClick={() => {
-                              setSelectedIncident(incident);
-                              setResolutionAction("INVALIDATE_EXAM");
-                              setResolutionReason("Hủy bài thi do vi phạm quy chế giám sát thi thử");
-                            }}
-                            className="p-1.5 rounded-lg text-amber-600 hover:bg-amber-50 transition-colors cursor-pointer"
-                            title="Hủy kết quả thi"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                          <button
-                            onClick={() => {
-                              setSelectedIncident(incident);
-                              setResolutionAction("WARN_USER");
-                              setResolutionReason("Cảnh cáo hành vi chuyển tab / đăng nhập đa thiết bị");
-                            }}
-                            className="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
-                            title="Gửi cảnh cáo học sinh"
-                          >
-                            <AlertTriangle className="w-4 h-4" />
-                          </button>
-                          <button
-                            onClick={() => {
-                              setSelectedIncident(incident);
-                              setResolutionAction("DISMISS");
-                              setResolutionReason("Đã xác minh: Sự cố do mạng gián đoạn / False positive");
-                            }}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors cursor-pointer"
-                            title="Bỏ qua cảnh báo"
-                          >
-                            <CheckCircle2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      ) : (
-                        <span className="text-[11px] text-slate-400 font-medium">Đã giải quyết</span>
-                      )}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Incident Resolution Modal */}
-      {selectedIncident && resolutionAction && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2 text-rose-600 font-bold">
-                <ShieldAlert className="w-5 h-5" />
-                <span>
-                  {resolutionAction === "BAN_USER"
-                    ? "Khóa Tài Khoản (Ban Account)"
-                    : resolutionAction === "INVALIDATE_EXAM"
-                    ? "Hủy Kết Quả Thi Gian Lận"
-                    : resolutionAction === "WARN_USER"
-                    ? "Gửi Cảnh Cáo Thí Sinh"
-                    : "Bỏ Qua Cảnh Báo (Dismiss)"}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 sm:p-5 bg-white border border-[#E6E2D8] rounded-xl space-y-1.5">
+                <span className="text-xs font-medium text-[#57534E] block">
+                  Cảnh báo chờ xử lý
                 </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-2xl font-mono font-bold tabular-nums text-[#B4342E]">
+                    {telemetry.unresolvedCount}
+                  </span>
+                  <span className="text-xs text-[#57534E]">sự cố</span>
+                </div>
               </div>
-              <button 
-                onClick={() => {
-                  setSelectedIncident(null);
-                  setResolutionAction(null);
-                }} 
-                className="text-slate-400 hover:text-slate-600"
-              >
-                ✕
-              </button>
+
+              <div className="p-4 sm:p-5 bg-white border border-[#E6E2D8] rounded-xl space-y-1.5">
+                <span className="text-xs font-medium text-[#57534E] block">
+                  Mức độ nghiêm trọng
+                </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-2xl font-mono font-bold tabular-nums text-[#9A4326]">
+                    {telemetry.criticalCount}
+                  </span>
+                  <span className="text-xs text-[#57534E]">cần ưu tiên</span>
+                </div>
+              </div>
+
+              <div className="p-4 sm:p-5 bg-white border border-[#E6E2D8] rounded-xl space-y-1.5">
+                <span className="text-xs font-medium text-[#57534E] block">
+                  Sự cố trong 24 giờ
+                </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-2xl font-mono font-bold tabular-nums text-[#141413]">
+                    {telemetry.eventsLast24h}
+                  </span>
+                  <span className="text-xs text-[#57534E]">tín hiệu</span>
+                </div>
+              </div>
+
+              <div className="p-4 sm:p-5 bg-white border border-[#E6E2D8] rounded-xl space-y-1.5">
+                <span className="text-xs font-medium text-[#57534E] block">
+                  Độ toàn vẹn phòng thi
+                </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-2xl font-mono font-bold tabular-nums text-[#047857]">
+                    {telemetry.integrityScorePercent}%
+                  </span>
+                  <span className="text-xs text-[#57534E]">
+                    ({telemetry.totalAttemptsScanned} bài đã quét)
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Filter Toolbar */}
+          <div className="bg-white border border-[#E6E2D8] rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-[#57534E] mr-1">Mức độ:</span>
+              {[
+                { key: "ALL", label: "Tất cả" },
+                { key: "CRITICAL", label: "Nghiêm trọng" },
+                { key: "HIGH", label: "Cao" },
+                { key: "MEDIUM", label: "Trung bình" },
+              ].map((lvl) => (
+                <button
+                  key={lvl.key}
+                  type="button"
+                  onClick={() => setSeverityFilter(lvl.key)}
+                  className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${
+                    severityFilter === lvl.key
+                      ? "bg-[#141413] text-[#FAF9F5] border-[#141413]"
+                      : "bg-[#FAF9F5] text-[#57534E] border-[#E6E2D8] hover:text-[#141413]"
+                  }`}
+                >
+                  {lvl.label}
+                </button>
+              ))}
             </div>
 
-            <p className="text-xs text-slate-600">
-              Bạn đang áp dụng chế tài xử lý cho <strong>{selectedIncident.userName}</strong>. Hành động này sẽ được ghi vào Nhật ký kiểm toán an ninh.
-            </p>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                Biên bản xử lý / Lý do (Tối thiểu 5 ký tự):
-              </label>
-              <textarea
-                value={resolutionReason}
-                onChange={(e) => setResolutionReason(e.target.value)}
-                placeholder="Nhập chi tiết căn cứ xử lý..."
-                className="w-full text-xs font-medium p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 h-24"
-              />
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-[#57534E] mr-1">Trạng thái:</span>
+              {[
+                { key: "ALL", label: "Tất cả" },
+                { key: "UNRESOLVED", label: "Chờ xử lý" },
+                { key: "RESOLVED_BANNED", label: "Đã khóa" },
+                { key: "DISMISSED", label: "Đã bỏ qua" },
+              ].map((st) => (
+                <button
+                  key={st.key}
+                  type="button"
+                  onClick={() => setStatusFilter(st.key)}
+                  className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${
+                    statusFilter === st.key
+                      ? "bg-[#047857] text-white border-[#047857]"
+                      : "bg-[#FAF9F5] text-[#57534E] border-[#E6E2D8] hover:text-[#141413]"
+                  }`}
+                >
+                  {st.label}
+                </button>
+              ))}
             </div>
+          </div>
 
-            <div className="flex justify-end gap-2 pt-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setSelectedIncident(null);
-                  setResolutionAction(null);
-                }}
-                className="text-xs font-bold rounded-xl"
-              >
-                Hủy
-              </Button>
-              <Button
-                size="sm"
-                onClick={handleResolveAction}
-                disabled={actionLoading || resolutionReason.trim().length < 5}
-                className="text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-xl"
-              >
-                {actionLoading ? "Đang xử lý..." : "Xác Nhận Xử Lý"}
-              </Button>
-            </div>
+          {/* Incidents List */}
+          <div className="space-y-3">
+            {loading ? (
+              <div className="p-10 bg-white border border-[#E6E2D8] rounded-xl text-center text-xs text-[#57534E]">
+                Đang tải dữ liệu giám sát an ninh...
+              </div>
+            ) : incidents.length === 0 ? (
+              <div className="p-10 bg-white border border-[#E6E2D8] rounded-xl text-center space-y-2">
+                <ShieldCheck className="w-8 h-8 text-[#047857] mx-auto" aria-hidden="true" />
+                <p className="text-sm font-serif font-semibold text-[#141413]">
+                  Không có cảnh báo bất thường trong bộ lọc hiện tại
+                </p>
+                <p className="text-xs text-[#57534E] max-w-md mx-auto">
+                  Các tín hiệu rời tab phòng thi, can thiệp DevTools hoặc bài thi tốc độ bất thường sẽ tự động hiển thị tại đây.
+                </p>
+              </div>
+            ) : (
+              incidents.map((inc) => {
+                const sev = SEVERITY_STYLES[inc.severity] || SEVERITY_STYLES.LOW;
+                const st = STATUS_LABELS[inc.status] || STATUS_LABELS.UNRESOLVED;
+
+                return (
+                  <div
+                    key={inc.id}
+                    onClick={() => {
+                      setSelectedIncident(inc);
+                      setResolutionAction(inc.status === "UNRESOLVED" ? "WARN_USER" : null);
+                      setResolutionReason("");
+                    }}
+                    className={`p-4 sm:p-5 bg-white border rounded-xl space-y-3.5 transition-colors cursor-pointer ${
+                      selectedIncident?.id === inc.id
+                        ? "border-[#047857] ring-1 ring-[#047857]/20"
+                        : "border-[#E6E2D8] hover:border-[#C8C2B4]"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className={`px-2 py-0.5 rounded text-xs font-semibold border ${sev.badge}`}>
+                            {sev.label}
+                          </span>
+                          <span className="px-2 py-0.5 rounded text-xs font-medium bg-[#F2EFE9] text-[#141413] border border-[#E6E2D8]">
+                            {ANOMALY_LABELS[inc.anomalyType] || inc.anomalyType}
+                          </span>
+                          <span className={`px-2 py-0.5 rounded text-xs font-medium border ${st.style}`}>
+                            {st.label}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          <h3 className="text-sm font-semibold text-[#141413]">
+                            {inc.userName}
+                          </h3>
+                          <span className="text-xs text-[#57534E]">({inc.userEmail})</span>
+                        </div>
+
+                        {inc.examTitle && (
+                          <p className="text-xs text-[#57534E]">
+                            Bài thi: <span className="font-medium text-[#141413]">{inc.examTitle}</span>
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleInspectStudent(inc);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] hover:border-[#047857] hover:text-[#047857] text-xs font-semibold text-[#141413] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
+                        >
+                          <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Quan sát học sinh</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-lg bg-[#FAF9F5] border border-[#E6E2D8] text-xs text-[#141413] leading-relaxed">
+                      {inc.evidence}
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-[#57534E]">
+                      <div className="flex flex-wrap items-center gap-4">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+                          {inc.ipAddress}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-mono">
+                          <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                          {formatTimestamp(inc.detectedAt)}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedIncident(inc);
+                          setResolutionAction(inc.status === "UNRESOLVED" ? "WARN_USER" : null);
+                          setResolutionReason("");
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] hover:border-[#047857] hover:text-[#047857] text-xs font-semibold text-[#141413] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
+                      >
+                        <span>{inc.status === "UNRESOLVED" ? "Chi tiết & xử lý" : "Xem chi tiết"}</span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })
+            )}
           </div>
         </div>
       )}
-        </>
-      )}
+
+      {/* Detail Side Panel (#273) */}
+      <IncidentDetailDrawer
+        incident={selectedIncident}
+        anomalyLabel={
+          selectedIncident
+            ? ANOMALY_LABELS[selectedIncident.anomalyType] || selectedIncident.anomalyType
+            : ""
+        }
+        severityLabel={
+          selectedIncident
+            ? (SEVERITY_STYLES[selectedIncident.severity] || SEVERITY_STYLES.LOW).label
+            : ""
+        }
+        severityBadgeClass={
+          selectedIncident
+            ? (SEVERITY_STYLES[selectedIncident.severity] || SEVERITY_STYLES.LOW).badge
+            : ""
+        }
+        statusLabel={
+          selectedIncident
+            ? (STATUS_LABELS[selectedIncident.status] || STATUS_LABELS.UNRESOLVED).label
+            : ""
+        }
+        statusBadgeClass={
+          selectedIncident
+            ? (STATUS_LABELS[selectedIncident.status] || STATUS_LABELS.UNRESOLVED).style
+            : ""
+        }
+        action={resolutionAction}
+        onActionChange={setResolutionAction}
+        reason={resolutionReason}
+        onReasonChange={setResolutionReason}
+        actionLoading={actionLoading}
+        onSubmit={handleResolveAction}
+        onInspectStudent={handleInspectStudent}
+        onClose={() => {
+          setSelectedIncident(null);
+          setResolutionAction(null);
+        }}
+        formatTimestamp={formatTimestamp}
+      />
     </div>
   );
 }
 
-export default function AdminSecurityPage() {
+export default function SecurityPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-xs text-slate-500 font-bold">Đang tải trung tâm an ninh...</div>}>
+    <Suspense
+      fallback={
+        <div className="p-8 text-center text-xs text-[#57534E]">
+          Đang tải Trung tâm Giám sát Anti-Cheat...
+        </div>
+      }
+    >
       <SecurityDashboardInner />
     </Suspense>
   );
 }
-

@@ -34,6 +34,7 @@ import { ExamSummary } from "@/types/exam";
 import { AvatarSelectorModal } from "@/components/user/AvatarSelectorModal";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { UniversityLogoBadge } from "@/components/ui/UniversityLogoBadge";
+import { PracticeActivityPanel } from "./PracticeActivityPanel";
 import {
   HSA_UNIVERSITY_BENCHMARKS_2026,
   TOTAL_HSA_BENCHMARK_MAJORS,
@@ -54,6 +55,7 @@ export interface StudentDashboardProps {
     totalAttempts: number;
   }>;
   availableExams: ExamSummary[];
+  isReadOnlyPreview?: boolean;
 }
 
 const TARGET_PRESETS = [90, 100, 110, 120];
@@ -88,6 +90,7 @@ export function StudentDashboard({
   session,
   stats,
   attempts,
+  isReadOnlyPreview = false,
 }: StudentDashboardProps) {
   const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
@@ -117,6 +120,7 @@ export function StudentDashboard({
 
   const handleTargetScoreChange = (newTarget: number) => {
     setTargetScore(newTarget);
+    if (isReadOnlyPreview) return;
     try {
       localStorage.setItem("hsa_student_target_score", String(newTarget));
     } catch {
@@ -565,6 +569,16 @@ export function StudentDashboard({
             </div>
           </div>
         </section>
+
+        {/* Bullet Chart Target (#163) & Weekly Contribution Grid (#151) */}
+        <PracticeActivityPanel
+          attempts={attempts}
+          bestScore={bestScore}
+          avgScored={avgScored}
+          targetScore={targetScore}
+          onTargetChange={handleTargetScoreChange}
+          isReadOnlyPreview={isReadOnlyPreview}
+        />
 
         {/* ==============================================================
             2. MAIN DIAGNOSTIC GRID (7 COLS LEFT + 5 COLS RIGHT)

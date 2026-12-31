@@ -200,7 +200,7 @@ export function MobileSingleQuestionView({
             <button
               type="button"
               onClick={onSubmitOrNextSection}
-              className="flex-1 min-h-[46px] px-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm active:scale-[0.97] transition-colors cursor-pointer uppercase"
+              className="flex-1 min-h-[46px] px-3 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm active:scale-[0.97] transition-colors cursor-pointer uppercase"
             >
               <span>{isLastSection ? "Nộp bài" : "Phần tiếp"}</span>
               <Send className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ export function MobileSingleQuestionView({
               type="button"
               disabled={isLastQuestion && examState === "review" && isLastSection}
               onClick={onNext}
-              className="flex-1 min-h-[46px] px-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-35 font-bold text-xs flex items-center justify-center gap-1 shadow-sm active:scale-[0.97] transition-colors cursor-pointer"
+              className="flex-1 min-h-[46px] px-3 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white disabled:opacity-35 font-bold text-xs flex items-center justify-center gap-1 shadow-sm active:scale-[0.97] transition-colors cursor-pointer"
               aria-label="Câu tiếp"
             >
               <span>{isLastQuestion && examState === "review" && !isLastSection ? "Phần tiếp" : "Câu tiếp"}</span>
