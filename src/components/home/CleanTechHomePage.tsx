@@ -872,23 +872,23 @@ export function CleanTechHomePage({
                           </div>
 
                           {currentQ.methodHint && currentQ.methodHint.trim().length > 0 && currentQ.methodHint !== currentQ.reason && (
-                            <div className="bg-white p-3 rounded-lg border border-[#E2E8F0] text-xs">
-                              <div className="font-bold text-[#047857] mb-1 flex items-center gap-1.5">
+                            <div className="bg-white p-3.5 rounded-lg border border-[#E2E8F0] text-[15px]">
+                              <div className="font-bold text-[#047857] mb-1 text-xs uppercase tracking-wider flex items-center gap-1.5">
                                 <Sparkles className="w-3.5 h-3.5 text-[#047857]" />
                                 <span>Mấu chốt tư duy:</span>
                               </div>
-                              <p className="text-[#0F172A] leading-relaxed font-sans">
+                              <p className="text-[#0F172A] leading-[1.7] font-sans text-[15px]">
                                 <MathText text={currentQ.methodHint} />
                               </p>
                             </div>
                           )}
 
                           <div>
-                            <div className="font-bold text-[#0F172A] mb-1.5 flex items-center gap-1.5">
+                            <div className="font-bold text-[#0F172A] mb-1.5 text-xs uppercase tracking-wider flex items-center gap-1.5">
                               <Layers className="w-3.5 h-3.5 text-[#475569]" />
                               <span>Lời giải chi tiết:</span>
                             </div>
-                            <div className="space-y-1 pl-3 border-l-2 border-[#059669]/40 text-[#0F172A] leading-relaxed font-sans">
+                            <div className="space-y-1.5 pl-3 border-l-2 border-[#059669]/40 text-[#0F172A] text-[15px] sm:text-[16px] leading-[1.75] font-sans">
                               {currentQ.steps && currentQ.steps.length > 1 ? (
                                 currentQ.steps.map((st, i) => (
                                   <div key={i} className="leading-relaxed">
@@ -1152,12 +1152,12 @@ export function CleanTechHomePage({
 
                         {/* Thinking Anchor */}
                         {currentQ.methodHint && currentQ.methodHint.trim().length > 0 && currentQ.methodHint !== currentQ.reason && (
-                          <div className="bg-white p-3.5 rounded-xl border border-[#E2E8F0] text-sm">
-                            <h3 className="font-bold mb-1 text-xs uppercase tracking-wider text-[#047857] flex items-center gap-1.5">
+                          <div className="bg-white p-4 rounded-xl border border-[#E2E8F0]">
+                            <h3 className="font-bold mb-1.5 text-xs uppercase tracking-wider text-[#047857] flex items-center gap-1.5">
                               <Sparkles className="w-3.5 h-3.5 text-[#047857]" />
                               <span>Mấu chốt tư duy:</span>
                             </h3>
-                            <p className="text-[#0F172A] leading-relaxed font-sans text-xs">
+                            <p className="text-[#0F172A] leading-[1.75] font-sans text-[15px] sm:text-[16px]">
                               <MathText text={currentQ.methodHint} />
                             </p>
                           </div>
@@ -1169,15 +1169,15 @@ export function CleanTechHomePage({
                             <Layers className="w-3.5 h-3.5 text-[#475569]" />
                             <span>Lời giải chi tiết:</span>
                           </h3>
-                          <div className="space-y-1.5 pl-3 border-l-2 border-[#059669]/40 text-[#0F172A] leading-relaxed font-sans">
+                          <div className="space-y-1.5 pl-3 border-l-2 border-[#059669]/40 text-[#0F172A] text-[15px] sm:text-[16px] leading-[1.75] font-sans">
                             {currentQ.steps && currentQ.steps.length > 1 ? (
                               currentQ.steps.map((st, i) => (
-                                <div key={i} className="leading-relaxed">
+                                <div key={i} className="leading-[1.75]">
                                   <MathText text={st.startsWith("-") ? st : `- ${st}`} />
                                 </div>
                               ))
                             ) : (
-                              <div className="leading-relaxed">
+                              <div className="leading-[1.75]">
                                 <MathText text={currentQ.reason || currentQ.steps?.[0] || ""} />
                               </div>
                             )}
@@ -1186,11 +1186,11 @@ export function CleanTechHomePage({
 
                         {/* Trap Warning Box */}
                         {currentQ.trapWarning && currentQ.trapWarning.trim().length > 0 && (
-                          <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 text-amber-950 flex items-start gap-2.5">
-                            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                          <div className="p-3.5 bg-amber-50 rounded-lg border border-amber-200 text-amber-950 text-[15px] flex items-start gap-2.5">
+                            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
                             <div>
                               <span className="font-bold block mb-0.5 text-amber-900">Cảnh báo bẫy sai lầm:</span>
-                              <span className="leading-relaxed">
+                              <span className="leading-[1.7]">
                                 <MathText text={currentQ.trapWarning} />
                               </span>
                             </div>

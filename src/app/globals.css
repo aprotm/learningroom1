@@ -86,23 +86,13 @@
   html {
     @apply font-sans;
   }
-  @media (min-width: 1440px) {
-    html {
-      font-size: 17px;
-    }
-  }
-  @media (min-width: 1720px) {
-    html {
-      font-size: 18px;
-    }
-  }
 }
 
 /* ==========================================================================
    TIÊU CHUẨN TOÁN HỌC CHUẨN (UNIFIED MATHEMATICAL TYPESETTING STANDARD)
    ========================================================================== */
 .katex {
-  font-size: 1.15em;
+  font-size: 1.12em;
   line-height: normal;
   color: #0f172a;
   white-space: normal;
