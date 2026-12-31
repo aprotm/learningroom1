@@ -764,10 +764,10 @@ export function CleanTechHomePage({
                                   whileTap={!isSubmitted ? { scale: 0.98 } : undefined}
                                   animate={isSubmitted && isChosen && !isAnswer ? { x: [-4, 4, -4, 4, 0] } : {}}
                                   transition={{ duration: 0.3 }}
-                                  className={`min-h-[50px] p-3.5 rounded-xl border text-left text-xs transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${cardStyle}`}
+                                  className={`min-h-[54px] p-4 rounded-xl border text-left text-[15px] sm:text-[16px] leading-snug transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${cardStyle}`}
                                 >
-                                  <div className="flex items-center gap-3">
-                                    <span className={`w-7 h-7 rounded-lg border flex items-center justify-center font-mono font-bold text-xs shrink-0 transition-all ${
+                                  <div className="flex items-center gap-3.5">
+                                    <span className={`w-8 h-8 rounded-lg border flex items-center justify-center font-mono font-bold text-sm shrink-0 transition-all ${
                                       isChosen
                                         ? "bg-[#047857] text-white border-[#047857]"
                                         : "bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1]"
@@ -921,9 +921,9 @@ export function CleanTechHomePage({
                 </div>
               ) : (
                 /* Single Column for Math & Science */
-                <div className="max-w-3xl mx-auto space-y-6">
+                <div className="max-w-5xl mx-auto space-y-6">
                   {/* Question Stem Text */}
-                  <div className="text-base text-[#0F172A] font-normal leading-relaxed">
+                  <div className="text-[18px] sm:text-[19px] text-[#0F172A] font-normal leading-[1.7]">
                     <MathText text={currentQ.stem} />
                   </div>
 
@@ -1035,10 +1035,10 @@ export function CleanTechHomePage({
                                 whileTap={!isSubmitted ? { scale: 0.98 } : undefined}
                                 animate={isSubmitted && isChosen && !isAnswer ? { x: [-4, 4, -4, 4, 0] } : {}}
                                 transition={{ duration: 0.3 }}
-                                className={`min-h-[52px] p-4 rounded-xl border text-left text-xs transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${cardStyle}`}
+                                className={`min-h-[56px] p-4 rounded-xl border text-left text-[15px] sm:text-[16px] leading-snug transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${cardStyle}`}
                               >
-                                <div className="flex items-center gap-3">
-                                  <span className={`w-7 h-7 rounded-lg border flex items-center justify-center font-mono font-bold text-xs shrink-0 transition-all ${
+                                <div className="flex items-center gap-3.5">
+                                  <span className={`w-8 h-8 rounded-lg border flex items-center justify-center font-mono font-bold text-sm shrink-0 transition-all ${
                                     isChosen
                                       ? "bg-[#047857] text-white border-[#047857]"
                                       : "bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1]"
