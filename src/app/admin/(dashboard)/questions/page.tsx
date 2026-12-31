@@ -1342,7 +1342,7 @@ export default function AdminQuestionsPage() {
                           })()}
 
                           {/* Sub Question Text */}
-                          <div className="prose prose-slate max-w-none min-w-0 overflow-x-hidden text-slate-800 text-sm sm:text-[15px] font-normal leading-relaxed font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 [&_.katex-display]:my-1.5 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
+                          <div className="prose prose-slate max-w-none min-w-0 overflow-x-hidden text-slate-900 text-[15px] sm:text-[15.5px] font-medium leading-[1.65] font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 [&_.katex-display]:my-1.5 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
 
                             <ReactMarkdown
                               remarkPlugins={[remarkGfm, remarkMath]}
@@ -1433,8 +1433,8 @@ export default function AdminQuestionsPage() {
                               </button>
 
                               {isExpanded && (
-                                <div className="mt-2 p-4 sm:p-5 bg-blue-50/50 border border-blue-100 rounded-xl animate-in fade-in duration-150">
-                                  <div className="max-w-none text-slate-900 text-[16px] sm:text-[17px] leading-[1.8] font-sans overflow-x-hidden [&_p]:my-1.5 [&_p]:text-[16px] sm:[&_p]:text-[17px] [&_li]:text-[16px] sm:[&_li]:text-[17px] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-bold [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-2">
+                                <div className="mt-2 p-4 bg-blue-50/50 border border-blue-100 rounded-xl animate-in fade-in duration-150">
+                                  <div className="max-w-none text-slate-800 text-[14.5px] leading-[1.7] font-sans overflow-x-hidden [&_p]:my-1.5 [&_p]:text-[14.5px] [&_li]:text-[14.5px] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5">
                                     <ReactMarkdown
                                       remarkPlugins={[remarkGfm, remarkMath]}
                                       rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
@@ -1571,7 +1571,7 @@ export default function AdminQuestionsPage() {
                 })()}
 
                 {/* Question Text */}
-                <div className="prose prose-slate max-w-none min-w-0 overflow-x-hidden text-slate-800 text-sm sm:text-[15px] font-normal leading-relaxed font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 [&_.katex-display]:my-1.5 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
+                <div className="prose prose-slate max-w-none min-w-0 overflow-x-hidden text-slate-900 text-[15px] sm:text-[15.5px] font-medium leading-[1.65] font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 [&_.katex-display]:my-1.5 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
 
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm, remarkMath]}
@@ -1673,8 +1673,8 @@ export default function AdminQuestionsPage() {
                     </button>
 
                     {isExpanded && (
-                      <div className="mt-2 p-4 sm:p-5 bg-blue-50/50 border border-blue-100 rounded-2xl space-y-2 animate-in fade-in duration-150">
-                        <div className="max-w-none text-slate-900 text-[16px] sm:text-[17px] leading-[1.8] font-sans overflow-x-hidden [&_p]:my-1.5 [&_p]:text-[16px] sm:[&_p]:text-[17px] [&_li]:text-[16px] sm:[&_li]:text-[17px] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-bold [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-2">
+                      <div className="mt-2 p-4 bg-blue-50/50 border border-blue-100 rounded-2xl space-y-2 animate-in fade-in duration-150">
+                        <div className="max-w-none text-slate-800 text-[14.5px] leading-[1.7] font-sans overflow-x-hidden [&_p]:my-1.5 [&_p]:text-[14.5px] [&_li]:text-[14.5px] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5">
                           <ReactMarkdown
                             remarkPlugins={[remarkGfm, remarkMath]}
                             rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
