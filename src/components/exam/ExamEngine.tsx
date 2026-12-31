@@ -1424,7 +1424,7 @@ export function ExamEngine({
         <div className="flex-1 flex min-w-0 w-full">
           {/* Main Continuous Vertical Exam Stream */}
           <main className={`${mobileViewMode === "single" ? "hidden md:block" : "block"} flex-1 min-w-0 px-4 sm:px-8 pt-6 space-y-8`}>
-            <div className="max-w-5xl mx-auto space-y-8">
+            <div className="max-w-[1360px] mx-auto space-y-8">
               {renderBlocks.map((block) => {
                 const rangeLabel =
                   block.minQNum === block.maxQNum

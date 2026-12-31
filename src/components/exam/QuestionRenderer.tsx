@@ -123,19 +123,19 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
     switch (fontSize) {
       case "small":
         return {
-          questionText: "text-[13px] sm:text-[13.5px] leading-[1.6]",
-          optionText: "text-[13px] sm:text-[13.5px] leading-[1.5]",
+          questionText: "text-[14px] sm:text-[14.5px] leading-[1.65]",
+          optionText: "text-[13.5px] sm:text-[14px] leading-[1.55]",
         };
       case "large":
         return {
-          questionText: "text-base sm:text-[17px] leading-[1.75]",
-          optionText: "text-[15px] sm:text-base leading-[1.65]",
+          questionText: "text-[18px] sm:text-[18.5px] leading-[1.75]",
+          optionText: "text-[16.5px] sm:text-[17px] leading-[1.65]",
         };
       case "normal":
       default:
         return {
-          questionText: "text-[14.5px] sm:text-[15px] leading-[1.65]",
-          optionText: "text-[14px] sm:text-[14.5px] leading-[1.55]",
+          questionText: "text-[16px] sm:text-[16.5px] leading-[1.7]",
+          optionText: "text-[15px] sm:text-[15.5px] leading-[1.6]",
         };
     }
   }, [fontSize]);
@@ -422,7 +422,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
               {questionRubric}
             </div>
           )}
-          <div className={`prose prose-slate max-w-none text-[#141413] font-normal mb-3 whitespace-pre-line ${fontClass.questionText}`}>
+          <div className={`prose prose-slate max-w-none min-w-0 text-[#141413] font-normal mb-3 overflow-x-hidden [&_p]:my-1.5 [&_table]:my-3 [&_table]:border-collapse [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 ${fontClass.questionText}`}>
             {renderedQuestionText}
           </div>
 
@@ -633,7 +633,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
               )
             )}
           </div>
-          <div className="prose prose-slate prose-sm max-w-none text-slate-700 leading-relaxed whitespace-pre-line">
+          <div className="prose prose-slate prose-base max-w-none min-w-0 text-slate-800 text-[15px] leading-[1.7] overflow-x-hidden [&_p]:my-1.5 [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5">
             {renderedExplanation}
           </div>
           {shouldShowStandaloneImage(resolvedExplanation, effectiveKeyImageUrl) && effectiveKeyImageUrl && (
