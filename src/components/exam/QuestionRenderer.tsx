@@ -14,6 +14,7 @@ import {
   resolveEffectiveVerificationStatus,
 } from "@/lib/hsiSolutionAdapter";
 import { preprocessLatex, isImageEmbeddedInText } from "@/lib/latexHelper";
+import { shouldShowStandaloneImage } from "@/lib/questionLayoutHelper";
 import { splitQuestionRubricAndStem } from "@/lib/questionRubric";
 import { Flag, Check, HelpCircle, Copy } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
@@ -301,9 +302,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
   ]);
 
   const isRevealed = showResult;
-  const hasStandaloneImage = Boolean(
-    question.imageUrl && !isImageEmbeddedInText(effectiveText, question.imageUrl)
-  );
+  const hasStandaloneImage = shouldShowStandaloneImage(effectiveText, question.imageUrl);
   const questionFigures = useMemo(
     () => (Array.isArray(question.figures) ? question.figures : []),
     [question.figures]
@@ -517,13 +516,13 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                           )}
                         </ReactMarkdown>
                       )}
-                      {option.imageUrl && (
-                        <div className="mt-1.5 inline-block max-w-xs">
+                      {shouldShowStandaloneImage(option.text, option.imageUrl) && option.imageUrl && (
+                        <div className="mt-1.5 inline-block max-w-full sm:max-w-xs">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={option.imageUrl.startsWith("Images/") ? `/${option.imageUrl}` : option.imageUrl}
                             alt={`Đáp án ${optionLabel}`}
-                            className="max-h-32 w-auto object-contain"
+                            className="max-h-36 max-w-full h-auto object-contain"
                           />
                         </div>
                       )}
@@ -637,7 +636,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
           <div className="prose prose-slate prose-sm max-w-none text-slate-700 leading-relaxed whitespace-pre-line">
             {renderedExplanation}
           </div>
-          {effectiveKeyImageUrl && !isImageEmbeddedInText(resolvedExplanation, effectiveKeyImageUrl) && (
+          {shouldShowStandaloneImage(resolvedExplanation, effectiveKeyImageUrl) && effectiveKeyImageUrl && (
             <div className="mt-2 inline-block max-w-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { BankQuestion, BankSection, BankStats, BankHealthReport, QuestionPsychometrics } from "@/types/questionBank";
 import { detectSubjectMismatch } from "@/lib/subjectDetector";
 import { detectBareLatex } from "@/lib/latexHelper";
+import { shouldShowStandaloneImage, resolveOptionGridMode } from "@/lib/questionLayoutHelper";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
 import { ConfirmKeyChangeModal, KeyChangeTarget } from "@/components/admin/ConfirmKeyChangeModal";
 import { normalizeImageSrc } from "@/lib/utils";
@@ -1341,7 +1342,7 @@ export default function AdminQuestionsPage() {
                           })()}
 
                           {/* Sub Question Text */}
-                          <div className="prose prose-slate max-w-none text-slate-800 text-base font-normal leading-relaxed font-sans">
+                          <div className="prose prose-slate max-w-none min-w-0 overflow-x-hidden text-slate-900 text-[15px] sm:text-base font-normal leading-[1.7] font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-2 [&_.katex-display]:my-2 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
 
                             <ReactMarkdown
                               remarkPlugins={[remarkGfm, remarkMath]}
@@ -1351,25 +1352,25 @@ export default function AdminQuestionsPage() {
                             </ReactMarkdown>
                           </div>
 
-                          {/* Image if present */}
-                          {q.imageUrl && (
-                            <div className="p-2 bg-white border border-slate-200 rounded-xl inline-block max-w-xs">
+                          {/* Image if present (deduplicated against Markdown/HTML embedded images) */}
+                          {shouldShowStandaloneImage(q.text, q.imageUrl) && q.imageUrl && (
+                            <div className="p-2 bg-white border border-slate-200 rounded-xl inline-block max-w-full sm:max-w-md">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={normalizeImageSrc(q.imageUrl)} alt="Ảnh đề bài" className="max-h-48 rounded-lg object-contain" />
+                              <img src={normalizeImageSrc(q.imageUrl)} alt="Ảnh đề bài" className="max-h-60 max-w-full h-auto rounded-lg object-contain" />
                             </div>
                           )}
 
                           {/* Options */}
                           {q.options && q.options.length > 0 && (
-                            <div className="space-y-1.5">
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div className="space-y-1.5 min-w-0 max-w-full">
+                              <div className={`grid grid-cols-1 gap-3 pt-1 ${resolveOptionGridMode(q.options) === "two-col" ? "sm:grid-cols-2" : ""}`}>
                                 {q.options.map((opt, oIdx) => {
                                   const isCorrect = isOptionCorrect(opt, q);
                                   return (
                                     <div
                                       key={opt.id}
                                       onClick={() => handleRequestKeyChange(q, opt, oIdx)}
-                                      className={`p-3 rounded-2xl border flex items-center gap-3 text-sm sm:text-base transition-all cursor-pointer ${
+                                      className={`p-3.5 rounded-2xl border flex items-start gap-3 min-w-0 max-w-full text-[15px] transition-colors cursor-pointer ${
                                         isCorrect
                                           ? "border-emerald-500 bg-emerald-50/90 ring-1 ring-emerald-200 font-bold"
                                           : "border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50/20 text-slate-800"
@@ -1377,13 +1378,13 @@ export default function AdminQuestionsPage() {
                                       title={isCorrect ? "Đáp án đúng hiện tại (đã khóa an toàn)" : "🔒 Key đã khóa chống nhấn nhầm. Bấm để mở bảng cảnh báo đổi đáp án"}
                                     >
                                       <span
-                                        className={`w-7 h-7 rounded-xl font-black flex items-center justify-center text-xs shrink-0 ${
+                                        className={`w-7 h-7 rounded-xl font-black flex items-center justify-center text-xs shrink-0 mt-0.5 ${
                                           isCorrect ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700"
                                         }`}
                                       >
                                         {String.fromCharCode(65 + oIdx)}
                                       </span>
-                                      <div className="prose prose-sm max-w-none flex-1 font-normal text-slate-800">
+                                      <div className="prose prose-sm max-w-none min-w-0 flex-1 overflow-x-auto font-normal text-slate-900 [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto [&_p]:my-0">
                                         {opt.text && (
                                           <ReactMarkdown
                                             remarkPlugins={[remarkGfm, remarkMath]}
@@ -1392,10 +1393,10 @@ export default function AdminQuestionsPage() {
                                             {preprocessLatex(opt.text.trim().replace(/^(\d+(?:[.,]\d+)?)\.$/, "$1"))}
                                           </ReactMarkdown>
                                         )}
-                                        {opt.imageUrl && (
-                                          <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
+                                        {shouldShowStandaloneImage(opt.text, opt.imageUrl) && opt.imageUrl && (
+                                          <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block max-w-full">
                                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
+                                            <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-36 max-w-full h-auto rounded object-contain" />
                                           </div>
                                         )}
                                       </div>
@@ -1441,10 +1442,10 @@ export default function AdminQuestionsPage() {
                                       {preprocessLatex(q.explanation)}
                                     </ReactMarkdown>
                                   </div>
-                                  {q.keyImageUrl && (
-                                    <div className="mt-2 p-1.5 bg-white rounded-lg border border-blue-100 inline-block max-w-xs">
+                                  {shouldShowStandaloneImage(q.explanation, q.keyImageUrl) && q.keyImageUrl && (
+                                    <div className="mt-2 p-1.5 bg-white rounded-lg border border-blue-100 inline-block max-w-full sm:max-w-sm">
                                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                                      <img src={q.keyImageUrl} alt="Ảnh key" className="max-h-36 rounded object-contain" />
+                                      <img src={normalizeImageSrc(q.keyImageUrl)} alt="Ảnh key" className="max-h-48 max-w-full h-auto rounded object-contain" />
                                     </div>
                                   )}
                                 </div>
@@ -1570,7 +1571,7 @@ export default function AdminQuestionsPage() {
                 })()}
 
                 {/* Question Text */}
-                <div className="prose prose-slate max-w-none text-slate-800 text-base sm:text-[17px] font-normal leading-relaxed font-sans">
+                <div className="prose prose-slate max-w-none min-w-0 overflow-x-hidden text-slate-900 text-[15px] sm:text-[16px] font-normal leading-[1.7] font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-2 [&_.katex-display]:my-2 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
 
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm, remarkMath]}
@@ -1580,25 +1581,25 @@ export default function AdminQuestionsPage() {
                   </ReactMarkdown>
                 </div>
 
-                {/* Image if present */}
-                {q.imageUrl && (
-                  <div className="p-2 bg-slate-50 border border-slate-200 rounded-2xl inline-block max-w-sm">
+                {/* Image if present (deduplicated against Markdown/HTML embedded images) */}
+                {shouldShowStandaloneImage(q.text, q.imageUrl) && q.imageUrl && (
+                  <div className="p-2 bg-slate-50 border border-slate-200 rounded-2xl inline-block max-w-full sm:max-w-md">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={normalizeImageSrc(q.imageUrl)} alt="Minh họa đề bài" className="max-h-56 rounded-xl object-contain" />
+                    <img src={normalizeImageSrc(q.imageUrl)} alt="Minh họa đề bài" className="max-h-64 max-w-full h-auto rounded-xl object-contain" />
                   </div>
                 )}
 
                 {/* Options Section */}
                 {q.options && q.options.length > 0 && (
-                  <div className="space-y-1.5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div className="space-y-1.5 min-w-0 max-w-full">
+                    <div className={`grid grid-cols-1 gap-3 pt-1 ${resolveOptionGridMode(q.options) === "two-col" ? "sm:grid-cols-2" : ""}`}>
                       {q.options.map((opt, oIdx) => {
                         const isCorrect = isOptionCorrect(opt, q);
                         return (
                           <div
                             key={opt.id}
                             onClick={() => handleRequestKeyChange(q, opt, oIdx)}
-                            className={`p-3.5 rounded-2xl border flex items-center gap-3 text-sm sm:text-base transition-all cursor-pointer ${
+                            className={`p-3.5 rounded-2xl border flex items-start gap-3 min-w-0 max-w-full text-[15px] transition-colors cursor-pointer ${
                               isCorrect
                                 ? "border-emerald-500 bg-emerald-50/90 ring-1 ring-emerald-200 font-bold"
                                 : "border-slate-200 bg-slate-50/50 hover:border-amber-300 hover:bg-amber-50/20 text-slate-800"
@@ -1606,13 +1607,13 @@ export default function AdminQuestionsPage() {
                             title={isCorrect ? "Đáp án đúng hiện tại (đã khóa an toàn)" : "🔒 Key đã khóa chống nhấn nhầm. Bấm để mở bảng cảnh báo đổi đáp án"}
                           >
                             <span
-                              className={`w-7 h-7 rounded-xl font-black flex items-center justify-center text-xs shrink-0 ${
+                              className={`w-7 h-7 rounded-xl font-black flex items-center justify-center text-xs shrink-0 mt-0.5 ${
                                 isCorrect ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-700"
                               }`}
                             >
                               {String.fromCharCode(65 + oIdx)}
                             </span>
-                            <div className="prose prose-sm max-w-none flex-1 font-normal text-slate-800 font-sans">
+                            <div className="prose prose-sm max-w-none min-w-0 flex-1 overflow-x-auto font-normal text-slate-900 font-sans [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto [&_p]:my-0">
                               {opt.text && (
                                 <ReactMarkdown
                                   remarkPlugins={[remarkGfm, remarkMath]}
@@ -1621,10 +1622,10 @@ export default function AdminQuestionsPage() {
                                   {preprocessLatex(opt.text.trim().replace(/^(\d+(?:[.,]\d+)?)\.$/, "$1"))}
                                 </ReactMarkdown>
                               )}
-                              {opt.imageUrl && (
-                                <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
+                              {shouldShowStandaloneImage(opt.text, opt.imageUrl) && opt.imageUrl && (
+                                <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block max-w-full">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-32 rounded object-contain" />
+                                  <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-36 max-w-full h-auto rounded object-contain" />
                                 </div>
                               )}
                             </div>
@@ -1681,10 +1682,10 @@ export default function AdminQuestionsPage() {
                             {preprocessLatex(q.explanation)}
                           </ReactMarkdown>
                         </div>
-                        {q.keyImageUrl && (
-                          <div className="mt-2 p-2 bg-white rounded-xl border border-blue-100 inline-block max-w-sm">
+                        {shouldShowStandaloneImage(q.explanation, q.keyImageUrl) && q.keyImageUrl && (
+                          <div className="mt-2 p-2 bg-white rounded-xl border border-blue-100 inline-block max-w-full sm:max-w-md">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={q.keyImageUrl} alt="Ảnh lời giải key" className="max-h-48 rounded-lg object-contain" />
+                            <img src={normalizeImageSrc(q.keyImageUrl)} alt="Ảnh lời giải key" className="max-h-56 max-w-full h-auto rounded-lg object-contain" />
                           </div>
                         )}
                       </div>
