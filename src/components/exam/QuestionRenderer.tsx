@@ -360,6 +360,11 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
           <span className="inline-flex items-center px-2.5 py-0.5 bg-[#047857] text-white font-bold text-[12px] sm:text-[12.5px] rounded-md tracking-tight">
             Câu {question.questionNumber}.
           </span>
+          {(Boolean((question as { isVip?: boolean }).isVip) || /^BVIPK/i.test(question.id)) && (
+            <span className="hsa-badge-vip" title="Câu hỏi tuyển chọn từ kho đề VIP ĐGNL HSA">
+              VIP
+            </span>
+          )}
 
           {/* ADMIN ONLY: Question ID */}
           {userIsAdmin && (

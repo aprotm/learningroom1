@@ -1463,18 +1463,32 @@ export default function AdminQuestionsPage() {
             // ==================== CASE 2: SINGLE QUESTION BLOCK ====================
             const q = block.question;
             const isExpanded = expandAllExplanations || expandedCards[q.id];
+            const isVipQ = Boolean((q as { isVip?: boolean }).isVip || /^BVIPK/i.test(q.id));
+            const needsOcr = Boolean((q as { needsOcrReview?: boolean }).needsOcrReview);
 
             return (
               <div
                 key={q.id}
-                className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:border-slate-300 transition-all space-y-4 font-sans"
+                className={`bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:border-slate-300 transition-colors space-y-4 font-sans ${
+                  isVipQ ? "hsa-card-vip" : ""
+                }`}
               >
                 {/* Header Thẻ Câu Hỏi */}
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
                   <div className="flex flex-wrap items-center gap-2">
+                    {isVipQ && (
+                      <span className="hsa-badge-vip" title="Câu hỏi tuyển chọn từ kho đề VIP ĐGNL HSA">
+                        VIP
+                      </span>
+                    )}
                     <span className={`px-2.5 py-1 rounded-xl text-[11px] font-black uppercase tracking-wide border ${sectionColors[q.section] || "bg-slate-50 text-slate-700"}`}>
                       {sectionNames[q.section]}
                     </span>
+                    {needsOcr && (
+                      <span className="px-2 py-0.5 rounded-lg bg-[#FBF2EE] text-[#9A4326] border border-[#F0D5C8] text-xs font-semibold">
+                        Rà OCR
+                      </span>
+                    )}
 
                     {q.subject && (
                       <span className="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold">
