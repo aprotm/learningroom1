@@ -1,8 +1,11 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Clock } from "lucide-react";
 import { clsx } from "clsx";
+
+import { motionTokens } from "@/lib/motionTokens";
 
 interface TimerProps {
   durationMinutes: number;
@@ -14,16 +17,47 @@ interface TimerProps {
   variant?: "default" | "hsa-minimal";
 }
 
-export function Timer({ 
-  durationMinutes, 
-  onExpire, 
-  onTimeUp, 
-  isPaused = false, 
-  initialSeconds, 
+function RollingDigit({ char, reduced }: { char: string; reduced: boolean }) {
+  if (reduced || char === ":") {
+    return (
+      <span className="inline-block text-center" aria-hidden="true">
+        {char}
+      </span>
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className="relative inline-flex h-[1.15em] w-[0.62em] items-center justify-center overflow-hidden align-middle"
+    >
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={char}
+          initial={{ y: "-75%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "75%", opacity: 0 }}
+          transition={motionTokens.spring.roll}
+          className="inline-block will-change-transform"
+        >
+          {char}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+export function Timer({
+  durationMinutes,
+  onExpire,
+  onTimeUp,
+  isPaused = false,
+  initialSeconds,
   onTick,
-  variant = "hsa-minimal"
+  variant = "hsa-minimal",
 }: TimerProps) {
   const [timeLeft, setTimeLeft] = useState(initialSeconds ?? durationMinutes * 60);
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const onTickRef = useRef(onTick);
   const onExpireRef = useRef(onTimeUp || onExpire);
 
@@ -61,14 +95,26 @@ export function Timer({
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
     const s = seconds % 60;
-    
+
     if (h > 0) {
       return `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
     }
     return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
   };
 
+  const formatted = formatTime(timeLeft);
   const isLowTime = timeLeft < 300; // Under 5 minutes
+
+  const rollingReadout = (
+    <>
+      <span className="sr-only">{formatted}</span>
+      <span className="inline-flex items-center">
+        {formatted.split("").map((ch, idx) => (
+          <RollingDigit key={idx} char={ch} reduced={prefersReducedMotion} />
+        ))}
+      </span>
+    </>
+  );
 
   if (variant === "hsa-minimal") {
     return (
@@ -77,11 +123,11 @@ export function Timer({
         aria-live="off"
         aria-label="Thời gian làm bài còn lại"
         className={clsx(
-          "font-mono font-extrabold text-sm sm:text-base tracking-tight tabular-nums select-none",
+          "inline-flex items-center font-mono font-extrabold text-sm sm:text-base tracking-tight tabular-nums select-none",
           isLowTime ? "text-[#B91C1C]" : "text-[#DC2626]"
         )}
       >
-        {formatTime(timeLeft)}
+        {rollingReadout}
       </span>
     );
   }
@@ -99,7 +145,7 @@ export function Timer({
       )}
     >
       <Clock className={clsx("w-4 h-4", isLowTime ? "text-[#B91C1C]" : "text-[#DC2626]")} />
-      <span>{formatTime(timeLeft)}</span>
+      {rollingReadout}
     </div>
   );
 }

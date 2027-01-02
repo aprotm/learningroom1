@@ -13,6 +13,7 @@ import {
   Compass,
 } from "lucide-react";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
+import { SegmentedTabs } from "@/components/ui/segmented-tabs";
 
 interface HsaSectionExamHubProps {
   onFilterCategory?: (category: "quantitative" | "qualitative" | "english" | "science") => void;
@@ -245,33 +246,16 @@ export function HsaSectionExamHub({ className = "" }: HsaSectionExamHubProps) {
               </p>
             </div>
 
-            {/* Clean Segmented Control Switcher */}
-            <div className="grid grid-cols-2 p-1 bg-slate-200/70 rounded-lg text-xs font-semibold">
-              <button
-                type="button"
-                onClick={() => setPart3Track("science")}
-                className={`min-h-[36px] py-1.5 px-2.5 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                  part3Track === "science"
-                    ? "bg-white text-slate-900 border border-slate-200"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <Compass className="w-3.5 h-3.5" />
-                <span>Khoa học (3 môn)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPart3Track("english")}
-                className={`min-h-[36px] py-1.5 px-2.5 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                  part3Track === "english"
-                    ? "bg-white text-slate-900 border border-slate-200"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <Globe2 className="w-3.5 h-3.5" />
-                <span>Tiếng Anh</span>
-              </button>
-            </div>
+            {/* UIArc-inspired Segmented Control Switcher */}
+            <SegmentedTabs<"science" | "english">
+              ariaLabel="Chọn tuyến thi Phần 3"
+              value={part3Track}
+              onValueChange={setPart3Track}
+              items={[
+                { value: "science", label: "Khoa học (3 môn)", icon: Compass },
+                { value: "english", label: "Tiếng Anh", icon: Globe2 },
+              ]}
+            />
 
             {part3Track === "science" ? (
               <div className="space-y-3 bg-white rounded-lg p-3.5 border border-slate-200 text-xs">
