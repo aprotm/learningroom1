@@ -20,17 +20,21 @@ import {
   type ParsedAiItem,
 } from "@/components/admin/studio/StudioAiStationTab";
 import { StudioMaterialsTab } from "@/components/admin/studio/StudioMaterialsTab";
+import { StudioVipBankTab } from "@/components/admin/studio/StudioVipBankTab";
+import { VipBadge3D } from "@/components/admin/VipBadge3D";
 import type {
   StudioQuestion,
   StudioSummary,
   StudioBatchItem,
 } from "@/lib/studioService";
 
-type StudioTab = "bank" | "ai-station" | "quarantine" | "materials";
+type StudioTab = "bank" | "vip-bank" | "ai-station" | "quarantine" | "materials";
 
 export default function AdminStudioPage() {
   const [activeTab, setActiveTab] = useState<StudioTab>("bank");
   const [quarantineCount, setQuarantineCount] = useState<number>(0);
+  const [vipCount, setVipCount] = useState<number>(0);
+  const [vipAllowInNormal, setVipAllowInNormal] = useState<boolean>(false);
   const [activeSubject, setActiveSubject] = useState<string>("all");
   const [activeStatus, setActiveStatus] = useState<string>("all");
   const [activeCategory, setActiveCategory] = useState<string>("");
@@ -101,6 +105,21 @@ export default function AdminStudioPage() {
         }
       })
       .catch(() => {});
+
+    fetch("/api/admin/vip-settings")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) {
+          if (typeof data.vipCount === "number") setVipCount(data.vipCount);
+          if (data.settings) setVipAllowInNormal(Boolean(data.settings.allowVipInNormalExams));
+        }
+      })
+      .catch(() => {});
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tab") === "vip" || params.get("pool") === "vip") {
+      setActiveTab("vip-bank");
+    }
   }, []);
 
   const fetchQuestions = useCallback(async () => {
@@ -460,7 +479,7 @@ export default function AdminStudioPage() {
           >
             {(
               [
-                ["bank", "Ngân hàng câu hỏi", Database],
+                ["bank", "Kho Đề Tổng", Database],
                 ["ai-station", "Trạm nạp AI", Upload],
                 ["quarantine", `Cách ly (${quarantineCount})`, AlertTriangle],
                 ["materials", "25 chuyên đề", BookOpen],
@@ -490,6 +509,41 @@ export default function AdminStudioPage() {
                 </button>
               );
             })}
+
+            {/* Dedicated 3D VIP Bank Tab */}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "vip-bank"}
+              onClick={() => setActiveTab("vip-bank")}
+              className={`px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                activeTab === "vip-bank"
+                  ? "hsa-vip-tab-active"
+                  : "bg-[#FFFDF5] text-[#785307] border border-[#D4AF37]/60 hover:bg-[#FEF9E7]"
+              }`}
+            >
+              <VipBadge3D size="xs" label="VIP" />
+              <span>Kho Đề VIP</span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold tabular-nums ${
+                  activeTab === "vip-bank"
+                    ? "bg-[#D4AF37]/25 text-[#FEF3C7]"
+                    : "bg-[#FEF3C7] text-[#785307]"
+                }`}
+              >
+                {vipCount}
+              </span>
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  vipAllowInNormal ? "bg-emerald-400" : "bg-amber-400"
+                }`}
+                title={
+                  vipAllowInNormal
+                    ? "Đang cho phép xuất hiện khi thi thường"
+                    : "Đang khóa khỏi đề thi thường"
+                }
+              />
+            </button>
           </div>
         </div>
 
@@ -616,6 +670,16 @@ export default function AdminStudioPage() {
           onToggleFlag={handleToggleFlag}
           onCopyPrompt={handleCopyPrompt}
           onOpenLightbox={setLightboxImg}
+        />
+      )}
+
+      {activeTab === "vip-bank" && (
+        <StudioVipBankTab
+          onShowToast={showToast}
+          onVipCountLoaded={(count, allow) => {
+            setVipCount(count);
+            setVipAllowInNormal(allow);
+          }}
         />
       )}
 

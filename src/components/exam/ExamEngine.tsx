@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { preprocessLatex } from "@/lib/latexHelper";
+import { normalizeImageSrc, isRenderableImageSrc } from "@/lib/utils";
 import { Exam, Question, Context } from "@/types/exam";
 import { QuestionTelemetry } from "@/types/autopsy";
 import dynamic from "next/dynamic";
@@ -115,6 +116,7 @@ export function ExamEngine({
   }));
   const [isStartingExam, setIsStartingExam] = useState(false);
   const [fontSize, setFontSize] = useState<"small" | "normal" | "large">("normal");
+  const [fontScale, setFontScale] = useState<number>(1);
   const [surfaceMode, setSurfaceMode] = useState<"ivory" | "vnu">("ivory");
   const [showTransition, setShowTransition] = useState(false);
   const [transitionSeconds, setTransitionSeconds] = useState(60);
@@ -129,6 +131,38 @@ export function ExamEngine({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [modalAction, setModalAction] = useState<"next-section" | "submit-exam">("submit-exam");
+
+  // Load saved font scale and support Ctrl + Mouse Wheel font-only zoom in exam room
+  useEffect(() => {
+    try {
+      const saved = Number(window.localStorage.getItem("hsaroom_exam_font_scale"));
+      if (Number.isFinite(saved) && saved >= 0.8 && saved <= 1.6) {
+        setFontScale(Math.round(saved * 20) / 20);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("hsaroom_exam_font_scale", String(fontScale));
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [fontScale]);
+
+  useEffect(() => {
+    if (examState !== "taking" && examState !== "review") return;
+    const handleWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.05 : -0.05;
+      setFontScale((prev) => Math.max(0.8, Math.min(1.6, Math.round((prev + delta) * 20) / 20)));
+    };
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    return () => window.removeEventListener("wheel", handleWheel);
+  }, [examState]);
 
   // Mobile Dual-Mode UX State ("single" card vs "list" scroll)
   const [mobileViewMode, setMobileViewMode] = useState<"single" | "list">("single");
@@ -210,8 +244,10 @@ export function ExamEngine({
 
   // Active exam: in review mode, merges verified review keys and explanations from server
   // Also synthesizes missing contexts and contextId from questions that have sharedPassage
+  // and guarantees strictly sequential questionNumber (1..N) across all sections.
   const activeExam = useMemo(() => {
     const hasReviewKeys = (examState === "review" || examState === "submitted") && Boolean(submitResult?.reviewKeys);
+    let sequentialNumber = 1;
 
     return {
       ...exam,
@@ -228,7 +264,7 @@ export function ExamEngine({
 
         let syntheticCounter = 0;
         const normalizedQuestions = sec.questions.map((q) => {
-          let updatedQ = { ...q };
+          const updatedQ = { ...q, questionNumber: sequentialNumber++ };
 
           if (hasReviewKeys && submitResult?.reviewKeys) {
             const rev = submitResult.reviewKeys[q.id];
@@ -1170,16 +1206,38 @@ export function ExamEngine({
                   <span className="px-1.5 py-0.5 border border-[#047857] bg-white rounded">HSA</span>
                   <span>&gt;&gt;&gt; Phần {currentSectionIndex + 1}/{activeExam.sections.length}</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setFontSize((prev) => (prev === "normal" ? "large" : prev === "large" ? "small" : "normal"))
-                  }
-                  className="hidden sm:inline-flex text-[11px] text-[#57534E] hover:text-[#141413] font-semibold bg-white border border-[#D6D3D1] px-2 py-0.5 rounded cursor-pointer select-none"
-                  title="Đổi cỡ chữ hiển thị"
+                <div
+                  className="hidden sm:inline-flex items-center bg-white border border-[#D6D3D1] rounded overflow-hidden select-none"
+                  title="Giữ Ctrl + lăn chuột để phóng to/thu nhỏ chỉ cỡ chữ"
                 >
-                  A+ {fontSize === "small" ? "90%" : fontSize === "large" ? "115%" : "100%"}
-                </button>
+                  <button
+                    type="button"
+                    aria-label="Giảm cỡ chữ"
+                    onClick={() => setFontScale((prev) => Math.max(0.8, Math.round((prev - 0.1) * 20) / 20))}
+                    className="px-2 py-0.5 text-xs font-bold text-[#57534E] hover:text-[#141413] hover:bg-black/5 cursor-pointer"
+                  >
+                    −
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Đặt lại cỡ chữ 100%"
+                    onClick={() => {
+                      setFontScale(1);
+                      setFontSize("normal");
+                    }}
+                    className="px-1.5 py-0.5 text-[11px] font-semibold text-[#141413] border-x border-[#E7E5E4] tabular-nums hover:bg-black/5 cursor-pointer"
+                  >
+                    {Math.round(fontScale * 100)}%
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Tăng cỡ chữ"
+                    onClick={() => setFontScale((prev) => Math.min(1.6, Math.round((prev + 0.1) * 20) / 20))}
+                    className="px-2 py-0.5 text-xs font-bold text-[#57534E] hover:text-[#141413] hover:bg-black/5 cursor-pointer"
+                  >
+                    +
+                  </button>
+                </div>
               </div>
 
               {/* Center: Exam Title & Section Pill */}
@@ -1420,10 +1478,18 @@ export function ExamEngine({
           </div>
         )}
 
-        {/* 2-Region Desktop Workspace (~87% Continuous Vertical Stream + ~13% Sticky Right Sidebar) */}
+        {/* 2-Region Desktop Workspace (Continuous Vertical Stream + Fixed 1-Column Right Answer Sidebar) */}
         <div className="flex-1 flex min-w-0 w-full">
           {/* Main Continuous Vertical Exam Stream */}
-          <main className={`${mobileViewMode === "single" ? "hidden md:block" : "block"} flex-1 min-w-0 px-4 sm:px-8 pt-6 space-y-8`}>
+          <main
+            className={`${mobileViewMode === "single" ? "hidden md:block" : "block"} exam-zoom-scope flex-1 min-w-0 px-4 sm:px-8 pt-6 space-y-8`}
+            style={
+              {
+                "--exam-font-scale": fontScale,
+                "--exam-font-weight": fontScale >= 1.2 ? 500 : 400,
+              } as React.CSSProperties
+            }
+          >
             <div className="max-w-[1360px] mx-auto space-y-8">
               {renderBlocks.map((block) => {
                 const rangeLabel =
@@ -1438,6 +1504,21 @@ export function ExamEngine({
                   const answeredCount = block.questions.filter(({ question }) =>
                     Boolean(answers[question.id] && answers[question.id].trim() !== "")
                   ).length;
+                  const isSingleInContext = block.questions.length === 1;
+                  const normalizedPassageImg =
+                    block.passageImageUrl && isRenderableImageSrc(block.passageImageUrl)
+                      ? normalizeImageSrc(block.passageImageUrl)
+                      : "";
+                  const cleanedPassageText = (block.passageText || "").replace(
+                    /^\s*\*{0,2}\s*Dựa vào thông tin (?:dưới đây|sau)\s+để trả lời các câu(?: hỏi)?\s+từ\s+\d+\s*(?:[-–—]|đến)\s*\d+\s*:?\s*\*{0,2}\s*\n*/i,
+                    ""
+                  );
+                  const clusterInstruction = block.instructionText || "";
+                  const showClusterInstruction =
+                    Boolean(clusterInstruction) &&
+                    clusterInstruction.length <= 140 &&
+                    clusterInstruction !== block.passageText &&
+                    !(isSingleInContext && /thuộc chùm/i.test(clusterInstruction));
 
                   return (
                     <section
@@ -1448,19 +1529,21 @@ export function ExamEngine({
                       <div className={`lg:col-span-5 lg:sticky lg:top-28 ${passageSurfaceCls} rounded-lg p-4 sm:p-5 max-h-[260px] lg:max-h-[78vh] overflow-y-auto`}>
                         <div className="flex items-center justify-between gap-2 mb-2">
                           <div className="font-bold text-sm text-[#141413]">
-                            Câu {block.minQNum} – {block.maxQNum}:
+                            {rangeLabel}
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-semibold text-[#57534E]">
-                              {answeredCount}/{block.questions.length} câu
-                            </span>
+                            {!isSingleInContext && (
+                              <span className="text-[11px] font-semibold text-[#57534E]">
+                                {answeredCount}/{block.questions.length} câu
+                              </span>
+                            )}
                             <button
                               type="button"
                               onClick={() =>
                                 handleOpenPassageDrawer({
-                                  passageText: block.passageText,
+                                  passageText: cleanedPassageText,
                                   passageImageUrl: block.passageImageUrl,
-                                  instructionText: block.instructionText,
+                                  instructionText: showClusterInstruction ? block.instructionText : undefined,
                                   minQNum: block.minQNum,
                                   maxQNum: block.maxQNum,
                                   answeredCount,
@@ -1474,34 +1557,43 @@ export function ExamEngine({
                             </button>
                           </div>
                         </div>
-                        {block.instructionText &&
-                          block.instructionText.length <= 140 &&
-                          block.instructionText !== block.passageText && (
+                        {showClusterInstruction && (
                             <p className="font-bold italic text-[13.5px] text-[#141413] mb-2">
                               {block.instructionText}
                             </p>
                           )}
-                        {block.passageText && (
+                        {cleanedPassageText && (
                           <div className="prose prose-stone max-w-none text-[14.5px] leading-[1.7] text-[#141413] whitespace-pre-line">
                             <ReactMarkdown
                               remarkPlugins={[remarkGfm, remarkMath]}
                               rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                              components={{
+                                img: ({ src, alt }) => {
+                                  if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+                                  return (
+                                    <span className="block my-2 w-full max-w-md">
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img
+                                        src={normalizeImageSrc(src)}
+                                        alt={alt || "Hình ngữ cảnh"}
+                                        className="max-w-full w-auto h-auto rounded bg-white p-1 object-contain"
+                                      />
+                                    </span>
+                                  );
+                                },
+                              }}
                             >
-                              {preprocessLatex(block.passageText)}
+                              {preprocessLatex(cleanedPassageText)}
                             </ReactMarkdown>
                           </div>
                         )}
-                        {block.passageImageUrl && (
-                          <div className="mt-3">
+                        {normalizedPassageImg && (
+                          <div className="mt-3 block w-full">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                              src={
-                                block.passageImageUrl.startsWith("Images/")
-                                  ? `/${block.passageImageUrl}`
-                                  : block.passageImageUrl
-                              }
+                              src={normalizedPassageImg}
                               alt="Hình ngữ cảnh"
-                              className="max-w-full h-auto rounded bg-white p-1"
+                              className="max-w-full w-auto h-auto rounded bg-white p-1 object-contain"
                             />
                           </div>
                         )}
@@ -1509,27 +1601,41 @@ export function ExamEngine({
 
                       {/* Right Column: Stacked Sub-Questions */}
                       <div className="lg:col-span-7 divide-y divide-[#E7E5E4]/80">
-                        {block.questions.map(({ question, cleanText }) => (
-                          <div key={question.id} className="py-3 first:pt-0">
-                            <QuestionRenderer
-                              question={question}
-                              displayQuestionText={cleanText}
-                              selectedAnswerId={answers[question.id]}
-                              onAnswerSelect={handleAnswer}
-                              showResult={examState === "review"}
-                              isFlagged={Boolean(flagged[question.id])}
-                              onToggleFlag={handleToggleFlag}
-                              onReportQuestion={setReportingQuestion}
-                              isActive={activeQuestionId === question.id}
-                              fontSize={fontSize}
-                              examTitle={exam.title}
-                              isAdmin={isAdmin}
-                              inClusterCard={true}
-                              surfaceMode={surfaceMode}
-                              reviewKey={submitResult?.reviewKeys?.[question.id]}
-                            />
-                          </div>
-                        ))}
+                        {block.questions.map(({ question, cleanText }) => {
+                          const qImgNorm =
+                            question.imageUrl && isRenderableImageSrc(question.imageUrl)
+                              ? normalizeImageSrc(question.imageUrl)
+                              : "";
+                          const isDupPassageImg =
+                            Boolean(qImgNorm) &&
+                            (qImgNorm === normalizedPassageImg ||
+                              cleanedPassageText.includes(qImgNorm));
+                          const dedupedQuestion = isDupPassageImg
+                            ? { ...question, imageUrl: undefined }
+                            : question;
+
+                          return (
+                            <div key={question.id} className="py-3 first:pt-0">
+                              <QuestionRenderer
+                                question={dedupedQuestion}
+                                displayQuestionText={cleanText}
+                                selectedAnswerId={answers[question.id]}
+                                onAnswerSelect={handleAnswer}
+                                showResult={examState === "review"}
+                                isFlagged={Boolean(flagged[question.id])}
+                                onToggleFlag={handleToggleFlag}
+                                onReportQuestion={setReportingQuestion}
+                                isActive={activeQuestionId === question.id}
+                                fontSize={fontSize}
+                                examTitle={exam.title}
+                                isAdmin={isAdmin}
+                                inClusterCard={true}
+                                surfaceMode={surfaceMode}
+                                reviewKey={submitResult?.reviewKeys?.[question.id]}
+                              />
+                            </div>
+                          );
+                        })}
                       </div>
                     </section>
                   );
@@ -1633,18 +1739,21 @@ export function ExamEngine({
             </div>
           </main>
 
-          {/* Sticky Right Sidebar (~13%): "Trả lời của bạn" */}
+          {/* Static flex spacer reserving exact width of the fixed right sidebar so content never hides behind it */}
+          <div className="hidden lg:block w-36 xl:w-40 shrink-0" aria-hidden="true" />
+
+          {/* Fixed 1-Column Right Sidebar: "Trả lời của bạn" */}
           <aside
-            className={`hidden lg:flex w-36 xl:w-40 shrink-0 flex-col border-l ${sidebarSurfaceCls} px-3 py-3 sticky top-[88px] h-[calc(100vh-88px)] overflow-y-auto`}
+            className={`hidden lg:flex w-36 xl:w-40 shrink-0 flex-col border-l ${sidebarSurfaceCls} px-3 py-3 fixed right-0 top-[88px] bottom-0 z-30 overflow-y-auto custom-scrollbar`}
             aria-label="Danh sách câu trả lời của bạn"
           >
-            <div className="text-[11px] font-bold text-[#141413] leading-tight border-b border-[#D6D3D1] pb-2 mb-2">
+            <div className="text-[11px] font-bold text-[#141413] leading-tight border-b border-[#D6D3D1] pb-2 mb-2 shrink-0">
               Trả lời của bạn
               <span className="block text-[10px] font-semibold text-[#57534E] mt-0.5 tabular-nums">
                 {currentSection.questions.length - unansweredNumbers.length}/{currentSection.questions.length} câu
               </span>
             </div>
-            <div className="space-y-1 text-xs font-mono">
+            <div className="space-y-0.5 text-xs font-mono">
               {currentSection.questions.map((q) => {
                 const rawVal = (answers[q.id] || "").trim();
                 const optIdx = rawVal && q.options ? q.options.findIndex((o) => o.id === rawVal) : -1;
@@ -1661,11 +1770,11 @@ export function ExamEngine({
                     type="button"
                     onClick={() => handleNavigate(q.id)}
                     className={`w-full text-left flex items-center justify-between gap-1 px-1.5 py-0.5 rounded hover:bg-black/5 cursor-pointer transition-colors ${
-                      isCurrent ? "bg-black/5 font-bold" : ""
+                      isCurrent ? "bg-[#047857]/10 ring-1 ring-[#047857]/30 font-bold" : ""
                     }`}
                   >
                     <span className="flex items-center gap-1 min-w-0">
-                      <span className="text-[#57534E] shrink-0">{q.questionNumber}.</span>
+                      <span className="text-[#57534E] shrink-0 tabular-nums">{q.questionNumber}.</span>
                       <span className={`truncate ${rawVal ? "font-bold text-[#047857]" : "text-[#DC2626]"}`}>
                         {displayVal}
                       </span>

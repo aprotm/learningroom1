@@ -624,8 +624,16 @@ export function healSingleMathBlock(inner: string, isDisplay: boolean = false): 
   // Sửa dấu \ đơn độc ở cuối dòng
   s = s.replace(/(?<!\\)\\\s*\n/g, "\\\\\n");
 
-  // Sửa \hline không có \\ đứng trước trong array
-  s = s.replace(/(?<!\\\\)\s*\\hline/g, " \\\\ \\hline");
+  // Sửa \hline không có \\ đứng trước trong array (không chèn sau \begin{array}{...}, \\, hoặc \hline)
+  s = s.replace(/(\\begin\{array\}\{[^}]+\})\s*\\\\\s*\\hline/g, "$1 \\hline");
+  s = s.replace(/\\\\\s*\n?\s*\\\\\s*\\hline/g, "\\\\\n\\hline");
+  s = s.replace(/\s*\\hline/g, (_match, offset, full) => {
+    const before = full.slice(0, offset).trimEnd();
+    if (/\\begin\{(?:array|tabular)\}\{[^}]+\}$/.test(before) || /\\\\$/.test(before) || /\\hline$/.test(before)) {
+      return " \\hline";
+    }
+    return " \\\\ \\hline";
+  });
 
   // Sửa \ lơ lửng ở cuối chuỗi
   s = s.replace(/(?<!\\)\\\s*$/g, "");
@@ -835,6 +843,9 @@ export function preprocessLatex(content: string): string {
   // 0000b. Tự chữa lành các dị tật cú pháp LaTeX phổ biến trong dữ liệu trích xuất OCR cũ
   text = text.replace(/\\left\\\\\{/g, "\\left\\{");
   text = text.replace(/\\right\\\\\}/g, "\\right\\}");
+  // Xóa dòng trống thừa trước \hline ở đầu/cuối bảng \begin{array} (tránh hàng rỗng cao bất thường)
+  text = text.replace(/(\\begin\{array\}\{[^}]+\})\s*\\\\\s*\\hline/g, "$1 \\hline");
+  text = text.replace(/\\\\\s*\n?\s*\\\\\s*\\hline/g, "\\\\\n\\hline");
   text = alignBeginEndEnvironments(text);
   // safe aligned
   // safe aligned
@@ -854,6 +865,9 @@ export function preprocessLatex(content: string): string {
 
   // 000b. Chuẩn hóa nhấn mạnh Markdown bọc dấu ngoặc kép (**"..."**, *"..."*, curly quotes) thành HTML emphasis tags
   text = normalizeMarkdownQuotes(text);
+
+  // Bảo vệ ký hiệu đánh số phương trình (*) ngoài khối math khỏi bị Markdown hiểu nhầm là chữ nghiêng *...*
+  text = text.replace(/\(\*\)/g, "(\\*)");
 
   // 00. Khử lỗi Markdown Ordered List hijacking khi đáp án hoặc dòng chỉ chứa số kèm dấu chấm (e.g. "2.", "77.")
   // Trong CommonMark, một số kèm dấu chấm ở đầu dòng (e.g. "77.") bị parse thành <ol><li></li></ol> rỗng

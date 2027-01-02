@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentSession } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { notifyAdminQuestionReport } from "@/lib/telegram";
 import { ReportIssueType } from "@/types/questionBank";
 
 const VALID_ISSUE_TYPES: ReportIssueType[] = [
@@ -88,6 +89,18 @@ export async function POST(req: NextRequest) {
       questionSnippet: sanitizedSnippet,
       status: "PENDING",
     });
+
+    // Fail-open admin alert on Telegram (never blocks or breaks student reporting)
+    void notifyAdminQuestionReport({
+      id: report.id,
+      questionId: report.questionId,
+      examId: report.examId,
+      examTitle: report.examTitle,
+      studentName: report.studentName,
+      issueType: report.issueType,
+      description: report.description,
+      questionSnippet: report.questionSnippet,
+    }).catch(() => {});
 
     return NextResponse.json({
       success: true,

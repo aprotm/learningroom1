@@ -24,13 +24,32 @@ import {
   resolveContextImageUrl,
   selectQuestionsForScienceSubject,
 } from "./examAssembler";
+import {
+  BankPoolFilter,
+  filterExamPoolByVipPolicy,
+  filterQuestionsByPool,
+  isVipQuestion,
+} from "./vipBankPolicy";
+import { getVipBankSettings } from "./vipSettingsService";
+import {
+  ensureQuestionBankLoaded,
+  getAllCachedQuestions,
+  getCachedQuestion,
+  getLocalWriteEpoch,
+  getQuestionsCacheMap,
+  invalidateQuestionBankCache,
+  recordLocalDelete,
+  recordLocalMutation,
+  TursoOverrideRow,
+} from "./questionBankCache";
+
+export { invalidateQuestionBankCache };
 
 const DB_DIR = path.join(process.cwd(), "src", "data", "db");
 const QUESTION_BANK_FILE = path.join(DB_DIR, "question_bank.json");
 const EXAMS_DATA_DIR = path.join(process.cwd(), "src", "data", "exams");
 
-let questionsCache: Map<string, BankQuestion> = new Map();
-let isInitialized = false;
+const questionsCache = getQuestionsCacheMap();
 
 function ensureDbDirectory() {
   try {
@@ -161,79 +180,89 @@ async function autoMigrateExistingQuestions() {
 }
 
 /**
- * Initialize Question Bank
+ * Initialize Question Bank & perform TTL-based incremental Turso sync
  */
-export async function initQuestionBank() {
-  if (isInitialized) return;
-  ensureDbDirectory();
+export async function initQuestionBank(options?: { forceRefresh?: boolean }) {
+  await ensureQuestionBankLoaded(
+    {
+      loadInitialSeed: async () => {
+        ensureDbDirectory();
+        const seedMap = new Map<string, BankQuestion>();
 
-  // 1. Try loading from Firestore if available
-  if (firestore) {
-    try {
-      const snap = await firestore.collection("questions").get();
-      if (!snap.empty) {
-        snap.forEach((doc: any) => {
-          const q = doc.data() as BankQuestion;
-          questionsCache.set(q.id, q);
-        });
-        console.log(`[QUESTION BANK] Loaded ${questionsCache.size} questions from Cloud Firestore.`);
-      }
-    } catch (e) {
-      console.error("Failed to load questions from Firestore:", e);
-    }
-  }
-
-  // 2. Load from local JSON if Firestore is empty or unavailable
-  if (questionsCache.size === 0 && fs.existsSync(QUESTION_BANK_FILE)) {
-    try {
-      const raw = fs.readFileSync(QUESTION_BANK_FILE, "utf-8");
-      const list: BankQuestion[] = JSON.parse(raw);
-      questionsCache = new Map(
-        list.map((q) => {
-          const cloned: BankQuestion = { ...q };
-          if (!cloned.topic || cloned.topic === "Unknown") {
-            cloned.topic = resolveQuestionTopic(
-              cloned.id,
-              cloned.text,
-              cloned.section,
-              cloned.subject,
-              cloned.explanation
-            );
+        // 1. Try loading from Firestore if available
+        if (firestore) {
+          try {
+            const snap = await firestore.collection("questions").get();
+            if (!snap.empty) {
+              snap.forEach((doc: any) => {
+                const q = doc.data() as BankQuestion;
+                seedMap.set(q.id, q);
+              });
+              console.log(`[QUESTION BANK] Loaded ${seedMap.size} questions from Cloud Firestore.`);
+            }
+          } catch (e) {
+            console.error("Failed to load questions from Firestore:", e);
           }
-          cloned.validationStatus = deriveQuestionValidationStatus(cloned, "unverified");
-          return [cloned.id, cloned];
-        })
-      );
-    } catch (e) {
-      console.error("Failed to load question_bank.json:", e);
-    }
-  }
-
-  // 3. Hydrate Question Overrides from Turso Cloud (Persistence on Remote / Serverless)
-  if (isTursoActive()) {
-    try {
-      const overrides = await tursoDb.getAllQuestionOverrides();
-      for (const item of overrides) {
-        if (item.isDeleted) {
-          questionsCache.delete(item.id);
-        } else if (item.data) {
-          questionsCache.set(item.id, item.data as BankQuestion);
         }
-      }
-      if (overrides.length > 0) {
-        console.log(`⚡ [QUESTION BANK] Hydrated ${overrides.length} question overrides from Turso Cloud.`);
-      }
-    } catch (err) {
-      console.error("Failed to load question overrides from Turso:", err);
-    }
-  }
 
-  // Only run migration if not on Vercel or if explicitly required
-  if (questionsCache.size < 50 && !process.env.VERCEL) {
-    await autoMigrateExistingQuestions();
-  }
+        // 2. Load from local JSON if Firestore is empty or unavailable
+        if (seedMap.size === 0 && fs.existsSync(QUESTION_BANK_FILE)) {
+          try {
+            const raw = fs.readFileSync(QUESTION_BANK_FILE, "utf-8");
+            const list: BankQuestion[] = JSON.parse(raw);
+            for (const q of list) {
+              const cloned: BankQuestion = { ...q };
+              if (!cloned.topic || cloned.topic === "Unknown") {
+                cloned.topic = resolveQuestionTopic(
+                  cloned.id,
+                  cloned.text,
+                  cloned.section,
+                  cloned.subject,
+                  cloned.explanation
+                );
+              }
+              cloned.validationStatus = deriveQuestionValidationStatus(cloned, "unverified");
+              seedMap.set(cloned.id, cloned);
+            }
+          } catch (e) {
+            console.error("Failed to load question_bank.json:", e);
+          }
+        }
 
-  isInitialized = true;
+        return Array.from(seedMap.values());
+      },
+      fetchAllOverrides: async () => {
+        if (!isTursoActive()) return [];
+        try {
+          const overrides = await tursoDb.getAllQuestionOverrides();
+          if (overrides.length > 0) {
+            console.log(`⚡ [QUESTION BANK] Hydrated ${overrides.length} question overrides from Turso Cloud.`);
+          }
+          return overrides as TursoOverrideRow[];
+        } catch (err) {
+          console.error("Failed to load question overrides from Turso:", err);
+          return [];
+        }
+      },
+      fetchOverridesSince: async (sinceIso: string) => {
+        if (!isTursoActive()) return [];
+        try {
+          const overrides = await tursoDb.getQuestionOverridesSince(sinceIso);
+          return overrides as TursoOverrideRow[];
+        } catch (err) {
+          console.error("Failed to load incremental question overrides from Turso:", err);
+          return [];
+        }
+      },
+      runAutoMigration: async () => {
+        // Only run migration on initial boot if not on Vercel and seed is small
+        if (questionsCache.size < 50 && !process.env.VERCEL) {
+          await autoMigrateExistingQuestions();
+        }
+      },
+    },
+    { forceRefresh: options?.forceRefresh }
+  );
 }
 
 // Auto init on module load (safe non-blocking)
@@ -251,6 +280,7 @@ export const questionBank = {
     topic?: string;
     search?: string;
     type?: string; // 'multiple-choice' | 'fill-in-the-blank' | 'group' | 'single'
+    pool?: BankPoolFilter; // 'all' | 'standard' | 'vip'
     difficulty?: QuestionDifficulty;
     skillId?: string;
     validationStatus?: ValidationStatus;
@@ -260,7 +290,11 @@ export const questionBank = {
     includeExplanationInSearch?: boolean;
   }): Promise<{ questions: BankQuestion[]; total: number }> {
     await initQuestionBank();
-    let list = Array.from(questionsCache.values());
+    let list = getAllCachedQuestions();
+
+    if (filters?.pool && filters.pool !== "all") {
+      list = filterQuestionsByPool(list, filters.pool);
+    }
 
     if (filters?.section) {
       list = list.filter((q) => q.section === filters.section);
@@ -334,7 +368,7 @@ export const questionBank = {
    */
   async getQuestionById(id: string): Promise<BankQuestion | null> {
     await initQuestionBank();
-    return questionsCache.get(id) || null;
+    return getCachedQuestion(id) || null;
   },
 
   /**
@@ -375,7 +409,7 @@ export const questionBank = {
         newQ.qualityScore = calculateQualityScore(newQ);
       }
 
-      questionsCache.set(id, newQ);
+      const preWriteEpoch = recordLocalMutation(id, newQ);
       addedIds.push(id);
 
       if (batch && firestore) {
@@ -384,9 +418,16 @@ export const questionBank = {
       }
 
       if (isTursoActive()) {
-        tursoDb.saveQuestionOverride(id, newQ, false).catch((err) => {
-          console.error("Turso saveQuestionOverride error:", err);
-        });
+        tursoDb
+          .saveQuestionOverride(id, newQ, false)
+          .then(() => {
+            if (getLocalWriteEpoch(id) === preWriteEpoch) {
+              recordLocalMutation(id, newQ);
+            }
+          })
+          .catch((err) => {
+            console.error("Turso saveQuestionOverride error:", err);
+          });
       }
     }
 
@@ -435,11 +476,14 @@ export const questionBank = {
 
     updated.qualityScore = calculateQualityScore(updated);
 
-    questionsCache.set(id, updated);
+    const preWriteEpoch = recordLocalMutation(id, updated);
 
     if (isTursoActive()) {
       try {
         await tursoDb.saveQuestionOverride(id, updated, false);
+        if (getLocalWriteEpoch(id) === preWriteEpoch) {
+          recordLocalMutation(id, updated);
+        }
       } catch (err) {
         console.error("Turso updateQuestion error:", err);
       }
@@ -504,7 +548,8 @@ export const questionBank = {
    */
   async deleteQuestion(id: string): Promise<boolean> {
     await initQuestionBank();
-    const deleted = questionsCache.delete(id);
+    const hadItem = Boolean(getCachedQuestion(id));
+    recordLocalDelete(id);
 
     if (isTursoActive()) {
       try {
@@ -522,10 +567,10 @@ export const questionBank = {
       }
     }
 
-    if (deleted) {
+    if (hadItem) {
       saveToDisk();
     }
-    return deleted;
+    return hadItem;
   },
 
   /**
@@ -536,9 +581,10 @@ export const questionBank = {
     let deletedCount = 0;
 
     for (const id of ids) {
-      if (questionsCache.delete(id)) {
+      if (getCachedQuestion(id)) {
         deletedCount++;
       }
+      recordLocalDelete(id);
     }
 
     if (isTursoActive() && ids.length > 0) {
@@ -588,7 +634,7 @@ export const questionBank = {
       const isOcr = q.id && q.id.startsWith("bq-ocr-");
       const isBankFile = q.source && q.source.endsWith("Bank.json");
       if (isOcr || isBankFile) {
-        questionsCache.delete(q.id);
+        recordLocalDelete(q.id);
         purgedCount++;
         if (firestore) {
           try {
@@ -607,12 +653,20 @@ export const questionBank = {
   /**
    * Get overall stats of the question bank
    */
-  async getStats(): Promise<BankStats> {
+  async getStats(pool: BankPoolFilter = "all"): Promise<BankStats> {
     await initQuestionBank();
-    const all = Array.from(questionsCache.values());
+    const allUnfiltered = Array.from(questionsCache.values());
+    let vipCount = 0;
+    for (const q of allUnfiltered) {
+      if (isVipQuestion(q)) vipCount++;
+    }
+    const standardCount = allUnfiltered.length - vipCount;
+    const all = pool === "all" ? allUnfiltered : filterQuestionsByPool(allUnfiltered, pool);
 
     const stats: BankStats = {
       total: all.length,
+      vipCount,
+      standardCount,
       quantitative: 0,
       qualitative: 0,
       science: 0,
@@ -654,7 +708,12 @@ export const questionBank = {
    */
   async generateRandomExam(config: ExamGenerationConfig): Promise<Exam> {
     await initQuestionBank();
-    const allQuestions = Array.from(questionsCache.values());
+    const vipSettings = await getVipBankSettings();
+    const allQuestions = filterExamPoolByVipPolicy(
+      Array.from(questionsCache.values()),
+      vipSettings,
+      config.includeVip
+    );
 
     const examId = config.id || `hsa-random-${Date.now()}`;
     const usedIds = new Set<string>();
@@ -681,6 +740,7 @@ export const questionBank = {
       keyImageUrl: item.keyImageUrl,
       contextId,
       subject: item.subject,
+      ...(item.isVip !== undefined ? { isVip: item.isVip } : {}),
     });
 
     const buildContext = (grp: BankQuestion[], defaultInstruction: string): { ctxId: string; context: Context } => {

@@ -57,6 +57,19 @@ export function shouldShowStandaloneImage(
   const rawText = text || "";
   if (!rawText) return true;
 
+  // Suppress legacy raster table screenshot when text already contains a digitized
+  // KaTeX/LaTeX table and refers only to a table (not a separate graph/diagram/chart).
+  const hasDigitizedTable = /\\begin\{(?:array|tabular)\}/.test(rawText);
+  const isLegacyRaster = !/\.svg(?:[?#]|$)/i.test(rawImage);
+  if (
+    hasDigitizedTable &&
+    isLegacyRaster &&
+    /\bbảng\b/i.test(rawText) &&
+    !/(?:đồ thị|biểu đồ|hình vẽ|hình bên|hình sau|hình dưới|sơ đồ|mạch điện)/i.test(rawText)
+  ) {
+    return false;
+  }
+
   const embedded = extractEmbeddedImageUrls(rawText);
   if (embedded.length === 0) return true;
 

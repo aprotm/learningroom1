@@ -26,10 +26,67 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import { preprocessLatex, isImageEmbeddedInText } from "@/lib/latexHelper";
-import { normalizeImageSrc } from "@/lib/utils";
+import { preprocessLatex } from "@/lib/latexHelper";
+import { shouldShowStandaloneImage } from "@/lib/questionLayoutHelper";
+import { normalizeImageSrc, isRenderableImageSrc } from "@/lib/utils";
 import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
 import { SolutionRenderer } from "./SolutionRenderer";
+
+function PreviewSafeImg({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+}) {
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+  const hasError = errorSrc === src;
+
+  if (hasError) {
+    return (
+      <span className="block py-2 px-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600">
+        Không thể tải hình ảnh
+      </span>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} onError={() => setErrorSrc(src)} className={className} />
+  );
+}
+
+const previewMarkdownComponents = {
+  img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+    return (
+      <span className="block my-2 w-full max-w-md">
+        <PreviewSafeImg
+          src={normalizeImageSrc(src)}
+          alt={alt || "Hình minh họa"}
+          className="max-h-56 max-w-full w-auto h-auto rounded-lg object-contain"
+        />
+      </span>
+    );
+  },
+};
+
+const previewOptionMarkdownComponents = {
+  img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+    return (
+      <span className="block my-1.5 w-full max-w-xs">
+        <PreviewSafeImg
+          src={normalizeImageSrc(src)}
+          alt={alt || "Hình minh họa phương án"}
+          className="max-h-28 max-w-full w-auto h-auto rounded object-contain"
+        />
+      </span>
+    );
+  },
+};
 
 interface ExamPreviewModalProps {
   exam: ExamSummary | Exam;
@@ -238,7 +295,7 @@ export function ExamPreviewModal({
                       : Boolean(defaultRevealAll ?? typeof window === "undefined");
                   const processedText = preprocessLatex(q.text || "");
                   const hsiSol = q.hsi_solution ?? q.hsiSolution ?? null;
-                  const hasSolution = Boolean(q.explanation || hsiSol || q.diagram);
+                  const hasSolution = Boolean(q.explanation || hsiSol || q.diagram || q.keyImageUrl);
 
                   return (
                     <div
@@ -269,6 +326,7 @@ export function ExamPreviewModal({
                       {/* Question Content (Markdown + KaTeX) */}
                       <div className="prose prose-slate max-w-none text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
                         <ReactMarkdown
+                          components={previewMarkdownComponents}
                           remarkPlugins={[remarkMath, remarkGfm]}
                           rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                         >
@@ -277,12 +335,17 @@ export function ExamPreviewModal({
                       </div>
 
                       {/* Question Image if exists */}
-                      {q.imageUrl && !isImageEmbeddedInText(processedText, q.imageUrl) && (
-                        <div className="p-2 bg-slate-50 rounded-xl border border-slate-200 inline-block max-w-md">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={normalizeImageSrc(q.imageUrl)} alt="Hình minh họa câu hỏi" className="max-h-56 rounded-lg object-contain" />
-                        </div>
-                      )}
+                      {shouldShowStandaloneImage(q.text, q.imageUrl) &&
+                        q.imageUrl &&
+                        isRenderableImageSrc(q.imageUrl) && (
+                          <div className="p-2 bg-slate-50 rounded-xl border border-slate-200 block w-full max-w-md">
+                            <PreviewSafeImg
+                              src={normalizeImageSrc(q.imageUrl)}
+                              alt="Hình minh họa câu hỏi"
+                              className="max-h-56 max-w-full w-auto h-auto rounded-lg object-contain"
+                            />
+                          </div>
+                        )}
 
                       {/* Options Grid */}
                       {q.options && q.options.length > 0 && (
@@ -310,18 +373,24 @@ export function ExamPreviewModal({
                                 <div className="flex-1 pt-0.5 leading-snug">
                                   {opt.text && (
                                     <ReactMarkdown
+                                      components={previewOptionMarkdownComponents}
                                       remarkPlugins={[remarkMath, remarkGfm]}
                                       rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                                     >
                                       {preprocessLatex(opt.text)}
                                     </ReactMarkdown>
                                   )}
-                                  {opt.imageUrl && (
-                                    <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block">
-                                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                                      <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${optionLabel}`} className="max-h-28 rounded object-contain" />
-                                    </div>
-                                  )}
+                                  {shouldShowStandaloneImage(opt.text, opt.imageUrl) &&
+                                    opt.imageUrl &&
+                                    isRenderableImageSrc(opt.imageUrl) && (
+                                      <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg block w-full max-w-xs">
+                                        <PreviewSafeImg
+                                          src={normalizeImageSrc(opt.imageUrl)}
+                                          alt={`Ảnh ${optionLabel}`}
+                                          className="max-h-28 max-w-full w-auto h-auto rounded object-contain"
+                                        />
+                                      </div>
+                                    )}
                                 </div>
                               </div>
                             );
@@ -357,8 +426,20 @@ export function ExamPreviewModal({
                                   verificationStatus={q.verificationStatus as any}
                                   figures={q.figures}
                                   diagram={q.diagram}
+                                  customMarkdownComponents={previewMarkdownComponents}
                                 />
                               </div>
+                              {shouldShowStandaloneImage(q.explanation, q.keyImageUrl) &&
+                                q.keyImageUrl &&
+                                isRenderableImageSrc(q.keyImageUrl) && (
+                                  <div className="p-2 bg-white rounded-xl border border-blue-100 block w-full max-w-sm">
+                                    <PreviewSafeImg
+                                      src={normalizeImageSrc(q.keyImageUrl)}
+                                      alt="Ảnh lời giải"
+                                      className="max-h-48 max-w-full w-auto h-auto rounded-lg object-contain"
+                                    />
+                                  </div>
+                                )}
                             </div>
                           )}
                         </div>

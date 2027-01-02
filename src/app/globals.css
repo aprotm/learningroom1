@@ -188,12 +188,38 @@
   overflow: hidden !important;
 }
 
+.katex-inline,
+.katex-inline .katex,
+.prose .katex:not(.katex-display > .katex) {
+  overflow: visible !important;
+}
+
+/* Font-only zoom inside Exam Room (preserves header/sidebar geometry and crisp WCAG contrast) */
+.exam-zoom-scope {
+  --exam-font-scale: 1;
+  --exam-font-weight: 400;
+}
+
+.exam-zoom-scope .prose {
+  font-size: calc(1rem * var(--exam-font-scale));
+  font-weight: var(--exam-font-weight);
+}
+
+.exam-zoom-scope .katex {
+  font-size: calc(1.12em * var(--exam-font-scale));
+}
+
+.exam-zoom-scope [data-exam-option-text="true"] {
+  font-size: calc(0.95rem * var(--exam-font-scale));
+  font-weight: var(--exam-font-weight);
+}
+
 .katex-display {
   display: block;
   margin: 0.75rem 0 !important;
-  overflow-x: auto !important;
+  overflow-x: auto;
   overflow-y: hidden !important;
-  padding: 0.35rem 0 !important;
+  padding: 0.35rem 0.25rem !important;
   text-align: center;
   scrollbar-width: thin;
 }
@@ -493,8 +519,120 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hsa-card-vip::after {
-    animation: none;
-    opacity: 0;
+  .hsa-card-vip::after,
+  .hsa-vip-3d-badge::after,
+  .hsa-vip-3d-plaque::after {
+    animation: none !important;
+    opacity: 0 !important;
   }
+  .hsa-vip-3d-plaque {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   3D VIP EMBOSSED MARKER & VAULT PLAQUE (Admin Studio / Question Bank)
+   ========================================================================== */
+.hsa-vip-3d-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #1c1917;
+  background: linear-gradient(155deg, #fff7cc 0%, #f4ce52 38%, #c99614 82%, #a67608 100%);
+  border: 1px solid rgba(107, 73, 4, 0.55);
+  box-shadow:
+    0 3px 0 #6b4904,
+    0 6px 14px -4px rgba(107, 73, 4, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(107, 73, 4, 0.35);
+  transform: perspective(420px) translateZ(0) rotateX(4deg);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+  overflow: hidden;
+  user-select: none;
+}
+
+.hsa-vip-3d-badge:hover {
+  transform: perspective(420px) translateY(-1px) rotateX(8deg) rotateY(-4deg);
+  box-shadow:
+    0 4px 0 #6b4904,
+    0 9px 18px -5px rgba(107, 73, 4, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(107, 73, 4, 0.4);
+}
+
+.hsa-vip-3d-badge:active {
+  transform: perspective(420px) translateY(1.5px) rotateX(0deg);
+  box-shadow:
+    0 1px 0 #6b4904,
+    0 3px 8px -3px rgba(107, 73, 4, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.hsa-vip-3d-badge::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.65) 49%,
+    transparent 64%
+  );
+  transform: translateX(-120%);
+  animation: hsaVipShimmer 4.8s ease-in-out infinite;
+}
+
+.hsa-vip-3d-stage {
+  perspective: 900px;
+}
+
+.hsa-vip-3d-plaque {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--vip-rx, 4deg)) rotateY(var(--vip-ry, -6deg));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  background:
+    radial-gradient(circle at 24% 18%, rgba(253, 224, 71, 0.24), transparent 55%),
+    linear-gradient(145deg, #292524 0%, #1c1917 58%, #0f0e0d 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.75);
+  box-shadow:
+    0 6px 0 #6b4904,
+    0 16px 28px -12px rgba(28, 25, 23, 0.65),
+    inset 0 1px 0 rgba(254, 243, 199, 0.45),
+    inset 0 -2px 0 rgba(107, 73, 4, 0.45);
+  overflow: hidden;
+}
+
+.hsa-vip-3d-plaque::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(253, 224, 71, 0.18) 50%,
+    transparent 72%
+  );
+  transform: translateX(-115%);
+  animation: hsaVipShimmer 6s ease-in-out infinite;
+}
+
+.hsa-vip-3d-layer {
+  transform: translateZ(16px);
+}
+
+.hsa-vip-tab-active {
+  background: linear-gradient(160deg, #292524 0%, #1c1917 70%);
+  color: #fef3c7;
+  border: 1.5px solid rgba(212, 175, 55, 0.8);
+  box-shadow:
+    0 3px 0 #785307,
+    0 10px 22px -10px rgba(120, 83, 7, 0.45),
+    inset 0 1px 0 rgba(254, 243, 199, 0.25);
 }

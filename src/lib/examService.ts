@@ -2,6 +2,7 @@ import fs from "fs/promises";
 import path from "path";
 import os from "os";
 import { Exam, ExamSummary, ExamCategory } from "@/types/exam";
+import { normalizeExamIntegrity } from "./examAssembler";
 import { firestore, isFirebaseConfigured } from "./firebase";
 import { tursoDb, isTursoActive } from "./turso";
 
@@ -39,7 +40,7 @@ async function ensureTursoOverrides() {
         globalCache.set(ov.id, { __deleted: true } as any);
         globalCache.set(ov.id.toLowerCase(), { __deleted: true } as any);
       } else if (ov.data) {
-        const exam = ov.data as Exam;
+        const exam = normalizeExamIntegrity(ov.data as Exam);
         globalCache.set(exam.id, exam);
         globalCache.set(exam.id.toLowerCase(), exam);
       }
@@ -112,7 +113,7 @@ export async function getAllExams(): Promise<ExamSummary[]> {
         try {
           const filePath = path.join(EXAMS_DIR, file);
           const fileContent = await fs.readFile(filePath, "utf-8");
-          const exam: Exam = JSON.parse(fileContent);
+          const exam: Exam = normalizeExamIntegrity(JSON.parse(fileContent));
           globalCache.set(exam.id, exam);
           return createExamSummary(exam);
         } catch (err) {
@@ -186,24 +187,28 @@ export async function getExamById(id: string): Promise<Exam | null> {
   }
   await ensureTursoOverrides();
 
-  // 1. Check Global Memory Cache
-  if (globalCache.has(sanitizedId)) {
-    const cached = globalCache.get(sanitizedId);
-    if ((cached as any)?.__deleted) return null;
-    return cached || null;
-  }
-  if (globalCache.has(id)) {
-    const cached = globalCache.get(id);
-    if ((cached as any)?.__deleted) return null;
-    return cached || null;
+  // 1. Check Global Memory Cache (skip in dev so local JSON edits apply immediately)
+  if (process.env.NODE_ENV === "production") {
+    if (globalCache.has(sanitizedId)) {
+      const cached = globalCache.get(sanitizedId);
+      if ((cached as any)?.__deleted) return null;
+      return cached || null;
+    }
+    if (globalCache.has(id)) {
+      const cached = globalCache.get(id);
+      if ((cached as any)?.__deleted) return null;
+      return cached || null;
+    }
   }
 
   // Helper to register exam into cache under all key variations
-  const setCache = (e: Exam) => {
+  const setCache = (rawExam: Exam): Exam => {
+    const e = normalizeExamIntegrity(rawExam);
     globalCache.set(sanitizedId, e);
     globalCache.set(id, e);
     globalCache.set(e.id, e);
     globalCache.set(e.id.toLowerCase(), e);
+    return e;
   };
 
   // 2. Check Static Exam Files in src/data/exams (Fast local disk)
@@ -212,9 +217,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
     const filePath = path.resolve(examsResolved, `${sanitizedId}.json`);
     if (filePath.startsWith(examsResolved + path.sep)) {
       const fileContent = await fs.readFile(filePath, "utf-8");
-      const exam: Exam = JSON.parse(fileContent);
-      setCache(exam);
-      return exam;
+      return setCache(JSON.parse(fileContent) as Exam);
     }
   } catch {
     // Not found in static files, fallback to remote
@@ -226,9 +229,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
     const archiveFilePath = path.resolve(archiveResolved, `${sanitizedId}.json`);
     if (archiveFilePath.startsWith(archiveResolved + path.sep)) {
       const fileContent = await fs.readFile(archiveFilePath, "utf-8");
-      const exam: Exam = JSON.parse(fileContent);
-      setCache(exam);
-      return exam;
+      return setCache(JSON.parse(fileContent) as Exam);
     }
   } catch {
     // Not found in archive
@@ -239,9 +240,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
     try {
       const docSnap = await firestore.collection("exams").doc(sanitizedId).get();
       if (docSnap.exists) {
-        const exam = docSnap.data() as Exam;
-        setCache(exam);
-        return exam;
+        return setCache(docSnap.data() as Exam);
       }
     } catch (e) {
       console.error(`Firestore getExamById error for ${sanitizedId}:`, e);
@@ -252,9 +251,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
   try {
     const tmpFilePath = path.join(TMP_EXAMS_DIR, `${sanitizedId}.json`);
     const tmpContent = await fs.readFile(tmpFilePath, "utf-8");
-    const exam: Exam = JSON.parse(tmpContent);
-    setCache(exam);
-    return exam;
+    return setCache(JSON.parse(tmpContent) as Exam);
   } catch {
     // Not found in tmp
   }

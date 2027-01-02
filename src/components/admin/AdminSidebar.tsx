@@ -117,6 +117,7 @@ export function AdminSidebar() {
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDangerTab, setIsDangerTab] = useState(false);
+  const [isVipBankView, setIsVipBankView] = useState(false);
   const [folders, setFolders] = useState({
     content: true,
     students: true,
@@ -134,6 +135,9 @@ export function AdminSidebar() {
 
   useEffect(() => {
     setIsDangerTab(window.location.search.includes("tab=danger"));
+    setIsVipBankView(
+      pathname === "/admin/questions" && window.location.search.includes("pool=vip")
+    );
   }, [pathname]);
 
   useEffect(() => {
@@ -274,7 +278,7 @@ export function AdminSidebar() {
         <div className="space-y-0.5">
           <FolderHeader
             label="Nội dung và đề thi"
-            count={7}
+            count={8}
             isOpen={folders.content}
             onToggle={() => toggleFolder("content")}
           />
@@ -288,10 +292,31 @@ export function AdminSidebar() {
               />
               <NavItem
                 href="/admin/questions"
-                label="Ngân hàng câu hỏi"
+                label="Kho Đề Tổng"
                 icon={HelpCircle}
-                isActive={isActive("/admin/questions")}
+                isActive={isActive("/admin/questions") && !isVipBankView}
               />
+              <Link
+                href="/admin/questions?pool=vip"
+                className={`group flex items-center justify-between px-2.5 py-2 min-h-[36px] rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${
+                  isVipBankView
+                    ? "hsa-vip-tab-active font-bold"
+                    : "text-[#57534E] hover:text-[#141413] hover:bg-[#FEF9E7] border border-transparent hover:border-[#D4AF37]/40"
+                }`}
+              >
+                <div className="flex items-center min-w-0">
+                  <Layers
+                    className={`w-4 h-4 mr-2.5 shrink-0 ${
+                      isVipBankView ? "text-[#FDE047]" : "text-[#B4860B]"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">Kho Đề VIP</span>
+                </div>
+                <span className="hsa-vip-3d-badge px-2 py-0.5 text-xs leading-none shrink-0 ml-1.5">
+                  VIP
+                </span>
+              </Link>
               <NavItem
                 href="/admin/exams"
                 label="Kho đề và sinh đề"

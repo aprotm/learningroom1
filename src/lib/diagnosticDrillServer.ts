@@ -3,6 +3,8 @@ import { BankQuestion, BankSection } from "@/types/questionBank";
 import { getSkillById } from "./skillTaxonomy";
 import { questionBank } from "./questionBankService";
 import { pickStratifiedQuestions } from "./examAssembler";
+import { filterExamPoolByVipPolicy } from "./vipBankPolicy";
+import { getVipBankSettings } from "./vipSettingsService";
 
 export interface TargetedPracticeOptions {
   section?: BankSection;
@@ -23,10 +25,14 @@ export async function generateTargetedPractice(
   questions: BankQuestion[];
 }> {
   const section = options.section ?? "quantitative";
-  const { questions: allQuestions } = await questionBank.getAllQuestions({
-    section,
-    limit: 5000,
-  });
+  const [{ questions: rawQuestions }, vipSettings] = await Promise.all([
+    questionBank.getAllQuestions({
+      section,
+      limit: 5000,
+    }),
+    getVipBankSettings(),
+  ]);
+  const allQuestions = filterExamPoolByVipPolicy(rawQuestions, vipSettings);
 
   const targetSet = new Set(targetSkillIds);
   const usedIds = new Set<string>();

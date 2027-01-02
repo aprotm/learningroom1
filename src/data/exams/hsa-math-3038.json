@@ -489,32 +489,32 @@
           "subject": "Toán học"
         },
         {
-          "id": "dinh-luong-11-q10",
+          "id": "dinh-luong-01-q1",
           "questionNumber": 18,
-          "text": "Tập đoàn X có 6 công ty con A, B, C, D, E, F. Trong năm 2020, tỷ lệ doanh thu của các công ty này được biểu thị như biểu đồ sau:\\nNếu doanh thu của công ty E tăng 20% vào năm 2021 và doanh thu của các công ty khác không thay đổi thì doanh thu của tập đoàn X tăng bao nhiêu phần trăm?",
-          "type": "multiple-choice",
+          "text": "Một lớp có 12 bạn nam và 10 bạn nữ đạt học lực giỏi trong tổng số 30 bạn nam và 20 bạn nữ. Chọn ngẫu nhiên 2 học sinh trong lớp. Khi đó số phần tử của biến cố “Chọn được hai học sinh giỏi trong đó có một bạn nam và một bạn nữ” là",
           "options": [
             {
-              "id": "opt-10-a",
-              "text": "2,8 ."
+              "id": "opt-1-a",
+              "text": "50"
             },
             {
-              "id": "opt-10-b",
-              "text": "3,5 ."
+              "id": "opt-1-b",
+              "text": "18"
             },
             {
-              "id": "opt-10-c",
-              "text": "1,8 ."
+              "id": "opt-1-c",
+              "text": "120"
             },
             {
-              "id": "opt-10-d",
-              "text": "4,2 ."
+              "id": "opt-1-d",
+              "text": "600"
             }
           ],
-          "correctAnswerId": "opt-10-a",
-          "explanation": "Gọi doanh thu của công ty E năm 2020 là $a$ .\\nTổng doanh thu của tập đoàn X năm 2020 là $\\frac{100a}{14} = \\frac{50a}{7}$ .\\nDoanh thu của công ty E năm 2021 tăng 20% .\\nSuy ra doanh thu của công ty E năm 2021 tăng $0,2a$ so với năm 2020.\\nTổng doanh thu của tập đoàn X năm 2021 là $\\frac{50a}{7} + 0,2a = \\frac{257a}{35}$ .\\nSuy ra tổng doanh thu của tập đoàn X tăng $\\frac{\\frac{257a}{35} - \\frac{50a}{7}}{\\frac{50a}{7}} \\cdot 100\\% = 2,8\\%$.",
-          "imageUrl": null,
-          "subject": "Toán học"
+          "type": "multiple-choice",
+          "correctAnswerId": "opt-1-c",
+          "explanation": "Số cách chọn một bạn nam là học sinh giỏi là 12.\nSố cách chọn một bạn nữ là học sinh giỏi là 10.\nVậy số cách chọn 2 bạn trong đó có 1 bạn nam và 1 bạn nữ là 10.12 = 120 (cách chọn).\nVậy số phần tử của biến cố là 120.",
+          "subject": "Toán học",
+          "topic": "Tổ hợp và Xác suất"
         },
         {
           "id": "dinh-luong-08-q50",
@@ -1157,7 +1157,8 @@
           "imageUrl": null,
           "subject": "Toán học"
         }
-      ]
+      ],
+      "contexts": []
     }
   ],
   "createdAt": "2026-11-15T03:58:56.916Z"

@@ -3,6 +3,8 @@ import { questionBank } from "@/lib/questionBankService";
 import { getCurrentSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { BankSection, QuestionPsychometrics } from "@/types/questionBank";
+import { normalizePoolFilter } from "@/lib/vipBankPolicy";
+import { getVipBankSettings } from "@/lib/vipSettingsService";
 
 export async function GET(req: NextRequest) {
   try {
@@ -21,6 +23,7 @@ export async function GET(req: NextRequest) {
     const topic = searchParams.get("topic") || undefined;
     const search = searchParams.get("search") || undefined;
     const type = searchParams.get("type") || undefined;
+    const pool = normalizePoolFilter(searchParams.get("pool"));
     const pTier = isAdmin ? (searchParams.get("pTier") || undefined) : undefined;
     
     // Non-admin can query at most 30 questions at a time
@@ -29,19 +32,21 @@ export async function GET(req: NextRequest) {
     const rawOffset = parseInt(searchParams.get("offset") || "0", 10);
     const offset = isNaN(rawOffset) || rawOffset < 0 ? 0 : rawOffset;
 
-    const [result, stats, psychometricsMap] = await Promise.all([
+    const [result, stats, psychometricsMap, vipSettings] = await Promise.all([
       questionBank.getAllQuestions({
         section: section || undefined,
         subject,
         topic,
         search,
         type,
+        pool,
         limit: pTier ? 2000 : limit,
         offset: pTier ? 0 : offset,
         includeExplanationInSearch: isAdmin,
       }),
-      questionBank.getStats(),
+      questionBank.getStats(pool),
       isAdmin ? db.questionStats.getAll() : Promise.resolve({} as Record<string, QuestionPsychometrics>),
+      isAdmin ? getVipBankSettings() : Promise.resolve(null),
     ]);
 
     let questions = result.questions;
@@ -76,6 +81,38 @@ export async function GET(req: NextRequest) {
     const total = pTier && isAdmin ? questions.length : result.total;
     const paginatedQuestions = pTier && isAdmin ? questions.slice(offset, offset + limit) : questions;
 
+    // Cross-pool hint: if Admin searches inside 'vip' or 'standard' and gets 0 results,
+    // check the other pools so the UI can offer a 1-click switch immediately.
+    let otherPoolMatch: { count: number; pool: "standard" | "vip" | "all" } | null = null;
+    if (isAdmin && total === 0 && pool !== "all" && search && search.trim().length > 0) {
+      const otherPool = pool === "vip" ? "standard" : "vip";
+      const otherRes = await questionBank.getAllQuestions({
+        section: section || undefined,
+        subject,
+        topic,
+        search,
+        type,
+        pool: otherPool,
+        limit: 1,
+        offset: 0,
+        includeExplanationInSearch: true,
+      });
+      if (otherRes.total > 0) {
+        otherPoolMatch = { count: otherRes.total, pool: otherPool };
+      } else if (section || subject || topic) {
+        const allRes = await questionBank.getAllQuestions({
+          search,
+          pool: "all",
+          limit: 1,
+          offset: 0,
+          includeExplanationInSearch: true,
+        });
+        if (allRes.total > 0) {
+          otherPoolMatch = { count: allRes.total, pool: "all" };
+        }
+      }
+    }
+
     // Strict Level 2 Sanitization for non-admin: strip answer keys, explanations, and psychometrics
     const safeQuestions = isAdmin
       ? paginatedQuestions
@@ -85,12 +122,23 @@ export async function GET(req: NextRequest) {
           return safeQ;
         });
 
-    return NextResponse.json({
-      success: true,
-      questions: safeQuestions,
-      total,
-      stats,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        questions: safeQuestions,
+        total,
+        stats,
+        pool,
+        vipSettings,
+        otherPoolMatch,
+      },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "private, no-cache, no-store, must-revalidate",
+        },
+      }
+    );
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }

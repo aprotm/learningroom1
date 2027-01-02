@@ -1,8 +1,9 @@
 ﻿"use client";
 
 import React, { useState, useEffect } from "react";
-import { X, ZoomIn, ZoomOut, RotateCcw, Maximize2 } from "lucide-react";
+import { X, ZoomIn, ZoomOut, RotateCcw, Maximize2, ImageOff } from "lucide-react";
 import { AccessibleDialog } from "@/components/ui/AccessibleDialog";
+import { normalizeImageSrc, isRenderableImageSrc } from "@/lib/utils";
 
 interface ImageLightboxProps {
   src: string;
@@ -14,13 +15,17 @@ interface ImageLightboxProps {
 export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps) {
   const [scale, setScale] = useState(1);
   const [rotation, setRotation] = useState(0);
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+
+  const normalizedSrc = isRenderableImageSrc(src) ? normalizeImageSrc(src) : "";
+  const loadError = errorSrc === normalizedSrc;
 
   useEffect(() => {
     if (isOpen) {
       setScale(1);
       setRotation(0);
     }
-  }, [isOpen]);
+  }, [isOpen, normalizedSrc]);
 
   const handleZoomIn = () => setScale((prev) => Math.min(prev + 0.3, 3.5));
   const handleZoomOut = () => setScale((prev) => Math.max(prev - 0.3, 0.5));
@@ -105,16 +110,24 @@ export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps)
           }
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={src}
-          alt={alt || "Phóng to hình ảnh"}
-          style={{
-            transform: `scale(${scale}) rotate(${rotation}deg)`,
-            transition: "transform 0.15s ease-out",
-          }}
-          className="max-h-[82vh] max-w-[92vw] object-contain rounded-2xl shadow-2xl border border-slate-800 bg-white"
-        />
+        {!normalizedSrc || loadError ? (
+          <div className="px-6 py-8 rounded-2xl bg-slate-900/90 border border-slate-700 text-slate-200 flex flex-col items-center gap-2 text-sm font-medium">
+            <ImageOff className="w-8 h-8 text-slate-400" aria-hidden="true" />
+            <span>Không thể tải hình ảnh</span>
+          </div>
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={normalizedSrc}
+            alt={alt || "Phóng to hình ảnh"}
+            onError={() => setErrorSrc(normalizedSrc)}
+            style={{
+              transform: `scale(${scale}) rotate(${rotation}deg)`,
+              transition: "transform 0.15s ease-out",
+            }}
+            className="w-auto max-h-[82vh] max-w-[92vw] object-contain rounded-2xl shadow-2xl border border-slate-800 bg-white"
+          />
+        )}
       </div>
 
       {/* Bottom Hint */}

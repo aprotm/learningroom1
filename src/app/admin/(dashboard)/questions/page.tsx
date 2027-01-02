@@ -7,9 +7,73 @@ import { detectBareLatex } from "@/lib/latexHelper";
 import { shouldShowStandaloneImage, resolveOptionGridMode } from "@/lib/questionLayoutHelper";
 import { QuestionEditModal } from "@/components/admin/QuestionEditModal";
 import { ConfirmKeyChangeModal, KeyChangeTarget } from "@/components/admin/ConfirmKeyChangeModal";
-import { normalizeImageSrc } from "@/lib/utils";
+import { VipBadge3D, VipBankControlBanner } from "@/components/admin/VipBadge3D";
+import {
+  BankPoolFilter,
+  DEFAULT_VIP_BANK_SETTINGS,
+  VipBankSettings,
+  isVipQuestion,
+  normalizePoolFilter,
+} from "@/lib/vipBankPolicy";
+import { normalizeImageSrc, isRenderableImageSrc } from "@/lib/utils";
 import { Option } from "@/types/exam";
 import { preprocessLatex } from "@/lib/latexHelper";
+
+function AdminSafeImg({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+}) {
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+  const hasError = errorSrc === src;
+
+  if (hasError) {
+    return (
+      <span className="block py-2 px-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600">
+        Không thể tải hình ảnh
+      </span>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} onError={() => setErrorSrc(src)} className={className} />
+  );
+}
+
+const adminMarkdownComponents = {
+  img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+    return (
+      <span className="block my-2 w-full max-w-md">
+        <AdminSafeImg
+          src={normalizeImageSrc(src)}
+          alt={alt || "Hình minh họa"}
+          className="max-h-64 max-w-full w-auto h-auto rounded-xl object-contain"
+        />
+      </span>
+    );
+  },
+};
+
+const adminOptionMarkdownComponents = {
+  img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+    return (
+      <span className="block my-1.5 w-full max-w-xs">
+        <AdminSafeImg
+          src={normalizeImageSrc(src)}
+          alt={alt || "Hình minh họa phương án"}
+          className="max-h-36 max-w-full w-auto h-auto rounded object-contain"
+        />
+      </span>
+    );
+  },
+};
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
@@ -54,7 +118,10 @@ import {
   Tag,
   Lock,
   Unlock,
-  ShieldAlert
+  ShieldAlert,
+  ShieldOff,
+  Crown,
+  Database
 } from "lucide-react";
 
 
@@ -151,6 +218,11 @@ export default function AdminQuestionsPage() {
   const [fixing, setFixing] = useState(false);
 
   // Filter & Search states
+  const [activePool, setActivePool] = useState<BankPoolFilter>("standard");
+  const [otherPoolMatch, setOtherPoolMatch] = useState<{ count: number; pool: "standard" | "vip" | "all" } | null>(null);
+  const [vipSettings, setVipSettings] = useState<VipBankSettings>(DEFAULT_VIP_BANK_SETTINGS);
+  const [savingVipSettings, setSavingVipSettings] = useState(false);
+  const [togglingVipId, setTogglingVipId] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<string>("");
   const [activeSubject, setActiveSubject] = useState<string>("");
   const [activeTopic, setActiveTopic] = useState<string>("");
@@ -183,14 +255,17 @@ export default function AdminQuestionsPage() {
 
 
   // Fetch Questions from API
-  const fetchQuestions = async () => {
+  const fetchQuestions = async (poolOverride?: BankPoolFilter, searchOverride?: string) => {
     try {
       setLoading(true);
+      const effectivePool = poolOverride ?? activePool;
+      const effectiveSearch = searchOverride !== undefined ? searchOverride : search;
       const params = new URLSearchParams();
+      params.set("pool", effectivePool);
       if (activeSection) params.set("section", activeSection);
       if (activeSubject) params.set("subject", activeSubject);
       if (activeTopic) params.set("topic", activeTopic);
-      if (search.trim()) params.set("search", search.trim());
+      if (effectiveSearch.trim()) params.set("search", effectiveSearch.trim());
       if (pTierFilter) params.set("pTier", pTierFilter);
       params.set("limit", limit.toString());
       params.set("offset", ((page - 1) * limit).toString());
@@ -202,11 +277,78 @@ export default function AdminQuestionsPage() {
         setQuestions(data.questions);
         setTotal(data.total);
         setStats(data.stats);
+        setOtherPoolMatch(data.otherPoolMatch || null);
+        if (data.vipSettings) {
+          setVipSettings(data.vipSettings);
+        }
       }
     } catch (err) {
       console.error("Error fetching questions:", err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleToggleVipInNormalExams = async (nextAllow: boolean) => {
+    try {
+      setSavingVipSettings(true);
+      const res = await fetch("/api/admin/vip-settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ allowVipInNormalExams: nextAllow }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.settings) {
+        setVipSettings(data.settings);
+        setKeyToast({
+          message:
+            data.message ||
+            (nextAllow
+              ? "Đã BẬT: Câu hỏi VIP được phép xuất hiện khi thi bình thường."
+              : "Đã TẮT: Câu hỏi VIP bị ẩn khỏi các đề thi bình thường."),
+          type: "success",
+        });
+        setTimeout(() => setKeyToast(null), 4000);
+      } else {
+        alert(data.error || "Không thể cập nhật cấu hình Kho Đề VIP.");
+      }
+    } catch {
+      alert("Lỗi kết nối khi lưu cấu hình Kho Đề VIP.");
+    } finally {
+      setSavingVipSettings(false);
+    }
+  };
+
+  const handleToggleQuestionVip = async (q: BankQuestion) => {
+    const currentlyVip = isVipQuestion(q);
+    const nextVip = !currentlyVip;
+    try {
+      setTogglingVipId(q.id);
+      const res = await fetch(`/api/questions/${q.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          isVip: nextVip,
+          tier: nextVip ? "VIP" : "STANDARD",
+          vipBadge: nextVip ? "VIP" : "",
+        }),
+      });
+      if (!res.ok) {
+        alert("Không thể cập nhật trạng thái VIP của câu hỏi.");
+        return;
+      }
+      setKeyToast({
+        message: nextVip
+          ? `Đã chuyển câu ${q.id} vào Kho Đề VIP.`
+          : `Đã gỡ nhãn VIP và chuyển câu ${q.id} về Kho Đề Tổng.`,
+        type: "success",
+      });
+      setTimeout(() => setKeyToast(null), 3500);
+      fetchQuestions();
+    } catch {
+      alert("Lỗi kết nối khi cập nhật trạng thái VIP.");
+    } finally {
+      setTogglingVipId(null);
     }
   };
 
@@ -265,8 +407,16 @@ export default function AdminQuestionsPage() {
   };
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const poolParam = params.get("pool");
+    if (poolParam === "vip" || poolParam === "standard" || poolParam === "all") {
+      setActivePool(normalizePoolFilter(poolParam));
+    }
+  }, []);
+
+  useEffect(() => {
     fetchQuestions();
-  }, [activeSection, activeSubject, activeTopic, page, limit, pTierFilter]);
+  }, [activePool, activeSection, activeSubject, activeTopic, page, limit, pTierFilter]);
 
   useEffect(() => {
     fetchHealthReport();
@@ -944,6 +1094,137 @@ export default function AdminQuestionsPage() {
         </div>
       </div>
 
+      {/* 1.5 Primary Bank Pool Switcher: Kho Đề Tổng vs Kho Đề VIP (3D Marker) */}
+      <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div role="tablist" aria-label="Phân khu Kho Đề" className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activePool === "standard"}
+            onClick={() => {
+              setActivePool("standard");
+              setPage(1);
+              window.history.replaceState(null, "", "/admin/questions");
+            }}
+            className={`px-4 py-2.5 min-h-[42px] rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${
+              activePool === "standard"
+                ? "bg-[#047857] text-white shadow-xs"
+                : "bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100"
+            }`}
+          >
+            <Database className="w-4 h-4" aria-hidden="true" />
+            <span>Kho Đề Tổng</span>
+            <span
+              className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold tabular-nums ${
+                activePool === "standard"
+                  ? "bg-white/20 text-white"
+                  : "bg-slate-200/80 text-slate-700"
+              }`}
+            >
+              {(stats?.standardCount ?? 0).toLocaleString("vi-VN")}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activePool === "vip"}
+            onClick={() => {
+              setActivePool("vip");
+              setPage(1);
+              window.history.replaceState(null, "", "/admin/questions?pool=vip");
+            }}
+            className={`px-4 py-2.5 min-h-[42px] rounded-xl text-xs font-extrabold inline-flex items-center gap-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+              activePool === "vip"
+                ? "hsa-vip-tab-active"
+                : "bg-[#FFFDF5] text-[#785307] border-2 border-[#D4AF37]/60 hover:bg-[#FEF9E7]"
+            }`}
+          >
+            <VipBadge3D size="xs" label="VIP" />
+            <span>Kho Đề VIP</span>
+            <span
+              className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold tabular-nums ${
+                activePool === "vip"
+                  ? "bg-[#D4AF37]/25 text-[#FEF3C7]"
+                  : "bg-[#FEF3C7] text-[#785307]"
+              }`}
+            >
+              {(stats?.vipCount ?? 0).toLocaleString("vi-VN")}
+            </span>
+            <span
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${
+                vipSettings.allowVipInNormalExams
+                  ? "bg-emerald-500/20 text-emerald-700 border border-emerald-500/40"
+                  : activePool === "vip"
+                  ? "bg-amber-400/20 text-[#FDE047] border border-amber-400/40"
+                  : "bg-amber-100 text-amber-900 border border-amber-300"
+              }`}
+            >
+              {vipSettings.allowVipInNormalExams ? "Mở thi thường" : "Chỉ Admin"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activePool === "all"}
+            onClick={() => {
+              setActivePool("all");
+              setPage(1);
+              window.history.replaceState(null, "", "/admin/questions?pool=all");
+            }}
+            className={`px-3.5 py-2.5 min-h-[42px] rounded-xl text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] ${
+              activePool === "all"
+                ? "bg-slate-900 text-white shadow-xs"
+                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Tất cả kho</span>
+            <span
+              className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold tabular-nums ${
+                activePool === "all"
+                  ? "bg-white/20 text-white"
+                  : "bg-slate-100 text-slate-600"
+              }`}
+            >
+              {((stats?.standardCount ?? 0) + (stats?.vipCount ?? 0)).toLocaleString("vi-VN")}
+            </span>
+          </button>
+        </div>
+
+        {/* Quick status & switch link when viewing Standard/All */}
+        {activePool !== "vip" && (
+          <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#FFFDF5] border border-[#D4AF37]/40 text-xs">
+            <span className="text-[#57534E] font-medium">
+              Thi bình thường:{" "}
+              <strong className={vipSettings.allowVipInNormalExams ? "text-[#047857]" : "text-[#854D0E]"}>
+                {vipSettings.allowVipInNormalExams ? "Có trộn câu VIP" : "Ẩn câu VIP"}
+              </strong>
+            </span>
+            <button
+              type="button"
+              disabled={savingVipSettings}
+              onClick={() => handleToggleVipInNormalExams(!vipSettings.allowVipInNormalExams)}
+              className="px-2.5 py-1 rounded-lg bg-[#1C1917] hover:bg-[#292524] text-[#FEF3C7] font-bold text-xs cursor-pointer transition-colors disabled:opacity-50"
+            >
+              {vipSettings.allowVipInNormalExams ? "Tắt trộn VIP" : "Bật trộn VIP"}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Dedicated 3D VIP Control Banner when inside Kho Đề VIP tab */}
+      {activePool === "vip" && (
+        <VipBankControlBanner
+          vipCount={stats?.vipCount ?? total}
+          standardCount={stats?.standardCount ?? 0}
+          settings={vipSettings}
+          saving={savingVipSettings}
+          onToggleAllowInNormalExams={handleToggleVipInNormalExams}
+        />
+      )}
+
       {/* 2. Filter Tabs & Detailed Sub-filters */}
       <div className="space-y-2.5">
         <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar" suppressHydrationWarning>
@@ -1107,15 +1388,44 @@ export default function AdminQuestionsPage() {
 
         {/* Search & Visual Tools Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
-          <form onSubmit={handleSearchSubmit} className="relative w-full sm:max-w-md">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm kiếm nội dung đề bài, công thức, mã câu hỏi ID..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-xs font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500"
-            />
+          <form onSubmit={handleSearchSubmit} className="relative w-full sm:max-w-md flex items-center gap-1.5">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={
+                  activePool === "vip"
+                    ? "Tìm trong Kho Đề VIP (mã BVIPK, nội dung)..."
+                    : activePool === "standard"
+                    ? "Tìm trong Kho Đề Tổng (mã BEMPK, nội dung)..."
+                    : "Tìm trong tất cả kho (mã câu hỏi ID, nội dung)..."
+                }
+                className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-xs font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+              />
+            </div>
+            <button
+              type="submit"
+              className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0 cursor-pointer transition-colors"
+            >
+              Tìm
+            </button>
+            {search.trim() && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch("");
+                  setPage(1);
+                  setOtherPoolMatch(null);
+                  fetchQuestions(undefined, "");
+                }}
+                className="px-2.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-bold shrink-0 cursor-pointer transition-colors"
+                title="Xóa từ khóa tìm kiếm"
+              >
+                Xóa
+              </button>
+            )}
           </form>
 
           <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end text-xs">
@@ -1204,10 +1514,80 @@ export default function AdminQuestionsPage() {
           <p className="text-xs font-bold text-slate-600">Đang tải dữ liệu câu hỏi...</p>
         </div>
       ) : displayBlocks.length === 0 ? (
-        <div className="py-20 text-center text-slate-400 space-y-2 bg-white rounded-3xl border border-slate-200">
+        <div className="py-16 px-4 text-center text-slate-400 space-y-3 bg-white rounded-3xl border border-slate-200">
           <HelpCircle className="w-10 h-10 text-slate-300 mx-auto" />
-          <p className="text-sm font-bold text-slate-700">Không tìm thấy câu hỏi nào phù hợp</p>
-          <p className="text-xs text-slate-400">Thử tìm kiếm với từ khóa khác hoặc xóa bộ lọc.</p>
+          <p className="text-sm font-bold text-slate-700">
+            Không tìm thấy câu hỏi nào phù hợp
+            {activePool === "vip"
+              ? " trong Kho Đề VIP"
+              : activePool === "standard"
+              ? " trong Kho Đề Tổng"
+              : ""}
+          </p>
+          {otherPoolMatch && search.trim() ? (
+            <div className="space-y-2.5 pt-1">
+              <p className="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 inline-block px-3.5 py-2 rounded-xl">
+                Tìm thấy <strong>{otherPoolMatch.count}</strong> câu khớp{" "}
+                <strong className="font-mono">{search.trim()}</strong> trong{" "}
+                <strong>
+                  {otherPoolMatch.pool === "standard"
+                    ? "Kho Đề Tổng"
+                    : otherPoolMatch.pool === "vip"
+                    ? "Kho Đề VIP"
+                    : "Tất cả kho"}
+                </strong>
+                .
+              </p>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const nextPool = otherPoolMatch.pool;
+                    setActivePool(nextPool);
+                    if (nextPool === "all") {
+                      setActiveSection("");
+                      setActiveSubject("");
+                      setActiveTopic("");
+                    }
+                    setPage(1);
+                    window.history.replaceState(
+                      null,
+                      "",
+                      nextPool === "standard"
+                        ? "/admin/questions"
+                        : `/admin/questions?pool=${nextPool}`
+                    );
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white text-xs font-bold cursor-pointer transition-colors"
+                >
+                  {otherPoolMatch.pool === "standard"
+                    ? "Chuyển sang Kho Đề Tổng để xem"
+                    : otherPoolMatch.pool === "vip"
+                    ? "Chuyển sang Kho Đề VIP để xem"
+                    : "Tìm trong Tất cả kho"}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <p className="text-xs text-slate-400">
+                Thử tìm kiếm với từ khóa khác, chuyển sang tab Tất cả kho hoặc xóa bộ lọc.
+              </p>
+              {activePool !== "all" && search.trim() && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActivePool("all");
+                    setPage(1);
+                    window.history.replaceState(null, "", "/admin/questions?pool=all");
+                  }}
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer transition-colors"
+                >
+                  Tìm trong Tất cả kho
+                </button>
+              )}
+            </div>
+          )}
         </div>
       ) : (
         <div className="space-y-4">
@@ -1239,6 +1619,7 @@ export default function AdminQuestionsPage() {
                       </div>
                       <div className="prose prose-slate max-w-none text-xs sm:text-sm leading-relaxed">
                         <ReactMarkdown
+                          components={adminMarkdownComponents}
                           remarkPlugins={[remarkGfm, remarkMath]}
                           rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                         >
@@ -1342,9 +1723,10 @@ export default function AdminQuestionsPage() {
                           })()}
 
                           {/* Sub Question Text */}
-                          <div className="prose prose-slate max-w-none min-w-0 overflow-x-hidden text-slate-900 text-[15px] sm:text-[15.5px] font-medium leading-[1.65] font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 [&_.katex-display]:my-1.5 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
+                          <div className="prose prose-slate max-w-none min-w-0 overflow-x-clip text-slate-900 text-[15px] sm:text-[15.5px] font-medium leading-[1.65] font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 [&_.katex-display]:my-1.5 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
 
                             <ReactMarkdown
+                              components={adminMarkdownComponents}
                               remarkPlugins={[remarkGfm, remarkMath]}
                               rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                             >
@@ -1353,12 +1735,17 @@ export default function AdminQuestionsPage() {
                           </div>
 
                           {/* Image if present (deduplicated against Markdown/HTML embedded images) */}
-                          {shouldShowStandaloneImage(q.text, q.imageUrl) && q.imageUrl && (
-                            <div className="p-2 bg-white border border-slate-200 rounded-xl inline-block max-w-full sm:max-w-md">
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={normalizeImageSrc(q.imageUrl)} alt="Ảnh đề bài" className="max-h-60 max-w-full h-auto rounded-lg object-contain" />
-                            </div>
-                          )}
+                          {shouldShowStandaloneImage(q.text, q.imageUrl) &&
+                            q.imageUrl &&
+                            isRenderableImageSrc(q.imageUrl) && (
+                              <div className="p-2 bg-white border border-slate-200 rounded-xl block w-full max-w-md">
+                                <AdminSafeImg
+                                  src={normalizeImageSrc(q.imageUrl)}
+                                  alt="Ảnh đề bài"
+                                  className="max-h-60 max-w-full w-auto h-auto rounded-lg object-contain"
+                                />
+                              </div>
+                            )}
 
                           {/* Options */}
                           {q.options && q.options.length > 0 && (
@@ -1384,21 +1771,27 @@ export default function AdminQuestionsPage() {
                                       >
                                         {String.fromCharCode(65 + oIdx)}
                                       </span>
-                                      <div className="prose prose-sm max-w-none min-w-0 flex-1 overflow-x-auto font-normal text-slate-800 text-sm [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto [&_p]:my-0">
+                                      <div className="prose prose-sm max-w-none min-w-0 flex-1 overflow-x-clip font-normal text-slate-800 text-sm [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto [&_p]:my-0">
                                         {opt.text && (
                                           <ReactMarkdown
+                                            components={adminOptionMarkdownComponents}
                                             remarkPlugins={[remarkGfm, remarkMath]}
                                             rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                                           >
                                             {preprocessLatex(opt.text.trim().replace(/^(\d+(?:[.,]\d+)?)\.$/, "$1"))}
                                           </ReactMarkdown>
                                         )}
-                                        {shouldShowStandaloneImage(opt.text, opt.imageUrl) && opt.imageUrl && (
-                                          <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block max-w-full">
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-36 max-w-full h-auto rounded object-contain" />
-                                          </div>
-                                        )}
+                                        {shouldShowStandaloneImage(opt.text, opt.imageUrl) &&
+                                          opt.imageUrl &&
+                                          isRenderableImageSrc(opt.imageUrl) && (
+                                            <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg block w-full max-w-xs">
+                                              <AdminSafeImg
+                                                src={normalizeImageSrc(opt.imageUrl)}
+                                                alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`}
+                                                className="max-h-36 max-w-full w-auto h-auto rounded object-contain"
+                                              />
+                                            </div>
+                                          )}
                                       </div>
                                       {isCorrect && (
                                         <div className="flex items-center gap-1 shrink-0 ml-auto text-emerald-700">
@@ -1434,20 +1827,26 @@ export default function AdminQuestionsPage() {
 
                               {isExpanded && (
                                 <div className="mt-2 p-4 bg-blue-50/50 border border-blue-100 rounded-xl animate-in fade-in duration-150">
-                                  <div className="max-w-none text-slate-800 text-[14.5px] leading-[1.7] font-sans overflow-x-hidden [&_p]:my-1.5 [&_p]:text-[14.5px] [&_li]:text-[14.5px] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5">
+                                  <div className="max-w-none text-slate-800 text-[14.5px] leading-[1.7] font-sans overflow-x-clip [&_p]:my-1.5 [&_p]:text-[14.5px] [&_li]:text-[14.5px] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5">
                                     <ReactMarkdown
+                                      components={adminMarkdownComponents}
                                       remarkPlugins={[remarkGfm, remarkMath]}
                                       rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                                     >
                                       {preprocessLatex(q.explanation)}
                                     </ReactMarkdown>
                                   </div>
-                                  {shouldShowStandaloneImage(q.explanation, q.keyImageUrl) && q.keyImageUrl && (
-                                    <div className="mt-2 p-1.5 bg-white rounded-lg border border-blue-100 inline-block max-w-full sm:max-w-sm">
-                                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                                      <img src={normalizeImageSrc(q.keyImageUrl)} alt="Ảnh key" className="max-h-48 max-w-full h-auto rounded object-contain" />
-                                    </div>
-                                  )}
+                                  {shouldShowStandaloneImage(q.explanation, q.keyImageUrl) &&
+                                    q.keyImageUrl &&
+                                    isRenderableImageSrc(q.keyImageUrl) && (
+                                      <div className="mt-2 p-1.5 bg-white rounded-lg border border-blue-100 block w-full max-w-sm">
+                                        <AdminSafeImg
+                                          src={normalizeImageSrc(q.keyImageUrl)}
+                                          alt="Ảnh key"
+                                          className="max-h-48 max-w-full w-auto h-auto rounded object-contain"
+                                        />
+                                      </div>
+                                    )}
                                 </div>
                               )}
                             </div>
@@ -1463,8 +1862,8 @@ export default function AdminQuestionsPage() {
             // ==================== CASE 2: SINGLE QUESTION BLOCK ====================
             const q = block.question;
             const isExpanded = expandAllExplanations || expandedCards[q.id];
-            const isVipQ = Boolean((q as { isVip?: boolean }).isVip || /^BVIPK/i.test(q.id));
-            const needsOcr = Boolean((q as { needsOcrReview?: boolean }).needsOcrReview);
+            const isVipQ = isVipQuestion(q);
+            const needsOcr = Boolean(q.needsOcrReview);
 
             return (
               <div
@@ -1477,9 +1876,11 @@ export default function AdminQuestionsPage() {
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     {isVipQ && (
-                      <span className="hsa-badge-vip" title="Câu hỏi tuyển chọn từ kho đề VIP ĐGNL HSA">
-                        VIP
-                      </span>
+                      <VipBadge3D
+                        size="sm"
+                        label="VIP"
+                        title="Câu hỏi thuộc Kho Đề VIP do Admin quản lý"
+                      />
                     )}
                     <span className={`px-2.5 py-1 rounded-xl text-[11px] font-black uppercase tracking-wide border ${sectionColors[q.section] || "bg-slate-50 text-slate-700"}`}>
                       {sectionNames[q.section]}
@@ -1519,8 +1920,37 @@ export default function AdminQuestionsPage() {
                     )}
                   </div>
 
-                  {/* Actions: COPY, EDIT, DELETE */}
+                  {/* Actions: VIP TOGGLE, COPY, EDIT, DELETE */}
                   <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      disabled={togglingVipId === q.id}
+                      onClick={() => handleToggleQuestionVip(q)}
+                      className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50 ${
+                        isVipQ
+                          ? "border-[#D4AF37]/60 bg-[#FFFDF5] text-[#785307] hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700"
+                          : "border-slate-200 bg-white text-slate-600 hover:bg-[#FEF9E7] hover:border-[#D4AF37]/70 hover:text-[#785307]"
+                      }`}
+                      title={
+                        isVipQ
+                          ? "Gỡ khỏi Kho Đề VIP và chuyển về Kho Đề Tổng"
+                          : "Đưa câu hỏi này vào Kho Đề VIP"
+                      }
+                    >
+                      {isVipQ ? (
+                        <ShieldOff className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : (
+                        <Crown className="w-3.5 h-3.5 text-[#B4860B]" aria-hidden="true" />
+                      )}
+                      <span>
+                        {togglingVipId === q.id
+                          ? "Đang lưu..."
+                          : isVipQ
+                          ? "Gỡ VIP"
+                          : "Đưa vào VIP"}
+                      </span>
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => handleCopyQuestion(q)}
@@ -1585,9 +2015,10 @@ export default function AdminQuestionsPage() {
                 })()}
 
                 {/* Question Text */}
-                <div className="prose prose-slate max-w-none min-w-0 overflow-x-hidden text-slate-900 text-[15px] sm:text-[15.5px] font-medium leading-[1.65] font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 [&_.katex-display]:my-1.5 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
+                <div className="prose prose-slate max-w-none min-w-0 overflow-x-clip text-slate-900 text-[15px] sm:text-[15.5px] font-medium leading-[1.65] font-sans [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 [&_.katex-display]:my-1.5 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:object-contain">
 
                   <ReactMarkdown
+                    components={adminMarkdownComponents}
                     remarkPlugins={[remarkGfm, remarkMath]}
                     rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                   >
@@ -1596,12 +2027,17 @@ export default function AdminQuestionsPage() {
                 </div>
 
                 {/* Image if present (deduplicated against Markdown/HTML embedded images) */}
-                {shouldShowStandaloneImage(q.text, q.imageUrl) && q.imageUrl && (
-                  <div className="p-2 bg-slate-50 border border-slate-200 rounded-2xl inline-block max-w-full sm:max-w-md">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={normalizeImageSrc(q.imageUrl)} alt="Minh họa đề bài" className="max-h-64 max-w-full h-auto rounded-xl object-contain" />
-                  </div>
-                )}
+                {shouldShowStandaloneImage(q.text, q.imageUrl) &&
+                  q.imageUrl &&
+                  isRenderableImageSrc(q.imageUrl) && (
+                    <div className="p-2 bg-white border border-slate-200 rounded-2xl block w-full max-w-md">
+                      <AdminSafeImg
+                        src={normalizeImageSrc(q.imageUrl)}
+                        alt="Minh họa đề bài"
+                        className="max-h-64 max-w-full w-auto h-auto rounded-xl object-contain"
+                      />
+                    </div>
+                  )}
 
                 {/* Options Section */}
                 {q.options && q.options.length > 0 && (
@@ -1627,21 +2063,27 @@ export default function AdminQuestionsPage() {
                             >
                               {String.fromCharCode(65 + oIdx)}
                             </span>
-                            <div className="prose prose-sm max-w-none min-w-0 flex-1 overflow-x-auto font-normal text-slate-800 text-sm font-sans [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto [&_p]:my-0">
+                            <div className="prose prose-sm max-w-none min-w-0 flex-1 overflow-x-clip font-normal text-slate-800 text-sm font-sans [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto [&_p]:my-0">
                               {opt.text && (
                                 <ReactMarkdown
+                                  components={adminOptionMarkdownComponents}
                                   remarkPlugins={[remarkGfm, remarkMath]}
                                   rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                                 >
                                   {preprocessLatex(opt.text.trim().replace(/^(\d+(?:[.,]\d+)?)\.$/, "$1"))}
                                 </ReactMarkdown>
                               )}
-                              {shouldShowStandaloneImage(opt.text, opt.imageUrl) && opt.imageUrl && (
-                                <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg inline-block max-w-full">
-                                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img src={normalizeImageSrc(opt.imageUrl)} alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`} className="max-h-36 max-w-full h-auto rounded object-contain" />
-                                </div>
-                              )}
+                              {shouldShowStandaloneImage(opt.text, opt.imageUrl) &&
+                                opt.imageUrl &&
+                                isRenderableImageSrc(opt.imageUrl) && (
+                                  <div className="mt-1.5 p-1 bg-white border border-slate-200 rounded-lg block w-full max-w-xs">
+                                    <AdminSafeImg
+                                      src={normalizeImageSrc(opt.imageUrl)}
+                                      alt={`Ảnh ${String.fromCharCode(65 + oIdx)}`}
+                                      className="max-h-36 max-w-full w-auto h-auto rounded object-contain"
+                                    />
+                                  </div>
+                                )}
                             </div>
                             {isCorrect && (
                               <div className="flex items-center gap-1.5 shrink-0 ml-auto">
@@ -1688,20 +2130,26 @@ export default function AdminQuestionsPage() {
 
                     {isExpanded && (
                       <div className="mt-2 p-4 bg-blue-50/50 border border-blue-100 rounded-2xl space-y-2 animate-in fade-in duration-150">
-                        <div className="max-w-none text-slate-800 text-[14.5px] leading-[1.7] font-sans overflow-x-hidden [&_p]:my-1.5 [&_p]:text-[14.5px] [&_li]:text-[14.5px] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5">
+                        <div className="max-w-none text-slate-800 text-[14.5px] leading-[1.7] font-sans overflow-x-clip [&_p]:my-1.5 [&_p]:text-[14.5px] [&_li]:text-[14.5px] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5">
                           <ReactMarkdown
+                            components={adminMarkdownComponents}
                             remarkPlugins={[remarkGfm, remarkMath]}
                             rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                           >
                             {preprocessLatex(q.explanation)}
                           </ReactMarkdown>
                         </div>
-                        {shouldShowStandaloneImage(q.explanation, q.keyImageUrl) && q.keyImageUrl && (
-                          <div className="mt-2 p-2 bg-white rounded-xl border border-blue-100 inline-block max-w-full sm:max-w-md">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={normalizeImageSrc(q.keyImageUrl)} alt="Ảnh lời giải key" className="max-h-56 max-w-full h-auto rounded-lg object-contain" />
-                          </div>
-                        )}
+                        {shouldShowStandaloneImage(q.explanation, q.keyImageUrl) &&
+                          q.keyImageUrl &&
+                          isRenderableImageSrc(q.keyImageUrl) && (
+                            <div className="mt-2 p-2 bg-white rounded-xl border border-blue-100 block w-full max-w-md">
+                              <AdminSafeImg
+                                src={normalizeImageSrc(q.keyImageUrl)}
+                                alt="Ảnh lời giải key"
+                                className="max-h-56 max-w-full w-auto h-auto rounded-lg object-contain"
+                              />
+                            </div>
+                          )}
                       </div>
                     )}
                   </div>

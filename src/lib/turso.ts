@@ -128,10 +128,16 @@ export async function initTursoSchema(client: Client): Promise<void> {
         isDeleted INTEGER DEFAULT 0,
         updatedAt TEXT NOT NULL
       )`,
+      `CREATE INDEX IF NOT EXISTS idx_question_overrides_updatedAt ON question_overrides(updatedAt)`,
       `CREATE TABLE IF NOT EXISTS exam_overrides (
         id TEXT PRIMARY KEY,
         data TEXT,
         isDeleted INTEGER DEFAULT 0,
+        updatedAt TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS app_settings (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL,
         updatedAt TEXT NOT NULL
       )`,
       `CREATE TABLE IF NOT EXISTS studio_questions (
@@ -533,20 +539,45 @@ export const tursoDb = {
     }
   },
 
-  async getAllQuestionOverrides(): Promise<{ id: string; data: any | null; isDeleted: boolean }[]> {
+  async getAllQuestionOverrides(): Promise<{ id: string; data: any | null; isDeleted: boolean; updatedAt: string }[]> {
     const client = getTursoClient();
     if (!client) return [];
     await initTursoSchema(client);
 
     try {
-      const rs = await client.execute("SELECT id, data, isDeleted FROM question_overrides");
+      const rs = await client.execute("SELECT id, data, isDeleted, updatedAt FROM question_overrides");
       return rs.rows.map((row) => ({
         id: String(row.id),
         data: row.data ? JSON.parse(String(row.data)) : null,
         isDeleted: Number(row.isDeleted) === 1,
+        updatedAt: row.updatedAt ? String(row.updatedAt) : "",
       }));
     } catch (err) {
       console.error("❌ [TURSO] Error loading question overrides:", err);
+      return [];
+    }
+  },
+
+  async getQuestionOverridesSince(
+    sinceIso: string
+  ): Promise<{ id: string; data: any | null; isDeleted: boolean; updatedAt: string }[]> {
+    const client = getTursoClient();
+    if (!client) return [];
+    await initTursoSchema(client);
+
+    try {
+      const rs = await client.execute({
+        sql: "SELECT id, data, isDeleted, updatedAt FROM question_overrides WHERE updatedAt >= ? ORDER BY updatedAt ASC",
+        args: [sinceIso],
+      });
+      return rs.rows.map((row) => ({
+        id: String(row.id),
+        data: row.data ? JSON.parse(String(row.data)) : null,
+        isDeleted: Number(row.isDeleted) === 1,
+        updatedAt: row.updatedAt ? String(row.updatedAt) : "",
+      }));
+    } catch (err) {
+      console.error("❌ [TURSO] Error loading incremental question overrides:", err);
       return [];
     }
   },
@@ -587,6 +618,46 @@ export const tursoDb = {
     } catch (err) {
       console.error("❌ [TURSO] Error loading exam overrides:", err);
       return [];
+    }
+  },
+
+  async getAppSetting<T = unknown>(key: string): Promise<T | null> {
+    const client = getTursoClient();
+    if (!client) return null;
+    await initTursoSchema(client);
+
+    try {
+      const rs = await client.execute({
+        sql: "SELECT value FROM app_settings WHERE key = ? LIMIT 1",
+        args: [key],
+      });
+      if (rs.rows.length === 0 || !rs.rows[0].value) return null;
+      return JSON.parse(String(rs.rows[0].value)) as T;
+    } catch (err) {
+      console.error(`❌ [TURSO] Error reading app_setting(${key}):`, err);
+      return null;
+    }
+  },
+
+  async setAppSetting(key: string, value: unknown): Promise<boolean> {
+    const client = getTursoClient();
+    if (!client) return false;
+    await initTursoSchema(client);
+
+    try {
+      const now = new Date().toISOString();
+      await client.execute({
+        sql: `INSERT INTO app_settings (key, value, updatedAt)
+              VALUES (?, ?, ?)
+              ON CONFLICT(key) DO UPDATE SET
+                value = excluded.value,
+                updatedAt = excluded.updatedAt`,
+        args: [key, JSON.stringify(value), now],
+      });
+      return true;
+    } catch (err) {
+      console.error(`❌ [TURSO] Error saving app_setting(${key}):`, err);
+      return false;
     }
   },
 };

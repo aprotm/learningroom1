@@ -1,5 +1,5 @@
 import type { BankQuestion } from "@/types/questionBank";
-import type { Section } from "@/types/exam";
+import type { Context, Exam, Section } from "@/types/exam";
 
 /**
  * Unbiased Fisher-Yates shuffle.
@@ -161,6 +161,64 @@ export function renumberExamSections(sections: Section[]): Section[] {
       questionNumber: num++,
     })),
   }));
+}
+
+/**
+ * Normalizes an Exam payload before serving:
+ * 1. Ensures strictly sequential `questionNumber` (1..N) across all sections (zero duplicates/gaps).
+ * 2. Synthesizes missing `Context` entries from question-level `sharedPassage` when `contextId` is
+ *    missing or dangling, so reading clusters never lose their passage.
+ */
+export function normalizeExamIntegrity(exam: Exam): Exam {
+  if (!exam || !Array.isArray(exam.sections)) return exam;
+
+  let num = 1;
+  const normalizedSections: Section[] = exam.sections.map((section, secIdx) => {
+    const contexts: Context[] = Array.isArray(section.contexts) ? [...section.contexts] : [];
+    const contextIds = new Set(contexts.map((c) => c.id));
+    const passageToId = new Map<string, string>();
+    for (const c of contexts) {
+      if (c.text && c.text.trim()) {
+        passageToId.set(c.text.trim(), c.id);
+      }
+    }
+
+    let synthSeq = 0;
+    const questions = (section.questions || []).map((q) => {
+      const nextQ = { ...q, questionNumber: num++ };
+      const rawSharedPassage = (
+        (q as unknown as { sharedPassage?: string; shared_passage?: string }).sharedPassage ||
+        (q as unknown as { shared_passage?: string }).shared_passage ||
+        ""
+      ).trim();
+
+      if (rawSharedPassage && (!nextQ.contextId || !contextIds.has(nextQ.contextId))) {
+        let targetId = passageToId.get(rawSharedPassage);
+        if (!targetId) {
+          synthSeq += 1;
+          targetId = `ctx_norm_s${secIdx + 1}_${synthSeq}`;
+          contexts.push({ id: targetId, text: rawSharedPassage });
+          contextIds.add(targetId);
+          passageToId.set(rawSharedPassage, targetId);
+        }
+        nextQ.contextId = targetId;
+      }
+
+      return nextQ;
+    });
+
+    return {
+      ...section,
+      contexts,
+      questions,
+    };
+  });
+
+  return {
+    ...exam,
+    sections: normalizedSections,
+    totalQuestions: num - 1,
+  };
 }
 
 export function matchScienceSubject(qSub: string | undefined, targetKey: string): boolean {

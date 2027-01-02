@@ -29,7 +29,63 @@ import {
   Scissors,
 } from "lucide-react";
 import { ImageCropModal } from "./ImageCropModal";
-import { normalizeImageSrc } from "@/lib/utils";
+import { normalizeImageSrc, isRenderableImageSrc } from "@/lib/utils";
+
+function EditModalSafeImg({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+}) {
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+  const hasError = errorSrc === src;
+
+  if (hasError) {
+    return (
+      <span className="block py-2 px-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600">
+        Không thể tải hình ảnh
+      </span>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} onError={() => setErrorSrc(src)} className={className} />
+  );
+}
+
+const editPreviewMarkdownComponents = {
+  img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+    return (
+      <span className="block my-2 w-full max-w-md">
+        <EditModalSafeImg
+          src={normalizeImageSrc(src)}
+          alt={alt || "Hình minh họa"}
+          className="max-h-56 max-w-full w-auto h-auto rounded-xl object-contain"
+        />
+      </span>
+    );
+  },
+};
+
+const editPreviewOptionMarkdownComponents = {
+  img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+    return (
+      <span className="block my-1.5 w-full max-w-xs">
+        <EditModalSafeImg
+          src={normalizeImageSrc(src)}
+          alt={alt || "Hình minh họa phương án"}
+          className="max-h-36 max-w-full w-auto h-auto rounded-lg object-contain"
+        />
+      </span>
+    );
+  },
+};
 
 
 interface QuestionEditModalProps {
@@ -507,12 +563,13 @@ export function QuestionEditModal({
                   </div>
                 ) : (
                   <div className="p-4 bg-white rounded-2xl border border-blue-200 flex items-center gap-5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={normalizeImageSrc(imageUrl)}
-                      alt="Ảnh đề bài"
-                      className="max-h-48 max-w-[240px] rounded-xl object-contain border border-slate-100"
-                    />
+                    {isRenderableImageSrc(imageUrl) ? (
+                      <EditModalSafeImg
+                        src={normalizeImageSrc(imageUrl)}
+                        alt="Ảnh đề bài"
+                        className="max-h-48 max-w-[240px] w-auto h-auto rounded-xl object-contain border border-slate-100"
+                      />
+                    ) : null}
                     <div className="space-y-2.5 flex-1">
                       <p className="text-sm font-bold text-emerald-700">✓ Đã gắn ảnh minh họa đề bài</p>
                       <div className="flex items-center gap-2 flex-wrap">
@@ -727,12 +784,13 @@ export function QuestionEditModal({
                   </div>
                 ) : (
                   <div className="p-4 bg-white rounded-2xl border border-amber-200 flex items-center gap-5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={normalizeImageSrc(keyImageUrl)}
-                      alt="Ảnh lời giải key"
-                      className="max-h-48 max-w-[240px] rounded-xl object-contain border border-slate-100"
-                    />
+                    {isRenderableImageSrc(keyImageUrl) ? (
+                      <EditModalSafeImg
+                        src={normalizeImageSrc(keyImageUrl)}
+                        alt="Ảnh lời giải key"
+                        className="max-h-48 max-w-[240px] w-auto h-auto rounded-xl object-contain border border-slate-100"
+                      />
+                    ) : null}
                     <div className="space-y-2.5 flex-1">
                       <p className="text-sm font-bold text-amber-700">✓ Đã gắn ảnh minh họa lời giải / key</p>
                       <div className="flex items-center gap-2 flex-wrap">
@@ -799,6 +857,7 @@ export function QuestionEditModal({
                 {/* Preview đề bài */}
                 <div className="prose prose-slate max-w-none text-slate-900 text-base sm:text-lg font-medium leading-relaxed font-sans">
                   <ReactMarkdown
+                    components={editPreviewMarkdownComponents}
                     remarkPlugins={[remarkGfm, remarkMath]}
                     rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                   >
@@ -807,10 +866,13 @@ export function QuestionEditModal({
                 </div>
 
                 {/* Preview ảnh đề */}
-                {imageUrl && (
-                  <div className="p-3 bg-white rounded-2xl border border-slate-200 inline-block max-w-md">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={normalizeImageSrc(imageUrl)} alt="Preview đề" className="max-h-56 rounded-xl object-contain" />
+                {imageUrl && isRenderableImageSrc(imageUrl) && (
+                  <div className="p-3 bg-white rounded-2xl border border-slate-200 block w-full max-w-md">
+                    <EditModalSafeImg
+                      src={normalizeImageSrc(imageUrl)}
+                      alt="Preview đề"
+                      className="max-h-56 max-w-full w-auto h-auto rounded-xl object-contain"
+                    />
                   </div>
                 )}
 
@@ -842,6 +904,7 @@ export function QuestionEditModal({
                           </span>
                           <div className="prose prose-sm max-w-none">
                             <ReactMarkdown
+                              components={editPreviewOptionMarkdownComponents}
                               remarkPlugins={[remarkGfm, remarkMath]}
                               rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                             >
@@ -860,16 +923,20 @@ export function QuestionEditModal({
                     <span className="font-black text-blue-900 block text-xs sm:text-sm uppercase tracking-wider">💡 Lời giải chi tiết:</span>
                     <div className="prose prose-slate prose-base max-w-none text-slate-900 leading-relaxed font-sans">
                       <ReactMarkdown
+                        components={editPreviewMarkdownComponents}
                         remarkPlugins={[remarkGfm, remarkMath]}
                         rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                       >
                         {preprocessLatex(explanation)}
                       </ReactMarkdown>
                     </div>
-                    {keyImageUrl && (
-                      <div className="p-3 bg-white rounded-xl border border-blue-100 inline-block max-w-md mt-2">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={normalizeImageSrc(keyImageUrl)} alt="Preview key" className="max-h-44 rounded-lg object-contain" />
+                    {keyImageUrl && isRenderableImageSrc(keyImageUrl) && (
+                      <div className="p-3 bg-white rounded-xl border border-blue-100 block w-full max-w-md mt-2">
+                        <EditModalSafeImg
+                          src={normalizeImageSrc(keyImageUrl)}
+                          alt="Preview key"
+                          className="max-h-44 max-w-full w-auto h-auto rounded-lg object-contain"
+                        />
                       </div>
                     )}
                   </div>

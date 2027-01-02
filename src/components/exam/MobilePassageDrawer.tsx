@@ -1,14 +1,62 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { preprocessLatex } from "@/lib/latexHelper";
+import { normalizeImageSrc, isRenderableImageSrc } from "@/lib/utils";
 import { X, BookOpen, ChevronDown } from "lucide-react";
 import { AccessibleDialog, AccessibleDialogTitle } from "@/components/ui/AccessibleDialog";
+
+function PassageSafeImg({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+}) {
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+  const hasError = errorSrc === src;
+
+  if (hasError) {
+    return (
+      <span className="block py-2 px-3 rounded-lg bg-slate-100 text-xs text-slate-600 text-center">
+        Không thể tải hình ảnh
+      </span>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setErrorSrc(src)}
+      className={className}
+      style={{ imageRendering: "-webkit-optimize-contrast" }}
+    />
+  );
+}
+
+const passageMarkdownComponents = {
+  img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+    return (
+      <span className="block my-2 w-full max-w-md mx-auto">
+        <PassageSafeImg
+          src={normalizeImageSrc(src)}
+          alt={alt || "Hình minh họa ngữ liệu"}
+          className="max-w-full w-auto h-auto rounded mx-auto object-contain"
+        />
+      </span>
+    );
+  },
+};
 
 interface MobilePassageDrawerProps {
   isOpen: boolean;
@@ -33,11 +81,10 @@ export function MobilePassageDrawer({
   answeredCount,
   totalCount,
 }: MobilePassageDrawerProps) {
-  const cleanImageUrl = passageImageUrl
-    ? passageImageUrl.startsWith("Images/")
-      ? `/${passageImageUrl}`
-      : passageImageUrl
-    : undefined;
+  const cleanImageUrl =
+    passageImageUrl && isRenderableImageSrc(passageImageUrl)
+      ? normalizeImageSrc(passageImageUrl)
+      : "";
 
   return (
     <AccessibleDialog
@@ -93,6 +140,7 @@ export function MobilePassageDrawer({
               <ReactMarkdown
                 remarkPlugins={[remarkGfm, remarkMath]}
                 rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                components={passageMarkdownComponents}
               >
                 {preprocessLatex(passageText)}
               </ReactMarkdown>
@@ -100,13 +148,11 @@ export function MobilePassageDrawer({
           )}
 
           {cleanImageUrl && (
-            <div className="mt-3 bg-white p-2 rounded-lg border border-slate-200">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="mt-3 bg-white p-2 rounded-lg border border-slate-200 block w-full">
+              <PassageSafeImg
                 src={cleanImageUrl}
                 alt={`Ngữ liệu trực quan câu ${minQNum} - ${maxQNum}`}
-                className="max-w-full h-auto rounded mx-auto"
-                style={{ imageRendering: "-webkit-optimize-contrast" }}
+                className="max-w-full w-auto h-auto rounded mx-auto object-contain"
               />
             </div>
           )}

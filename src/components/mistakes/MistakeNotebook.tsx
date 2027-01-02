@@ -8,7 +8,8 @@ import {
   deleteMistakeItem,
   clearAllMasteredMistakes 
 } from "@/lib/mistakeStorage";
-import { preprocessLatex, isImageEmbeddedInText } from "@/lib/latexHelper";
+import { preprocessLatex } from "@/lib/latexHelper";
+import { shouldShowStandaloneImage } from "@/lib/questionLayoutHelper";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
@@ -28,7 +29,63 @@ import {
 import Link from "next/link";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { SolutionRenderer } from "@/components/exam/SolutionRenderer";
-import { normalizeImageSrc } from "@/lib/utils";
+import { normalizeImageSrc, isRenderableImageSrc } from "@/lib/utils";
+
+function MistakeSafeImg({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+}) {
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+  const hasError = errorSrc === src;
+
+  if (hasError) {
+    return (
+      <span className="block py-2 px-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600">
+        Không thể tải hình ảnh
+      </span>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} onError={() => setErrorSrc(src)} className={className} />
+  );
+}
+
+const mistakeMarkdownComponents = {
+  img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+    return (
+      <span className="block my-2 w-full max-w-md">
+        <MistakeSafeImg
+          src={normalizeImageSrc(src)}
+          alt={alt || "Hình minh họa"}
+          className="max-h-56 max-w-full w-auto h-auto rounded-xl object-contain"
+        />
+      </span>
+    );
+  },
+};
+
+const mistakeOptionMarkdownComponents = {
+  img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+    return (
+      <span className="block my-1.5 w-full max-w-xs">
+        <MistakeSafeImg
+          src={normalizeImageSrc(src)}
+          alt={alt || "Hình minh họa phương án"}
+          className="max-h-36 max-w-full w-auto h-auto rounded-lg object-contain"
+        />
+      </span>
+    );
+  },
+};
 
 export interface MistakeNotebookProps {
   initialMistakes?: MistakeItem[];
@@ -185,6 +242,7 @@ export function MistakeNotebook({
           {/* Question Text */}
           <div className="prose prose-slate max-w-none text-slate-900 text-base sm:text-lg font-medium leading-relaxed">
             <ReactMarkdown
+              components={mistakeMarkdownComponents}
               remarkPlugins={[remarkGfm, remarkMath]}
               rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
             >
@@ -193,21 +251,26 @@ export function MistakeNotebook({
           </div>
 
           {/* Question Image if any */}
-          {currentQ.imageUrl && !isImageEmbeddedInText(currentQ.text, currentQ.imageUrl) && (
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 inline-block max-w-md group cursor-zoom-in">
-              <button
-                type="button"
-                onClick={() => {
-                  setLightboxSrc(currentQ.imageUrl || "");
-                  setLightboxAlt("Hình ảnh câu hỏi");
-                }}
-                className="w-full text-left"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={normalizeImageSrc(currentQ.imageUrl)} alt="Hình minh họa" className="max-h-56 rounded-xl object-contain" />
-              </button>
-            </div>
-          )}
+          {shouldShowStandaloneImage(currentQ.text, currentQ.imageUrl) &&
+            currentQ.imageUrl &&
+            isRenderableImageSrc(currentQ.imageUrl) && (
+              <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 block w-full max-w-md group cursor-zoom-in">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLightboxSrc(normalizeImageSrc(currentQ.imageUrl));
+                    setLightboxAlt("Hình ảnh câu hỏi");
+                  }}
+                  className="block w-full text-left cursor-zoom-in"
+                >
+                  <MistakeSafeImg
+                    src={normalizeImageSrc(currentQ.imageUrl)}
+                    alt="Hình minh họa"
+                    className="max-h-56 max-w-full w-auto h-auto rounded-xl object-contain"
+                  />
+                </button>
+              </div>
+            )}
 
           {/* Options or Fill-in-the-blank input */}
           {currentQ.options && currentQ.options.length > 0 ? (
@@ -244,12 +307,26 @@ export function MistakeNotebook({
                       {letter}
                     </span>
                     <div className="flex-1 pt-0.5 text-sm sm:text-base">
-                      <ReactMarkdown
-                        remarkPlugins={[remarkGfm, remarkMath]}
-                        rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                      >
-                        {preprocessLatex(opt.text)}
-                      </ReactMarkdown>
+                      {opt.text && (
+                        <ReactMarkdown
+                          components={mistakeOptionMarkdownComponents}
+                          remarkPlugins={[remarkGfm, remarkMath]}
+                          rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                        >
+                          {preprocessLatex(opt.text)}
+                        </ReactMarkdown>
+                      )}
+                      {shouldShowStandaloneImage(opt.text, opt.imageUrl) &&
+                        opt.imageUrl &&
+                        isRenderableImageSrc(opt.imageUrl) && (
+                          <div className="mt-1.5 block w-full max-w-xs">
+                            <MistakeSafeImg
+                              src={normalizeImageSrc(opt.imageUrl)}
+                              alt={`Đáp án ${letter}`}
+                              className="max-h-36 max-w-full w-auto h-auto rounded-lg object-contain"
+                            />
+                          </div>
+                        )}
                     </div>
                   </button>
                 );
@@ -307,23 +384,29 @@ export function MistakeNotebook({
                   verificationStatus={(currentQ as any).verificationStatus}
                   figures={currentQ.figures}
                   diagram={(currentQ as any).diagram}
+                  customMarkdownComponents={mistakeMarkdownComponents}
                 />
               </div>
-              {currentQ.keyImageUrl && (
-                <div className="p-2 bg-white rounded-xl border border-blue-100 inline-block max-w-md group cursor-zoom-in">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLightboxSrc(currentQ.keyImageUrl || "");
-                      setLightboxAlt("Ảnh lời giải");
-                    }}
-                    className="w-full text-left"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={currentQ.keyImageUrl} alt="Ảnh lời giải key" className="max-h-56 rounded-lg object-contain" />
-                  </button>
-                </div>
-              )}
+              {shouldShowStandaloneImage(currentQ.explanation, currentQ.keyImageUrl) &&
+                currentQ.keyImageUrl &&
+                isRenderableImageSrc(currentQ.keyImageUrl) && (
+                  <div className="p-2 bg-white rounded-xl border border-blue-100 block w-full max-w-md group cursor-zoom-in">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLightboxSrc(normalizeImageSrc(currentQ.keyImageUrl));
+                        setLightboxAlt("Ảnh lời giải");
+                      }}
+                      className="block w-full text-left cursor-zoom-in"
+                    >
+                      <MistakeSafeImg
+                        src={normalizeImageSrc(currentQ.keyImageUrl)}
+                        alt="Ảnh lời giải key"
+                        className="max-h-56 max-w-full w-auto h-auto rounded-lg object-contain"
+                      />
+                    </button>
+                  </div>
+                )}
             </div>
           )}
 
@@ -640,6 +723,7 @@ export function MistakeNotebook({
                     {/* Question Text */}
                     <div className="prose prose-slate max-w-none text-slate-900 text-sm sm:text-base font-medium leading-relaxed pt-2 whitespace-pre-line">
                       <ReactMarkdown
+                        components={mistakeMarkdownComponents}
                         remarkPlugins={[remarkGfm, remarkMath]}
                         rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                       >
@@ -648,21 +732,26 @@ export function MistakeNotebook({
                     </div>
 
                     {/* Question Image */}
-                    {item.imageUrl && !isImageEmbeddedInText(item.text, item.imageUrl) && (
-                      <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 inline-block max-w-md group cursor-zoom-in">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setLightboxSrc(item.imageUrl || "");
-                            setLightboxAlt("Hình ảnh đề bài");
-                          }}
-                          className="w-full text-left"
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={normalizeImageSrc(item.imageUrl)} alt="Hình ảnh đề bài" className="max-h-56 rounded-xl object-contain" />
-                        </button>
-                      </div>
-                    )}
+                    {shouldShowStandaloneImage(item.text, item.imageUrl) &&
+                      item.imageUrl &&
+                      isRenderableImageSrc(item.imageUrl) && (
+                        <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 block w-full max-w-md group cursor-zoom-in">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setLightboxSrc(normalizeImageSrc(item.imageUrl));
+                              setLightboxAlt("Hình ảnh đề bài");
+                            }}
+                            className="block w-full text-left cursor-zoom-in"
+                          >
+                            <MistakeSafeImg
+                              src={normalizeImageSrc(item.imageUrl)}
+                              alt="Hình ảnh đề bài"
+                              className="max-h-56 max-w-full w-auto h-auto rounded-xl object-contain"
+                            />
+                          </button>
+                        </div>
+                      )}
 
                     {/* Options Comparison or Fill-in-the-blank */}
                     {item.options && item.options.length > 0 ? (
@@ -700,13 +789,27 @@ export function MistakeNotebook({
                                 <span className="w-5 h-5 rounded-md bg-slate-100 flex items-center justify-center font-bold text-[11px] shrink-0">
                                   {letter}
                                 </span>
-                                <div className="pt-0.5">
-                                  <ReactMarkdown
-                                    remarkPlugins={[remarkGfm, remarkMath]}
-                                    rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
-                                  >
-                                    {preprocessLatex(opt.text)}
-                                  </ReactMarkdown>
+                                <div className="pt-0.5 flex-1 min-w-0">
+                                  {opt.text && (
+                                    <ReactMarkdown
+                                      components={mistakeOptionMarkdownComponents}
+                                      remarkPlugins={[remarkGfm, remarkMath]}
+                                      rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
+                                    >
+                                      {preprocessLatex(opt.text)}
+                                    </ReactMarkdown>
+                                  )}
+                                  {shouldShowStandaloneImage(opt.text, opt.imageUrl) &&
+                                    opt.imageUrl &&
+                                    isRenderableImageSrc(opt.imageUrl) && (
+                                      <div className="mt-1.5 block w-full max-w-xs">
+                                        <MistakeSafeImg
+                                          src={normalizeImageSrc(opt.imageUrl)}
+                                          alt={`Đáp án ${letter}`}
+                                          className="max-h-36 max-w-full w-auto h-auto rounded-lg object-contain"
+                                        />
+                                      </div>
+                                    )}
                                 </div>
                               </div>
                               {badge}
@@ -749,23 +852,29 @@ export function MistakeNotebook({
                           verificationStatus={(item as any).verificationStatus}
                           figures={item.figures}
                           diagram={(item as any).diagram}
+                          customMarkdownComponents={mistakeMarkdownComponents}
                         />
                       </div>
-                      {item.keyImageUrl && (
-                        <div className="p-2 bg-white rounded-xl border border-slate-200 inline-block max-w-md group cursor-zoom-in">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setLightboxSrc(item.keyImageUrl || "");
-                              setLightboxAlt("Ảnh lời giải key");
-                            }}
-                            className="w-full text-left"
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={item.keyImageUrl} alt="Ảnh lời giải key" className="max-h-56 rounded-lg object-contain" />
-                          </button>
-                        </div>
-                      )}
+                      {shouldShowStandaloneImage(item.explanation, item.keyImageUrl) &&
+                        item.keyImageUrl &&
+                        isRenderableImageSrc(item.keyImageUrl) && (
+                          <div className="p-2 bg-white rounded-xl border border-slate-200 block w-full max-w-md group cursor-zoom-in">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setLightboxSrc(normalizeImageSrc(item.keyImageUrl));
+                                setLightboxAlt("Ảnh lời giải key");
+                              }}
+                              className="block w-full text-left cursor-zoom-in"
+                            >
+                              <MistakeSafeImg
+                                src={normalizeImageSrc(item.keyImageUrl)}
+                                alt="Ảnh lời giải key"
+                                className="max-h-56 max-w-full w-auto h-auto rounded-lg object-contain"
+                              />
+                            </button>
+                          </div>
+                        )}
                     </div>
 
                     <div className="pt-1 flex justify-end">

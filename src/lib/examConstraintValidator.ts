@@ -86,6 +86,54 @@ export function validateQuestionConstraints(
     });
   }
 
+  // 1b. Visual Integrity Guard (cô lập câu nhắc tới biểu đồ/hình vẽ nhưng thiếu ảnh)
+  const hasVisualAsset =
+    Boolean(q.imageUrl && String(q.imageUrl).trim()) ||
+    /!\[.*?\]\([^)]+\)|<img\s|<svg\b/i.test(text) ||
+    (Array.isArray((q as Question).figures) && ((q as Question).figures?.length || 0) > 0);
+  if (
+    !hasVisualAsset &&
+    /(?:biểu đồ sau|biểu đồ dưới đây|hình vẽ sau|hình vẽ dưới đây|hình bên|hình sau|đồ thị sau|đồ thị dưới đây)/i.test(text)
+  ) {
+    violations.push({
+      code: "MISSING_REFERENCED_VISUAL",
+      field: "imageUrl",
+      message: "Đề bài dẫn chiếu hình vẽ/biểu đồ nhưng thiếu tệp ảnh minh họa (cần cô lập)",
+      severity: "blocking",
+      autoFixable: false,
+    });
+  }
+
+  // 1c. Passage Integrity Guard (cô lập câu đọc hiểu thiếu ngữ liệu/contextId hoặc thuộc 14 chùm mất gốc)
+  const SOURCE_MISSING_PASSAGE_CLUSTER_RE =
+    /^(?:bq-)?dinh-tinh-(?:0?3-q(?:2[6-9]|30)|12-q2[1-5]|23-q(?:3[6-9]|40)|40-q(?:1[6-9]|20|3[6-9]|40)|51-q(?:3[6-9]|40)|54-q(?:2[6-9]|30)|55-q2[1-5]|57-q(?:3[6-9]|40)|58-q3[1-5]|60-q2[1-5]|66-q(?:3[6-9]|40)|69-q(?:1[6-9]|20)|70-q(?:3[6-9]|40))$/i;
+  if (SOURCE_MISSING_PASSAGE_CLUSTER_RE.test(id)) {
+    violations.push({
+      code: "QUARANTINED_MISSING_SOURCE_PASSAGE",
+      field: "structure",
+      message: `Câu hỏi ${id} thuộc danh sách 14 chùm đọc hiểu thiếu ngữ liệu gốc, đã cô lập khỏi hệ thống ghép đề`,
+      severity: "blocking",
+      autoFixable: false,
+    });
+  }
+
+  const hasPassageRef =
+    Boolean((q as Question).contextId && String((q as Question).contextId).trim()) ||
+    Boolean((q as BankQuestion).sharedPassage && String((q as BankQuestion).sharedPassage).trim().length > 40);
+  if (
+    !hasPassageRef &&
+    text.length < 260 &&
+    /(?:theo đoạn trích|trong đoạn trích|đoạn trích trên|văn bản trên|bài đọc trên)/i.test(text)
+  ) {
+    violations.push({
+      code: "MISSING_REFERENCED_PASSAGE",
+      field: "structure",
+      message: "Câu hỏi đọc hiểu dẫn chiếu đoạn trích/văn bản nhưng thiếu ngữ liệu đính kèm (cần cô lập)",
+      severity: "blocking",
+      autoFixable: false,
+    });
+  }
+
   // 2. LaTeX Delimiter Parity (Odd dollar count check)
   const checkDollarParity = (content: string, fieldName: "text" | "options" | "explanation", label: string) => {
     if (!content) return;

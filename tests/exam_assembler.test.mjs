@@ -133,4 +133,43 @@ test("live behavioral check of pickStratifiedQuestions, partitionClustersAndSing
     "Natural science quota must include at least 1 fill-in-the-blank"
   );
   assert.equal(sciRes.groups.flat().length + sciRes.singles.length, 8);
+
+  // 5. normalizeExamIntegrity renumbers duplicate/out-of-order STT and synthesizes missing contexts
+  const messyExam = {
+    id: "test-messy",
+    title: "Messy Exam",
+    durationMinutes: 195,
+    sections: [
+      {
+        id: "sec-1",
+        title: "P1",
+        durationMinutes: 75,
+        contexts: [],
+        questions: [
+          { id: "q1", questionNumber: 12, text: "A" },
+          { id: "q2", questionNumber: 12, text: "B" },
+        ],
+      },
+      {
+        id: "sec-2",
+        title: "P2",
+        durationMinutes: 60,
+        contexts: [],
+        questions: [
+          { id: "q3", questionNumber: 76, text: "C", contextId: "dangling_ctx", sharedPassage: "Đoạn đọc Nike" },
+          { id: "q4", questionNumber: 74, text: "D", contextId: "dangling_ctx", sharedPassage: "Đoạn đọc Nike" },
+        ],
+      },
+    ],
+  };
+  const normalized = mod.normalizeExamIntegrity(messyExam);
+  assert.deepEqual(
+    normalized.sections.flatMap((s) => s.questions.map((q) => q.questionNumber)),
+    [1, 2, 3, 4],
+    "normalizeExamIntegrity must assign strictly sequential 1..N questionNumber"
+  );
+  assert.equal(normalized.totalQuestions, 4);
+  assert.equal(normalized.sections[1].contexts.length, 1);
+  assert.equal(normalized.sections[1].questions[0].contextId, normalized.sections[1].contexts[0].id);
+  assert.equal(normalized.sections[1].questions[1].contextId, normalized.sections[1].contexts[0].id);
 });

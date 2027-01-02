@@ -4,6 +4,12 @@ import { Exam, Section, Question, Context } from "@/types/exam";
 import { BankQuestion } from "@/types/questionBank";
 import { IncompleteExamReport, AutoFillResult, BatchAutoFillResult } from "@/types/examAutoFill";
 import { validateQuestionConstraints, autoRemediateQuestion } from "./examConstraintValidator";
+import {
+  DEFAULT_VIP_BANK_SETTINGS,
+  VIP_SETTINGS_KEY,
+  filterExamPoolByVipPolicy,
+  parseVipBankSettings,
+} from "./vipBankPolicy";
 
 export type { IncompleteExamReport, AutoFillResult, BatchAutoFillResult };
 
@@ -17,7 +23,20 @@ function loadQuestionBank(): BankQuestion[] {
     const bankPath = path.join(process.cwd(), "src", "data", "db", "question_bank.json");
     if (fs.existsSync(bankPath)) {
       const raw = fs.readFileSync(bankPath, "utf8");
-      return JSON.parse(raw);
+      const all: BankQuestion[] = JSON.parse(raw);
+      let vipSettings = DEFAULT_VIP_BANK_SETTINGS;
+      try {
+        const settingsPath = path.join(process.cwd(), "src", "data", "db", "app_settings.json");
+        if (fs.existsSync(settingsPath)) {
+          const parsedSettings = JSON.parse(fs.readFileSync(settingsPath, "utf8"));
+          if (parsedSettings && parsedSettings[VIP_SETTINGS_KEY]) {
+            vipSettings = parseVipBankSettings(parsedSettings[VIP_SETTINGS_KEY]);
+          }
+        }
+      } catch {
+        // Fallback to default VIP policy (exclude VIP from normal exams)
+      }
+      return filterExamPoolByVipPolicy(all, vipSettings);
     }
   } catch (err) {
     console.error("Failed to load question bank:", err);

@@ -211,7 +211,7 @@ export function SolutionRenderer({
       return (
         <div
           key={`${keyPrefix}-md-${index}`}
-          className="katex-block-wrapper overflow-x-auto max-w-full"
+          className="max-w-full overflow-x-clip [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full"
         >
           <ReactMarkdown
             remarkPlugins={[remarkGfm, remarkMath]}

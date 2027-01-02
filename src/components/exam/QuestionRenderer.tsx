@@ -13,13 +13,49 @@ import {
   normalizeToHsiSolution,
   resolveEffectiveVerificationStatus,
 } from "@/lib/hsiSolutionAdapter";
-import { preprocessLatex, isImageEmbeddedInText } from "@/lib/latexHelper";
+import { preprocessLatex } from "@/lib/latexHelper";
 import { shouldShowStandaloneImage } from "@/lib/questionLayoutHelper";
+import { normalizeImageSrc, isRenderableImageSrc } from "@/lib/utils";
+import { isVipQuestion } from "@/lib/vipBankPolicy";
 import { splitQuestionRubricAndStem } from "@/lib/questionRubric";
 import { Flag, Check, HelpCircle, Copy } from "lucide-react";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { SolutionRenderer } from "./SolutionRenderer";
 import { MathFigure } from "./MathFigure";
+
+function SafeQuestionImg({
+  src,
+  alt,
+  className,
+  style,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+  style?: React.CSSProperties;
+}) {
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+  const hasError = errorSrc === src;
+
+  if (hasError) {
+    return (
+      <span className="block py-2 px-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600">
+        Không thể tải hình ảnh
+      </span>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setErrorSrc(src)}
+      className={className}
+      style={style}
+    />
+  );
+}
 
 interface QuestionRendererProps {
   question: Question;
@@ -142,34 +178,28 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
   // Custom components for Markdown images and minimalist VNU grouped-frequency tables
   const customMarkdownComponents = useMemo(() => ({
-    img: ({ src, alt, ...props }: any) => {
-      const rawSrc = typeof src === "string" ? src : "";
-      const cleanSrc = rawSrc.startsWith("Images/") ? `/${rawSrc}` : rawSrc;
+    img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+      if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+      const cleanSrc = normalizeImageSrc(src);
 
       return (
-        <span className="block my-3 max-w-full">
-          <span className="inline-block relative group bg-transparent py-1 max-w-full">
-            <button
-              type="button"
-              onClick={() => {
-                if (cleanSrc) {
-                  setLightboxSrc(cleanSrc);
-                  setLightboxAlt(alt || `Hình minh họa câu ${question.questionNumber}`);
-                }
-              }}
-              className="block text-left relative cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md"
-              title="Nhấp để phóng to hình ảnh"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={cleanSrc}
-                alt={alt || `Hình minh họa câu ${question.questionNumber}`}
-                className="max-w-full sm:max-w-[420px] max-h-[340px] h-auto object-contain bg-transparent"
-                style={{ imageRendering: "-webkit-optimize-contrast" }}
-                {...props}
-              />
-            </button>
-          </span>
+        <span className="block my-3 w-full max-w-md">
+          <button
+            type="button"
+            onClick={() => {
+              setLightboxSrc(cleanSrc);
+              setLightboxAlt(alt || `Hình minh họa câu ${question.questionNumber}`);
+            }}
+            className="block max-w-full text-left relative cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md"
+            title="Nhấp để phóng to hình ảnh"
+          >
+            <SafeQuestionImg
+              src={cleanSrc}
+              alt={alt || `Hình minh họa câu ${question.questionNumber}`}
+              className="max-w-full max-h-[340px] w-auto h-auto object-contain bg-transparent"
+              style={{ imageRendering: "-webkit-optimize-contrast" }}
+            />
+          </button>
         </span>
       );
     },
@@ -214,6 +244,23 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         {children}
       </td>
     ),
+  }), [question.questionNumber]);
+
+  const optionMarkdownComponents = useMemo(() => ({
+    img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+      if (typeof src !== "string" || !isRenderableImageSrc(src)) return null;
+      const cleanSrc = normalizeImageSrc(src);
+      return (
+        <span className="block my-1.5 w-full max-w-xs">
+          <SafeQuestionImg
+            src={cleanSrc}
+            alt={alt || `Hình minh họa phương án câu ${question.questionNumber}`}
+            className="max-h-36 max-w-full w-auto h-auto object-contain bg-transparent"
+            style={{ imageRendering: "-webkit-optimize-contrast" }}
+          />
+        </span>
+      );
+    },
   }), [question.questionNumber]);
 
   const effectiveText = useMemo(() => {
@@ -303,33 +350,36 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
 
   const isRevealed = showResult;
   const hasStandaloneImage = shouldShowStandaloneImage(effectiveText, question.imageUrl);
+  const showQuestionImage =
+    hasStandaloneImage && Boolean(question.imageUrl) && isRenderableImageSrc(question.imageUrl);
+  const normalizedQuestionImageSrc = showQuestionImage
+    ? normalizeImageSrc(question.imageUrl)
+    : "";
   const questionFigures = useMemo(
     () => (Array.isArray(question.figures) ? question.figures : []),
     [question.figures]
   );
   const hasStandaloneFigures = questionFigures.length > 0;
-  const useSplitFigureLayout = !inClusterCard && (hasStandaloneImage || hasStandaloneFigures);
   const hasUnitWarning = !showResult && /[a-zA-ZÀ-ỹ]/.test(localInput);
   const surfaceBgClass = surfaceMode === "vnu" ? "bg-white" : "bg-transparent";
 
-  const figureColumnContent = (hasStandaloneImage || hasStandaloneFigures) ? (
-    <div className="flex flex-col items-center justify-center gap-3 w-full">
-      {hasStandaloneImage && question.imageUrl && (
-        <div className="w-full flex items-center justify-center">
+  const figureColumnContent = (showQuestionImage || hasStandaloneFigures) ? (
+    <div className="flex flex-col items-start justify-start gap-3 w-full">
+      {showQuestionImage && normalizedQuestionImageSrc && (
+        <div className="w-full flex items-center justify-start">
           <button
             type="button"
             onClick={() => {
-              setLightboxSrc(question.imageUrl || "");
+              setLightboxSrc(normalizedQuestionImageSrc);
               setLightboxAlt(`Hình minh họa câu ${question.questionNumber}`);
             }}
-            className="block text-left relative cursor-zoom-in group bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md"
+            className="block max-w-full sm:max-w-2xl text-left relative cursor-zoom-in group bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md"
             title="Nhấp để phóng to"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={question.imageUrl.startsWith("Images/") ? `/${question.imageUrl}` : question.imageUrl}
+            <SafeQuestionImg
+              src={normalizedQuestionImageSrc}
               alt={`Hình minh họa câu ${question.questionNumber}`}
-              className="max-w-full sm:max-w-[420px] max-h-[340px] h-auto object-contain bg-transparent"
+              className="max-w-full max-h-[420px] w-auto h-auto object-contain bg-transparent"
               style={{ imageRendering: "-webkit-optimize-contrast" }}
             />
           </button>
@@ -360,8 +410,8 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
           <span className="inline-flex items-center px-2.5 py-0.5 bg-[#047857] text-white font-bold text-[12px] sm:text-[12.5px] rounded-md tracking-tight">
             Câu {question.questionNumber}.
           </span>
-          {(Boolean((question as { isVip?: boolean }).isVip) || /^BVIPK/i.test(question.id)) && (
-            <span className="hsa-badge-vip" title="Câu hỏi tuyển chọn từ kho đề VIP ĐGNL HSA">
+          {isVipQuestion(question as { id: string; isVip?: boolean; tier?: string }) && (
+            <span className="hsa-vip-3d-badge px-2.5 py-0.5 text-xs leading-none" title="Câu hỏi tuyển chọn từ Kho Đề VIP ĐGNL HSA">
               VIP
             </span>
           )}
@@ -418,21 +468,21 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
         </div>
       </div>
 
-      {/* Main Question Body: 7/5 split on desktop for standalone questions with figures */}
-      <div className={useSplitFigureLayout ? "grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start" : ""}>
-        <div className={useSplitFigureLayout ? "lg:col-span-7 min-w-0" : ""}>
+      {/* Main Question Body: vertical flow (stem -> figure -> options) matching VNU HSA layout */}
+      <div className="min-w-0">
+        <div className="min-w-0">
           {/* Question Stem */}
           {questionRubric && (
             <div className={`mb-2 px-3 py-1.5 border border-[#141413]/12 rounded-md text-[12.5px] sm:text-[13px] italic text-[#141413]/70 leading-snug ${surfaceMode === "vnu" ? "bg-[#F8FAFC]" : "bg-[#F2EFE9]/60"}`}>
               {questionRubric}
             </div>
           )}
-          <div className={`prose prose-slate max-w-none min-w-0 text-[#141413] font-normal mb-3 overflow-x-hidden [&_p]:my-1.5 [&_table]:my-3 [&_table]:border-collapse [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 ${fontClass.questionText}`}>
+          <div className={`prose prose-slate max-w-none min-w-0 text-[#141413] font-normal mb-3 overflow-x-clip [&_p]:my-1.5 [&_table]:my-3 [&_table]:border-collapse [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5 ${fontClass.questionText}`}>
             {renderedQuestionText}
           </div>
 
-          {/* Stacked figure inside narrow cluster card or mobile */}
-          {!useSplitFigureLayout && figureColumnContent && (
+          {/* Question figure positioned directly below stem and above options */}
+          {figureColumnContent && (
             <div className="mb-3.5 w-full">
               {figureColumnContent}
             </div>
@@ -510,6 +560,7 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                     <div className={`prose prose-slate max-w-none flex-1 leading-[1.5] ${rowTextClass} ${fontClass.optionText}`}>
                       {option.text && (
                         <ReactMarkdown
+                          components={optionMarkdownComponents}
                           remarkPlugins={[remarkGfm, remarkMath]}
                           rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false, throwOnError: false }]]}
                         >
@@ -521,16 +572,17 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
                           )}
                         </ReactMarkdown>
                       )}
-                      {shouldShowStandaloneImage(option.text, option.imageUrl) && option.imageUrl && (
-                        <div className="mt-1.5 inline-block max-w-full sm:max-w-xs">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={option.imageUrl.startsWith("Images/") ? `/${option.imageUrl}` : option.imageUrl}
-                            alt={`Đáp án ${optionLabel}`}
-                            className="max-h-36 max-w-full h-auto object-contain"
-                          />
-                        </div>
-                      )}
+                      {shouldShowStandaloneImage(option.text, option.imageUrl) &&
+                        option.imageUrl &&
+                        isRenderableImageSrc(option.imageUrl) && (
+                          <div className="mt-1.5 block w-full max-w-xs">
+                            <SafeQuestionImg
+                              src={normalizeImageSrc(option.imageUrl)}
+                              alt={`Đáp án ${optionLabel}`}
+                              className="max-h-36 max-w-full w-auto h-auto object-contain"
+                            />
+                          </div>
+                        )}
                     </div>
                   </div>
                 );
@@ -577,13 +629,6 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
             </div>
           )}
         </div>
-
-        {/* Right Clean Figure Column on Desktop */}
-        {useSplitFigureLayout && (
-          <div className="lg:col-span-5 flex items-center justify-center w-full min-w-0">
-            {figureColumnContent}
-          </div>
-        )}
       </div>
 
       {/* Explanation Box (Only shown in Review mode after submitting) */}
@@ -638,19 +683,20 @@ export const QuestionRenderer = React.memo(function QuestionRenderer({
               )
             )}
           </div>
-          <div className="prose prose-slate prose-base max-w-none min-w-0 text-slate-800 text-[15px] leading-[1.7] overflow-x-hidden [&_p]:my-1.5 [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5">
+          <div className="prose prose-slate prose-base max-w-none min-w-0 text-slate-800 text-[15px] leading-[1.7] overflow-x-clip [&_p]:my-1.5 [&_.katex-display]:overflow-x-auto [&_.katex-display]:max-w-full [&_.katex-display]:py-1.5">
             {renderedExplanation}
           </div>
-          {shouldShowStandaloneImage(resolvedExplanation, effectiveKeyImageUrl) && effectiveKeyImageUrl && (
-            <div className="mt-2 inline-block max-w-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={effectiveKeyImageUrl.startsWith("Images/") ? `/${effectiveKeyImageUrl}` : effectiveKeyImageUrl}
-                alt="Ảnh lời giải"
-                className="max-h-56 object-contain"
-              />
-            </div>
-          )}
+          {shouldShowStandaloneImage(resolvedExplanation, effectiveKeyImageUrl) &&
+            effectiveKeyImageUrl &&
+            isRenderableImageSrc(effectiveKeyImageUrl) && (
+              <div className="mt-2 block w-full max-w-sm">
+                <SafeQuestionImg
+                  src={normalizeImageSrc(effectiveKeyImageUrl)}
+                  alt="Ảnh lời giải"
+                  className="max-h-56 max-w-full w-auto h-auto object-contain"
+                />
+              </div>
+            )}
         </div>
       )}
 

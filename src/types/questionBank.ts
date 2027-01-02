@@ -56,6 +56,13 @@ export interface BankQuestion {
   // Psychometrics & Item Analysis (Admin Only)
   psychometrics?: QuestionPsychometrics;
 
+  // VIP Question Bank Metadata (Admin Managed)
+  isVip?: boolean;
+  tier?: "VIP" | "STANDARD" | string;
+  vipBadge?: string;
+  vipEffect?: string;
+  needsOcrReview?: boolean;
+
   source?: string;
   createdAt: string;
 }
@@ -117,6 +124,7 @@ export interface ExamGenerationConfig {
   durationMinutes: number;
   sections: ExamSectionConfig[];
   maxGroupsPerSection?: number;
+  includeVip?: boolean;
 }
 
 export interface HealthIssue {
@@ -146,6 +154,8 @@ export interface BankHealthReport {
 
 export interface BankStats {
   total: number;
+  vipCount: number;
+  standardCount: number;
   quantitative: number;
   qualitative: number;
   science: number;
