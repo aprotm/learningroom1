@@ -943,7 +943,7 @@
           "explanation": "![đồ thị hàm số](/Images/fig_cau_0035_expl_1_57bda2.png)\n\nTa có hình vẽ sau\n(Hình vẽ minh họa)\nDựa vào hình vẽ ta có\n$F(5) - F(4) = \\int_{4}^{5} f(x)dx = S_4 = \\frac{1.2}{2} = 1 \\Rightarrow F(5) = 7$.\n$F(6) - F(5) = \\int_{5}^{6} f(x)dx = S_5 = 1.2 = 2 \\Rightarrow F(6) = 9$.\n$F(4) - F(3) = \\int_{3}^{4} f(x)dx = -S_3 = -\\frac{1.2}{2} = -1 \\Rightarrow F(3) = 7$.\n$F(3) - F(1) = \\int_{1}^{3} f(x)dx = -S_2 = -\\frac{2.2}{2} = -2 \\Rightarrow F(1) = 9$.\n$F(1) - F(-3) = \\int_{-3}^{1} f(x)dx = S_1 = \\frac{4.4}{2} = 8 \\Rightarrow F(-3) = 1$.\nVậy $F(-3) + 2F(1) - F(6) = 10$.",
           "subject": "Toán học",
           "topic": "Tư duy định lượng",
-          "imageUrl": "/Images/fig_cau_0035_stem_0_4e3158.png"
+          "imageUrl": "/Images/svg/too_dl/cc30e6d34176_De_0002_q35.svg"
         },
         {
           "id": "dinh-luong-02-q36",
@@ -994,7 +994,7 @@
           "explanation": "Từ đồ thị của hàm số $f(x)$ ta xác định được công thức $f(x) = \\begin{cases} x^2 - 2 & \\text{khi} & -2 \\le x < 1 \\\\ \\frac{1}{2}x - \\frac{3}{2} & \\text{khi} & 1 \\le x \\le 5 \\end{cases}$.\nVì $F(x)$ là nguyên hàm của $f(x)$ nên $F(x) = \\begin{cases} \\frac{x^3}{3} - 2x + c_1 & \\text{khi} & -2 \\le x < 1 \\\\ \\frac{x^2}{4} - \\frac{3}{2}x + c_2 & \\text{khi} & 1 \\le x \\le 5 \\end{cases}$.\nMà $F(-2) = 2 \\Leftrightarrow -\\frac{8}{3} + 4 + c_1 = 2 \\Leftrightarrow c_1 = \\frac{2}{3}$.\nVì $F(x)$ là nguyên hàm của $f(x)$ mà $f(x)$ liên tục trên $[-2; 5]$ nên $F(x)$ liên tục trên $[-2; 5]$, suy ra $F(x)$ liên tục tại $x = 1$\n$\\Rightarrow \\lim_{x \\to 1^+} F(x) = \\lim_{x \\to 1^-} F(x) \\Leftrightarrow -\\frac{5}{4} + c_2 = -\\frac{5}{3} + c_1 \\Leftrightarrow c_2 = -\\frac{5}{3} + \\frac{2}{3} + \\frac{5}{4} = \\frac{1}{4}$.\nDo đó $F(x) = \\begin{cases} \\frac{x^3}{3} - 2x + \\frac{2}{3} & \\text{khi} & -2 \\le x < 1 \\\\ \\frac{x^2}{4} - \\frac{3}{2}x + \\frac{1}{4} & \\text{khi} & 1 \\le x \\le 5 \\end{cases}$.\nVậy $F(3) + F(5) = -2 + (-1) = -3$.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "/Images/fig_cau_0039_stem_0_42211f.png"
+          "imageUrl": "/Images/svg/hsa_rec/hsa-rec-math-3256_fig1.svg"
         },
         {
           "id": "dinh-luong-02-q40",
@@ -1061,7 +1061,7 @@
           "explanation": "Giải thích\n$25^{f(x)} + 125m = m \\cdot 5^{f(x)} + 5^{f(x)+3} \\Leftrightarrow 5^{f(x)} \\cdot 5^{f(x)} - 125 \\cdot 5^{f(x)} + 125m - m \\cdot 5^{f(x)} = 0$\n$\\Leftrightarrow 5^{f(x)}\\left(5^{f(x)} - 125\\right) - m\\left(5^{f(x)} - 125\\right) = 0 \\Leftrightarrow \\left(5^{f(x)} - m\\right)\\left(5^{f(x)} - 125\\right) = 0$\n$\\Leftrightarrow \\begin{cases} 5^{f(x)} - m = 0 \\\\ 5^{f(x)} - 125 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} 5^{f(x)} = m \\\\ 5^{f(x)} = 125 \\end{cases} \\Leftrightarrow \\begin{cases} f(x) = \\log_5 m \\text{ với } m > 0. \\\\ f(x) = 3 \\end{cases}$\nDo phương trình $f(x) = 3$ có hai nghiệm nên để phương trình $25^{f(x)} + 125m = m \\cdot 5^{f(x)} + 5^{f(x)+3}$ có đúng $5$ nghiệm thực phân biệt khi và chỉ khi $-1 < \\log_5 m < 3 \\Leftrightarrow \\frac{1}{5} < m < 125$.\nVậy có tất cả $124$ giá trị $m$ thỏa yêu cầu.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "/Images/fig_cau_0045_stem_0_8bdf27.png"
+          "imageUrl": "/Images/svg/too_dl/a34ffe2a2794_De_0076_q45.svg"
         },
         {
           "id": "dinh-luong-02-q46",

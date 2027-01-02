@@ -199,7 +199,7 @@
           ],
           "correctAnswerId": "opt-48-a",
           "explanation": "Bảng số liệu:\n\n| | Giờ bình thường | Giờ thấp điểm | Giờ cao điểm | Bình quân giá bán lẻ 1 kWh |\n|---|---|---|---|---|\n| Điện áp từ 110 kV trở lên | 1649 | 1044 | 2973 | 1888,67 |\n| Điện áp từ 22 kV đến dưới 110 kV | 1669 | 1084 | 3093 | 1948,67 |\n| Điện áp từ 6 kV đến dưới 22 kV | 1729 | 1124 | 3194 | 2015,67 |\n| Điện áp dưới 6 kV | 1809 | 1184 | 3314 | 2102,33 |\n\nVậy bình quân giá bán lẻ điện của 1 kWh của điện áp từ 110 kV trở lên là thấp nhất.",
-          "imageUrl": "/Images/fig_cau_0048_stem_0_005e0a.png",
+          "imageUrl": "/Images/svg/too_dl/dbc56c78cb4f_De_0010_q48.svg",
           "contextId": "ctx_grp_De_0010_q48_q50",
           "subject": "Toán học"
         },
@@ -664,7 +664,7 @@
           "options": [],
           "correctAnswerId": "90",
           "explanation": "Chọn hệ trục tọa độ $(Oxyz)$ như hình vẽ với $O \\equiv A_1$.\nKhông mất tính tổng quát, coi $AB = 2, AA_1 = 1$.\nĐặt $AM = x, 0 \\le x \\le 2$\n\n**Ta có:** $M(x; 0; 1), A_1(0; 0; 0), C_1(2; 2; 0)$\nNên $\\overrightarrow{MA_1} = (-x; 0; -1), \\overrightarrow{MC_1} = (2 - x; 2; -1)$\nĐặt $\\alpha = \\widehat{A_1MC_1}$ thì\n$\\cos\\alpha = \\cos\\left(\\overrightarrow{MA_1}, \\overrightarrow{MC_1}\\right) = \\frac{x^2 - 2x + 1}{\\sqrt{x^2 + 1} \\cdot \\sqrt{(2 - x)^2 + 5}} = \\frac{(x - 1)^2}{\\sqrt{x^2 + 1} \\cdot \\sqrt{(2 - x)^2 + 5}} \\ge 0$\nDo đó $\\alpha \\le 90^\\circ$. Vậy góc $\\alpha = \\widehat{A_1MC_1}$ lớn nhất bằng $90^\\circ$ khi $x = 1$ tức $M$ là trung điểm $AB$.",
-          "imageUrl": "/Images/fig_cau_0035_stem_0_01177f.png",
+          "imageUrl": "/Images/svg/hsa_rec/hsa-rec-math-1185_fig1.svg",
           "subject": "Toán học"
         },
         {
@@ -990,7 +990,7 @@
           ],
           "correctAnswerId": "opt-9-b",
           "explanation": "Ta có\n$y = f(x) = |x^3 + 3x^2 - 2| = \\begin{cases} x^3 + 3x^2 - 2 &, x^3 + 3x^2 - 2 \\ge 0 \\\\ -(x^3 + 3x^2 - 2) &, x^3 + 3x^2 - 2 < 0 \\end{cases}$\nDo đó đồ thị của hàm số $y = f(x) = |x^3 + 3x^2 - 2|$ có được bằng cách giữ nguyên phần đồ thị $(C)$ bên trên trục hoành $Ox$ và lấy đối xứng qua trục $Ox$ phần đồ thị bên dưới trục $Ox$ của đồ thị $(C)$.",
-          "imageUrl": "/Images/fig_cau_0009_stem_0_31d438.png",
+          "imageUrl": "/Images/svg/too_dl/546cfb7ea27d_De_0007_q09.svg",
           "subject": "Toán học",
           "is_quarantined": true,
           "quarantine_reason": "pending_review",
@@ -1208,7 +1208,7 @@
         {
           "id": "ctx_grp_De_0010_q48_q50",
           "text": "**Dựa vào thông tin dưới đây để trả lời các câu từ 48-50\nBiểu đồ dưới đây cho biết biểu giá bán lẻ điện cho các ngành sản xuất (theo QĐ 2941-BCT ngày 8/11/2023)**\n\nĐơn vị: đồng/kWh\n\n(Nguồn số liệu: https://www.evn.com.vn)",
-          "imageUrl": "/Images/fig_cau_0048_stem_0_005e0a.png"
+          "imageUrl": "/Images/svg/too_dl/dbc56c78cb4f_De_0010_q48.svg"
         },
         {
           "id": "ctx_grp_De_0001_q48_q50",

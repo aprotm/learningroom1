@@ -629,7 +629,7 @@
           "explanation": "Giả sử đường thẳng $d$ có phương trình là $ax + by = c$ ($a^2 + b^2 > 0$).\nĐường thẳng $d$ trong hình đi qua hai điểm $\\left(0; -\\frac{2}{3}\\right)$, $\\left(\\frac{4}{5}; 0\\right)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $d$ ta được:\n$\\begin{cases} a.0 + b.\\left(-\\frac{2}{3}\\right) = c \\\\ a.\\frac{4}{5} + b.0 = c \\end{cases} \\Leftrightarrow \\begin{cases} b = -\\frac{3}{2}c \\\\ a = \\frac{5}{4}c \\end{cases}$\nChọn $c = 4 \\Rightarrow b = -6$; $a = 5$.\nPhương trình đường thẳng $d$: $5x - 6y = 4$.\nĐiểm $O(0; 0) \\notin d$ và $5.0 - 6.0 < 4$ nên miền in đậm (không kể đường thẳng $d$) là miền nghiệm của bất phương trình $5x - 6y > 4$.",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "/Images/fig_cau_0022_stem_0_540849.png"
+          "imageUrl": "/Images/svg/too_dl/f15f4663dc1f_De_0005_q22.svg"
         },
         {
           "id": "dinh-luong-05-q23",
@@ -1038,7 +1038,7 @@
           "explanation": "Đặt $g'(x) = \\left(\\frac{x^2-1}{x^2}\\right) f'\\left(\\frac{x^2+1}{x}\\right)$\n\n$g'(x) = 0 \\Leftrightarrow \\begin{cases} \\left(\\frac{x^2-1}{x^2}\\right) = 0 \\\\ f'\\left(\\frac{x^2+1}{x}\\right) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\pm 1 \\\\ \\frac{x^2+1}{x} = a \\quad (a < -2) \\\\ \\frac{x^2+1}{x} = b \\quad (-2 < b < 2) \\\\ \\frac{x^2+1}{x} = c \\quad (c > 2) \\end{cases}$\n\nXét hàm số $h(x) = \\frac{x^2+1}{x}$, $h'(x) = \\frac{x^2-1}{x^2}, h'(x) = 0 \\Leftrightarrow x = \\pm 1$\nBảng biến thiên của hàm số $h(x) = \\frac{x^2+1}{x}$:\n(Hình bảng biến thiên)\n\nDựa vào bảng biến thiên trên ta thấy phương trình $h(x) = a, h(x) = c$, mỗi phương trình có hai nghiệm phân biệt khác $\\pm 1$, mà $a \\neq c \\Rightarrow f'\\left(\\frac{x^2+1}{x}\\right) = 0$ có 4 nghiệm đơn phân biệt $x_1, x_2, x_3, x_4$ khác $\\pm 1$ và phương trình $h(x) = b$ vô nghiệm.\nDo đó phương trình $g'(x) = 0$ có 6 nghiệm đơn phân biệt lần lượt theo thứ tự từ nhỏ đến lớn là $x_1, -1, x_2, x_3, 1, x_4$.\nVậy hàm số $y = g(x) = f\\left(\\frac{x^2+1}{x}\\right)$ có 6 cực trị$.$",
           "subject": "Toán học",
           "topic": "Hàm số",
-          "imageUrl": "/Images/fig_cau_0046_stem_0_71f17d.png"
+          "imageUrl": "/Images/svg/hsa_rec/hsa-rec-math-0005_fig1.svg"
         },
         {
           "id": "dinh-luong-05-q47",

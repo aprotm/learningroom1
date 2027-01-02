@@ -1028,7 +1028,7 @@
           "explanation": "**Ta có:**\n- Diện tích của tam giác bỏ đi ở bước 1 là $\\frac{1}{4}$.\n- Tổng diện tích của 3 tam giác bỏ đi ở bước 2 là $3 \\cdot \\frac{1}{4^2}$.\n- Tổng diện tích của $3^2$ tam giác bỏ đi ở bước 3 là $3^2 \\cdot \\frac{1}{4^3}$.\n\n...........................................................................\n- Tổng diện tích của $3^{n-1}$ tam giác bỏ đi ở bước $n$ là $3^{n-1} \\cdot \\frac{1}{4^n}$.\n\nDo đó, tổng diện tích của các tam giác đã bỏ đi ở $n$ bước là $S_n = \\frac{1}{4} + 3 \\cdot \\frac{1}{4^2} + 3^2 \\cdot \\frac{1}{4^3} + \\dots + 3^{n-1} \\cdot \\frac{1}{4^n}$.\n\n$\\Rightarrow 3S_n = \\frac{3}{4} + \\left(\\frac{3}{4}\\right)^2 + \\left(\\frac{3}{4}\\right)^3 + \\dots + \\left(\\frac{3}{4}\\right)^n = \\frac{3}{4} \\cdot \\frac{1-\\left(\\frac{3}{4}\\right)^n}{1-\\frac{3}{4}} = 3\\left[1-\\left(\\frac{3}{4}\\right)^n\\right] \\Rightarrow S_n = 1 - \\left(\\frac{3}{4}\\right)^n$.\n\nTổng diện tích các tam giác bỏ đi là $S = \\lim S_n = \\lim \\left[1-\\left(\\frac{3}{4}\\right)^n\\right] = 1$.\nVậy tổng diện tích các tam giác đã bỏ đi bằng 1.",
           "subject": "Toán học",
           "topic": "Hình học không gian",
-          "imageUrl": "/Images/fig_cau_0046_stem_0_c96b79.png"
+          "imageUrl": "/Images/svg/too_dl/af163bf08839_De_0063_q44.svg"
         },
         {
           "id": "dinh-luong-04-q47",
@@ -1160,7 +1160,7 @@
           ],
           "correctAnswerId": "opt-22-d",
           "explanation": "Giả sử đường thẳng $d$ có phương trình là $ax + by = c$ ($a^2 + b^2 > 0$).\nĐường thẳng $d$ trong hình đi qua hai điểm $\\left(0; -\\frac{2}{3}\\right)$, $\\left(\\frac{4}{5}; 0\\right)$.\nThay tọa độ hai điểm này vào phương trình đường thẳng $d$ ta được:\n$\\begin{cases} a.0 + b.\\left(-\\frac{2}{3}\\right) = c \\\\ a.\\frac{4}{5} + b.0 = c \\end{cases} \\Leftrightarrow \\begin{cases} b = -\\frac{3}{2}c \\\\ a = \\frac{5}{4}c \\end{cases}$\nChọn $c = 4 \\Rightarrow b = -6$; $a = 5$.\nPhương trình đường thẳng $d$: $5x - 6y = 4$.\nĐiểm $O(0; 0) \\notin d$ và $5.0 - 6.0 < 4$ nên miền in đậm (không kể đường thẳng $d$) là miền nghiệm của bất phương trình $5x - 6y > 4$.",
-          "imageUrl": "/Images/fig_cau_0022_stem_0_540849.png",
+          "imageUrl": "/Images/svg/too_dl/f15f4663dc1f_De_0005_q22.svg",
           "subject": "Toán học"
         }
       ],
